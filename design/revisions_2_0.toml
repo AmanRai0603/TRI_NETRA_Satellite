@@ -4986,3 +4986,54 @@ behaviour = "stated"
 question = "Does the truth field carry its error (env_field_error: the ring current's Dst and the crust) in a run, 1 on, 0 off (the truth is then the IGRF to degree 13 alone)?"
 content = [["value", "number", "1"], ["value", "source", "S12.7b (E5; the developer's decision, unsigned): on, at the quiet values of env_dst_default and env_field_crustal_rms, in nominal and in Monte Carlo scenarios alike. The crust is drawn from the run's seed, which a scenario states, so a nominal run is the same every time (the golden table holds); the done-when of E5 is that the magnetometer no longer measures the onboard model exactly, which off would not give. 0 is the truth as it was until S12.6"]]
 why = "whether the error is on in a run, stated (E5)"
+
+
+[[revision]]
+id = "S12.8"
+at = "2026-11-14T20:00:00Z"
+by = "the developer"
+about = "T4 and P7 of docs/S12_INVENTORY.md (S12.8; decision DR-env-006, owner question 7, the developer's proposal, unsigned): the precision orbit flew a zonal J2-J6 field (adcs-pop gravity/field.rs, the default; its comment, and adcs-sim-core's orbit.rs:7, said the field had tesserals). EGM2008 to degree and order 20 from ICGEM (the file EGM2008.gfc, 252,140,870 bytes, sha256 ab5b524da073e63b5bdceb7ca47a0de07a26dd44a1c5798f39fc98dc80af70fd, fetched 2026-11-14 from https://icgem.gfz.de/getmodel/gfc/c50128797a9cb62e936337c890e4425f03f0461d7329b09a8cc8561504465340/EGM2008.gfc; header: modelname EGM2008, earth_gravity_constant 0.3986004415E+15, radius 0.63781363E+07, max_degree 2190, norm fully_normalized, tide_system tide_free) is read by a new reader (tools/readers.py gfc) from its degree-20 truncation (engine/crates/adcs-pop/data/gravity_tides/EGM2008_n20.gfc, tools/egm2008_truncate.py: the source's header and coefficient lines verbatim) into a new data node, env_egm2008_20x20; env_gravity_field's default_field gives it, and env_force_model's sils_forces takes its degree and order from it. The fast orbit (adcs-sim-core) stays J2-J6. The Earth-fixed frame the tesserals turn with is env_earth_frame_build's (S12.4). Unsigned: the developer's transcription"
+
+[[revision.node]]
+id = "env_egm2008_20x20"
+group = "env"
+parent = "m3"
+label = "EGM2008 gravity field, degree and order 20"
+behaviour = "lookup"
+question = "The Earth gravity field the precision orbit flies (DR-env-006): EGM2008's GM, reference radius and fully normalised Stokes coefficients C and S of degrees and orders 0 to 20, as ICGEM gives them"
+why = "DR-env-006 (T4, P7): the tesserals and the zonals above J6 the precision orbit lacked, a data node read by its reader from the ICGEM file's degree-20 truncation; the fast orbit keeps its own J2-J6"
+
+[[revision.data]]
+node = "env_egm2008_20x20"
+module = "egm2008"
+path = "env/egm2008.pc"
+reader = "gfc"
+file = "engine/crates/adcs-pop/data/gravity_tides/EGM2008_n20.gfc"
+tables = { GFC_GM = "EGM2008_GM", GFC_RE = "EGM2008_RE", GFC_NMAX = "EGM2008_NMAX", GFC_C = "EGM2008_C", GFC_S = "EGM2008_S" }
+args = { tide_system = "tide_free" }
+carry = "ICGEM, EGM2008.gfc truncated to degree 20"
+publication = "Pavlis, N.K., Holmes, S.A., Kenyon, S.C. and Factor, J.K. (2012), The development and evaluation of the Earth Gravitational Model 2008 (EGM2008), Journal of Geophysical Research: Solid Earth 117, B04406, https://doi.org/10.1029/2011JB008916 (authors, year, title, journal, volume and the article number as ICGEM's model table gives them, checked 2026-11-14); the file EGM2008.gfc of ICGEM (GFZ Potsdam, https://icgem.gfz.de/tom_longtime, the link https://icgem.gfz.de/getmodel/gfc/c50128797a9cb62e936337c890e4425f03f0461d7329b09a8cc8561504465340/EGM2008.gfc), fetched 2026-11-14, 252,140,870 bytes, sha256 ab5b524da073e63b5bdceb7ca47a0de07a26dd44a1c5798f39fc98dc80af70fd; its header: product_type gravity_field, modelname EGM2008, earth_gravity_constant 0.3986004415E+15, radius 0.63781363E+07, max_degree 2190, errors calibrated, norm fully_normalized, tide_system tide_free; the data file is that file cut to degree and order 20 (header and coefficient lines verbatim, max_degree rewritten to 20; the file states no licence of its own: not stated in the file)"
+about = ["EGM2008 to degree and order 20. EGM2008_GM [m^3/s^2] and EGM2008_RE [m]: the file's earth_gravity_constant and radius; EGM2008_NMAX: its degree.",
+         "EGM2008_C and EGM2008_S: the fully normalised Stokes coefficients, row-major in a 21 x 21 matrix (C(n, m) at n*21 + m); degree 1 is zero (the file lists none).",
+         "The field is tide-free: the Earth's permanent tide is in the C20, so the SILS force set, which flies no solid-Earth tide, takes it as it is."]
+why = "EGM2008 20 x 20 as a data table of its node, read by its reader from the ICGEM file's truncation; env_gravity_field's default_field and env_force_model's sils_forces read it"
+
+[[revision.method]]
+node = "env_gravity_field"
+pseudocode = "design/revisions/S12.8/gravity.pc"
+path = "env/gravity.pc"
+transcribes = "design/revisions/S7.3d/gravity.pc as S7.3d left it, with default_field now EGM2008 to degree and order 20 (env_egm2008_20x20: gm, radius, normalised C and S, 441 each) and the former zonal default kept as zonal_default_field"
+source = "Pavlis et al. (2012), EGM2008 (env_egm2008_20x20's source); Montenbruck and Gill (2000), Satellite Orbits, 3.2 (Cunningham's recursion, eq. 3.33); Vallado (2013) (the zonal J2 closed form)"
+generate = ["adcs-pop"]
+uses = ["env/gravfield.pc", "env/egm2008.pc"]
+why = "the Earth's gravity over EGM2008 20 x 20 as its default field (DR-env-006), generated into adcs-pop and the twin"
+
+[[revision.method]]
+node = "env_force_model"
+pseudocode = "design/revisions/S12.8/forcemodel.pc"
+path = "env/forcemodel.pc"
+transcribes = "design/revisions/S7.6/forcemodel.pc as S7.6 left it, with sils_forces' gravity degree and order the degree of env_egm2008_20x20 (20) instead of 6"
+source = "Vallado (2013), Fundamentals of Astrodynamics and Applications, 4th ed., algorithm 10 (elements to state) and section 11.4.2 (the sun-synchronous node); Montenbruck and Gill (2000), Satellite Orbits, chapter 3 (the force model); DR-env-006"
+generate = ["adcs-pop"]
+uses = ["env/drag.pc", "env/srp.pc", "env/erp.pc", "env/thirdbody.pc", "env/gsi.pc", "env/gravity.pc", "env/densitymodel.pc", "env/de440.pc", "env/timescales.pc", "env/egm2008.pc"]
+why = "the precision orbit's force set with the degree and order of its field from the field's own node (DR-env-006)"

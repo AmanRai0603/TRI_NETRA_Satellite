@@ -10,6 +10,7 @@ pub mod dtm2020;
 pub mod dtm2020coeffs;
 pub mod dtm2020res;
 pub mod earthframes;
+pub mod egm2008;
 pub mod eop;
 pub mod eopsnapshot;
 pub mod erp;

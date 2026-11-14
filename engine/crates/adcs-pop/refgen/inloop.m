@@ -11,7 +11,8 @@ function cfg = pop_cfg_(P, y0)
     cfg = config.defaultConfig();
     cfg.epoch = P.epoch_utc;
     cfg.spacecraft = struct('mass', P.sc.mass_kg, 'Aref', P.sc.aref_m2, 'Cd', P.sc.cd, 'Cr', cr, 'R_bi', eye(3));
-    cfg.gravityField = struct('field', 'default', 'degree', fs.grav_degree);
+    % the field the run flies (EGM2008 to degree and order 20, S12.8): read by the Octave POP's own grav.loadGFC from the committed ICGEM truncation
+    cfg.gravityField = struct('field', fullfile(getenv('ADCS_POP'), 'data', 'gravity_tides', 'EGM2008_n20.gfc'), 'degree', fs.grav_degree);
     gm = {'twobody', 'zonal', 'sphharm'}; tb = {'battin', 'direct', 'tidal', 'legendre'};
     at = {'exponential', 'nrlmsise', 'jb2008', 'dtm2020', 'dtm2020_research'}; ec = {'cylindrical', 'conical', 'fine'};
     dm = {'cannonball', 'panel'}; sm = {'cannonball', 'boxwing'};

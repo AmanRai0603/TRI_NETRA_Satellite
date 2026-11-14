@@ -80,7 +80,7 @@ pub fn write(dir: &Path, c: &Config, rec: &Record, d: &Derived, metrics: &[Value
         "fsw": {"impl": impl_label(&rec.fsw_impl), "build_id": rec.fsw_build},
         "orbit": {"alt_km": c.alt_km, "inc_deg": c.inc_deg, "ltan_h": c.ltan_h, "raan_deg": rec.raan_rad.to_degrees(), "period_s": c.period_s,
                   "atmosphere": if c.orbit_model == "pop" { format!("dtm2020 (F10.7 {}, Kp {})", c.f107, c.kp) } else { format!("exponential x{}", c.density_scale) },
-                  "propagator": if c.orbit_model == "pop" { "POP v51 port (adcs-pop): degree-6 field, DE440 Sun/Moon (Battin), DTM2020 drag, conical SRP, RK4 10 s + Hermite" } else { "analytic (adcs-sim-core): J2-J6, Montenbruck-Gill Sun/Moon, exponential drag, SRP" }},
+                  "propagator": if c.orbit_model == "pop" { "POP v51 port (adcs-pop): EGM2008 degree-20 field, DE440 Sun/Moon (Battin), DTM2020 drag, conical SRP, RK4 10 s + Hermite" } else { "analytic (adcs-sim-core): J2-J6, Montenbruck-Gill Sun/Moon, exponential drag, SRP" }},
         "boresight_body": c.dev.boresight, "metrics": metrics,
         // values the engine uses that no case or part states yet (docs/UPGRADE_PLAN.md B2.7): named, not hidden
         "assumptions": {"body_box_m": c.box_m, "cm_offset_m": c.cm_offset_m, "accommodation_normal": c.sigma_n, "accommodation_tangential": c.sigma_t,

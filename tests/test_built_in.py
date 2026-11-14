@@ -141,7 +141,8 @@ class BuiltIn(unittest.TestCase):
             rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
             self.assertEqual(self.beh(nid), beh, nid)
             if beh == "method":
-                self.assertIn("the developer's revision S7.3d", rows[("code", "pseudocode")][1], nid)
+                rev = "S12.8" if nid == "env_gravity_field" else "S7.3d"   # S12.8: the default field is EGM2008 20 x 20 (env_egm2008_20x20)
+                self.assertIn(f"the developer's revision {rev}", rows[("code", "pseudocode")][1], nid)
                 self.assertEqual(rows[("code", "generate")][0], "adcs-pop", nid)
             self.assertEqual(x["sealed_as"], "unconfirmed", nid)
             self.assertTrue(any(w.startswith("the developer's revision S7.3d") and "not yet signed by a person" in w for w in x["why"]), nid)
@@ -206,7 +207,7 @@ class BuiltIn(unittest.TestCase):
             rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
             self.assertEqual(self.beh(nid), "method", nid)
             self.assertEqual(x["body"]["node"]["group_id"], "env", nid)
-            rev = "S11.8c" if nid == "env_srp_force" else "S7.6"      # S11.8c states the shadow's tolerance, the S7.6 text otherwise
+            rev = {"env_srp_force": "S11.8c", "env_force_model": "S12.8"}.get(nid, "S7.6")      # S11.8c states the shadow's tolerance, S12.8 the SILS field's degree (EGM2008 20), the S7.6 text otherwise
             self.assertIn(f"the developer's revision {rev}", rows[("code", "pseudocode")][1], nid)
             self.assertTrue(rows[("code", "transcribes")][0], nid)
             self.assertEqual(rows[("code", "generate")][0], target, nid)

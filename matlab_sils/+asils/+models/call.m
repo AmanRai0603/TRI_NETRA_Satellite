@@ -1639,7 +1639,10 @@ function y = call(name, x)
             [o1] = asils.models.gravity.denorm_factor(x(1), x(2));
             y = [double(o1)];
         case 'gravity::default_field'
-            [o1, o2, o3] = asils.models.gravity.default_field();
+            [o1, o2, o3, o4] = asils.models.gravity.default_field();
+            y = [double(o1); double(o2); reshape(o3, [], 1); reshape(o4, [], 1)];
+        case 'gravity::zonal_default_field'
+            [o1, o2, o3] = asils.models.gravity.zonal_default_field();
             y = [double(o1); double(o2); reshape(o3, [], 1)];
         case 'gravity::zonal_j'
             [o1] = asils.models.gravity.zonal_j(x(1), x(2));

@@ -4,8 +4,8 @@
 //! co-rotating atmosphere, SRP with a conical shadow) and the node context are env's
 //! method env_orbit_fast, generated from the design (`gen::orbitfast`, tools/engine_build.py);
 //! what is left here is the integrator and the context's interpolation (code). The MATLAB
-//! twin runs the POP (degree-6 field with tesserals, DE440, DTM2020); the differences are
-//! parity-ledger lines, not failures.
+//! twin runs the POP (EGM2008 to degree and order 20, tesserals included, DE440, DTM2020; DR-env-006); this fast orbit's
+//! field is zonal J2-J6 only, with no tesserals, by that decision; the differences are parity-ledger lines, not failures.
 use crate::gen::orbitfast as of;
 use crate::la::*;
 use crate::pm::*;

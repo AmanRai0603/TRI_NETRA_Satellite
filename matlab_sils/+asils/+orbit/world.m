@@ -18,13 +18,13 @@ function W = world(W, env)
     if st ~= 0, error('asils:orbit', 'the run''s space weather is refused (status %d)', st); end
 
     % the field and its workspace: degrees 0..nf of the default field, evaluated to the force set's degree and order
-    [W.gm, W.re, cbar] = asils.models.gravity.default_field();
+    [W.gm, W.re, cbar, sbar] = asils.models.gravity.default_field();
     nf = round(sqrt(numel(cbar))) - 1;
     W.g_nws = nf;
     W.g_n = min(fs.grav_degree, nf);
     if fs.has_grav_order, W.g_m = min(fs.grav_order, W.g_n); else, W.g_m = W.g_n; end
     nc = (nf + 1)^2; nv = (nf + 3)^2;
-    [~, ~, ~, W.g_c, W.g_s, W.g_f1, W.g_f2] = asils.models.gravity.sph_setup(nf, cbar, zeros(nc, 1), nf + 1, ...
+    [~, ~, ~, W.g_c, W.g_s, W.g_f1, W.g_f2] = asils.models.gravity.sph_setup(nf, cbar, sbar, nf + 1, ...
         zeros(nc, 1), zeros(nc, 1), zeros(nv, 1), zeros(nv, 1));
     W.g_v = zeros(nv, 1); W.g_w = zeros(nv, 1);
 

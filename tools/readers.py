@@ -14,6 +14,8 @@ Readers (each returns {table name: (type, rows)}: a 1-D table a list of numbers,
   igrf14        IAGA's igrf14coeffs.txt: the IGRF-14 epochs 1900.0 to 2025.0, the 2025-30 secular variation and the 2030.0
                 epoch it defines (2025.0 + 5 x SV), Gauss coefficients [nT] to degree 13
   igrf14_degree1  the degree-1 coefficients of the same table at a stated epoch (args: epoch), the dipole's constants (S12.6a)
+  gfc           an ICGEM .gfc gravity-field file (fully normalised Stokes coefficients, as EGM2008_n20.gfc): GM, the radius, the
+                degree and the normalised C and S to the file's degree, row-major (S12.8)
   finals2000a   the IERS Rapid Service/Prediction Centre's finals2000A.all by the file's own fixed columns: Bulletin A's pole,
                 UT1-UTC and nutation offsets and Bulletin B's where present, over a span of MJD
   leap_second_dat  the IERS Leap_Second.dat: TAI - UTC from each date, and the expiry its header states
@@ -111,6 +113,45 @@ def igrf14_degree1(path, epoch):
         raise SystemExit(f"readers: igrf14_degree1: {epoch} is not an epoch of {path} ({years[0]} to {years[-1]} in 5-year steps)")
     gh = got["IGRF14_GH"][1][years.index(float(epoch))]
     return {"IGRF14_DEGREE1": ("real[1][{n}]", [float(epoch), gh[0], gh[1], gh[2]])}
+
+
+def gfc(path, tide_system="tide_free", norm="fully_normalized"):
+    """An ICGEM .gfc file -> GFC_GM [m^3/s^2], GFC_RE [m], GFC_NMAX, GFC_C and GFC_S, the fully normalised Stokes coefficients of
+    degrees and orders 0 to the file's max_degree, row-major in a (nmax + 1) x (nmax + 1) matrix (C(n, m) at n (nmax + 1) + m;
+    a coefficient the file does not list is 0). The header must say the stated norm and tide system (else refused, so a file
+    in another convention is never read as this one); the Fortran D exponent is read. No number is made here."""
+    lines = pathlib.Path(path).read_text(encoding="ascii").splitlines()
+    end = next((i for i, ln in enumerate(lines) if ln.startswith("end_of_head")), None)
+    if end is None:
+        raise SystemExit(f"readers: gfc: {path}: no end_of_head")
+    hdr = {}
+    for ln in lines[:end]:
+        t = ln.split()
+        if len(t) >= 2 and not ln.startswith("#"):
+            hdr.setdefault(t[0], t[1])
+    for key, want in (("norm", norm), ("tide_system", tide_system), ("product_type", "gravity_field")):
+        if hdr.get(key) != want:
+            raise SystemExit(f"readers: gfc: {path}: header {key} is {hdr.get(key)!r}, not {want!r}")
+    num = lambda x: float(x.replace("D", "E").replace("d", "e"))
+    nmax = int(hdr["max_degree"])
+    c = [[0.0] * (nmax + 1) for _ in range(nmax + 1)]
+    s = [[0.0] * (nmax + 1) for _ in range(nmax + 1)]
+    seen = set()
+    for ln in lines[end + 1:]:
+        t = ln.split()
+        if not t or t[0] != "gfc":
+            continue
+        n, m = int(t[1]), int(t[2])
+        if n > nmax or m > n or (n, m) in seen:
+            raise SystemExit(f"readers: gfc: {path}: row {n} {m} is outside the header's degree {nmax} or repeated")
+        seen.add((n, m))
+        c[n][m], s[n][m] = num(t[3]), num(t[4])
+    missing = [(n, m) for n in range(2, nmax + 1) for m in range(n + 1) if (n, m) not in seen]
+    if missing:
+        raise SystemExit(f"readers: gfc: {path}: no row for degree/order {missing[0]} (and {len(missing) - 1} more)")
+    return {"GFC_GM": ("real[1][{n}]", [num(hdr["earth_gravity_constant"])]), "GFC_RE": ("real[1][{n}]", [num(hdr["radius"])]),
+            "GFC_NMAX": ("real[1][{n}]", [float(nmax)]),
+            "GFC_C": ("real[1][{n}]", [x for r in c for x in r]), "GFC_S": ("real[1][{n}]", [x for r in s for x in r])}
 
 
 def _field(line, a, b):
@@ -502,7 +543,7 @@ def de440_slice(path, span_jd_tdb):
     return {"DE440_SEGMENTS": ("real[1][9][{n}]", rows), **out}
 
 
-READERS = {"igrf13": igrf13, "igrf14": igrf14, "igrf14_degree1": igrf14_degree1, "finals2000a": finals2000a, "sw_all": sw_all, "leap_second_dat": leap_second_dat, "matlab_matrix": matlab_matrix, "xys06": xys06, "text_table": text_table,
+READERS = {"igrf13": igrf13, "igrf14": igrf14, "igrf14_degree1": igrf14_degree1, "finals2000a": finals2000a, "gfc": gfc, "sw_all": sw_all, "leap_second_dat": leap_second_dat, "matlab_matrix": matlab_matrix, "xys06": xys06, "text_table": text_table,
            "solfsmy": solfsmy, "dtcfile": dtcfile, "de440_slice": de440_slice, "matlab_cell": matlab_cell, "fes_bin": fes_bin}
 
 

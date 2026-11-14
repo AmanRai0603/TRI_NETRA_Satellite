@@ -46,13 +46,25 @@ impl Field {
         self.sbar[n * (self.nmax + 1) + m]
     }
 
-    /// Port of `grav.defaultField` (zonal J2..J6, EGM2008 GM and radius), with the
-    /// `.J` vector attached exactly as `op.gravLoad` derives it from `Cbar`: the design's field
-    /// (`gen::gravity::default_field` over env_gravity_default_field).
+    /// The default field: EGM2008 to degree and order 20, the design's (`gen::gravity::default_field` over env_egm2008_20x20,
+    /// DR-env-006, S12.8), with the `.J` vector attached exactly as `op.gravLoad` derives it from `Cbar`. The field is
+    /// tide-free (ICGEM's header): its C20 holds the permanent tide, so it is flown without the solid-Earth tides (the SILS
+    /// force set has them off). The tesserals turn with the Earth-fixed frame of `env_earth_frame_build` (S12.4).
     pub fn default_field() -> Field {
-        let (gm, re, c) = crate::gen::gravity::default_field();
-        let nmax = 6;
-        let mut f = Field { gm, re, nmax, cbar: c.to_vec(), sbar: vec![0.0; 49], name: "zonal J2-J6 (EGM-consistent)".into(), j: Vec::new() };
+        let (gm, re, c, s) = crate::gen::gravity::default_field();
+        let nmax = (crate::gen::egm2008::DATA_EGM2008_NMAX[0]) as usize;
+        let mut f = Field { gm, re, nmax, cbar: c.to_vec(), sbar: s.to_vec(), name: "EGM2008 20x20 (ICGEM, tide-free)".into(), j: Vec::new() };
+        f.expose_j();
+        f
+    }
+
+    /// Port of the Octave POP's `grav.defaultField`: the zonal J2..J6 field (the design's `gen::gravity::zonal_default_field`
+    /// over env_gravity_default_field), the precision orbit's default before S12.8. The engine flies [`Field::default_field`];
+    /// this is the referent of the Octave reference data the port tests compare to, and of the test that its J2..J6 are
+    /// EGM2008's own.
+    pub fn zonal_default_field() -> Field {
+        let (gm, re, c) = crate::gen::gravity::zonal_default_field();
+        let mut f = Field { gm, re, nmax: 6, cbar: c.to_vec(), sbar: vec![0.0; 49], name: "zonal J2-J6 (EGM-consistent)".into(), j: Vec::new() };
         f.expose_j();
         f
     }

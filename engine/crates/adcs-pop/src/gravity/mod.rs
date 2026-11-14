@@ -2,7 +2,7 @@
 //! (`defaultField`, `loadGFC`, `sphericalHarmonic`, `potential`, `j2accel`,
 //! `twoBody`), `01_core/+op/gravLoad.m` and `02_forces/+forces/gravity.m`. The models (the field's normalisation and
 //! zonals, the spherical harmonics, the potential, the zonals, the force's frames) are env's method env_gravity_field
-//! over env's default field (env_gravity_default_field), generated from the design into `gen::gravity`
+//! over env's default field (EGM2008 to degree and order 20, env_egm2008_20x20), generated from the design into `gen::gravity`
 //! (tools/engine_build.py); the ICGEM `.gfc` reader and the workspaces stay code.
 //!
 //! Frames follow the MATLAB: the field is evaluated in ECEF (`r_ecef = C * r_eci`,
