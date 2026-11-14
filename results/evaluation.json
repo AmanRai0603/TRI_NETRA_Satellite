@@ -1444,6 +1444,15 @@
     "why": "computed during a run (generated into adcs-pop): its module's 5 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
+    "id": "env_egm2008_20x20",
+    "group": "env",
+    "label": "EGM2008 gravity field, degree and order 20",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "env_eop",
     "group": "env",
     "label": "Earth-orientation parameters: the IERS series spliced and interpolated",
@@ -1663,7 +1672,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 14 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 15 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_iau2006",
@@ -13401,6 +13410,15 @@
     "why": "computed during a run (generated into adcs-pop): its module's 5 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
+    "id": "env_egm2008_20x20",
+    "group": "env",
+    "label": "EGM2008 gravity field, degree and order 20",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "env_eop",
     "group": "env",
     "label": "Earth-orientation parameters: the IERS series spliced and interpolated",
@@ -13620,7 +13638,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 14 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 15 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_iau2006",
