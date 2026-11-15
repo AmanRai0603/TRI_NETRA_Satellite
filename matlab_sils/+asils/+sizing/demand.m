@@ -15,9 +15,12 @@ function Dm = demand(caseFile, k)
     att = {'X_nadir', 'Y_nadir', 'Z_nadir', 'sun'};
     base = []; sweep = {};
     for i = 0:(asils.models.sizedemand.survey_runs() - 1)
-        [ep, f] = asils.models.sizedemand.survey_sweep(i);
-        [P, sv] = survey_(caseFile, struct('engine__epoch_days', ep, 'engine__f107', f, 'engine__f107a', f));
-        sweep{end+1} = struct('epoch_days', ep, 'f107', f, 'tau_peak', sv.tau_peak.', 'h_secular_orbit', sv.h_secular_orbit.', ...
+        [ep, f, fa, kp, ap] = asils.models.sizedemand.survey_sweep(i);
+        % the season and the activity level of env_activity_table (F10.7, its mean, Kp and Ap); always the precision orbit, whose
+        % density is DTM2020 (S12.9b, P6: the fast orbit's exponential atmosphere takes no F10.7)
+        [P, sv] = survey_(caseFile, struct('engine__orbit', 'pop', 'engine__epoch_days', ep, 'engine__f107', f, 'engine__f107a', fa, ...
+            'engine__kp', kp, 'engine__ap', ap));
+        sweep{end+1} = struct('epoch_days', ep, 'f107', f, 'f107a', fa, 'kp', kp, 'ap', ap, 'tau_peak', sv.tau_peak.', 'h_secular_orbit', sv.h_secular_orbit.', ...
             'eclipse_frac', sv.eclipse_frac); %#ok<AGROW>
         if isempty(base)
             base = struct('P', P, 'sv', sv);

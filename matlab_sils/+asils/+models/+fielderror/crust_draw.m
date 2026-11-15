@@ -21,15 +21,15 @@ function [gc, g] = crust_draw(rms, alt_km, g)
         if ~isreal(h__272), h__272 = NaN; end
         sig = ((rms / h__271) * h__272);
         for m = (0):(((n + 1)) - 1)
-            [t__480, t__481] = asils.pc.stream_normal(g);
-            z = t__480;
-            g = t__481;
+            [t__488, t__489] = asils.pc.stream_normal(g);
+            z = t__488;
+            g = t__489;
             gc((ci) + 1) = (sig * z);
             ci = (ci + 1);
             if (m > 0)
-                [t__482, t__483] = asils.pc.stream_normal(g);
-                z2 = t__482;
-                g = t__483;
+                [t__490, t__491] = asils.pc.stream_normal(g);
+                z2 = t__490;
+                g = t__491;
                 gc((ci) + 1) = (sig * z2);
                 ci = (ci + 1);
             end

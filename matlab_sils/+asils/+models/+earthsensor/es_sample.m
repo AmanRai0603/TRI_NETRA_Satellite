@@ -14,9 +14,9 @@ function [ok, n, u] = es_sample(u, d, nadir_b)
     n = [0; 0; 0];
     if ok
         g = u.g;
-        [t__571, t__572] = asils.pc.stream_normal3(g);
-        e0 = t__571;
-        g = t__572;
+        [t__579, t__580] = asils.pc.stream_normal3(g);
+        e0 = t__579;
+        g = t__580;
         u.g = g;
         h__705 = asils.models.math.dcm(asils.models.math.qmult(u.bias, asils.models.math.fromrotvec((e0 * d.noise))));
         n = asils.models.facets.unit_or_zero([h__705(1, 1)*nadir_b(1) + h__705(1, 2)*nadir_b(2) + h__705(1, 3)*nadir_b(3); h__705(2, 1)*nadir_b(1) + h__705(2, 2)*nadir_b(2) + h__705(2, 3)*nadir_b(3); h__705(3, 1)*nadir_b(1) + h__705(3, 2)*nadir_b(2) + h__705(3, 3)*nadir_b(3)]);

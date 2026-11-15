@@ -1,8 +1,10 @@
 function [f107, f107a, kp] = bundle_activity(level)
 %BUNDLE_ACTIVITY  The drivers of a member: the daily F10.7 and its 81-day mean [sfu] (the bundle takes both the same, as the sizing survey
-%   does) and Kp. Low 70 and high 250 are the long-term extremes of ECSS-E-ST-10-04C Rev.1 as the inventory states them; the
-%   mean is the engine's default flux (env_f107_default, 130). Kp is 2 in all three (the survey's, P6 of the inventory: no
-%   storm; the high activity's Ap is S12's).
+%   does) and Kp. Each member is a level of env's one activity table (activity_level, S12.9b, DR-env-003: ECSS-E-ST-10-04C's
+%   long-term low, moderate and high activity as the developer remembers them, unchecked against the page): its F10.7 and the Kp
+%   of its Ap, so the high member carries the table's Ap (Kp 5) and not Kp 2. The bundle's moderate (mean) member was the
+%   engine's default flux, 130 with Kp 2; it is the table's 140 with Kp 3 now, and the engine's own manual default is not this
+%   table (it is the 1.0.0 default, kept so no present run moves).
 %   level: SolarActivity (passed a choice, as its option's number)
 %   returns f107: real[1] (passed a plain number)
 %   returns f107a: real[1] (passed a plain number)
@@ -11,12 +13,16 @@ function [f107, f107a, kp] = bundle_activity(level)
     f107 = 0;
     f107a = 0;
     kp = 0;
-    f107 = 130;
+    l = 1;
     if (level == 0)
-        f107 = 70;
+        l = 0;
     elseif (level == 2)
-        f107 = 250;
+        l = 2;
     end
-    f107a = f107;
-    kp = 2;
+    ap = 0;
+    [t__376, t__377, t__378, t__379] = asils.models.activity.activity_level(l);
+    f107 = t__376;
+    f107a = t__377;
+    ap = t__378;
+    kp = t__379;
 end

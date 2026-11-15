@@ -18,17 +18,17 @@ function [passes, key, ix, tmp] = sort_asc(key, ix, tmp, m)
     for it = (0):((62) - 1)
         if (w < m)
             if (rem(passes, 2) == 0)
-                [t__400, t__401, t__402, t__403] = asils.models.eop.merge_asc(key, ix, tmp, m, w);
-                z0 = t__400;
-                key = t__401;
-                ix = t__402;
-                tmp = t__403;
+                [t__408, t__409, t__410, t__411] = asils.models.eop.merge_asc(key, ix, tmp, m, w);
+                z0 = t__408;
+                key = t__409;
+                ix = t__410;
+                tmp = t__411;
             else
-                [t__404, t__405, t__406, t__407] = asils.models.eop.merge_asc(key, tmp, ix, m, w);
-                z1 = t__404;
-                key = t__405;
-                tmp = t__406;
-                ix = t__407;
+                [t__412, t__413, t__414, t__415] = asils.models.eop.merge_asc(key, tmp, ix, m, w);
+                z1 = t__412;
+                key = t__413;
+                tmp = t__414;
+                ix = t__415;
             end
             passes = (passes + 1);
             w = (2 * w);

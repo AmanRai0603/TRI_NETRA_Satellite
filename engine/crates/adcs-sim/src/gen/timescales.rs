@@ -151,9 +151,9 @@ pub fn tai_minus_utc(jd_utc: f64) -> (f64, i64) {
     let mut status: i64 = 0;
     n = 10.0;
     {
-        let __end13: i64 = 28;
+        let __end14: i64 = 28;
         let mut i: i64 = 0;
-        while i < __end13 {
+        while i < __end14 {
             if (jd_utc >= crate::gen::timescales::cal2jd(crate::gen::leapsec::DATA_LEAP_SECONDS[(i) as usize][0], crate::gen::leapsec::DATA_LEAP_SECONDS[(i) as usize][1], 1.0, 0.0, 0.0, 0.0)) {
                 n = crate::gen::leapsec::DATA_LEAP_SECONDS[(i) as usize][2];
             }
@@ -217,9 +217,9 @@ pub fn tt2tai(jd_tt: f64) -> f64 {
 pub fn tt2utc(jd_tt: f64) -> (f64, i64) {
     let mut j: f64 = 0.0;
     let mut status: i64 = 0;
-    let __t14 = crate::gen::timescales::tai2utc(crate::gen::timescales::tt2tai(jd_tt));
-    j = __t14.0;
-    status = __t14.1;
+    let __t15 = crate::gen::timescales::tai2utc(crate::gen::timescales::tt2tai(jd_tt));
+    j = __t15.0;
+    status = __t15.1;
     (j, status)
 }
 

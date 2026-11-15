@@ -16,8 +16,8 @@ function [st_bs, st_noise_cross, st_noise_roll, st_latency] = fsw_star_tracker(n
     st_noise_roll = 0;
     st_latency = 0;
     st_bs = zeros(2, 3);
-    t__521 = ((0):((2) - 1)).';
-    for h = t__521(logical((t__521 < nh))).'
+    t__529 = ((0):((2) - 1)).';
+    for h = t__529(logical((t__529 < nh))).'
         k = ((0):((3) - 1)).';
         st_bs((h) + 1, (k) + 1) = ((bs((h) + 1, (k) + 1)).').';
     end

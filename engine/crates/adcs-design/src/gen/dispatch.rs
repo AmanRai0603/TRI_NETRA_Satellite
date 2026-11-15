@@ -1033,6 +1033,9 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::sizedemand::survey_sweep(x[0] as i64);
             out.push(r.0);
             out.push(r.1);
+            out.push(r.2);
+            out.push(r.3);
+            out.push(r.4);
         }
         "sizedemand::survey_setup" => {
             if x.len() != 0 { return None; }
@@ -1470,6 +1473,14 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             if x.len() != 2 { return None; }
             let r = crate::sizesensors::gyro_load(x[0], x[1]);
             out.push(r);
+        }
+        "activity::activity_level" => {
+            if x.len() != 1 { return None; }
+            let r = crate::activity::activity_level(x[0] as i64);
+            out.push(r.0);
+            out.push(r.1);
+            out.push(r.2);
+            out.push(r.3);
         }
         "fswchoice::fsw_default_detumble" => {
             if x.len() != 4 { return None; }

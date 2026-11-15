@@ -42,22 +42,22 @@ function [q_body, ok, spots, identified, used, cr, cm, img, work, ia, ib, pi, pj
     tx = zeros(1, 1);
     ty = zeros(1, 1);
     tk = zeros(1, 1);
-    [t__664, t__665, t__666, t__667, t__668, t__669, t__670, t__671] = asils.models.strender.st_render(r_eh, cr, cm, nc, cam, img, noisy, g, tx, ty, tk, vb);
-    drawn = t__664;
-    cr = t__665;
-    cm = t__666;
-    img = t__667;
-    g = t__668;
-    tx = t__669;
-    ty = t__670;
-    tk = t__671;
-    [t__672, t__673, t__674, t__675, t__676, t__677] = asils.models.stcentroid.st_centroid(img, cam, work, ia, ib);
-    sp = t__672;
-    ns = t__673;
-    img = t__674;
-    work = t__675;
-    ia = t__676;
-    ib = t__677;
+    [t__672, t__673, t__674, t__675, t__676, t__677, t__678, t__679] = asils.models.strender.st_render(r_eh, cr, cm, nc, cam, img, noisy, g, tx, ty, tk, vb);
+    drawn = t__672;
+    cr = t__673;
+    cm = t__674;
+    img = t__675;
+    g = t__676;
+    tx = t__677;
+    ty = t__678;
+    tk = t__679;
+    [t__680, t__681, t__682, t__683, t__684, t__685] = asils.models.stcentroid.st_centroid(img, cam, work, ia, ib);
+    sp = t__680;
+    ns = t__681;
+    img = t__682;
+    work = t__683;
+    ia = t__684;
+    ib = t__685;
     spots = ns;
     if (ns >= 3)
         b = zeros(32, 3);
@@ -71,16 +71,16 @@ function [q_body, ok, spots, identified, used, cr, cm, img, work, ia, ib, pi, pj
             if ~isreal(h__775), h__775 = NaN; end
             mag((k) + 1) = (6 - (2.5 * h__775));
         end
-        [t__678, t__679, t__680, t__681, t__682, t__683, t__684] = asils.models.stidentify.st_identify(b, mag, ns, pi, pj, pa, cr, cm, nc, cam.id_tol, cam.mag_tol);
-        id = t__678;
-        okid = t__679;
-        pi = t__680;
-        pj = t__681;
-        pa = t__682;
-        cr = t__683;
-        cm = t__684;
-        t__685 = ((0):((ns) - 1)).';
-        for k2 = t__685(logical((id((t__685) + 1) >= 0))).'
+        [t__686, t__687, t__688, t__689, t__690, t__691, t__692] = asils.models.stidentify.st_identify(b, mag, ns, pi, pj, pa, cr, cm, nc, cam.id_tol, cam.mag_tol);
+        id = t__686;
+        okid = t__687;
+        pi = t__688;
+        pj = t__689;
+        pa = t__690;
+        cr = t__691;
+        cm = t__692;
+        t__693 = ((0):((ns) - 1)).';
+        for k2 = t__693(logical((id((t__693) + 1) >= 0))).'
             identified = (identified + 1);
         end
         if okid
@@ -90,17 +90,17 @@ function [q_body, ok, spots, identified, used, cr, cm, img, work, ia, ib, pi, pj
             if ~isempty(p)
                 ig((p) + 1) = (-(1));
             end
-            t__686 = ((0):((ns) - 1)).';
-            for p2 = t__686(logical((id((t__686) + 1) >= 0))).'
+            t__694 = ((0):((ns) - 1)).';
+            for p2 = t__694(logical((id((t__694) + 1) >= 0))).'
                 rs((p2) + 1, :) = (cr((id((p2) + 1)) + 1, :)).'.';
                 ig((p2) + 1) = id((p2) + 1);
             end
-            [t__687, t__688, t__689] = asils.models.stattitude.st_attitude(b, rs, ns, ig, cam.fit_tol);
-            q_eh = t__687;
-            oka = t__688;
-            ig = t__689;
-            t__690 = ((0):((ns) - 1)).';
-            for p3 = t__690(logical((ig((t__690) + 1) >= 0))).'
+            [t__695, t__696, t__697] = asils.models.stattitude.st_attitude(b, rs, ns, ig, cam.fit_tol);
+            q_eh = t__695;
+            oka = t__696;
+            ig = t__697;
+            t__698 = ((0):((ns) - 1)).';
+            for p3 = t__698(logical((ig((t__698) + 1) >= 0))).'
                 used = (used + 1);
             end
             if oka

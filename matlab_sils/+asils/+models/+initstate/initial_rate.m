@@ -18,9 +18,9 @@ function [w0, g] = initial_rate(kind, q0, r, v, value, mag, has_g, q_g, w_g, ext
     w0 = zeros(3, 1);
     w0 = value;
     if (kind == 1)
-        [t__364, t__365] = asils.pc.stream_normal3(g);
-        n = t__364;
-        g = t__365;
+        [t__368, t__369] = asils.pc.stream_normal3(g);
+        n = t__368;
+        g = t__369;
         w0 = (asils.models.facets.unit_or_zero(n) * mag);
     elseif (kind == 2)
         h__151 = asils.models.math.dcm(q0);
@@ -32,9 +32,9 @@ function [w0, g] = initial_rate(kind, q0, r, v, value, mag, has_g, q_g, w_g, ext
             h__153 = asils.models.math.dcm(asils.models.math.qmult(asils.models.math.qconj(q_g), q0));
             w = [h__153(1, 1)*w_g(1) + h__153(1, 2)*w_g(2) + h__153(1, 3)*w_g(3); h__153(2, 1)*w_g(1) + h__153(2, 2)*w_g(2) + h__153(2, 3)*w_g(3); h__153(3, 1)*w_g(1) + h__153(3, 2)*w_g(2) + h__153(3, 3)*w_g(3)];
         end
-        [t__366, t__367] = asils.pc.stream_normal3(g);
-        n = t__366;
-        g = t__367;
+        [t__370, t__371] = asils.pc.stream_normal3(g);
+        n = t__370;
+        g = t__371;
         w0 = (w + (asils.models.facets.unit_or_zero(n) * extra));
     end
 end

@@ -22,6 +22,7 @@ name = "adcs-design"
 version = "1.0.0"
 dependencies = [
  "adcs-fsw",
+ "adcs-pop",
  "adcs-sim",
  "adcs-sim-core",
  "serde_json",

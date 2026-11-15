@@ -8,9 +8,9 @@ function [u, disp] = sun_new(d, disp, noise)
     u = asils.models.finesun.SunUnit_zero();
     u = asils.models.finesun.SunUnit_zero();
     for j = (0):((d.n) - 1)
-        [t__573, t__574] = asils.pc.stream_normal3(disp);
-        e = t__573;
-        disp = t__574;
+        [t__581, t__582] = asils.pc.stream_normal3(disp);
+        e = t__581;
+        disp = t__582;
         u.bias((j) + 1, :) = (e * d.bias_sigma).';
     end
     u.g = noise;

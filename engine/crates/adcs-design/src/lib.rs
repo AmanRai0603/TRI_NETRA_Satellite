@@ -138,7 +138,8 @@ struct Survey { tau_peak: [f64; 4], tau_axis_peak: [[f64; 4]; 3], h_cyclic: [f64
 
 /// One survey: the orbit flown by the engine (Truth), at each sample the environment, the four attitudes' reference by
 /// the flight software's guidance and the disturbance torques by the engine's models; the design reduces them.
-fn survey(root: &Path, case_file: &Path, sets: &[(String, String)]) -> Result<(Config, Survey), Error> {
+/// The configuration of one survey: the scenario the design's survey_setup states, the case, and the survey's settings.
+pub fn survey_config(root: &Path, case_file: &Path, sets: &[(String, String)]) -> Result<Config, Error> {
     let (duration, dt, record_dt) = gd::survey_setup();
     let s = json!({"schema": "adcs-scenario/1", "id": "sizing_survey", "product": "TRN-P-3U-AIS", "label": "sizing survey",
         "time": {"duration_s": duration, "dt_s": dt, "record_dt_s": record_dt}, "initial": {"attitude": {"kind": "nadir"}, "rate": {"kind": "lvlh"}},
@@ -148,7 +149,12 @@ fn survey(root: &Path, case_file: &Path, sets: &[(String, String)]) -> Result<(C
     std::fs::write(&tmp, s.to_string()).map_err(|e| Error::io(&tmp, e))?;
     let c = Config::build(root, &tmp.display().to_string(), case_file, 1, sets);
     let _ = std::fs::remove_file(&tmp);
-    let c = c?;
+    c
+}
+
+fn survey(root: &Path, case_file: &Path, sets: &[(String, String)]) -> Result<(Config, Survey), Error> {
+    let (_, dt, _) = gd::survey_setup();
+    let c = survey_config(root, case_file, sets)?;
     let (mut orb, _) = Truth::new(&c)?;
     let gh = field::gh(time::decyear(c.jd0));
     let facets = Facets::boxed(&c.box_m, &c.cm_offset_m, c.sigma_n, c.sigma_t, c.vb_ratio, c.refl, c.spec_frac);
@@ -191,16 +197,25 @@ fn eclipse_fraction(nu: &[f64]) -> Result<f64, Error> {
     Ok(eclipse_fraction(a, nu.len() as i64))
 }
 
+/// The settings of one survey of the design's sweep (survey_sweep: the season and the activity level of env_activity_table): the
+/// epoch shifted to the season, the F10.7 and its mean, Kp and Ap of the level; and the precision orbit, whose density is DTM2020,
+/// always (P6, S12.9b): the fast orbit's exponential atmosphere takes no F10.7, so a survey on it was inert in the activity.
+pub fn survey_sets(epoch_days: f64, f107: f64, f107a: f64, kp: f64, ap: f64) -> Vec<(String, String)> {
+    [("engine.orbit", "pop".to_string()), ("engine.epoch_days", format!("{epoch_days}")), ("engine.f107", format!("{f107}")),
+     ("engine.f107a", format!("{f107a}")), ("engine.kp", format!("{kp}")), ("engine.ap", format!("{ap}"))]
+        .into_iter().map(|(k, v)| (k.to_string(), v)).collect()
+}
+
 /// What the case asks of an actuator: every survey of the design's sweep flown, the worst of them, and the case's lines
 /// with the design's defaults where it is blank (design/sizedemand.pc).
 pub fn demand(root: &Path, case_file: &Path, k: &Knobs) -> Result<Demand, Error> {
     let mut base: Option<(Config, Survey)> = None;
     let mut sweep = vec![];
     for i in 0..gd::survey_runs() {
-        let (ep, f) = gd::survey_sweep(i);
-        let sets = [("engine.epoch_days".to_string(), format!("{ep}")), ("engine.f107".to_string(), format!("{f}")), ("engine.f107a".to_string(), format!("{f}"))];
+        let (ep, f, fa, kp, ap) = gd::survey_sweep(i);
+        let sets = survey_sets(ep, f, fa, kp, ap);
         let (c, sv) = survey(root, case_file, &sets)?;
-        sweep.push(json!({"epoch_days": ep, "f107": f, "tau_peak": sv.tau_peak, "h_secular_orbit": sv.h_secular_orbit, "eclipse_frac": sv.eclipse_frac}));
+        sweep.push(json!({"epoch_days": ep, "f107": f, "f107a": fa, "kp": kp, "ap": ap, "tau_peak": sv.tau_peak, "h_secular_orbit": sv.h_secular_orbit, "eclipse_frac": sv.eclipse_frac}));
         base = Some(match base {
             None => (c, sv),
             Some((c0, w)) => {

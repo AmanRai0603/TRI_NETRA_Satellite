@@ -35,9 +35,9 @@ function [st, sw] = dated_sw(utc)
                 ap3((i) + 1) = D__SW_DAILY((k) + 1, ((12 + i)) + 1);
             end
             hour = ((utc(4) + (utc(5) / 60)) + (utc(6) / 3600));
-            [t__513, t__514] = asils.models.swindex.dated_window_sw(hour, kp3, ap3, D__SW_DAILY((k) + 1, 21), D__SW_DAILY(((k - 1)) + 1, 25), D__SW_DAILY((k) + 1, 25), D__SW_DAILY((k) + 1, 26));
-            st = t__513;
-            sw = t__514;
+            [t__521, t__522] = asils.models.swindex.dated_window_sw(hour, kp3, ap3, D__SW_DAILY((k) + 1, 21), D__SW_DAILY(((k - 1)) + 1, 25), D__SW_DAILY((k) + 1, 25), D__SW_DAILY((k) + 1, 26));
+            st = t__521;
+            sw = t__522;
         end
     end
 end

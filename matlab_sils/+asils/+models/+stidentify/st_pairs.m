@@ -41,23 +41,23 @@ function [np, cr, pi, pj, pa, ti, tj, ta] = st_pairs(cr, nc, fov, pi, pj, pa, ti
     for it = (0):((62) - 1)
         if (w < np)
             if (rem(passes, 2) == 0)
-                [t__639, t__640, t__641, t__642, t__643, t__644, t__645] = asils.models.stidentify.st_merge_pairs(ti, tj, ta, pi, pj, pa, np, w);
-                z0 = t__639;
-                ti = t__640;
-                tj = t__641;
-                ta = t__642;
-                pi = t__643;
-                pj = t__644;
-                pa = t__645;
+                [t__647, t__648, t__649, t__650, t__651, t__652, t__653] = asils.models.stidentify.st_merge_pairs(ti, tj, ta, pi, pj, pa, np, w);
+                z0 = t__647;
+                ti = t__648;
+                tj = t__649;
+                ta = t__650;
+                pi = t__651;
+                pj = t__652;
+                pa = t__653;
             else
-                [t__646, t__647, t__648, t__649, t__650, t__651, t__652] = asils.models.stidentify.st_merge_pairs(pi, pj, pa, ti, tj, ta, np, w);
-                z1 = t__646;
-                pi = t__647;
-                pj = t__648;
-                pa = t__649;
-                ti = t__650;
-                tj = t__651;
-                ta = t__652;
+                [t__654, t__655, t__656, t__657, t__658, t__659, t__660] = asils.models.stidentify.st_merge_pairs(pi, pj, pa, ti, tj, ta, np, w);
+                z1 = t__654;
+                pi = t__655;
+                pj = t__656;
+                pa = t__657;
+                ti = t__658;
+                tj = t__659;
+                ta = t__660;
             end
             passes = (passes + 1);
             w = (2 * w);

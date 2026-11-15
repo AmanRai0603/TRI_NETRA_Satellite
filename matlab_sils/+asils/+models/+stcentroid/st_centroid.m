@@ -21,16 +21,16 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
     if ~isempty(l)
         work((l) + 1) = reshape(img((l) + 1), [], 1);
     end
-    [t__630, t__631] = asils.models.stcentroid.st_median(work, np);
-    bg = t__630;
-    work = t__631;
+    [t__638, t__639] = asils.models.stcentroid.st_median(work, np);
+    bg = t__638;
+    work = t__639;
     l2 = ((0):((np) - 1)).';
     if ~isempty(l2)
         work((l2) + 1) = asils.pc.vfabs_((reshape(img((l2) + 1), [], 1) - bg));
     end
-    [t__632, t__633] = asils.models.stcentroid.st_median(work, np);
-    mad = t__632;
-    work = t__633;
+    [t__640, t__641] = asils.models.stcentroid.st_median(work, np);
+    mad = t__640;
+    work = t__641;
     sg = (1.4826 * mad);
     thr = (bg + (cam.k_sigma * sg));
     m = 0;
@@ -40,11 +40,11 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
             m = (m + 1);
         end
     end
-    [t__634, t__635, t__636, t__637] = asils.models.stcentroid.st_sort_desc(img, ia, ib, m);
-    passes = t__634;
-    img = t__635;
-    ia = t__636;
-    ib = t__637;
+    [t__642, t__643, t__644, t__645] = asils.models.stcentroid.st_sort_desc(img, ia, ib, m);
+    passes = t__642;
+    img = t__643;
+    ia = t__644;
+    ib = t__645;
     h__739 = cam.max_spots;
     h__740 = 32;
     if h__740 < h__739, h__739 = h__740; end

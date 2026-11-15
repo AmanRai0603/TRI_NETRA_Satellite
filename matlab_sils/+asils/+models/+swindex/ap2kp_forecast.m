@@ -18,7 +18,7 @@ function [kp] = ap2kp_forecast(ap)
     xi = h__522;
     lo = 0;
     hi = n;
-    n__512 = 16; k__511 = 0;
+    n__520 = 16; k__519 = 0;
     while true
         mid = fix(((lo + hi)) / (2));
         if (D__KP_AP_AP((mid) + 1) <= xi)
@@ -26,9 +26,9 @@ function [kp] = ap2kp_forecast(ap)
         else
             hi = mid;
         end
-        k__511 = k__511 + 1;
+        k__519 = k__519 + 1;
         if (lo >= hi), break; end
-        if k__511 >= n__512
+        if k__519 >= n__520
             break;
         end
     end

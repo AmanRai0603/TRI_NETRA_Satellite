@@ -24,8 +24,8 @@ function [v, spin_z, idx, w, tmp] = kpi_spin_error_stat(spin_z, idx, ni, spin_dp
             k = (k + 1);
         end
     end
-    [t__542, t__543, t__544] = asils.models.kpistats.kpi_stat_of(w, k, st, tmp);
-    v = t__542;
-    w = t__543;
-    tmp = t__544;
+    [t__550, t__551, t__552] = asils.models.kpistats.kpi_stat_of(w, k, st, tmp);
+    v = t__550;
+    w = t__551;
+    tmp = t__552;
 end

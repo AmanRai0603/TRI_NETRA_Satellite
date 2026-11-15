@@ -17,9 +17,9 @@ function [v, x, y] = interp1_linear(x, y, xi, has_out, out)
     elseif (has_out && ((xi < x(1)) || (xi > x(((n - 1)) + 1))))
         v = out;
     else
-        [t__394, t__395] = asils.models.eop.count_at_or_below(x, n, xi);
-        cnt = t__394;
-        x = t__395;
+        [t__402, t__403] = asils.models.eop.count_at_or_below(x, n, xi);
+        cnt = t__402;
+        x = t__403;
         h__235 = cnt;
         h__236 = 1;
         if h__236 > h__235, h__235 = h__236; end

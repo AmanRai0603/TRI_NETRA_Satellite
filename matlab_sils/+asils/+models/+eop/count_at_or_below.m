@@ -10,7 +10,7 @@ function [c, x] = count_at_or_below(x, n, xi)
     c = 0;
     lo = 0;
     hi = n;
-    n__393 = 64; k__392 = 0;
+    n__401 = 64; k__400 = 0;
     while true
         if (lo < hi)
             mid = (lo + fix(((hi - lo)) / (2)));
@@ -20,9 +20,9 @@ function [c, x] = count_at_or_below(x, n, xi)
                 hi = mid;
             end
         end
-        k__392 = k__392 + 1;
+        k__400 = k__400 + 1;
         if (~(lo < hi)), break; end
-        if k__392 >= n__393
+        if k__400 >= n__401
             break;
         end
     end

@@ -15,5 +15,6 @@ pub mod sizemtq;
 pub mod sizercs;
 pub mod sizerotor;
 pub mod sizesensors;
+pub mod activity;
 pub mod fswchoice;
 pub mod math;

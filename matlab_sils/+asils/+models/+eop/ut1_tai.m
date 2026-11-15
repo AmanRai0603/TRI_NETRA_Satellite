@@ -11,10 +11,10 @@ function [n, mjd, dut1, ls_mjd, ls_dat, out] = ut1_tai(mjd, dut1, ls_mjd, ls_dat
     n = 0;
     n = numel(mjd);
     for i = (0):((n) - 1)
-        [t__397, t__398, t__399] = asils.models.eop.leap_at(ls_mjd, ls_dat, mjd((i) + 1));
-        d = t__397;
-        ls_mjd = t__398;
-        ls_dat = t__399;
+        [t__405, t__406, t__407] = asils.models.eop.leap_at(ls_mjd, ls_dat, mjd((i) + 1));
+        d = t__405;
+        ls_mjd = t__406;
+        ls_dat = t__407;
         out((i) + 1) = (dut1((i) + 1) - d);
     end
 end

@@ -19,8 +19,8 @@ function [q, ok, id] = st_attitude(b, rs, n, id, tol)
         if (~done)
             k = zeros(32, 1);
             nk = 0;
-            t__617 = ((0):((n) - 1)).';
-            for p = t__617(logical((id((t__617) + 1) >= 0))).'
+            t__625 = ((0):((n) - 1)).';
+            for p = t__625(logical((id((t__625) + 1) >= 0))).'
                 k((nk) + 1) = p;
                 nk = (nk + 1);
             end

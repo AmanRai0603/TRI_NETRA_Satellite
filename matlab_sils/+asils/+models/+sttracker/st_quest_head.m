@@ -30,8 +30,8 @@ function [q, ok, cr, cm, g] = st_quest_head(rold, dq, bs, fov, noise_cross, smea
         smag((i) + 1) = 1000000000;
     end
     ns = 0;
-    t__720 = ((0):((4000) - 1)).';
-    for s = t__720(logical((~((bs_eci(1) .* cr((t__720) + 1, 1) + bs_eci(2) .* cr((t__720) + 1, 2) + bs_eci(3) .* cr((t__720) + 1, 3)) <= cf)))).'
+    t__728 = ((0):((4000) - 1)).';
+    for s = t__728(logical((~((bs_eci(1) .* cr((t__728) + 1, 1) + bs_eci(2) .* cr((t__728) + 1, 2) + bs_eci(3) .* cr((t__728) + 1, 3)) <= cf)))).'
         if (ns < 12)
             sel((ns) + 1) = s;
             smag((ns) + 1) = cm((s) + 1);
@@ -62,9 +62,9 @@ function [q, ok, cr, cm, g] = st_quest_head(rold, dq, bs, fov, noise_cross, smea
             r = (cr((sel((i) + 1)) + 1, :)).';
             h__786 = asils.models.starcat.st_aberrate(r, vb);
             v = [rm(1, 1)*h__786(1) + rm(1, 2)*h__786(2) + rm(1, 3)*h__786(3); rm(2, 1)*h__786(1) + rm(2, 2)*h__786(2) + rm(2, 3)*h__786(3); rm(3, 1)*h__786(1) + rm(3, 2)*h__786(2) + rm(3, 3)*h__786(3)];
-            [t__721, t__722] = asils.pc.stream_normal3(g);
-            n0 = t__721;
-            g = t__722;
+            [t__729, t__730] = asils.pc.stream_normal3(g);
+            n0 = t__729;
+            g = t__730;
             e0 = (n0 * sc);
             e = (e0 - (v * (v(1)*e0(1) + v(2)*e0(2) + v(3)*e0(3))));
             bm((i) + 1, :) = asils.models.facets.unit_or_zero((v + e)).';

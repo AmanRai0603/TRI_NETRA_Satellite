@@ -19,8 +19,8 @@ function [v, ch, idx, w, tmp] = kpi_channel_stat(ch, idx, ni, st, w, tmp)
             m = (m + 1);
         end
     end
-    [t__557, t__558, t__559] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
-    v = t__557;
-    w = t__558;
-    tmp = t__559;
+    [t__565, t__566, t__567] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
+    v = t__565;
+    w = t__566;
+    tmp = t__567;
 end

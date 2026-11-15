@@ -24,9 +24,9 @@ function [ok, s, u] = css_sample(u, d, s_b, nu, nadir_b, earth_ang)
     for j = (0):((d.n) - 1)
         cs = (d.normals((j) + 1, 1)*s_b(1) + d.normals((j) + 1, 2)*s_b(2) + d.normals((j) + 1, 3)*s_b(3));
         ce = (d.normals((j) + 1, 1)*nadir_b(1) + d.normals((j) + 1, 2)*nadir_b(2) + d.normals((j) + 1, 3)*nadir_b(3));
-        [t__567, t__568] = asils.pc.stream_normal(g);
-        z = t__567;
-        g = t__568;
+        [t__575, t__576] = asils.pc.stream_normal(g);
+        z = t__575;
+        g = t__576;
         if (cs > 0)
             h__701 = cs;
         else

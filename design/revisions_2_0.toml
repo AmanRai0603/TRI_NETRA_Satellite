@@ -5063,3 +5063,47 @@ source = "DR-env-004 (docs/S12_INVENTORY.md P1, P3, T6/E9; owner questions 8 and
 generate = ["adcs-pop"]
 uses = ["env/kpap.pc", "env/densitymodel.pc", "env/swall.pc", "env/jb2008.pc", "env/jbset.pc"]
 why = "the dated and JB2008 sources reach the loop's density with their rules and refusals in the design, generated into adcs-pop and the twin (P1, P3, T6/E9)"
+
+[[revision]]
+id = "S12.9b"
+at = "2026-11-15T14:00:00Z"
+by = "the developer"
+about = "P6 and S11's survey finding of docs/S12_INVENTORY.md (S12.9; decision DR-env-003, owner question 2, the developer's proposal, unsigned): the sizing survey swept F10.7 65 and 250 with Kp 2, the density bundle 70, 130 and 250 with Kp 2, the engine's default is 130 with Kp 2, and the survey's activity was inert on the fast orbit (its exponential density ignores F10.7). One stated activity table, env_activity_table (a method of env, activity.pc), gives the three long-term levels, low, moderate and high, each the daily F10.7, its 81-day mean and the Ap with the Kp of that Ap; the bundle (m3_3) and the survey (survey_sweep) take their levels from it, so the high entries carry the table's Ap and not Kp 2, and the survey always flies the precision orbit, whose density is DTM2020. THE TABLE'S VALUES (70 / 140 / 250 sfu, Ap 0 / 15 / 45) ARE THE DEVELOPER'S RECOLLECTION OF ECSS-E-ST-10-04C Rev.1, NOT CHECKED AGAINST THE PAGE (the standard was not reachable) and the table's number is not recalled: the owner checks and names it. The engine's manual default (130, Kp 2, Ap 7) stays, so no present run moves. Unsigned: the developer's transcription"
+
+[[revision.node]]
+id = "env_activity_table"
+group = "env"
+parent = "m3"
+label = "Solar and geomagnetic activity levels (the one table)"
+behaviour = "method"
+question = "What are the long-term low, moderate and high levels of solar and geomagnetic activity (daily F10.7 and its 81-day mean, daily Ap, and the Kp of that Ap) that the density bundle, the sizing survey and the scenarios take (ECSS-E-ST-10-04C)?"
+why = "one activity table instead of three that disagreed (DR-env-003, owner question 2): its values the developer's recollection of ECSS-E-ST-10-04C, unchecked against the page, for the owner to check and to name the table"
+
+[[revision.method]]
+node = "env_activity_table"
+pseudocode = "design/revisions/S12.9b/activity.pc"
+path = "env/activity.pc"
+transcribes = "no code: the table is new (the survey's 65 and 250 with Kp 2 in S7.15's sizedemand.pc, the bundle's 70, 130 and 250 with Kp 2 in S11.11's atmosbundle.pc and the engine's 130 / Kp 2 default were the three tables it replaces)"
+source = "ECSS-E-ST-10-04C Rev.1 (15 June 2020), Space environment, the long-term solar and geomagnetic activity levels for the thermosphere: F10.7 70, 140 and 250 sfu, Ap 0, 15 and 45, from the developer's memory, NOT checked against the page (the standard's host answered 403 through the environment's proxy); the table's number is not recalled. The Kp of an Ap is the nearest node of the standard Kp-ap table (env_kp_ap_table)"
+generate = ["adcs-sim", "adcs-design"]
+why = "the one activity table of DR-env-003, generated where the bundle and the survey are, and into the twin"
+
+[[revision.method]]
+node = "m3_3"
+pseudocode = "design/revisions/S12.9b/atmosbundle.pc"
+path = "env/atmosbundle.pc"
+transcribes = "design/revisions/S11.11/atmosbundle.pc as S11.11 left it, with the three members the levels of env_activity_table (F10.7 70, 140, 250 and the Kp of the table's Ap: 0, 3, 5) in place of 70, 130 and 250 with Kp 2"
+source = "DR-env-003 (docs/S12_INVENTORY.md P6, owner question 2); env_activity_table's source (ECSS-E-ST-10-04C Rev.1, unchecked); Bruinsma and Boniface (2021), the operational DTM2020"
+generate = ["adcs-sim"]
+uses = ["env/dtm2020.pc", "env/activity.pc"]
+why = "the high member of the density row carries the standard's Ap, not Kp 2, and the three members are one table's levels (P6)"
+
+[[revision.method]]
+nodes = ["l3_budget_row_01", "gw_2"]
+pseudocode = "design/revisions/S12.9b/sizedemand.pc"
+path = "design/sizedemand.pc"
+transcribes = "design/revisions/S11.8/sizedemand.pc as S11.8 left it, with survey_sweep returning the low and the high level of env_activity_table (F10.7, its mean, Kp and Ap) in place of F10.7 65 and 250"
+source = "DR-env-003 (docs/S12_INVENTORY.md P6 and S11's survey finding, owner question 2); env_activity_table's source (ECSS-E-ST-10-04C Rev.1, unchecked); docs/S11_INVENTORY.md section 5"
+generate = ["adcs-design"]
+uses = ["env/activity.pc"]
+why = "the survey's high entry carries the table's Ap and its low and high levels are the standard's, one table with the bundle (P6)"

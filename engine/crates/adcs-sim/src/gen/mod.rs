@@ -7,6 +7,7 @@ pub mod powersys;
 pub mod sizebudget;
 pub mod cmoffset;
 pub mod truthplant;
+pub mod activity;
 pub mod atmosbundle;
 pub mod caltime;
 pub mod caseorbit;

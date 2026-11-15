@@ -54,10 +54,10 @@ function [st, k, a, v_rel, cb, po] = drag_force(model, pm, r, v, atm, has_omega,
         cb = asils.models.drag.drag_cannonball(r, v, atm.rho, asils.models.drag.drag_cd(has_cfg_cd, cfg_cd, has_sc_cd, sc_cd), aref, mass, [0; 0; 0], om);
         a = cb.a;
     else
-        [t__388, t__389, t__390] = asils.models.drag.panel_force(r, v, atm, asils.models.drag.drag_facets(f, aref), pm, g, mass, aref, r_bi, [0; 0; 0], om, has_sun, sun);
-        st = t__388;
-        k = t__389;
-        po = t__390;
+        [t__396, t__397, t__398] = asils.models.drag.panel_force(r, v, atm, asils.models.drag.drag_facets(f, aref), pm, g, mass, aref, r_bi, [0; 0; 0], om, has_sun, sun);
+        st = t__396;
+        k = t__397;
+        po = t__398;
         a = po.a;
     end
 end

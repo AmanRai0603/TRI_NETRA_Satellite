@@ -105,13 +105,13 @@ function [st, k, o] = panel_force(r, v, atm, f, model, g, mass, aref, r_bi, wind
                         cp = 0;
                         ct = 0;
                         if (model == 3)
-                            [t__384, t__385] = asils.models.gsi.cll(s, delta, g.sig_n, g.sig_t, g.tw, atm.t);
-                            cp = t__384;
-                            ct = t__385;
+                            [t__392, t__393] = asils.models.gsi.cll(s, delta, g.sig_n, g.sig_t, g.tw, atm.t);
+                            cp = t__392;
+                            ct = t__393;
                         else
-                            [t__386, t__387] = asils.models.gsi.sentman(s, delta, a_t, g.tw, atm.t);
-                            cp = t__386;
-                            ct = t__387;
+                            [t__394, t__395] = asils.models.gsi.sentman(s, delta, a_t, g.tw, atm.t);
+                            cp = t__394;
+                            ct = t__395;
                         end
                         h__186 = (vm)^(2);
                         if ~isreal(h__186), h__186 = NaN; end

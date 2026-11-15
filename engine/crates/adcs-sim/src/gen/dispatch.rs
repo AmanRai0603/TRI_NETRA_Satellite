@@ -123,6 +123,14 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             for v in r.0.iter() { let v = *v; for v in v.iter() { let v = *v; out.push(v); } }
             out.push(if r.1 { 1.0 } else { 0.0 });
         }
+        "activity::activity_level" => {
+            if x.len() != 1 { return None; }
+            let r = crate::activity::activity_level(x[0] as i64);
+            out.push(r.0);
+            out.push(r.1);
+            out.push(r.2);
+            out.push(r.3);
+        }
         "atmosbundle::bundle_activity" => {
             if x.len() != 1 { return None; }
             let r = crate::atmosbundle::bundle_activity(x[0] as i64);

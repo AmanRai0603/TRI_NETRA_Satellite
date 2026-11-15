@@ -9,8 +9,8 @@ function [gh] = igrf_gh(dy)
     D__IGRF14_GH = asils.models.igrf14coeffs.IGRF14_GH();
     D__IGRF14_YEAR = asils.models.igrf14coeffs.IGRF14_YEAR();
     i = 0;
-    t__522 = ((0):((26) - 1)).';
-    for ii = t__522(logical((D__IGRF14_YEAR(((t__522 + 1)) + 1) <= dy))).'
+    t__530 = ((0):((26) - 1)).';
+    for ii = t__530(logical((D__IGRF14_YEAR(((t__530 + 1)) + 1) <= dy))).'
         i = (ii + 1);
     end
     if (i >= 26)

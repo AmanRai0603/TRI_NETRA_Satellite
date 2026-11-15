@@ -821,8 +821,8 @@ function y = call(name, x)
             [o1] = asils.models.sizedemand.survey_runs();
             y = [double(o1)];
         case 'sizedemand::survey_sweep'
-            [o1, o2] = asils.models.sizedemand.survey_sweep(x(1));
-            y = [double(o1); double(o2)];
+            [o1, o2, o3, o4, o5] = asils.models.sizedemand.survey_sweep(x(1));
+            y = [double(o1); double(o2); double(o3); double(o4); double(o5)];
         case 'sizedemand::survey_setup'
             [o1, o2, o3] = asils.models.sizedemand.survey_setup();
             y = [double(o1); double(o2); double(o3)];
@@ -1063,6 +1063,9 @@ function y = call(name, x)
         case 'truthplant::inertia_products'
             [o1, o2] = asils.models.truthplant.inertia_products(reshape(x(1:9), 3, 3).', reshape(x(10:12), 3, 1));
             y = [reshape((o1).', [], 1); double(o2)];
+        case 'activity::activity_level'
+            [o1, o2, o3, o4] = asils.models.activity.activity_level(x(1));
+            y = [double(o1); double(o2); double(o3); double(o4)];
         case 'albedo::albedo_pressure'
             [o1] = asils.models.albedo.albedo_pressure(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), x(7));
             y = [double(o1)];
