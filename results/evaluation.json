@@ -1318,6 +1318,15 @@
     "why": "principal_inertia(imin, iint, imax)"
    },
    {
+    "id": "env_activity_table",
+    "group": "env",
+    "label": "Solar and geomagnetic activity levels (the one table)",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "needs level (no input names it)"
+   },
+   {
     "id": "env_ap_default",
     "group": "env",
     "label": "Geomagnetic index Ap a run takes when it states none",
@@ -1861,7 +1870,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 6 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 13 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_srp_force",
@@ -1889,6 +1898,15 @@
     "si": null,
     "value": "",
     "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "env_sw_source",
+    "group": "env",
+    "label": "Source of the density's space-weather indices",
+    "state": "stated",
+    "si": 0.0,
+    "value": "0",
+    "why": "the design, DR-env-004 (owner question 8; the developer's proposal, unsigned): the manual indices stay the default, so no present run moves; a scenario or a --set engine.sw_source=dated|jb2008 chooses the others. The dated table holds observed Kp from 2020-01-02 to 2025-07-20 and refuses an epoch outside; JB2008's SET indices hold 1997-006 to 2026-137 (file release 8_1_0) and refuse one outside"
    },
    {
     "id": "env_third_body",
@@ -4404,8 +4422,8 @@
     "group": "env",
     "label": "Aerodynamic torque",
     "state": "computed",
-    "si": 7.832667504751704e-08,
-    "value": "7.83267e-08 (SI)",
+    "si": 8.181279894709333e-08,
+    "value": "8.18128e-08 (SI)",
     "why": "gd_1(rho, v, c_d, a_fr, c_pa)"
    },
    {
@@ -4431,8 +4449,8 @@
     "group": "env",
     "label": "Total disturbance torque",
     "state": "computed",
-    "si": 6.09377364431067e-07,
-    "value": "6.09377e-07 (SI)",
+    "si": 6.128634883306433e-07,
+    "value": "6.12863e-07 (SI)",
     "why": "gd_4(aerodynamic, gravity_gradient, solar, magnetic)"
    },
    {
@@ -4440,8 +4458,8 @@
     "group": "env",
     "label": "Secular momentum per orbit",
     "state": "computed",
-    "si": 0.0034972123161025478,
-    "value": "0.00349721 (SI)",
+    "si": 0.0035172191561144675,
+    "value": "0.00351722 (SI)",
     "why": "gd_5(tau_d, t_orb)"
    },
    {
@@ -4737,8 +4755,8 @@
     "group": "act",
     "label": "Dipole needed to reject disturbances",
     "state": "computed",
-    "si": 0.026352871026105857,
-    "value": "0.0263529 (SI)",
+    "si": 0.026503630438694692,
+    "value": "0.0265036 (SI)",
     "why": "gm_1(tau_d, b_min)"
    },
    {
@@ -4746,8 +4764,8 @@
     "group": "act",
     "label": "Dipole needed to dump momentum",
     "state": "computed",
-    "si": 0.026352871026105854,
-    "value": "0.0263529 (SI)",
+    "si": 0.02650363043869469,
+    "value": "0.0265036 (SI)",
     "why": "gm_2(momentum, field, dump_time)"
    },
    {
@@ -9768,8 +9786,8 @@
     "group": "env",
     "label": "Atmospheric density at altitude",
     "state": "computed",
-    "si": 1.8200645240075174e-12,
-    "value": "1.82006e-12 (SI)",
+    "si": 1.9010710320976966e-12,
+    "value": "1.90107e-12 (SI)",
     "why": "density_worst(h, t_epoch)"
    },
    {
@@ -13284,6 +13302,15 @@
     "why": "principal_inertia(imin, iint, imax)"
    },
    {
+    "id": "env_activity_table",
+    "group": "env",
+    "label": "Solar and geomagnetic activity levels (the one table)",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "needs level (no input names it)"
+   },
+   {
     "id": "env_ap_default",
     "group": "env",
     "label": "Geomagnetic index Ap a run takes when it states none",
@@ -13827,7 +13854,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 6 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 13 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_srp_force",
@@ -13855,6 +13882,15 @@
     "si": null,
     "value": "",
     "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "env_sw_source",
+    "group": "env",
+    "label": "Source of the density's space-weather indices",
+    "state": "stated",
+    "si": 0.0,
+    "value": "0",
+    "why": "the design, DR-env-004 (owner question 8; the developer's proposal, unsigned): the manual indices stay the default, so no present run moves; a scenario or a --set engine.sw_source=dated|jb2008 chooses the others. The dated table holds observed Kp from 2020-01-02 to 2025-07-20 and refuses an epoch outside; JB2008's SET indices hold 1997-006 to 2026-137 (file release 8_1_0) and refuse one outside"
    },
    {
     "id": "env_third_body",
@@ -16370,8 +16406,8 @@
     "group": "env",
     "label": "Aerodynamic torque",
     "state": "computed",
-    "si": 7.832667504751704e-08,
-    "value": "7.83267e-08 (SI)",
+    "si": 8.181279894709333e-08,
+    "value": "8.18128e-08 (SI)",
     "why": "gd_1(rho, v, c_d, a_fr, c_pa)"
    },
    {
@@ -16397,8 +16433,8 @@
     "group": "env",
     "label": "Total disturbance torque",
     "state": "computed",
-    "si": 6.09377364431067e-07,
-    "value": "6.09377e-07 (SI)",
+    "si": 6.128634883306433e-07,
+    "value": "6.12863e-07 (SI)",
     "why": "gd_4(aerodynamic, gravity_gradient, solar, magnetic)"
    },
    {
@@ -16406,8 +16442,8 @@
     "group": "env",
     "label": "Secular momentum per orbit",
     "state": "computed",
-    "si": 0.0034972123161025478,
-    "value": "0.00349721 (SI)",
+    "si": 0.0035172191561144675,
+    "value": "0.00351722 (SI)",
     "why": "gd_5(tau_d, t_orb)"
    },
    {
@@ -16703,8 +16739,8 @@
     "group": "act",
     "label": "Dipole needed to reject disturbances",
     "state": "computed",
-    "si": 0.026352871026105857,
-    "value": "0.0263529 (SI)",
+    "si": 0.026503630438694692,
+    "value": "0.0265036 (SI)",
     "why": "gm_1(tau_d, b_min)"
    },
    {
@@ -16712,8 +16748,8 @@
     "group": "act",
     "label": "Dipole needed to dump momentum",
     "state": "computed",
-    "si": 0.026352871026105854,
-    "value": "0.0263529 (SI)",
+    "si": 0.02650363043869469,
+    "value": "0.0265036 (SI)",
     "why": "gm_2(momentum, field, dump_time)"
    },
    {
@@ -21734,8 +21770,8 @@
     "group": "env",
     "label": "Atmospheric density at altitude",
     "state": "computed",
-    "si": 1.8200645240075174e-12,
-    "value": "1.82006e-12 (SI)",
+    "si": 1.9010710320976966e-12,
+    "value": "1.90107e-12 (SI)",
     "why": "density_worst(h, t_epoch)"
    },
    {
