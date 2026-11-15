@@ -11,7 +11,7 @@ function ok = run_all_tests()
          @t_torques, @t_plant_conservation, @t_cmg_plant, @t_mekf, @t_quest, @t_lqr_blob, ...
          @t_fmr_spin_down, @t_cmg_steering, @t_hal_link, @t_hal_codec, @t_select, @t_gen_bdot, @t_sun_spin_law, @t_sun_guidance, ...
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
-         @t_sizing, @t_modes_table, @t_leap_status, @t_epoch_span, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
+         @t_sizing, @t_modes_table, @t_leap_status, @t_epoch_span, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
          @t_solution_scenario, @t_coil_lag, @t_wheel_motor, @t_st_moon_blind, @t_gps_latency, @t_earth_radiation, ...
          @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_engine_parity, @t_physics_vectors, ...
          @test_trinetra_open};
@@ -614,6 +614,49 @@ function m = t_field_error()
     storm = max(sqrt(sum((B2 - B1).^2, 2)))*1e9;
     assert(storm > 150 && storm < 250, 'Dst -200 nT against -10 nT moves the field by %.0f nT (about 190)', storm);
     m = sprintf('draw = the Python reference to %.1e, the crust''s field to %.1e nT; twin = engine in B to %.1e (Dst -10 and -200; the storm moves B by %.0f nT)', worst, worst_nt, mx, storm);
+end
+
+function m = t_sw_source()
+    % S12.9a (P1, T6/E9): env_sw_source chooses where the loop's density takes its indices from: the manual values (the default),
+    % the dated CelesTrak SW-All table (env's dated_sw) or JB2008's SET indices. The twin's force model takes each as the engine's
+    % does (the same generated relations): the density of asils.orbit.accel at the state of the engine's fixture
+    % (adcs-pop tests/data/sw_source_density.txt, written by tests/space_weather_loop.rs) equals the engine's. A full twin run cannot
+    % be dated: its DE440 slice (1 Dec 2026 to 1 Feb 2028) is past the dated table (to 20 Jul 2025) and JB2008's indices
+    % (to 17 May 2026), so the force is what is held, on a world with drag and gravity only. A dated epoch past the table's
+    % last observed day is refused by name, here and by the engine's `adcs params`.
+    R = asils.util.root();
+    L = strsplit(fileread(fullfile(R, '..', 'engine', 'crates', 'adcs-pop', 'tests', 'data', 'sw_source_density.txt')), char(10));
+    P = asils.config('fine_hold_img', fullfile(R, 'cases', 'ais_img_3u.csv'), struct());
+    cr = asils.models.forcemodel.sils_cr(P.sc.refl);
+    worst = 0; n = 0; rho = zeros(1, 6);
+    for i = 1:numel(L)
+        if isempty(strtrim(L{i})) || L{i}(1) == '#', continue, end
+        f = strtrim(strsplit(L{i}, '|'));
+        vec = @(s) sscanf(strrep(strrep(s, '[', ''), ']', ''), '%f,').';
+        env = P.env; env.sw_source = str2double(f{2}); env.frame_build = 0;
+        W.fs = asils.models.forcemodel.sils_forces(cr); W.fs.tb_on = false; W.fs.srp_on = false;
+        W.epoch = reshape(vec(f{3}), 6, 1);
+        W.sc = struct('mass', P.sc.mass_kg, 'aref', P.sc.aref_m2, 'cd', P.sc.cd, 'cr', cr, 'R_bi', eye(3));
+        W = asils.orbit.world(W, env);
+        [~, ~, ~, got] = asils.orbit.accel(W, 0, vec(f{4}).', vec(f{5}).');
+        want = str2double(f{6});
+        worst = max(worst, abs(got/want - 1)); n = n + 1; rho(n) = got;
+    end
+    assert(n == 6 && worst < 1e-9, 'the twin''s density differs from the engine''s by %.2e relative over %d cases', worst, n);
+    assert(rho(2)/rho(1) > 1.5 && rho(3)/rho(2) > 3, 'the dated density is the manual one, or the storm is not the storm''s');
+    env = P.env; env.sw_source = 1; env.frame_build = 0;
+    W.fs = asils.models.forcemodel.sils_forces(cr); W.fs.tb_on = false; W.fs.srp_on = false;
+    W.epoch = [2025; 7; 21; 0; 0; 0]; W.sc = struct('mass', P.sc.mass_kg, 'aref', P.sc.aref_m2, 'cd', P.sc.cd, 'cr', cr, 'R_bi', eye(3));
+    W = asils.orbit.world(W, env);
+    refused = false;
+    try
+        asils.orbit.accel(W, 0, [6.9e6; 1.2e6; 0.8e6], [-1100; 7300; 1400]);
+    catch err
+        refused = ~isempty(strfind(err.message, 'dated_past_observed_end'));
+    end
+    assert(refused, 'a dated epoch past SW-All''s last observed day is refused by name');
+    assert(P.env.sw_source == 0, 'env_sw_source states 0 (manual)');
+    m = sprintf('dated and JB2008 densities = the engine''s to %.1e over %d states (dated/manual %.2f; storm/quiet %.2f)', worst, n, rho(2)/rho(1), rho(3)/rho(2));
 end
 
 function m = t_orbit_vs_pop()

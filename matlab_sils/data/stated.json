@@ -68,6 +68,7 @@
   "env_orbit_step": 10.0,
   "env_refresh_step": 1.0,
   "env_start_arg_lat_default": 0.0,
+  "env_sw_source": 0.0,
   "env_torque_aero": 1.0,
   "env_torque_gravity_gradient": 1.0,
   "env_torque_magnetic": 1.0,

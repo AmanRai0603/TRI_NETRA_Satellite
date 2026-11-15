@@ -43,9 +43,20 @@ impl Forces {
     pub fn sils(cr: f64) -> Forces {
         Forces::from_set(&fm::sils_forces(cr))
     }
+    /// The density model of the design's choice (`gen::densitymodel::ATMOSMODEL_*`).
+    pub fn atmos_of(model: i64) -> crate::atmos::AtmosModel {
+        use crate::gen::densitymodel as dm;
+        match model {
+            dm::ATMOSMODEL_EXPONENTIAL => crate::atmos::AtmosModel::Exponential,
+            dm::ATMOSMODEL_NRLMSISE => crate::atmos::AtmosModel::Nrlmsise,
+            dm::ATMOSMODEL_JB2008 => crate::atmos::AtmosModel::Jb2008,
+            dm::ATMOSMODEL_DTM2020_RESEARCH => crate::atmos::AtmosModel::Dtm2020Research,
+            _ => crate::atmos::AtmosModel::Dtm2020,
+        }
+    }
     /// The forces of the design's force set (`gen::forcemodel::ForceSet`).
     pub fn from_set(s: &fm::ForceSet) -> Forces {
-        use crate::gen::{densitymodel as dm, drag as gd, gravity as gg, gsi as gi, srp as gs, thirdbody as tb};
+        use crate::gen::{drag as gd, gravity as gg, gsi as gi, srp as gs, thirdbody as tb};
         let gravity = GravityForceCfg {
             model: match s.grav_model { gg::GRAVITYMODEL_TWOBODY => GravityModel::TwoBody, gg::GRAVITYMODEL_ZONAL => GravityModel::Zonal(s.grav_degree as usize), _ => GravityModel::SphHarm },
             degree: s.grav_degree as usize,
@@ -63,13 +74,7 @@ impl Forces {
             gi::PANELMODEL_CLL => drag::gsi::PanelModel::Cll,
             _ => drag::gsi::PanelModel::Sentman,
         };
-        let atmos = match s.drag_atmos {
-            dm::ATMOSMODEL_EXPONENTIAL => crate::atmos::AtmosModel::Exponential,
-            dm::ATMOSMODEL_NRLMSISE => crate::atmos::AtmosModel::Nrlmsise,
-            dm::ATMOSMODEL_JB2008 => crate::atmos::AtmosModel::Jb2008,
-            dm::ATMOSMODEL_DTM2020_RESEARCH => crate::atmos::AtmosModel::Dtm2020Research,
-            _ => crate::atmos::AtmosModel::Dtm2020,
-        };
+        let atmos = Forces::atmos_of(s.drag_atmos);
         let drag = s.drag_on.then(|| DragConfig {
             model: if s.drag_model == gd::DRAGMODEL_PANEL { drag::DragModel::Panel(panel) } else { drag::DragModel::Cannonball },
             atmos,
@@ -109,6 +114,8 @@ pub struct World {
     pub eph: Option<Ephem>,
     pub sc: Sc,
     pub sw_manual: Option<ManualIndices>,
+    /// the density takes the design's dated indices (env_sw_all_table; S12.9a) in place of `sw_manual`: `set_sw_source`
+    pub sw_dated: bool,
     pub forces: Forces,
 }
 
@@ -141,7 +148,25 @@ impl World {
             if !(sc.mass > 0.0) { return Err(crate::PopError::Unsupported("spacecraft.mass must be a positive scalar for drag/SRP".into())); }
             if !(sc.aref > 0.0) { return Err(crate::PopError::Unsupported("spacecraft.Aref must be a positive scalar for drag/SRP".into())); }
         }
-        Ok(World { epoch, build, frame, omega_eci, grav, eph, sc, sw_manual, forces })
+        Ok(World { epoch, build, frame, omega_eci, grav, eph, sc, sw_manual, sw_dated: false, forces })
+    }
+
+    /// Where the density takes its indices from (env_sw_source, S12.9a; `gen::swindex::SWSOURCE_*`): the manual values the world
+    /// was built with, the design's dated table (env's `dated_sw`) or JB2008's own SET indices, with the density model each
+    /// feeds (env's `atmos_for_source`). Without drag the source is only recorded.
+    pub fn set_sw_source(&mut self, source: i64) {
+        self.sw_dated = source == crate::gen::swindex::SWSOURCE_DATED;
+        if let Some(d) = self.forces.drag.as_mut() {
+            d.atmos = Forces::atmos_of(crate::gen::swindex::atmos_for_source(source));
+        }
+    }
+
+    /// The space-weather sources the drag's density switch reads: the manual indices, the dated table when chosen, and
+    /// JB2008's SET indices when the drag's atmosphere is JB2008 (P1: the world holds them, the switch no longer finds
+    /// `MissingDriver("jb_idx")`).
+    pub fn sw_sources(&self) -> SwSources<'_> {
+        let jb = self.forces.drag.as_ref().is_some_and(|d| d.atmos == crate::atmos::AtmosModel::Jb2008);
+        SwSources { manual: self.sw_manual.as_ref(), dated: self.sw_dated, jb: jb.then(crate::atmos::jb2008::JbIndices::shared), ..Default::default() }
     }
 
     /// The validity of the data at t seconds after the epoch: the EOP table's extrapolation flag and the leap-second table's
@@ -201,7 +226,7 @@ impl World {
             let inp = drag::DragInput {
                 r_eci: *r, v_eci: *v, lat_rad: lat, lon_rad: lon, alt_m: alt, utc: ctx.utc, doy: ctx.times.doy,
                 omega_eci: Some(self.omega_eci), sun_eci: ctx.e.as_ref().map(|e| e.sun_eci), sc: dsc, cfg: dc,
-                sw: SwSources { manual: self.sw_manual.as_ref(), ..Default::default() },
+                sw: self.sw_sources(),
             };
             let (a, i) = drag::accel(&inp).map_err(|e| crate::PopError::Run(format!("drag at t = {t}: {e:?}")))?;
             p.drag = a;

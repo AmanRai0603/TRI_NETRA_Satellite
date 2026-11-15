@@ -50,6 +50,9 @@ pub struct Config {
     pub epoch_span: [f64; 2],
     /// space weather (asils.config P.env): F10.7, F10.7a, Kp, ap
     pub f107: f64, pub f107a: f64, pub kp: f64, pub ap: f64,
+    /// where the precision orbit's density takes its indices from (env_sw_source, S12.9a; `gen::swindex::SWSOURCE_*`): 0 the
+    /// manual values above (the default), 1 the dated CelesTrak SW-All table, 2 JB2008's SET indices
+    pub sw_source: i64,
     pub igrf_nmax: usize, pub env_dt_s: f64, pub field_interp: bool, pub field_error: bool, pub crust_rms_nt: f64, pub dst_nt: f64, pub env_on: [bool; 4],
     pub mass_kg: f64, pub inertia: [[f64; 3]; 3], pub box_m: [f64; 3], pub cm_offset_m: [f64; 3], pub aref_m2: f64, pub cd: f64, pub refl: f64,
     pub sigma_n: f64, pub sigma_t: f64, pub vb_ratio: f64, pub spec_frac: f64, pub m_res: [f64; 3],
@@ -236,6 +239,17 @@ fn frame_build(st: &Stated) -> Result<adcs_pop::frames::Build, Error> {
     }
 }
 
+/// engine.sw_source: the design's SwSource by name (env_space_weather's choice: manual, dated, jb2008).
+fn sw_source_named(v: &str) -> Result<i64, Error> {
+    use adcs_pop::gen::swindex as swi;
+    match v {
+        "manual" => Ok(swi::SWSOURCE_MANUAL),
+        "dated" => Ok(swi::SWSOURCE_DATED),
+        "jb2008" => Ok(swi::SWSOURCE_JB2008),
+        _ => Err(Error::refused(format!("engine.sw_source = {v}: manual | dated | jb2008 (env_sw_source's choices)"))),
+    }
+}
+
 fn finite(k: &str, v: &str) -> Result<f64, Error> {
     match v.trim().parse::<f64>() {
         Ok(x) if x.is_finite() => Ok(x),
@@ -265,9 +279,9 @@ pub const CASE_UNMODELLED: [(&str, &str); 4] = [
     ("resources.nif", "the OBC data interfaces are not checked by the design loop yet (the data budget is B2.4)"),
 ];
 
-pub const ENGINE_KEYS: [&str; 23] = ["engine.orbit", "engine.inertia_scale", "engine.cm_offset_m", "engine.m_res", "engine.density_scale", "engine.duration_s",
+pub const ENGINE_KEYS: [&str; 24] = ["engine.orbit", "engine.inertia_scale", "engine.cm_offset_m", "engine.m_res", "engine.density_scale", "engine.duration_s",
     "engine.orbit_step_s", "engine.zonal_max", "engine.igrf_nmax", "engine.f107", "engine.f107a", "engine.kp", "engine.ap", "engine.accommodation", "engine.refl", "engine.mass_kg",
-    "engine.vb_ratio", "engine.spec_frac", "engine.epoch_days", "engine.ltan_h", "engine.alt_km", "engine.inertia_products", "engine.dst_nt"];
+    "engine.vb_ratio", "engine.spec_frac", "engine.epoch_days", "engine.ltan_h", "engine.alt_km", "engine.inertia_products", "engine.dst_nt", "engine.sw_source"];
 
 /// The surface model's settings when no `--set engine.*` changes them (recorded in every run's
 /// manifest under "assumptions"): momentum accommodation, the ratio of the re-emitted to the
@@ -564,6 +578,10 @@ fn faults(s: &Value, dev: &Dev) -> Result<Vec<Fault>, Error> {
 fn apply_engine(cfg: &mut Config, eng: &[(String, String)]) -> Result<(), Error> {
     for (k, val) in eng {
         let (k, val) = (k.clone(), val.clone());
+        if k == "engine.sw_source" {
+            cfg.sw_source = sw_source_named(&val)?;
+            continue;
+        }
         if k == "engine.orbit" {
             if val != "pop" && val != "fast" { return Err(Error::refused("engine.orbit: pop | fast")); }
             cfg.orbit_model = val.clone();
@@ -634,6 +652,26 @@ fn apply_engine(cfg: &mut Config, eng: &[(String, String)]) -> Result<(), Error>
 }
 
 impl Config {
+    /// The dated table and JB2008's SET indices are refused by name where they do not hold the run (S12.9a; env_space_weather's
+    /// `sw_source_status`, which names the first epoch missing: the table's first usable day, the last observed day of SW-All,
+    /// the SET indices' ends), and on the fast orbit, whose density is the exponential atmosphere and takes no indices.
+    fn check_sw_source(&self) -> Result<(), Error> {
+        use adcs_pop::gen::swindex as swi;
+        if self.sw_source == swi::SWSOURCE_MANUAL { return Ok(()); }
+        let name = if self.sw_source == swi::SWSOURCE_DATED { "dated" } else { "jb2008" };
+        if self.orbit_model != "pop" {
+            return Err(Error::refused(format!("engine.sw_source = {name}: the fast orbit's density is the exponential atmosphere and takes no space-weather indices; the precision orbit (engine.orbit = pop) does")));
+        }
+        // the first and the last epoch the loop evaluates the density at: the run, and the orbit's next node past it
+        let last = adcs_pop::time::addsec(self.epoch_utc, self.duration_s + 2.0*self.orbit_step_s);
+        let st = swi::sw_source_status(self.sw_source, self.epoch_utc, last);
+        match adcs_pop::spaceweather::refusal(st) {
+            None => Ok(()),
+            Some(adcs_pop::spaceweather::SwError::Refused(m)) => Err(Error::refused(format!("engine.sw_source = {name}: the run from {:?} to {:?} UTC: {m}", self.epoch_utc, last))),
+            Some(e) => Err(Error::refused(format!("engine.sw_source = {name}: {e:?}"))),
+        }
+    }
+
     /// Every value a run depends on is inside the range the engine models, or the run is
     /// refused with the value and the range: never clamped, never run on NaN.
     pub fn check(&self) -> Result<(), Error> {
@@ -713,6 +751,7 @@ impl Config {
         within("engine.kp", self.kp, 0.0, 9.0)?;
         within("engine.ap", self.ap, 0.0, 400.0)?;
         within("engine.dst_nt", self.dst_nt, -2000.0, 100.0)?;
+        self.check_sw_source()?;
         within("engine.accommodation", self.sigma_n, 0.0, 1.0)?;
         within("engine.vb_ratio", self.vb_ratio, 0.0, 1.0)?;
         within("engine.spec_frac", self.spec_frac, 0.0, 1.0)?;
@@ -788,6 +827,7 @@ impl Config {
             orbit_model: if st.flag("env_orbit_precision_default")? { "pop" } else { "fast" }.into(),
             frame_build: frame_build(&st)?, epoch_span,
             f107: st.get("env_f107_default")?, f107a: st.get("env_f107a_default")?, kp: st.get("env_kp_default")?, ap: st.get("env_ap_default")?,
+            sw_source: st.whole("env_sw_source", 0, 2)? as i64,
             igrf_nmax: st.whole("env_field_degree", 1, 13)?, env_dt_s: st.get("env_refresh_step")?, field_interp: st.flag("env_field_interpolation")?, field_error: st.flag("env_field_error_on")?,
             crust_rms_nt: st.get("env_field_crustal_rms")?, dst_nt: st.get("env_dst_default")?,
             env_on: [st.flag("env_torque_gravity_gradient")?, st.flag("env_torque_aero")?, st.flag("env_torque_radiation")?, st.flag("env_torque_magnetic")?],

@@ -21,8 +21,8 @@ function [v, t, x, tt, xx] = kpi_time_to_from(t, x, n, t0, thr, hold, tt, xx)
             m = (m + 1);
         end
     end
-    [t__558, t__559, t__560] = asils.models.kpistats.kpi_time_to(tt, xx, m, thr, hold);
-    v = t__558;
-    tt = t__559;
-    xx = t__560;
+    [t__560, t__561, t__562] = asils.models.kpistats.kpi_time_to(tt, xx, m, thr, hold);
+    v = t__560;
+    tt = t__561;
+    xx = t__562;
 end

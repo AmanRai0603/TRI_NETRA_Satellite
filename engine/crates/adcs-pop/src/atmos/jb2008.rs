@@ -26,6 +26,12 @@ pub struct JbIndices {
 }
 
 impl JbIndices {
+    /// The design's SET tables, built once and shared: what a World with JB2008 drag hands the density switch (P1).
+    pub fn shared() -> &'static JbIndices {
+        static SHARED: std::sync::OnceLock<JbIndices> = std::sync::OnceLock::new();
+        SHARED.get_or_init(JbIndices::bundled)
+    }
+
     /// The design's SET tables (release 8_1_0, 1997-001 to 2026-137, the copies bundled with the MATLAB toolbox,
     /// which `data.jb2008_indices` falls back to offline).
     pub fn bundled() -> JbIndices {

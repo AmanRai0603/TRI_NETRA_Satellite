@@ -110,7 +110,9 @@ class BuiltIn(unittest.TestCase):
             rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
             self.assertEqual(self.beh(nid), "method" if nid in added else "lookup", nid)
             if nid in added:
-                self.assertIn("the developer's revision S7.3b", rows[("code", "pseudocode")][1], nid)
+                # S12.9a: the dated and JB2008 sources of the space-weather indices (env_space_weather's text)
+                rev = "S12.9a" if nid == "env_space_weather" else "S7.3b"
+                self.assertIn(f"the developer's revision {rev}", rows[("code", "pseudocode")][1], nid)
                 self.assertTrue(rows[("code", "transcribes")][0], nid)
                 self.assertEqual(rows[("code", "generate")][0], "adcs-pop", nid)
             self.assertEqual(x["sealed_as"], "unconfirmed", nid)

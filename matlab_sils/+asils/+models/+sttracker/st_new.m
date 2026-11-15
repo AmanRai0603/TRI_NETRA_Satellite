@@ -13,13 +13,13 @@ function [u, disp] = st_new(d, disp, noise)
         u.blind_until((i) + 1) = (-(Inf));
     end
     for h = (0):((d.nh) - 1)
-        [t__709, t__710] = asils.pc.stream_normal3(disp);
-        e1 = t__709;
-        disp = t__710;
-        u.q_bias((h) + 1, :) = asils.models.math.fromrotvec((e1 * d.bias_sigma)).';
         [t__711, t__712] = asils.pc.stream_normal3(disp);
-        e2 = t__711;
+        e1 = t__711;
         disp = t__712;
+        u.q_bias((h) + 1, :) = asils.models.math.fromrotvec((e1 * d.bias_sigma)).';
+        [t__713, t__714] = asils.pc.stream_normal3(disp);
+        e2 = t__713;
+        disp = t__714;
         u.q_mis((h) + 1, :) = asils.models.math.fromrotvec((e2 * d.misalign_sigma)).';
     end
     u.g = noise;

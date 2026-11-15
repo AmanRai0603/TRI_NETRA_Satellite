@@ -1959,6 +1959,27 @@ function y = call(name, x)
         case 'swindex::drivers_for'
             [o1] = asils.models.swindex.drivers_for(x(1));
             y = [double(o1)];
+        case 'swindex::atmos_for_source'
+            [o1] = asils.models.swindex.atmos_for_source(x(1));
+            y = [double(o1)];
+        case 'swindex::dtm_akp'
+            [o1] = asils.models.swindex.dtm_akp(reshape(x(1:8), 8, 1));
+            y = [reshape(o1, [], 1)];
+        case 'swindex::dated_window_sw'
+            [o1, o2] = asils.models.swindex.dated_window_sw(x(1), reshape(x(2:17), 16, 1), reshape(x(18:25), 8, 1), x(26), x(27), x(28), x(29));
+            y = [double(o1); [double(o2.f107); double(o2.f107a); double(o2.kp_is_array); double(o2.kp); reshape(o2.akp, [], 1); double(o2.ap); double(o2.ap3); reshape(o2.aph, [], 1); double(o2.f107_today)]];
+        case 'swindex::sw_day'
+            [o1] = asils.models.swindex.sw_day(reshape(x(1:6), 6, 1));
+            y = [double(o1)];
+        case 'swindex::dated_sw'
+            [o1, o2] = asils.models.swindex.dated_sw(reshape(x(1:6), 6, 1));
+            y = [double(o1); [double(o2.f107); double(o2.f107a); double(o2.kp_is_array); double(o2.kp); reshape(o2.akp, [], 1); double(o2.ap); double(o2.ap3); reshape(o2.aph, [], 1); double(o2.f107_today)]];
+        case 'swindex::jb_status'
+            [o1] = asils.models.swindex.jb_status(reshape(x(1:6), 6, 1));
+            y = [double(o1)];
+        case 'swindex::sw_source_status'
+            [o1] = asils.models.swindex.sw_source_status(x(1), reshape(x(2:7), 6, 1), reshape(x(8:13), 6, 1));
+            y = [double(o1)];
         case 'thirdbody::tb_battin'
             [o1] = asils.models.thirdbody.tb_battin(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), x(7));
             y = [reshape(o1, [], 1)];

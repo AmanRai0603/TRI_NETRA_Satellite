@@ -7,7 +7,7 @@ function [h] = fsw_hyp(a, b)
     h = 0;
     x = asils.models.fswsens.fsw_or_zero(a);
     y = asils.models.fswsens.fsw_or_zero(b);
-    h__576 = ((x * x) + (y * y));
-    if h__576 < 0, h__576 = NaN; else, h__576 = sqrt(h__576); end
-    h = h__576;
+    h__578 = ((x * x) + (y * y));
+    if h__578 < 0, h__578 = NaN; else, h__578 = sqrt(h__578); end
+    h = h__578;
 end

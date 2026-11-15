@@ -53,7 +53,8 @@ function P = config(scenarioId, caseFile, opts)
         'ap', st.get('env_ap_default'), 'igrf_nmax', st.whole('env_field_degree', 1, 13), 'dt_s', st.get('env_refresh_step'), 'field_interp', st.flag('env_field_interpolation'), 'field_error', st.flag('env_field_error_on'), ...
         'crust_rms_nt', st.get('env_field_crustal_rms'), 'dst_nt', st.get('env_dst_default'), ...
         'on', [st.flag('env_torque_gravity_gradient'), st.flag('env_torque_aero'), st.flag('env_torque_radiation'), st.flag('env_torque_magnetic')], ...
-        'density_scale', st.get('env_density_scale_default'), 'frame_build', st.whole('env_earth_frame_build', 0, 3));
+        'density_scale', st.get('env_density_scale_default'), 'frame_build', st.whole('env_earth_frame_build', 0, 3), ...
+        'sw_source', st.whole('env_sw_source', 0, 2));
     P.sc = struct();
     P.sc.mass_kg = v.mass_m;
     P.sc.I = asils.models.truthplant.principal_inertia(v.mass_imin, v.mass_iint, v.mass_imax);
@@ -116,6 +117,11 @@ function P = apply_engine_(P, eng)
             case 'engine.f107a', P.env.F107a = x;
             case 'engine.kp', P.env.Kp = x;
             case 'engine.ap', P.env.ap = x;
+            case 'engine.sw_source'
+                % the design's SwSource by name (the engine refuses a run its source does not hold, in `adcs params`)
+                s_ = find(strcmp(x, {'manual', 'dated', 'jb2008'}));
+                assert(~isempty(s_), 'asils:config:refused', '%s = %s: manual | dated | jb2008', k, x);
+                P.env.sw_source = s_ - 1;
             case 'engine.dst_nt'
                 assert(x >= -2000 && x <= 100, 'asils:config:refused', '%s: %g nT, from -2000 to 100', k, x);
                 P.env.dst_nt = x;

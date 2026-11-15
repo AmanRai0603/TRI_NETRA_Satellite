@@ -14,11 +14,11 @@ function [ecc, inc, om, w] = vectors2elem(j, e)
     w = 0;
     jn = sqrt(j(1)*j(1) + j(2)*j(2) + j(3)*j(3));
     ecc = sqrt(e(1)*e(1) + e(2)*e(2) + e(3)*e(3));
-    h__540 = acos(asils.models.thirdbody.unit_clip((j(3) / jn)));
-    if ~isreal(h__540), h__540 = NaN; end
-    inc = h__540;
-    h__541 = [0; 0; 1];
-    node = [h__541(2)*j(3) - h__541(3)*j(2); h__541(3)*j(1) - h__541(1)*j(3); h__541(1)*j(2) - h__541(2)*j(1)];
+    h__542 = acos(asils.models.thirdbody.unit_clip((j(3) / jn)));
+    if ~isreal(h__542), h__542 = NaN; end
+    inc = h__542;
+    h__543 = [0; 0; 1];
+    node = [h__543(2)*j(3) - h__543(3)*j(2); h__543(3)*j(1) - h__543(1)*j(3); h__543(1)*j(2) - h__543(2)*j(1)];
     nn = sqrt(node(1)*node(1) + node(2)*node(2) + node(3)*node(3));
     nodeu = [1; 0; 0];
     if (nn < 1e-12)
@@ -31,8 +31,8 @@ function [ecc, inc, om, w] = vectors2elem(j, e)
         w = 0;
     else
         ehat = [(e(1) / ecc); (e(2) / ecc); (e(3) / ecc)];
-        h__542 = [(j(1) / jn); (j(2) / jn); (j(3) / jn)];
-        ip = [h__542(2)*nodeu(3) - h__542(3)*nodeu(2); h__542(3)*nodeu(1) - h__542(1)*nodeu(3); h__542(1)*nodeu(2) - h__542(2)*nodeu(1)];
+        h__544 = [(j(1) / jn); (j(2) / jn); (j(3) / jn)];
+        ip = [h__544(2)*nodeu(3) - h__544(3)*nodeu(2); h__544(3)*nodeu(1) - h__544(1)*nodeu(3); h__544(1)*nodeu(2) - h__544(2)*nodeu(1)];
         w = atan2((ip(1)*ehat(1) + ip(2)*ehat(2) + ip(3)*ehat(3)), (nodeu(1)*ehat(1) + nodeu(2)*ehat(2) + nodeu(3)*ehat(3)));
     end
 end

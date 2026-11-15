@@ -32,9 +32,21 @@ function [a, C, E, rho] = accel(W, t, r, v)
     if fs.drag_on
         [lat, lon, alt] = asils.models.geodesy.geodetic_wgs84(asils.la.mv(C, r));
         [alt_km, lat_deg, lon_deg, lst_h] = asils.models.drag.probe_geo(lat, lon, alt, utc);
-        % the run's indices (drivers of kind 1, the space weather); the research and JB2008 drivers are files it has not
-        [st, atm] = asils.models.densitymodel.atmos_density(fs.drag_atmos, alt_km, lat_deg, lon_deg, lst_h, T.doy, utc, 1, ...
-            W.sw.f107, W.sw.f107a, W.sw.akp, NaN, NaN, NaN, false, false, 0);
+        % the run's indices (env_sw_source, S12.9a): the manual values (drivers of kind 1), the dated table's (env's dated_sw: the
+        % Kp of the intervals before the epoch's own, the previous day's F10.7; refused by name outside the table's observed
+        % days) or JB2008's own SET indices (drivers of kind 3). The research drivers are a file the twin has not.
+        drv = 1; f107 = W.sw.f107; f107a = W.sw.f107a; akp = W.sw.akp;
+        if W.sw_source == 1
+            [sst, sw] = asils.models.swindex.dated_sw(utc);
+            if sst ~= 0, error('asils:orbit', 'the dated indices at t = %g s: %s', t, swstatus_(sst)); end
+            f107 = sw.f107; f107a = sw.f107a; akp = sw.akp;
+        elseif W.sw_source == 2
+            sst = asils.models.swindex.jb_status(utc);
+            if sst ~= 0, error('asils:orbit', 'JB2008''s SET indices at t = %g s: %s', t, swstatus_(sst)); end
+            drv = 3;
+        end
+        [st, atm] = asils.models.densitymodel.atmos_density(fs.drag_atmos, alt_km, lat_deg, lon_deg, lst_h, T.doy, utc, drv, ...
+            f107, f107a, akp, NaN, NaN, NaN, false, false, 0);
         if st ~= 0, error('asils:orbit', 'density model %d at t = %g s: status %d', fs.drag_atmos, t, st); end
         sun = z; if ~isempty(E), sun = E.sun_eci; end
         [st, ~, adr] = asils.models.drag.drag_force(fs.drag_model, fs.drag_panel, r, v, atm, true, W.omega_eci, fs.drag_corotate, ...
@@ -52,4 +64,11 @@ function [a, C, E, rho] = accel(W, t, r, v)
     aem = z;
     if fs.has_empirical, aem = asils.models.forcemodel.empirical_accel(r, v, fs.empirical); end
     a = asils.models.forcemodel.force_sum(ag, atb, adr, asr, z, z, z, z, aem);
+end
+
+function s = swstatus_(st)
+% the refusal env_space_weather's SwStatus names (swindex.pc), by its name
+    names = {'sw_ok', 'manual_geomag', 'akp_needs_ap', 'nonfinite_f107', 'nonfinite_f107a', 'nonfinite_kp', 'nonfinite_ap', ...
+             'dated_before_table', 'dated_past_observed_end', 'dated_gap', 'jb_before_indices', 'jb_past_indices'};
+    s = names{st + 1};
 end

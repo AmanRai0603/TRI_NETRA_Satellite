@@ -1,7 +1,7 @@
 function W = world(W, env)
 %ASILS.ORBIT.WORLD  What the in-loop orbit's force model is handed once per run (the engine's adcs-pop World::new): W
 %   holds the force set (W.fs), the epoch (W.epoch, UTC [Y Mo D H Mi S]) and the spacecraft (W.sc); env the run's
-%   space weather (F10.7, its mean, Kp, ap). Added: the indices as the density takes them (swindex.from_manual), the
+%   space weather (F10.7, its mean, Kp, ap) and the source of the density's indices (env.sw_source: manual, dated or JB2008). Added: the indices as the density takes them (swindex.from_manual), the
 %   default field and its spherical-harmonic workspace (gravity.default_field, sph_setup), the Earth's rate in the
 %   inertial frame (earthframes.earth_rate_from over the frames of the build 15 s either side of the epoch, op.buildWorld's
 %   earthRateECI), the Earth frame build (env_earth_frame_build) and its EOP and whether a force needs the ephemeris.
@@ -16,6 +16,15 @@ function W = world(W, env)
     % the run's space weather: Kp one value (kind 1, as the four-slot [Kp 0 Kp 0]) and ap, ap3 not given
     [st, W.sw] = asils.models.swindex.from_manual(env.F107, true, env.F107a, 1, [env.Kp; 0; env.Kp; 0], true, env.ap, false, NaN);
     if st ~= 0, error('asils:orbit', 'the run''s space weather is refused (status %d)', st); end
+
+    % where the density takes its indices from (env_sw_source, S12.9a): 0 the manual values above, 1 the dated CelesTrak SW-All
+    % table (env's dated_sw, evaluated at each force evaluation), 2 JB2008's own SET indices (which also choose the model)
+    W.sw_source = env.sw_source;
+    if W.sw_source ~= 0 && W.sw_source ~= 1 && W.sw_source ~= 2
+        error('asils:orbit', 'env_sw_source = %g: 0 (manual), 1 (dated) or 2 (jb2008)', W.sw_source);
+    end
+    W.fs.drag_atmos = asils.models.swindex.atmos_for_source(W.sw_source);
+    fs = W.fs;
 
     % the field and its workspace: degrees 0..nf of the default field, evaluated to the force set's degree and order
     [W.gm, W.re, cbar, sbar] = asils.models.gravity.default_field();

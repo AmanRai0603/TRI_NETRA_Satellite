@@ -29,6 +29,7 @@ pub mod oceantides;
 pub mod relativity;
 pub mod solidtides;
 pub mod srp;
+pub mod swall;
 pub mod swindex;
 pub mod thirdbody;
 pub mod tidaleop;

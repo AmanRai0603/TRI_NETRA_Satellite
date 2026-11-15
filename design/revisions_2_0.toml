@@ -5037,3 +5037,29 @@ source = "Vallado (2013), Fundamentals of Astrodynamics and Applications, 4th ed
 generate = ["adcs-pop"]
 uses = ["env/drag.pc", "env/srp.pc", "env/erp.pc", "env/thirdbody.pc", "env/gsi.pc", "env/gravity.pc", "env/densitymodel.pc", "env/de440.pc", "env/timescales.pc", "env/egm2008.pc"]
 why = "the precision orbit's force set with the degree and order of its field from the field's own node (DR-env-006)"
+
+[[revision]]
+id = "S12.9a"
+at = "2026-11-15T09:00:00Z"
+by = "the developer"
+about = "P1, P3 and T6/E9 of docs/S12_INVENTORY.md (S12.9; decision DR-env-004, owner questions 8 and 9, the developer's proposal, unsigned): the loop fed the density only the manual indices (adcs-pop accel.rs held SwSources { manual }); JB2008 returned MissingDriver and the dated table was unreachable, and on the dated path DTM2020 got the daily-mean Kp in both Kp slots and the same day's F10.7. A stated env node, env_sw_source (0 manual, the default: no present run moves; 1 the dated CelesTrak SW-All table of env_sw_all_table; 2 JB2008's SET indices of env_jb2008_indices), chooses where the loop's density takes its indices; env_space_weather gains the dated rule (dated_sw over env_sw_all_table's daily rows: the Kp of the interval before the epoch's own 3 h in DTM2020's delayed slot, the mean Kp of the 24 h before it in the 24 h slot, the previous day's observed F10.7 per the DTM2020 specification as the developer remembers it, its centred 81-day mean), the refusals by name (before the table's first usable day, 2020-01-02; past SW-All's last observed day, 2025-07-20, where the file holds only predictions without Kp or Ap; a gap; JB2008's SET indices outside their table) and the source-to-model map (atmos_for_source). The historic storm of 10-11 May 2024 is usable as a dated case (the scenario itself is S12.15's); a mission epoch before 2025.0 is outside env_epoch_span, which the truth's EOP and field data bound, so a run of it is S12.15's to open. Unsigned: the developer's transcription"
+
+[[revision.node]]
+id = "env_sw_source"
+group = "env"
+parent = "m3"
+label = "Source of the density's space-weather indices"
+behaviour = "stated"
+question = "From which source does a run's density take its space-weather indices when the run states none (engine.sw_source): 0 the manual values (env_f107_default, env_f107a_default, env_kp_default, env_ap_default), 1 the dated CelesTrak SW-All table (env_sw_all_table), 2 JB2008's own SET indices (env_jb2008_indices)?"
+content = [["value", "number", "0"], ["value", "source", "DR-env-004 (owner question 8; the developer's proposal, unsigned): the manual indices stay the default, so no present run moves; a scenario or a --set engine.sw_source=dated|jb2008 chooses the others. The dated table holds observed Kp from 2020-01-02 to 2025-07-20 and refuses an epoch outside; JB2008's SET indices hold 1997-006 to 2026-137 (file release 8_1_0) and refuse one outside"]]
+why = "the index source of the loop's density as a stated node (DR-env-004), read by the engine and the twin by name"
+
+[[revision.method]]
+node = "env_space_weather"
+pseudocode = "design/revisions/S12.9a/swindex.pc"
+path = "env/swindex.pc"
+transcribes = "design/revisions/S7.3b/swindex.pc as S7.3b left it, with the dated path (dtm_akp, dated_window_sw, dated_sw over env_sw_all_table), JB2008's index status (jb_status), the source switch (SwSource, sw_source_status, atmos_for_source) and the refusals by name added to SwStatus; the manual relations are unchanged"
+source = "DR-env-004 (docs/S12_INVENTORY.md P1, P3, T6/E9; owner questions 8 and 9, the developer's proposal, unsigned); the DTM2020 specification, Bruinsma and Boniface (2021), J. Space Weather Space Clim. 11, 47, for the Kp delayed by 3 h, the 24 h mean Kp and the previous day's F10.7, as the developer remembers it (the paper not read here); CelesTrak SW-All (the file's format line of env_sw_all_table's reader) for the rows"
+generate = ["adcs-pop"]
+uses = ["env/kpap.pc", "env/densitymodel.pc", "env/swall.pc", "env/jb2008.pc", "env/jbset.pc"]
+why = "the dated and JB2008 sources reach the loop's density with their rules and refusals in the design, generated into adcs-pop and the twin (P1, P3, T6/E9)"

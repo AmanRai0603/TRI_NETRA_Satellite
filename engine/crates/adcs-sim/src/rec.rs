@@ -79,7 +79,10 @@ pub fn write(dir: &Path, c: &Config, rec: &Record, d: &Derived, metrics: &[Value
         "duration_s": c.duration_s, "dt_s": c.dt, "wall_s": rec.wall_s,
         "fsw": {"impl": impl_label(&rec.fsw_impl), "build_id": rec.fsw_build},
         "orbit": {"alt_km": c.alt_km, "inc_deg": c.inc_deg, "ltan_h": c.ltan_h, "raan_deg": rec.raan_rad.to_degrees(), "period_s": c.period_s,
-                  "atmosphere": if c.orbit_model == "pop" { format!("dtm2020 (F10.7 {}, Kp {})", c.f107, c.kp) } else { format!("exponential x{}", c.density_scale) },
+                  "atmosphere": if c.orbit_model == "pop" { match c.sw_source {
+                      adcs_pop::gen::swindex::SWSOURCE_DATED => "dtm2020 (dated CelesTrak SW-All indices: previous-day F10.7, 3-hourly Kp)".to_string(),
+                      adcs_pop::gen::swindex::SWSOURCE_JB2008 => "jb2008 (SET indices)".to_string(),
+                      _ => format!("dtm2020 (F10.7 {}, Kp {})", c.f107, c.kp) } } else { format!("exponential x{}", c.density_scale) },
                   "propagator": if c.orbit_model == "pop" { "POP v51 port (adcs-pop): EGM2008 degree-20 field, DE440 Sun/Moon (Battin), DTM2020 drag, conical SRP, RK4 10 s + Hermite" } else { "analytic (adcs-sim-core): J2-J6, Montenbruck-Gill Sun/Moon, exponential drag, SRP" }},
         "boresight_body": c.dev.boresight, "metrics": metrics,
         // values the engine uses that no case or part states yet (docs/UPGRADE_PLAN.md B2.7): named, not hidden

@@ -14,18 +14,18 @@ function [v, spin_z, idx, w, tmp] = kpi_spin_error_stat(spin_z, idx, ni, spin_dp
     v = 0;
     k = 0;
     for i = (0):((ni) - 1)
-        h__647 = spin_z((idx((i) + 1)) + 1);
-        if h__647 < 0, h__647 = -h__647; elseif h__647 == 0, h__647 = 0; end
-        h__648 = (h__647 - spin_dps);
-        if h__648 < 0, h__648 = -h__648; elseif h__648 == 0, h__648 = 0; end
-        x = h__648;
+        h__649 = spin_z((idx((i) + 1)) + 1);
+        if h__649 < 0, h__649 = -h__649; elseif h__649 == 0, h__649 = 0; end
+        h__650 = (h__649 - spin_dps);
+        if h__650 < 0, h__650 = -h__650; elseif h__650 == 0, h__650 = 0; end
+        x = h__650;
         if isfinite(x)
             w((k) + 1) = x;
             k = (k + 1);
         end
     end
-    [t__540, t__541, t__542] = asils.models.kpistats.kpi_stat_of(w, k, st, tmp);
-    v = t__540;
-    w = t__541;
-    tmp = t__542;
+    [t__542, t__543, t__544] = asils.models.kpistats.kpi_stat_of(w, k, st, tmp);
+    v = t__542;
+    w = t__543;
+    tmp = t__544;
 end

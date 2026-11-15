@@ -12,17 +12,17 @@ function [lat, lon, h] = geodetic5(r)
     a = 6378137;
     f = (1 / 298.257223563);
     e2 = (f * (2 - f));
-    h__558 = ((r(1) * r(1)) + (r(2) * r(2)));
-    if h__558 < 0, h__558 = NaN; else, h__558 = sqrt(h__558); end
-    p = h__558;
+    h__560 = ((r(1) * r(1)) + (r(2) * r(2)));
+    if h__560 < 0, h__560 = NaN; else, h__560 = sqrt(h__560); end
+    p = h__560;
     lon = atan2(r(2), r(1));
     la = atan2(r(3), (p * (1 - e2)));
     hh = 0;
     for k = (0):((5) - 1)
         sl = sin(la);
-        h__559 = (1 - ((e2 * sl) * sl));
-        if h__559 < 0, h__559 = NaN; else, h__559 = sqrt(h__559); end
-        n = (a / h__559);
+        h__561 = (1 - ((e2 * sl) * sl));
+        if h__561 < 0, h__561 = NaN; else, h__561 = sqrt(h__561); end
+        n = (a / h__561);
         hh = ((p / cos(la)) - n);
         la = atan2(r(3), (p * (1 - ((e2 * n) / (n + hh)))));
     end

@@ -220,6 +220,9 @@ pub struct SwSources<'a> {
     pub manual: Option<&'a ManualIndices>,
     /// `ctx.swtable`
     pub table: Option<&'a SwTable>,
+    /// the design's own dated table (env_sw_all_table, CelesTrak SW-All) by env's `dated_sw` rule (S12.9a, P1): wins over the
+    /// manual values and the code's table; an epoch it does not hold is refused by name
+    pub dated: bool,
     /// table options (`lag_f107`, `aph_mode`)
     pub opts: SwOpts,
     /// `ctx.drv` for dtm2020_research
@@ -322,6 +325,7 @@ pub fn density(model: AtmosModel, geo: &Geo, sw: &SwSources) -> Result<(AtmosOut
         AtmosModel::Exponential => (atmos::density(model, geo, &AtmosDrivers::None)?, SwUsed::None),
         AtmosModel::Jb2008 => {
             let idx = sw.jb.ok_or(AtmosError::MissingDriver("jb_idx"))?;
+            if let Some(e) = spaceweather::refusal(crate::gen::swindex::jb_status(geo.utc)) { return Err(e.into()); }
             (atmos::density(model, geo, &AtmosDrivers::Jb(idx, None))?, SwUsed::Jb)
         }
         AtmosModel::Dtm2020Research => {
@@ -330,7 +334,7 @@ pub fn density(model: AtmosModel, geo: &Geo, sw: &SwSources) -> Result<(AtmosOut
             (atmos::density(model, geo, &AtmosDrivers::Research(&r))?, SwUsed::Research(r))
         }
         AtmosModel::Dtm2020 | AtmosModel::Nrlmsise => {
-            let s = spaceweather::resolve(&geo.utc, sw.manual, sw.table, sw.opts)?;
+            let s = if sw.dated { spaceweather::dated(&geo.utc)? } else { spaceweather::resolve(&geo.utc, sw.manual, sw.table, sw.opts)? };
             (atmos::density(model, geo, &AtmosDrivers::Sw(&s))?, SwUsed::Sw(s))
         }
     })
