@@ -612,7 +612,7 @@ group = "env"
 parent = "m3"
 label = "Default gravity field (EGM zonals J2..J6)"
 behaviour = "lookup"
-question = "The GM, the reference radius and the unnormalised zonal harmonics J2..J6 of the field the precision orbit takes when no ICGEM file is named (EGM2008's defining constants; EGM96 and EGM2008 agree to these digits)"
+question = "The GM, the reference radius and the unnormalised zonal harmonics J2..J6 of the field the precision orbit takes when no ICGEM file is named (the Octave POP's own defaultField: the GM, radius and J2..J6 as the Octave POP holds them, which S12.8 took, from memory, to be the values commonly quoted for EGM96 and GRS80. This text said they were EGM2008's defining constants and that EGM96 and EGM2008 agree to these digits: they do not; against EGM2008's tide-free zonals J2 differs by 4.7e-7 of itself and J3 to J6 by 1e-4 to 2e-3 (S12.8, measured). The engine flies EGM2008 20 x 20 since S12.8 (env_egm2008_20x20); this field is kept as the referent of the Octave POP's defaultField, which the stored Octave reference data were made with. Text corrected in S12.9)"
 why = "the default field, until now typed in adcs-pop gravity/field.rs (Field::default_field) and the Octave POP's grav.defaultField"
 
 [[revision.node]]

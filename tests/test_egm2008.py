@@ -95,6 +95,26 @@ class Egm2008(unittest.TestCase):
         self.assertEqual(d["status"], "proposed")
         self.assertEqual(d["signature"], {})
 
+    def test_the_decision_states_what_s12_8_measured_not_the_audits_12_km(self):
+        # S12.9 corrected DR-env-006's consequences and context, which said POP's position moves by about 12 km a day: S12.8 measured
+        # 0.695 km at the mission's start and 0.08 to 9.4 km over 24 starts (docs/S12_PROGRESS.md, the S12.8 row)
+        d = tomllib.loads((ROOT / "design" / "decisions" / "DR-env-006.toml").read_text())
+        for field in ("consequences", "context"):
+            self.assertNotIn("by about 12 km a day", d[field], field)
+        self.assertIn("0.695 km", d["consequences"])
+        self.assertIn("0.08 to 9.4 km", d["consequences"])
+        self.assertIn("0.695 km", d["context"])
+        self.assertIn("not the audit's 12 km", d["consequences"])
+
+    def test_the_zonal_nodes_question_no_longer_says_egm96_and_egm2008_agree(self):
+        # the node env_gravity_default_field is the Octave POP's own defaultField, kept as its referent; S12.8 found it is not EGM2008's
+        text = (ROOT / "design" / "revisions_2_0.toml").read_text()
+        i = text.index('id = "env_gravity_default_field"')
+        q = re.search(r'question = "(.*?)"\n', text[i:], re.S).group(1)
+        self.assertNotIn("agree to these digits)", q)
+        self.assertIn("they do not", q)
+        self.assertIn("4.7e-7", q)
+
 
 if __name__ == "__main__":
     unittest.main()
