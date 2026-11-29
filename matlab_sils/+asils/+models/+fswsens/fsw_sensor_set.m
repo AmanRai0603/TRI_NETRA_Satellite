@@ -22,34 +22,34 @@ function [has_gyro, has_st, has_sun, has_es, has_gps, n_heads] = fsw_sensor_set(
     has_gps = 0;
     n_heads = 0;
     if gyro
-        h__579 = 1;
+        h__594 = 1;
     else
-        h__579 = 0;
+        h__594 = 0;
     end
-    has_gyro = h__579;
+    has_gyro = h__594;
     if st
-        h__580 = 1;
+        h__595 = 1;
     else
-        h__580 = 0;
+        h__595 = 0;
     end
-    has_st = h__580;
+    has_st = h__595;
     if (sun || css)
-        h__581 = 1;
+        h__596 = 1;
     else
-        h__581 = 0;
+        h__596 = 0;
     end
-    has_sun = h__581;
+    has_sun = h__596;
     if es
-        h__582 = 1;
+        h__597 = 1;
     else
-        h__582 = 0;
+        h__597 = 0;
     end
-    has_es = h__582;
+    has_es = h__597;
     if gps
-        h__583 = 1;
+        h__598 = 1;
     else
-        h__583 = 0;
+        h__598 = 0;
     end
-    has_gps = h__583;
+    has_gps = h__598;
     n_heads = nh;
 end

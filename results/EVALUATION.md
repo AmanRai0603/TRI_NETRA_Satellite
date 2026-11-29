@@ -4,7 +4,7 @@
 
 ## ais_3u
 
-From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not computed, 189 stated. Closures: 34 blocked, 4 fail.
+From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not computed, 190 stated. Closures: 34 blocked, 4 fail.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -83,6 +83,7 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 | `env_eop_finals_expiry_mjd` | env | stated | 61714 | the design, finals2000A.all (astropy-iers-data 0.2026.11.9.0.35.9): the last row with Bulletin A pole and UT1 - UTC values is MJD 61714 (a prediction, flag P); its rows to MJD 61764 hold no values; the file states no expiry (not stated in the file), so this is the file's last day of data; MJD 61714 is a day in November 2027 |
 | `env_eop_snapshot_mjd` | env | stated | 61353 | the design, the developer's choice (DR-env-002 leaves the date to S12.2): 9 November 2026, the date in the version 0.2026.11.9.0.35.9 of the PyPI package astropy-iers-data that carries finals2000A.all and Leap_Second.dat; finals2000A.all states no date of its own (not stated in the file); MJD 61353 by the calendar |
 | `env_epoch_span` | env | stated | [2.46068e+06, 2.46158e+06] | the design, DR-env-002 (the developer's reading, S12.4, unsigned): 2025.0 to the earliest of 2030.0 (MJD 62502, the end of IGRF-14's 2025-30 secular variation), the leap-second file's expiry (env_leap_second_expiry_mjd, MJD 61584, 28 June 2027, Leap_Second.dat) and the EOP file's last day of values (env_eop_finals_expiry_mjd, MJD 61714, 5 November 2027): Leap_Second.dat limits it, Julian date 2461584.5. First: 2025.0 = 2025-01-01 0 h UTC = MJD 60676. It holds the case's STATED mission.epoch only: a season shift (engine.epoch_days) or a dispersed epoch that carries a run past it is not refused, it warns and records (manifest frame.leap_status, eop_flag), as DR-env-002 says for a run past the expiry, because the sizing's season survey (the case's epoch plus 0, 91.3, 182.6 and 273.9 days) and the campaigns' season draws (up to about a year) pass the files' expiry within the mission year |
+| `env_erp_torque_source` | env | stated | 1 | the design, DR-env-010 (owner question 14, the default; the developer's proposal, unsigned): the torques on Knocke's rings with Knocke's constants, so that orbit (env_erp_force) and torque take one model. Measured at 550 km with the Sun 60 deg from the zenith (adcs-sim tests/earth_light.rs): the point form is within 1.8 % of env_erp_force's rings (16 x 48) for the albedo and the infrared at five latitudes and four azimuths, the torques' rings within 0.8 % of env_erp_force's refined to 64 x 192 on a nadir plate, and the torque within 0.5 % of the one env_erp_force's elements give; the point form (0) is kept as the check the rings are held to |
 | `env_f107_default` | env | stated | 130 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (f107: 130.0) |
 | `env_f107a_default` | env | stated | 130 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (f107a: 130.0) |
 | `env_fast_zonal_degree` | env | stated | 6 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (zonal_max: 6) |
@@ -366,7 +367,7 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 
 ## ais_img_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not computed, 192 stated. Closures: 33 blocked, 4 fail, 1 pass.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not computed, 193 stated. Closures: 33 blocked, 4 fail, 1 pass.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -445,6 +446,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not 
 | `env_eop_finals_expiry_mjd` | env | stated | 61714 | the design, finals2000A.all (astropy-iers-data 0.2026.11.9.0.35.9): the last row with Bulletin A pole and UT1 - UTC values is MJD 61714 (a prediction, flag P); its rows to MJD 61764 hold no values; the file states no expiry (not stated in the file), so this is the file's last day of data; MJD 61714 is a day in November 2027 |
 | `env_eop_snapshot_mjd` | env | stated | 61353 | the design, the developer's choice (DR-env-002 leaves the date to S12.2): 9 November 2026, the date in the version 0.2026.11.9.0.35.9 of the PyPI package astropy-iers-data that carries finals2000A.all and Leap_Second.dat; finals2000A.all states no date of its own (not stated in the file); MJD 61353 by the calendar |
 | `env_epoch_span` | env | stated | [2.46068e+06, 2.46158e+06] | the design, DR-env-002 (the developer's reading, S12.4, unsigned): 2025.0 to the earliest of 2030.0 (MJD 62502, the end of IGRF-14's 2025-30 secular variation), the leap-second file's expiry (env_leap_second_expiry_mjd, MJD 61584, 28 June 2027, Leap_Second.dat) and the EOP file's last day of values (env_eop_finals_expiry_mjd, MJD 61714, 5 November 2027): Leap_Second.dat limits it, Julian date 2461584.5. First: 2025.0 = 2025-01-01 0 h UTC = MJD 60676. It holds the case's STATED mission.epoch only: a season shift (engine.epoch_days) or a dispersed epoch that carries a run past it is not refused, it warns and records (manifest frame.leap_status, eop_flag), as DR-env-002 says for a run past the expiry, because the sizing's season survey (the case's epoch plus 0, 91.3, 182.6 and 273.9 days) and the campaigns' season draws (up to about a year) pass the files' expiry within the mission year |
+| `env_erp_torque_source` | env | stated | 1 | the design, DR-env-010 (owner question 14, the default; the developer's proposal, unsigned): the torques on Knocke's rings with Knocke's constants, so that orbit (env_erp_force) and torque take one model. Measured at 550 km with the Sun 60 deg from the zenith (adcs-sim tests/earth_light.rs): the point form is within 1.8 % of env_erp_force's rings (16 x 48) for the albedo and the infrared at five latitudes and four azimuths, the torques' rings within 0.8 % of env_erp_force's refined to 64 x 192 on a nadir plate, and the torque within 0.5 % of the one env_erp_force's elements give; the point form (0) is kept as the check the rings are held to |
 | `env_f107_default` | env | stated | 130 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (f107: 130.0) |
 | `env_f107a_default` | env | stated | 130 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (f107a: 130.0) |
 | `env_fast_zonal_degree` | env | stated | 6 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (zonal_max: 6) |

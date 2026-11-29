@@ -26,10 +26,10 @@ function [y] = dtc_interp(x)
     if (lo > 0)
         i = (lo - 1);
     end
-    h__327 = i;
-    h__328 = (n - 2);
-    if h__328 < h__327, h__327 = h__328; end
-    i = h__327;
+    h__332 = i;
+    h__333 = (n - 2);
+    if h__333 < h__332, h__332 = h__333; end
+    i = h__332;
     x0 = asils.models.jb2008.dtc_hour(i);
     x1 = asils.models.jb2008.dtc_hour((i + 1));
     y0 = D__DTCFILE((fix((i) / (24))) + 1, ((rem(i, 24) + 2)) + 1);

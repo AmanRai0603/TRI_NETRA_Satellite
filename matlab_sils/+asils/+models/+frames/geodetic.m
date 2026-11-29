@@ -12,18 +12,18 @@ function [lat, lon, h] = geodetic(r)
     a = 6378137;
     f = (1 / 298.257223563);
     e2 = (f * (2 - f));
-    h__605 = ((r(1) * r(1)) + (r(2) * r(2)));
-    if h__605 < 0, h__605 = NaN; else, h__605 = sqrt(h__605); end
-    p = h__605;
+    h__620 = ((r(1) * r(1)) + (r(2) * r(2)));
+    if h__620 < 0, h__620 = NaN; else, h__620 = sqrt(h__620); end
+    p = h__620;
     lon = atan2(r(2), r(1));
     la = atan2(r(3), (p * (1 - e2)));
     nn = a;
     hh = 0;
     for k = (0):((3) - 1)
         sl = sin(la);
-        h__606 = (1 - ((e2 * sl) * sl));
-        if h__606 < 0, h__606 = NaN; else, h__606 = sqrt(h__606); end
-        nn = (a / h__606);
+        h__621 = (1 - ((e2 * sl) * sl));
+        if h__621 < 0, h__621 = NaN; else, h__621 = sqrt(h__621); end
+        nn = (a / h__621);
         hh = ((p / cos(la)) - nn);
         la = atan2(r(3), (p * (1 - ((e2 * nn) / (nn + hh)))));
     end

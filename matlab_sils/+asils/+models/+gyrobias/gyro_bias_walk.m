@@ -10,7 +10,7 @@ function [w, g] = gyro_bias_walk(brw, rrw, dt, g)
     [t__613, t__614] = asils.pc.stream_normal3(g);
     n1 = t__613;
     g = t__614;
-    h__711 = dt;
-    if h__711 < 0, h__711 = NaN; else, h__711 = sqrt(h__711); end
-    w = (brw + ((rrw * h__711) * n1));
+    h__726 = dt;
+    if h__726 < 0, h__726 = NaN; else, h__726 = sqrt(h__726); end
+    w = (brw + ((rrw * h__726) * n1));
 end

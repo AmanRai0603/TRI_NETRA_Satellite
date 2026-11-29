@@ -159,9 +159,10 @@ function m = t_shadow()
     % a sweep across the shadow's edge: the Sun on +x, a 7000 km circular orbit, phi from the anti-Sun axis. The edges
     % are the cone's geometry (Sun and Earth discs of apparent radii a and b, their centres phi apart, the Sun at
     % infinity to 0.003 deg): the umbra ends at phi = b - a, the penumbra at b + a, half lit where the limb crosses
-    % the Sun's centre, phi = b. A shifted edge or a changed radius moves them.
+    % the Sun's centre, phi = b. A shifted edge or a changed radius moves them. The Earth is POP's fine one (S12.10a, E11):
+    % in the equator's plane its radius is the equatorial 6378137 m plus the opaque atmosphere's 12 km.
     f = @asils.models.shadow.shadow_fraction; s = [1.496e11; 0; 0]; r = 7e6;
-    a = asin(6.957e8/norm(s - [-r; 0; 0])); b = asin(6378137/r);
+    a = asin(6.957e8/norm(s - [-r; 0; 0])); b = asin((6378137 + 12000)/r);
     phi = (62:0.002:70)*pi/180;
     nu = zeros(size(phi));
     for k = 1:numel(phi), nu(k) = f(r*[-cos(phi(k)); sin(phi(k)); 0], s); end
@@ -182,11 +183,11 @@ end
 
 function m = t_torques()
     G = facets_([0.34 0.1 0.1], [0;0;0]); I = diag([0.0067 0.042 0.042]); q = [0;0;0;1];
-    p = asils.env.torques(q, [7e6;0;0], [0;7500;0], [2e-5;0;0], [1.5e11;0;0], 1, 4.5e-6, 1e-12, I, G, [0;0;0], 3.986e14, [1 1 1 1]);
+    p = asils.env.torques(q, [7e6;0;0], [0;7500;0], [2e-5;0;0], [1.5e11;0;0], 1, 4.5e-6, 1e-12, I, G, [0;0;0], 3.986e14, [1 1 1 1], zeros(3, 1));
     assert(norm(p(:,1)) < 1e-15, 'GG on a principal axis %.2e', norm(p(:,1)));
     assert(norm(p(:,2)) < 1e-15 && norm(p(:,3)) < 1e-15, 'symmetric box about its CM must see no aero/SRP torque');
     G = facets_([0.34 0.1 0.1], [0; 0; 0.02]);
-    p = asils.env.torques(q, [7e6;0;0], [0;7500;0], [2e-5;0;0], [1.5e11;0;0], 1, 4.5e-6, 1e-12, I, G, [0;0;0], 3.986e14, [1 1 1 1]);
+    p = asils.env.torques(q, [7e6;0;0], [0;7500;0], [2e-5;0;0], [1.5e11;0;0], 1, 4.5e-6, 1e-12, I, G, [0;0;0], 3.986e14, [1 1 1 1], zeros(3, 1));
     assert(norm(p(:,2)) > 0, 'offset CM must give aero torque');
     m = sprintf('GG/aero/SRP symmetry held; aero with 2 cm offset %.2e N m', norm(p(:,2)));
 end
@@ -875,14 +876,17 @@ function m = t_gps_latency()
 end
 
 function m = t_earth_radiation()
-%T_EARTH_RADIATION  Albedo and Earth infrared pressures in closed form (env's albedo_pressure, earth_ir_pressure).
-    rn = 6378137 + 500e3; vf = (6378137/rn)^2;
-    pa = asils.models.albedo.albedo_pressure([rn;0;0], [1.5e11;0;0], 4.56e-6);
-    pi_ = asils.models.earthir.earth_ir_pressure([rn;0;0]);
-    assert(abs(pa - 0.30*4.56e-6*vf) < 1e-20 && abs(pi_ - 237/299792458*vf) < 1e-20, 'pressures');
-    assert(asils.models.albedo.albedo_pressure([rn;0;0], [-1.5e11;0;0], 4.56e-6) == 0, 'night side');
+%T_EARTH_RADIATION  Albedo and Earth infrared pressures in closed form (env's albedo_pressure, earth_ir_pressure): Knocke,
+%   Ries and Tapley (1988)'s zonal albedo and emissivity under the satellite (S12.10a, E13). Over the equator the seasonal
+%   term vanishes and P2 = -1/2: albedo 0.34 - 0.29/2 = 0.195, emissivity 0.68 + 0.18/2 = 0.77, the emitted flux e S/4.
+    rn = 6378137 + 500e3; vf = (6378137/rn)^2; jd = 2461406.5;
+    pa = asils.models.albedo.albedo_pressure([rn;0;0], [1.5e11;0;0], 4.56e-6, jd);
+    pi_ = asils.models.earthir.earth_ir_pressure([rn;0;0], 4.56e-6, jd);
+    assert(abs(pa - 0.195*4.56e-6*vf) < 1e-20 && abs(pi_ - 0.77*4.56e-6/4*vf) < 1e-20, 'pressures');
+    assert(asils.models.albedo.albedo_pressure([rn;0;0], [-1.5e11;0;0], 4.56e-6, jd) == 0, 'night side');
     G = facets_([0.1 0.1 0.34], [0; 0.01; 0]);
-    p = asils.env.torques([0;0;0;1], [rn;0;0], [1;0;0], [0;0;0], [-1.5e11;0;0], 0, 4.56e-6, 0, eye(3), G, [0;0;0], 3.986e14, [0 0 1 0]);
+    te = asils.env.earth_light([0;0;0;1], [rn;0;0], [-1.5e11;0;0], 4.56e-6, jd, G, 0);
+    p = asils.env.torques([0;0;0;1], [rn;0;0], [1;0;0], [0;0;0], [-1.5e11;0;0], 0, 4.56e-6, 0, eye(3), G, [0;0;0], 3.986e14, [0 0 1 0], te);
     F = pi_*0.1*0.34*(1 + 0.3 + 2*0.3/3);
     assert(abs(p(3,3) - 0.01*F) < 1e-12*0.01*F && abs(p(1,3)) < 1e-25 && abs(p(2,3)) < 1e-25, 'IR torque %.4e vs %.4e', p(3,3), 0.01*F);
     m = sprintf('albedo %.2e Pa, IR %.2e Pa at 500 km; IR torque %.2e N m', pa, pi_, p(3,3));

@@ -13,10 +13,10 @@ function [h] = fsw_rotor_targets(n, kind, hmax, h0, h_bias)
     t__528 = ((0):((8) - 1)).';
     for i = t__528(logical((t__528 < n))).'
         if (kind((i) + 1) == 0)
-            h__575 = h_bias;
-            h__576 = (0.25 * hmax((i) + 1));
-            if h__576 < h__575, h__575 = h__576; end
-            h((i) + 1) = h__575;
+            h__590 = h_bias;
+            h__591 = (0.25 * hmax((i) + 1));
+            if h__591 < h__590, h__590 = h__591; end
+            h((i) + 1) = h__590;
         elseif ((kind((i) + 1) == 2) || (kind((i) + 1) == 3))
             h((i) + 1) = h0((i) + 1);
         end

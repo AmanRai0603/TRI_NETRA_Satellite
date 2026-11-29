@@ -10,27 +10,27 @@ function [ar] = lens_area(d, r1, r2)
         ar = 0;
     elseif (d <= asils.pc.fabs((r1 - r2)))
         if (r2 < r1)
-            h__496 = r2;
+            h__511 = r2;
         else
-            h__496 = r1;
+            h__511 = r1;
         end
-        m = h__496;
+        m = h__511;
         ar = (pi * (m * m));
     else
         a = ((((d * d) + (r1 * r1)) - (r2 * r2)) / (2 * d));
         h2 = ((r1 * r1) - (a * a));
         if (h2 > 0)
-            h__497 = h2;
+            h__512 = h2;
         else
-            h__497 = 0;
+            h__512 = 0;
         end
-        h__498 = h__497;
-        if h__498 < 0, h__498 = NaN; else, h__498 = sqrt(h__498); end
-        h = h__498;
-        h__499 = acos((a / r1));
-        if ~isreal(h__499), h__499 = NaN; end
-        h__500 = acos(((d - a) / r2));
-        if ~isreal(h__500), h__500 = NaN; end
-        ar = ((((r1 * r1) * h__499) + ((r2 * r2) * h__500)) - (d * h));
+        h__513 = h__512;
+        if h__513 < 0, h__513 = NaN; else, h__513 = sqrt(h__513); end
+        h = h__513;
+        h__514 = acos((a / r1));
+        if ~isreal(h__514), h__514 = NaN; end
+        h__515 = acos(((d - a) / r2));
+        if ~isreal(h__515), h__515 = NaN; end
+        ar = ((((r1 * r1) * h__514) + ((r2 * r2) * h__515)) - (d * h));
     end
 end

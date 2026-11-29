@@ -22,31 +22,31 @@ function [sig_sun, sig_mag, mag_err] = fsw_mekf_sigmas(sun_fitted, sun_noise, su
     if sun_fitted
         hs = asils.models.fswsens.fsw_hyp(sun_noise, sun_bias_sigma);
         if (hs > 0.005)
-            h__584 = hs;
+            h__599 = hs;
         else
-            h__584 = 0.005;
+            h__599 = 0.005;
         end
-        sig_sun = h__584;
+        sig_sun = h__599;
     else
         ca = (0.5 * css_albedo);
         if (ca > 0.1)
-            h__585 = ca;
+            h__600 = ca;
         else
-            h__585 = 0.1;
+            h__600 = 0.1;
         end
-        sig_sun = h__585;
+        sig_sun = h__600;
     end
     hm = asils.models.fswsens.fsw_hyp(mag_misalign, mag_sf_sigma);
     if (hm > 0.01)
-        h__586 = hm;
+        h__601 = hm;
     else
-        h__586 = 0.01;
+        h__601 = 0.01;
     end
-    sig_mag = h__586;
+    sig_mag = h__601;
     b = asils.models.fswsens.fsw_or_zero(mag_bias);
     bs = asils.models.fswsens.fsw_or_zero(mag_bias_sigma);
     nz = asils.models.fswsens.fsw_or_zero(mag_noise);
-    h__587 = (((b * b) + (3 * (bs * bs))) + (3 * (nz * nz)));
-    if h__587 < 0, h__587 = NaN; else, h__587 = sqrt(h__587); end
-    mag_err = h__587;
+    h__602 = (((b * b) + (3 * (bs * bs))) + (3 * (nz * nz)));
+    if h__602 < 0, h__602 = NaN; else, h__602 = sqrt(h__602); end
+    mag_err = h__602;
 end

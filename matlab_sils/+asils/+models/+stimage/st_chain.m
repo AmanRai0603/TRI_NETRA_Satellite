@@ -64,12 +64,12 @@ function [q_body, ok, spots, identified, used, cr, cm, img, work, ia, ib, pi, pj
         mag = zeros(32, 1);
         for k = (0):((ns) - 1)
             b((k) + 1, :) = asils.models.facets.unit_or_zero([((sp((k) + 1, 1) - cam.c) / cam.f); ((sp((k) + 1, 2) - cam.c) / cam.f); 1]).';
-            h__773 = sp((k) + 1, 3);
-            h__774 = 1;
-            if h__774 > h__773, h__773 = h__774; end
-            h__775 = log10((h__773 / cam.flux0));
-            if ~isreal(h__775), h__775 = NaN; end
-            mag((k) + 1) = (6 - (2.5 * h__775));
+            h__788 = sp((k) + 1, 3);
+            h__789 = 1;
+            if h__789 > h__788, h__788 = h__789; end
+            h__790 = log10((h__788 / cam.flux0));
+            if ~isreal(h__790), h__790 = NaN; end
+            mag((k) + 1) = (6 - (2.5 * h__790));
         end
         [t__686, t__687, t__688, t__689, t__690, t__691, t__692] = asils.models.stidentify.st_identify(b, mag, ns, pi, pj, pa, cr, cm, nc, cam.id_tol, cam.mag_tol);
         id = t__686;

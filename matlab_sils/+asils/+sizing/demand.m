@@ -97,7 +97,9 @@ function [P, sv] = survey_(caseFile, set)
                 q = asils.alg.guidance.guidance(g.mode, r, vv, t, z4, 0, 0, 0, z3, z4, g.sun_axis, g.roll_axis, unit_(E.sun_rel), false);
             end
             qs(16*kk + 4*(a - 1) + (1:4)) = q;
-            p = asils.env.torques(q, r, E.v_rel, E.b_eci, E.sun_rel, E.nu, E.p_srp, E.rho, P.sc.I, facets, P.sc.m_res, P.mu, P.env.on);
+            te = zeros(3, 1);
+            if P.env.on(3), te = asils.env.earth_light(q, r, E.sun_rel, E.p_srp, P.jd0 + t/86400, facets, P.env.erp_torque_source); end
+            p = asils.env.torques(q, r, E.v_rel, E.b_eci, E.sun_rel, E.nu, E.p_srp, E.rho, P.sc.I, facets, P.sc.m_res, P.mu, P.env.on, te);
             tau(12*kk + 3*(a - 1) + (1:3)) = (p(:, 1) + p(:, 2)) + (p(:, 3) + p(:, 4));
         end
     end

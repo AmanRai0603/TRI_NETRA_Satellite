@@ -12,9 +12,9 @@ function [v, h, idx] = kpi_wheel_peak(h, nr, idx, ni)
     v = NaN;
     for i = (0):((ni) - 1)
         for r = (0):((nr) - 1)
-            h__648 = h((((idx((i) + 1) * nr) + r)) + 1);
-            if h__648 < 0, h__648 = -h__648; elseif h__648 == 0, h__648 = 0; end
-            v = asils.models.kpistats.kpi_max(v, h__648);
+            h__663 = h((((idx((i) + 1) * nr) + r)) + 1);
+            if h__663 < 0, h__663 = -h__663; elseif h__663 == 0, h__663 = 0; end
+            v = asils.models.kpistats.kpi_max(v, h__663);
         end
     end
 end

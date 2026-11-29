@@ -175,7 +175,8 @@ fn survey(root: &Path, case_file: &Path, sets: &[(String, String)]) -> Result<(C
                                     None => Guid { sun_eci: unit(&e.sun_rel), sun_axis, roll_axis, ..Default::default() } };
             let q = guidance(mode as i32, &r, &vv, t, &g).q;
             qs[16*kk + 4*a..16*kk + 4*a + 4].copy_from_slice(&q);
-            let p = torques::torques(&q, &r, &e.v_rel, &e.b_eci, &e.sun_rel, e.nu, e.p_srp, e.rho, &c.inertia, &facets, &c.m_res, c.mu, c.env_on);
+            let tau_earth = if c.env_on[2] { torques::earth_light(&q, &r, &e.sun_rel, e.p_srp, c.jd0 + t/86400.0, &facets, c.erp_torque_source) } else { [0.0; 3] };
+            let p = torques::torques(&q, &r, &e.v_rel, &e.b_eci, &e.sun_rel, e.nu, e.p_srp, e.rho, &c.inertia, &facets, &c.m_res, c.mu, c.env_on, &tau_earth);
             tau[12*kk + 3*a..12*kk + 3*a + 3].copy_from_slice(&add(&add(&p[0], &p[1]), &add(&p[2], &p[3])));
         }
     }

@@ -89,13 +89,14 @@ function rec = run(scenarioId, caseFile, varargin)
     % o.checkpoint_s of wall time, and a run that finds it goes on from it (the same run: every state is in it)
     env_step = rt.env*dt;                          % the refresh step the loop really takes (a whole number of control steps)
     b_span = {};                                   % the field at the refresh before and at the next, while it is interpolated
+    tau_earth = zeros(3, 1);                       % the Earth's radiation torque, taken at each refresh (env_erp_torque_source)
     ckpt = asils.util.getf(o, 'checkpoint', ''); ckpt_every = asils.util.getf(o, 'checkpoint_s', 600);
     k0 = 0; wall0 = 0; tcp = tic;
     if ~isempty(ckpt) && exist(ckpt, 'file') == 2
         C_ = load(ckpt);
         k0 = C_.k + 1; wall0 = C_.wall;
         O = C_.O; U = C_.U; F = C_.F; bus = C_.bus; x = C_.x; R_ = C_.R_; a = C_.a; prop = C_.prop; eacc = C_.eacc;
-        b_eci = C_.b_eci; b_span = C_.b_span; sun_rel = C_.sun_rel; moon_rel = C_.moon_rel; nu = C_.nu; v_rel = C_.v_rel; rho = C_.rho; psrp = C_.psrp; v_earth = C_.v_earth;
+        b_eci = C_.b_eci; b_span = C_.b_span; tau_earth = C_.tau_earth; sun_rel = C_.sun_rel; moon_rel = C_.moon_rel; nu = C_.nu; v_rel = C_.v_rel; rho = C_.rho; psrp = C_.psrp; v_earth = C_.v_earth;
         log = C_.log; last_mode = C_.last_mode; j = C_.j; fdone = C_.fdone; ledger = C_.ledger; tau_prev = C_.tau_prev; t_prev = C_.t_prev;
         clear C_
         if ~o.quiet, fprintf('  resumed from %s at t = %.1f s\n', ckpt, k0*dt); end
@@ -114,6 +115,8 @@ function rec = run(scenarioId, caseFile, varargin)
                 b_span = {};
             end
             b_eci = E.b_eci; sun_rel = E.sun_rel; moon_rel = E.moon_rel; nu = E.nu; v_rel = E.v_rel; rho = E.rho; psrp = E.p_srp; v_earth = E.v_earth;
+            % the Earth's albedo and infrared on the faces (S12.10a, E13: Knocke's rings), with this refresh's attitude, held to the next
+            if P.env.on(3), tau_earth = asils.env.earth_light(x.q, r, sun_rel, psrp, P.jd0 + t/86400, facets, P.env.erp_torque_source); end
         end
         if ~isempty(b_span), b_eci = asils.models.truthfield.field_interp(b_span{2}, b_span{3}, (t - b_span{1})/env_step); end
         if ~isempty(faults), [U, fdone, log] = asils.faults.apply(faults, t, U, fdone, log); end
@@ -164,7 +167,7 @@ function rec = run(scenarioId, caseFile, varargin)
 
         %% actuators, torques, the plant
         [U, a, prop] = asils.devices.actuate(U, dev, cmd, x, a, prop, dt);
-        parts = asils.env.torques(x.q, r, v_rel, b_eci, sun_rel, nu, psrp, rho, P.sc.I, facets, P.sc.m_res, P.mu, P.env.on);
+        parts = asils.env.torques(x.q, r, v_rel, b_eci, sun_rel, nu, psrp, rho, P.sc.I, facets, P.sc.m_res, P.mu, P.env.on, tau_earth);
         tau_d = (parts(:, 1) + parts(:, 2)) + (parts(:, 3) + parts(:, 4));
         tau_mtq = asils.models.coiltorque.coil_torque(a.m_b, sky.b_b);
         eacc = [eacc(1) + a.p_mtq, eacc(2) + a.p_mex, eacc(3) + a.p_rcs];
@@ -211,7 +214,7 @@ function rec = run(scenarioId, caseFile, varargin)
         H = asils.hal.pace(H, t);                  % real-time pacing for OILS / HILS
         if ~isempty(ckpt) && toc(tcp) > ckpt_every
             wall = wall0 + toc(tic_all); %#ok<NASGU>
-            save('-binary', [ckpt '.tmp'], 'k', 'wall', 'O', 'U', 'F', 'bus', 'x', 'R_', 'a', 'prop', 'eacc', 'b_eci', 'b_span', 'sun_rel', ...
+            save('-binary', [ckpt '.tmp'], 'k', 'wall', 'O', 'U', 'F', 'bus', 'x', 'R_', 'a', 'prop', 'eacc', 'b_eci', 'b_span', 'tau_earth', 'sun_rel', ...
                  'moon_rel', 'nu', 'v_rel', 'rho', 'psrp', 'v_earth', 'log', 'last_mode', 'j', 'fdone', 'ledger', 'tau_prev', 't_prev');
             movefile([ckpt '.tmp'], ckpt, 'f');
             tcp = tic;

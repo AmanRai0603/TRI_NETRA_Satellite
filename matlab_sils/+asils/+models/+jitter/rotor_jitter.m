@@ -17,21 +17,21 @@ function [j] = rotor_jitter(n, h, jrot, us, ud, jmin, d, wbw)
     for i = (0):((n) - 1)
         t = 0;
         if ((~((us((i) + 1) == 0) && (ud((i) + 1) == 0))) && (jrot((i) + 1) > 0))
-            h__689 = h((i) + 1);
-            if h__689 < 0, h__689 = -h__689; elseif h__689 == 0, h__689 = 0; end
-            w = (h__689 / jrot((i) + 1));
+            h__704 = h((i) + 1);
+            if h__704 < 0, h__704 = -h__704; elseif h__704 == 0, h__704 = 0; end
+            w = (h__704 / jrot((i) + 1));
             if (~isfinite(w))
                 w = 0;
             end
-            h__690 = (w * w);
-            h__691 = (wbw * wbw);
-            if h__691 > h__690, h__690 = h__691; end
-            th = (((((us((i) + 1) * d) + ud((i) + 1)) * w) * w) / (jmin * h__690));
+            h__705 = (w * w);
+            h__706 = (wbw * wbw);
+            if h__706 > h__705, h__705 = h__706; end
+            th = (((((us((i) + 1) * d) + ud((i) + 1)) * w) * w) / (jmin * h__705));
             t = (th * th);
         end
         th2 = (th2 + t);
     end
-    h__692 = th2;
-    if h__692 < 0, h__692 = NaN; else, h__692 = sqrt(h__692); end
-    j = ((h__692 * (180 / pi)) * 3600);
+    h__707 = th2;
+    if h__707 < 0, h__707 = NaN; else, h__707 = sqrt(h__707); end
+    j = ((h__707 * (180 / pi)) * 3600);
 end

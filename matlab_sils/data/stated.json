@@ -48,6 +48,7 @@
    2460676.5,
    2461584.5
   ],
+  "env_erp_torque_source": 1.0,
   "env_f107_default": 130.0,
   "env_f107a_default": 130.0,
   "env_fast_zonal_degree": 6.0,

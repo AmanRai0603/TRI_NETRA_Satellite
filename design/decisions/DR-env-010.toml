@@ -11,10 +11,10 @@ owner_question_stage = "S12"
 items = ["E13"]
 context = "Albedo is a point at nadir with constants differing from their comments (0.30 against 0.31, 237 against 235 W/m2; S7.4/albedo.pc:4-12, earthir.pc:4-10); POP's Knocke rings (S7.6/erp.pc) are not used for torques."
 current = "a point at nadir"
-choice = "The torques use Knocke's 1988 rings with Knocke's constants. S12.1 (the developer's proposal, unsigned)."
+choice = "The torques use Knocke's 1988 rings with Knocke's constants. S12.1 (the developer's proposal, unsigned). S12.10a (the developer's revision, unsigned): l3_dist_row_04 and l3_dist_row_05 hold Knocke's zonal albedo and emissivity (a0 0.34, c0 0, c1 0.10, c2 0, a2 0.29; e0 0.68, k0 0, k1 -0.07, k2 0, e2 -0.18; seasons from 22 December 1981 over the Julian year; emitted flux e S/4), as Orekit 12.2's KnockeRediffusedForceModel transcribes the paper (the paper itself not read here); l3_dist_row_03 sums each element of the visible Earth as a beam on the faces, over 6 rings of 16 segments in the nadir angle seen from the satellite (within 1 % of env_erp_force's rings refined to 64 x 192 on a nadir plate, 0.5 % of the torque env_erp_force's 16 x 48 elements give); the Earth's light torque is taken at each environment refresh with that refresh's attitude and held to the next. The point at the nadir stays as the stated source 0 and the form the rings are held to (within 1.8 % of them at 550 km, Sun zenith 60 deg, measured)."
 rationale = "The same model in orbit and torque, with every constant equal to its cited source."
-consequences = "The albedo pressure at 550 km, Sun zenith 60 deg, moves by up to 10 %."
-sets = ["l3_dist_row_04 and l3_dist_row_05, env_erp_force (rings; to be stated in S12.10 as env_erp_torque_source)"]
+consequences = "The albedo pressure at 550 km, Sun zenith 60 deg, moves by up to 10 %. Measured (S12.10a): the albedo is now 0.195 over the equator and above 0.5 at the poles (0.30 everywhere before), the emitted flux 0.77 S/4 = 263 W/m^2 over the equator and about 0.5 S/4 at the poles (237 W/m^2 everywhere before)."
+sets = ["env_erp_torque_source (S12.10a: 1, Knocke's rings, the default; 0 the point at the nadir)", "l3_dist_row_04 (albedo.pc: knocke_season, knocke_albedo, the point form albedo_pressure) and l3_dist_row_05 (earthir.pc: knocke_emissivity, earth_ir_pressure)", "l3_dist_row_03 (radiation.pc: sun_light_torque, earth_light_frame, earth_light_element, earth_light_torque over EARTH_LIGHT_NETA 6 rings of EARTH_LIGHT_NAZ 16 segments)"]
 revisit_when = "a source with a different ring set is chosen"
 signature = {}
 

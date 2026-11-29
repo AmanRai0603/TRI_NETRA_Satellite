@@ -67,7 +67,7 @@ fn gravity_gradient_pitch_libration_period() {
     let mut prev = d0;
     for k in 0..steps {
         let t = k as f64*dt;
-        let tau = torques::torques(&x.q, &rn(t), &[0.0; 3], &[0.0; 3], &[1.0, 0.0, 0.0], 1.0, 0.0, 0.0, &i, &Facets::boxed(&[0.1, 0.1, 0.1], &[0.0; 3], 0.8, 0.8, 0.05, 0.6, 0.5), &[0.0; 3], MU, [true, false, false, false])[0];
+        let tau = torques::torques(&x.q, &rn(t), &[0.0; 3], &[0.0; 3], &[1.0, 0.0, 0.0], 1.0, 0.0, 0.0, &i, &Facets::boxed(&[0.1, 0.1, 0.1], &[0.0; 3], 0.8, 0.8, 0.05, 0.6, 0.5), &[0.0; 3], MU, [true, false, false, false], &[0.0; 3])[0];
         x = plant::step(&x, dt, &b, &tau, &[0.0; NR], &[0.0; NG]);
         let rel = mm(&dcm(&x.q), &transpose(&lv(t + dt)));
         let th = (-rel[0][2]).asin();
@@ -88,13 +88,16 @@ fn nu_at(a: f64, phi: f64) -> f64 { shadow_fraction([-a*phi.cos(), a*phi.sin(), 
 /// Applications 4th ed., Section 5.3 (conical shadow geometry): the umbra cone has half angle
 /// alpha = asin((Rsun - Re)/D); the satellite at angle phi from the anti-Sun axis is in umbra when
 /// a sin(phi + alpha) / cos(alpha) < Re, so the umbra arc is 2 (asin(Re cos(alpha)/a) - alpha) and the duration arc/n.
+/// S12.10a (E11): the shadowing Earth is POP's fine one, an oblate Earth with an opaque atmosphere 12 km high (the Octave POP's
+/// srp.eclipse hAtm); in this equatorial orbit (z = 0) its radius is the equatorial one plus the 12 km.
 #[test]
 fn umbra_duration_matches_the_conical_closed_form() {
     let a = R_E + 550e3;
     let n = (MU/(a*a*a)).sqrt();
     let rs = adcs_sim_core::gen::shadow::SHADOW_R_SUN;
-    let alpha = ((rs - R_E)/AU_M).asin();
-    let phi_u = (R_E*alpha.cos()/a).asin() - alpha;
+    let re = R_E + 12000.0;
+    let alpha = ((rs - re)/AU_M).asin();
+    let phi_u = (re*alpha.cos()/a).asin() - alpha;
     let want = 2.0*phi_u/n;
     // the engine's umbra edge: nu == 0 inside, bisected from the anti-Sun axis outward
     let (mut lo, mut hi) = (0.0f64, 1.5f64);
@@ -132,7 +135,7 @@ fn flat_plate_drag_torque() {
     let (rho, v) = (3.0e-12, 7600.0);
     let f = 0.5*rho*v*v*cd*0.1*0.34;
     let i = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
-    let t = torques::torques(&[0.0, 0.0, 0.0, 1.0], &[7.0e6, 0.0, 0.0], &[-v, 0.0, 0.0], &[0.0; 3], &[1.0, 0.0, 0.0], 0.0, 0.0, rho, &i, &box_facets(), &[0.0; 3], MU, [false, true, false, false])[1];
+    let t = torques::torques(&[0.0, 0.0, 0.0, 1.0], &[7.0e6, 0.0, 0.0], &[-v, 0.0, 0.0], &[0.0; 3], &[1.0, 0.0, 0.0], 0.0, 0.0, rho, &i, &box_facets(), &[0.0; 3], MU, [false, true, false, false], &[0.0; 3])[1];
     eprintln!("drag torque {:?} want {:.6e}", t, 0.01*f);
     assert!((t[2] - 0.01*f).abs() < 1e-12 && t[0].abs() < 1e-12 && t[1].abs() < 1e-12, "{t:?} vs {}", 0.01*f);
 }

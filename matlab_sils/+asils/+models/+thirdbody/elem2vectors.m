@@ -20,9 +20,9 @@ function [j, e] = elem2vectors(ecc, inc, om, w)
     cw = cos(w);
     sw = sin(w);
     ehat = [((cw * node(1)) + (sw * ip(1))); ((cw * node(2)) + (sw * ip(2))); ((cw * node(3)) + (sw * ip(3)))];
-    h__541 = (1 - (ecc * ecc));
-    if h__541 < 0, h__541 = NaN; else, h__541 = sqrt(h__541); end
-    sj = h__541;
+    h__556 = (1 - (ecc * ecc));
+    if h__556 < 0, h__556 = NaN; else, h__556 = sqrt(h__556); end
+    sj = h__556;
     j = [(sj * jhat(1)); (sj * jhat(2)); (sj * jhat(3))];
     e = [(ecc * ehat(1)); (ecc * ehat(2)); (ecc * ehat(3))];
 end

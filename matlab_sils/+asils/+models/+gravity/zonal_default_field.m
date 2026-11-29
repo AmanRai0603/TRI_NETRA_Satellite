@@ -18,8 +18,8 @@ function [gm, re, cbar] = zonal_default_field()
     cbar(1) = 1;
     for k = (0):((5) - 1)
         n = (k + 2);
-        h__287 = ((2 * n) + 1);
-        if h__287 < 0, h__287 = NaN; else, h__287 = sqrt(h__287); end
-        cbar(((n * 7)) + 1) = ((-(D__GRAV_DEFAULT_J((k) + 1))) / h__287);
+        h__292 = ((2 * n) + 1);
+        if h__292 < 0, h__292 = NaN; else, h__292 = sqrt(h__292); end
+        cbar(((n * 7)) + 1) = ((-(D__GRAV_DEFAULT_J((k) + 1))) / h__292);
     end
 end

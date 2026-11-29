@@ -15,11 +15,11 @@ function [p] = pinv_rows(a, n)
     end
     tr = (((s(1, 1) + s(2, 2)) + s(3, 3)) / 3);
     if (tr > 1e-30)
-        h__595 = tr;
+        h__610 = tr;
     else
-        h__595 = 1e-30;
+        h__610 = 1e-30;
     end
-    eps = (1e-12 * h__595);
+    eps = (1e-12 * h__610);
     for i = (0):((3) - 1)
         s((i) + 1, (i) + 1) = (s((i) + 1, (i) + 1) + eps);
     end

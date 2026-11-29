@@ -11,9 +11,9 @@ function [nrm] = drag_array_normal(axis, s_hat_b)
     proj = [(s_hat_b(1) - (d * ax(1))); (s_hat_b(2) - (d * ax(2))); (s_hat_b(3) - (d * ax(3)))];
     if (asils.models.gravity.onorm(proj) < 1e-9)
         t = [1; 0; 0];
-        h__180 = ax(1);
-        if h__180 < 0, h__180 = -h__180; elseif h__180 == 0, h__180 = 0; end
-        if (h__180 > 0.9)
+        h__182 = ax(1);
+        if h__182 < 0, h__182 = -h__182; elseif h__182 == 0, h__182 = 0; end
+        if (h__182 > 0.9)
             t = [0; 1; 0];
         end
         d2 = (t(1)*ax(1) + t(2)*ax(2) + t(3)*ax(3));

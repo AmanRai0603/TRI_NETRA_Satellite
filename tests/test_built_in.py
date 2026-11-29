@@ -169,15 +169,18 @@ class BuiltIn(unittest.TestCase):
         generated into adcs-sim-core; env has no built-in node left."""
         moved = {"l3_dist_row_01", "l3_dist_row_02", "l3_dist_row_03", "l3_dist_row_04", "l3_dist_row_05", "l3_dist_row_06",
                  "l3_dist_row_09", "l3_dist_row_10", "m2_7"}
+        # S12.10a revised the Earth's light (Knocke's rings, E13) and the shadow (POP's fine Earth, E11)
+        revised = {"l3_dist_row_03", "l3_dist_row_04", "l3_dist_row_05", "l3_dist_row_10"}
         for nid in moved | {"env_moon_fast"}:
             _k, x = self.nodes[nid]
             rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
+            rev = "S12.10a" if nid in revised else "S7.4"
             self.assertEqual(self.beh(nid), "method", nid)
-            self.assertIn("the developer's revision S7.4", rows[("code", "pseudocode")][1], nid)
+            self.assertIn(f"the developer's revision {rev}", rows[("code", "pseudocode")][1], nid)
             self.assertTrue(rows[("code", "transcribes")][0], nid)
             self.assertEqual(rows[("code", "generate")][0], "adcs-sim-core", nid)
             self.assertEqual(x["sealed_as"], "unconfirmed", nid)
-            self.assertTrue(any(w.startswith("the developer's revision S7.4") and "not yet signed by a person" in w for w in x["why"]), nid)
+            self.assertTrue(any(w.startswith(f"the developer's revision {rev}") and "not yet signed by a person" in w for w in x["why"]), nid)
         self.assertNotIn("env", health.built_in(REG)["by_group"])
 
     def test_the_plant_is_methods_the_developer_transcribed(self):

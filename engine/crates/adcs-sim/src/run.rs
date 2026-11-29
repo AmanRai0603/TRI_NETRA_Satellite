@@ -614,6 +614,7 @@ pub fn run(c: &Config, o: &Opts) -> Result<Record, Error> {
     let mut held = Held::default();
     let env_step = rt.env as f64*dt;          // the refresh step the loop really takes (a whole number of control steps)
     let mut b_span: Option<(f64, V3, V3)> = None;     // the field at the refresh before and at the next, while it is interpolated
+    let mut tau_earth = [0.0f64; 3];                   // the Earth's radiation torque, taken at each refresh (env_erp_torque_source)
     let (mut ledger, mut tau_prev, mut t_prev) = (Ledger::default(), [0.0f64; 3], f64::NEG_INFINITY);
     ledger.sched_cross = vec![0; p.n_sched as usize];
     for k in 0..=rt.n {
@@ -626,6 +627,8 @@ pub fn run(c: &Config, o: &Opts) -> Result<Record, Error> {
             if c.field_interp && rt.env > 1 { b_span = Some((t, ev.b_eci, orb.field_ahead(t + env_step, c.jd0, &gh, c.igrf_nmax, err.as_ref()))); }
             b_eci = ev.b_eci; sun_rel = ev.sun_rel; moon_rel = ev.moon_rel; nu = ev.nu; v_rel = ev.v_rel; rho = ev.rho; psrp = ev.p_srp; v_earth = ev.v_earth;
             orb.set_attitude(transpose(&dcm(&x.q)));      // attitude -> POP (box-wing / panel models read it)
+            // the Earth's albedo and infrared on the faces (S12.10a, E13: Knocke's rings), with this refresh's attitude, held to the next
+            if c.env_on[2] { tau_earth = torques::earth_light(&x.q, &r, &sun_rel, psrp, c.jd0 + t/86400.0, &facets, c.erp_torque_source); }
         }
         if let Some((t0, b0, b1)) = b_span { b_eci = field::interp(&b0, &b1, (t - t0)/env_step); }
         u.faults(c, t, &mut fault_done, &mut log)?;
@@ -685,7 +688,7 @@ pub fn run(c: &Config, o: &Opts) -> Result<Record, Error> {
         actuate(&mut u, c, &cmd, &x, &mut a, &mut prop);
 
         // ---- torques, plant ----
-        let parts = torques::torques(&x.q, &r, &v_rel, &b_eci, &sun_rel, nu, psrp, rho, &c.inertia, &facets, &c.m_res, c.mu, c.env_on);
+        let parts = torques::torques(&x.q, &r, &v_rel, &b_eci, &sun_rel, nu, psrp, rho, &c.inertia, &facets, &c.m_res, c.mu, c.env_on, &tau_earth);
         let tau_d = add(&add(&parts[0], &parts[1]), &add(&parts[2], &parts[3]));
         let tau_mtq = coil_torque(&a.m_b, &sky.b_b);
         eacc = [eacc[0] + a.p_mtq, eacc[1] + a.p_mex, eacc[2] + a.p_rcs];

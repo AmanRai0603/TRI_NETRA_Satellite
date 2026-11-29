@@ -1,0 +1,35 @@
+## The Earth's emitted (infrared) light, by the zonal model of Knocke, Ries and Tapley (1988, AIAA 88-4292): the emissivity
+## at geocentric latitude lat is e0 + e1 P1(sin lat) + e2 P2(sin lat), e1 = k0 + k1 cos(w (t - t0)) + k2 sin(w (t - t0)) on
+## the albedo's seasons (albedo.pc), and an element of the Earth emits e S/4, S the Sun's flux (the Earth's mean absorbed
+## sunlight spread over its sphere). The constants are Knocke's as Orekit 12.2 transcribes them (KnockeRediffusedForceModel:
+## E0, K0, K1, K2, E2, and the emitted flux e S / 4; Apache-2.0), the paper itself not read here. S is the Sun's flux at
+## the satellite, the pressure p_sun times c, as Orekit takes the flux at the Sun's distance.
+## The point form at the nadir, the emitted pressure times the view factor (Re/r)^2, is the form the rings are held to
+## and the torques' source 0 (env_erp_torque_source); the torques fly the rings (radiation.pc, l3_dist_row_03).
+## The developer's revision (S12.10a, E13; DR-env-010, owner question 14, the default), unsigned.
+module earthir
+
+## Knocke's emissivity: the mean, the seasonal first-degree term's constant, cosine and sine parts, and the second-degree
+## term.
+const KNOCKE_E0 = 0.68
+const KNOCKE_K0 = 0.0
+const KNOCKE_K1 = -0.07
+const KNOCKE_K2 = 0.0
+const KNOCKE_E2 = -0.18
+
+## Knocke's emissivity at geocentric latitude lat [rad] on the UTC Julian date jd.
+fn knocke_emissivity(lat: real[1] in -1.6 .. 1.6, jd: real[1] in 2440000 .. 2480000) -> e: real[1]
+    let cs, sn = knocke_season(jd)
+    let s = sin(lat)
+    let e1 = KNOCKE_K0 + KNOCKE_K1*cs + KNOCKE_K2*sn
+    e = KNOCKE_E0 + e1*s + KNOCKE_E2*0.5*(3.0*s*s - 1.0)
+end
+
+## The infrared pressure [N/m^2] on a plate facing the Earth's centre at the inertial position r, p_sun the Sun's pressure
+## at the satellite, on the UTC Julian date jd: the Earth a point at the nadir, emitting e S/4 with Knocke's e under it.
+fn earth_ir_pressure(r: vec3[m] in -8e6 .. 8e6, p_sun: real[Pa] in 4e-6 .. 5e-6, jd: real[1] in 2440000 .. 2480000) -> p: real[Pa]
+    let rn = norm(r)
+    let vf = (R_E/rn)*(R_E/rn)
+    let lat = asin(clamp(r[2]/rn, -1.0, 1.0))
+    p = knocke_emissivity(lat, jd)*p_sun/4.0*vf
+end

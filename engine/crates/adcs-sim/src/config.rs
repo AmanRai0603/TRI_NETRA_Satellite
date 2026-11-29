@@ -53,6 +53,9 @@ pub struct Config {
     /// where the precision orbit's density takes its indices from (env_sw_source, S12.9a; `gen::swindex::SWSOURCE_*`): 0 the
     /// manual values above (the default), 1 the dated CelesTrak SW-All table, 2 JB2008's SET indices
     pub sw_source: i64,
+    /// where the attitude torques take the Earth's light from (env_erp_torque_source, S12.10a; `adcs_sim_core::gen::radiation::
+    /// EARTHLIGHTSOURCE_*`): 1 Knocke's rings (the default), 0 the point at the nadir
+    pub erp_torque_source: i64,
     pub igrf_nmax: usize, pub env_dt_s: f64, pub field_interp: bool, pub field_error: bool, pub crust_rms_nt: f64, pub dst_nt: f64, pub env_on: [bool; 4],
     pub mass_kg: f64, pub inertia: [[f64; 3]; 3], pub box_m: [f64; 3], pub cm_offset_m: [f64; 3], pub aref_m2: f64, pub cd: f64, pub refl: f64,
     pub sigma_n: f64, pub sigma_t: f64, pub vb_ratio: f64, pub spec_frac: f64, pub m_res: [f64; 3],
@@ -828,6 +831,7 @@ impl Config {
             frame_build: frame_build(&st)?, epoch_span,
             f107: st.get("env_f107_default")?, f107a: st.get("env_f107a_default")?, kp: st.get("env_kp_default")?, ap: st.get("env_ap_default")?,
             sw_source: st.whole("env_sw_source", 0, 2)? as i64,
+            erp_torque_source: st.whole("env_erp_torque_source", 0, 1)? as i64,
             igrf_nmax: st.whole("env_field_degree", 1, 13)?, env_dt_s: st.get("env_refresh_step")?, field_interp: st.flag("env_field_interpolation")?, field_error: st.flag("env_field_error_on")?,
             crust_rms_nt: st.get("env_field_crustal_rms")?, dst_nt: st.get("env_dst_default")?,
             env_on: [st.flag("env_torque_gravity_gradient")?, st.flag("env_torque_aero")?, st.flag("env_torque_radiation")?, st.flag("env_torque_magnetic")?],

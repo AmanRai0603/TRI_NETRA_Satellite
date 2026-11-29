@@ -5107,3 +5107,59 @@ source = "DR-env-003 (docs/S12_INVENTORY.md P6 and S11's survey finding, owner q
 generate = ["adcs-design"]
 uses = ["env/activity.pc"]
 why = "the survey's high entry carries the table's Ap and its low and high levels are the standard's, one table with the bundle (P6)"
+
+[[revision]]
+id = "S12.10a"
+at = "2026-11-29T19:00:00Z"
+by = "the developer"
+about = "E13 and E11 of docs/S12_INVENTORY.md (S12.10). E13 (decision DR-env-010, owner question 14, the default, unsigned): the attitude torques took the Earth's albedo and infrared from a point at the nadir with one albedo (0.30, the code's comment citing 0.31) and one emitted flux (237 W/m^2, cited 235) the world over, while env_erp_force presses the orbit with Knocke, Ries and Tapley (1988)'s zonal model over the visible Earth. The torques now fly Knocke's zonal albedo and emissivity with Knocke's constants (a0 0.34, c0 0, c1 0.10, c2 0, a2 0.29; e0 0.68, k0 0, k1 -0.07, k2 0, e2 -0.18; seasons from 22 December 1981 over the Julian year; emitted flux e S/4) over rings of the visible Earth, each element's beam on the faces; the stated node env_erp_torque_source (1, the rings; 0 the point at the nadir, the form the rings are held to) says so. The constants are Orekit 12.2's transcription of the paper (KnockeRediffusedForceModel.java, Apache-2.0, fetched from Maven Central); THE PAPER ITSELF WAS NOT READ HERE. The rings of the torques are in the nadir angle seen from the satellite (6 of 16 segments), env_erp_force's model by another quadrature: within 0.8 % of env_erp_force's rings refined to 64 x 192 on a nadir plate (as its own 16 x 48 are), within 0.5 % of the torque its 16 x 48 elements give. The Earth's light torque is taken at each environment refresh with that refresh's attitude and held to the next, as the Sun, the shadow and the density are held (a 96-element sum each control step would multiply the twin's cost). E11 (no owner decision): the loop's shadow (l3_dist_row_10) was a sphere of 6378137 m; it is env_srp_force's fine model, an oblate Earth (WGS-84) with an opaque atmosphere 12 km high, entry and exit at 550 km within 1e-3 s of srp_eclipse's (they were 3.04 s apart). Unsigned: the developer's revision"
+
+[[revision.node]]
+id = "env_erp_torque_source"
+group = "env"
+parent = "l3_dist"
+label = "Source of the Earth's light for the attitude torques"
+behaviour = "stated"
+question = "From what do the attitude torques take the Earth's reflected and emitted light (l3_dist_row_03 to 05): 0 a point at the nadir with Knocke's albedo and emissivity under the satellite, 1 Knocke, Ries and Tapley (1988)'s zonal model over rings of the visible Earth, each element's beam on the faces?"
+content = [["value", "number", "1"], ["value", "source", "DR-env-010 (owner question 14, the default; the developer's proposal, unsigned): the torques on Knocke's rings with Knocke's constants, so that orbit (env_erp_force) and torque take one model. Measured at 550 km with the Sun 60 deg from the zenith (adcs-sim tests/earth_light.rs): the point form is within 1.8 % of env_erp_force's rings (16 x 48) for the albedo and the infrared at five latitudes and four azimuths, the torques' rings within 0.8 % of env_erp_force's refined to 64 x 192 on a nadir plate, and the torque within 0.5 % of the one env_erp_force's elements give; the point form (0) is kept as the check the rings are held to"]]
+why = "the source of the Earth's light in the attitude torques as a stated node (DR-env-010's sets), read by the engine and the twin by name"
+
+[[revision.method]]
+node = "l3_dist_row_04"
+pseudocode = "design/revisions/S12.10a/albedo.pc"
+path = "env/albedo.pc"
+transcribes = "design/revisions/S7.4/albedo.pc as S7.4 left it, with Knocke's zonal albedo (knocke_season, knocke_albedo, its constants and epoch) in place of the one albedo 0.30, and the point form taking it at the sub-satellite latitude on the run's date"
+source = "Knocke, Ries and Tapley (1988), Earth radiation pressure effects on satellites, AIAA 88-4292, as transcribed by Orekit 12.2 (org/orekit/forces/radiation/KnockeRediffusedForceModel.java, Apache-2.0; orekit-12.2-sources.jar, Maven Central, sha256 791ffba6a4cc3abc376b9904abdd553098fe6cfd048b97f401793c39f4cb3333): A0 0.34, C0 0, C1 0.10, C2 0, A2 0.29, the reference epoch 22 December 1981 0 h UTC ('without more precision'), the pulsation 2 pi over the Julian year. The paper itself was not read here"
+generate = ["adcs-sim-core"]
+uses = ["env/facets.pc", "spec/physics/constants.pc"]
+why = "the albedo is Knocke's zonal model with Knocke's constants, each equal to its cited source (E13, DR-env-010)"
+
+[[revision.method]]
+node = "l3_dist_row_05"
+pseudocode = "design/revisions/S12.10a/earthir.pc"
+path = "env/earthir.pc"
+transcribes = "design/revisions/S7.4/earthir.pc as S7.4 left it, with Knocke's zonal emissivity (knocke_emissivity, its constants) and the emitted flux e S/4 at the Sun's pressure in place of the one flux 237 W/m^2"
+source = "Knocke, Ries and Tapley (1988), AIAA 88-4292, as transcribed by Orekit 12.2 (KnockeRediffusedForceModel.java, Apache-2.0; sha256 as l3_dist_row_04's): E0 0.68, K0 0, K1 -0.07, K2 0, E2 -0.18, the emitted flux e S / 4 (computeElementaryFlux: e * solarFlux * 0.25). The paper itself was not read here"
+generate = ["adcs-sim-core"]
+uses = ["env/albedo.pc", "spec/physics/constants.pc"]
+why = "the Earth's infrared is Knocke's zonal emissivity with Knocke's constants, each equal to its cited source (E13, DR-env-010)"
+
+[[revision.method]]
+node = "l3_dist_row_03"
+pseudocode = "design/revisions/S12.10a/radiation.pc"
+path = "env/radiation.pc"
+transcribes = "design/revisions/S7.4/radiation.pc as S7.4 left it, with light_torque cut into the Sun's part (sun_light_torque, unchanged) and the Earth's (earth_light_torque: Knocke's rings, earth_light_frame and earth_light_element, or the point at the nadir, by env_erp_torque_source)"
+source = "Wertz (1978), Spacecraft Attitude Determination and Control, eq. 17-6 (absorbed, specular and diffuse reflection); Knocke, Ries and Tapley (1988), AIAA 88-4292 (each element of the visible Earth a Lambertian source; the zonal model of albedo.pc and earthir.pc); env_erp_force (S7.6/erp.pc), whose rings these are held to; the quadrature in the nadir angle seen from the satellite (the irradiance M dOmega/pi of an element of solid angle dOmega) the developer's"
+generate = ["adcs-sim-core"]
+uses = ["env/facets.pc", "env/albedo.pc", "env/earthir.pc", "spec/physics/constants.pc"]
+why = "the torques take the Earth's light from Knocke's rings, as the orbit does (E13, DR-env-010)"
+
+[[revision.method]]
+node = "l3_dist_row_10"
+pseudocode = "design/revisions/S12.10a/shadow.pc"
+path = "env/shadow.pc"
+transcribes = "design/revisions/S7.4/shadow.pc as S7.4 left it, on env_srp_force's fine Earth (srp_eclipse, model fine: the z axis scaled by Re/Rp, the radius Re plus an opaque atmosphere of 12 km) in place of the sphere of 6378137 m"
+source = "Montenbruck and Gill (2000), Satellite Orbits, section 3.4.2 (the conical shadow); env_srp_force's srp_eclipse 'fine' and eclipse_default (the Octave POP's srp.eclipse, hAtm 12 km); IAU 2015 Resolution B3 (the Sun's nominal radius); WGS-84, NIMA TR8350.2 (the Earth's radius and flattening)"
+generate = ["adcs-sim-core"]
+uses = ["spec/physics/constants.pc"]
+why = "the loop's shadow is POP's fine model, an oblate Earth with its atmosphere, not a sphere (E11)"

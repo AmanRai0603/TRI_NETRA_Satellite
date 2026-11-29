@@ -1066,8 +1066,14 @@ function y = call(name, x)
         case 'activity::activity_level'
             [o1, o2, o3, o4] = asils.models.activity.activity_level(x(1));
             y = [double(o1); double(o2); double(o3); double(o4)];
+        case 'albedo::knocke_season'
+            [o1, o2] = asils.models.albedo.knocke_season(x(1));
+            y = [double(o1); double(o2)];
+        case 'albedo::knocke_albedo'
+            [o1] = asils.models.albedo.knocke_albedo(x(1), x(2));
+            y = [double(o1)];
         case 'albedo::albedo_pressure'
-            [o1] = asils.models.albedo.albedo_pressure(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), x(7));
+            [o1] = asils.models.albedo.albedo_pressure(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), x(7), x(8));
             y = [double(o1)];
         case 'atmosbundle::bundle_activity'
             [o1, o2, o3] = asils.models.atmosbundle.bundle_activity(x(1));
@@ -1276,8 +1282,11 @@ function y = call(name, x)
         case 'earthframes::earth_rate_from'
             [o1] = asils.models.earthframes.earth_rate_from(reshape(x(1:9), 3, 3).', reshape(x(10:18), 3, 3).', reshape(x(19:27), 3, 3).', x(28));
             y = [reshape(o1, [], 1)];
+        case 'earthir::knocke_emissivity'
+            [o1] = asils.models.earthir.knocke_emissivity(x(1), x(2));
+            y = [double(o1)];
         case 'earthir::earth_ir_pressure'
-            [o1] = asils.models.earthir.earth_ir_pressure(reshape(x(1:3), 3, 1));
+            [o1] = asils.models.earthir.earth_ir_pressure(reshape(x(1:3), 3, 1), x(4), x(5));
             y = [double(o1)];
         case 'eclipse::eclipse_fraction'
             [o1] = asils.models.eclipse.eclipse_fraction(reshape(x(1:2048), 2048, 1), x(2049));
@@ -1845,8 +1854,17 @@ function y = call(name, x)
         case 'radiation::radiation_torque'
             [o1] = asils.models.radiation.radiation_torque(struct('n', {reshape(x(1:18), 3, 6).'}, 'a', {reshape(x(19:24), 6, 1)}, 'rho', {reshape(x(25:42), 3, 6).'}, 'sigma_n', {x(43)}, 'sigma_t', {x(44)}, 'vb_ratio', {x(45)}, 'rho_spec', {x(46)}, 'rho_diff', {x(47)}), reshape(x(48:50), 3, 1), x(51));
             y = [reshape(o1, [], 1)];
-        case 'radiation::light_torque'
-            [o1] = asils.models.radiation.light_torque(reshape(x(1:9), 3, 3).', reshape(x(10:12), 3, 1), reshape(x(13:15), 3, 1), x(16), x(17), struct('n', {reshape(x(18:35), 3, 6).'}, 'a', {reshape(x(36:41), 6, 1)}, 'rho', {reshape(x(42:59), 3, 6).'}, 'sigma_n', {x(60)}, 'sigma_t', {x(61)}, 'vb_ratio', {x(62)}, 'rho_spec', {x(63)}, 'rho_diff', {x(64)}));
+        case 'radiation::sun_light_torque'
+            [o1] = asils.models.radiation.sun_light_torque(reshape(x(1:9), 3, 3).', reshape(x(10:12), 3, 1), x(13), x(14), struct('n', {reshape(x(15:32), 3, 6).'}, 'a', {reshape(x(33:38), 6, 1)}, 'rho', {reshape(x(39:56), 3, 6).'}, 'sigma_n', {x(57)}, 'sigma_t', {x(58)}, 'vb_ratio', {x(59)}, 'rho_spec', {x(60)}, 'rho_diff', {x(61)}));
+            y = [reshape(o1, [], 1)];
+        case 'radiation::earth_light_frame'
+            [o1, o2, o3] = asils.models.radiation.earth_light_frame(reshape(x(1:3), 3, 1));
+            y = [reshape(o1, [], 1); reshape(o2, [], 1); reshape(o3, [], 1)];
+        case 'radiation::earth_light_element'
+            [o1, o2, o3] = asils.models.radiation.earth_light_element(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), reshape(x(7:9), 3, 1), reshape(x(10:12), 3, 1), reshape(x(13:15), 3, 1), x(16), x(17), x(18), x(19));
+            y = [reshape(o1, [], 1); double(o2); double(o3)];
+        case 'radiation::earth_light_torque'
+            [o1] = asils.models.radiation.earth_light_torque(reshape(x(1:9), 3, 3).', reshape(x(10:12), 3, 1), reshape(x(13:15), 3, 1), x(16), x(17), struct('n', {reshape(x(18:35), 3, 6).'}, 'a', {reshape(x(36:41), 6, 1)}, 'rho', {reshape(x(42:59), 3, 6).'}, 'sigma_n', {x(60)}, 'sigma_t', {x(61)}, 'vb_ratio', {x(62)}, 'rho_spec', {x(63)}, 'rho_diff', {x(64)}), x(65));
             y = [reshape(o1, [], 1)];
         case 'relativity::j_earth'
             [o1] = asils.models.relativity.j_earth();

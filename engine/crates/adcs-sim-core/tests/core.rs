@@ -96,11 +96,11 @@ fn the_gravity_gradient_is_its_closed_form() {
     let g = Facets::boxed(&[0.34, 0.1, 0.1], &[0.0; 3], 0.8, 0.8, 0.05, 0.6, 0.5);
     let rr = 6.9e6;
     let u = [1.0/2f64.sqrt(), 0.0, 1.0/2f64.sqrt()];
-    let t = torques::torques(&[0.0, 0.0, 0.0, 1.0], &scale(&u, rr), &[0.0; 3], &[0.0; 3], &[1.0, 0.0, 0.0], 1.0, 0.0, 0.0, &i, &g, &[0.0; 3], MU, [true, false, false, false]);
+    let t = torques::torques(&[0.0, 0.0, 0.0, 1.0], &scale(&u, rr), &[0.0; 3], &[0.0; 3], &[1.0, 0.0, 0.0], 1.0, 0.0, 0.0, &i, &g, &[0.0; 3], MU, [true, false, false, false], &[0.0; 3]);
     // 3 mu / r^3 (u x J u): about y, 0.5 (Jxx - Jzz) with u at 45 deg in x-z
     let want = 3.0*MU/(rr*rr*rr)*0.5*(0.0067 - 0.050);
     assert!(close(t[0][1], want, 1e-12) && t[0][0].abs() < 1e-20 && t[0][2].abs() < 1e-20, "{:?} vs {want}", t[0]);
-    let along = torques::torques(&[0.0, 0.0, 0.0, 1.0], &[0.0, 0.0, rr], &[0.0; 3], &[0.0; 3], &[1.0, 0.0, 0.0], 1.0, 0.0, 0.0, &i, &g, &[0.0; 3], MU, [true, false, false, false]);
+    let along = torques::torques(&[0.0, 0.0, 0.0, 1.0], &[0.0, 0.0, rr], &[0.0; 3], &[0.0; 3], &[1.0, 0.0, 0.0], 1.0, 0.0, 0.0, &i, &g, &[0.0; 3], MU, [true, false, false, false], &[0.0; 3]);
     assert!(along[0].iter().all(|v| v.abs() < 1e-20), "a principal axis along the radius feels none");
 }
 
@@ -427,19 +427,26 @@ fn a_gnss_fix_is_the_position_of_its_latency_ago() {
 
 #[test]
 fn the_earths_albedo_and_infrared_press_as_their_closed_form() {
-    use adcs_sim_core::torques::{earth_pressure, EARTH_ALBEDO, EARTH_IR_W_M2};
+    // S12.10a (E13): the point form takes Knocke, Ries and Tapley (1988)'s zonal albedo and emissivity under the satellite;
+    // over the equator the first-degree (seasonal) term vanishes and P2 = -1/2: albedo 0.34 - 0.29/2 = 0.195, emissivity
+    // 0.68 + 0.18/2 = 0.77, the emitted flux e S/4
+    use adcs_sim_core::gen::radiation::EARTHLIGHTSOURCE_POINT;
+    use adcs_sim_core::torques::{earth_light, earth_pressure};
     let rn = 6378137.0 + 500e3;
     let vf = (6378137.0/rn)*(6378137.0/rn);
+    let jd = 2461406.5;
     // the Sun overhead: the full albedo; the Sun behind the Earth: none, the infrared stays
-    let (pa, pi) = earth_pressure(&[rn, 0.0, 0.0], &[1.5e11, 0.0, 0.0], 4.56e-6);
-    assert!(close(pa, EARTH_ALBEDO*4.56e-6*vf, 1e-12) && close(pi, EARTH_IR_W_M2/299792458.0*vf, 1e-12));
-    let (pa, _) = earth_pressure(&[rn, 0.0, 0.0], &[-1.5e11, 0.0, 0.0], 4.56e-6);
+    let (pa, pi) = earth_pressure(&[rn, 0.0, 0.0], &[1.5e11, 0.0, 0.0], 4.56e-6, jd);
+    assert!(close(pa, 0.195*4.56e-6*vf, 1e-12) && close(pi, 0.77*4.56e-6/4.0*vf, 1e-12), "{pa:e} {pi:e}");
+    let (pa, _) = earth_pressure(&[rn, 0.0, 0.0], &[-1.5e11, 0.0, 0.0], 4.56e-6, jd);
     assert!(pa == 0.0);
     // in eclipse (nu 0) only the Earth's infrared acts: on the -X facet of a box whose centre of
     // mass is 1 cm off along +Y, F = p A (1 + rho_s + 2 rho_d/3) along +X, torque = 0.01 F about Z
     let g = Facets::boxed(&[0.1, 0.1, 0.34], &[0.0, 0.01, 0.0], 0.8, 0.8, 0.05, 0.6, 0.5);
-    let t = torques::torques(&[0.0, 0.0, 0.0, 1.0], &[rn, 0.0, 0.0], &[1.0, 0.0, 0.0], &[0.0; 3], &[-1.5e11, 0.0, 0.0], 0.0, 4.56e-6, 0.0,
-        &[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], &g, &[0.0; 3], MU, [false, false, true, false]);
+    let q = [0.0, 0.0, 0.0, 1.0];
+    let te = earth_light(&q, &[rn, 0.0, 0.0], &[-1.5e11, 0.0, 0.0], 4.56e-6, jd, &g, EARTHLIGHTSOURCE_POINT);
+    let t = torques::torques(&q, &[rn, 0.0, 0.0], &[1.0, 0.0, 0.0], &[0.0; 3], &[-1.5e11, 0.0, 0.0], 0.0, 4.56e-6, 0.0,
+        &[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], &g, &[0.0; 3], MU, [false, false, true, false], &te);
     let f = pi*0.1*0.34*(1.0 + 0.3 + 2.0*0.3/3.0);
     assert!(close(t[2][2], 0.01*f, 1e-12) && t[2][0].abs() < 1e-25 && t[2][1].abs() < 1e-25, "{:?} vs {}", t[2], 0.01*f);
 }

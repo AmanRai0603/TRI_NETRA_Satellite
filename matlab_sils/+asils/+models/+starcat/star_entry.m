@@ -13,23 +13,23 @@ function [r, mag] = star_entry(k, n)
     kf = (k + 0.5);
     nf = n;
     z = (1 - ((2 * kf) / nf));
-    h__714 = 5;
-    if h__714 < 0, h__714 = NaN; else, h__714 = sqrt(h__714); end
-    ph = ((pi * (1 + h__714)) * kf);
-    h__715 = (1 - (z * z));
-    if h__715 < 0, h__715 = NaN; else, h__715 = sqrt(h__715); end
-    rr = h__715;
+    h__729 = 5;
+    if h__729 < 0, h__729 = NaN; else, h__729 = sqrt(h__729); end
+    ph = ((pi * (1 + h__729)) * kf);
+    h__730 = (1 - (z * z));
+    if h__730 < 0, h__730 = NaN; else, h__730 = sqrt(h__730); end
+    rr = h__730;
     r0 = [(rr * cos(ph)); (rr * sin(ph)); z];
     h1 = (asils.models.starcat.star_frac((sin((kf * 12.9898)) * 43758.5453)) - 0.5);
     h2 = (asils.models.starcat.star_frac((sin((kf * 78.233)) * 12345.6789)) - 0.5);
     e1 = [(-(sin(ph))); cos(ph); 0];
     e2 = [r0(2)*e1(3) - r0(3)*e1(2); r0(3)*e1(1) - r0(1)*e1(3); r0(1)*e1(2) - r0(2)*e1(1)];
-    h__716 = ((4 * pi) / nf);
-    if h__716 < 0, h__716 = NaN; else, h__716 = sqrt(h__716); end
-    dsp = (0.35 * h__716);
+    h__731 = ((4 * pi) / nf);
+    if h__731 < 0, h__731 = NaN; else, h__731 = sqrt(h__731); end
+    dsp = (0.35 * h__731);
     v = [(r0(1) + (dsp * ((h1 * e1(1)) + (h2 * e2(1))))); (r0(2) + (dsp * ((h1 * e1(2)) + (h2 * e2(2))))); (r0(3) + (dsp * ((h1 * e1(3)) + (h2 * e2(3)))))];
     r = asils.models.facets.unit_or_zero(v);
-    h__717 = 2;
-    if h__717 < 0, h__717 = NaN; else, h__717 = sqrt(h__717); end
-    mag = (1 + (5 * asils.models.starcat.star_frac(((kf * h__717) + (0.5 * h1)))));
+    h__732 = 2;
+    if h__732 < 0, h__732 = NaN; else, h__732 = sqrt(h__732); end
+    mag = (1 + (5 * asils.models.starcat.star_frac(((kf * h__732) + (0.5 * h1)))));
 end

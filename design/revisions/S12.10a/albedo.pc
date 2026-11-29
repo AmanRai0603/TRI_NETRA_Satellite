@@ -1,0 +1,51 @@
+## The Earth's reflected sunlight (albedo), by the zonal model of Knocke, Ries and Tapley (1988, Earth radiation pressure
+## effects on satellites, AIAA 88-4292): the albedo at geocentric latitude lat is a0 + a1 P1(sin lat) + a2 P2(sin lat), its
+## first-degree term a1 = c0 + c1 cos(w (t - t0)) + c2 sin(w (t - t0)) turning with the seasons, w = 2 pi over the Julian
+## year, t0 22 December 1981. The constants are Knocke's as Orekit 12.2 transcribes them (KnockeRediffusedForceModel: A0,
+## C0, C1, C2, A2 and its reference epoch, 22 December 1981 at 0 h UTC, "without more precision"; Apache-2.0), the paper
+## itself not read here. The latitude is the geocentric one of the frame's z axis, as env_erp_force takes it.
+## The point form at the nadir, the Sun's pressure at the satellite times Knocke's albedo under it, the view factor of a
+## sphere to a plate facing it, (Re/r)^2, and the cosine of the Sun's zenith angle there (none over the night side), is the
+## form the rings are held to (within 10 % at 550 km and the Sun 60 deg from the zenith) and the torques' source 0
+## (env_erp_torque_source); the torques fly the rings (radiation.pc, l3_dist_row_03).
+## The developer's revision (S12.10a, E13; DR-env-010, owner question 14, the default), unsigned.
+module albedo
+
+## Knocke's albedo: the mean, the seasonal first-degree term's constant, cosine and sine parts, and the second-degree term.
+const KNOCKE_A0 = 0.34
+const KNOCKE_C0 = 0.0
+const KNOCKE_C1 = 0.10
+const KNOCKE_C2 = 0.0
+const KNOCKE_A2 = 0.29
+## The seasonal terms' reference epoch, 22 December 1981 at 0 h UTC, as a Julian date.
+const KNOCKE_T0_JD = 2444960.5
+## The seasonal terms' period [d], the Julian year.
+const KNOCKE_YEAR_D = 365.25
+
+## The seasonal phase's cosine and sine, w (t - t0), on the UTC Julian date jd.
+fn knocke_season(jd: real[1] in 2440000 .. 2480000) -> (cs: real[1], sn: real[1])
+    let x = 2.0*pi/KNOCKE_YEAR_D*(jd - KNOCKE_T0_JD)
+    cs = cos(x)
+    sn = sin(x)
+end
+
+## Knocke's albedo at geocentric latitude lat [rad] on the UTC Julian date jd.
+fn knocke_albedo(lat: real[1] in -1.6 .. 1.6, jd: real[1] in 2440000 .. 2480000) -> a: real[1]
+    let cs, sn = knocke_season(jd)
+    let s = sin(lat)
+    let a1 = KNOCKE_C0 + KNOCKE_C1*cs + KNOCKE_C2*sn
+    a = KNOCKE_A0 + a1*s + KNOCKE_A2*0.5*(3.0*s*s - 1.0)
+end
+
+## The albedo pressure [N/m^2] on a plate facing the Earth's centre at the inertial position r, the Sun at sun_rel from the
+## satellite, p_sun its pressure at the satellite, on the UTC Julian date jd: the Earth a point at the nadir.
+fn albedo_pressure(r: vec3[m] in -8e6 .. 8e6, sun_rel: vec3[m] in -1.5e11 .. 1.5e11, p_sun: real[Pa] in 4e-6 .. 5e-6, \
+                   jd: real[1] in 2440000 .. 2480000) -> p: real[Pa]
+    let rn = norm(r)
+    let vf = (R_E/rn)*(R_E/rn)
+    let up = r*(1.0/rn)
+    let cz0 = dot(unit_or_zero((sun_rel + r)*(1.0 [1/m])), up)
+    let cz = if cz0 > 0.0 then cz0 else 0.0
+    let lat = asin(clamp(up[2], -1.0, 1.0))
+    p = knocke_albedo(lat, jd)*p_sun*vf*cz
+end

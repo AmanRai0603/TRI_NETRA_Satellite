@@ -1519,6 +1519,15 @@
     "why": "computed during a run (generated into adcs-pop): its module's 9 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
+    "id": "env_erp_torque_source",
+    "group": "env",
+    "label": "Source of the Earth's light for the attitude torques",
+    "state": "stated",
+    "si": 1.0,
+    "value": "1",
+    "why": "the design, DR-env-010 (owner question 14, the default; the developer's proposal, unsigned): the torques on Knocke's rings with Knocke's constants, so that orbit (env_erp_force) and torque take one model. Measured at 550 km with the Sun 60 deg from the zenith (adcs-sim tests/earth_light.rs): the point form is within 1.8 % of env_erp_force's rings (16 x 48) for the albedo and the infrared at five latitudes and four azimuths, the torques' rings within 0.8 % of env_erp_force's refined to 64 x 192 on a nadir plate, and the torque within 0.5 % of the one env_erp_force's elements give; the point form (0) is kept as the check the rings are held to"
+   },
+   {
     "id": "env_exponential_atmosphere",
     "group": "env",
     "label": "Exponential atmosphere of the precision orbit",
@@ -5801,7 +5810,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim-core): its module's 2 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim-core): its module's 5 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "l3_dist_row_04",
@@ -5810,7 +5819,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim-core): its inputs r, sun_rel, p_sun are the run's state and the product it flies, not rows of the design"
+    "why": "computed during a run (generated into adcs-sim-core): its module's 3 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "l3_dist_row_05",
@@ -5819,7 +5828,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim-core): its inputs r are the run's state and the product it flies, not rows of the design"
+    "why": "computed during a run (generated into adcs-sim-core): its module's 2 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "l3_dist_row_06",
@@ -13503,6 +13512,15 @@
     "why": "computed during a run (generated into adcs-pop): its module's 9 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
+    "id": "env_erp_torque_source",
+    "group": "env",
+    "label": "Source of the Earth's light for the attitude torques",
+    "state": "stated",
+    "si": 1.0,
+    "value": "1",
+    "why": "the design, DR-env-010 (owner question 14, the default; the developer's proposal, unsigned): the torques on Knocke's rings with Knocke's constants, so that orbit (env_erp_force) and torque take one model. Measured at 550 km with the Sun 60 deg from the zenith (adcs-sim tests/earth_light.rs): the point form is within 1.8 % of env_erp_force's rings (16 x 48) for the albedo and the infrared at five latitudes and four azimuths, the torques' rings within 0.8 % of env_erp_force's refined to 64 x 192 on a nadir plate, and the torque within 0.5 % of the one env_erp_force's elements give; the point form (0) is kept as the check the rings are held to"
+   },
+   {
     "id": "env_exponential_atmosphere",
     "group": "env",
     "label": "Exponential atmosphere of the precision orbit",
@@ -17785,7 +17803,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim-core): its module's 2 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim-core): its module's 5 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "l3_dist_row_04",
@@ -17794,7 +17812,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim-core): its inputs r, sun_rel, p_sun are the run's state and the product it flies, not rows of the design"
+    "why": "computed during a run (generated into adcs-sim-core): its module's 3 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "l3_dist_row_05",
@@ -17803,7 +17821,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim-core): its inputs r are the run's state and the product it flies, not rows of the design"
+    "why": "computed during a run (generated into adcs-sim-core): its module's 2 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "l3_dist_row_06",
