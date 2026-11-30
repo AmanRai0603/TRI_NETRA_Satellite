@@ -82,8 +82,28 @@ def run_case(case, a, modes, families, build):
     S = Steps("pipeline.py", "pipeline")
     state = PIPE / case
     state.mkdir(parents=True, exist_ok=True)
-    for old in state.glob("iter_*"):                    # a new loop starts from the laws as written
-        shutil.rmtree(old)
+    # A new loop starts from the laws as written, but the old iterations are only set aside until the
+    # first sizing succeeds: a case the sizing refuses leaves the store as it was.
+    held = state / ".held_iterations"
+    if held.exists():
+        shutil.rmtree(held)
+    olds = sorted(state.glob("iter_*"))
+    if olds:
+        held.mkdir()
+        for old in olds:
+            old.rename(held / old.name)
+    try:
+        node_size(case, 1, {"scale": {}})
+    except BaseException:
+        for f in state.glob("iter_*"):
+            shutil.rmtree(f)
+        if held.exists():
+            for old in held.iterdir():
+                old.rename(state / old.name)
+            held.rmdir()
+        raise
+    if held.exists():
+        shutil.rmtree(held)
     knobs, variants_on, history, log = {"scale": {}}, set(), {}, []
     it, robust, first = 0, [], 1
     for rpass in range(P("mc")["robustness_passes"] + 1):
