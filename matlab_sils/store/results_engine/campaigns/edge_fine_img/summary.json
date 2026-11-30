@@ -439,7 +439,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -475,7 +476,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -569,7 +571,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -605,7 +608,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -699,7 +703,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -735,7 +740,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -827,7 +833,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -863,7 +870,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -955,7 +963,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -991,7 +1000,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1083,7 +1093,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -1119,7 +1130,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1211,7 +1223,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -1247,7 +1260,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1339,7 +1353,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -1375,7 +1390,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1467,7 +1483,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -1503,7 +1520,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1595,7 +1613,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -1631,7 +1650,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1723,7 +1743,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -1759,7 +1780,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1851,7 +1873,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -1887,7 +1910,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -1979,7 +2003,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -2015,7 +2040,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -2107,7 +2133,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -2143,7 +2170,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",
@@ -2235,7 +2263,8 @@
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "rate_stability_p9973",
@@ -2271,7 +2300,8 @@
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "rpe_los_10s_p9973",

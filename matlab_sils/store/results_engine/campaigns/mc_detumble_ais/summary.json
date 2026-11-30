@@ -15,35 +15,35 @@
    "unit": "min",
    "req": 284.0,
    "values": [
-    38.59,
-    69.62333333333335,
-    54.723333333333336,
-    34.59,
-    66.60666666666667,
-    60.99,
-    70.02333333333334,
-    52.95666666666667,
-    50.190000000000005,
-    68.90666666666668,
-    72.97333333333334,
-    78.29,
-    36.82333333333334,
-    71.72333333333334,
-    58.89,
-    26.35666666666667,
-    66.17333333333333,
-    58.14,
-    45.623333333333335,
-    66.64,
-    70.07333333333334,
-    40.190000000000005,
-    50.29,
-    53.84
+    41.20666666666667,
+    85.82333333333334,
+    55.556666666666665,
+    10.373333333333335,
+    75.50666666666667,
+    68.52333333333334,
+    68.95666666666668,
+    9.09,
+    29.740000000000002,
+    82.97333333333334,
+    71.84,
+    83.52333333333334,
+    41.25666666666667,
+    97.52333333333334,
+    73.10666666666667,
+    25.956666666666667,
+    88.19000000000001,
+    83.70666666666668,
+    62.406666666666666,
+    84.05666666666667,
+    93.14000000000001,
+    49.723333333333336,
+    9.056666666666667,
+    44.60666666666667
    ],
-   "mean": 56.80111111111111,
-   "std": 14.108592532666682,
-   "min": 26.35666666666667,
-   "max": 78.29,
+   "mean": 59.82680555555556,
+   "std": 27.734206446665247,
+   "min": 9.056666666666667,
+   "max": 97.52333333333334,
    "n_valid": 24,
    "n_failed_runs": 0,
    "pass_rate": 1.0,
@@ -54,35 +54,35 @@
    "unit": "W",
    "req": 0.5,
    "values": [
-    1.5161350685273678,
-    1.541010063380813,
-    1.5244554779723678,
-    1.5173621540011735,
-    1.5446124136656934,
-    1.5248401709135468,
-    1.530540455350517,
-    1.5184243105358757,
-    1.5155744424795892,
-    1.5390991398325826,
-    1.5256520668865923,
-    1.5355885030754062,
-    1.5278947179365951,
-    1.5324292651285603,
-    1.5287515779652394,
-    1.5209872932633084,
-    1.5367722599252922,
-    1.535747650487442,
-    1.5401406184582689,
-    1.5340279174863707,
-    1.5322295771781345,
-    1.522573905076296,
-    1.5189145123877912,
-    1.528324292496695
+    1.5201223552196812,
+    1.5637738458032524,
+    1.535511229750869,
+    1.5095885241002418,
+    1.5702538476228771,
+    1.5269673031810735,
+    1.558548939236975,
+    1.5111892776498497,
+    1.5107352408855812,
+    1.5708250688925205,
+    1.5340722421644266,
+    1.5620629828869343,
+    1.5396655038824834,
+    1.5580526357724955,
+    1.544692954472346,
+    1.5247661495208051,
+    1.5586022120504683,
+    1.5540970987487641,
+    1.5674424564771763,
+    1.562215104395028,
+    1.5548180218361527,
+    1.5304818448401456,
+    1.5097318456635258,
+    1.5188276980298228
    ],
-   "mean": 1.5288369939338133,
-   "std": 0.0085052540285935,
-   "min": 1.5155744424795892,
-   "max": 1.5446124136656934,
+   "mean": 1.5415435159618125,
+   "std": 0.021348054216052327,
+   "min": 1.5095885241002418,
+   "max": 1.5708250688925205,
    "n_valid": 24,
    "n_failed_runs": 0,
    "pass_rate": 0.0,
@@ -93,35 +93,35 @@
    "unit": "W",
    "req": 1.5,
    "values": [
-    1.6850234229560228,
-    2.1345781426435133,
-    1.8430489974669637,
-    1.7419756309701835,
-    2.130611407818842,
-    1.6974009521774955,
-    1.8906639606921598,
-    1.6562428968169194,
-    1.7469301583910641,
-    1.8811334421826837,
-    1.6821474806970427,
-    2.1237478560747096,
-    1.874313562425611,
-    1.9218225501266517,
-    1.908777626880703,
-    1.827992599261452,
-    1.8415343485824152,
-    1.9753161564989166,
-    2.091469908749657,
-    2.039019302957244,
-    1.8741271095919676,
-    1.810790276802881,
-    1.6649323404644918,
-    1.678286721396527
+    1.7329479354228339,
+    2.139295403912473,
+    2.0501454512161628,
+    1.5255444044312876,
+    2.1456952726828824,
+    1.7239315469832452,
+    2.096960905789361,
+    1.5364823145237587,
+    1.5924898525955993,
+    2.115395611438337,
+    1.754166158024842,
+    2.1307495193334756,
+    2.0749281136509294,
+    2.091331797235023,
+    2.0876040681173134,
+    1.9274329355754265,
+    2.092807855464339,
+    2.1461544694357126,
+    2.133580553605762,
+    2.1133794671468245,
+    2.0989066438795128,
+    1.9855874965666678,
+    1.5383112735374005,
+    1.6130061647389142
    ],
-   "mean": 1.863411952192755,
-   "std": 0.1556036878265645,
-   "min": 1.6562428968169194,
-   "max": 2.1345781426435133,
+   "mean": 1.935284800637837,
+   "std": 0.23376975766305366,
+   "min": 1.5255444044312876,
+   "max": 2.1461544694357126,
    "n_valid": 24,
    "n_failed_runs": 0,
    "pass_rate": 0.0,
@@ -135,29 +135,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 38.59,
+     "value": 41.20666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5161350685273678,
+     "value": 1.5201223552196812,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.6850234229560228,
+     "value": 1.7329479354228339,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -168,7 +171,7 @@
     "residual_dipole_Am2": 0.019499173417718153,
     "cm_offset_mm": 14.420950782775984,
     "F107": 122.63022267283974,
-    "initial_rate_deg_s": 8.502345982378461,
+    "initial_rate_deg_s": 10.507037947135386,
     "arg_lat_deg": 113.37824475091169,
     "product_xy": 0.03813632475951276,
     "product_xz": 0.022581325980851816,
@@ -177,7 +180,7 @@
     "ltan_h": 5.642641257811379,
     "alt_km": 549.5460099838072
    },
-   "wall_s": 1.913851117
+   "wall_s": 2.484718313
   },
   {
    "k": 2,
@@ -185,29 +188,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 69.62333333333335,
+     "value": 85.82333333333334,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.541010063380813,
+     "value": 1.5637738458032524,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 2.1345781426435133,
+     "value": 2.139295403912473,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -218,7 +224,7 @@
     "residual_dipole_Am2": 0.013198346383459979,
     "cm_offset_mm": 15.19070510283494,
     "F107": 170.43955455029925,
-    "initial_rate_deg_s": 12.933063552328642,
+    "initial_rate_deg_s": 23.799190656985925,
     "arg_lat_deg": 199.41403702360267,
     "product_xy": -0.03604406504357463,
     "product_xz": 0.004437484060480355,
@@ -227,7 +233,7 @@
     "ltan_h": 6.221309538530349,
     "alt_km": 559.3033509343799
    },
-   "wall_s": 1.99415038
+   "wall_s": 2.0535665
   },
   {
    "k": 3,
@@ -235,29 +241,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 54.723333333333336,
+     "value": 55.556666666666665,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5244554779723678,
+     "value": 1.535511229750869,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.8430489974669637,
+     "value": 2.0501454512161628,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -268,7 +277,7 @@
     "residual_dipole_Am2": 0.007564385120239556,
     "cm_offset_mm": 25.461982964812893,
     "F107": 213.16886809813366,
-    "initial_rate_deg_s": 10.989005022583278,
+    "initial_rate_deg_s": 17.967015067749834,
     "arg_lat_deg": 326.0987543416057,
     "product_xy": 0.01145676723795823,
     "product_xz": 0.005512621345810133,
@@ -277,7 +286,7 @@
     "ltan_h": 5.533641700903275,
     "alt_km": 543.5431924840445
    },
-   "wall_s": 1.987061655
+   "wall_s": 2.473078326
   },
   {
    "k": 4,
@@ -285,29 +294,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 34.59,
+     "value": 10.373333333333335,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5173621540011735,
+     "value": 1.5095885241002418,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.7419756309701835,
+     "value": 1.5255444044312876,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -318,7 +330,7 @@
     "residual_dipole_Am2": 0.019863433962931935,
     "cm_offset_mm": 27.36247286352329,
     "F107": 185.7337980160562,
-    "initial_rate_deg_s": 5.235298741767981,
+    "initial_rate_deg_s": 0.7058962253039425,
     "arg_lat_deg": 356.09382885254684,
     "product_xy": 0.009553192813695856,
     "product_xz": 0.006646790688233817,
@@ -327,7 +339,7 @@
     "ltan_h": 6.240784233903121,
     "alt_km": 541.1925487509931
    },
-   "wall_s": 1.922929526
+   "wall_s": 2.185218539
   },
   {
    "k": 5,
@@ -335,29 +347,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 66.60666666666667,
+     "value": 75.50666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5446124136656934,
+     "value": 1.5702538476228771,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 2.130611407818842,
+     "value": 2.1456952726828824,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -368,7 +383,7 @@
     "residual_dipole_Am2": 0.00943768863607258,
     "cm_offset_mm": 21.69546688717456,
     "F107": 123.25760086766775,
-    "initial_rate_deg_s": 13.42153170964269,
+    "initial_rate_deg_s": 25.26459512892807,
     "arg_lat_deg": 179.04129766719717,
     "product_xy": -0.010327129801513124,
     "product_xz": -0.04012689223290288,
@@ -377,7 +392,7 @@
     "ltan_h": 6.2827659419552635,
     "alt_km": 555.3129634902458
    },
-   "wall_s": 2.125711311
+   "wall_s": 1.9910418220000001
   },
   {
    "k": 6,
@@ -385,29 +400,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 60.99,
+     "value": 68.52333333333334,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5248401709135468,
+     "value": 1.5269673031810735,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.6974009521774955,
+     "value": 1.7239315469832452,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -418,7 +436,7 @@
     "residual_dipole_Am2": 0.018732516864933067,
     "cm_offset_mm": 28.38626104359573,
     "F107": 84.65248593281147,
-    "initial_rate_deg_s": 7.987570748151618,
+    "initial_rate_deg_s": 8.962712244454853,
     "arg_lat_deg": 61.449126244253776,
     "product_xy": 0.02645218022539958,
     "product_xz": 0.028126419136625988,
@@ -427,7 +445,7 @@
     "ltan_h": 6.283436706137904,
     "alt_km": 554.9187430779422
    },
-   "wall_s": 2.139323988
+   "wall_s": 2.526049485
   },
   {
    "k": 7,
@@ -435,29 +453,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 70.02333333333334,
+     "value": 68.95666666666668,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.530540455350517,
+     "value": 1.558548939236975,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.8906639606921598,
+     "value": 2.096960905789361,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -468,7 +489,7 @@
     "residual_dipole_Am2": 0.013184329010730368,
     "cm_offset_mm": 15.948807663932055,
     "F107": 114.51171400890192,
-    "initial_rate_deg_s": 14.554778084247348,
+    "initial_rate_deg_s": 28.66433425274204,
     "arg_lat_deg": 71.14101943544068,
     "product_xy": -0.006104135384065457,
     "product_xz": -0.014559690438919581,
@@ -477,7 +498,7 @@
     "ltan_h": 6.059779560550957,
     "alt_km": 554.770894471721
    },
-   "wall_s": 2.080114515
+   "wall_s": 2.466880453
   },
   {
    "k": 8,
@@ -485,29 +506,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 52.95666666666667,
+     "value": 9.09,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5184243105358757,
+     "value": 1.5111892776498497,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.6562428968169194,
+     "value": 1.5364823145237587,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -518,7 +542,7 @@
     "residual_dipole_Am2": 0.016117962894091904,
     "cm_offset_mm": 16.44951339806997,
     "F107": 165.02230035592783,
-    "initial_rate_deg_s": 5.38687441591486,
+    "initial_rate_deg_s": 1.1606232477445788,
     "arg_lat_deg": 124.50326882826614,
     "product_xy": 0.029644272837599683,
     "product_xz": -0.02803430895758463,
@@ -527,7 +551,7 @@
     "ltan_h": 6.32142454232945,
     "alt_km": 559.676203387947
    },
-   "wall_s": 2.142309016
+   "wall_s": 2.219779406
   },
   {
    "k": 9,
@@ -535,29 +559,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 50.190000000000005,
+     "value": 29.740000000000002,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5155744424795892,
+     "value": 1.5107352408855812,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.7469301583910641,
+     "value": 1.5924898525955993,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -568,7 +595,7 @@
     "residual_dipole_Am2": 0.00737224549620895,
     "cm_offset_mm": 25.70793738402344,
     "F107": 136.9197946436543,
-    "initial_rate_deg_s": 5.7986134978123385,
+    "initial_rate_deg_s": 2.3958404934370146,
     "arg_lat_deg": 37.530979047972956,
     "product_xy": 0.029905568520632073,
     "product_xz": -0.026884987908084926,
@@ -577,7 +604,7 @@
     "ltan_h": 5.803445826018891,
     "alt_km": 549.8492557198971
    },
-   "wall_s": 1.937121804
+   "wall_s": 2.363437597
   },
   {
    "k": 10,
@@ -585,29 +612,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 68.90666666666668,
+     "value": 82.97333333333334,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5390991398325826,
+     "value": 1.5708250688925205,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.8811334421826837,
+     "value": 2.115395611438337,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -618,7 +648,7 @@
     "residual_dipole_Am2": 0.01793821113558877,
     "cm_offset_mm": 16.535140863526035,
     "F107": 207.19162913606934,
-    "initial_rate_deg_s": 12.900287768502807,
+    "initial_rate_deg_s": 23.70086330550842,
     "arg_lat_deg": 98.23427413456758,
     "product_xy": -0.019694689413028134,
     "product_xz": -0.048925542376088364,
@@ -627,7 +657,7 @@
     "ltan_h": 5.973923858058953,
     "alt_km": 548.9448884394908
    },
-   "wall_s": 1.953155047
+   "wall_s": 2.052658921
   },
   {
    "k": 11,
@@ -635,29 +665,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 72.97333333333334,
+     "value": 71.84,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5256520668865923,
+     "value": 1.5340722421644266,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.6821474806970427,
+     "value": 1.754166158024842,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -668,7 +701,7 @@
     "residual_dipole_Am2": 0.011109981259565662,
     "cm_offset_mm": 21.375249911862504,
     "F107": 120.85290596814828,
-    "initial_rate_deg_s": 9.580969089729958,
+    "initial_rate_deg_s": 13.742907269189878,
     "arg_lat_deg": 25.187855064418166,
     "product_xy": 0.005948940233146606,
     "product_xz": 0.0377901467817188,
@@ -677,7 +710,7 @@
     "ltan_h": 5.742493142233496,
     "alt_km": 557.3591990507051
    },
-   "wall_s": 1.9902253939999999
+   "wall_s": 2.268646264
   },
   {
    "k": 12,
@@ -685,29 +718,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 78.29,
+     "value": 83.52333333333334,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5355885030754062,
+     "value": 1.5620629828869343,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 2.1237478560747096,
+     "value": 2.1307495193334756,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -718,7 +754,7 @@
     "residual_dipole_Am2": 0.018277040526657178,
     "cm_offset_mm": 12.344088048933846,
     "F107": 92.22486893297037,
-    "initial_rate_deg_s": 13.221845977446518,
+    "initial_rate_deg_s": 24.665537932339554,
     "arg_lat_deg": 9.82900589114022,
     "product_xy": 0.02281209381326313,
     "product_xz": 0.013081044673206726,
@@ -727,7 +763,7 @@
     "ltan_h": 6.15085968813311,
     "alt_km": 554.2790893047112
    },
-   "wall_s": 1.9553231530000001
+   "wall_s": 2.491070902
   },
   {
    "k": 13,
@@ -735,29 +771,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 36.82333333333334,
+     "value": 41.25666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5278947179365951,
+     "value": 1.5396655038824834,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.874313562425611,
+     "value": 2.0749281136509294,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -768,7 +807,7 @@
     "residual_dipole_Am2": 0.013430020145625887,
     "cm_offset_mm": 23.801384319601084,
     "F107": 87.92019613601263,
-    "initial_rate_deg_s": 11.16659443971807,
+    "initial_rate_deg_s": 18.499783319154208,
     "arg_lat_deg": 111.82501579290668,
     "product_xy": -0.025799465595079132,
     "product_xz": -0.04249376180898995,
@@ -777,7 +816,7 @@
     "ltan_h": 5.804972149657105,
     "alt_km": 548.5990041271925
    },
-   "wall_s": 1.918777792
+   "wall_s": 2.033227672
   },
   {
    "k": 14,
@@ -785,29 +824,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 71.72333333333334,
+     "value": 97.52333333333334,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5324292651285603,
+     "value": 1.5580526357724955,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.9218225501266517,
+     "value": 2.091331797235023,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -818,7 +860,7 @@
     "residual_dipole_Am2": 0.010443347614592076,
     "cm_offset_mm": 26.047046333089252,
     "F107": 129.01271477908642,
-    "initial_rate_deg_s": 14.565100392885562,
+    "initial_rate_deg_s": 28.695301178656685,
     "arg_lat_deg": 296.1761138747445,
     "product_xy": -0.04937868445209426,
     "product_xz": -0.021096422488652067,
@@ -827,7 +869,7 @@
     "ltan_h": 5.987678324120517,
     "alt_km": 540.8484939041298
    },
-   "wall_s": 2.099285277
+   "wall_s": 2.142990512
   },
   {
    "k": 15,
@@ -835,29 +877,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 58.89,
+     "value": 73.10666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5287515779652394,
+     "value": 1.544692954472346,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.908777626880703,
+     "value": 2.0876040681173134,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -868,7 +913,7 @@
     "residual_dipole_Am2": 0.017755046326506405,
     "cm_offset_mm": 19.81953038070097,
     "F107": 156.67162751513513,
-    "initial_rate_deg_s": 11.808978323938195,
+    "initial_rate_deg_s": 20.42693497181459,
     "arg_lat_deg": 205.01456730241796,
     "product_xy": 0.039500976646207164,
     "product_xz": -0.04047233877225399,
@@ -877,7 +922,7 @@
     "ltan_h": 6.048496787531616,
     "alt_km": 553.8414209252221
    },
-   "wall_s": 1.968380871
+   "wall_s": 2.387404335
   },
   {
    "k": 16,
@@ -885,29 +930,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 26.35666666666667,
+     "value": 25.956666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5209872932633084,
+     "value": 1.5247661495208051,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.827992599261452,
+     "value": 1.9274329355754265,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -918,7 +966,7 @@
     "residual_dipole_Am2": 0.01641455417072459,
     "cm_offset_mm": 25.41156558664129,
     "F107": 147.0936175457931,
-    "initial_rate_deg_s": 8.777523127395952,
+    "initial_rate_deg_s": 11.332569382187856,
     "arg_lat_deg": 135.96295526043815,
     "product_xy": 0.016343314279758325,
     "product_xz": 0.04915524429713815,
@@ -927,7 +975,7 @@
     "ltan_h": 6.148441160887318,
     "alt_km": 551.740122637847
    },
-   "wall_s": 1.948931785
+   "wall_s": 2.226858237
   },
   {
    "k": 17,
@@ -935,29 +983,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 66.17333333333333,
+     "value": 88.19000000000001,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5367722599252922,
+     "value": 1.5586022120504683,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.8415343485824152,
+     "value": 2.092807855464339,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -968,7 +1019,7 @@
     "residual_dipole_Am2": 0.016759410852213292,
     "cm_offset_mm": 26.656895352506087,
     "F107": 132.77405087669774,
-    "initial_rate_deg_s": 12.647559098461489,
+    "initial_rate_deg_s": 22.942677295384467,
     "arg_lat_deg": 122.15136064112956,
     "product_xy": 0.004635883326191012,
     "product_xz": -0.020773221967759704,
@@ -977,7 +1028,7 @@
     "ltan_h": 6.046537503690474,
     "alt_km": 553.0777818319808
    },
-   "wall_s": 1.975526726
+   "wall_s": 2.095661132
   },
   {
    "k": 18,
@@ -985,29 +1036,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 58.14,
+     "value": 83.70666666666668,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.535747650487442,
+     "value": 1.5540970987487641,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.9753161564989166,
+     "value": 2.1461544694357126,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -1018,7 +1072,7 @@
     "residual_dipole_Am2": 0.011295162967221991,
     "cm_offset_mm": 16.579180630455205,
     "F107": 72.9346118391654,
-    "initial_rate_deg_s": 10.979282495149416,
+    "initial_rate_deg_s": 17.937847485448252,
     "arg_lat_deg": 162.14366188558827,
     "product_xy": 0.03810470264931326,
     "product_xz": -0.01454890467520712,
@@ -1027,7 +1081,7 @@
     "ltan_h": 5.50107535242531,
     "alt_km": 557.2738080874793
    },
-   "wall_s": 1.998682719
+   "wall_s": 2.362284532
   },
   {
    "k": 19,
@@ -1035,29 +1089,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 45.623333333333335,
+     "value": 62.406666666666666,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5401406184582689,
+     "value": 1.5674424564771763,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 2.091469908749657,
+     "value": 2.133580553605762,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -1068,7 +1125,7 @@
     "residual_dipole_Am2": 0.008684482478836311,
     "cm_offset_mm": 29.77569422544498,
     "F107": 163.59346415934007,
-    "initial_rate_deg_s": 12.972539470659946,
+    "initial_rate_deg_s": 23.917618411979838,
     "arg_lat_deg": 174.89479271234262,
     "product_xy": -0.038231411128716614,
     "product_xz": -0.004290717894364304,
@@ -1077,7 +1134,7 @@
     "ltan_h": 6.4578510842785555,
     "alt_km": 551.2726846334648
    },
-   "wall_s": 2.086661496
+   "wall_s": 2.470533633
   },
   {
    "k": 20,
@@ -1085,29 +1142,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 66.64,
+     "value": 84.05666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5340279174863707,
+     "value": 1.562215104395028,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 2.039019302957244,
+     "value": 2.1133794671468245,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -1118,7 +1178,7 @@
     "residual_dipole_Am2": 0.011488843024698887,
     "cm_offset_mm": 22.530113133696123,
     "F107": 218.86118010927024,
-    "initial_rate_deg_s": 14.124104153695809,
+    "initial_rate_deg_s": 27.372312461087425,
     "arg_lat_deg": 359.01128609466116,
     "product_xy": -0.03346275955647131,
     "product_xz": -0.024879838754403295,
@@ -1127,7 +1187,7 @@
     "ltan_h": 6.380707371336826,
     "alt_km": 552.1332657081147
    },
-   "wall_s": 2.055264405
+   "wall_s": 2.389841491
   },
   {
    "k": 21,
@@ -1135,29 +1195,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 70.07333333333334,
+     "value": 93.14000000000001,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5322295771781345,
+     "value": 1.5548180218361527,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.8741271095919676,
+     "value": 2.0989066438795128,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -1168,7 +1231,7 @@
     "residual_dipole_Am2": 0.018484571409509223,
     "cm_offset_mm": 24.63715095787162,
     "F107": 196.08296932987287,
-    "initial_rate_deg_s": 12.75644605617833,
+    "initial_rate_deg_s": 23.26933816853499,
     "arg_lat_deg": 70.55773277147662,
     "product_xy": -0.03612186891504359,
     "product_xz": -0.03799936276999452,
@@ -1177,7 +1240,7 @@
     "ltan_h": 6.314809898457621,
     "alt_km": 547.9049736409277
    },
-   "wall_s": 1.9348366380000002
+   "wall_s": 1.97729018
   },
   {
    "k": 22,
@@ -1185,29 +1248,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 40.190000000000005,
+     "value": 49.723333333333336,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.522573905076296,
+     "value": 1.5304818448401456,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.810790276802881,
+     "value": 1.9855874965666678,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -1218,7 +1284,7 @@
     "residual_dipole_Am2": 0.016058225579308312,
     "cm_offset_mm": 18.31495185768748,
     "F107": 123.99450729604473,
-    "initial_rate_deg_s": 10.757950579707627,
+    "initial_rate_deg_s": 17.273851739122883,
     "arg_lat_deg": 243.1764689348051,
     "product_xy": 0.03437312110148609,
     "product_xz": 0.03221231706665409,
@@ -1227,7 +1293,7 @@
     "ltan_h": 6.437149912347989,
     "alt_km": 559.3280811624722
    },
-   "wall_s": 1.910063786
+   "wall_s": 2.078780693
   },
   {
    "k": 23,
@@ -1235,29 +1301,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 50.29,
+     "value": 9.056666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.5189145123877912,
+     "value": 1.5097318456635258,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.6649323404644918,
+     "value": 1.5383112735374005,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -1268,7 +1337,7 @@
     "residual_dipole_Am2": 0.014926678797011568,
     "cm_offset_mm": 14.233698018508804,
     "F107": 74.99065167403647,
-    "initial_rate_deg_s": 5.345895365853412,
+    "initial_rate_deg_s": 1.0376860975602376,
     "arg_lat_deg": 314.5655245244127,
     "product_xy": 0.027913677731654027,
     "product_xz": -0.03159004973387085,
@@ -1277,7 +1346,7 @@
     "ltan_h": 5.711763692811691,
     "alt_km": 559.8827912717211
    },
-   "wall_s": 1.960709759
+   "wall_s": 2.092780704
   },
   {
    "k": 24,
@@ -1285,29 +1354,32 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 53.84,
+     "value": 44.60666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
-     "pass": 1
+     "pass": 1,
+     "unconfirmed": true
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.528324292496695,
+     "value": 1.5188276980298228,
      "unit": "W",
      "req": 0.5,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.678286721396527,
+     "value": 1.6130061647389142,
      "unit": "W",
      "req": 1.5,
      "req_key": "req.ppk",
-     "pass": 0
+     "pass": 0,
+     "unconfirmed": true
     }
    ],
    "draws": {
@@ -1318,7 +1390,7 @@
     "residual_dipole_Am2": 0.011074807109081725,
     "cm_offset_mm": 14.557186119144216,
     "F107": 181.66475146913416,
-    "initial_rate_deg_s": 6.264886975114643,
+    "initial_rate_deg_s": 3.794660925343929,
     "arg_lat_deg": 276.9454568536957,
     "product_xy": -0.015822775296080553,
     "product_xz": 0.0075245779668807605,
@@ -1327,10 +1399,10 @@
     "ltan_h": 6.490463741235961,
     "alt_km": 551.643435072057
    },
-   "wall_s": 1.970646039
+   "wall_s": 2.248357627
   }
  ],
- "wall_s": 13.378089666366577,
+ "wall_s": 15.684244394302368,
  "claim": null,
  "interpretations": []
 }

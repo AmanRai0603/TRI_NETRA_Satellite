@@ -120,9 +120,9 @@ B-dot detumble of the AIS 3U across inertia, dipole, CM, flux and initial-rate d
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| detumble_time (min) | 284 | 56.64 ± 12.5 [31.17, 74.86] | 100 % | 56.8 ± 14.1 [26.36, 78.29] | 100 % |
-| power_mean (W) | 0.5 | 1.527 ± 0.00791 [1.516, 1.547] | 0 % | 1.529 ± 0.00851 [1.516, 1.545] | 0 % |
-| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0 % | 1.863 ± 0.156 [1.656, 2.135] | 0 % |
+| detumble_time (min) | 284 | 56.64 ± 12.5 [31.17, 74.86] | 100 % | 59.83 ± 27.7 [9.057, 97.52] | 100 % |
+| power_mean (W) | 0.5 | 1.527 ± 0.00791 [1.516, 1.547] | 0 % | 1.542 ± 0.0213 [1.51, 1.571] | 0 % |
+| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0 % | 1.935 ± 0.234 [1.526, 2.146] | 0 % |
 
 ## mc_fine_img — fine_hold_img on ais_img_3u (montecarlo, 1109 runs)
 
