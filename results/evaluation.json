@@ -1636,7 +1636,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 8 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 10 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_force_srp",
@@ -1781,6 +1781,15 @@
     "si": null,
     "value": "",
     "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "env_ltan_convention",
+    "group": "env",
+    "label": "What the LTAN is, mean or apparent solar time",
+    "state": "stated",
+    "si": 1.0,
+    "value": "1",
+    "why": "the design, DR-env-009 (owner question 12, the default, the launch-provider convention; the developer's proposal, unsigned): LTAN is mean solar time, so RAAN = RA(mean Sun) + (LTAN - 12) 15 deg with the mean Sun of env_force_model's mean_sun_ra (Meeus 1998, ch. 28; the Astronomical Almanac's sidereal-time relation). Measured against the sidereal-time relation with Meeus's whole precession rotation (adcs-pop tests/mean_start.rs): the RAAN is within 0.01 deg of RA(mean Sun) + (LTAN - 12) 15 deg on six dates between 2026 and 2030; with the apparent Sun it was 3.5 deg off on 2027-02-11 and 4.1 deg on 2027-11-03. The apparent reading (0) is not kept as a switch: the engine and the twin fly the mean Sun, and a case that states its LTAN as apparent revisits the decision (DR-env-009's revisit_when)"
    },
    {
     "id": "env_moon_fast",
@@ -13629,7 +13638,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 8 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 10 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_force_srp",
@@ -13774,6 +13783,15 @@
     "si": null,
     "value": "",
     "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "env_ltan_convention",
+    "group": "env",
+    "label": "What the LTAN is, mean or apparent solar time",
+    "state": "stated",
+    "si": 1.0,
+    "value": "1",
+    "why": "the design, DR-env-009 (owner question 12, the default, the launch-provider convention; the developer's proposal, unsigned): LTAN is mean solar time, so RAAN = RA(mean Sun) + (LTAN - 12) 15 deg with the mean Sun of env_force_model's mean_sun_ra (Meeus 1998, ch. 28; the Astronomical Almanac's sidereal-time relation). Measured against the sidereal-time relation with Meeus's whole precession rotation (adcs-pop tests/mean_start.rs): the RAAN is within 0.01 deg of RA(mean Sun) + (LTAN - 12) 15 deg on six dates between 2026 and 2030; with the apparent Sun it was 3.5 deg off on 2027-02-11 and 4.1 deg on 2027-11-03. The apparent reading (0) is not kept as a switch: the engine and the twin fly the mean Sun, and a case that states its LTAN as apparent revisits the decision (DR-env-009's revisit_when)"
    },
    {
     "id": "env_moon_fast",

@@ -4,7 +4,7 @@
 
 ## ais_3u
 
-From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not computed, 190 stated. Closures: 34 blocked, 4 fail.
+From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not computed, 191 stated. Closures: 34 blocked, 4 fail.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -97,6 +97,7 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 | `env_force_third_body` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (third_body: true) |
 | `env_kp_default` | env | stated | 2 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (kp: 2.0) |
 | `env_leap_second_expiry_mjd` | env | stated | 61584 | the design, Leap_Second.dat (astropy-iers-data 0.2026.11.9.0.35.9), header: 'File expires on 28 June 2027', updated through IERS Bulletin 72 issued in July 2026; MJD 61584 by the calendar |
+| `env_ltan_convention` | env | stated | 1 | the design, DR-env-009 (owner question 12, the default, the launch-provider convention; the developer's proposal, unsigned): LTAN is mean solar time, so RAAN = RA(mean Sun) + (LTAN - 12) 15 deg with the mean Sun of env_force_model's mean_sun_ra (Meeus 1998, ch. 28; the Astronomical Almanac's sidereal-time relation). Measured against the sidereal-time relation with Meeus's whole precession rotation (adcs-pop tests/mean_start.rs): the RAAN is within 0.01 deg of RA(mean Sun) + (LTAN - 12) 15 deg on six dates between 2026 and 2030; with the apparent Sun it was 3.5 deg off on 2027-02-11 and 4.1 deg on 2027-11-03. The apparent reading (0) is not kept as a switch: the engine and the twin fly the mean Sun, and a case that states its LTAN as apparent revisits the decision (DR-env-009's revisit_when) |
 | `env_orbit_precision_default` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (orbit_model: "pop") |
 | `env_orbit_step` | env | stated | 10 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (orbit_step_s: 10.0) |
 | `env_refresh_step` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_dt_s: 1.0) |
@@ -367,7 +368,7 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 
 ## ais_img_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not computed, 193 stated. Closures: 33 blocked, 4 fail, 1 pass.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not computed, 194 stated. Closures: 33 blocked, 4 fail, 1 pass.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -460,6 +461,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not 
 | `env_force_third_body` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (third_body: true) |
 | `env_kp_default` | env | stated | 2 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (kp: 2.0) |
 | `env_leap_second_expiry_mjd` | env | stated | 61584 | the design, Leap_Second.dat (astropy-iers-data 0.2026.11.9.0.35.9), header: 'File expires on 28 June 2027', updated through IERS Bulletin 72 issued in July 2026; MJD 61584 by the calendar |
+| `env_ltan_convention` | env | stated | 1 | the design, DR-env-009 (owner question 12, the default, the launch-provider convention; the developer's proposal, unsigned): LTAN is mean solar time, so RAAN = RA(mean Sun) + (LTAN - 12) 15 deg with the mean Sun of env_force_model's mean_sun_ra (Meeus 1998, ch. 28; the Astronomical Almanac's sidereal-time relation). Measured against the sidereal-time relation with Meeus's whole precession rotation (adcs-pop tests/mean_start.rs): the RAAN is within 0.01 deg of RA(mean Sun) + (LTAN - 12) 15 deg on six dates between 2026 and 2030; with the apparent Sun it was 3.5 deg off on 2027-02-11 and 4.1 deg on 2027-11-03. The apparent reading (0) is not kept as a switch: the engine and the twin fly the mean Sun, and a case that states its LTAN as apparent revisits the decision (DR-env-009's revisit_when) |
 | `env_orbit_precision_default` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (orbit_model: "pop") |
 | `env_orbit_step` | env | stated | 10 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (orbit_step_s: 10.0) |
 | `env_refresh_step` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_dt_s: 1.0) |
