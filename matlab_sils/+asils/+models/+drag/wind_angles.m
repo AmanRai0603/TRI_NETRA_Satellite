@@ -12,11 +12,11 @@ function [alpha, beta, vm, vb] = wind_angles(vrel, r_bi)
     beta = 0;
     vm = 0;
     vb = zeros(3, 1);
-    h__178 = (r_bi).';
-    vb = [h__178(1, 1)*vrel(1) + h__178(1, 2)*vrel(2) + h__178(1, 3)*vrel(3); h__178(2, 1)*vrel(1) + h__178(2, 2)*vrel(2) + h__178(2, 3)*vrel(3); h__178(3, 1)*vrel(1) + h__178(3, 2)*vrel(2) + h__178(3, 3)*vrel(3)];
+    h__173 = (r_bi).';
+    vb = [h__173(1, 1)*vrel(1) + h__173(1, 2)*vrel(2) + h__173(1, 3)*vrel(3); h__173(2, 1)*vrel(1) + h__173(2, 2)*vrel(2) + h__173(2, 3)*vrel(3); h__173(3, 1)*vrel(1) + h__173(3, 2)*vrel(2) + h__173(3, 3)*vrel(3)];
     vm = asils.models.gravity.onorm(vb);
     alpha = atan2(vb(3), vb(1));
-    h__179 = asin(asils.models.thirdbody.unit_clip((vb(2) / vm)));
-    if ~isreal(h__179), h__179 = NaN; end
-    beta = h__179;
+    h__174 = asin(asils.models.thirdbody.unit_clip((vb(2) / vm)));
+    if ~isreal(h__174), h__174 = NaN; end
+    beta = h__174;
 end

@@ -10,9 +10,9 @@ function [c] = jitter_min(a, b)
     elseif isnan(b)
         c = a;
     else
-        h__701 = a;
-        h__702 = b;
-        if h__702 < h__701, h__701 = h__702; end
-        c = h__701;
+        h__696 = a;
+        h__697 = b;
+        if h__697 < h__696, h__696 = h__697; end
+        c = h__696;
     end
 end

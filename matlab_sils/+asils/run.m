@@ -277,7 +277,7 @@ function x = initial_state_(P, p, r, v, nr)
         otherwise, rk = d.rate_kind;
     end
     mag = asils.util.getf(rate, 'magnitude_deg_s', d.magnitude_deg_s);
-    if ischar(mag), mag = P.case.v.(strrep(strrep(mag, 'case:', ''), '.', '_')); end
+    if ischar(mag), mag = asils.case.flown(P.case, strrep(mag, 'case:', '')); end
     mag = mag*(pi/180);
     extra = asils.util.getf(rate, 'extra_deg_s', d.extra_deg_s)*(pi/180);
     value = asils.util.getf(rate, 'value_deg_s', d.rate_deg_s); value = value(:)*(pi/180.0);

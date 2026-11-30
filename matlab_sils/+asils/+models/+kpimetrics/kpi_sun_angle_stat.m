@@ -25,8 +25,8 @@ function [v, sun, mode, idx, w, tmp] = kpi_sun_angle_stat(sun, mode, idx, ni, by
             end
         end
     end
-    [t__547, t__548, t__549] = asils.models.kpistats.kpi_stat_of(w, k, st, tmp);
-    v = t__547;
-    w = t__548;
-    tmp = t__549;
+    [t__548, t__549, t__550] = asils.models.kpistats.kpi_stat_of(w, k, st, tmp);
+    v = t__548;
+    w = t__549;
+    tmp = t__550;
 end

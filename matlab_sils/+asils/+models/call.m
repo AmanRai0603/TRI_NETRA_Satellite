@@ -877,11 +877,20 @@ function y = call(name, x)
             [o1] = asils.models.sizedemand.margin_achieved(x(1), x(2), x(3), x(4));
             y = [double(o1)];
         case 'sizedemand::demand_defaults'
-            [o1, o2, o3, o4, o5, o6, o7, o8] = asils.models.sizedemand.demand_defaults();
-            y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); double(o7); double(o8)];
+            [o1, o2] = asils.models.sizedemand.demand_defaults();
+            y = [double(o1); double(o2)];
+        case 'sizedemand::demand_blanks'
+            [o1, o2] = asils.models.sizedemand.demand_blanks(x(1), x(2), x(3), x(4), x(5), x(6), x(7), x(8), x(9), x(10));
+            y = [double(o1); reshape(o2, [], 1)];
+        case 'sizedemand::slew_profile'
+            [o1] = asils.models.sizedemand.slew_profile();
+            y = [double(o1)];
+        case 'sizedemand::slew_cycloid'
+            [o1, o2] = asils.models.sizedemand.slew_cycloid(x(1), x(2));
+            y = [double(o1); double(o2)];
         case 'sizedemand::demand'
-            [o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22, o23] = asils.models.sizedemand.demand(reshape(x(1:4), 4, 1), reshape(x(5:8), 4, 1), reshape(x(9:12), 4, 1), x(13), x(14), x(15), x(16), x(17), x(18), x(19), x(20), x(21), x(22), reshape(x(23:25), 3, 1), x(26));
-            y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); double(o7); double(o8); double(o9); double(o10); double(o11); double(o12); double(o13); double(o14); double(o15); double(o16); double(o17); double(o18); double(o19); double(o20); double(o21); double(o22); double(o23)];
+            [o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19] = asils.models.sizedemand.demand(reshape(x(1:4), 4, 1), reshape(x(5:8), 4, 1), reshape(x(9:12), 4, 1), x(13), x(14), x(15), x(16), x(17), x(18), x(19), x(20), x(21), x(22), x(23), reshape(x(24:26), 3, 1), x(27));
+            y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); double(o7); double(o8); double(o9); double(o10); double(o11); double(o12); double(o13); double(o14); double(o15); double(o16); double(o17); double(o18); double(o19)];
         case 'sizedemand::sizing_knobs'
             [o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15] = asils.models.sizedemand.sizing_knobs();
             y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); double(o7); double(o8); double(o9); double(o10); double(o11); double(o12); double(o13); double(o14); double(o15)];
@@ -924,6 +933,15 @@ function y = call(name, x)
         case 'sizemtq::mtq_axes'
             [o1] = asils.models.sizemtq.mtq_axes();
             y = [reshape((o1).', [], 1)];
+        case 'sizercs::rcs_detumble_count'
+            [o1] = asils.models.sizercs.rcs_detumble_count();
+            y = [double(o1)];
+        case 'sizercs::rcs_propellant_margin'
+            [o1] = asils.models.sizercs.rcs_propellant_margin();
+            y = [double(o1)];
+        case 'sizercs::rcs_detumble_time'
+            [o1] = asils.models.sizercs.rcs_detumble_time();
+            y = [double(o1)];
         case 'sizercs::rcs_size'
             [o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16] = asils.models.sizercs.rcs_size(x(1), x(2), x(3), x(4), x(5), x(6), x(7), reshape(x(8:10), 3, 1), reshape(x(11:13), 3, 1), x(14));
             y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); double(o7); double(o8); double(o9); double(o10); double(o11); double(o12); double(o13); double(o14); double(o15); double(o16)];

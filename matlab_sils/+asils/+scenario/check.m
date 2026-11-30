@@ -96,8 +96,8 @@ function bad = typed(p, e, v, C, bad)
     switch e.type
         case 'num',       ok = num(v);
         case 'numorcase', ok = num(v) || (ischar(v) && strncmp(v, 'case:', 5));
-            if ok && ischar(v) && ~(isfield(C.v, strrep(v(6:end), '.', '_')) && isfinite(C.v.(strrep(v(6:end), '.', '_'))))
-                bad{end+1} = sprintf('%s = %s: the case does not state %s', p, v, v(6:end));
+            if ok && ischar(v) && ~isfinite(asils.case.flown(C, v(6:end)))
+                bad{end+1} = sprintf('%s = %s: the case neither states %s nor proposes a value for it (a proposal is flown, marked unconfirmed; a blank is refused)', p, v, v(6:end));
             end
         case 'str',       ok = ischar(v);
         case 'bool',      ok = islogical(v) && isscalar(v);

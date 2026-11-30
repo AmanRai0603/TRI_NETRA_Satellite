@@ -202,15 +202,15 @@ class DesignBuild(unittest.TestCase):
                 if n["health"] in ("closes", "tight"):
                     self.fail(f"{n['id']}: shows {n['health']}, but its release is a converted baseline nobody has signed")
             answered = [c for c in h["closures"] if c["answer"] != "blocked"]
-            # by analysis (S7.19, evaluate reads the design's stated values): ais_img_3u states req.settle 20 s, and gc_2's
-            # settling time from the flown loop's bandwidth 0.9 rad/s and damping 2 (gc_0, gc_1 since S11.6, G6; 1.0.0 stated
-            # 0.1 rad/s and 0.707, 56.6 s: the closure failed) is 4/(zeta wn) = 2.2 s: the closure passes by that relation
+            # S12.12 (Y14, DR-design-004): req.ake, req.detumble, req.pavg, req.settle (and req.sunacq, req.ppk) were the developer's UNCONFIRMED
+            # reference values, which the cases carried as requirements; they are proposals now, so their closures are blocked, 'not stated'.
+            # What answers is what a person stated: req.ape (the stated 10 deg and 0.01 deg). By analysis (S7.19) ais_img_3u's settling-time
+            # closure answered 'pass' (gc_2 = 4/(zeta wn) = 2.2 s against the 20 s the reference proposed): it is blocked now, and
+            # gc_2's value is still computed (tests/test_evaluate.py)
             analysed = [c for c in answered if c["id"].endswith("_analysis")]
-            self.assertEqual([(c["id"], c["answer"], c["verdict"]) for c in analysed],
-                             [("kpi_settling_time_after_a_slew_analysis", "pass", "whole")] if case == "ais_img_3u" else [])
+            self.assertEqual([(c["id"], c["answer"], c["verdict"]) for c in analysed], [])
             answered = [c for c in answered if not c["id"].endswith("_analysis")]
-            self.assertEqual(sorted(c["id"] for c in answered), sorted(f"kpi_{k}_verified" for k in (
-                "absolute_pointing_error_ape", "absolute_knowledge_error_ake", "detumble_time", "adcs_orbit_average_power")))
+            self.assertEqual(sorted(c["id"] for c in answered), ["kpi_absolute_pointing_error_ape_verified"])
             # A1 (S11.10): the verdict of the runs at the confidence the design states: ais_3u's selection is not feasible, so none
             # of its closures passes. S11.16 (every stored result flown again with today's code): ais_img_3u's 12 runs meet the
             # detumble limit in 12 of 12 and the APE, AKE and mean-power limits in none (0 of 12: the loop does not hold the

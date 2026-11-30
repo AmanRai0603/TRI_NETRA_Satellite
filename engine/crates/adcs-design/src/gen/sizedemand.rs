@@ -1,4 +1,4 @@
-//! sizedemand: What the case asks of an actuator, transcribed from adcs-design lib.rs (survey, demand, SURVEY_EPOCH_DAYS, SURVEY_F107, Knobs) and the twin's asils.sizing.demand: one orbit of the disturbance torque at four attitudes (the payload axes X, Y and Z on nadir, and the Sun on the power face), flown for four seasons (the Sun's direction against the orbit plane, so the beta angle and the eclipses) and the long-term low and high solar activity (ECSS-E-ST-10-04C's F10.7, so the density and the aerodynamic torque); the worst of every survey, each attitude and axis on its own, is what the parts are sized for: the peak torque, the cyclic and the secular momentum an orbit leaves, the field's least and mean strength, the eclipse fraction. To it the case adds the detumble from its tip-off rate, the reference slew (a bang-bang slew of the case's angle in its time), the momentum held between dumps, and the margins. A value the case leaves blank takes the default stated here, and the sizing says so. Momenta in N m s, torques in N m, the field in T, times in s, angles in deg, rates in deg/s, as the code took them: plain numbers. S11.8 (Y4, decision DR-design-003): the momentum to store is the margin on the sum of the held and the slew's momentum (a slew is flown from a state that already holds the disturbance's momentum), not on the larger of them; the margin k_h = 2 is a floor, below which neither the loop's lever nor a case's stated share of saturation may take it, and the margin a fitted part achieves is reported. (Y5) The survey's momentum is the integral of the torque in the inertial frame, where it is conserved: the body torque is turned into the inertial frame by the attitude's quaternion before it is summed, so the body's rotation (omega x h, the transport of the momentum in a frame that turns with the body) is in the sum and a torque fixed in space on a body turning at the orbit rate integrates to the momentum it gives, not to a swing. S12.9b (P6, decision DR-env-003, owner question 2, the developer's proposal, unsigned): the solar activity of a survey is a level of env's one activity table (activity_level: the daily F10.7, its mean and the Ap, with the Kp of that Ap), so the high survey carries the table's Ap and not Kp 2; the survey always flies the precision orbit, whose density is DTM2020 (the fast orbit's exponential atmosphere takes no F10.7, so a survey on it was inert in the activity: S11's finding). The developer's transcription (S7.15) with S11.8's and S12.9b's revisions, unsigned.
+//! sizedemand: What the case asks of an actuator, transcribed from adcs-design lib.rs (survey, demand, SURVEY_EPOCH_DAYS, SURVEY_F107, Knobs) and the twin's asils.sizing.demand: one orbit of the disturbance torque at four attitudes (the payload axes X, Y and Z on nadir, and the Sun on the power face), flown for four seasons (the Sun's direction against the orbit plane, so the beta angle and the eclipses) and the long-term low and high solar activity (ECSS-E-ST-10-04C's F10.7, so the density and the aerodynamic torque); the worst of every survey, each attitude and axis on its own, is what the parts are sized for: the peak torque, the cyclic and the secular momentum an orbit leaves, the field's least and mean strength, the eclipse fraction. To it the case adds the detumble from the top of its tip-off range, the reference slew (a cycloidal slew of the case's angle in its time), the momentum held between dumps, and the margins. A line the case leaves blank is not taken from a default: the sizing refuses it by name (S12.12, Y14). Momenta in N m s, torques in N m, the field in T, times in s, angles in deg, rates in deg/s, as the code took them: plain numbers. S11.8 (Y4, decision DR-design-003): the momentum to store is the margin on the sum of the held and the slew's momentum (a slew is flown from a state that already holds the disturbance's momentum), not on the larger of them; the margin k_h = 2 is a floor, below which neither the loop's lever nor a case's stated share of saturation may take it, and the margin a fitted part achieves is reported. (Y5) The survey's momentum is the integral of the torque in the inertial frame, where it is conserved: the body torque is turned into the inertial frame by the attitude's quaternion before it is summed, so the body's rotation (omega x h, the transport of the momentum in a frame that turns with the body) is in the sum and a torque fixed in space on a body turning at the orbit rate integrates to the momentum it gives, not to a swing. S12.9b (P6, decision DR-env-003, owner question 2, the developer's proposal, unsigned): the solar activity of a survey is a level of env's one activity table (activity_level: the daily F10.7, its mean and the Ap, with the Kp of that Ap), so the high survey carries the table's Ap and not Kp 2; the survey always flies the precision orbit, whose density is DTM2020 (the fast orbit's exponential atmosphere takes no F10.7, so a survey on it was inert in the activity: S11's finding). S12.12 (Y14, Y15, Y17; decisions DR-design-004, DR-gdn-002 and DR-design-005, owner questions 18, 19, 20 and 24, the developer's proposals, unsigned): the sizing takes no value the case does not state (SPEC 8.3.2, blanks are never guessed). demand_blanks says which of the case's lines the sizing needs and the case leaves blank; the caller refuses them by name. The 60 s reference slew, the 30 deg angle, the 10 deg/s tip-off, the 3 years of life, the quarter orbit held between dumps and the 10 slews' absence (spd 0) are gone as defaults; a value the developer's reference proposes (a proposal row of the case) is not a stated line. A slew is sized only when its angle, its time and the body-rate limit req.wmax are all stated, and a reference slew whose peak rate exceeds req.wmax is refused. The tip-off is a range (mission.w0's lo and hi), sized at its top. The slew's profile is named: cycloidal (slew_profile), whose peak acceleration is 2 pi theta/T^2, pi/2 times the bang-bang's 4 theta/T^2 (gw_4, act's): the name 'bang-bang' the sizing carried was wrong, the numbers were the cycloid's. The developer's transcription (S7.15) with S11.8's, S12.9b's and S12.12's revisions, unsigned.
 //! Generated by tools/pcode.py from the pseudocode (trinetra-pcode/2); do not edit.
 #![allow(unused_mut, unused_variables, unused_parens, unused_assignments, unused_imports, unreachable_code, non_snake_case, clippy::all)]
 use crate::gen::rt;
@@ -16,6 +16,26 @@ pub const SURVEYATTITUDE_X_NADIR: i64 = 0;
 pub const SURVEYATTITUDE_Y_NADIR: i64 = 1;
 pub const SURVEYATTITUDE_Z_NADIR: i64 = 2;
 pub const SURVEYATTITUDE_SUN: i64 = 3;
+
+/// The lines of the case the sizing needs, in the order demand_blanks reports them: req.dump, req.ake, req.detumble, req.slew,
+/// req.wmax, mission.sangle, mission.spd, mission.life, and the tip-off range's two ends, mission.w0 lo and hi.
+/// Choice DemandLine: req_dump, req_ake, req_detumble, req_slew, req_wmax, mission_sangle, mission_spd, mission_life, mission_w0_lo, mission_w0_hi.
+pub const DEMANDLINE_REQ_DUMP: i64 = 0;
+pub const DEMANDLINE_REQ_AKE: i64 = 1;
+pub const DEMANDLINE_REQ_DETUMBLE: i64 = 2;
+pub const DEMANDLINE_REQ_SLEW: i64 = 3;
+pub const DEMANDLINE_REQ_WMAX: i64 = 4;
+pub const DEMANDLINE_MISSION_SANGLE: i64 = 5;
+pub const DEMANDLINE_MISSION_SPD: i64 = 6;
+pub const DEMANDLINE_MISSION_LIFE: i64 = 7;
+pub const DEMANDLINE_MISSION_W0_LO: i64 = 8;
+pub const DEMANDLINE_MISSION_W0_HI: i64 = 9;
+
+/// The slew profile the sizing assumes: cycloidal, theta(t) = theta (t/T - sin(2 pi t/T)/(2 pi)), the profile the flight flies
+/// in slew_img (S12.12, Y17, DR-design-005). Bang-bang is gw_4's (4 I theta/T^2).
+/// Choice SlewProfile: bang_bang, cycloidal.
+pub const SLEWPROFILE_BANG_BANG: i64 = 0;
+pub const SLEWPROFILE_CYCLOIDAL: i64 = 1;
 
 /// The larger of a and b as the code's f64::max takes it: a value that is not a number left out, equal values the first.
 /// - a: real[1] (passed a plain number)
@@ -395,59 +415,136 @@ pub fn margin_achieved(h_cap: f64, h_need: f64, k_h: f64, s: f64) -> f64 {
     margin
 }
 
-/// The defaults the sizing takes where the case is blank: the tip-off rate [deg/s], the reference slew's angle [deg]
-/// and time [s], the mission's life [yr], the slews a day, the momentum margin when req.hsat is blank, the momentum held
-/// between dumps when req.dump is blank [orbits], and the finest knowledge [deg] of the coarse class.
-/// - returns w0: real[1] (passed a plain number)
-/// - returns slew_deg: real[1] (passed a plain number)
-/// - returns slew_s: real[1] (passed a plain number)
-/// - returns life_yr: real[1] (passed a plain number)
-/// - returns slews_per_day: real[1] (passed a plain number)
+/// What the sizing keeps of its former defaults: the momentum margin when req.hsat is blank (the floor, 2: a stated policy, not a
+/// requirement the case could state) and the finest knowledge [deg] of the coarse class (a stated req.ake at most this is the
+/// fine class). The tip-off, the slew's angle and time, the life, the dump interval and the slews a day are no longer here: the
+/// case states them or the sizing refuses (demand_blanks).
 /// - returns k_h: real[1] (passed a plain number)
-/// - returns orbits_held: real[1] (passed a plain number)
 /// - returns ake_fine: real[1] (passed a plain number)
 #[allow(clippy::too_many_arguments)]
-pub fn demand_defaults() -> (f64, f64, f64, f64, f64, f64, f64, f64) {
-    let mut w0: f64 = 0.0;
-    let mut slew_deg: f64 = 0.0;
-    let mut slew_s: f64 = 0.0;
-    let mut life_yr: f64 = 0.0;
-    let mut slews_per_day: f64 = 0.0;
+pub fn demand_defaults() -> (f64, f64) {
     let mut k_h: f64 = 0.0;
-    let mut orbits_held: f64 = 0.0;
     let mut ake_fine: f64 = 0.0;
-    w0 = 10.0;
-    slew_deg = 30.0;
-    slew_s = 60.0;
-    life_yr = 3.0;
-    slews_per_day = 0.0;
     k_h = crate::gen::sizedemand::momentum_margin_floor();
-    orbits_held = 0.25;
     ake_fine = 0.05;
-    (w0, slew_deg, slew_s, life_yr, slews_per_day, k_h, orbits_held, ake_fine)
+    (k_h, ake_fine)
+}
+
+/// Which of the case's lines the sizing needs and cannot use (S12.12, Y14, owner question 18): blank[i] is 1 for the i-th
+/// DemandLine when its line is blank (not a number), or not usable as it stands (a time, an angle, a rate or a life that is not above
+/// zero; a tip-off range whose lo is below zero or above its hi; the slews a day below zero), and n counts them. dump_h req.dump
+/// [h], ake req.ake [deg], detumble_min req.detumble [min], slew_s req.slew [s], wmax req.wmax [deg/s], sangle mission.sangle
+/// [deg], spd mission.spd [1/day], life mission.life [yr], w0_lo and w0_hi mission.w0's lo and hi [deg/s]: nan when blank. A slew
+/// is sized only when its angle, its time and the body-rate limit are all stated (req.slew, req.wmax, mission.sangle); the
+/// tip-off is a range, so one number is not it, and only its top is used; a value the developer's reference proposes is not a
+/// stated line, and the caller passes it as blank.
+/// - dump_h: real[1] (passed a plain number)
+/// - ake: real[1] (passed a plain number)
+/// - detumble_min: real[1] (passed a plain number)
+/// - slew_s: real[1] (passed a plain number)
+/// - wmax: real[1] (passed a plain number)
+/// - sangle: real[1] (passed a plain number)
+/// - spd: real[1] (passed a plain number)
+/// - life: real[1] (passed a plain number)
+/// - w0_lo: real[1] (passed a plain number)
+/// - w0_hi: real[1] (passed a plain number)
+/// - returns n: int (passed a whole number)
+/// - returns blank: real[1][10] (passed a plain number)
+#[allow(clippy::too_many_arguments)]
+pub fn demand_blanks(dump_h: f64, ake: f64, detumble_min: f64, slew_s: f64, wmax: f64, sangle: f64, spd: f64, life: f64, w0_lo: f64, w0_hi: f64) -> (i64, [f64; 10]) {
+    let mut n: i64 = 0;
+    let mut blank: [f64; 10] = [0.0; 10];
+    blank = [0.0; 10];
+    if (!((dump_h).is_finite() && (dump_h > 0.0))) {
+        blank[0] = 1.0;
+    }
+    if (!((ake).is_finite() && (ake > 0.0))) {
+        blank[1] = 1.0;
+    }
+    if (!((detumble_min).is_finite() && (detumble_min > 0.0))) {
+        blank[2] = 1.0;
+    }
+    if (!((slew_s).is_finite() && (slew_s > 0.0))) {
+        blank[3] = 1.0;
+    }
+    if (!((wmax).is_finite() && (wmax > 0.0))) {
+        blank[4] = 1.0;
+    }
+    if (!((sangle).is_finite() && (sangle > 0.0))) {
+        blank[5] = 1.0;
+    }
+    if (!((spd).is_finite() && (spd >= 0.0))) {
+        blank[6] = 1.0;
+    }
+    if (!((life).is_finite() && (life > 0.0))) {
+        blank[7] = 1.0;
+    }
+    if (!((w0_lo).is_finite() && (w0_lo >= 0.0))) {
+        blank[8] = 1.0;
+    }
+    if (!(((w0_hi).is_finite() && (w0_hi > 0.0)) && ((!(w0_lo).is_finite()) || (w0_lo <= w0_hi)))) {
+        blank[9] = 1.0;
+    }
+    n = 0;
+    {
+        let __end58: i64 = 10;
+        let mut i: i64 = 0;
+        while i < __end58 {
+            if (blank[(i) as usize] > 0.5) {
+                n = (n + 1);
+            }
+            i += 1;
+        }
+    }
+    (n, blank)
+}
+
+/// The slew profile the sizing assumes: cycloidal (the profile the flight flies in slew_img; DR-design-005, owner question 20).
+/// - returns p: SlewProfile (passed a choice, as its option's number)
+#[allow(clippy::too_many_arguments)]
+pub fn slew_profile() -> i64 {
+    let mut p: i64 = 0;
+    p = crate::gen::sizedemand::SLEWPROFILE_CYCLOIDAL;
+    p
+}
+
+/// The peak rate [rad/s] and the peak acceleration [rad/s^2] of the cycloidal slew of theta [rad] in T [s]: 2 theta/T and
+/// 2 pi theta/T^2, which is pi/2 times the bang-bang's 4 theta/T^2 (gw_4, act's bang_bang_peak_torque over the inertia).
+/// - theta: real[1] (passed a plain number)
+/// - t: real[1] (passed a plain number)
+/// - returns w_peak: real[1] (passed a plain number)
+/// - returns a_peak: real[1] (passed a plain number)
+#[allow(clippy::too_many_arguments)]
+pub fn slew_cycloid(theta: f64, t: f64) -> (f64, f64) {
+    let mut w_peak: f64 = 0.0;
+    let mut a_peak: f64 = 0.0;
+    w_peak = ((2.0 * theta) / t);
+    a_peak = (((2.0 * core::f64::consts::PI) * theta) / (t * t));
+    (w_peak, a_peak)
 }
 
 /// What the case asks of an actuator, from the worst survey (tau_peak, h_cyclic, h_secular_orbit per attitude, the
-/// orbit's period t_orb [s]), the case's lines (req.dump [h], mission.w0 [deg/s], mission.sangle [deg], req.slew [s],
-/// mission.life [yr], mission.spd, req.hsat, req.ake [deg]: nan when blank), the momentum margin the loop sets (k_h_knob,
-/// nan when it sets none), the torque margin k_tau and the principal moments j [kg m^2]:
+/// orbit's period t_orb [s]), the case's lines, every one stated (demand_blanks has found none blank: dump_h req.dump [h],
+/// w0_hi the top of mission.w0's range [deg/s], sangle_case mission.sangle [deg], slew_case req.slew [s], wmax req.wmax [deg/s],
+/// life_case mission.life [yr], spd_case mission.spd, hsat req.hsat and ake req.ake [deg]: nan when blank), the momentum margin
+/// the loop sets (k_h_knob, nan when it sets none), the torque margin k_tau and the principal moments j [kg m^2]:
 /// - the worst attitude (the first of the largest peak torques) and its torque;
-/// - the momentum held between dumps: req.dump hours of the secular momentum, or a quarter orbit's, with the cyclic;
-/// - the detumble's momentum, the largest moment at the tip-off rate;
-/// - the reference slew: twice its angle over its time (rate), 2 pi its angle over its time squared (acceleration), at
-/// the largest moment;
+/// - the momentum held between dumps: req.dump hours of the secular momentum, with the cyclic;
+/// - the detumble's momentum, the largest moment at the top of the tip-off range;
+/// - the reference slew, cycloidal (slew_cycloid): twice its angle over its time (rate), 2 pi its angle over its time squared
+/// (acceleration), at the largest moment, and whether its peak rate keeps within req.wmax (w_ok);
 /// - the margins: k_h (the loop's, else 1/(1 - req.hsat) for a stated share of saturation but not below the floor, else the
 /// floor, 2) on the sum of the held and the slew's momentum, k_tau on the larger of the worst and the slew's torque;
 /// - the fine class: a stated req.ake at most 0.05 deg.
-/// Each default taken is said (the *_dflt flags).
 /// - tau_peak: real[1][4] (passed a plain number)
 /// - h_cyclic: real[1][4] (passed a plain number)
 /// - h_secular_orbit: real[1][4] (passed a plain number)
 /// - t_orb: real[1] (passed a plain number)
 /// - dump_h: real[1] (passed a plain number)
-/// - w0_case: real[1] (passed a plain number)
+/// - w0_hi: real[1] (passed a plain number)
 /// - sangle_case: real[1] (passed a plain number)
 /// - slew_case: real[1] (passed a plain number)
+/// - wmax: real[1] (passed a plain number)
 /// - life_case: real[1] (passed a plain number)
 /// - spd_case: real[1] (passed a plain number)
 /// - hsat: real[1] (passed a plain number)
@@ -459,56 +556,48 @@ pub fn demand_defaults() -> (f64, f64, f64, f64, f64, f64, f64, f64) {
 /// - returns tau_dist: real[1] (passed a plain number)
 /// - returns h_dist: real[1] (passed a plain number)
 /// - returns h_secular: real[1] (passed a plain number)
-/// - returns dump_dflt: bool (passed true or false)
 /// - returns w0: real[1] (passed a plain number)
-/// - returns w0_dflt: bool (passed true or false)
 /// - returns h_detumble: real[1] (passed a plain number)
 /// - returns slew_deg: real[1] (passed a plain number)
-/// - returns sangle_dflt: bool (passed true or false)
 /// - returns slew_s: real[1] (passed a plain number)
-/// - returns slew_dflt: bool (passed true or false)
 /// - returns w_slew: real[1] (passed a plain number)
+/// - returns w_ok: bool (passed true or false)
 /// - returns a_slew: real[1] (passed a plain number)
 /// - returns h_slew: real[1] (passed a plain number)
 /// - returns tau_slew: real[1] (passed a plain number)
 /// - returns life_yr: real[1] (passed a plain number)
-/// - returns life_dflt: bool (passed true or false)
 /// - returns slews_per_day: real[1] (passed a plain number)
 /// - returns k_h: real[1] (passed a plain number)
 /// - returns h_req: real[1] (passed a plain number)
 /// - returns tau_req: real[1] (passed a plain number)
 /// - returns fine: bool (passed true or false)
 #[allow(clippy::too_many_arguments)]
-pub fn demand(tau_peak: [f64; 4], h_cyclic: [f64; 4], h_secular_orbit: [f64; 4], t_orb: f64, dump_h: f64, w0_case: f64, sangle_case: f64, slew_case: f64, life_case: f64, spd_case: f64, hsat: f64, k_h_knob: f64, k_tau: f64, j: [f64; 3], ake: f64) -> (i64, f64, f64, f64, bool, f64, bool, f64, f64, bool, f64, bool, f64, f64, f64, f64, f64, bool, f64, f64, f64, f64, bool) {
+pub fn demand(tau_peak: [f64; 4], h_cyclic: [f64; 4], h_secular_orbit: [f64; 4], t_orb: f64, dump_h: f64, w0_hi: f64, sangle_case: f64, slew_case: f64, wmax: f64, life_case: f64, spd_case: f64, hsat: f64, k_h_knob: f64, k_tau: f64, j: [f64; 3], ake: f64) -> (i64, f64, f64, f64, f64, f64, f64, f64, f64, bool, f64, f64, f64, f64, f64, f64, f64, f64, bool) {
     let mut worst: i64 = 0;
     let mut tau_dist: f64 = 0.0;
     let mut h_dist: f64 = 0.0;
     let mut h_secular: f64 = 0.0;
-    let mut dump_dflt: bool = false;
     let mut w0: f64 = 0.0;
-    let mut w0_dflt: bool = false;
     let mut h_detumble: f64 = 0.0;
     let mut slew_deg: f64 = 0.0;
-    let mut sangle_dflt: bool = false;
     let mut slew_s: f64 = 0.0;
-    let mut slew_dflt: bool = false;
     let mut w_slew: f64 = 0.0;
+    let mut w_ok: bool = false;
     let mut a_slew: f64 = 0.0;
     let mut h_slew: f64 = 0.0;
     let mut tau_slew: f64 = 0.0;
     let mut life_yr: f64 = 0.0;
-    let mut life_dflt: bool = false;
     let mut slews_per_day: f64 = 0.0;
     let mut k_h: f64 = 0.0;
     let mut h_req: f64 = 0.0;
     let mut tau_req: f64 = 0.0;
     let mut fine: bool = false;
-    let (mut dw0, mut dsl, mut dss, mut dlf, mut dspd, mut dkh, mut dheld, mut dake) = crate::gen::sizedemand::demand_defaults();
+    let (mut dkh, mut dake) = crate::gen::sizedemand::demand_defaults();
     worst = 0;
     {
-        let __end58: i64 = 4;
+        let __end59: i64 = 4;
         let mut a: i64 = 0;
-        while a < __end58 {
+        while a < __end59 {
             if (tau_peak[(a) as usize] > tau_peak[(worst) as usize]) {
                 worst = a;
             }
@@ -516,46 +605,39 @@ pub fn demand(tau_peak: [f64; 4], h_cyclic: [f64; 4], h_secular_orbit: [f64; 4],
         }
     }
     tau_dist = tau_peak[(worst) as usize];
-    let mut held: f64 = dheld;
-    dump_dflt = true;
-    if ((dump_h).is_finite() && (dump_h > 0.0)) {
-        held = ((dump_h * 3600.0) / t_orb);
-        dump_dflt = false;
-    }
+    let mut held: f64 = ((dump_h * 3600.0) / t_orb);
     h_dist = (-(1.7976931348623157e+308));
     h_secular = (-(1.7976931348623157e+308));
     {
-        let __end59: i64 = 4;
+        let __end60: i64 = 4;
         let mut a: i64 = 0;
-        while a < __end59 {
+        while a < __end60 {
             h_dist = rt::fmax(h_dist, (h_cyclic[(a) as usize] + (held * h_secular_orbit[(a) as usize])));
             h_secular = rt::fmax(h_secular, h_secular_orbit[(a) as usize]);
             a += 1;
         }
     }
-    w0_dflt = (w0_case).is_nan();
-    w0 = (if w0_dflt { dw0 } else { w0_case });
+    w0 = w0_hi;
     let mut jmax: f64 = (-(1.7976931348623157e+308));
     {
-        let __end60: i64 = 3;
+        let __end61: i64 = 3;
         let mut i: i64 = 0;
-        while i < __end60 {
+        while i < __end61 {
             jmax = rt::fmax(jmax, j[(i) as usize]);
             i += 1;
         }
     }
     h_detumble = (((jmax * w0) * core::f64::consts::PI) / 180.0);
-    sangle_dflt = (sangle_case).is_nan();
-    slew_deg = (if sangle_dflt { dsl } else { sangle_case });
-    slew_dflt = (slew_case).is_nan();
-    slew_s = (if slew_dflt { dss } else { slew_case });
-    w_slew = ((((2.0 * slew_deg) * core::f64::consts::PI) / 180.0) / slew_s);
-    a_slew = (((((2.0 * core::f64::consts::PI) * slew_deg) * core::f64::consts::PI) / 180.0) / (slew_s * slew_s));
+    slew_deg = sangle_case;
+    slew_s = slew_case;
+    let (mut wp, mut ap) = crate::gen::sizedemand::slew_cycloid(((slew_deg * core::f64::consts::PI) / 180.0), slew_s);
+    w_slew = wp;
+    a_slew = ap;
+    w_ok = (((w_slew * 180.0) / core::f64::consts::PI) <= wmax);
     h_slew = (jmax * w_slew);
     tau_slew = (jmax * a_slew);
-    life_dflt = (life_case).is_nan();
-    life_yr = (if life_dflt { dlf } else { life_case });
-    slews_per_day = (if (spd_case).is_nan() { dspd } else { spd_case });
+    life_yr = life_case;
+    slews_per_day = spd_case;
     if (k_h_knob).is_nan() {
         k_h = dkh;
         if (((hsat).is_finite() && (hsat > 0.0)) && (hsat < 1.0)) {
@@ -567,7 +649,7 @@ pub fn demand(tau_peak: [f64; 4], h_cyclic: [f64; 4], h_secular_orbit: [f64; 4],
     h_req = (k_h * (h_dist + h_slew));
     tau_req = (k_tau * crate::gen::sizedemand::size_max(tau_dist, tau_slew));
     fine = ((ake).is_finite() && (ake <= dake));
-    (worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble, slew_deg, sangle_dflt, slew_s, slew_dflt, w_slew, a_slew, h_slew, tau_slew, life_yr, life_dflt, slews_per_day, k_h, h_req, tau_req, fine)
+    (worst, tau_dist, h_dist, h_secular, w0, h_detumble, slew_deg, slew_s, w_slew, w_ok, a_slew, h_slew, tau_slew, life_yr, slews_per_day, k_h, h_req, tau_req, fine)
 }
 
 /// The knobs of the sizing (the design loop turns them) where a file states none: the torque margin, the fluid loop's

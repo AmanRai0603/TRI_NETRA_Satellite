@@ -3,8 +3,13 @@ use crate::error::Error;
 use std::collections::BTreeMap;
 use std::path::Path;
 
+/// A case (adcs-case/1). `v` holds the values a person stated (blank: NaN). `span` holds the stated lo and hi of a line (blank: NaN), a
+/// range such as the tip-off's. `proposals` holds the developer's UNCONFIRMED reference values, the case's `proposal.<key>` rows (S12.12,
+/// Y14 and Y15, DR-design-004 and DR-gdn-002): value, lo, hi. A proposal is not a requirement: `get` and `span` never see it (so nothing that
+/// sizes takes it); only `flown`, which a run's initial state and a metric's judgement read, does, and says it is unconfirmed.
 #[derive(Clone, Debug, Default)]
-pub struct Case { pub id: String, pub title: String, pub class: String, pub file: String, pub v: BTreeMap<String, f64> }
+pub struct Case { pub id: String, pub title: String, pub class: String, pub file: String, pub v: BTreeMap<String, f64>,
+                  pub span: BTreeMap<String, (f64, f64)>, pub proposals: BTreeMap<String, (f64, f64, f64)> }
 
 fn split(line: &str) -> Vec<String> {
     let (mut f, mut cur, mut inq) = (vec![], String::new(), false);
@@ -61,7 +66,16 @@ impl Case {
                 "meta.title" => c.title = f[4].clone(),
                 "meta.class" => c.class = f[4].trim().to_string(),
                 k if k.starts_with("meta.") => {}
-                k => { c.v.insert(k.to_string(), value(&f[4]).map_err(|e| Error::refused(format!("case {} line {line}: {k} = {e}", p.display())))?); }
+                k if k.starts_with("proposal.") => {
+                    let at = |i: usize| f.get(i).map(|x| value(x)).unwrap_or(Ok(f64::NAN)).map_err(|e| Error::refused(format!("case {} line {line}: {k} = {e}", p.display())));
+                    c.proposals.insert(k["proposal.".len()..].to_string(), (at(4)?, at(5)?, at(6)?));
+                }
+                k => {
+                    let at = |i: usize| f.get(i).map(|x| value(x)).unwrap_or(Ok(f64::NAN)).map_err(|e| Error::refused(format!("case {} line {line}: {k} = {e}", p.display())));
+                    c.v.insert(k.to_string(), at(4)?);
+                    let (lo, hi) = (at(5)?, at(6)?);
+                    if lo.is_finite() || hi.is_finite() { c.span.insert(k.to_string(), (lo, hi)); }
+                }
             }
         }
         if c.id.is_empty() { return Err(Error::refused(format!("case {} has no meta.case_id", p.display()))); }
@@ -69,6 +83,15 @@ impl Case {
     }
     /// A case value by its dotted key (NaN when blank or absent).
     pub fn get(&self, k: &str) -> f64 { self.v.get(k).copied().unwrap_or(f64::NAN) }
+    /// The stated lo and hi of a line (NaN where blank): the range a person states, such as the tip-off's (mission.w0).
+    pub fn span(&self, k: &str) -> (f64, f64) { self.span.get(k).copied().unwrap_or((f64::NAN, f64::NAN)) }
+    /// The value a run flies or is judged against: the stated value, else the developer's proposal marked unconfirmed (`true`), else
+    /// None (the line is neither stated nor proposed).
+    pub fn flown(&self, k: &str) -> Option<(f64, bool)> {
+        let s = self.get(k);
+        if s.is_finite() { return Some((s, false)); }
+        self.proposals.get(k).filter(|p| p.0.is_finite()).map(|p| (p.0, true))
+    }
 }
 
 #[cfg(test)]

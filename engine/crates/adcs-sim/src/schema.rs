@@ -97,7 +97,7 @@ fn check_value(path: &str, t: T, v: &Value, case: &Case, bad: &mut Vec<String>) 
     let ok = match t {
         T::Num => is_num(v),
         T::NumOrCase => is_num(v) || v.as_str().and_then(|s| s.strip_prefix("case:")).map(|k| {
-            if case.v.get(k).map(|x| x.is_finite()).unwrap_or(false) { true } else { bad.push(format!("{path} = {v}: the case does not state {k}")); true }
+            if case.flown(k).is_some() { true } else { bad.push(format!("{path} = {v}: the case neither states {k} nor proposes a value for it (a proposal is flown, marked unconfirmed; a blank is refused)")); true }
         }).unwrap_or(false),
         T::Str => v.is_string(),
         T::Bool => v.is_boolean(),

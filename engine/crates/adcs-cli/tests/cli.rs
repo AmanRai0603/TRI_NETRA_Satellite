@@ -84,8 +84,19 @@ fn params_parity_and_size_do_what_they_say() {
     let par = adcs(&s, &["parity", "nadir_hold_ais", "--set", "engine.duration_s=60"]);
     assert!(par.status.success() && text(&par).contains("bit-identical"), "{}", text(&par));
 
-    let out = s.join("sized");
-    let z = adcs(&s, &["size", "ais_3u", "--out", out.to_str().unwrap()]);
+    // S12.12 (Y14): the shipped case states none of the lines the sizing needs, so the sizing refuses it by name (exit 2) and writes nothing
+    let none = s.join("refused");
+    let r = adcs(&s, &["size", "ais_3u", "--out", none.to_str().unwrap()]);
+    assert_eq!(r.status.code(), Some(2), "{}", text(&r));
+    assert!(["req.dump", "req.slew", "req.wmax", "mission.life", "mission.w0"].iter().all(|k| text(&r).contains(k)), "{}", text(&r));
+    assert!(!none.exists(), "a refused sizing writes nothing");
+    // a case that states them is sized: the same case with the lines stated by the test (the adcs-design fixture), in a data folder of its own
+    let (home, out) = (s.join("home"), s.join("sized"));
+    std::fs::create_dir_all(home.join("cases")).unwrap();
+    std::os::unix::fs::symlink(root().join("data"), home.join("data")).unwrap();
+    std::fs::copy(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../adcs-design/tests/data/ais_3u_stated.csv"), home.join("cases/ais_3u_stated.csv")).unwrap();
+    let z = Command::new(env!("CARGO_BIN_EXE_adcs")).args(["size", "ais_3u_stated", "--out", out.to_str().unwrap()]).env("ADCS_ROOT", &home)
+        .env("TRINETRA_STORE", &s).env("TRINETRA_LOG", s.join("log")).output().unwrap();
     assert!(z.status.success() && text(&z).contains("tau_dist"), "{}", text(&z));
     assert!(std::fs::read_dir(&out).unwrap().count() > 0, "the sizing is written");
     let _ = std::fs::remove_dir_all(&s);

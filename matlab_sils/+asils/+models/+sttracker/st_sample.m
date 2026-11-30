@@ -30,10 +30,10 @@ function [ok, q, valid, dq, q_old, u, ht, hq, cr, cm] = st_sample(u, d, ht, hq, 
     valid = zeros(2, 1);
     dq = zeros(2, 4);
     q_old = zeros(4, 1);
-    [t__731, t__732, t__733] = asils.models.sttracker.st_delayed(ht, hq, hn, d.latency, t, q_true);
-    q_old = t__731;
-    ht = t__732;
-    hq = t__733;
+    [t__732, t__733, t__734] = asils.models.sttracker.st_delayed(ht, hq, hn, d.latency, t, q_true);
+    q_old = t__732;
+    ht = t__733;
+    hq = t__734;
     slow = (sqrt(w(1)*w(1) + w(2)*w(2) + w(3)*w(3)) < d.max_rate);
     smear = (1 + (sqrt(w(1)*w(1) + w(2)*w(2) + w(3)*w(3)) / d.noise_rate_ref));
     rold = asils.models.math.dcm(q_old);
@@ -42,26 +42,26 @@ function [ok, q, valid, dq, q_old, u, ht, hq, cr, cm] = st_sample(u, d, ht, hq, 
     valid = [false; false];
     dq = zeros(2, 4);
     for h = (0):((d.nh) - 1)
-        [t__734, t__735] = asils.models.sttracker.st_head_valid(u, d, h, t, sun_b, moon_b, nadir_b, earth_ang, slow);
-        valid((h) + 1) = t__734;
-        u = t__735;
+        [t__735, t__736] = asils.models.sttracker.st_head_valid(u, d, h, t, sun_b, moon_b, nadir_b, earth_ang, slow);
+        valid((h) + 1) = t__735;
+        u = t__736;
         dq((h) + 1, :) = asils.models.math.qmult((u.q_mis((h) + 1, :)).', (u.q_bias((h) + 1, :)).').';
         g = u.g;
         if (d.model == 1)
-            [t__736, t__737, t__738, t__739, t__740] = asils.models.sttracker.st_quest_head(rold, (dq((h) + 1, :)).', (d.bs((h) + 1, :)).', d.fov, d.noise_cross, smear, cr, cm, valid((h) + 1), g, vb);
-            qh = t__736;
-            enough = t__737;
-            cr = t__738;
-            cm = t__739;
-            g = t__740;
+            [t__737, t__738, t__739, t__740, t__741] = asils.models.sttracker.st_quest_head(rold, (dq((h) + 1, :)).', (d.bs((h) + 1, :)).', d.fov, d.noise_cross, smear, cr, cm, valid((h) + 1), g, vb);
+            qh = t__737;
+            enough = t__738;
+            cr = t__739;
+            cm = t__740;
+            g = t__741;
             if (enough && valid((h) + 1))
                 ok((h) + 1) = true;
                 q((h) + 1, :) = qh.';
             end
         elseif (d.model == 0)
-            [t__741, t__742] = asils.models.sttracker.st_noise_head(q_old, (dq((h) + 1, :)).', (d.bs((h) + 1, :)).', d.noise_cross, d.noise_roll, smear, g, vb);
-            qn = t__741;
-            g = t__742;
+            [t__742, t__743] = asils.models.sttracker.st_noise_head(q_old, (dq((h) + 1, :)).', (d.bs((h) + 1, :)).', d.noise_cross, d.noise_roll, smear, g, vb);
+            qn = t__742;
+            g = t__743;
             if valid((h) + 1)
                 ok((h) + 1) = true;
                 q((h) + 1, :) = qn.';

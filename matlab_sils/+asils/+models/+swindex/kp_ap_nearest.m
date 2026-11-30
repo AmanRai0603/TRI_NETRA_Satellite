@@ -10,17 +10,17 @@ function [y] = kp_ap_nearest(to_ap, xi)
     D__KP_AP_KP = asils.models.kpap.KP_AP_KP();
     n = 28;
     if to_ap
-        h__526 = D__KP_AP_KP(1);
+        h__521 = D__KP_AP_KP(1);
     else
-        h__526 = D__KP_AP_AP(1);
+        h__521 = D__KP_AP_AP(1);
     end
-    x0 = h__526;
+    x0 = h__521;
     if to_ap
-        h__527 = D__KP_AP_KP(((n - 1)) + 1);
+        h__522 = D__KP_AP_KP(((n - 1)) + 1);
     else
-        h__527 = D__KP_AP_AP(((n - 1)) + 1);
+        h__522 = D__KP_AP_AP(((n - 1)) + 1);
     end
-    xn = h__527;
+    xn = h__522;
     if (~((xi >= x0) && (xi <= xn)))
         y = NaN;
     else
@@ -28,17 +28,17 @@ function [y] = kp_ap_nearest(to_ap, xi)
         stop = false;
         for i = (0):(((n - 1)) - 1)
             if to_ap
-                h__528 = D__KP_AP_KP((i) + 1);
+                h__523 = D__KP_AP_KP((i) + 1);
             else
-                h__528 = D__KP_AP_AP((i) + 1);
+                h__523 = D__KP_AP_AP((i) + 1);
             end
-            a = h__528;
+            a = h__523;
             if to_ap
-                h__529 = D__KP_AP_KP(((i + 1)) + 1);
+                h__524 = D__KP_AP_KP(((i + 1)) + 1);
             else
-                h__529 = D__KP_AP_AP(((i + 1)) + 1);
+                h__524 = D__KP_AP_AP(((i + 1)) + 1);
             end
-            b = h__529;
+            b = h__524;
             if (~stop)
                 if (((a + b) / 2) <= xi)
                     k = (i + 1);
@@ -47,15 +47,15 @@ function [y] = kp_ap_nearest(to_ap, xi)
                 end
             end
         end
-        h__530 = k;
-        h__531 = (n - 1);
-        if h__531 < h__530, h__530 = h__531; end
-        k = h__530;
+        h__525 = k;
+        h__526 = (n - 1);
+        if h__526 < h__525, h__525 = h__526; end
+        k = h__525;
         if to_ap
-            h__532 = D__KP_AP_AP((k) + 1);
+            h__527 = D__KP_AP_AP((k) + 1);
         else
-            h__532 = D__KP_AP_KP((k) + 1);
+            h__527 = D__KP_AP_KP((k) + 1);
         end
-        y = h__532;
+        y = h__527;
     end
 end

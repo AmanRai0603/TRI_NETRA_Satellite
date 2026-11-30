@@ -400,7 +400,7 @@ fn initial_state(c: &Config, r: &V3, v: &V3, gd: &Guid, ir: &mut Rng, nr: usize)
         Some("body") => is::RATESTART_VALUE, _ => d.rate_kind,
     };
     let mag = match rate.get("magnitude_deg_s") {
-        Some(serde_json::Value::String(s)) => c.case.get(s.trim_start_matches("case:")),
+        Some(serde_json::Value::String(s)) => c.case.flown(s.trim_start_matches("case:")).map(|x| x.0).unwrap_or(f64::NAN),
         Some(x) => x.as_f64().unwrap_or(d.magnitude_deg_s), None => d.magnitude_deg_s,
     }.to_radians();
     let extra = crate::json::f(&rate, "extra_deg_s", d.extra_deg_s).to_radians();

@@ -14,7 +14,7 @@ current = "cycloidal, named bang-bang"
 choice = "Cycloidal, named so: it is the profile flown by slew_img. S12.1 (the developer's proposal, unsigned)."
 rationale = "The name and the flight agree."
 consequences = "The profile is renamed; the peak torque is pi/2 times gw_4's bang-bang; SIZING_LAWS no longer claims a lever looprules lacks."
-sets = ["l3_budget_row_01 (sizedemand.pc a_slew), gw_3 and gw_4's profile name (to be stated in S12.12 as slew_profile_name)"]
+sets = ["l3_budget_row_01 (sizedemand.pc a_slew), S12.12: sizedemand's slew_profile (cycloidal) and slew_cycloid; gw_3 and gw_4 are act's and stay, bang-bang correctly named"]
 revisit_when = "the flight changes its slew profile"
 signature = {}
 

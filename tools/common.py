@@ -141,8 +141,8 @@ def case_values(case):
     out = {}
     for r in case_rows(case):
         k, v = r["key"].strip(), r["value"].strip()
-        if not k or not v or k.startswith("meta."):
-            continue
+        if not k or not v or k.startswith("meta.") or k.startswith("proposal."):
+            continue        # a proposal row is the developer's UNCONFIRMED reference value, not a stated one (S12.12, DR-design-004)
         try:
             x = float(v)
         except ValueError:
@@ -151,6 +151,38 @@ def case_values(case):
             raise SystemExit(f"case {rel} line {r['_line']}: {k} = {v!r} is not a finite number (leave it blank if it is not stated)")
         out[k] = x
     return out
+
+
+def case_proposals(case):
+    """The developer's UNCONFIRMED reference values of a case, its `proposal.<key>` rows (S12.12, DR-design-004 and DR-gdn-002):
+    {key: (value, lo, hi)}, each a float or None when blank. Not requirements: case_values never holds them."""
+    def num(x):
+        x = x.strip()
+        return float(x) if x else None
+    return {r["key"].strip()[len("proposal."):]: (num(r["value"]), num(r["lo"]), num(r["hi"]))
+            for r in case_rows(case) if r["key"].strip().startswith("proposal.")}
+
+
+def case_flown(case, key):
+    """(value, unconfirmed) a run flies or is judged against: the case's stated value, else the developer's proposal marked unconfirmed,
+    else None (the engine's Case::flown)."""
+    v = case_values(case)
+    if key in v:
+        return v[key], False
+    p = case_proposals(case).get(key)
+    return (p[0], True) if p and p[0] is not None else None
+
+
+def case_span(case, key):
+    """(lo, hi, unconfirmed): the range a person states on a case line (its lo and hi columns), else the developer's proposal's, marked
+    unconfirmed; a line with neither is refused by name (S12.12, Y15)."""
+    for r in case_rows(case):
+        if r["key"].strip() == key and r["lo"].strip() and r["hi"].strip():
+            return float(r["lo"]), float(r["hi"]), False
+    p = case_proposals(case).get(key)
+    if p and p[1] is not None and p[2] is not None:
+        return p[1], p[2], True
+    raise SystemExit(f"case {case}: {key} states no range (lo and hi) and the developer's reference proposes none: a campaign that draws it from the case is refused")
 
 
 class Steps:

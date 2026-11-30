@@ -11,8 +11,8 @@ function [y, x, f] = lagr(x, f, xi)
     y = 0;
     for a = (0):((numel(x)) - 1)
         l = 1;
-        t__404 = ((0):((numel(x)) - 1)).';
-        for b = t__404(logical((t__404 ~= a))).'
+        t__405 = ((0):((numel(x)) - 1)).';
+        for b = t__405(logical((t__405 ~= a))).'
             l = ((l * (xi - x((b) + 1))) / (x((a) + 1) - x((b) + 1)));
         end
         y = (y + (f((a) + 1) * l));

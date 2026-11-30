@@ -115,9 +115,11 @@ class SafeGround(unittest.TestCase):
 
     @unittest.skipUnless(HAVE_BIN, "the engine is not built (engine/target/release/adcs)")
     def test_size_reads_its_case_from_the_design(self):
+        # the case is the design's (S12.12: the sizing refuses the lines it does not state, by name, so the case's own text is proven read)
         r = self.adcs("size", "ais_3u", "--out", str(self.d / "sized"))
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("[size] ais_3u", r.stdout)
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("case ais_3u: the sizing needs", r.stderr)
+        self.assertIn("req.dump is not stated", r.stderr)
 
     @unittest.skipUnless(HAVE_BIN, "the engine is not built (engine/target/release/adcs)")
     def test_de440_is_found_from_any_folder_or_named_where_it_was_looked_for(self):

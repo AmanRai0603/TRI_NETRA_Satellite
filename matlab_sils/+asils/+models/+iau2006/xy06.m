@@ -15,9 +15,9 @@ function [x, y] = xy06(t, fa)
         if (j == 2)
             pt((j) + 1) = (t * t);
         else
-            h__329 = (t)^(j);
-            if ~isreal(h__329), h__329 = NaN; end
-            pt((j) + 1) = h__329;
+            h__324 = (t)^(j);
+            if ~isreal(h__324), h__324 = NaN; end
+            pt((j) + 1) = h__324;
         end
     end
     sx = 0;

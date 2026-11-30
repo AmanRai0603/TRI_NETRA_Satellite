@@ -26,23 +26,23 @@ function [ok, s, u] = sun_sample(u, d, s_body, nu)
             g = u.g;
             if d.chain
                 rh = asils.models.sunquad.head_frame((d.normals((jm) + 1, :)).');
-                h__727 = asils.models.coildisp.small_rotation((u.bias((jm) + 1, :)).');
-                sb = [h__727(1, 1)*s_body(1) + h__727(1, 2)*s_body(2) + h__727(1, 3)*s_body(3); h__727(2, 1)*s_body(1) + h__727(2, 2)*s_body(2) + h__727(2, 3)*s_body(3); h__727(3, 1)*s_body(1) + h__727(3, 2)*s_body(2) + h__727(3, 3)*s_body(3)];
-                [t__583, t__584] = asils.models.sunquad.quad_currents([rh(1, 1)*sb(1) + rh(1, 2)*sb(2) + rh(1, 3)*sb(3); rh(2, 1)*sb(1) + rh(2, 2)*sb(2) + rh(2, 3)*sb(3); rh(3, 1)*sb(1) + rh(3, 2)*sb(2) + rh(3, 3)*sb(3)], d.head, g);
-                cur = t__583;
-                g = t__584;
+                h__722 = asils.models.coildisp.small_rotation((u.bias((jm) + 1, :)).');
+                sb = [h__722(1, 1)*s_body(1) + h__722(1, 2)*s_body(2) + h__722(1, 3)*s_body(3); h__722(2, 1)*s_body(1) + h__722(2, 2)*s_body(2) + h__722(2, 3)*s_body(3); h__722(3, 1)*s_body(1) + h__722(3, 2)*s_body(2) + h__722(3, 3)*s_body(3)];
+                [t__584, t__585] = asils.models.sunquad.quad_currents([rh(1, 1)*sb(1) + rh(1, 2)*sb(2) + rh(1, 3)*sb(3); rh(2, 1)*sb(1) + rh(2, 2)*sb(2) + rh(2, 3)*sb(3); rh(3, 1)*sb(1) + rh(3, 2)*sb(2) + rh(3, 3)*sb(3)], d.head, g);
+                cur = t__584;
+                g = t__585;
                 [sh, okh] = asils.models.sunangles.quad_angles(cur, d.head);
                 ok = okh;
                 if ok
                     s = asils.models.math.mat3t_vec(rh, sh);
                 end
             else
-                [t__585, t__586] = asils.pc.stream_normal3(g);
-                n = t__585;
-                g = t__586;
+                [t__586, t__587] = asils.pc.stream_normal3(g);
+                n = t__586;
+                g = t__587;
                 e = ((u.bias((jm) + 1, :)).' + (n * d.noise));
-                h__728 = asils.models.coildisp.small_rotation(e);
-                s = asils.models.facets.unit_or_zero([h__728(1, 1)*s_body(1) + h__728(1, 2)*s_body(2) + h__728(1, 3)*s_body(3); h__728(2, 1)*s_body(1) + h__728(2, 2)*s_body(2) + h__728(2, 3)*s_body(3); h__728(3, 1)*s_body(1) + h__728(3, 2)*s_body(2) + h__728(3, 3)*s_body(3)]);
+                h__723 = asils.models.coildisp.small_rotation(e);
+                s = asils.models.facets.unit_or_zero([h__723(1, 1)*s_body(1) + h__723(1, 2)*s_body(2) + h__723(1, 3)*s_body(3); h__723(2, 1)*s_body(1) + h__723(2, 2)*s_body(2) + h__723(2, 3)*s_body(3); h__723(3, 1)*s_body(1) + h__723(3, 2)*s_body(2) + h__723(3, 3)*s_body(3)]);
                 ok = true;
             end
             u.g = g;

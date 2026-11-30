@@ -5,33 +5,38 @@ meta,meta.title,Title,,"3U imaging satellite — fine pointing 0.01 deg, SSO 10:
 meta,meta.class,Satellite class,,cubesat_3u,,,,
 meta,meta.families,Families to search,,,,,,
 req,req.ape,Absolute pointing error (APE),Degree,0.01,,,99.73,"stated by the user; 3-sigma. A flown 3U reference: MinXSS-1 (BCT XACT) measured 0.0042-0.0117 deg 3-sigma, axis dependent (arXiv:1706.06967)"
-req,req.ake,Absolute knowledge error (AKE),Degree,0.005,,,99.73,UNCONFIRMED · plan reference: half the APE
+req,req.ake,Absolute knowledge error (AKE),Degree,,,,99.73,"not stated: the developer's reference proposes a value (the proposal.req.ake row), which is not a requirement; a person states it (DR-design-004)"
 req,req.rpe,Relative pointing error (RPE),Degree,,,,,
 req,req.pde,Pointing drift error (PDE),Degree,,,,,
 req,req.rks,Rate stability,DegreePerSecond,0.005,,,99.73,"relaxed by the user (Agastya) from 0.001: 18 arcsec/s; at 550 km that is 48 m/s of ground motion, 0.5 m of smear in a 10 ms exposure"
 req,req.rke,Relative knowledge error (RKE),Degree,,,,,
-req,req.slew,Reference slew time,Second,60.0,,,,"UNCONFIRMED · adcs_ref_c1: mission.sangle in 60 s, target to target"
-req,req.settle,Settling time after a slew,Second,20.0,,,,UNCONFIRMED · plan reference: back inside the APE after a slew
+req,req.slew,Reference slew time,Second,,,,,"not stated: the developer's reference proposes a value (the proposal.req.slew row), which is not a requirement; a person states it (DR-design-004)"
+req,req.settle,Settling time after a slew,Second,,,,,"not stated: the developer's reference proposes a value (the proposal.req.settle row), which is not a requirement; a person states it (DR-design-004)"
 req,req.spo,Slews per orbit,Count,,,,,
 req,req.track,Target-tracking rate,DegreePerSecond,,,,,
 req,req.wmax,Maximum body rate,DegreePerSecond,,,,,
-req,req.detumble,Detumble time,Minute,284.0,,,,UNCONFIRMED · plan reference: three orbits (95.6 min each at 550 km) rounded as in the spec
-req,req.sunacq,Sun-acquisition time in safe mode,Minute,95.0,,,,UNCONFIRMED · plan reference: one orbit
+req,req.detumble,Detumble time,Minute,,,,,"not stated: the developer's reference proposes a value (the proposal.req.detumble row), which is not a requirement; a person states it (DR-design-004)"
+req,req.sunacq,Sun-acquisition time in safe mode,Minute,,,,,"not stated: the developer's reference proposes a value (the proposal.req.sunacq row), which is not a requirement; a person states it (DR-design-004)"
 req,req.faults,Faults tolerated,Count,,,,,
 req,req.recover,Recovery time after a single fault,Minute,,,,,
 req,req.hsat,Momentum saturation margin,One,,,,,"fraction of the stored momentum left unused, 0 to 1"
 req,req.dump,Momentum dump interval,Hour,,,,,
 req,req.mass,ADCS mass,Kilogram,1.85,,,,"raised by the user (Agastya) to 1.85 kg so the imaging ADCS can carry a spare fluid ring against a single fault (the design loop closed at 1.806 kg on 1.8); the stated ceiling is 2.0 kg"
-req,req.pavg,ADCS orbit-average power,Watt,2.0,,,,UNCONFIRMED · plan reference
-req,req.ppk,ADCS peak power,Watt,4.0,,,,UNCONFIRMED · plan reference
+req,req.pavg,ADCS orbit-average power,Watt,,,,,"not stated: the developer's reference proposes a value (the proposal.req.pavg row), which is not a requirement; a person states it (DR-design-004)"
+req,req.ppk,ADCS peak power,Watt,,,,,"not stated: the developer's reference proposes a value (the proposal.req.ppk row), which is not a requirement; a person states it (DR-design-004)"
 req,req.vol,ADCS volume,Litre,1.0,,,,"raised by the user (Agastya): 1U of the 3U is the ADCS"
 req,req.prop,RCS propellant per year,Kilogram,,,,,
+req,req.temp_op,Operating temperature range,DegreeCelsius,,,,,"not stated: the range the ADCS must work over, lo to hi in the lo and hi columns; a person states it"
+req,req.cleanliness,Cleanliness class,Count,,,,,not stated: the cleanliness class the optics and the thrusters are held to (an ISO 14644-1 class number); a person states it
+req,req.leop_energy,Energy for the first acquisition,WattHour,,,,,not stated: the energy the ADCS may draw from separation to the first Sun or nadir acquisition; a person states it
+req,req.avail,Availability,One,,,,,"not stated: the fraction of the mission life the ADCS must be available, 0 to 1; a person states it"
+req,req.data,ADCS data volume,Megabyte,,,,,not stated: the telemetry and data volume the ADCS may produce a day; a person states it
 mission,mission.life,Mission lifetime,Year,,,,,
 mission,mission.epoch,Launch epoch,Year,27.0,,,,"UNCONFIRMED · adcs_ref_c1: years after J2000.0, early 2027"
 mission,mission.duty,Fine-pointing duty cycle,One,,,,,"fraction of the orbit in fine pointing, 0 to 1"
-mission,mission.spd,Slews per day,Count,10.0,,,,UNCONFIRMED · adcs_ref_c1
-mission,mission.sangle,Reference slew angle,Degree,30.0,,,,UNCONFIRMED · adcs_ref_c1
-mission,mission.w0,Initial tumble rate after separation,DegreePerSecond,10.0,,,,UNCONFIRMED · adcs_ref_c1: tumble after separation
+mission,mission.spd,Slews per day,Count,,,,,"not stated: the developer's reference proposes a value (the proposal.mission.spd row), which is not a requirement; a person states it (DR-design-004)"
+mission,mission.sangle,Reference slew angle,Degree,,,,,"not stated: the developer's reference proposes a value (the proposal.mission.sangle row), which is not a requirement; a person states it (DR-design-004)"
+mission,mission.w0,Initial tumble rate after separation,DegreePerSecond,,,,,"not stated: the developer's reference proposes a value (the proposal.mission.w0 row), which is not a requirement; a person states it (DR-design-004)"
 orbit,orbit.alt,Altitude,Kilometre,550.0,,,,stated by the user (Agastya): 550 km LEO
 orbit,orbit.inc,Inclination,Degree,97.593,,,,sun-synchronous at 550 km: asils.orbit.sso_inclination(550)
 orbit,orbit.ecc,Eccentricity,One,0.0,,,,UNCONFIRMED · adcs_ref_c1
@@ -70,3 +75,13 @@ power,power.batt_wh,Battery capacity,WattHour,30.0,,,,"UNCONFIRMED · plan refer
 power,power.load_w,Platform load without the ADCS,Watt,2.5,,,,"UNCONFIRMED · plan reference: OBC, power system and radio standby"
 power,power.soc0,Battery state of charge at the start,One,1.0,,,,"UNCONFIRMED · plan reference: launched charged"
 pointing,pointing.et,Thermal distortion contribution,Degree,,,,,
+proposal,proposal.req.ake,Absolute knowledge error (AKE) (the developer's proposal),Degree,0.005,,,99.73,"UNCONFIRMED · plan reference: half the APE · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.req.slew,Reference slew time (the developer's proposal),Second,60.0,,,,"UNCONFIRMED · adcs_ref_c1: mission.sangle in 60 s, target to target · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.req.settle,Settling time after a slew (the developer's proposal),Second,20.0,,,,"UNCONFIRMED · plan reference: back inside the APE after a slew · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.req.detumble,Detumble time (the developer's proposal),Minute,284.0,,,,"UNCONFIRMED · plan reference: three orbits (95.6 min each at 550 km) rounded as in the spec · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.req.sunacq,Sun-acquisition time in safe mode (the developer's proposal),Minute,95.0,,,,"UNCONFIRMED · plan reference: one orbit · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.req.pavg,ADCS orbit-average power (the developer's proposal),Watt,2.0,,,,"UNCONFIRMED · plan reference · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.req.ppk,ADCS peak power (the developer's proposal),Watt,4.0,,,,"UNCONFIRMED · plan reference · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.mission.spd,Slews per day (the developer's proposal),Count,10.0,,,,"UNCONFIRMED · adcs_ref_c1 · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.mission.sangle,Reference slew angle (the developer's proposal),Degree,30.0,,,,"UNCONFIRMED · adcs_ref_c1 · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.mission.w0,Initial tumble rate after separation (the developer's proposal),DegreePerSecond,10.0,0,30,,"UNCONFIRMED · adcs_ref_c1: tumble after separation (the 10 deg/s of the plan); the range 0 to 30 deg/s per axis is the developer's proposal, sized at 30 (DR-gdn-002, owner question 19); the launch provider has not stated it; a proposal, never a requirement"

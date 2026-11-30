@@ -16,7 +16,7 @@ function M = evaluate(rec)
     UNITS = {'deg', 'min', 's', 'deg/s', 'N m s', '%', 'g', 'W', 'arcsec', 'count'};
     P = rec.P; S = P.scenario; C = P.case.v;
     ms = asils.util.getf(S, 'metrics', {}); if isstruct(ms), ms = num2cell(ms); end
-    M = struct('id', {}, 'kind', {}, 'value', {}, 'unit', {}, 'req', {}, 'req_key', {}, 'pass', {});
+    M = struct('id', {}, 'kind', {}, 'value', {}, 'unit', {}, 'req', {}, 'req_key', {}, 'pass', {}, 'unconfirmed', {});
     [dw, dst, dch, rate_thr, rate_hold, thr, thr_hold, from_s, dsense_min, dunit_min, dend] = asils.models.kpimetrics.kpi_metric_defaults();
     n = numel(rec.t);
     t = rec.t(:); mode = rec.mode(:) - 1;           % the flight software's state numbers
@@ -47,7 +47,7 @@ function M = evaluate(rec)
                 name = asils.util.getf(m, 'channel', CHANNELS{dch + 1});
                 c = find(strcmp(CHANNELS, name), 1);
                 if isempty(c)
-                    M(end+1) = struct('id', m.id, 'kind', kind, 'value', NaN, 'unit', '', 'req', NaN, 'req_key', ['unknown channel ' name], 'pass', NaN); %#ok<AGROW>
+                    M(end+1) = struct('id', m.id, 'kind', kind, 'value', NaN, 'unit', '', 'req', NaN, 'req_key', ['unknown channel ' name], 'pass', NaN, 'unconfirmed', false); %#ok<AGROW>
                     continue
                 end
                 val = asils.models.kpimetrics.kpi_time_to_threshold(t, ch{c}, n, asils.util.getf(m, 'from_s', from_s), ...
@@ -86,9 +86,9 @@ function M = evaluate(rec)
         end
         unit = UNITS{asils.models.kpimetrics.kpi_metric_unit(k, unit_min) + 1};
         % which requirement: the case's (a requirement key) or the scenario's own limit
-        rk = asils.util.getf(m, 'requirement', ''); rv = NaN;
+        rk = asils.util.getf(m, 'requirement', ''); rv = NaN; unconf = false;
         if ~isempty(rk)
-            f = strrep(rk, '.', '_'); if isfield(C, f), rv = C.(f); end
+            [rv, unconf] = asils.case.flown(P.case, rk);       % the stated value, else the developer's proposal, marked (S12.12)
         elseif isfield(m, 'limit') && isnumeric(m.limit)
             rv = m.limit; rk = 'scenario';
         end
@@ -96,7 +96,7 @@ function M = evaluate(rec)
         if isfield(m, 'sense') && ischar(m.sense), sense_min = strcmp(m.sense, 'min'); end
         pv = asils.models.kpimetrics.kpi_verdict(val, rv, sense_min);
         if pv == -1, pass = NaN; else, pass = pv; end
-        M(end+1) = struct('id', m.id, 'kind', kind, 'value', val, 'unit', unit, 'req', rv, 'req_key', rk, 'pass', pass); %#ok<AGROW>
+        M(end+1) = struct('id', m.id, 'kind', kind, 'value', val, 'unit', unit, 'req', rv, 'req_key', rk, 'pass', pass, 'unconfirmed', unconf); %#ok<AGROW>
     end
 end
 

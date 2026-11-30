@@ -9,11 +9,11 @@ function [c] = emu_count(x, lo, hi)
     c = 0;
     c = 0;
     if (~isnan(x))
-        h__699 = x;
-        h__700 = lo;
-        if h__700 > h__699, h__699 = h__700; end
-        h__700 = hi;
-        if h__700 < h__699, h__699 = h__700; end
-        c = fix(round(h__699));
+        h__694 = x;
+        h__695 = lo;
+        if h__695 > h__694, h__694 = h__695; end
+        h__695 = hi;
+        if h__695 < h__694, h__694 = h__695; end
+        c = fix(round(h__694));
     end
 end

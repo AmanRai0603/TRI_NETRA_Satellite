@@ -8,10 +8,12 @@ function Dm = demand(caseFile, k)
 %   at every sample the environment (asils.orbit.env), the four attitudes' reference by the flight software's guidance
 %   (+asils/+alg, sizedemand's survey_attitude) and the disturbance torques by env's models (asils.env.torques); the
 %   design reduces them (survey_orbit, survey_field, eclipse's eclipse_fraction), takes the worst of the sweep
-%   (survey_worst) and the case's lines with its defaults where the case is blank (sizedemand's demand). Every law is
-%   the design's, generated into +asils/+models; here only the steps and the reading of the case.
+%   (survey_worst) and the case's lines (sizedemand's demand). Every law is the design's, generated into +asils/+models; here only
+%   the steps and the reading of the case. A line the sizing needs and the case does not state is refused by name before anything is
+%   flown (sizedemand's demand_blanks; S12.12, Y14: no default is taken; a `proposal.<key>` row is not a stated line).
 %   Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
     if nargin < 2 || isempty(k), k = asils.sizing.knobs(); end
+    check_stated_(asils.case.read(caseFile));
     att = {'X_nadir', 'Y_nadir', 'Z_nadir', 'sun'};
     base = []; sweep = {};
     for i = 0:(asils.models.sizedemand.survey_runs() - 1)
@@ -36,17 +38,15 @@ function Dm = demand(caseFile, k)
     t_orb = P.orbit.period_s;
     j = [P.sc.I(1, 1); P.sc.I(2, 2); P.sc.I(3, 3)];
     kh = k.k_h; if isempty(kh), kh = NaN; end
-    [worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble, slew_deg, sangle_dflt, slew_s, slew_dflt, ...
-     w_slew, a_slew, h_slew, tau_slew, life_yr, life_dflt, slews_per_day, k_h, h_req, tau_req, fine] = asils.models.sizedemand.demand(sv.tau_peak, ...
-        sv.h_cyclic, sv.h_secular_orbit, t_orb, v.req_dump, v.mission_w0, v.mission_sangle, v.req_slew, v.mission_life, ...
-        v.mission_spd, v.req_hsat, kh, k.k_tau, j, v.req_ake);
-    % each default the design took where the case is blank, said in the case's terms
-    notes = {};
-    if dump_dflt, notes{end+1} = 'req.dump blank: a quarter orbit of secular momentum held between dumps taken'; end
-    if w0_dflt, notes{end+1} = sprintf('mission.w0 blank: %s deg/s taken', num_(w0)); end
-    if sangle_dflt, notes{end+1} = sprintf('mission.sangle blank: %s deg taken', num_(slew_deg)); end
-    if slew_dflt, notes{end+1} = sprintf('req.slew blank: %s s taken for the reference slew', num_(slew_s)); end
-    if life_dflt, notes{end+1} = sprintf('mission.life blank: %s years taken', num_(life_yr)); end
+    w0_hi = P.case.hi.mission_w0;
+    [worst, tau_dist, h_dist, h_secular, w0, h_detumble, slew_deg, slew_s, w_slew, w_ok, a_slew, h_slew, tau_slew, life_yr, slews_per_day, ...
+     k_h, h_req, tau_req, fine] = asils.models.sizedemand.demand(sv.tau_peak, sv.h_cyclic, sv.h_secular_orbit, t_orb, v.req_dump, w0_hi, ...
+        v.mission_sangle, v.req_slew, v.req_wmax, v.mission_life, v.mission_spd, v.req_hsat, kh, k.k_tau, j, v.req_ake);
+    if ~w_ok
+        error('asils:sizing:refused', ['the reference slew (%s deg in %s s, req.slew and mission.sangle) peaks at %.4f deg/s, above the body-rate limit ' ...
+            'req.wmax = %s deg/s: the case contradicts itself, and none of the three is changed to fit'], num_(slew_deg), num_(slew_s), w_slew*180/pi, num_(v.req_wmax));
+    end
+    notes = {};   % nothing is taken where the case is blank: check_stated_ refused it
     req = struct();
     for r = {'ape', 'ake', 'rks', 'mass', 'pavg', 'ppk', 'vol', 'detumble', 'sunacq'}, req.(r{1}) = v.(['req_' r{1}]); end
     % what the platform allocates to the ADCS (blank: no allocation stated, nothing checked)
@@ -129,6 +129,21 @@ function s = num_(x)
         c = sprintf('%.*g', p, x);
         if str2double(c) == x, s = c; break; end
     end
+end
+function check_stated_(c)
+% every line the sizing needs, stated (sizedemand's demand_blanks); the lines' names are the case's
+    names = {'req.dump', 'req.ake', 'req.detumble', 'req.slew', 'req.wmax', 'mission.sangle', 'mission.spd', 'mission.life', 'mission.w0 lo', 'mission.w0 hi'};
+    g = @(key) getv_(c.v, key);
+    [n, blank] = asils.models.sizedemand.demand_blanks(g('req.dump'), g('req.ake'), g('req.detumble'), g('req.slew'), g('req.wmax'), ...
+        g('mission.sangle'), g('mission.spd'), g('mission.life'), getv_(c.lo, 'mission.w0'), getv_(c.hi, 'mission.w0'));
+    if n == 0, return, end
+    why = names(blank(:)' > 0.5);
+    error('asils:sizing:refused', 'case %s: the sizing needs %d line(s) the case does not state, and takes none from a default (SPEC 8.3.2): %s', ...
+        c.id, n, strjoin(why, '; '));
+end
+function x = getv_(s, key)
+    f = strrep(key, '.', '_');
+    if isfield(s, f), x = s.(f); else, x = NaN; end
 end
 function x = ifelse_(c, a, b)
     if c, x = a; else, x = b; end

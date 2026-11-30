@@ -26,6 +26,11 @@ req,req.pavg,ADCS orbit-average power,Watt,,,,,most power the ADCS may draw on a
 req,req.ppk,ADCS peak power,Watt,,,,,most power the ADCS may draw at any moment
 req,req.vol,ADCS volume,Litre,,,,,most volume the whole ADCS may take
 req,req.prop,RCS propellant per year,Kilogram,,,,,most thruster propellant the ADCS may use per year
+req,req.temp_op,Operating temperature range,DegreeCelsius,,,,,"not stated: the range the ADCS must work over, lo to hi in the lo and hi columns; a person states it"
+req,req.cleanliness,Cleanliness class,Count,,,,,not stated: the cleanliness class the optics and the thrusters are held to (an ISO 14644-1 class number); a person states it
+req,req.leop_energy,Energy for the first acquisition,WattHour,,,,,not stated: the energy the ADCS may draw from separation to the first Sun or nadir acquisition; a person states it
+req,req.avail,Availability,One,,,,,"not stated: the fraction of the mission life the ADCS must be available, 0 to 1; a person states it"
+req,req.data,ADCS data volume,Megabyte,,,,,not stated: the telemetry and data volume the ADCS may produce a day; a person states it
 mission,mission.life,Mission lifetime,Year,,,,,how long the satellite must work in orbit
 mission,mission.epoch,Launch epoch,Year,,,,,years after J2000.0: 27.0 is early 2027
 mission,mission.duty,Fine-pointing duty cycle,One,,,,,"fraction of the orbit in fine pointing, 0 to 1"

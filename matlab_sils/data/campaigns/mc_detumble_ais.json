@@ -26,9 +26,8 @@
    "lo": 70.0
   },
   {
-   "hi": 15.0,
-   "kind": "initial_rate_deg_s",
-   "lo": 5.0
+   "from_case": "mission.w0",
+   "kind": "initial_rate_deg_s"
   },
   {
    "kind": "arg_lat_deg"

@@ -54,7 +54,8 @@ fn the_high_survey_is_denser_than_the_low_one_by_the_dtm2020_density_ratio_of_th
 
 #[test]
 fn the_sweep_is_the_tables_low_and_high_levels() {
-    let d = demand(&root(), &root().join("cases/ais_3u.csv"), &Knobs::default()).unwrap();
+    // the shipped case states none of the lines the sizing needs (S12.12): the fixture states them
+    let d = demand(&root(), &PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data/ais_3u_stated.csv"), &Knobs::default()).unwrap();
     assert_eq!(d.sweep.len(), 8);
     let f = |i: usize, k: &str| d.sweep[i][k].as_f64().unwrap();
     for i in 0..8 {

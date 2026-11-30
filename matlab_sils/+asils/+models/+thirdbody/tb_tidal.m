@@ -8,9 +8,9 @@ function [a] = tb_tidal(s, b, gm)
     a = zeros(3, 1);
     rb = sqrt(b(1)*b(1) + b(2)*b(2) + b(3)*b(3));
     rh = [(b(1) / rb); (b(2) / rb); (b(3) / rb)];
-    h__555 = (rb)^(3);
-    if ~isreal(h__555), h__555 = NaN; end
-    k = ((-(gm)) / h__555);
+    h__550 = (rb)^(3);
+    if ~isreal(h__550), h__550 = NaN; end
+    k = ((-(gm)) / h__550);
     sr = (3 * (s(1)*rh(1) + s(2)*rh(2) + s(3)*rh(3)));
     a = [(k * (s(1) - (sr * rh(1)))); (k * (s(2) - (sr * rh(2)))); (k * (s(3) - (sr * rh(3))))];
 end

@@ -30,9 +30,9 @@ function [nout, e, t, idx, sums, cnt, out] = kpi_ecss(k, los, e, bs, t, idx, ni,
             cnt((bk) + 1) = 0;
         end
         for i = (0):((ni) - 1)
-            [t__535, t__536] = asils.models.kpiecss.kpi_ecss_vec(e, idx((i) + 1), los, b);
-            v = t__535;
-            e = t__536;
+            [t__536, t__537] = asils.models.kpiecss.kpi_ecss_vec(e, idx((i) + 1), los, b);
+            v = t__536;
+            e = t__537;
             if ((isfinite(v(1)) && isfinite(v(2))) && isfinite(v(3)))
                 bk = asils.models.kpiecss.kpi_ecss_block(t((idx((i) + 1)) + 1), t0, delta);
                 sums(((3 * bk)) + 1) = (sums(((3 * bk)) + 1) + v(1));
@@ -43,15 +43,15 @@ function [nout, e, t, idx, sums, cnt, out] = kpi_ecss(k, los, e, bs, t, idx, ni,
         end
         if (k == 0)
             for i = (0):((ni) - 1)
-                [t__537, t__538] = asils.models.kpiecss.kpi_ecss_vec(e, idx((i) + 1), los, b);
-                v = t__537;
-                e = t__538;
+                [t__538, t__539] = asils.models.kpiecss.kpi_ecss_vec(e, idx((i) + 1), los, b);
+                v = t__538;
+                e = t__539;
                 bk = asils.models.kpiecss.kpi_ecss_block(t((idx((i) + 1)) + 1), t0, delta);
                 if ((((cnt((bk) + 1) > 0) && isfinite(v(1))) && isfinite(v(2))) && isfinite(v(3)))
                     r = (1 / cnt((bk) + 1));
                     m = [(sums(((3 * bk)) + 1) * r); (sums((((3 * bk) + 1)) + 1) * r); (sums((((3 * bk) + 2)) + 1) * r)];
-                    h__667 = (v - m);
-                    out((nout) + 1) = (sqrt(h__667(1)*h__667(1) + h__667(2)*h__667(2) + h__667(3)*h__667(3)) * (180 / pi));
+                    h__662 = (v - m);
+                    out((nout) + 1) = (sqrt(h__662(1)*h__662(1) + h__662(2)*h__662(2) + h__662(3)*h__662(3)) * (180 / pi));
                     nout = (nout + 1);
                 end
             end
@@ -78,8 +78,8 @@ function [nout, e, t, idx, sums, cnt, out] = kpi_ecss(k, los, e, bs, t, idx, ni,
                     rb = (1 / cnt(((kb + s)) + 1));
                     ma = [(sums(((3 * kb)) + 1) * ra); (sums((((3 * kb) + 1)) + 1) * ra); (sums((((3 * kb) + 2)) + 1) * ra)];
                     mb = [(sums(((3 * (kb + s))) + 1) * rb); (sums((((3 * (kb + s)) + 1)) + 1) * rb); (sums((((3 * (kb + s)) + 2)) + 1) * rb)];
-                    h__668 = (mb - ma);
-                    out((nout) + 1) = (sqrt(h__668(1)*h__668(1) + h__668(2)*h__668(2) + h__668(3)*h__668(3)) * (180 / pi));
+                    h__663 = (mb - ma);
+                    out((nout) + 1) = (sqrt(h__663(1)*h__663(1) + h__663(2)*h__663(2) + h__663(3)*h__663(3)) * (180 / pi));
                     nout = (nout + 1);
                 end
             end

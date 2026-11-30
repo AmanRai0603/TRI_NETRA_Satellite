@@ -10,11 +10,11 @@ function [raan] = ltan_raan(ra_sun, ltan_h)
     turn = (2 * pi);
     m = rem(x, turn);
     if (m < 0)
-        h__466 = turn;
-        if h__466 < 0, h__466 = -h__466; elseif h__466 == 0, h__466 = 0; end
-        h__465 = (m + h__466);
+        h__461 = turn;
+        if h__461 < 0, h__461 = -h__461; elseif h__461 == 0, h__461 = 0; end
+        h__460 = (m + h__461);
     else
-        h__465 = m;
+        h__460 = m;
     end
-    raan = h__465;
+    raan = h__460;
 end

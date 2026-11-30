@@ -9,27 +9,27 @@ function [lo, pa] = st_first_above(pa, np, x)
     lo = 0;
     lo = 0;
     hi = np;
-    n__664 = 64; k__663 = 0;
+    n__665 = 64; k__664 = 0;
     while true
         if (lo < hi)
             mid = (lo + fix(((hi - lo)) / (2)));
             left = (pa((mid) + 1) <= x);
             if left
-                h__776 = (mid + 1);
+                h__771 = (mid + 1);
             else
-                h__776 = lo;
+                h__771 = lo;
             end
-            lo = h__776;
+            lo = h__771;
             if left
-                h__777 = hi;
+                h__772 = hi;
             else
-                h__777 = mid;
+                h__772 = mid;
             end
-            hi = h__777;
+            hi = h__772;
         end
-        k__663 = k__663 + 1;
+        k__664 = k__664 + 1;
         if (~(lo < hi)), break; end
-        if k__663 >= n__664
+        if k__664 >= n__665
             break;
         end
     end

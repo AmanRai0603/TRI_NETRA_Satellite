@@ -751,7 +751,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 3 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_sizing_rw",
@@ -5108,7 +5108,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 17 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 20 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gw_3",
@@ -5378,7 +5378,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 17 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 20 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_02",
@@ -5414,7 +5414,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 3 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_06",
@@ -9679,8 +9679,8 @@
     "label": "Slews per day",
     "state": "stated",
     "si": 10.0,
-    "value": "10.0 Count",
-    "why": "the case, mission.spd"
+    "value": "10 Count",
+    "why": "the design, adcs_ref_c1"
    },
    {
     "id": "m1_4",
@@ -9688,8 +9688,8 @@
     "label": "Reference slew angle",
     "state": "stated",
     "si": 0.5235987755982988,
-    "value": "30.0 Degree",
-    "why": "the case, mission.sangle"
+    "value": "30 Degree",
+    "why": "the design, adcs_ref_c1"
    },
    {
     "id": "m1_5",
@@ -9697,8 +9697,8 @@
     "label": "Initial tumble rate after separation",
     "state": "stated",
     "si": 0.17453292519943295,
-    "value": "10.0 DegreePerSecond",
-    "why": "the case, mission.w0"
+    "value": "10 DegreePerSecond",
+    "why": "the design, adcs_ref_c1"
    },
    {
     "id": "m2",
@@ -10163,10 +10163,10 @@
     "id": "p1k_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
-    "state": "stated",
-    "si": 0.08726646259971647,
-    "value": "5.0 Degree",
-    "why": "the case, req.ake"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.ake"
    },
    {
     "id": "p1k_2",
@@ -10406,19 +10406,19 @@
     "id": "p3k_0",
     "group": "kpi",
     "label": "Detumble time",
-    "state": "stated",
-    "si": 17040.0,
-    "value": "284.0 Minute",
-    "why": "the case, req.detumble"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.detumble"
    },
    {
     "id": "p3k_1",
     "group": "kpi",
     "label": "Sun-acquisition time in safe mode",
-    "state": "stated",
-    "si": 5700.0,
-    "value": "95.0 Minute",
-    "why": "the case, req.sunacq"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.sunacq"
    },
    {
     "id": "p3k_2",
@@ -10541,19 +10541,19 @@
     "id": "p4k_1",
     "group": "kpi",
     "label": "ADCS orbit-average power",
-    "state": "stated",
-    "si": 0.5,
-    "value": "0.5 Watt",
-    "why": "the case, req.pavg"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.pavg"
    },
    {
     "id": "p4k_2",
     "group": "kpi",
     "label": "ADCS peak power",
-    "state": "stated",
-    "si": 1.5,
-    "value": "1.5 Watt",
-    "why": "the case, req.ppk"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.ppk"
    },
    {
     "id": "p4k_3",
@@ -11801,160 +11801,158 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "fail",
-    "why": "p1a_1 = 2.539 deg <= 5.0 Degree (p1k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "answer": "blocked",
+    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "blocked",
-    "why": "ge_5 has no value (no value, relation or pseudocode yet)"
+    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_relative_pointing_error_rpe_verified",
     "kpi": "Relative pointing error (RPE)",
     "answer": "blocked",
-    "why": "the requirement p1k_2 has no value (the case does not state req.rpe)"
+    "why": "not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_relative_pointing_error_rpe_analysis",
     "kpi": "Relative pointing error (RPE)",
     "answer": "blocked",
-    "why": "the requirement p1k_2 has no value (the case does not state req.rpe)"
+    "why": "not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_pointing_drift_error_pde_verified",
     "kpi": "Pointing drift error (PDE)",
     "answer": "blocked",
-    "why": "the requirement p1k_3 has no value (the case does not state req.pde)"
+    "why": "not stated: the requirement p1k_3 has no value (the case does not state req.pde); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_pointing_drift_error_pde_analysis",
     "kpi": "Pointing drift error (PDE)",
     "answer": "blocked",
-    "why": "the requirement p1k_3 has no value (the case does not state req.pde)"
+    "why": "not stated: the requirement p1k_3 has no value (the case does not state req.pde); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_rate_stability_verified",
     "kpi": "Rate stability",
     "answer": "blocked",
-    "why": "the requirement p1k_4 has no value (the case does not state req.rks)"
+    "why": "not stated: the requirement p1k_4 has no value (the case does not state req.rks); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_relative_knowledge_error_rke_verified",
     "kpi": "Relative knowledge error (RKE)",
     "answer": "blocked",
-    "why": "the requirement p1k_5 has no value (the case does not state req.rke)"
+    "why": "not stated: the requirement p1k_5 has no value (the case does not state req.rke); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_reference_slew_time_verified",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "the requirement p2k_0 has no value (the case does not state req.slew)"
+    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_reference_slew_time_analysis",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "the requirement p2k_0 has no value (the case does not state req.slew)"
+    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_settling_time_after_a_slew_verified",
     "kpi": "Settling time after a slew",
     "answer": "blocked",
-    "why": "the requirement p2k_1 has no value (the case does not state req.settle)"
+    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_settling_time_after_a_slew_analysis",
     "kpi": "Settling time after a slew",
     "answer": "blocked",
-    "why": "the requirement p2k_1 has no value (the case does not state req.settle)"
+    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_slews_per_orbit_verified",
     "kpi": "Slews per orbit",
     "answer": "blocked",
-    "why": "the requirement p2k_2 has no value (the case does not state req.spo)"
+    "why": "not stated: the requirement p2k_2 has no value (the case does not state req.spo); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_target_tracking_rate_verified",
     "kpi": "Target-tracking rate",
     "answer": "blocked",
-    "why": "the requirement p2k_3 has no value (the case does not state req.track)"
+    "why": "not stated: the requirement p2k_3 has no value (the case does not state req.track); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_maximum_body_rate_verified",
     "kpi": "Maximum body rate",
     "answer": "blocked",
-    "why": "the requirement p2k_4 has no value (the case does not state req.wmax)"
+    "why": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
-    "answer": "fail",
-    "why": "p3a_0 = 191.3 min <= 284.0 Minute (p3k_0); 10 of 12 runs within it: fail",
-    "verdict": "fail"
+    "answer": "blocked",
+    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_detumble_time_analysis",
     "kpi": "Detumble time",
     "answer": "blocked",
-    "why": "gq_0 has no value (no value, relation or pseudocode yet)"
+    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_sun_acquisition_time_in_safe_mode_verified",
     "kpi": "Sun-acquisition time in safe mode",
     "answer": "blocked",
-    "why": "p3a_1 has no value (evidence: no engine campaign of this case judges a metric against req.sunacq)"
+    "why": "not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_sun_acquisition_time_in_safe_mode_analysis",
     "kpi": "Sun-acquisition time in safe mode",
     "answer": "blocked",
-    "why": "gq_1 has no value (no value, relation or pseudocode yet)"
+    "why": "not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_faults_tolerated_verified",
     "kpi": "Faults tolerated",
     "answer": "blocked",
-    "why": "the requirement p3k_2 has no value (the case does not state req.faults)"
+    "why": "not stated: the requirement p3k_2 has no value (the case does not state req.faults); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_faults_tolerated_analysis",
     "kpi": "Faults tolerated",
     "answer": "blocked",
-    "why": "the requirement p3k_2 has no value (the case does not state req.faults)"
+    "why": "not stated: the requirement p3k_2 has no value (the case does not state req.faults); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_recovery_time_after_a_single_fault_verified",
     "kpi": "Recovery time after a single fault",
     "answer": "blocked",
-    "why": "the requirement p3k_3 has no value (the case does not state req.recover)"
+    "why": "not stated: the requirement p3k_3 has no value (the case does not state req.recover); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_recovery_time_after_a_single_fault_analysis",
     "kpi": "Recovery time after a single fault",
     "answer": "blocked",
-    "why": "the requirement p3k_3 has no value (the case does not state req.recover)"
+    "why": "not stated: the requirement p3k_3 has no value (the case does not state req.recover); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_momentum_saturation_margin_verified",
     "kpi": "Momentum saturation margin",
     "answer": "blocked",
-    "why": "the requirement p3k_4 has no value (the case does not state req.hsat)"
+    "why": "not stated: the requirement p3k_4 has no value (the case does not state req.hsat); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_momentum_dump_interval_verified",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "the requirement p3k_5 has no value (the case does not state req.dump)"
+    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_momentum_dump_interval_analysis",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "the requirement p3k_5 has no value (the case does not state req.dump)"
+    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_mass_verified",
@@ -11971,27 +11969,26 @@
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
-    "answer": "fail",
-    "why": "p4a_1 = 1.622 W <= 0.5 Watt (p4k_1); 0 of 12 runs within it: fail",
-    "verdict": "fail"
+    "answer": "blocked",
+    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "gb_1 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_peak_power_verified",
     "kpi": "ADCS peak power",
     "answer": "blocked",
-    "why": "p4a_2 has no value (evidence: no engine campaign of this case judges a metric against req.ppk)"
+    "why": "not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_peak_power_analysis",
     "kpi": "ADCS peak power",
     "answer": "blocked",
-    "why": "gb_2 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_volume_verified",
@@ -12009,13 +12006,13 @@
     "id": "kpi_rcs_propellant_per_year_verified",
     "kpi": "RCS propellant per year",
     "answer": "blocked",
-    "why": "the requirement p4k_4 has no value (the case does not state req.prop)"
+    "why": "not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_rcs_propellant_per_year_analysis",
     "kpi": "RCS propellant per year",
     "answer": "blocked",
-    "why": "the requirement p4k_4 has no value (the case does not state req.prop)"
+    "why": "not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004)"
    }
   ]
  },
@@ -12771,7 +12768,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 3 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_sizing_rw",
@@ -16783,10 +16780,10 @@
     "id": "gf_9",
     "group": "act",
     "label": "Ring pump pressure for the reference slew",
-    "state": "computed",
-    "si": 56.56565656565656,
-    "value": "56.5657 (SI)",
-    "why": "pump_pressure_for_torque(tau, l, s, d)"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "needs tau from gw_4 (not computed)"
    },
    {
     "id": "gm",
@@ -17008,19 +17005,19 @@
     "id": "gr_3",
     "group": "act",
     "label": "Propellant per slew",
-    "state": "computed",
-    "si": 8.49421619093373e-07,
-    "value": "8.49422e-07 (SI)",
-    "why": "propellant_per_slew(h, r, isp)"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "needs h from gw_3 (not computed)"
    },
    {
     "id": "gr_4",
     "group": "act",
     "label": "Propellant per year",
-    "state": "computed",
-    "si": 0,
-    "value": "0 (SI)",
-    "why": "propellant_per_year(m_p, n_day, n_rcs)"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "needs m_p from gr_3 (not computed)"
    },
    {
     "id": "gs",
@@ -17128,25 +17125,25 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 17 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 20 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gw_3",
     "group": "act",
     "label": "Momentum for the reference slew",
-    "state": "computed",
-    "si": 0.0007330382858376183,
-    "value": "0.000733038 (SI)",
-    "why": "gw_3(i_max, theta, t_slew)"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "needs t_slew from p2k_0 (not computed)"
    },
    {
     "id": "gw_4",
     "group": "act",
     "label": "Peak torque for the reference slew",
-    "state": "computed",
-    "si": 2.4434609527920612e-05,
-    "value": "2.44346e-05 (SI)",
-    "why": "gw_4(i_max, theta, t_slew)"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "needs t_slew from p2k_0 (not computed)"
    },
    {
     "id": "gw_5",
@@ -17398,7 +17395,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 17 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 20 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_02",
@@ -17434,7 +17431,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 3 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_06",
@@ -21699,8 +21696,8 @@
     "label": "Slews per day",
     "state": "stated",
     "si": 10.0,
-    "value": "10.0 Count",
-    "why": "the case, mission.spd"
+    "value": "10 Count",
+    "why": "the design, adcs_ref_c1"
    },
    {
     "id": "m1_4",
@@ -21708,8 +21705,8 @@
     "label": "Reference slew angle",
     "state": "stated",
     "si": 0.5235987755982988,
-    "value": "30.0 Degree",
-    "why": "the case, mission.sangle"
+    "value": "30 Degree",
+    "why": "the design, adcs_ref_c1"
    },
    {
     "id": "m1_5",
@@ -21717,8 +21714,8 @@
     "label": "Initial tumble rate after separation",
     "state": "stated",
     "si": 0.17453292519943295,
-    "value": "10.0 DegreePerSecond",
-    "why": "the case, mission.w0"
+    "value": "10 DegreePerSecond",
+    "why": "the design, adcs_ref_c1"
    },
    {
     "id": "m2",
@@ -22183,10 +22180,10 @@
     "id": "p1k_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
-    "state": "stated",
-    "si": 8.726646259971648e-05,
-    "value": "0.005 Degree",
-    "why": "the case, req.ake"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.ake"
    },
    {
     "id": "p1k_2",
@@ -22300,19 +22297,19 @@
     "id": "p2k_0",
     "group": "kpi",
     "label": "Reference slew time",
-    "state": "stated",
-    "si": 60.0,
-    "value": "60.0 Second",
-    "why": "the case, req.slew"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.slew"
    },
    {
     "id": "p2k_1",
     "group": "kpi",
     "label": "Settling time after a slew",
-    "state": "stated",
-    "si": 20.0,
-    "value": "20.0 Second",
-    "why": "the case, req.settle"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.settle"
    },
    {
     "id": "p2k_2",
@@ -22426,19 +22423,19 @@
     "id": "p3k_0",
     "group": "kpi",
     "label": "Detumble time",
-    "state": "stated",
-    "si": 17040.0,
-    "value": "284.0 Minute",
-    "why": "the case, req.detumble"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.detumble"
    },
    {
     "id": "p3k_1",
     "group": "kpi",
     "label": "Sun-acquisition time in safe mode",
-    "state": "stated",
-    "si": 5700.0,
-    "value": "95.0 Minute",
-    "why": "the case, req.sunacq"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.sunacq"
    },
    {
     "id": "p3k_2",
@@ -22561,19 +22558,19 @@
     "id": "p4k_1",
     "group": "kpi",
     "label": "ADCS orbit-average power",
-    "state": "stated",
-    "si": 2.0,
-    "value": "2.0 Watt",
-    "why": "the case, req.pavg"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.pavg"
    },
    {
     "id": "p4k_2",
     "group": "kpi",
     "label": "ADCS peak power",
-    "state": "stated",
-    "si": 4.0,
-    "value": "4.0 Watt",
-    "why": "the case, req.ppk"
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "the case does not state req.ppk"
    },
    {
     "id": "p4k_3",
@@ -23821,39 +23818,38 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "fail",
-    "why": "p1a_1 = 0.7669 deg <= 0.005 Degree (p1k_1); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
-    "verdict": "fail (R <= 0.2209 at 95 %)"
+    "answer": "blocked",
+    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "blocked",
-    "why": "ge_5 has no value (no value, relation or pseudocode yet)"
+    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_relative_pointing_error_rpe_verified",
     "kpi": "Relative pointing error (RPE)",
     "answer": "blocked",
-    "why": "the requirement p1k_2 has no value (the case does not state req.rpe)"
+    "why": "not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_relative_pointing_error_rpe_analysis",
     "kpi": "Relative pointing error (RPE)",
     "answer": "blocked",
-    "why": "the requirement p1k_2 has no value (the case does not state req.rpe)"
+    "why": "not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_pointing_drift_error_pde_verified",
     "kpi": "Pointing drift error (PDE)",
     "answer": "blocked",
-    "why": "the requirement p1k_3 has no value (the case does not state req.pde)"
+    "why": "not stated: the requirement p1k_3 has no value (the case does not state req.pde); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_pointing_drift_error_pde_analysis",
     "kpi": "Pointing drift error (PDE)",
     "answer": "blocked",
-    "why": "the requirement p1k_3 has no value (the case does not state req.pde)"
+    "why": "not stated: the requirement p1k_3 has no value (the case does not state req.pde); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_rate_stability_verified",
@@ -23865,116 +23861,115 @@
     "id": "kpi_relative_knowledge_error_rke_verified",
     "kpi": "Relative knowledge error (RKE)",
     "answer": "blocked",
-    "why": "the requirement p1k_5 has no value (the case does not state req.rke)"
+    "why": "not stated: the requirement p1k_5 has no value (the case does not state req.rke); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_reference_slew_time_verified",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)"
+    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_reference_slew_time_analysis",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "gc_5 has no value (no value, relation or pseudocode yet)"
+    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_settling_time_after_a_slew_verified",
     "kpi": "Settling time after a slew",
     "answer": "blocked",
-    "why": "p2a_1 has no value (evidence: no engine campaign of this case judges a metric against req.settle)"
+    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_settling_time_after_a_slew_analysis",
     "kpi": "Settling time after a slew",
-    "answer": "pass",
-    "why": "gc_2 = 2.22222 (SI) <= 20.0 Second (p2k_1)"
+    "answer": "blocked",
+    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_slews_per_orbit_verified",
     "kpi": "Slews per orbit",
     "answer": "blocked",
-    "why": "the requirement p2k_2 has no value (the case does not state req.spo)"
+    "why": "not stated: the requirement p2k_2 has no value (the case does not state req.spo); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_target_tracking_rate_verified",
     "kpi": "Target-tracking rate",
     "answer": "blocked",
-    "why": "the requirement p2k_3 has no value (the case does not state req.track)"
+    "why": "not stated: the requirement p2k_3 has no value (the case does not state req.track); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_maximum_body_rate_verified",
     "kpi": "Maximum body rate",
     "answer": "blocked",
-    "why": "the requirement p2k_4 has no value (the case does not state req.wmax)"
+    "why": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
-    "answer": "fail",
-    "why": "p3a_0 = 81.19 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "answer": "blocked",
+    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_detumble_time_analysis",
     "kpi": "Detumble time",
     "answer": "blocked",
-    "why": "gq_0 has no value (no value, relation or pseudocode yet)"
+    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_sun_acquisition_time_in_safe_mode_verified",
     "kpi": "Sun-acquisition time in safe mode",
     "answer": "blocked",
-    "why": "p3a_1 has no value (evidence: no engine campaign of this case judges a metric against req.sunacq)"
+    "why": "not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_sun_acquisition_time_in_safe_mode_analysis",
     "kpi": "Sun-acquisition time in safe mode",
     "answer": "blocked",
-    "why": "gq_1 has no value (no value, relation or pseudocode yet)"
+    "why": "not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_faults_tolerated_verified",
     "kpi": "Faults tolerated",
     "answer": "blocked",
-    "why": "the requirement p3k_2 has no value (the case does not state req.faults)"
+    "why": "not stated: the requirement p3k_2 has no value (the case does not state req.faults); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_faults_tolerated_analysis",
     "kpi": "Faults tolerated",
     "answer": "blocked",
-    "why": "the requirement p3k_2 has no value (the case does not state req.faults)"
+    "why": "not stated: the requirement p3k_2 has no value (the case does not state req.faults); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_recovery_time_after_a_single_fault_verified",
     "kpi": "Recovery time after a single fault",
     "answer": "blocked",
-    "why": "the requirement p3k_3 has no value (the case does not state req.recover)"
+    "why": "not stated: the requirement p3k_3 has no value (the case does not state req.recover); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_recovery_time_after_a_single_fault_analysis",
     "kpi": "Recovery time after a single fault",
     "answer": "blocked",
-    "why": "the requirement p3k_3 has no value (the case does not state req.recover)"
+    "why": "not stated: the requirement p3k_3 has no value (the case does not state req.recover); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_momentum_saturation_margin_verified",
     "kpi": "Momentum saturation margin",
     "answer": "blocked",
-    "why": "the requirement p3k_4 has no value (the case does not state req.hsat)"
+    "why": "not stated: the requirement p3k_4 has no value (the case does not state req.hsat); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_momentum_dump_interval_verified",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "the requirement p3k_5 has no value (the case does not state req.dump)"
+    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_momentum_dump_interval_analysis",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "the requirement p3k_5 has no value (the case does not state req.dump)"
+    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_mass_verified",
@@ -23991,27 +23986,26 @@
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
-    "answer": "fail",
-    "why": "p4a_1 = 2.885 W <= 2.0 Watt (p4k_1); 0 of 12 runs within it: fail",
-    "verdict": "fail"
+    "answer": "blocked",
+    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "gb_1 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_peak_power_verified",
     "kpi": "ADCS peak power",
     "answer": "blocked",
-    "why": "p4a_2 has no value (evidence: no engine campaign of this case judges a metric against req.ppk)"
+    "why": "not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_peak_power_analysis",
     "kpi": "ADCS peak power",
     "answer": "blocked",
-    "why": "gb_2 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_adcs_volume_verified",
@@ -24029,13 +24023,13 @@
     "id": "kpi_rcs_propellant_per_year_verified",
     "kpi": "RCS propellant per year",
     "answer": "blocked",
-    "why": "the requirement p4k_4 has no value (the case does not state req.prop)"
+    "why": "not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004)"
    },
    {
     "id": "kpi_rcs_propellant_per_year_analysis",
     "kpi": "RCS propellant per year",
     "answer": "blocked",
-    "why": "the requirement p4k_4 has no value (the case does not state req.prop)"
+    "why": "not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004)"
    }
   ]
  }

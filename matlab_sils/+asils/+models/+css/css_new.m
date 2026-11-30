@@ -12,13 +12,13 @@ function [u, disp] = css_new(d, disp, noise)
         u.scale((i) + 1) = 1;
     end
     for j = (0):((d.n) - 1)
-        [t__571, t__572] = asils.pc.stream_normal(disp);
-        z = t__571;
-        disp = t__572;
+        [t__572, t__573] = asils.pc.stream_normal(disp);
+        z = t__572;
+        disp = t__573;
         u.scale((j) + 1) = (1 + (d.scale_sigma * z));
     end
-    [t__573, t__574] = asils.models.gyroaxes.sensor_misalignment(d.misalign, disp);
-    u.r = t__573;
-    disp = t__574;
+    [t__574, t__575] = asils.models.gyroaxes.sensor_misalignment(d.misalign, disp);
+    u.r = t__574;
+    disp = t__575;
     u.g = noise;
 end

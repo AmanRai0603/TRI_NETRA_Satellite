@@ -13,15 +13,15 @@ function [passes, x, tmp] = kpi_sort(x, m, tmp)
     for it = (0):((62) - 1)
         if (wd < m)
             if (rem(passes, 2) == 0)
-                [t__553, t__554, t__555] = asils.models.kpistats.kpi_merge(x, tmp, m, wd);
-                z0 = t__553;
-                x = t__554;
-                tmp = t__555;
+                [t__554, t__555, t__556] = asils.models.kpistats.kpi_merge(x, tmp, m, wd);
+                z0 = t__554;
+                x = t__555;
+                tmp = t__556;
             else
-                [t__556, t__557, t__558] = asils.models.kpistats.kpi_merge(tmp, x, m, wd);
-                z1 = t__556;
-                tmp = t__557;
-                x = t__558;
+                [t__557, t__558, t__559] = asils.models.kpistats.kpi_merge(tmp, x, m, wd);
+                z1 = t__557;
+                tmp = t__558;
+                x = t__559;
             end
             passes = (passes + 1);
             wd = (2 * wd);

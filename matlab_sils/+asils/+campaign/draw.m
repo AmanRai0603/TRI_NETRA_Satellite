@@ -60,7 +60,8 @@ function [set, d] = draw(C, P0, k)
                 set.initial__attitude__axis_body = u; set.initial__attitude__angle_deg = v;
                 d.initial_error_deg = v;
             case 'initial_rate_deg_s'
-                v = U(s.lo, s.hi);
+                [lo_, hi_] = range_(s, P0.case);
+                v = U(lo_, hi_);
                 set.initial__rate__magnitude_deg_s = v; d.initial_rate_deg_s = v;
             case 'epoch_days'          % the season: the mission starts this many days later
                 v = U(s.lo, s.hi); set.engine__epoch_days = v; d.epoch_days = v;
@@ -105,4 +106,18 @@ function ap = kp2ap(Kp)
     kpv = [0 .33 .67 1 1.33 1.67 2 2.33 2.67 3 3.33 3.67 4 4.33 4.67 5 5.33 5.67 6 6.33 6.67 7 7.33 7.67 8 8.33 8.67 9];
     apv = [0 2 3 4 5 6 7 9 12 15 18 22 27 32 39 48 56 67 80 94 111 132 154 179 207 236 300 400];
     ap = interp1(kpv, apv, max(0, min(9, Kp)), 'nearest');
+end
+
+function [lo, hi] = range_(s, c)
+% A dispersion's range: its own lo and hi, or (from_case) the range the case states for that line (its lo and hi columns), else the
+% developer's proposal's (marked unconfirmed in the case), else refused by name (S12.12, Y15; the same as tools/common.py case_span).
+    if ~isfield(s, 'from_case'), lo = s.lo; hi = s.hi; return, end
+    f = strrep(s.from_case, '.', '_');
+    if isfield(c.lo, f) && isfinite(c.lo.(f)) && isfinite(c.hi.(f))
+        lo = c.lo.(f); hi = c.hi.(f);
+    elseif isfield(c.proposals, f) && isfinite(c.proposals.(f).lo) && isfinite(c.proposals.(f).hi)
+        lo = c.proposals.(f).lo; hi = c.proposals.(f).hi;
+    else
+        error('asils:campaign:range', 'the dispersion draws %s from the case, which states no range for it (lo and hi) and proposes none', s.from_case);
+    end
 end

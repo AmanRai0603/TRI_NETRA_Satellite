@@ -635,11 +635,11 @@ end
                 _k, x = self.nodes[nid]
                 rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
                 self.assertEqual(self.beh(nid), "method", nid)
-                self.assertTrue(any(rows[("code", "pseudocode")][1].startswith(path + f" (the developer's revision {r}") for r in ("S7.15", "S11.8", "S12.9b")), nid)   # S11.8 revised the sizing (Y2, Y4, Y5, Y1), S12.9b its survey (P6)
+                self.assertTrue(any(rows[("code", "pseudocode")][1].startswith(path + f" (the developer's revision {r}") for r in ("S7.15", "S11.8", "S12.9b", "S12.12")), nid)   # S11.8 revised the sizing (Y2, Y4, Y5, Y1), S12.9b its survey (P6), S12.12 its blanks, slew and propellant factors (Y14, Y15, Y17, Y18)
                 self.assertTrue(rows[("code", "transcribes")][0], nid)
                 self.assertEqual(rows[("code", "generate")][0], "adcs-design, adcs-sim" if path == "design/sizebudget.pc" else "adcs-design", nid)   # S11.8: the run counts a sensor line's units by budget_line
                 self.assertEqual(x["sealed_as"], "unconfirmed", nid)
-                self.assertTrue(any(w.startswith(f"the developer's revision {r}") and "not yet signed by a person" in w for w in x["why"] for r in ("S7.15", "S11.8", "S12.9b")), nid)
+                self.assertTrue(any(w.startswith(f"the developer's revision {r}") and "not yet signed by a person" in w for w in x["why"] for r in ("S7.15", "S11.8", "S12.9b", "S12.12")), nid)
         self.assertEqual(self.nodes["catalogue_datasheet_derive"][1]["body"]["node"]["group_id"], "catalogue")
         for nid in mods["design/looprules.pc"]:
             self.assertEqual(self.nodes[nid][1]["body"]["node"]["group_id"], "design", nid)
@@ -655,8 +655,9 @@ end
             self.assertNotIn(gone, cat, gone)
         self.assertIn('"design", "derive"', cat)
         # the notes' and the assumptions' words name the methods' constants, as the code wrote them
-        self.assertIn("a quarter orbit of secular momentum held between dumps", lib)
-        self.assertIn("\n    orbits_held = 0.25\n", from_design.text("design/sizedemand.pc", REG / "design.tndb"))
+        # S12.12 (Y14): no default is taken where the case is blank, so no note says one was and the design holds none
+        self.assertNotIn("a quarter orbit of secular momentum held between dumps", lib)
+        self.assertNotIn("orbits_held", from_design.text("design/sizedemand.pc", REG / "design.tndb"))
         rules = from_design.text("catalogue/catderive.pc", REG / "design.tndb")
         rule = lambda name: float(re.search(rf"\n    {name} = ([0-9.e-]+)\n", rules).group(1))
         for name, words in (("balance", "G2.5"), ("coulomb", "Coulomb 1e-5 sqrt"), ("coulomb_ref", "h / 0.01 Nms"), ("viscous", "viscous 1e-8 N m s"),

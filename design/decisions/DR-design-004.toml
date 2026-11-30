@@ -14,7 +14,7 @@ current = "blanks are taken; reference values are requirements"
 choice = "Refuse by name every blank the sizing or a closure needs: the closure reads 'not stated'; no slew is sized unless req.slew and req.wmax are stated. The developer's reference values (UNCONFIRMED, adcs_ref_c1) are refused as requirements: each is kept in a record as the developer's proposal for the owner to state, and the run still reports the metric against it, marked unconfirmed. S12.1 (the developer's proposal, unsigned)."
 rationale = "A requirement the owner has not stated is not a requirement; the refusal makes that visible."
 consequences = "ais_3u with req.slew, req.dump or mission.life blank returns an error naming each; the case template gains req.temp_op, req.cleanliness, req.leop_energy, req.avail, req.data."
-sets = ["adcs-design/src/lib.rs demand() and the case requirement nodes (to be stated in S12.12 as demand_refusals); the proposals list (S12.12 as case_reference_proposals)"]
+sets = ["sizedemand.pc demand_blanks (S12.12: the lines the sizing needs) with adcs-design/src/lib.rs check_stated and the twin's asils.sizing.demand, which refuse each by name; the cases' proposal.<key> rows (S12.12: the developer's UNCONFIRMED reference values, kept as proposals, read by a run and a metric as flown and marked unconfirmed, by nothing that sizes)"]
 revisit_when = "the owner states the blank requirements"
 signature = {}
 

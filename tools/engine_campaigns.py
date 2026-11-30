@@ -97,7 +97,8 @@ def draw(C, k):
             u = unit(); v = U(s["lo"], s["hi"])
             sets += [("initial.attitude.axis_body", u), ("initial.attitude.angle_deg", v)]; d["initial_error_deg"] = v
         elif kind == "initial_rate_deg_s":
-            v = U(s["lo"], s["hi"]); sets.append(("initial.rate.magnitude_deg_s", v)); d["initial_rate_deg_s"] = v
+            lo, hi_ = common.case_span(C["case"], s["from_case"])[:2] if "from_case" in s else (s["lo"], s["hi"])   # the case's range (S12.12, Y15)
+            v = U(lo, hi_); sets.append(("initial.rate.magnitude_deg_s", v)); d["initial_rate_deg_s"] = v
         elif kind == "epoch_days":          # the season: the mission starts this many days later
             v = U(s["lo"], s["hi"]); sets.append(("engine.epoch_days", v)); d["epoch_days"] = v
         elif kind == "ltan_h":              # the beta angle: the truth orbit's local time of the ascending node

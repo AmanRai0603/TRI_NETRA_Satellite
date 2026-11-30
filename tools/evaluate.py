@@ -528,7 +528,7 @@ def evaluate(d, case):
                 continue
             o = out.get(other)
             if not req or req["si"] is None:
-                closures.append({"id": cid, "kpi": k["label"], "answer": "blocked", "why": f"the requirement {k['requirement']} has no value ({(req or {}).get('why') or 'not in the design'})"})
+                closures.append({"id": cid, "kpi": k["label"], "answer": "blocked", "why": f"not stated: the requirement {k['requirement']} has no value ({(req or {}).get('why') or 'not in the design'}); a person states it, the developer's proposal is not one (DR-design-004)"})
             elif not o or o["si"] is None:
                 closures.append({"id": cid, "kpi": k["label"], "answer": "blocked", "why": f"{other} has no value ({(o or {}).get('why') or 'not in the design'})"})
             elif isinstance(o["si"], list) or isinstance(req["si"], list):

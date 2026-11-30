@@ -20,9 +20,9 @@ function [f107, f107a, kp] = bundle_activity(level)
         l = 2;
     end
     ap = 0;
-    [t__376, t__377, t__378, t__379] = asils.models.activity.activity_level(l);
-    f107 = t__376;
-    f107a = t__377;
-    ap = t__378;
-    kp = t__379;
+    [t__377, t__378, t__379, t__380] = asils.models.activity.activity_level(l);
+    f107 = t__377;
+    f107a = t__378;
+    ap = t__379;
+    kp = t__380;
 end

@@ -1,25 +1,26 @@
-function [worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble, slew_deg, sangle_dflt, slew_s, slew_dflt, w_slew, a_slew, h_slew, tau_slew, life_yr, life_dflt, slews_per_day, k_h, h_req, tau_req, fine] = demand(tau_peak, h_cyclic, h_secular_orbit, t_orb, dump_h, w0_case, sangle_case, slew_case, life_case, spd_case, hsat, k_h_knob, k_tau, j, ake)
+function [worst, tau_dist, h_dist, h_secular, w0, h_detumble, slew_deg, slew_s, w_slew, w_ok, a_slew, h_slew, tau_slew, life_yr, slews_per_day, k_h, h_req, tau_req, fine] = demand(tau_peak, h_cyclic, h_secular_orbit, t_orb, dump_h, w0_hi, sangle_case, slew_case, wmax, life_case, spd_case, hsat, k_h_knob, k_tau, j, ake)
 %DEMAND  What the case asks of an actuator, from the worst survey (tau_peak, h_cyclic, h_secular_orbit per attitude, the
-%   orbit's period t_orb [s]), the case's lines (req.dump [h], mission.w0 [deg/s], mission.sangle [deg], req.slew [s],
-%   mission.life [yr], mission.spd, req.hsat, req.ake [deg]: nan when blank), the momentum margin the loop sets (k_h_knob,
-%   nan when it sets none), the torque margin k_tau and the principal moments j [kg m^2]:
+%   orbit's period t_orb [s]), the case's lines, every one stated (demand_blanks has found none blank: dump_h req.dump [h],
+%   w0_hi the top of mission.w0's range [deg/s], sangle_case mission.sangle [deg], slew_case req.slew [s], wmax req.wmax [deg/s],
+%   life_case mission.life [yr], spd_case mission.spd, hsat req.hsat and ake req.ake [deg]: nan when blank), the momentum margin
+%   the loop sets (k_h_knob, nan when it sets none), the torque margin k_tau and the principal moments j [kg m^2]:
 %   - the worst attitude (the first of the largest peak torques) and its torque;
-%   - the momentum held between dumps: req.dump hours of the secular momentum, or a quarter orbit's, with the cyclic;
-%   - the detumble's momentum, the largest moment at the tip-off rate;
-%   - the reference slew: twice its angle over its time (rate), 2 pi its angle over its time squared (acceleration), at
-%   the largest moment;
+%   - the momentum held between dumps: req.dump hours of the secular momentum, with the cyclic;
+%   - the detumble's momentum, the largest moment at the top of the tip-off range;
+%   - the reference slew, cycloidal (slew_cycloid): twice its angle over its time (rate), 2 pi its angle over its time squared
+%   (acceleration), at the largest moment, and whether its peak rate keeps within req.wmax (w_ok);
 %   - the margins: k_h (the loop's, else 1/(1 - req.hsat) for a stated share of saturation but not below the floor, else the
 %   floor, 2) on the sum of the held and the slew's momentum, k_tau on the larger of the worst and the slew's torque;
 %   - the fine class: a stated req.ake at most 0.05 deg.
-%   Each default taken is said (the *_dflt flags).
 %   tau_peak: real[1][4] (passed a plain number)
 %   h_cyclic: real[1][4] (passed a plain number)
 %   h_secular_orbit: real[1][4] (passed a plain number)
 %   t_orb: real[1] (passed a plain number)
 %   dump_h: real[1] (passed a plain number)
-%   w0_case: real[1] (passed a plain number)
+%   w0_hi: real[1] (passed a plain number)
 %   sangle_case: real[1] (passed a plain number)
 %   slew_case: real[1] (passed a plain number)
+%   wmax: real[1] (passed a plain number)
 %   life_case: real[1] (passed a plain number)
 %   spd_case: real[1] (passed a plain number)
 %   hsat: real[1] (passed a plain number)
@@ -31,20 +32,16 @@ function [worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble
 %   returns tau_dist: real[1] (passed a plain number)
 %   returns h_dist: real[1] (passed a plain number)
 %   returns h_secular: real[1] (passed a plain number)
-%   returns dump_dflt: bool (passed true or false)
 %   returns w0: real[1] (passed a plain number)
-%   returns w0_dflt: bool (passed true or false)
 %   returns h_detumble: real[1] (passed a plain number)
 %   returns slew_deg: real[1] (passed a plain number)
-%   returns sangle_dflt: bool (passed true or false)
 %   returns slew_s: real[1] (passed a plain number)
-%   returns slew_dflt: bool (passed true or false)
 %   returns w_slew: real[1] (passed a plain number)
+%   returns w_ok: bool (passed true or false)
 %   returns a_slew: real[1] (passed a plain number)
 %   returns h_slew: real[1] (passed a plain number)
 %   returns tau_slew: real[1] (passed a plain number)
 %   returns life_yr: real[1] (passed a plain number)
-%   returns life_dflt: bool (passed true or false)
 %   returns slews_per_day: real[1] (passed a plain number)
 %   returns k_h: real[1] (passed a plain number)
 %   returns h_req: real[1] (passed a plain number)
@@ -55,26 +52,22 @@ function [worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble
     tau_dist = 0;
     h_dist = 0;
     h_secular = 0;
-    dump_dflt = false;
     w0 = 0;
-    w0_dflt = false;
     h_detumble = 0;
     slew_deg = 0;
-    sangle_dflt = false;
     slew_s = 0;
-    slew_dflt = false;
     w_slew = 0;
+    w_ok = false;
     a_slew = 0;
     h_slew = 0;
     tau_slew = 0;
     life_yr = 0;
-    life_dflt = false;
     slews_per_day = 0;
     k_h = 0;
     h_req = 0;
     tau_req = 0;
     fine = false;
-    [dw0, dsl, dss, dlf, dspd, dkh, dheld, dake] = asils.models.sizedemand.demand_defaults();
+    [dkh, dake] = asils.models.sizedemand.demand_defaults();
     worst = 0;
     for a = (0):((4) - 1)
         if (tau_peak((a) + 1) > tau_peak((worst) + 1))
@@ -82,12 +75,7 @@ function [worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble
         end
     end
     tau_dist = tau_peak((worst) + 1);
-    held = dheld;
-    dump_dflt = true;
-    if (isfinite(dump_h) && (dump_h > 0))
-        held = ((dump_h * 3600) / t_orb);
-        dump_dflt = false;
-    end
+    held = ((dump_h * 3600) / t_orb);
     h_dist = (-(1.7976931348623157e+308));
     h_secular = (-(1.7976931348623157e+308));
     for a = (0):((4) - 1)
@@ -100,59 +88,32 @@ function [worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble
         if h__130 > h__129, h__129 = h__130; end
         h_secular = h__129;
     end
-    w0_dflt = isnan(w0_case);
-    if w0_dflt
-        h__131 = dw0;
-    else
-        h__131 = w0_case;
-    end
-    w0 = h__131;
+    w0 = w0_hi;
     jmax = (-(1.7976931348623157e+308));
     for i = (0):((3) - 1)
-        h__132 = jmax;
-        h__133 = j((i) + 1);
-        if h__133 > h__132, h__132 = h__133; end
-        jmax = h__132;
+        h__131 = jmax;
+        h__132 = j((i) + 1);
+        if h__132 > h__131, h__131 = h__132; end
+        jmax = h__131;
     end
     h_detumble = (((jmax * w0) * pi) / 180);
-    sangle_dflt = isnan(sangle_case);
-    if sangle_dflt
-        h__134 = dsl;
-    else
-        h__134 = sangle_case;
-    end
-    slew_deg = h__134;
-    slew_dflt = isnan(slew_case);
-    if slew_dflt
-        h__135 = dss;
-    else
-        h__135 = slew_case;
-    end
-    slew_s = h__135;
-    w_slew = ((((2 * slew_deg) * pi) / 180) / slew_s);
-    a_slew = (((((2 * pi) * slew_deg) * pi) / 180) / (slew_s * slew_s));
+    slew_deg = sangle_case;
+    slew_s = slew_case;
+    [wp, ap] = asils.models.sizedemand.slew_cycloid(((slew_deg * pi) / 180), slew_s);
+    w_slew = wp;
+    a_slew = ap;
+    w_ok = (((w_slew * 180) / pi) <= wmax);
     h_slew = (jmax * w_slew);
     tau_slew = (jmax * a_slew);
-    life_dflt = isnan(life_case);
-    if life_dflt
-        h__136 = dlf;
-    else
-        h__136 = life_case;
-    end
-    life_yr = h__136;
-    if isnan(spd_case)
-        h__137 = dspd;
-    else
-        h__137 = spd_case;
-    end
-    slews_per_day = h__137;
+    life_yr = life_case;
+    slews_per_day = spd_case;
     if isnan(k_h_knob)
         k_h = dkh;
         if ((isfinite(hsat) && (hsat > 0)) && (hsat < 1))
-            h__138 = dkh;
-            h__139 = (1 / (1 - hsat));
-            if h__139 > h__138, h__138 = h__139; end
-            k_h = h__138;
+            h__133 = dkh;
+            h__134 = (1 / (1 - hsat));
+            if h__134 > h__133, h__133 = h__134; end
+            k_h = h__133;
         end
     else
         k_h = k_h_knob;

@@ -11,21 +11,21 @@ function [p] = albedo_pressure(r, sun_rel, p_sun, jd)
     rn = sqrt(r(1)*r(1) + r(2)*r(2) + r(3)*r(3));
     vf = ((6378137 / rn) * (6378137 / rn));
     up = (r * (1 / rn));
-    h__166 = asils.models.facets.unit_or_zero(((sun_rel + r) * 1));
-    cz0 = (h__166(1)*up(1) + h__166(2)*up(2) + h__166(3)*up(3));
+    h__161 = asils.models.facets.unit_or_zero(((sun_rel + r) * 1));
+    cz0 = (h__161(1)*up(1) + h__161(2)*up(2) + h__161(3)*up(3));
     if (cz0 > 0)
-        h__167 = cz0;
+        h__162 = cz0;
     else
-        h__167 = 0;
+        h__162 = 0;
     end
-    cz = h__167;
-    h__168 = up(3);
-    h__169 = (-(1));
-    if h__169 > h__168, h__168 = h__169; end
-    h__169 = 1;
-    if h__169 < h__168, h__168 = h__169; end
-    h__170 = asin(h__168);
-    if ~isreal(h__170), h__170 = NaN; end
-    lat = h__170;
+    cz = h__162;
+    h__163 = up(3);
+    h__164 = (-(1));
+    if h__164 > h__163, h__163 = h__164; end
+    h__164 = 1;
+    if h__164 < h__163, h__163 = h__164; end
+    h__165 = asin(h__163);
+    if ~isreal(h__165), h__165 = NaN; end
+    lat = h__165;
     p = (((asils.models.albedo.knocke_albedo(lat, jd) * p_sun) * vf) * cz);
 end

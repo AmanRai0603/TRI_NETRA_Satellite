@@ -14,7 +14,7 @@ function [v, s] = st_select(s, m, k)
     lo = 0;
     hi = (m - 1);
     found = false;
-    n__627 = (m + 1); k__626 = 0;
+    n__628 = (m + 1); k__627 = 0;
     while true
         if (lo < hi)
             mid = (lo + fix(((hi - lo)) / (2)));
@@ -29,11 +29,11 @@ function [v, s] = st_select(s, m, k)
                 s((i) + 1) = s((lt) + 1);
                 s((lt) + 1) = x;
                 if (x < p)
-                    h__752 = 1;
+                    h__747 = 1;
                 else
-                    h__752 = 0;
+                    h__747 = 0;
                 end
-                lt = (lt + h__752);
+                lt = (lt + h__747);
             end
             if (k < lt)
                 hi = (lt - 1);
@@ -46,11 +46,11 @@ function [v, s] = st_select(s, m, k)
                     s((i2) + 1) = s((eq) + 1);
                     s((eq) + 1) = y;
                     if (y > p)
-                        h__753 = 0;
+                        h__748 = 0;
                     else
-                        h__753 = 1;
+                        h__748 = 1;
                     end
-                    eq = (eq + h__753);
+                    eq = (eq + h__748);
                 end
                 if (k < eq)
                     found = true;
@@ -59,9 +59,9 @@ function [v, s] = st_select(s, m, k)
                 end
             end
         end
-        k__626 = k__626 + 1;
+        k__627 = k__627 + 1;
         if (found || (~(lo < hi))), break; end
-        if k__626 >= n__627
+        if k__627 >= n__628
             break;
         end
     end

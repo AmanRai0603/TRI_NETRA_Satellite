@@ -17,17 +17,17 @@ function [v] = datevec(date)
         m = (m - 12);
     end
     fracd = (date - floor(date));
-    h__576 = ((2.220446049250313e-16 * 86400) * date);
-    if h__576 < 0, h__576 = -h__576; elseif h__576 == 0, h__576 = 0; end
-    tmps = h__576;
+    h__571 = ((2.220446049250313e-16 * 86400) * date);
+    if h__571 < 0, h__571 = -h__571; elseif h__571 == 0, h__571 = 0; end
+    tmps = h__571;
     if (tmps == 0)
         tmps = 1;
     end
-    h__577 = log2(tmps);
-    if ~isreal(h__577), h__577 = NaN; end
-    h__578 = (2)^(floor((-(h__577))));
-    if ~isreal(h__578), h__578 = NaN; end
-    srnd = h__578;
+    h__572 = log2(tmps);
+    if ~isreal(h__572), h__572 = NaN; end
+    h__573 = (2)^(floor((-(h__572))));
+    if ~isreal(h__573), h__573 = NaN; end
+    srnd = h__573;
     s = (round(((86400 * fracd) * srnd)) / srnd);
     h = floor((s / 3600));
     s = (s - (3600 * h));

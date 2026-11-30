@@ -13,6 +13,7 @@
 //! Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 use adcs_sim::Error;
 use adcs_fsw::guid::{boresight_offset, guidance, Guid};
+use adcs_sim::case::Case;
 use adcs_sim::config::Config;
 use adcs_sim::json;
 use adcs_sim::run::Truth;
@@ -207,9 +208,41 @@ pub fn survey_sets(epoch_days: f64, f107: f64, f107a: f64, kp: f64, ap: f64) -> 
         .into_iter().map(|(k, v)| (k.to_string(), v)).collect()
 }
 
+/// The case's line behind each of the design's DemandLines (sizedemand's demand_blanks, in its order); a tip-off end is mission.w0's lo or hi.
+const DEMAND_LINES: [(&str, &str); 10] = [("req.dump", ""), ("req.ake", ""), ("req.detumble", ""), ("req.slew", ""), ("req.wmax", ""),
+    ("mission.sangle", ""), ("mission.spd", ""), ("mission.life", ""), ("mission.w0", "lo"), ("mission.w0", "hi")];
+
+/// Every line the sizing needs and the case does not state, refused by name (S12.12, Y14, Y15; DR-design-004 and DR-gdn-002, owner questions 18,
+/// 19 and 24; SPEC 8.3.2: blanks are never guessed). Which lines the sizing needs, and when one cannot be used, is the design's
+/// (sizedemand's demand_blanks); here only the names. A value the developer's reference proposes (a `proposal.<key>` row) is not stated: it is
+/// said, so the owner sees what could be stated, and it is not used.
+fn check_stated(case: &Case) -> Result<(), Error> {
+    let g = |k: &str| case.get(k);
+    let (lo, hi) = case.span("mission.w0");
+    let (n, blank) = gd::demand_blanks(g("req.dump"), g("req.ake"), g("req.detumble"), g("req.slew"), g("req.wmax"), g("mission.sangle"), g("mission.spd"),
+        g("mission.life"), lo, hi);
+    if n == 0 { return Ok(()); }
+    let mut why = vec![];
+    for (i, (key, end)) in DEMAND_LINES.iter().enumerate().filter(|(i, _)| blank[*i] > 0.5) {
+        let _ = i;
+        let (shown, stated) = if end.is_empty() { (key.to_string(), g(key)) } else { (format!("{key} {end}"), if *end == "lo" { lo } else { hi }) };
+        let mut w = if stated.is_nan() { format!("{shown} is not stated") } else { format!("{shown} = {stated} cannot be used (a time, angle, rate or life above 0; a tip-off range lo <= hi)") };
+        if let Some(p) = case.proposals.get(*key).filter(|p| p.0.is_finite() || p.1.is_finite() || p.2.is_finite()) {
+            w += &format!(" (the developer's UNCONFIRMED reference proposes {}{}: a proposal, not a requirement, so it is not sized on)", p.0,
+                if p.1.is_finite() && p.2.is_finite() { format!(", range {} to {}", p.1, p.2) } else { String::new() });
+        }
+        why.push(w);
+    }
+    debug_assert_eq!(why.len() as i64, n);
+    Err(Error::refused(format!("case {}: the sizing needs {n} line(s) the case does not state, and takes none from a default (SPEC 8.3.2): {}", case.id, why.join("; "))))
+}
+
 /// What the case asks of an actuator: every survey of the design's sweep flown, the worst of them, and the case's lines
 /// with the design's defaults where it is blank (design/sizedemand.pc).
 pub fn demand(root: &Path, case_file: &Path, k: &Knobs) -> Result<Demand, Error> {
+    // the sizing takes no value the case does not state (S12.12, Y14, Y15, owner questions 18, 19 and 24): refused by name before anything is flown
+    let stated = Case::read(case_file)?;
+    check_stated(&stated)?;
     let mut base: Option<(Config, Survey)> = None;
     let mut sweep = vec![];
     for i in 0..gd::survey_runs() {
@@ -231,17 +264,17 @@ pub fn demand(root: &Path, case_file: &Path, k: &Knobs) -> Result<Demand, Error>
     let v = |key: &str| c.case.get(key);
     let t_orb = c.period_s;
     let j = [c.inertia[0][0], c.inertia[1][1], c.inertia[2][2]];
-    let (worst, tau_dist, h_dist, h_secular, dump_dflt, w0, w0_dflt, h_detumble, slew_deg, sangle_dflt, slew_s, slew_dflt, w_slew, a_slew,
-         h_slew, tau_slew, life_yr, life_dflt, slews_per_day, k_h, h_req, tau_req, fine) = gd::demand(sv.tau_peak, sv.h_cyclic, sv.h_secular_orbit,
-        t_orb, v("req.dump"), v("mission.w0"), v("mission.sangle"), v("req.slew"), v("mission.life"), v("mission.spd"), v("req.hsat"),
+    let (w0_lo, w0_hi) = c.case.span("mission.w0");
+    let (worst, tau_dist, h_dist, h_secular, w0, h_detumble, slew_deg, slew_s, w_slew, w_ok, a_slew,
+         h_slew, tau_slew, life_yr, slews_per_day, k_h, h_req, tau_req, fine) = gd::demand(sv.tau_peak, sv.h_cyclic, sv.h_secular_orbit,
+        t_orb, v("req.dump"), w0_hi, v("mission.sangle"), v("req.slew"), v("req.wmax"), v("mission.life"), v("mission.spd"), v("req.hsat"),
         k.k_h.unwrap_or(f64::NAN), k.k_tau, j, v("req.ake"));
-    // each default the design took where the case is blank, said in the case's terms
-    let mut notes = vec![];
-    if dump_dflt { notes.push("req.dump blank: a quarter orbit of secular momentum held between dumps taken".to_string()); }
-    if w0_dflt { notes.push(format!("mission.w0 blank: {w0} deg/s taken")); }
-    if sangle_dflt { notes.push(format!("mission.sangle blank: {slew_deg} deg taken")); }
-    if slew_dflt { notes.push(format!("req.slew blank: {slew_s} s taken for the reference slew")); }
-    if life_dflt { notes.push(format!("mission.life blank: {life_yr} years taken")); }
+    let _ = w0_lo;
+    if !w_ok {
+        return Err(Error::refused(format!("the reference slew ({slew_deg} deg in {slew_s} s, req.slew and mission.sangle) peaks at {:.4} deg/s, above the body-rate limit req.wmax = {} deg/s: the case contradicts itself, and none of the three is changed to fit", w_slew.to_degrees(), v("req.wmax"))));
+    }
+    // nothing is taken where the case is blank (check_stated refused it): the notes say only what the sizing was given
+    let notes: Vec<String> = vec![];
     let mut req = BTreeMap::new();
     for r in ["ape", "ake", "rks", "mass", "pavg", "ppk", "vol", "detumble", "sunacq"] { req.insert(r.into(), v(&format!("req.{r}"))); }
     // what the platform allocates to the ADCS (blank: no allocation stated, nothing checked)
@@ -578,6 +611,8 @@ pub fn size_all(root: &Path, case_file: &Path, k: &Knobs, out: &Path) -> Result<
 mod tests {
     use super::*;
     fn root() -> std::path::PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../matlab_sils") }
+    /// ais_3u with every line the sizing needs stated by the test (the shipped case states none of them: S12.12).
+    fn stated_case() -> std::path::PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/ais_3u_stated.csv") }
 
     #[test]
     fn the_box_section_is_the_loop_a_skewed_ring_encloses() {
@@ -605,14 +640,14 @@ mod tests {
 
     #[test]
     fn the_survey_sizes_for_the_worst_season_and_solar_activity() {
-        let d = demand(&root(), &root().join("cases/ais_3u.csv"), &Knobs::default()).unwrap();
+        let d = demand(&root(), &stated_case(), &Knobs::default()).unwrap();
         assert_eq!(d.sweep.len(), gd::survey_runs() as usize);
         let worst = d.sweep.iter().flat_map(|s| s["tau_peak"].as_array().unwrap().iter().map(|x| x.as_f64().unwrap())).fold(0.0, f64::max);
         assert_eq!(d.tau_dist, worst, "the peak torque is the worst of every survey");
         assert_eq!(d.box_m, [0.34, 0.10, 0.10], "the 3U class body");
-        // req.dump is blank in the case: the design's default is taken and said
-        assert!(d.notes.iter().any(|n| n.starts_with("req.dump blank")));
-        let held = gd::demand_defaults().6;
+        // the fixture states req.dump = 6 h: that many hours of the secular momentum are held (no default is taken, none is said)
+        assert!(d.notes.is_empty());
+        let held = 6.0*3600.0/d.period_s;
         let h = (0..4).map(|a| d.h_cyclic[a] + held*d.h_secular_orbit[a]).fold(f64::MIN, f64::max);
         assert_eq!(d.h_dist, h);
     }
@@ -669,7 +704,7 @@ mod tests {
 
     #[test]
     fn the_momentum_to_store_is_the_margin_on_the_sum_not_the_larger() {
-        let d = demand(&root(), &root().join("cases/ais_3u.csv"), &Knobs::default()).unwrap();
+        let d = demand(&root(), &stated_case(), &Knobs::default()).unwrap();
         assert!(d.k_h >= gd::momentum_margin_floor());
         assert_eq!(d.h_req, d.k_h*(d.h_dist + d.h_slew), "h_req = k_h (h_dist + h_slew)");
         assert!(d.h_req > d.k_h*d.h_dist.max(d.h_slew)*(1.0 + 1e-9), "the sum is more than the larger");
@@ -735,7 +770,7 @@ mod tests {
     fn the_static_budget_is_the_whole_adcs_with_its_sensors_and_its_peak() {
         // S11.8 (Y1): the sensors are lines of the budget at their steady power, and gb_2 (the peak) is computed
         let out = std::env::temp_dir().join(format!("adcs-design-budget-{}", std::process::id()));
-        let z = size_all(&root(), &root().join("cases/ais_3u.csv"), &Knobs::default(), &out).unwrap();
+        let z = size_all(&root(), &stated_case(), &Knobs::default(), &out).unwrap();
         let _ = std::fs::remove_dir_all(&out);
         let f = &z["families"]["mtq_rw"];
         let items = f["items"].as_array().unwrap();

@@ -19,8 +19,8 @@ function [q, ok, id] = st_attitude(b, rs, n, id, tol)
         if (~done)
             k = zeros(32, 1);
             nk = 0;
-            t__625 = ((0):((n) - 1)).';
-            for p = t__625(logical((id((t__625) + 1) >= 0))).'
+            t__626 = ((0):((n) - 1)).';
+            for p = t__626(logical((id((t__626) + 1) >= 0))).'
                 k((nk) + 1) = p;
                 nk = (nk + 1);
             end
@@ -38,16 +38,16 @@ function [q, ok, id] = st_attitude(b, rs, n, id, tol)
                 rm = (-(Inf));
                 j = 0;
                 for i = (0):((nk) - 1)
-                    h__741 = [a(1, 1)*rr((i) + 1, 1) + a(1, 2)*rr((i) + 1, 2) + a(1, 3)*rr((i) + 1, 3); a(2, 1)*rr((i) + 1, 1) + a(2, 2)*rr((i) + 1, 2) + a(2, 3)*rr((i) + 1, 3); a(3, 1)*rr((i) + 1, 1) + a(3, 2)*rr((i) + 1, 2) + a(3, 3)*rr((i) + 1, 3)];
-                    c = (bb((i) + 1, 1)*h__741(1) + bb((i) + 1, 2)*h__741(2) + bb((i) + 1, 3)*h__741(3));
+                    h__736 = [a(1, 1)*rr((i) + 1, 1) + a(1, 2)*rr((i) + 1, 2) + a(1, 3)*rr((i) + 1, 3); a(2, 1)*rr((i) + 1, 1) + a(2, 2)*rr((i) + 1, 2) + a(2, 3)*rr((i) + 1, 3); a(3, 1)*rr((i) + 1, 1) + a(3, 2)*rr((i) + 1, 2) + a(3, 3)*rr((i) + 1, 3)];
+                    c = (bb((i) + 1, 1)*h__736(1) + bb((i) + 1, 2)*h__736(2) + bb((i) + 1, 3)*h__736(3));
                     if (c < 1)
-                        h__742 = c;
+                        h__737 = c;
                     else
-                        h__742 = 1;
+                        h__737 = 1;
                     end
-                    h__743 = acos(h__742);
-                    if ~isreal(h__743), h__743 = NaN; end
-                    res = h__743;
+                    h__738 = acos(h__737);
+                    if ~isreal(h__738), h__738 = NaN; end
+                    res = h__738;
                     if (res > rm)
                         rm = res;
                         j = i;

@@ -6,9 +6,9 @@ function [n] = fes_nmax()
     D__FES2004 = asils.models.tidelines.FES2004();
     n = 0;
     for i = (0):((1052) - 1)
-        h__461 = n;
-        h__462 = fix(D__FES2004((i) + 1, 7));
-        if h__462 > h__461, h__461 = h__462; end
-        n = h__461;
+        h__456 = n;
+        h__457 = fix(D__FES2004((i) + 1, 7));
+        if h__457 > h__456, h__456 = h__457; end
+        n = h__456;
     end
 end

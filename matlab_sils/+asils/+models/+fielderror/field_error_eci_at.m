@@ -20,6 +20,6 @@ function [b] = field_error_eci_at(lat, lon, h, c, gh, gc, dst)
     co = cos(lon);
     br = asils.models.fielderror.ring_current_ecef(dst, gh);
     be = [(((((((-(sl)) * co) * bn(1)) - (so * bn(2))) - ((cl * co) * bn(3))) + br(1)) * 1e-9); (((((((-(sl)) * so) * bn(1)) + (co * bn(2))) - ((cl * so) * bn(3))) + br(2)) * 1e-9); ((((cl * bn(1)) - (sl * bn(3))) + br(3)) * 1e-9)];
-    h__283 = (c).';
-    b = [h__283(1, 1)*be(1) + h__283(1, 2)*be(2) + h__283(1, 3)*be(3); h__283(2, 1)*be(1) + h__283(2, 2)*be(2) + h__283(2, 3)*be(3); h__283(3, 1)*be(1) + h__283(3, 2)*be(2) + h__283(3, 3)*be(3)];
+    h__278 = (c).';
+    b = [h__278(1, 1)*be(1) + h__278(1, 2)*be(2) + h__278(1, 3)*be(3); h__278(2, 1)*be(1) + h__278(2, 2)*be(2) + h__278(2, 3)*be(3); h__278(3, 1)*be(1) + h__278(3, 2)*be(2) + h__278(3, 3)*be(3)];
 end

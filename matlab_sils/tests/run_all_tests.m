@@ -11,7 +11,7 @@ function ok = run_all_tests()
          @t_torques, @t_plant_conservation, @t_cmg_plant, @t_mekf, @t_quest, @t_lqr_blob, ...
          @t_fmr_spin_down, @t_cmg_steering, @t_hal_link, @t_hal_codec, @t_select, @t_gen_bdot, @t_sun_spin_law, @t_sun_guidance, ...
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
-         @t_sizing, @t_modes_table, @t_leap_status, @t_epoch_span, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
+         @t_sizing, @t_requirements, @t_modes_table, @t_leap_status, @t_epoch_span, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
          @t_solution_scenario, @t_coil_lag, @t_wheel_motor, @t_st_moon_blind, @t_gps_latency, @t_earth_radiation, ...
          @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_engine_parity, @t_physics_vectors, ...
          @test_trinetra_open};
@@ -109,6 +109,36 @@ function m = t_case()
     refused = false; try, asils.case.read(f); catch, refused = true; end
     delete(f); assert(refused, 'a wrong schema was not refused');
     m = 'both cases read; wrong schema refused';
+end
+
+function m = t_requirements()
+%T_REQUIREMENTS  S12.12 (Y14, Y15, Y17; DR-design-004, DR-gdn-002, DR-design-005): a developer's reference value is a proposal row, not a stated
+%   value; the sizing refuses every blank it needs by name; the slew is cycloidal; the campaign draws the tip-off within the case's range.
+    root = asils.util.root();
+    c = asils.case.read(fullfile(root, 'cases', 'ais_3u.csv'));
+    assert(isnan(c.v.mission_w0) && ~isfield(c.v, 'proposal_mission_w0'), 'a proposal is not a stated value');
+    [x, u] = asils.case.flown(c, 'mission.w0'); assert(x == 10 && u, 'the proposal is flown, marked unconfirmed');
+    [x, u] = asils.case.flown(c, 'req.ape'); assert(x == 10 && ~u, 'a stated value is flown as stated');
+    assert(c.proposals.mission_w0.lo == 0 && c.proposals.mission_w0.hi == 30, 'the tip-off proposal is the range 0 to 30');
+    msg = ''; try, asils.sizing.demand(fullfile(root, 'cases', 'ais_3u.csv')); catch e, msg = e.message; end
+    for key = {'req.dump', 'req.ake', 'req.detumble', 'req.slew', 'req.wmax', 'mission.sangle', 'mission.spd', 'mission.life', 'mission.w0'}
+        assert(~isempty(strfind(msg, key{1})), 'the sizing does not name %s: %s', key{1}, msg);
+    end
+    [w, a] = asils.models.sizedemand.slew_cycloid(30*pi/180, 60);
+    assert(abs(w - 2*(30*pi/180)/60) < 1e-15, 'the cycloid peaks at 2 theta/T');
+    assert(abs(a/(4*(30*pi/180)/3600) - pi/2) < 1e-12, 'pi/2 times the bang-bang acceleration');
+    assert(asils.models.sizedemand.slew_profile() == 1, 'cycloidal');
+    C = struct('seed', 7, 'dispersions', {{struct('kind', 'initial_rate_deg_s', 'from_case', 'mission.w0')}});
+    lo = Inf; hi = -Inf;
+    for k = 1:100
+        [set, ~] = asils.campaign.draw(C, struct('case', c), k);
+        v = set.initial__rate__magnitude_deg_s; lo = min(lo, v); hi = max(hi, v);
+    end
+    assert(lo >= 0 && hi <= 30 && hi > 25 && lo < 5, 'the tip-off is drawn within the proposal range 0 to 30 (%g to %g)', lo, hi);
+    C.dispersions = {struct('kind', 'initial_rate_deg_s', 'from_case', 'req.dump')};
+    msg = ''; try, asils.campaign.draw(C, struct('case', c), 1); catch e, msg = e.message; end
+    assert(~isempty(strfind(msg, 'req.dump')), 'a range the case does not give is refused by name');
+    m = 'proposals not stated, flown marked; sizing refuses 9 blanks by name; cycloidal; tip-off drawn within 0..30';
 end
 
 function m = t_igrf()

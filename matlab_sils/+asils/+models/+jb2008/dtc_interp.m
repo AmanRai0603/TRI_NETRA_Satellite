@@ -8,7 +8,7 @@ function [y] = dtc_interp(x)
     n = (10729 * 24);
     lo = 0;
     hi = n;
-    n__518 = 64; k__517 = 0;
+    n__519 = 64; k__518 = 0;
     while true
         mid = fix(((lo + hi)) / (2));
         if (asils.models.jb2008.dtc_hour(mid) <= x)
@@ -16,9 +16,9 @@ function [y] = dtc_interp(x)
         else
             hi = mid;
         end
-        k__517 = k__517 + 1;
+        k__518 = k__518 + 1;
         if (lo >= hi), break; end
-        if k__517 >= n__518
+        if k__518 >= n__519
             break;
         end
     end
@@ -26,10 +26,10 @@ function [y] = dtc_interp(x)
     if (lo > 0)
         i = (lo - 1);
     end
-    h__336 = i;
-    h__337 = (n - 2);
-    if h__337 < h__336, h__336 = h__337; end
-    i = h__336;
+    h__331 = i;
+    h__332 = (n - 2);
+    if h__332 < h__331, h__331 = h__332; end
+    i = h__331;
     x0 = asils.models.jb2008.dtc_hour(i);
     x1 = asils.models.jb2008.dtc_hour((i + 1));
     y0 = D__DTCFILE((fix((i) / (24))) + 1, ((rem(i, 24) + 2)) + 1);

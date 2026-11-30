@@ -18,23 +18,23 @@ function [w0, g] = initial_rate(kind, q0, r, v, value, mag, has_g, q_g, w_g, ext
     w0 = zeros(3, 1);
     w0 = value;
     if (kind == 1)
-        [t__368, t__369] = asils.pc.stream_normal3(g);
-        n = t__368;
-        g = t__369;
+        [t__369, t__370] = asils.pc.stream_normal3(g);
+        n = t__369;
+        g = t__370;
         w0 = (asils.models.facets.unit_or_zero(n) * mag);
     elseif (kind == 2)
-        h__151 = asils.models.math.dcm(q0);
-        h__152 = ([r(2)*v(3) - r(3)*v(2); r(3)*v(1) - r(1)*v(3); r(1)*v(2) - r(2)*v(1)] * (1 / (r(1)*r(1) + r(2)*r(2) + r(3)*r(3))));
-        w0 = [h__151(1, 1)*h__152(1) + h__151(1, 2)*h__152(2) + h__151(1, 3)*h__152(3); h__151(2, 1)*h__152(1) + h__151(2, 2)*h__152(2) + h__151(2, 3)*h__152(3); h__151(3, 1)*h__152(1) + h__151(3, 2)*h__152(2) + h__151(3, 3)*h__152(3)];
+        h__146 = asils.models.math.dcm(q0);
+        h__147 = ([r(2)*v(3) - r(3)*v(2); r(3)*v(1) - r(1)*v(3); r(1)*v(2) - r(2)*v(1)] * (1 / (r(1)*r(1) + r(2)*r(2) + r(3)*r(3))));
+        w0 = [h__146(1, 1)*h__147(1) + h__146(1, 2)*h__147(2) + h__146(1, 3)*h__147(3); h__146(2, 1)*h__147(1) + h__146(2, 2)*h__147(2) + h__146(2, 3)*h__147(3); h__146(3, 1)*h__147(1) + h__146(3, 2)*h__147(2) + h__146(3, 3)*h__147(3)];
     elseif (kind == 3)
         w = zeros(3, 1);
         if has_g
-            h__153 = asils.models.math.dcm(asils.models.math.qmult(asils.models.math.qconj(q_g), q0));
-            w = [h__153(1, 1)*w_g(1) + h__153(1, 2)*w_g(2) + h__153(1, 3)*w_g(3); h__153(2, 1)*w_g(1) + h__153(2, 2)*w_g(2) + h__153(2, 3)*w_g(3); h__153(3, 1)*w_g(1) + h__153(3, 2)*w_g(2) + h__153(3, 3)*w_g(3)];
+            h__148 = asils.models.math.dcm(asils.models.math.qmult(asils.models.math.qconj(q_g), q0));
+            w = [h__148(1, 1)*w_g(1) + h__148(1, 2)*w_g(2) + h__148(1, 3)*w_g(3); h__148(2, 1)*w_g(1) + h__148(2, 2)*w_g(2) + h__148(2, 3)*w_g(3); h__148(3, 1)*w_g(1) + h__148(3, 2)*w_g(2) + h__148(3, 3)*w_g(3)];
         end
-        [t__370, t__371] = asils.pc.stream_normal3(g);
-        n = t__370;
-        g = t__371;
+        [t__371, t__372] = asils.pc.stream_normal3(g);
+        n = t__371;
+        g = t__372;
         w0 = (w + (asils.models.facets.unit_or_zero(n) * extra));
     end
 end

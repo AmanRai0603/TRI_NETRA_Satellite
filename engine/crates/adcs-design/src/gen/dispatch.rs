@@ -1139,39 +1139,46 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::sizedemand::demand_defaults();
             out.push(r.0);
             out.push(r.1);
+        }
+        "sizedemand::demand_blanks" => {
+            if x.len() != 10 { return None; }
+            let r = crate::sizedemand::demand_blanks(x[0], x[1], x[2], x[3], x[4], x[5], x[6], x[7], x[8], x[9]);
+            out.push(r.0 as f64);
+            for v in r.1.iter() { let v = *v; out.push(v); }
+        }
+        "sizedemand::slew_profile" => {
+            if x.len() != 0 { return None; }
+            let r = crate::sizedemand::slew_profile();
+            out.push(r as f64);
+        }
+        "sizedemand::slew_cycloid" => {
+            if x.len() != 2 { return None; }
+            let r = crate::sizedemand::slew_cycloid(x[0], x[1]);
+            out.push(r.0);
+            out.push(r.1);
+        }
+        "sizedemand::demand" => {
+            if x.len() != 27 { return None; }
+            let r = crate::sizedemand::demand([x[0], x[1], x[2], x[3]], [x[4], x[5], x[6], x[7]], [x[8], x[9], x[10], x[11]], x[12], x[13], x[14], x[15], x[16], x[17], x[18], x[19], x[20], x[21], x[22], [x[23], x[24], x[25]], x[26]);
+            out.push(r.0 as f64);
+            out.push(r.1);
             out.push(r.2);
             out.push(r.3);
             out.push(r.4);
             out.push(r.5);
             out.push(r.6);
             out.push(r.7);
-        }
-        "sizedemand::demand" => {
-            if x.len() != 26 { return None; }
-            let r = crate::sizedemand::demand([x[0], x[1], x[2], x[3]], [x[4], x[5], x[6], x[7]], [x[8], x[9], x[10], x[11]], x[12], x[13], x[14], x[15], x[16], x[17], x[18], x[19], x[20], x[21], [x[22], x[23], x[24]], x[25]);
-            out.push(r.0 as f64);
-            out.push(r.1);
-            out.push(r.2);
-            out.push(r.3);
-            out.push(if r.4 { 1.0 } else { 0.0 });
-            out.push(r.5);
-            out.push(if r.6 { 1.0 } else { 0.0 });
-            out.push(r.7);
             out.push(r.8);
             out.push(if r.9 { 1.0 } else { 0.0 });
             out.push(r.10);
-            out.push(if r.11 { 1.0 } else { 0.0 });
+            out.push(r.11);
             out.push(r.12);
             out.push(r.13);
             out.push(r.14);
             out.push(r.15);
             out.push(r.16);
-            out.push(if r.17 { 1.0 } else { 0.0 });
-            out.push(r.18);
-            out.push(r.19);
-            out.push(r.20);
-            out.push(r.21);
-            out.push(if r.22 { 1.0 } else { 0.0 });
+            out.push(r.17);
+            out.push(if r.18 { 1.0 } else { 0.0 });
         }
         "sizedemand::sizing_knobs" => {
             if x.len() != 0 { return None; }
@@ -1288,6 +1295,21 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             if x.len() != 0 { return None; }
             let r = crate::sizemtq::mtq_axes();
             for v in r.iter() { let v = *v; for v in v.iter() { let v = *v; out.push(v); } }
+        }
+        "sizercs::rcs_detumble_count" => {
+            if x.len() != 0 { return None; }
+            let r = crate::sizercs::rcs_detumble_count();
+            out.push(r);
+        }
+        "sizercs::rcs_propellant_margin" => {
+            if x.len() != 0 { return None; }
+            let r = crate::sizercs::rcs_propellant_margin();
+            out.push(r);
+        }
+        "sizercs::rcs_detumble_time" => {
+            if x.len() != 0 { return None; }
+            let r = crate::sizercs::rcs_detumble_time();
+            out.push(r);
         }
         "sizercs::rcs_size" => {
             if x.len() != 14 { return None; }

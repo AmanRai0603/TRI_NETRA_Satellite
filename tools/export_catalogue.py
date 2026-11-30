@@ -33,6 +33,8 @@ def outputs():
     folder = {"scenario": "scenarios", "campaign": "campaigns", "trade": "trades"}
     for r in tomllib.loads((ROOT / "design" / "revisions_2_0.toml").read_text(encoding="utf-8"))["revision"]:
         for x in r.get("case", []):
+            if x["kind"] == "case":
+                continue        # a case is a CSV (adcs-case/1), flown from the design (tools/from_design.py), not a TOML to export
             f = ROOT / x["file"]
             d = tomllib.loads(f.read_text())
             yield f, ROOT / "matlab_sils" / "data" / folder[x["kind"]] / f"{d.get('id') or f.stem}.json", json.dumps(d, indent=1, sort_keys=True) + "\n"

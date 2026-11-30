@@ -271,13 +271,23 @@ pub fn evaluate(c: &Config, rec: &Record, d: &Derived) -> Vec<Value> {
         // which requirement: the case's (a requirement key) or the scenario's own limit
         let mut rk = json::s(m, "requirement", "").to_string();
         let mut rv = f64::NAN;
-        if !rk.is_empty() { rv = c.case.get(&rk); } else if let Some(l) = json::get(m, "limit").and_then(|x| x.as_f64()) { rv = l; rk = "scenario".into(); }
+        let mut unconfirmed = false;
+        if !rk.is_empty() { (rv, unconfirmed) = requirement(&c.case, &rk); } else if let Some(l) = json::get(m, "limit").and_then(|x| x.as_f64()) { rv = l; rk = "scenario".into(); }
         let sense_min = json::get(m, "sense").and_then(|x| x.as_str()).map(|s| s == "min").unwrap_or(dsense_min);
         let pass = match km::kpi_verdict(val, rv, sense_min) { -1 => Value::Null, p => json!(p) };
         let num = |x: f64| if x.is_finite() { json!(x) } else { Value::Null };
-        out.push(json!({"id": json::s(m, "id", ""), "kind": kind, "value": num(val), "unit": unit, "req": num(rv), "req_key": rk, "pass": pass}));
+        let mut row = json!({"id": json::s(m, "id", ""), "kind": kind, "value": num(val), "unit": unit, "req": num(rv), "req_key": rk, "pass": pass});
+        // the requirement is the developer's UNCONFIRMED proposal, not a stated one (S12.12, DR-design-004): the metric is reported against it, marked
+        if unconfirmed { row["unconfirmed"] = json!(true); }
+        out.push(row);
     }
     out
+}
+
+/// The requirement a metric is judged against, and whether it is only the developer's UNCONFIRMED proposal (the case's `proposal.<key>` row,
+/// S12.12, DR-design-004): (value, unconfirmed). A line neither stated nor proposed is NaN: nothing is judged against it.
+pub fn requirement(case: &crate::case::Case, key: &str) -> (f64, bool) {
+    case.flown(key).unwrap_or((f64::NAN, false))
 }
 
 /// The absolute pointing error budget of a stored fine-pointing run (SPEC rows gp_0 to gp_5, ECSS-E-ST-60-10C), as
