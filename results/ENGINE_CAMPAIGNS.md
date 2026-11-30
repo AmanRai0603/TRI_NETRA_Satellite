@@ -19,42 +19,42 @@ every dispersion of the imaging fine hold at its low and high bound, one at a ti
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_p9973 (deg) | 0.01 | 0.00502 ± 0.000217 [0.004744, 0.005484] | 100 % | 0.00502 ± 0.000193 [0.004772, 0.005484] | 100 % |
-| ake_los_p9973 (deg) | 0.005 | 0.002652 ± 0.000441 [0.002288, 0.004083] | 100 % | 0.002659 ± 0.000441 [0.002282, 0.004097] | 100 % |
-| rate_stability_p9973 (deg/s) | 0.005 | 0.00372 ± 5.97e-05 [0.00359, 0.003804] | 100 % | 0.003721 ± 5.88e-05 [0.003591, 0.003798] | 100 % |
-| wheel_momentum_peak (N m s) | — | 0.002747 ± 0.000175 [0.002609, 0.003189] | — | 0.002695 ± 9.21e-05 [0.002598, 0.003002] | — |
-| power_mean (W) | 2 | 5.065 ± 0.0011 [5.064, 5.069] | 0 % | 5.066 ± 0.000903 [5.065, 5.068] | 0 % |
-| power_margin_last_orbit (W) | 0 | -1.866 ± 0.000753 [-1.869, -1.865] | 100 % | -1.863 ± 0.000991 [-1.865, -1.862] | 0 % |
+| ape_los_p9973 (deg) | 0.01 | 0.00502 ± 0.000217 [0.004744, 0.005484] | 100 % | 0.005042 ± 0.000225 [0.004758, 0.005594] | 100 % |
+| ake_los_p9973 (deg) | 0.005 | 0.002652 ± 0.000441 [0.002288, 0.004083] | 100 % | 0.002669 ± 0.000403 [0.002286, 0.003947] | 100 % |
+| rate_stability_p9973 (deg/s) | 0.005 | 0.00372 ± 5.97e-05 [0.00359, 0.003804] | 100 % | 0.003724 ± 5.88e-05 [0.003583, 0.003789] | 100 % |
+| wheel_momentum_peak (N m s) | — | 0.002747 ± 0.000175 [0.002609, 0.003189] | — | 0.002694 ± 9.18e-05 [0.002598, 0.003] | — |
+| power_mean (W) | 2 | 5.065 ± 0.0011 [5.064, 5.069] | 0 % | 5.066 ± 0.000907 [5.065, 5.068] | 0 % |
+| power_margin_last_orbit (W) | 0 | -1.866 ± 0.000753 [-1.869, -1.865] | 100 % | -1.811 ± 0.000991 [-1.813, -1.81] | 0 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_los_p9973 | p99.73 | 15 | 0.005484 | 0.007539 | 0.00506 |
-| ape_los_max | max | 15 | 0.007539 | 0.007539 | 0.007539 |
-| ape_3ax_p9973 | p99.73 | 15 | 0.006877 | 0.008675 | 0.006156 |
-| ake_los_p9973 | p99.73 | 15 | 0.004097 | 0.005425 | 0.00294 |
+| ape_los_p9973 | p99.73 | 15 | 0.005594 | 0.007557 | 0.005069 |
+| ape_los_max | max | 15 | 0.007557 | 0.007557 | 0.007557 |
+| ape_3ax_p9973 | p99.73 | 15 | 0.006729 | 0.008787 | 0.006141 |
+| ake_los_p9973 | p99.73 | 15 | 0.003947 | 0.005029 | 0.002975 |
 
 Edge runs (requirement metrics; run 2j-1 low / 2j high bound of dispersion j, last run all adverse):
 
 | run | case | ape_los_p9973 MATLAB / engine | ake_los_p9973 MATLAB / engine | rate_stability_p9973 MATLAB / engine | power_mean MATLAB / engine | power_margin_last_orbit MATLAB / engine |
 |---|---|---|---|---|---|---|
-| 1 | inertia low | 0.00476 / 0.004835 | 0.002348 / 0.00234 | 0.003745 / 0.003744 | 5.065 / 5.065 | -1.866 / -1.863 |
-| 2 | inertia high | 0.004861 / 0.004824 | 0.002689 / 0.002714 | 0.003696 / 0.003693 | 5.065 / 5.065 | -1.866 / -1.863 |
-| 3 | residual_dipole low | 0.004946 / 0.004994 | 0.002742 / 0.0028 | 0.003697 / 0.003707 | 5.066 / 5.067 | -1.866 / -1.864 |
-| 4 | residual_dipole high | 0.005388 / 0.005308 | 0.002667 / 0.002624 | 0.003804 / 0.003779 | 5.069 / 5.068 | -1.869 / -1.865 |
-| 5 | cm_offset low | 0.004744 / 0.004824 | 0.002358 / 0.002403 | 0.003762 / 0.003763 | 5.066 / 5.066 | -1.867 / -1.863 |
-| 6 | cm_offset high | 0.00505 / 0.005022 | 0.002531 / 0.002559 | 0.003743 / 0.003747 | 5.065 / 5.065 | -1.866 / -1.862 |
-| 7 | solar_flux low | 0.0051 / 0.005134 | 0.002813 / 0.002857 | 0.003753 / 0.003758 | 5.065 / 5.065 | -1.866 / -1.862 |
-| 8 | solar_flux high | 0.005484 / 0.005484 | 0.004083 / 0.004097 | 0.003777 / 0.003779 | 5.066 / 5.066 | -1.867 / -1.863 |
-| 9 | accommodation low | 0.004853 / 0.004909 | 0.00237 / 0.002383 | 0.00359 / 0.003591 | 5.065 / 5.065 | -1.866 / -1.863 |
-| 10 | accommodation high | 0.004966 / 0.005028 | 0.00255 / 0.002559 | 0.003719 / 0.003719 | 5.065 / 5.065 | -1.866 / -1.863 |
-| 11 | reflectivity low | 0.005065 / 0.00505 | 0.002917 / 0.002847 | 0.003712 / 0.003718 | 5.066 / 5.066 | -1.866 / -1.863 |
-| 12 | reflectivity high | 0.004811 / 0.004772 | 0.002658 / 0.002656 | 0.003726 / 0.003735 | 5.065 / 5.065 | -1.867 / -1.863 |
-| 13 | initial_error_deg low | 0.004979 / 0.00496 | 0.002456 / 0.002429 | 0.003794 / 0.003798 | 5.065 / 5.065 | -1.866 / -1.862 |
-| 14 | initial_error_deg high | 0.005064 / 0.005005 | 0.002315 / 0.002342 | 0.003664 / 0.003664 | 5.064 / 5.065 | -1.865 / -1.862 |
-| 15 | all adverse | 0.005228 / 0.005156 | 0.002288 / 0.002282 | 0.003625 / 0.003622 | 5.067 / 5.067 | -1.866 / -1.865 |
+| 1 | inertia low | 0.00476 / 0.004809 | 0.002348 / 0.002622 | 0.003745 / 0.003753 | 5.065 / 5.065 | -1.866 / -1.811 |
+| 2 | inertia high | 0.004861 / 0.004842 | 0.002689 / 0.002771 | 0.003696 / 0.003687 | 5.065 / 5.065 | -1.866 / -1.811 |
+| 3 | residual_dipole low | 0.004946 / 0.005 | 0.002742 / 0.002942 | 0.003697 / 0.003709 | 5.066 / 5.067 | -1.866 / -1.812 |
+| 4 | residual_dipole high | 0.005388 / 0.005327 | 0.002667 / 0.002709 | 0.003804 / 0.003789 | 5.069 / 5.068 | -1.869 / -1.813 |
+| 5 | cm_offset low | 0.004744 / 0.004802 | 0.002358 / 0.002366 | 0.003762 / 0.003766 | 5.066 / 5.066 | -1.867 / -1.811 |
+| 6 | cm_offset high | 0.00505 / 0.005041 | 0.002531 / 0.002518 | 0.003743 / 0.003758 | 5.065 / 5.065 | -1.866 / -1.81 |
+| 7 | solar_flux low | 0.0051 / 0.005191 | 0.002813 / 0.002825 | 0.003753 / 0.003751 | 5.065 / 5.065 | -1.866 / -1.81 |
+| 8 | solar_flux high | 0.005484 / 0.005594 | 0.004083 / 0.003947 | 0.003777 / 0.003781 | 5.066 / 5.066 | -1.867 / -1.811 |
+| 9 | accommodation low | 0.004853 / 0.004917 | 0.00237 / 0.002371 | 0.00359 / 0.003583 | 5.065 / 5.065 | -1.866 / -1.811 |
+| 10 | accommodation high | 0.004966 / 0.005108 | 0.00255 / 0.002723 | 0.003719 / 0.003733 | 5.065 / 5.065 | -1.866 / -1.811 |
+| 11 | reflectivity low | 0.005065 / 0.005057 | 0.002917 / 0.002653 | 0.003712 / 0.003717 | 5.066 / 5.066 | -1.866 / -1.811 |
+| 12 | reflectivity high | 0.004811 / 0.004758 | 0.002658 / 0.002348 | 0.003726 / 0.00374 | 5.065 / 5.066 | -1.867 / -1.811 |
+| 13 | initial_error_deg low | 0.004979 / 0.004916 | 0.002456 / 0.00244 | 0.003794 / 0.003789 | 5.065 / 5.065 | -1.866 / -1.811 |
+| 14 | initial_error_deg high | 0.005064 / 0.005049 | 0.002315 / 0.002518 | 0.003664 / 0.003669 | 5.064 / 5.065 | -1.865 / -1.81 |
+| 15 | all adverse | 0.005228 / 0.005217 | 0.002288 / 0.002286 | 0.003625 / 0.003637 | 5.067 / 5.067 | -1.866 / -1.813 |
 
 ## edge_nadir_ais — nadir_hold_ais on ais_3u (edge, 17 runs)
 
@@ -62,10 +62,10 @@ every dispersion of the AIS nadir hold at its low and high bound, one at a time,
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_last_orbit (deg) | 10 | 21.47 ± 23.7 [5.719, 80.15] | 35 % | 20.95 ± 28.3 [5.68, 121.1] | 29 % |
-| ake_los_last_orbit (deg) | 5 | 1.929 ± 0.975 [0.4543, 3.836] | 100 % | 1.886 ± 0.922 [0.4564, 3.883] | 100 % |
-| power_mean (W) | 0.5 | 1.511 ± 0.00136 [1.506, 1.513] | 0 % | 1.511 ± 0.00197 [1.507, 1.517] | 0 % |
-| power_margin_last_orbit (W) | 0 | 5.056 ± 0.427 [4.109, 5.651] | 0 % | 4.961 ± 0.468 [3.561, 5.451] | 100 % |
+| ape_los_last_orbit (deg) | 10 | 21.47 ± 23.7 [5.719, 80.15] | 35 % | 18.86 ± 20.4 [4.689, 86.07] | 29 % |
+| ake_los_last_orbit (deg) | 5 | 1.929 ± 0.975 [0.4543, 3.836] | 100 % | 1.921 ± 0.99 [0.4882, 4.255] | 100 % |
+| power_mean (W) | 0.5 | 1.511 ± 0.00136 [1.506, 1.513] | 0 % | 1.511 ± 0.00166 [1.507, 1.516] | 0 % |
+| power_margin_last_orbit (W) | 0 | 5.056 ± 0.427 [4.109, 5.651] | 0 % | 5.079 ± 0.48 [3.807, 5.715] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
@@ -73,30 +73,30 @@ ensemble = the quantile across runs at each instant, worst instant; mixed = the 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
 | ape_3axis_last_orbit | max | 17 | 180 | 180 | 180 |
-| ape_los_last_orbit | max | 17 | 121.1 | 121.1 | 121.1 |
-| ake_los_last_orbit | max | 17 | 3.883 | 3.883 | 3.883 |
+| ape_los_last_orbit | max | 17 | 86.07 | 86.07 | 86.07 |
+| ake_los_last_orbit | max | 17 | 4.255 | 4.255 | 4.255 |
 
 Edge runs (requirement metrics; run 2j-1 low / 2j high bound of dispersion j, last run all adverse):
 
 | run | case | ape_los_last_orbit MATLAB / engine | ake_los_last_orbit MATLAB / engine | power_mean MATLAB / engine | power_margin_last_orbit MATLAB / engine |
 |---|---|---|---|---|---|
-| 1 | inertia low | 11.93 / 11.9 | 2.556 / 2.58 | 1.511 / 1.511 | 5.011 / 5.006 |
-| 2 | inertia high | 5.739 / 6.117 | 3.122 / 3.139 | 1.511 / 1.511 | 5.228 / 5.217 |
-| 3 | residual_dipole low | 59.57 / 27.88 | 1.69 / 2.033 | 1.506 / 1.507 | 4.394 / 4.906 |
-| 4 | residual_dipole high | 70.47 / 121.1 | 1.627 / 1.779 | 1.513 / 1.517 | 4.109 / 3.561 |
-| 5 | cm_offset low | 8.489 / 5.922 | 0.8134 / 0.8524 | 1.511 / 1.511 | 5.424 / 4.58 |
-| 6 | cm_offset high | 10.68 / 14.16 | 2.59 / 2.358 | 1.511 / 1.511 | 5.651 / 4.656 |
-| 7 | solar_flux low | 9.984 / 10.62 | 1.45 / 1.327 | 1.511 / 1.511 | 4.234 / 4.317 |
-| 8 | solar_flux high | 20.7 / 20.71 | 3.836 / 3.883 | 1.511 / 1.511 | 5.083 / 5.033 |
-| 9 | kp low | 9.854 / 9.923 | 1.788 / 1.785 | 1.511 / 1.511 | 5.052 / 5.051 |
-| 10 | kp high | 13.98 / 13.99 | 0.4543 / 0.4564 | 1.511 / 1.511 | 5.239 / 5.304 |
-| 11 | accommodation low | 5.719 / 5.68 | 0.7351 / 0.7747 | 1.511 / 1.511 | 5.471 / 5.451 |
-| 12 | accommodation high | 12.3 / 12.53 | 2.977 / 2.913 | 1.511 / 1.511 | 5.26 / 5.322 |
-| 13 | reflectivity low | 11.79 / 11.84 | 0.6963 / 0.6554 | 1.511 / 1.511 | 5.19 / 5.19 |
-| 14 | reflectivity high | 10.25 / 10.27 | 1.821 / 1.817 | 1.511 / 1.511 | 5.129 / 5.128 |
-| 15 | initial_error_deg low | 8.651 / 10.69 | 1.579 / 2.046 | 1.511 / 1.511 | 4.933 / 5.091 |
-| 16 | initial_error_deg high | 14.74 / 8.765 | 3.086 / 1.738 | 1.51 / 1.511 | 5.351 / 5.111 |
-| 17 | all adverse | 80.15 / 54.07 | 1.963 / 1.924 | 1.513 / 1.512 | 5.196 / 5.407 |
+| 1 | inertia low | 11.93 / 14.88 | 2.556 / 2.511 | 1.511 / 1.511 | 5.011 / 5.715 |
+| 2 | inertia high | 5.739 / 8.297 | 3.122 / 2.863 | 1.511 / 1.511 | 5.228 / 4.999 |
+| 3 | residual_dipole low | 59.57 / 27.85 | 1.69 / 2.091 | 1.506 / 1.507 | 4.394 / 5.001 |
+| 4 | residual_dipole high | 70.47 / 86.07 | 1.627 / 1.959 | 1.513 / 1.516 | 4.109 / 3.807 |
+| 5 | cm_offset low | 8.489 / 6.332 | 0.8134 / 0.799 | 1.511 / 1.511 | 5.424 / 4.292 |
+| 6 | cm_offset high | 10.68 / 12.73 | 2.59 / 2.36 | 1.511 / 1.511 | 5.651 / 4.96 |
+| 7 | solar_flux low | 9.984 / 12.85 | 1.45 / 1.208 | 1.511 / 1.511 | 4.234 / 4.964 |
+| 8 | solar_flux high | 20.7 / 17.3 | 3.836 / 4.255 | 1.511 / 1.511 | 5.083 / 5.478 |
+| 9 | kp low | 9.854 / 9.813 | 1.788 / 1.755 | 1.511 / 1.511 | 5.052 / 5.174 |
+| 10 | kp high | 13.98 / 13.47 | 0.4543 / 0.4882 | 1.511 / 1.511 | 5.239 / 5.041 |
+| 11 | accommodation low | 5.719 / 4.689 | 0.7351 / 0.6999 | 1.511 / 1.511 | 5.471 / 5.528 |
+| 12 | accommodation high | 12.3 / 11.53 | 2.977 / 3.142 | 1.511 / 1.511 | 5.26 / 5.168 |
+| 13 | reflectivity low | 11.79 / 11.29 | 0.6963 / 0.7017 | 1.511 / 1.511 | 5.19 / 5.575 |
+| 14 | reflectivity high | 10.25 / 10.22 | 1.821 / 1.777 | 1.511 / 1.511 | 5.129 / 5.277 |
+| 15 | initial_error_deg low | 8.651 / 13.58 | 1.579 / 2.537 | 1.511 / 1.511 | 4.933 / 4.929 |
+| 16 | initial_error_deg high | 14.74 / 8.37 | 3.086 / 1.75 | 1.51 / 1.511 | 5.351 / 4.84 |
+| 17 | all adverse | 80.15 / 51.32 | 1.963 / 1.764 | 1.513 / 1.512 | 5.196 / 5.587 |
 
 ## mc_agile_rw_rcs — agile_slew_rw_rcs on ais_img_3u (montecarlo, 1109 runs)
 
@@ -104,15 +104,15 @@ agile 90 deg pitch slew in 15 s with wheels + cold-gas RCS across dispersions an
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_on_target_p9973 (deg) | 0.01 | 0.01159 ± 0.0235 [0.005566, 0.1114] | 95 % | 0.007947 ± 0.0132 [0.004883, 0.251] | 98 % |
-| wheel_momentum_peak (N m s) | — | 0.003548 ± 5.21e-05 [0.00345, 0.003647] | — | 0.00358 ± 8.88e-05 [0.003394, 0.003955] | — |
+| ape_los_on_target_p9973 (deg) | 0.01 | 0.01159 ± 0.0235 [0.005566, 0.1114] | 95 % | 0.007897 ± 0.0121 [0.004901, 0.2223] | 98 % |
+| wheel_momentum_peak (N m s) | — | 0.003548 ± 5.21e-05 [0.00345, 0.003647] | — | 0.003579 ± 8.86e-05 [0.003393, 0.003955] | — |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_los_on_target_p9973 | p99.73 | 1109 | 0.251 | 0.1689 | 0.1067 |
+| ape_los_on_target_p9973 | p99.73 | 1109 | 0.2223 | 0.1677 | 0.1299 |
 
 ## mc_detumble_ais — detumble_ais on ais_3u (montecarlo, 24 runs)
 
@@ -120,9 +120,9 @@ B-dot detumble of the AIS 3U across inertia, dipole, CM, flux and initial-rate d
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| detumble_time (min) | 284 | 56.64 ± 12.5 [31.17, 74.86] | 100 % | 55.67 ± 13.4 [26.16, 78.34] | 100 % |
-| power_mean (W) | 0.5 | 1.527 ± 0.00791 [1.516, 1.547] | 0 % | 1.529 ± 0.00842 [1.516, 1.544] | 0 % |
-| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0 % | 1.864 ± 0.158 [1.652, 2.159] | 0 % |
+| detumble_time (min) | 284 | 56.64 ± 12.5 [31.17, 74.86] | 100 % | 56.8 ± 14.1 [26.36, 78.29] | 100 % |
+| power_mean (W) | 0.5 | 1.527 ± 0.00791 [1.516, 1.547] | 0 % | 1.529 ± 0.0085 [1.516, 1.545] | 0 % |
+| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0 % | 1.863 ± 0.156 [1.656, 2.135] | 0 % |
 
 ## mc_fine_img — fine_hold_img on ais_img_3u (montecarlo, 1109 runs)
 
@@ -130,22 +130,22 @@ Fine nadir hold of the imaging 3U (0.01 deg 3-sigma) across mass-property, magne
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_p9973 (deg) | 0.01 | 0.006315 ± 0.00593 [0.004784, 0.03413] | 96 % | 0.007038 ± 0.00787 [0.004564, 0.08266] | 92 % |
-| ake_los_p9973 (deg) | 0.005 | 0.004011 ± 0.00642 [0.002236, 0.03409] | 96 % | 0.00482 ± 0.00837 [0.002153, 0.08236] | 91 % |
-| rate_stability_p9973 (deg/s) | 0.005 | 0.003774 ± 0.000103 [0.003585, 0.004059] | 100 % | 0.003747 ± 8.68e-05 [0.003514, 0.004143] | 100 % |
-| wheel_momentum_peak (N m s) | — | 0.002856 ± 0.000266 [0.002455, 0.003359] | — | 0.002837 ± 0.000243 [0.002341, 0.003513] | — |
-| power_mean (W) | 2 | 5.066 ± 0.00529 [5.057, 5.073] | 0 % | 5.066 ± 0.00457 [5.056, 5.078] | 0 % |
-| power_margin_last_orbit (W) | 0 | -1.586 ± 0.405 [-2.39, -0.894] | 100 % | -1.482 ± 0.395 [-2.435, -0.6915] | 0 % |
+| ape_los_p9973 (deg) | 0.01 | 0.006315 ± 0.00593 [0.004784, 0.03413] | 96 % | 0.00706 ± 0.00784 [0.004566, 0.07051] | 92 % |
+| ake_los_p9973 (deg) | 0.005 | 0.004011 ± 0.00642 [0.002236, 0.03409] | 96 % | 0.004848 ± 0.00834 [0.002104, 0.07059] | 91 % |
+| rate_stability_p9973 (deg/s) | 0.005 | 0.003774 ± 0.000103 [0.003585, 0.004059] | 100 % | 0.003747 ± 8.77e-05 [0.003506, 0.004163] | 100 % |
+| wheel_momentum_peak (N m s) | — | 0.002856 ± 0.000266 [0.002455, 0.003359] | — | 0.002837 ± 0.000243 [0.00234, 0.003515] | — |
+| power_mean (W) | 2 | 5.066 ± 0.00529 [5.057, 5.073] | 0 % | 5.066 ± 0.00459 [5.056, 5.078] | 0 % |
+| power_margin_last_orbit (W) | 0 | -1.586 ± 0.405 [-2.39, -0.894] | 100 % | -1.485 ± 0.436 [-2.649, -0.5993] | 0 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_los_p9973 | p99.73 | 1109 | 0.08266 | 0.04454 | 0.01283 |
-| ape_los_max | max | 1109 | 0.08459 | 0.08459 | 0.08459 |
-| ape_3ax_p9973 | p99.73 | 1109 | 0.08278 | 0.05979 | 0.01662 |
-| ake_los_p9973 | p99.73 | 1109 | 0.08236 | 0.04349 | 0.01258 |
+| ape_los_p9973 | p99.73 | 1109 | 0.07051 | 0.04877 | 0.01236 |
+| ape_los_max | max | 1109 | 0.07241 | 0.07241 | 0.07241 |
+| ape_3ax_p9973 | p99.73 | 1109 | 0.0801 | 0.05967 | 0.01676 |
+| ake_los_p9973 | p99.73 | 1109 | 0.07059 | 0.04765 | 0.01208 |
 
 ## mc_nadir_ais — nadir_hold_ais on ais_3u (montecarlo, 24 runs)
 
@@ -153,10 +153,10 @@ Magnetic-only nadir hold of the AIS 3U (10 deg) across mass-property, magnetic, 
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_last_orbit (deg) | 10 | 101.7 ± 47 [16.59, 163.8] | 0 % | 77.61 ± 38.9 [28.05, 171.8] | 0 % |
-| ake_los_last_orbit (deg) | 5 | 1.449 ± 0.675 [0.4562, 3.076] | 100 % | 1.597 ± 0.755 [0.3849, 3.204] | 100 % |
-| power_mean (W) | 0.5 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.51 ± 0.00295 [1.506, 1.516] | 0 % |
-| power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0 % | 5.814 ± 1.67 [2.684, 8.229] | 100 % |
+| ape_los_last_orbit (deg) | 10 | 101.7 ± 47 [16.59, 163.8] | 0 % | 71.41 ± 28 [30.66, 145.8] | 0 % |
+| ake_los_last_orbit (deg) | 5 | 1.449 ± 0.675 [0.4562, 3.076] | 100 % | 1.623 ± 0.761 [0.4303, 3.172] | 100 % |
+| power_mean (W) | 0.5 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.51 ± 0.0028 [1.506, 1.516] | 0 % |
+| power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0 % | 5.361 ± 1.76 [1.89, 7.802] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
@@ -164,8 +164,8 @@ ensemble = the quantile across runs at each instant, worst instant; mixed = the 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
 | ape_3axis_last_orbit | max | 24 | 180 | 180 | 180 |
-| ape_los_last_orbit | max | 24 | 171.8 | 171.8 | 171.8 |
-| ake_los_last_orbit | max | 24 | 3.204 | 3.204 | 3.204 |
+| ape_los_last_orbit | max | 24 | 145.8 | 145.8 | 145.8 |
+| ake_los_last_orbit | max | 24 | 3.172 | 3.172 | 3.172 |
 
 ## mc_slew_cmg — slew_cmg on ais_img_3u (montecarlo, 1109 runs)
 
@@ -173,8 +173,8 @@ ensemble = the quantile across runs at each instant, worst instant; mixed = the 
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| settle_time_after_slew (s) | 20 | 6.42 ± 0.984 [5, 8.7] | 100 % | 11.97 ± 32.8 [0, 304.5] | 95 % |
-| ape_los_on_target_p9973 (deg) | 0.01 | 0.003431 ± 0.000386 [0.002746, 0.004268] | 100 % | 0.008814 ± 0.0223 [0.002483, 0.2131] | 91 % |
+| settle_time_after_slew (s) | 20 | 6.42 ± 0.984 [5, 8.7] | 100 % | 11.24 ± 29.9 [0, 302.6] | 95 % |
+| ape_los_on_target_p9973 (deg) | 0.01 | 0.003431 ± 0.000386 [0.002746, 0.004268] | 100 % | 0.008776 ± 0.023 [0.002415, 0.2165] | 92 % |
 | wheel_momentum_peak (N m s) | — | 0.004 ± 0 [0.004, 0.004] | — | 0.004 ± 0 [0.004, 0.004] | — |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
@@ -182,7 +182,7 @@ ensemble = the quantile across runs at each instant, worst instant; mixed = the 
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_los_on_target_p9973 | p99.73 | 1109 | 0.2131 | 0.1967 | 0.129 |
+| ape_los_on_target_p9973 | p99.73 | 1109 | 0.2165 | 0.1963 | 0.133 |
 
 ## mc_slew_img — slew_img on ais_img_3u (montecarlo, 1109 runs)
 
@@ -190,16 +190,16 @@ ensemble = the quantile across runs at each instant, worst instant; mixed = the 
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| settle_time_after_slew (s) | 20 | 6.88 ± 1.54 [3.9, 9.9] | 100 % | 12.16 ± 31.7 [1, 301.6] | 95 % |
-| ape_los_on_target_p9973 (deg) | 0.01 | 0.006286 ± 0.00116 [0.005216, 0.01145] | 98 % | 0.01139 ± 0.0219 [0.0044, 0.2137] | 91 % |
-| wheel_momentum_peak (N m s) | — | 0.002567 ± 0.000142 [0.002285, 0.002847] | — | 0.002586 ± 0.000134 [0.002223, 0.002894] | — |
+| settle_time_after_slew (s) | 20 | 6.88 ± 1.54 [3.9, 9.9] | 100 % | 11.77 ± 30.4 [1, 302.3] | 95 % |
+| ape_los_on_target_p9973 (deg) | 0.01 | 0.006286 ± 0.00116 [0.005216, 0.01145] | 98 % | 0.01138 ± 0.0226 [0.004371, 0.217] | 92 % |
+| wheel_momentum_peak (N m s) | — | 0.002567 ± 0.000142 [0.002285, 0.002847] | — | 0.002586 ± 0.000134 [0.002224, 0.002893] | — |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_los_on_target_p9973 | p99.73 | 1109 | 0.2137 | 0.1958 | 0.129 |
+| ape_los_on_target_p9973 | p99.73 | 1109 | 0.217 | 0.1951 | 0.1331 |
 
 
 ## Two-sample test — mc_nadir_ais (nadir_hold_ais on ais_3u)
