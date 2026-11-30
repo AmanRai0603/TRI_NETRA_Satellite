@@ -21,11 +21,11 @@ function [st, a] = jb2008_atm(alt_km, lat_deg, lon_deg, utc, has_tinf, tinf)
         avog16 = ((6.02214076e+23 * 1000) / 16);
         a.rho = rho;
         if has_tinf
-            h__171 = tinf;
+            h__175 = tinf;
         else
-            h__171 = 1000;
+            h__175 = 1000;
         end
-        a.t = h__171;
+        a.t = h__175;
         a.species = false;
         a.mmol = 16;
         a.n_o = (rho * avog16);

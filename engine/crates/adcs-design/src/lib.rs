@@ -321,14 +321,15 @@ fn dirs(v: &[[f64; 3]]) -> Value { Value::Array(v.iter().map(dir).collect()) }
 pub fn mtq(d: &Demand, k: &Knobs) -> (Value, Value) {
     let (m_dump, m_mom, m_det, m) = gm::mtq_dipoles(d.tau_dist, d.b_min, d.h_secular, d.b_mean, d.period_s, d.h_detumble, d.req["detumble"]);
     let coil = |m: f64, tag: &str, name: &str| {
-        let (dipole_max, per_amp, current_max, resistance, time_constant, mass, power, volume) = gm::mtq_coil(m);
+        let (dipole_max, per_amp, current_max, resistance, time_constant, mass, power, volume) = gm::mtq_coil(m, gm::mtq_coil_side(d.box_m));
         let (sd, sm, ss, md, mm, ms) = gm::mtq_dispersion();
         let mut p = part(&d.case, tag, "coil_tile", name, "in-house");
         p["nominal"] = json!({"dipole_max_Am2": dipole_max, "dipole_per_amp_Am2_per_A": per_amp, "current_max_A": current_max, "resistance_ohm": resistance,
             "time_constant_s": time_constant, "mass_kg": mass, "power_at_max_W": power, "volume_L": volume});
         p["dispersion"] = json!({"dipole_scale": spread(sd, json!(sm), json!(ss)), "axis_misalignment_rad": spread(md, json!(mm), json!(ms))});
         p["sizing"] = json!({"m_dump_Am2": m_dump, "m_momentum_Am2": m_mom, "m_detumble_Am2": m_det, "scale": k.s(if tag == "MTQ" { "mtq" } else { "mtqp" }),
-            "law": "max(dumping, momentum, detumble) dipole; mass and power linear in the dipole (SYN-CT-1 anchor)"});
+            "law": "max(dumping, momentum, detumble) dipole; power and volume linear in the dipole (SYN-CT-1 anchor); mass the copper bound of an air-core coil of side 0.9 of the box's shortest (S12.13)",
+            "coil_side_m": gm::mtq_coil_side(d.box_m)});
         p
     };
     (coil(m*k.s("mtq"), "MTQ", "Sized magnetorquer coil (our product)"),
@@ -495,10 +496,23 @@ fn slot_of(s: &str) -> i64 {
     }
 }
 
-/// The ADCS's mass / power / volume per fill (design/sizebudget.pc).
+/// A part's maturity from its `made` word (design/sizebudget.pc's Maturity): the product makes it (a new design) or buys it
+/// (existing, off the shelf). A part that states neither is refused by name: the growth allowance is not guessed.
+fn maturity_of(part: &Value) -> Result<(i64, &'static str), Error> {
+    match part.get("made").and_then(|x| x.as_str()) {
+        Some("in-house") => Ok((gb::MATURITY_NEW_DESIGN, "new_design")),
+        Some("bought") => Ok((gb::MATURITY_EXISTING, "existing")),
+        o => Err(Error::refused(format!("part {} states no maturity (made: in-house or bought; it states {:?}): the mass growth allowance is by maturity (AIAA S-120A) and is not guessed",
+            json::s(part, "part_number", "?"), o))),
+    }
+}
+
+/// The ADCS's mass / power / volume per fill (design/sizebudget.pc): the parts' current best estimate, their growth by maturity
+/// (AIAA S-120A; a propellant is not grown), and the electronics, harness and brackets line, stated only when every part's
+/// datasheet states `electronics_harness_mass_kg` and otherwise "not stated" (null), never a number of ours.
 fn budget(fill: &[Value], lookup: &dyn Fn(&str) -> Result<Value, Error>) -> Result<Value, Error> {
     let mut items = vec![];
-    let (mut ms, mut ps, mut pks, mut vs) = (vec![], vec![], vec![], vec![]);
+    let (mut ms, mut gs_, mut es, mut ps, mut pks, mut vs) = (vec![], vec![], vec![], vec![], vec![], vec![]);
     for f in fill {
         let slot = json::s(f, "slot", "");
         let count = |key: &str| f.get(key).and_then(|x| x.as_array()).map(|a| a.len() as i64).unwrap_or(-1);
@@ -506,11 +520,21 @@ fn budget(fill: &[Value], lookup: &dyn Fn(&str) -> Result<Value, Error>) -> Resu
         let nm = pt.get("nominal").cloned().unwrap_or(Value::Null);
         let (n, m, p, pk, v) = gb::budget_line(slot_of(slot), count("axes_body"), count("spin_axes_body"), count("boresights_body"), count("normals_body"),
             num(&nm, "mass_kg"), num(&nm, "power_steady_W"), num(&nm, "power_W"), num(&nm, "power_at_max_W"), num(&nm, "power_peak_W"), num(&nm, "volume_L"));
-        items.push(json!({"slot": slot, "part": f["part"], "n": n, "mass_kg": m, "power_W": p, "power_peak_W": pk, "volume_L": v}));
-        ms.push(m); ps.push(p); pks.push(pk); vs.push(v);
+        let (mat, mat_word) = maturity_of(&pt)?;
+        let prop = n * num(&nm, "propellant_kg");
+        let g = gb::budget_growth(m, prop, mat);
+        let e = gb::budget_electronics(n, num(&nm, "electronics_harness_mass_kg"));
+        items.push(json!({"slot": slot, "part": f["part"], "n": n, "mass_kg": m, "growth_kg": g, "maturity": mat_word, "power_W": p, "power_peak_W": pk, "volume_L": v}));
+        ms.push(m); gs_.push(g); es.push(e); ps.push(p); pks.push(pk); vs.push(v);
     }
-    let (m, p, peak, vol) = gb::budget_total(&mut ms, &mut ps, &mut pks, &mut vs, fill.len() as i64);
-    Ok(json!({"mass_kg": m, "power_W": p, "power_peak_W": peak, "volume_L": vol, "items": items}))
+    let (cbe, p, peak, vol) = gb::budget_total(&mut ms, &mut ps, &mut pks, &mut vs, fill.len() as i64);
+    let (growth, elec) = gb::budget_growth_total(&mut gs_, &mut es, fill.len() as i64);
+    let m = gb::budget_mass(cbe, growth, elec);
+    let (elec_v, elec_why) = if elec.is_nan() {
+        (Value::Null, json!("not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close"))
+    } else { (json!(elec), json!("stated by every part's datasheet")) };
+    Ok(json!({"mass_kg": m, "mass_cbe_kg": cbe, "growth_kg": growth, "electronics_harness_kg": elec_v, "electronics_harness": elec_why,
+        "power_W": p, "power_peak_W": peak, "volume_L": vol, "items": items}))
 }
 
 /// asils.sizing.size_all: every part, one product per family, budgets. Writes
@@ -598,7 +622,8 @@ pub fn size_all(root: &Path, case_file: &Path, k: &Knobs, out: &Path) -> Result<
         adcs_sim::fsio::write(&out.join("products").join(format!("SZ-{case}-{id}.json")), serde_json::to_string(&pr).map_err(|e| Error::run(e.to_string()))?)?;
         let b = budget(pr["fill"].as_array().unwrap(), &lookup)?;
         families.insert(id.to_string(), json!({"product": format!("SZ-{case}-{id}"), "role": fa["role"], "label": label,
-            "mass_kg": b["mass_kg"], "power_W": b["power_W"], "power_peak_W": b["power_peak_W"], "volume_L": b["volume_L"], "items": b["items"]}));
+            "mass_kg": b["mass_kg"], "mass_cbe_kg": b["mass_cbe_kg"], "growth_kg": b["growth_kg"], "electronics_harness_kg": b["electronics_harness_kg"],
+            "electronics_harness": b["electronics_harness"], "power_W": b["power_W"], "power_peak_W": b["power_peak_W"], "volume_L": b["volume_L"], "items": b["items"]}));
     }
     let z = json!({"schema": "adcs-sizing/1", "case": case, "class": if d.fine { "fine" } else { "coarse" }, "star_tracker": st_fit,
         "demand": d.json(), "knobs": k.json(), "families": families,

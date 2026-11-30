@@ -10,9 +10,9 @@ function [z, e1, e2] = earth_light_frame(r)
     e2 = zeros(3, 1);
     z = asils.models.facets.unit_or_zero((r * 1));
     t = [1; 0; 0];
-    h__462 = z(1);
-    if h__462 < 0, h__462 = -h__462; elseif h__462 == 0, h__462 = 0; end
-    if (h__462 > 0.9)
+    h__466 = z(1);
+    if h__466 < 0, h__466 = -h__466; elseif h__466 == 0, h__466 = 0; end
+    if (h__466 > 0.9)
         t = [0; 1; 0];
     end
     e1 = asils.models.facets.unit_or_zero([z(2)*t(3) - z(3)*t(2); z(3)*t(1) - z(1)*t(3); z(1)*t(2) - z(2)*t(1)]);

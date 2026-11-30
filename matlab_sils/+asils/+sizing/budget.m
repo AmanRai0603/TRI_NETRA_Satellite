@@ -1,10 +1,13 @@
 function b = budget(fill, lookup)
 %ASILS.SIZING.BUDGET  The ADCS's mass / power / volume per fill (design/sizebudget.pc: sizebudget's budget_line and
-%   budget_total; the engine's adcs-design budget). fill: a cell of the product's fill entries; lookup: a part number ->
-%   its part record.
+%   budget_total, S12.13's budget_growth, budget_electronics, budget_growth_total and budget_mass; the engine's adcs-design
+%   budget). The parts' current best estimate, their growth by maturity (AIAA S-120A; a part's `made`: in-house a new design,
+%   bought existing; a propellant is not grown), and the electronics, harness and brackets only where every part's datasheet
+%   states electronics_harness_mass_kg, otherwise not stated (empty), never a number of ours. fill: a cell of the product's
+%   fill entries; lookup: a part number -> its part record.
 %   Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
     n = numel(fill);
-    items = cell(1, n); ms = zeros(n, 1); ps = ms; pks = ms; vs = ms;
+    items = cell(1, n); ms = zeros(n, 1); ps = ms; pks = ms; vs = ms; gs = ms; es = ms;
     for i = 1:n
         f = fill{i};
         pt = lookup(f.part);
@@ -12,11 +15,36 @@ function b = budget(fill, lookup)
         [nn, m, p, pk, v] = asils.models.sizebudget.budget_line(slot_of_(f.slot), count_(f, 'axes_body'), count_(f, 'spin_axes_body'), ...
             count_(f, 'boresights_body'), count_(f, 'normals_body'), num_(nm, 'mass_kg'), num_(nm, 'power_steady_W'), ...
             num_(nm, 'power_W'), num_(nm, 'power_at_max_W'), num_(nm, 'power_peak_W'), num_(nm, 'volume_L'));
-        items{i} = struct('slot', f.slot, 'part', f.part, 'n', nn, 'mass_kg', m, 'power_W', p, 'power_peak_W', pk, 'volume_L', v);
-        ms(i) = m; ps(i) = p; pks(i) = pk; vs(i) = v;
+        [mat, matword] = maturity_(pt);
+        g = asils.models.sizebudget.budget_growth(m, nn*num_(nm, 'propellant_kg'), mat);
+        e = asils.models.sizebudget.budget_electronics(nn, num_(nm, 'electronics_harness_mass_kg'));
+        items{i} = struct('slot', f.slot, 'part', f.part, 'n', nn, 'mass_kg', m, 'growth_kg', g, 'maturity', matword, 'power_W', p, ...
+            'power_peak_W', pk, 'volume_L', v);
+        ms(i) = m; gs(i) = g; es(i) = e; ps(i) = p; pks(i) = pk; vs(i) = v;
     end
-    [m, p, pk, v] = asils.models.sizebudget.budget_total(ms, ps, pks, vs, n);
-    b = struct('mass_kg', m, 'power_W', p, 'power_peak_W', pk, 'volume_L', v, 'items', {items});
+    [cbe, p, pk, v] = asils.models.sizebudget.budget_total(ms, ps, pks, vs, n);
+    [growth, elec] = asils.models.sizebudget.budget_growth_total(gs, es, n);
+    m = asils.models.sizebudget.budget_mass(cbe, growth, elec);
+    if isnan(elec)
+        ev = [];
+        why = ['not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), ' ...
+               'so mass_kg is the parts and their growth only and does not close'];
+    else
+        ev = elec; why = 'stated by every part''s datasheet';
+    end
+    b = struct('mass_kg', m, 'mass_cbe_kg', cbe, 'growth_kg', growth, 'electronics_harness_kg', ev, 'electronics_harness', why, ...
+        'power_W', p, 'power_peak_W', pk, 'volume_L', v, 'items', {items});
+end
+
+function [mat, word] = maturity_(pt)
+% a part's maturity from its `made` word (sizebudget's Maturity): in-house a new design, bought existing; neither is refused
+    made = asils.util.getf(pt, 'made', '');
+    if strcmp(made, 'in-house'), mat = 0; word = 'new_design';
+    elseif strcmp(made, 'bought'), mat = 1; word = 'existing';
+    else
+        error('asils:sizing:refused', 'part %s states no maturity (made: in-house or bought): the mass growth allowance is by maturity (AIAA S-120A) and is not guessed', ...
+            asils.util.getf(pt, 'part_number', '?'));
+    end
 end
 
 function s = slot_of_(w)

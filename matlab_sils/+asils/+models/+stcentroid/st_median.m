@@ -15,10 +15,10 @@ function [med, s] = st_median(s, m)
     else
         b = Inf;
         for l = ((k + 1)):((m) - 1)
-            h__749 = b;
-            h__750 = s((l) + 1);
-            if h__750 < h__749, h__749 = h__750; end
-            b = h__749;
+            h__753 = b;
+            h__754 = s((l) + 1);
+            if h__754 < h__753, h__753 = h__754; end
+            b = h__753;
         end
         med = ((a + b) / 2);
     end

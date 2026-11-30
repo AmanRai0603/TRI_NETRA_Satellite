@@ -15,9 +15,9 @@ function [r, v] = pop_coe2rv(a, e, inc, raan, argp, nu, mu)
     p = (a * (1 - (e * e)));
     rmag = (p / (1 + (e * cos(nu))));
     r_pf = [(rmag * cos(nu)); (rmag * sin(nu)); 0];
-    h__279 = (mu / p);
-    if h__279 < 0, h__279 = NaN; else, h__279 = sqrt(h__279); end
-    k = h__279;
+    h__283 = (mu / p);
+    if h__283 < 0, h__283 = NaN; else, h__283 = sqrt(h__283); end
+    k = h__283;
     v_pf = [(k * (-(sin(nu)))); (k * (e + cos(nu))); 0];
     co = cos(raan);
     so = sin(raan);

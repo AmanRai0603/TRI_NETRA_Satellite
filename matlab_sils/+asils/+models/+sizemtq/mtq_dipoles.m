@@ -1,8 +1,8 @@
 function [m_dump, m_mom, m_det, m] = mtq_dipoles(tau_dist, b_min, h_secular, b_mean, period, h_detumble, req_detumble)
 %MTQ_DIPOLES  The dipoles the coil must give: dumping the worst torque tau_dist at half the least field b_min, the orbit's secular
 %   momentum h_secular over an orbit of period [s] at 0.3 of the mean field b_mean, the detumble's momentum h_detumble in
-%   half the detumble time (req.detumble [min], or three orbits when blank: nan) at 0.3 of the mean field; the coil's
-%   the largest, at least 0.05.
+%   half the detumble time (req.detumble [min], stated: the sizing refuses a blank, S12.12) at 0.3 of the mean field; the
+%   coil's the largest, at least 0.05.
 %   tau_dist: real[1] (passed a plain number)
 %   b_min: real[1] (passed a plain number)
 %   h_secular: real[1] (passed a plain number)
@@ -19,12 +19,7 @@ function [m_dump, m_mom, m_det, m] = mtq_dipoles(tau_dist, b_min, h_secular, b_m
     m_mom = 0;
     m_det = 0;
     m = 0;
-    if isnan(req_detumble)
-        h__136 = ((3 * period) / 60);
-    else
-        h__136 = req_detumble;
-    end
-    td = h__136;
+    td = req_detumble;
     m_dump = ((2 * tau_dist) / (0.5 * b_min));
     m_mom = ((2 * h_secular) / ((0.3 * b_mean) * period));
     m_det = (h_detumble / ((((0.3 * b_mean) * 0.5) * td) * 60));

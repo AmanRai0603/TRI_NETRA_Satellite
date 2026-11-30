@@ -22,40 +22,40 @@ function [gmlat, gmlong, ok] = geogm(xlat, xlong_in)
     rlat = (xlat * rfac);
     rlong = (xlong * rfac);
     slm = ((spl * sin(rlat)) + ((cpl * cos(rlat)) * cos((plongr - rlong))));
-    h__205 = (slm)^(2);
-    if ~isreal(h__205), h__205 = NaN; end
-    h__206 = (1 - h__205);
-    if h__206 < 0, h__206 = NaN; else, h__206 = sqrt(h__206); end
-    clm = h__206;
+    h__209 = (slm)^(2);
+    if ~isreal(h__209), h__209 = NaN; end
+    h__210 = (1 - h__209);
+    if h__210 < 0, h__210 = NaN; else, h__210 = sqrt(h__210); end
+    clm = h__210;
     phim1 = ((cos(rlat) * sin((rlong - plongr))) / clm);
     phim2 = (((spl * slm) - sin(rlat)) / (cpl * clm));
-    h__207 = asin(slm);
-    if ~isreal(h__207), h__207 = NaN; end
-    gmlat = (h__207 / rfac);
+    h__211 = asin(slm);
+    if ~isreal(h__211), h__211 = NaN; end
+    gmlat = (h__211 / rfac);
     gmlong = 0;
     ok = true;
     if ((phim1 >= 0) && (phim2 >= 0))
-        h__208 = asin(phim1);
-        if ~isreal(h__208), h__208 = NaN; end
-        gmlong = (h__208 / rfac);
+        h__212 = asin(phim1);
+        if ~isreal(h__212), h__212 = NaN; end
+        gmlong = (h__212 / rfac);
     elseif ((phim1 >= 0) && (phim2 < 0))
-        h__209 = asin(phim1);
-        if ~isreal(h__209), h__209 = NaN; end
-        h__210 = h__209;
-        if h__210 < 0, h__210 = -h__210; elseif h__210 == 0, h__210 = 0; end
-        gmlong = ((pi - h__210) / rfac);
-    elseif ((phim1 < 0) && (phim2 < 0))
-        h__211 = asin(phim1);
-        if ~isreal(h__211), h__211 = NaN; end
-        h__212 = h__211;
-        if h__212 < 0, h__212 = -h__212; elseif h__212 == 0, h__212 = 0; end
-        gmlong = ((pi + h__212) / rfac);
-    elseif ((phim1 < 0) && (phim2 >= 0))
         h__213 = asin(phim1);
         if ~isreal(h__213), h__213 = NaN; end
         h__214 = h__213;
         if h__214 < 0, h__214 = -h__214; elseif h__214 == 0, h__214 = 0; end
-        gmlong = (((2 * pi) - h__214) / rfac);
+        gmlong = ((pi - h__214) / rfac);
+    elseif ((phim1 < 0) && (phim2 < 0))
+        h__215 = asin(phim1);
+        if ~isreal(h__215), h__215 = NaN; end
+        h__216 = h__215;
+        if h__216 < 0, h__216 = -h__216; elseif h__216 == 0, h__216 = 0; end
+        gmlong = ((pi + h__216) / rfac);
+    elseif ((phim1 < 0) && (phim2 >= 0))
+        h__217 = asin(phim1);
+        if ~isreal(h__217), h__217 = NaN; end
+        h__218 = h__217;
+        if h__218 < 0, h__218 = -h__218; elseif h__218 == 0, h__218 = 0; end
+        gmlong = (((2 * pi) - h__218) / rfac);
     else
         ok = false;
     end

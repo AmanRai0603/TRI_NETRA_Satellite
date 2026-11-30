@@ -10,9 +10,9 @@ function [r] = kpi_cp_upper(n, k, g)
     r = 0;
     r = 1;
     if ((n > 0) && (k <= 0))
-        h__687 = log((1 - g));
-        if ~isreal(h__687), h__687 = NaN; end
-        r = (1 - exp((h__687 / n)));
+        h__691 = log((1 - g));
+        if ~isreal(h__691), h__691 = NaN; end
+        r = (1 - exp((h__691 / n)));
     elseif (k < n)
         lo = 0;
         hi = 1;

@@ -99,11 +99,11 @@ pub fn survey_sweep(i: i64) -> (f64, f64, f64, f64, f64) {
     if ((i % 2) == 1) {
         level = crate::gen::activity::ACTIVITYLEVEL_HIGH;
     }
-    let __t46 = crate::gen::activity::activity_level(level);
-    f107 = __t46.0;
-    f107a = __t46.1;
-    ap = __t46.2;
-    kp = __t46.3;
+    let __t47 = crate::gen::activity::activity_level(level);
+    f107 = __t47.0;
+    f107a = __t47.1;
+    ap = __t47.2;
+    kp = __t47.3;
     (epoch_days, f107, f107a, kp, ap)
 }
 
@@ -217,19 +217,19 @@ pub fn survey_orbit(tau: &mut [f64], q: &mut [f64], n: i64, dt: f64, t_orb: f64)
     let mut f: f64 = 0.0;
     let mut pk: f64 = 0.0;
     {
-        let __end47: i64 = 4;
+        let __end48: i64 = 4;
         let mut a: i64 = 0;
-        while a < __end47 {
+        while a < __end48 {
             h = [0.0; 3];
             {
-                let __end48: i64 = n;
+                let __end49: i64 = n;
                 let mut k: i64 = 0;
-                while k < __end48 {
+                while k < __end49 {
                     ti = crate::gen::sizedemand::survey_inertial((*q)[(((16 * k) + (4 * a))) as usize], (*q)[((((16 * k) + (4 * a)) + 1)) as usize], (*q)[((((16 * k) + (4 * a)) + 2)) as usize], (*q)[((((16 * k) + (4 * a)) + 3)) as usize], [(*tau)[(((12 * k) + (3 * a))) as usize], (*tau)[((((12 * k) + (3 * a)) + 1)) as usize], (*tau)[((((12 * k) + (3 * a)) + 2)) as usize]]);
                     {
-                        let __end49: i64 = 3;
+                        let __end50: i64 = 3;
                         let mut i: i64 = 0;
-                        while i < __end49 {
+                        while i < __end50 {
                             h[(i) as usize] = (h[(i) as usize] + (ti[(i) as usize] * dt));
                             i += 1;
                         }
@@ -240,9 +240,9 @@ pub fn survey_orbit(tau: &mut [f64], q: &mut [f64], n: i64, dt: f64, t_orb: f64)
             hend = h;
             pk = 0.0;
             {
-                let __end50: i64 = n;
+                let __end51: i64 = n;
                 let mut k: i64 = 0;
-                while k < __end50 {
+                while k < __end51 {
                     x = [(*tau)[(((12 * k) + (3 * a))) as usize], (*tau)[((((12 * k) + (3 * a)) + 1)) as usize], (*tau)[((((12 * k) + (3 * a)) + 2)) as usize]];
                     pk = rt::fmax(pk, rt::norm(x));
                     k += 1;
@@ -250,14 +250,14 @@ pub fn survey_orbit(tau: &mut [f64], q: &mut [f64], n: i64, dt: f64, t_orb: f64)
             }
             tau_peak[(a) as usize] = pk;
             {
-                let __end51: i64 = 3;
+                let __end52: i64 = 3;
                 let mut i: i64 = 0;
-                while i < __end51 {
+                while i < __end52 {
                     pk = 0.0;
                     {
-                        let __end52: i64 = n;
+                        let __end53: i64 = n;
                         let mut k: i64 = 0;
-                        while k < __end52 {
+                        while k < __end53 {
                             pk = rt::fmax(pk, rt::fabs((*tau)[((((12 * k) + (3 * a)) + i)) as usize]));
                             k += 1;
                         }
@@ -269,14 +269,14 @@ pub fn survey_orbit(tau: &mut [f64], q: &mut [f64], n: i64, dt: f64, t_orb: f64)
             h = [0.0; 3];
             pk = 0.0;
             {
-                let __end53: i64 = n;
+                let __end54: i64 = n;
                 let mut k: i64 = 0;
-                while k < __end53 {
+                while k < __end54 {
                     ti = crate::gen::sizedemand::survey_inertial((*q)[(((16 * k) + (4 * a))) as usize], (*q)[((((16 * k) + (4 * a)) + 1)) as usize], (*q)[((((16 * k) + (4 * a)) + 2)) as usize], (*q)[((((16 * k) + (4 * a)) + 3)) as usize], [(*tau)[(((12 * k) + (3 * a))) as usize], (*tau)[((((12 * k) + (3 * a)) + 1)) as usize], (*tau)[((((12 * k) + (3 * a)) + 2)) as usize]]);
                     {
-                        let __end54: i64 = 3;
+                        let __end55: i64 = 3;
                         let mut i: i64 = 0;
-                        while i < __end54 {
+                        while i < __end55 {
                             h[(i) as usize] = (h[(i) as usize] + (ti[(i) as usize] * dt));
                             i += 1;
                         }
@@ -309,9 +309,9 @@ pub fn survey_field(bm: &mut [f64], n: i64) -> (f64, f64) {
     b_min = 1.7976931348623157e+308;
     let mut s: f64 = (-(0.0));
     {
-        let __end55: i64 = n;
+        let __end56: i64 = n;
         let mut k: i64 = 0;
-        while k < __end55 {
+        while k < __end56 {
             b_min = rt::fmin(b_min, (*bm)[(k) as usize]);
             s = (s + (*bm)[(k) as usize]);
             k += 1;
@@ -355,16 +355,16 @@ pub fn survey_worst(tau_peak_w: [f64; 4], tau_peak_s: [f64; 4], tap_w: [[f64; 4]
     h_cyclic = hc_w;
     h_secular_orbit = hs_w;
     {
-        let __end56: i64 = 4;
+        let __end57: i64 = 4;
         let mut a: i64 = 0;
-        while a < __end56 {
+        while a < __end57 {
             tau_peak[(a) as usize] = crate::gen::sizedemand::size_max(tau_peak_w[(a) as usize], tau_peak_s[(a) as usize]);
             h_cyclic[(a) as usize] = crate::gen::sizedemand::size_max(hc_w[(a) as usize], hc_s[(a) as usize]);
             h_secular_orbit[(a) as usize] = crate::gen::sizedemand::size_max(hs_w[(a) as usize], hs_s[(a) as usize]);
             {
-                let __end57: i64 = 3;
+                let __end58: i64 = 3;
                 let mut i: i64 = 0;
-                while i < __end57 {
+                while i < __end58 {
                     tau_axis_peak[(i) as usize][(a) as usize] = crate::gen::sizedemand::size_max(tap_w[(i) as usize][(a) as usize], tap_s[(i) as usize][(a) as usize]);
                     i += 1;
                 }
@@ -487,9 +487,9 @@ pub fn demand_blanks(dump_h: f64, ake: f64, detumble_min: f64, slew_s: f64, wmax
     }
     n = 0;
     {
-        let __end58: i64 = 10;
+        let __end59: i64 = 10;
         let mut i: i64 = 0;
-        while i < __end58 {
+        while i < __end59 {
             if (blank[(i) as usize] > 0.5) {
                 n = (n + 1);
             }
@@ -595,9 +595,9 @@ pub fn demand(tau_peak: [f64; 4], h_cyclic: [f64; 4], h_secular_orbit: [f64; 4],
     let (mut dkh, mut dake) = crate::gen::sizedemand::demand_defaults();
     worst = 0;
     {
-        let __end59: i64 = 4;
+        let __end60: i64 = 4;
         let mut a: i64 = 0;
-        while a < __end59 {
+        while a < __end60 {
             if (tau_peak[(a) as usize] > tau_peak[(worst) as usize]) {
                 worst = a;
             }
@@ -609,9 +609,9 @@ pub fn demand(tau_peak: [f64; 4], h_cyclic: [f64; 4], h_secular_orbit: [f64; 4],
     h_dist = (-(1.7976931348623157e+308));
     h_secular = (-(1.7976931348623157e+308));
     {
-        let __end60: i64 = 4;
+        let __end61: i64 = 4;
         let mut a: i64 = 0;
-        while a < __end60 {
+        while a < __end61 {
             h_dist = rt::fmax(h_dist, (h_cyclic[(a) as usize] + (held * h_secular_orbit[(a) as usize])));
             h_secular = rt::fmax(h_secular, h_secular_orbit[(a) as usize]);
             a += 1;
@@ -620,9 +620,9 @@ pub fn demand(tau_peak: [f64; 4], h_cyclic: [f64; 4], h_secular_orbit: [f64; 4],
     w0 = w0_hi;
     let mut jmax: f64 = (-(1.7976931348623157e+308));
     {
-        let __end61: i64 = 3;
+        let __end62: i64 = 3;
         let mut i: i64 = 0;
-        while i < __end61 {
+        while i < __end62 {
             jmax = rt::fmax(jmax, j[(i) as usize]);
             i += 1;
         }

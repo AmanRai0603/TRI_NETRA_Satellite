@@ -1013,6 +1013,48 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             out.push(io2.len() as f64); for v in io2.iter() { let v = *v; out.push(v); }
             out.push(io3.len() as f64); for v in io3.iter() { let v = *v; out.push(v); }
         }
+        "sizebudget::budget_growth_allowance" => {
+            if x.len() != 1 { return None; }
+            let r = crate::sizebudget::budget_growth_allowance(x[0] as i64);
+            out.push(r);
+        }
+        "sizebudget::budget_growth" => {
+            if x.len() != 3 { return None; }
+            let r = crate::sizebudget::budget_growth(x[0], x[1], x[2] as i64);
+            out.push(r);
+        }
+        "sizebudget::budget_electronics" => {
+            if x.len() != 2 { return None; }
+            let r = crate::sizebudget::budget_electronics(x[0], x[1]);
+            out.push(r);
+        }
+        "sizebudget::budget_growth_total" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let n1 = x[at] as usize;
+            if x.len() < at + 1 + n1 { return None; }
+            let mut io1 = x[at + 1..at + 1 + n1].to_vec();
+            at += 1 + n1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() != at { return None; }
+            let r = crate::sizebudget::budget_growth_total(&mut io0, &mut io1, a2);
+            out.push(r.0);
+            out.push(r.1);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io1.len() as f64); for v in io1.iter() { let v = *v; out.push(v); }
+        }
+        "sizebudget::budget_mass" => {
+            if x.len() != 3 { return None; }
+            let r = crate::sizebudget::budget_mass(x[0], x[1], x[2]);
+            out.push(r);
+        }
         "sizedemand::size_max" => {
             if x.len() != 2 { return None; }
             let r = crate::sizedemand::size_max(x[0], x[1]);
@@ -1269,9 +1311,29 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::sizemtq::mtq_pointing_dipole(x[0], x[1]);
             out.push(r);
         }
+        "sizemtq::mtq_copper_density" => {
+            if x.len() != 0 { return None; }
+            let r = crate::sizemtq::mtq_copper_density();
+            out.push(r);
+        }
+        "sizemtq::mtq_copper_resistivity" => {
+            if x.len() != 0 { return None; }
+            let r = crate::sizemtq::mtq_copper_resistivity();
+            out.push(r);
+        }
+        "sizemtq::mtq_coil_side" => {
+            if x.len() != 3 { return None; }
+            let r = crate::sizemtq::mtq_coil_side([x[0], x[1], x[2]]);
+            out.push(r);
+        }
+        "sizemtq::mtq_copper_mass" => {
+            if x.len() != 3 { return None; }
+            let r = crate::sizemtq::mtq_copper_mass(x[0], x[1], x[2]);
+            out.push(r);
+        }
         "sizemtq::mtq_coil" => {
-            if x.len() != 1 { return None; }
-            let r = crate::sizemtq::mtq_coil(x[0]);
+            if x.len() != 2 { return None; }
+            let r = crate::sizemtq::mtq_coil(x[0], x[1]);
             out.push(r.0);
             out.push(r.1);
             out.push(r.2);

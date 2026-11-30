@@ -14,6 +14,10 @@ from pipeline_base import BIN, LAMBDA_MAX, MS, P, PIPE, ROOT, SCALE_MAX, SLOT, U
 from pipeline_design import EVENT_BUFS, PARTS, events, node_key
 
 
+MASS_LIMITS = ("mass", "malloc")
+NO_ELECTRONICS = "budget: mass_kg not closed: electronics, harness and brackets not stated"
+
+
 def node_select(case, res, sizing, modes, families, faults=None):
     """Score every family on the modes and the budget, count the fault campaign when there is one
     (node faults; select.fault_policy), and pick by the registry's rule (select_pick)."""
@@ -38,8 +42,12 @@ def node_select(case, res, sizing, modes, families, faults=None):
             if lim is not None and bud[name] > lim:
                 over.append(bud[name] / lim - 1 if lim > 0 else 10.0)
                 gaps.append(f"budget: {name} {bud[name]:.3g} > {lim:g}" + (f" (resources.{key})" if key.endswith("alloc") else ""))
+        # S12.13 (Y3): the mass budget closes only with the electronics, harness and brackets stated by a datasheet; a sizing that
+        # says "not stated" (null) cannot be called inside a stated mass limit (a stored sizing from before S12.13 has no such key)
+        if "electronics_harness_kg" in bud and bud["electronics_harness_kg"] is None and any(req.get(k) is not None for k in MASS_LIMITS):
+            gaps.append(NO_ELECTRONICS)
         out[fa["id"]] = {"role": fa["role"], "simplicity": fa.get("simplicity", 9), "label": fa["label"], "feasible": not gaps, "gaps": gaps,
-                         "modes": per_mode, "budget": {k: bud[k] for k in ("mass_kg", "power_W", "volume_L")}, "product": bud["product"],
+                         "modes": per_mode, "budget": {k: bud[k] for k in ("mass_kg", "power_W", "volume_L") + (("electronics_harness_kg",) if "electronics_harness_kg" in bud else ())}, "product": bud["product"],
                          "budget_over": over}
     return select_pick(case, out, faults)
 

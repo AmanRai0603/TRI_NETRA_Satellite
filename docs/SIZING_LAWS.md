@@ -46,8 +46,19 @@ The dipole is the largest of three needs, never under 0.05 A m²:
 | detumble in half the allowed time | m = h_detumble / (0.3·B_mean·0.5·t_det) | t_det = `req.detumble`; blank: **refused** (the three orbits are gone) |
 | coils-only pointing coil (`MTQP`) | max(m, 2·m_dump) | |
 
-Mass, power and volume scale linearly with the dipole from the SYN-CT-1 anchor (0.45 A m²:
-0.03 kg, 0.3 W, 0.012 L); 4.5 A m² per A, 30 Ω, 5 ms time constant.
+Power and volume scale linearly with the dipole from the SYN-CT-1 anchor (0.45 A m²: 0.3 W,
+0.012 L); 4.5 A m² per A, 30 Ω, 5 ms time constant. The anchor is invented, not a datasheet's.
+
+**Mass (S12.13, Y3)** is the copper's, the least an air-core coil of its side, dipole and power can weigh:
+
+    M = ρ_cu ρ_e (4a)² (m/A)² / P        (A = a², the coil's area; derived in sizemtq.pc's mtq_copper_mass)
+
+N turns of wire round the square have length L = N·4a and carry I with N·I·A = m, so L·I = 4a·m/A;
+the wire's section S gives R = ρ_e L/S and P = I²R, and M = ρ_cu S L = ρ_cu ρ_e (L I)²/P. It is copper
+only (no former, insulation, core or terminals), so it is a floor. ρ_cu = 8960 kg/m³ and ρ_e =
+1.678e-8 Ω m are the CRC Handbook's values **quoted from memory, for the owner to check**; the side
+a is 0.9 of the body's shortest side (0.09 m of the 3U's 0.10 m), **the developer's, unsourced**.
+For 0.08 A m² at 0.053 W: about 36 g (the anchor gave 5.3 g).
 
 ## 3. Wheels, CMG, VSCMG (benchmarks, `rotor`)
 
@@ -78,8 +89,27 @@ power for momentum max(h_req, 2e-4 N m s) and torque max(τ_req, 1e-5 N m). λ [
 
 ## 6. Products and budgets (`size_all`)
 
-One product per family from the sized and the bought parts; each family's ADCS mass, steady power
-and volume is the sum over its fill. The box is **0.34 × 0.10 × 0.10 m** (3U) for every case today
+One product per family from the sized and the bought parts; each family's ADCS steady power and
+volume is the sum over its fill. **Mass (S12.13, Y3)** is the parts' current best estimate
+(`mass_cbe_kg`) plus a growth allowance by maturity (`growth_kg`), and the electronics, harness and
+brackets only where stated: `mass_kg` (gb_0) = parts + growth (+ electronics when stated).
+
+| Maturity (the part's `made`) | Growth on its mass | Source |
+|---|---|---|
+| new design (`in-house`: every sized part and our own boards) | 30 % | AIAA S-120A-2015, mass growth allowance by maturity: **from memory, for the owner to check against the standard** |
+| existing, off the shelf (`bought`: the catalogue's wheels and CMGs, the bought sensors) | 5 % | the same, **from memory** |
+
+The standard's table also splits by kind of component and mass range and has finer maturity codes
+(layout, pre-release, released drawing, actual); the catalogue has none of that (no TRL or heritage
+field, only `made`), so the two rows are the coarse ends. A propellant is measured, not estimated:
+it is not grown. A part that states no `made` is refused by name.
+
+The **electronics, harness and brackets** line is `electronics_harness_kg`: the sum of each part's
+`nominal.electronics_harness_mass_kg` when every part's datasheet states it, otherwise null, "not
+stated". No catalogue datasheet does today, so every family's budget says so, `mass_kg` is parts and
+growth only, and the design loop does not call a family inside a stated mass limit ("budget: mass_kg
+not closed: electronics, harness and brackets not stated"). The owner states the line, or a datasheet
+does; no number of ours stands in for it. The box is **0.34 × 0.10 × 0.10 m** (3U) for every case today
 (B2.7 takes it from the case's class). Every family carries the same sensor suite (B2.5); the gyro
 grade and the star tracker are the converge node's knobs.
 

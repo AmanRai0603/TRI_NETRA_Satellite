@@ -90,9 +90,9 @@ pub fn rcs_size(tau_req: f64, h_detumble: f64, h_secular: f64, spd: f64, h_slew:
     let mut isp: f64 = 60.0;
     let mut jmax: f64 = (-(1.7976931348623157e+308));
     {
-        let __end62: i64 = 3;
+        let __end63: i64 = 3;
         let mut i: i64 = 0;
-        while i < __end62 {
+        while i < __end63 {
             jmax = rt::fmax(jmax, j[(i) as usize]);
             i += 1;
         }
@@ -101,9 +101,9 @@ pub fn rcs_size(tau_req: f64, h_detumble: f64, h_secular: f64, spd: f64, h_slew:
     let mut alpha: f64 = crate::gen::sizedemand::size_max((tau_req / jmax), ((h_detumble / crate::gen::sizercs::rcs_detumble_time()) / jmax));
     let mut fr: f64 = (-(1.7976931348623157e+308));
     {
-        let __end63: i64 = 3;
+        let __end64: i64 = 3;
         let mut i: i64 = 0;
-        while i < __end63 {
+        while i < __end64 {
             fr = rt::fmax(fr, ((j[(i) as usize] * alpha) / (2.0 * arm[(i) as usize])));
             i += 1;
         }
@@ -113,9 +113,9 @@ pub fn rcs_size(tau_req: f64, h_detumble: f64, h_secular: f64, spd: f64, h_slew:
     let mut found: bool = false;
     thrust = 0.0;
     {
-        let __end64: i64 = 5;
+        let __end65: i64 = 5;
         let mut c: i64 = 0;
-        while c < __end64 {
+        while c < __end65 {
             if ((!found) && (cls[(c) as usize] >= f_req)) {
                 thrust = cls[(c) as usize];
                 found = true;

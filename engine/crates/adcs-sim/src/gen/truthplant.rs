@@ -60,9 +60,9 @@ pub fn scale_inertia(j: [[f64; 3]; 3], s: [f64; 3]) -> [[f64; 3]; 3] {
     let mut jo: [[f64; 3]; 3] = [[0.0; 3]; 3];
     jo = j;
     {
-        let __end3: i64 = 3;
+        let __end4: i64 = 3;
         let mut i: i64 = 0;
-        while i < __end3 {
+        while i < __end4 {
             jo[(i) as usize][(i) as usize] = (jo[(i) as usize][(i) as usize] * s[(i) as usize]);
             i += 1;
         }
@@ -97,9 +97,9 @@ pub fn realisable_scale(j: [[f64; 3]; 3], s: [f64; 3]) -> [f64; 3] {
     let mut so: [f64; 3] = [0.0; 3];
     let mut t: f64 = 1.0;
     {
-        let __end4: i64 = 3;
+        let __end5: i64 = 3;
         let mut k: i64 = 0;
-        while k < __end4 {
+        while k < __end5 {
             let mut p: i64 = (if (k == 2) { 0 } else { (k + 1) });
             let mut q: i64 = (if (k == 0) { 2 } else { (k - 1) });
             let mut a0: f64 = ((j[(p) as usize][(p) as usize] + j[(q) as usize][(q) as usize]) - j[(k) as usize][(k) as usize]);

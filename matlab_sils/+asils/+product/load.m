@@ -42,7 +42,7 @@ function dev = load(productId)
     dev.imbalance = zeros(0, 3);          % each rotor's [static kg m, dynamic kg m^2, known] (pnt's rotor_imbalance)
     dev.rotor_part = {};
     dev.files = {pf};
-    ms = zeros(0, 1); ps = ms; pks = ms; vs = ms; items = {};
+    ms = zeros(0, 1); ps = ms; pks = ms; vs = ms; gs = ms; es = ms; items = {};
     for i = 1:numel(fills)
         f = fills{i};
         part = asils.util.getf(f, 'part', '');
@@ -77,14 +77,23 @@ function dev = load(productId)
         [nu, m, p, pk, v] = asils.models.sizebudget.budget_line(slot_of_(slot), count_(f, 'axes_body'), count_(f, 'spin_axes_body'), ...
             count_(f, 'boresights_body'), count_(f, 'normals_body'), stated_(nm, 'mass_kg'), stated_(nm, 'power_steady_W'), ...
             stated_(nm, 'power_W'), stated_(nm, 'power_at_max_W'), stated_(nm, 'power_peak_W'), stated_(nm, 'volume_L'));
-        items{end+1} = struct('slot', slot, 'part', part, 'n', nu, 'mass_kg', m, 'power_W', p, 'power_peak_W', pk, 'volume_L', v); %#ok<AGROW>
-        ms(end+1, 1) = m; ps(end+1, 1) = p; pks(end+1, 1) = pk; vs(end+1, 1) = v; %#ok<AGROW>
+        % S12.13 (Y3): the growth by maturity (AIAA S-120A; the part's `made`; a propellant is not grown) and the electronics line
+        % (stated by a datasheet, else nan: not stated)
+        made = asils.util.getf(pj, 'made', '');
+        if strcmp(made, 'in-house'), mat = 0; elseif strcmp(made, 'bought'), mat = 1;
+        else, error('asils:product:refused', 'part %s (%s of product %s) states no maturity (made: in-house or bought)', part, slot, dev.id); end
+        g = asils.models.sizebudget.budget_growth(m, nu*stated_(nm, 'propellant_kg'), mat);
+        e = asils.models.sizebudget.budget_electronics(nu, stated_(nm, 'electronics_harness_mass_kg'));
+        items{end+1} = struct('slot', slot, 'part', part, 'n', nu, 'mass_kg', m, 'growth_kg', g, 'power_W', p, 'power_peak_W', pk, 'volume_L', v); %#ok<AGROW>
+        ms(end+1, 1) = m; gs(end+1, 1) = g; es(end+1, 1) = e; ps(end+1, 1) = p; pks(end+1, 1) = pk; vs(end+1, 1) = v; %#ok<AGROW>
         % a sensor line's whole steady power, in the order of sensorpower's Sensor (sens_power)
         si = find(strcmp(sensors_, slot), 1);
         if ~isempty(si), dev.sens_w(si) = p; end
     end
-    [bm, bp, bpk, bv] = asils.models.sizebudget.budget_total(ms, ps, pks, vs, numel(ms));
-    dev.budget = struct('mass_kg', bm, 'power_W', bp, 'power_peak_W', bpk, 'volume_L', bv, 'items', {items});
+    [bcbe, bp, bpk, bv] = asils.models.sizebudget.budget_total(ms, ps, pks, vs, numel(ms));
+    [bgrow, belec] = asils.models.sizebudget.budget_growth_total(gs, es, numel(gs));
+    bm = asils.models.sizebudget.budget_mass(bcbe, bgrow, belec);
+    dev.budget = struct('mass_kg', bm, 'mass_cbe_kg', bcbe, 'growth_kg', bgrow, 'power_W', bp, 'power_peak_W', bpk, 'volume_L', bv, 'items', {items});
     dev.mex = struct('rec', x, 'n', x.n, 'ng', x.ng, 'fitted', x.n > 0);
 end
 

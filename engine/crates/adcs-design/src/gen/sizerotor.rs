@@ -142,9 +142,9 @@ pub fn rotor_pick(h: &mut [f64], tau: &mut [f64], mass: &mut [f64], p: &mut [f64
     pick = (-(1));
     met = false;
     {
-        let __end65: i64 = n;
+        let __end66: i64 = n;
         let mut i: i64 = 0;
-        while i < __end65 {
+        while i < __end66 {
             if crate::gen::sizerotor::rotor_meets((*h)[(i) as usize], (*tau)[(i) as usize], (*h_need)[(i) as usize], (*tau_need)[(i) as usize]) {
                 if (!met) {
                     pick = i;
@@ -159,9 +159,9 @@ pub fn rotor_pick(h: &mut [f64], tau: &mut [f64], mass: &mut [f64], p: &mut [f64
     if (!met) {
         pick = 0;
         {
-            let __end66: i64 = n;
+            let __end67: i64 = n;
             let mut i: i64 = 1;
-            while i < __end66 {
+            while i < __end67 {
                 if ((*h)[(i) as usize] >= (*h)[(pick) as usize]) {
                     pick = i;
                 }

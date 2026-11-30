@@ -11,7 +11,7 @@ function ok = run_all_tests()
          @t_torques, @t_plant_conservation, @t_cmg_plant, @t_mekf, @t_quest, @t_lqr_blob, ...
          @t_fmr_spin_down, @t_cmg_steering, @t_hal_link, @t_hal_codec, @t_select, @t_gen_bdot, @t_sun_spin_law, @t_sun_guidance, ...
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
-         @t_sizing, @t_requirements, @t_modes_table, @t_leap_status, @t_epoch_span, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
+         @t_sizing, @t_mass, @t_requirements, @t_modes_table, @t_leap_status, @t_epoch_span, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
          @t_solution_scenario, @t_coil_lag, @t_wheel_motor, @t_st_moon_blind, @t_gps_latency, @t_earth_radiation, ...
          @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_engine_parity, @t_physics_vectors, ...
          @test_trinetra_open};
@@ -500,6 +500,30 @@ function m = t_blob_decode()
     try, asils.fsw.params_decode(b); catch e, refused = ~isempty(strfind(e.message, 'CRC')); end
     assert(refused, 'a changed byte was not refused');
     m = sprintf('%d-byte blob decoded (dt %.1f s, %d rotors); a flipped bit refused', numel(b), p.dt, p.nr);
+end
+
+function m = t_mass()
+%T_MASS  S12.13 (Y3): the coil weighs at least its copper (rho_cu rho_e (4a)^2 (m/A)^2 / P, CRC values 8960 kg/m^3 and 1.678e-8 ohm m,
+%   side 0.9 of the box's shortest), the budget's growth is by maturity (0.30 a new design, 0.05 existing; a propellant not grown), and
+%   the electronics line is nan (not stated) unless every part states it. Expected values are written here, not read from the code.
+    b_min = 3e-5; m0 = 0.08;
+    Dm = struct('case', 't', 'tau_dist', m0*0.5*b_min/2, 'B_min', b_min, 'B_mean', 4e-5, 'orbit_period_s', 5740, 'h_secular', 0, ...
+                'h_detumble', 0, 'box_m', [0.34 0.10 0.10], 'req', struct('detumble', 284));
+    [p, q] = asils.sizing.mtq(Dm, asils.sizing.knobs());
+    for c = {p, q}
+        n = c{1}.nominal;
+        want = 8960*1.678e-8*(4*0.09)^2*(n.dipole_max_Am2/0.09^2)^2/n.power_at_max_W;
+        assert(abs(n.mass_kg/want - 1) < 1e-9, 'the coil is its copper bound: %g against %g', n.mass_kg, want);
+    end
+    assert(abs(p.nominal.dipole_max_Am2 - 0.08) < 1e-12 && p.nominal.mass_kg > 0.035 && p.nominal.mass_kg < 0.037, 'about 36 g: %g', p.nominal.mass_kg);
+    assert(abs(asils.models.sizemtq.mtq_coil_side([0.30 0.20 0.25]) - 0.18) < 1e-15, 'the coil side');
+    assert(asils.models.sizebudget.budget_growth_allowance(0) == 0.30 && asils.models.sizebudget.budget_growth_allowance(1) == 0.05, 'the table');
+    assert(abs(asils.models.sizebudget.budget_growth(1.0, 0.4, 0) - 0.18) < 1e-15, 'a propellant is not grown');
+    assert(isnan(asils.models.sizebudget.budget_electronics(3, NaN)) && abs(asils.models.sizebudget.budget_electronics(3, 0.01) - 0.03) < 1e-15, 'electronics');
+    assert(abs(asils.models.sizebudget.budget_mass(1.0, 0.2, NaN) - 1.2) < 1e-15 && abs(asils.models.sizebudget.budget_mass(1.0, 0.2, 0.05) - 1.25) < 1e-15, 'gb_0');
+    [~, el] = asils.models.sizebudget.budget_growth_total([0.1; 0.2], [0.01; NaN], 2);
+    assert(isnan(el), 'one unstated line leaves the electronics not stated');
+    m = sprintf('coil %.1f g = its copper bound, growth 30 / 5 %%, electronics not stated unless every part states it', 1e3*p.nominal.mass_kg);
 end
 
 function m = t_sizing()

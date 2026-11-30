@@ -1,7 +1,9 @@
-function [dipole_max, per_amp, current_max, resistance, time_constant, mass, power, volume] = mtq_coil(m)
-%MTQ_COIL  A coil of dipole m [A m^2]: its dipole per ampere, current, resistance [ohm], time constant [s], mass [kg], power at
-%   the full dipole [W] and volume [L], linear in the dipole from the SYN-CT-1 anchor.
+function [dipole_max, per_amp, current_max, resistance, time_constant, mass, power, volume] = mtq_coil(m, side)
+%MTQ_COIL  A coil of dipole m [A m^2] and side [m]: its dipole per ampere, current, resistance [ohm], time constant [s], mass [kg]
+%   (the copper bound at the power below), power at the full dipole [W] and volume [L], the power and volume linear in the
+%   dipole from the SYN-CT-1 anchor.
 %   m: real[1] (passed a plain number)
+%   side: real[1] (passed a plain number)
 %   returns dipole_max: real[1] (passed a plain number)
 %   returns per_amp: real[1] (passed a plain number)
 %   returns current_max: real[1] (passed a plain number)
@@ -25,7 +27,7 @@ function [dipole_max, per_amp, current_max, resistance, time_constant, mass, pow
     current_max = (m / 4.5);
     resistance = 30;
     time_constant = 0.005;
-    mass = (0.03 * kk);
     power = (0.3 * kk);
+    mass = asils.models.sizemtq.mtq_copper_mass(m, power, side);
     volume = (0.012 * kk);
 end

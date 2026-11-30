@@ -161,10 +161,13 @@ def verify_case(C, case, cat):
         g = list(v["gaps"])
         over = lambda name, keys: any(req.get(k) is not None and v["budget"][name] > req[k] for k in keys)
         mass_gap = over("mass_kg", ("req.mass", "resources.malloc"))
+        # S12.13 (Y3): a stated mass limit is not closed by a budget that does not state the electronics, harness and brackets
+        no_elec = ("electronics_harness_kg" in v["budget"] and v["budget"]["electronics_harness_kg"] is None
+                   and any(req.get(k) is not None for k in ("req.mass", "resources.malloc")))
         vol_gap = over("volume_L", ("req.vol", "resources.valloc"))
         pow_gap = over("power_W", ("resources.palloc",))
         C("select", case, f"{f}: feasible exactly when no mode and no budget gap", v["feasible"] == (not g) and
-          (mass_gap == any("mass_kg" in x for x in g)) and (vol_gap == any("volume_L" in x for x in g))
+          (mass_gap == any("mass_kg" in x and "not closed" not in x for x in g)) and (no_elec == any("not closed" in x for x in g)) and (vol_gap == any("volume_L" in x for x in g))
           and (pow_gap == any("power_W" in x for x in g)), "; ".join(g) or "no gap")
     fl = verify_faults(C, case, sel, it)
     policy = sel.get("fault_policy")

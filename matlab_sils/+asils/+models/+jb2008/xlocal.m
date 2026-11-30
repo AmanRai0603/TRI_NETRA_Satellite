@@ -7,12 +7,12 @@ function [t] = xlocal(z, tcf)
     t = 0;
     dz = (z - 125);
     if (dz > 0)
-        h__334 = (dz)^(2.5);
-        if ~isreal(h__334), h__334 = NaN; end
-        t = (tcf(1) + (tcf(3) * atan(((tcf(4) * dz) * (1 + (0.0000045 * h__334))))));
+        h__338 = (dz)^(2.5);
+        if ~isreal(h__338), h__338 = NaN; end
+        t = (tcf(1) + (tcf(3) * atan(((tcf(4) * dz) * (1 + (0.0000045 * h__338))))));
     else
-        h__335 = (dz)^(2);
-        if ~isreal(h__335), h__335 = NaN; end
-        t = ((((((((-(0.0000098204695)) * dz) - 0.00073039742) * h__335) + 1) * dz) * tcf(2)) + tcf(1));
+        h__339 = (dz)^(2);
+        if ~isreal(h__339), h__339 = NaN; end
+        t = ((((((((-(0.0000098204695)) * dz) - 0.00073039742) * h__339) + 1) * dz) * tcf(2)) + tcf(1));
     end
 end

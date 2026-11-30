@@ -45,10 +45,10 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
     img = t__644;
     ia = t__645;
     ib = t__646;
-    h__755 = cam.max_spots;
-    h__756 = 32;
-    if h__756 < h__755, h__755 = h__756; end
-    cap = h__755;
+    h__759 = cam.max_spots;
+    h__760 = 32;
+    if h__760 < h__759, h__759 = h__760; end
+    cap = h__759;
     ns = 0;
     done = false;
     for q = (0):((m) - 1)
@@ -61,9 +61,9 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
                 yf = y;
                 near = false;
                 for s = (0):((ns) - 1)
-                    h__757 = (spots((s) + 1, 1) - xf);
-                    if h__757 < 0, h__757 = -h__757; elseif h__757 == 0, h__757 = 0; end
-                    if ((h__757 < 4) && (asils.pc.fabs((spots((s) + 1, 2) - yf)) < 4))
+                    h__761 = (spots((s) + 1, 1) - xf);
+                    if h__761 < 0, h__761 = -h__761; elseif h__761 == 0, h__761 = 0; end
+                    if ((h__761 < 4) && (asils.pc.fabs((spots((s) + 1, 2) - yf)) < 4))
                         near = true;
                     end
                 end
@@ -73,10 +73,10 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
                     sy = 0;
                     for c = (0):((5) - 1)
                         for r = (0):((5) - 1)
-                            h__758 = (img(((((((x + c) - 2) - 1) * n) + (((y + r) - 2) - 1))) + 1) - bg);
-                            h__759 = 0;
-                            if h__759 > h__758, h__758 = h__759; end
-                            w = h__758;
+                            h__762 = (img(((((((x + c) - 2) - 1) * n) + (((y + r) - 2) - 1))) + 1) - bg);
+                            h__763 = 0;
+                            if h__763 > h__762, h__762 = h__763; end
+                            w = h__762;
                             tot = (tot + w);
                             sx = (sx + ((c - 2) * w));
                             sy = (sy + ((r - 2) * w));

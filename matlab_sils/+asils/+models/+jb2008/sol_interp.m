@@ -28,10 +28,10 @@ function [y] = sol_interp(j, x)
     if (lo > 0)
         i = (lo - 1);
     end
-    h__329 = i;
-    h__330 = (n - 2);
-    if h__330 < h__329, h__329 = h__330; end
-    i = h__329;
+    h__333 = i;
+    h__334 = (n - 2);
+    if h__334 < h__333, h__333 = h__334; end
+    i = h__333;
     x0 = asils.models.jb2008.sol_day(i);
     x1 = asils.models.jb2008.sol_day((i + 1));
     y0 = D__SOLFSMY((i) + 1, ((j + 2)) + 1);

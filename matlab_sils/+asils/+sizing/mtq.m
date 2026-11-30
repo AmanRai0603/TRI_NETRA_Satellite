@@ -11,7 +11,7 @@ function [pm, pmp] = mtq(Dm, k)
 end
 
 function p = coil_(Dm, k, m, tag, name, m_dump, m_mom, m_det)
-    [dipole_max, per_amp, current_max, resistance, time_constant, mass, power, volume] = asils.models.sizemtq.mtq_coil(m);
+    [dipole_max, per_amp, current_max, resistance, time_constant, mass, power, volume] = asils.models.sizemtq.mtq_coil(m, asils.models.sizemtq.mtq_coil_side(Dm.box_m));
     [sd, sm, ss, md, mm, ms] = asils.models.sizemtq.mtq_dispersion();
     p = asils.sizing.part_(Dm.case, tag, 'coil_tile', name, 'in-house');
     p.nominal = struct('dipole_max_Am2', dipole_max, 'dipole_per_amp_Am2_per_A', per_amp, 'current_max_A', current_max, ...
@@ -19,5 +19,6 @@ function p = coil_(Dm, k, m, tag, name, m_dump, m_mom, m_det)
     p.dispersion = struct('dipole_scale', asils.sizing.spread_(sd, sm, ss), 'axis_misalignment_rad', asils.sizing.spread_(md, mm, ms));
     if strcmp(tag, 'MTQ'), w = 'mtq'; else, w = 'mtqp'; end
     p.sizing = struct('m_dump_Am2', m_dump, 'm_momentum_Am2', m_mom, 'm_detumble_Am2', m_det, 'scale', asils.sizing.scale_(k, w), ...
-        'law', 'max(dumping, momentum, detumble) dipole; mass and power linear in the dipole (SYN-CT-1 anchor)');
+        'law', ['max(dumping, momentum, detumble) dipole; power and volume linear in the dipole (SYN-CT-1 anchor); mass the copper bound ' ...
+        'of an air-core coil of side 0.9 of the box''s shortest (S12.13)'], 'coil_side_m', asils.models.sizemtq.mtq_coil_side(Dm.box_m));
 end

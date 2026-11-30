@@ -18,17 +18,17 @@ function [u] = jd2cal(j)
     e = floor(((b - dd) / 30.6001));
     day = (((b - dd) - floor((30.6001 * e))) + f);
     if (e < 14)
-        h__566 = (e - 1);
+        h__570 = (e - 1);
     else
-        h__566 = (e - 13);
+        h__570 = (e - 13);
     end
-    m = h__566;
+    m = h__570;
     if (m > 2)
-        h__567 = (c - 4716);
+        h__571 = (c - 4716);
     else
-        h__567 = (c - 4715);
+        h__571 = (c - 4715);
     end
-    y = h__567;
+    y = h__571;
     d = floor(day);
     fr = ((day - d) * 24);
     h = floor(fr);

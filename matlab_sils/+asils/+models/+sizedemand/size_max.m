@@ -8,9 +8,9 @@ function [c] = size_max(a, b)
     if isnan(a)
         c = b;
     else
-        h__114 = a;
-        h__115 = b;
-        if h__115 > h__114, h__114 = h__115; end
-        c = h__114;
+        h__115 = a;
+        h__116 = b;
+        if h__116 > h__115, h__115 = h__116; end
+        c = h__115;
     end
 end

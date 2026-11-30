@@ -811,6 +811,31 @@ function y = call(name, x)
             at = at + 1;
             [o1, o2, o3, o4, io1, io2, io3, io4] = asils.models.sizebudget.budget_total(a1, a2, a3, a4, a5);
             y = [double(o1); double(o2); double(o3); double(o4); numel(io1); reshape(io1, [], 1); numel(io2); reshape(io2, [], 1); numel(io3); reshape(io3, [], 1); numel(io4); reshape(io4, [], 1)];
+        case 'sizebudget::budget_growth_allowance'
+            [o1] = asils.models.sizebudget.budget_growth_allowance(x(1));
+            y = [double(o1)];
+        case 'sizebudget::budget_growth'
+            [o1] = asils.models.sizebudget.budget_growth(x(1), x(2), x(3));
+            y = [double(o1)];
+        case 'sizebudget::budget_electronics'
+            [o1] = asils.models.sizebudget.budget_electronics(x(1), x(2));
+            y = [double(o1)];
+        case 'sizebudget::budget_growth_total'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            n2 = x(at + 1);
+            a2 = reshape(x(at + 2:at + 1 + n2), [], 1);
+            at = at + 1 + n2;
+            xa = x(at + 1:end);
+            a3 = xa(1);
+            at = at + 1;
+            [o1, o2, io1, io2] = asils.models.sizebudget.budget_growth_total(a1, a2, a3);
+            y = [double(o1); double(o2); numel(io1); reshape(io1, [], 1); numel(io2); reshape(io2, [], 1)];
+        case 'sizebudget::budget_mass'
+            [o1] = asils.models.sizebudget.budget_mass(x(1), x(2), x(3));
+            y = [double(o1)];
         case 'sizedemand::size_max'
             [o1] = asils.models.sizedemand.size_max(x(1), x(2));
             y = [double(o1)];
@@ -924,8 +949,20 @@ function y = call(name, x)
         case 'sizemtq::mtq_pointing_dipole'
             [o1] = asils.models.sizemtq.mtq_pointing_dipole(x(1), x(2));
             y = [double(o1)];
+        case 'sizemtq::mtq_copper_density'
+            [o1] = asils.models.sizemtq.mtq_copper_density();
+            y = [double(o1)];
+        case 'sizemtq::mtq_copper_resistivity'
+            [o1] = asils.models.sizemtq.mtq_copper_resistivity();
+            y = [double(o1)];
+        case 'sizemtq::mtq_coil_side'
+            [o1] = asils.models.sizemtq.mtq_coil_side(reshape(x(1:3), 3, 1));
+            y = [double(o1)];
+        case 'sizemtq::mtq_copper_mass'
+            [o1] = asils.models.sizemtq.mtq_copper_mass(x(1), x(2), x(3));
+            y = [double(o1)];
         case 'sizemtq::mtq_coil'
-            [o1, o2, o3, o4, o5, o6, o7, o8] = asils.models.sizemtq.mtq_coil(x(1));
+            [o1, o2, o3, o4, o5, o6, o7, o8] = asils.models.sizemtq.mtq_coil(x(1), x(2));
             y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); double(o7); double(o8)];
         case 'sizemtq::mtq_dispersion'
             [o1, o2, o3, o4, o5, o6] = asils.models.sizemtq.mtq_dispersion();

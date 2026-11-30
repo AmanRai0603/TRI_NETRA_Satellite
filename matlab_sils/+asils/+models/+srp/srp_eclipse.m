@@ -27,14 +27,14 @@ function [nu] = srp_eclipse(r_sat, r_sun, model, re, rp, rsun, h_atm)
         if (ms < 0)
             nu = 1;
         else
-            h__518 = [(m(1) - (ms * s(1))); (m(2) - (ms * s(2))); (m(3) - (ms * s(3)))];
-            perp = sqrt(h__518(1)*h__518(1) + h__518(2)*h__518(2) + h__518(3)*h__518(3));
+            h__522 = [(m(1) - (ms * s(1))); (m(2) - (ms * s(2))); (m(3) - (ms * s(3)))];
+            perp = sqrt(h__522(1)*h__522(1) + h__522(2)*h__522(2) + h__522(3)*h__522(3));
             if (perp >= re)
-                h__519 = 1;
+                h__523 = 1;
             else
-                h__519 = 0;
+                h__523 = 0;
             end
-            nu = h__519;
+            nu = h__523;
         end
     elseif (model == 1)
         nu = asils.models.srp.frac_conical(r_sat, r_sun, re, rsun);

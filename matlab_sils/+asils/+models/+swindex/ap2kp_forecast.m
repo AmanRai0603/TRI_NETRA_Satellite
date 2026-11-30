@@ -8,14 +8,14 @@ function [kp] = ap2kp_forecast(ap)
     D__KP_AP_AP = asils.models.kpap.KP_AP_AP();
     n = 28;
     if isnan(ap)
-        h__536 = 400;
+        h__540 = 400;
     else
-        h__537 = ap;
-        h__538 = 400;
-        if h__538 < h__537, h__537 = h__538; end
-        h__536 = h__537;
+        h__541 = ap;
+        h__542 = 400;
+        if h__542 < h__541, h__541 = h__542; end
+        h__540 = h__541;
     end
-    xi = h__536;
+    xi = h__540;
     lo = 0;
     hi = n;
     n__521 = 16; k__520 = 0;
@@ -36,10 +36,10 @@ function [kp] = ap2kp_forecast(ap)
     if (lo > 0)
         i = (lo - 1);
     end
-    h__539 = i;
-    h__540 = (n - 2);
-    if h__540 < h__539, h__539 = h__540; end
-    i = h__539;
+    h__543 = i;
+    h__544 = (n - 2);
+    if h__544 < h__543, h__543 = h__544; end
+    i = h__543;
     slope = ((((i + 1) / 3) - (i / 3)) / (D__KP_AP_AP(((i + 1)) + 1) - D__KP_AP_AP((i) + 1)));
     kp = ((slope * (xi - D__KP_AP_AP((i) + 1))) + (i / 3));
 end

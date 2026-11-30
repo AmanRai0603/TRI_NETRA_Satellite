@@ -28,9 +28,9 @@ pub fn whole_second_epoch(jd: f64) -> ([f64; 6], f64) {
 pub fn mission_epoch(years: f64) -> ([f64; 6], f64) {
     let mut u: [f64; 6] = [0.0; 6];
     let mut j: f64 = 0.0;
-    let __t6 = crate::gen::caseorbit::whole_second_epoch((crate::gen::constants::JD_J2000 + (years * crate::gen::constants::DAYS_PER_YEAR)));
-    u = __t6.0;
-    j = __t6.1;
+    let __t7 = crate::gen::caseorbit::whole_second_epoch((crate::gen::constants::JD_J2000 + (years * crate::gen::constants::DAYS_PER_YEAR)));
+    u = __t7.0;
+    j = __t7.1;
     (u, j)
 }
 
@@ -43,9 +43,9 @@ pub fn mission_epoch(years: f64) -> ([f64; 6], f64) {
 pub fn shifted_epoch(jd0: f64, days: f64) -> ([f64; 6], f64) {
     let mut u: [f64; 6] = [0.0; 6];
     let mut j: f64 = 0.0;
-    let __t7 = crate::gen::caseorbit::whole_second_epoch((jd0 + days));
-    u = __t7.0;
-    j = __t7.1;
+    let __t8 = crate::gen::caseorbit::whole_second_epoch((jd0 + days));
+    u = __t8.0;
+    j = __t8.1;
     (u, j)
 }
 

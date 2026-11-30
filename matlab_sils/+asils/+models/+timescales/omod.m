@@ -23,13 +23,13 @@ function [r] = omod(x, y)
     end
     if ((x ~= y) && (y ~= 0))
         if (y < 0)
-            h__564 = r;
-            if h__564 < 0, h__564 = -h__564; elseif h__564 == 0, h__564 = 0; end
-            r = (-(h__564));
+            h__568 = r;
+            if h__568 < 0, h__568 = -h__568; elseif h__568 == 0, h__568 = 0; end
+            r = (-(h__568));
         else
-            h__565 = r;
-            if h__565 < 0, h__565 = -h__565; elseif h__565 == 0, h__565 = 0; end
-            r = h__565;
+            h__569 = r;
+            if h__569 < 0, h__569 = -h__569; elseif h__569 == 0, h__569 = 0; end
+            r = h__569;
         end
     end
 end

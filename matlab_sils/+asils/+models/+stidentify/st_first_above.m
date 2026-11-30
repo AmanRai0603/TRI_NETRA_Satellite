@@ -15,17 +15,17 @@ function [lo, pa] = st_first_above(pa, np, x)
             mid = (lo + fix(((hi - lo)) / (2)));
             left = (pa((mid) + 1) <= x);
             if left
-                h__771 = (mid + 1);
+                h__775 = (mid + 1);
             else
-                h__771 = lo;
+                h__775 = lo;
             end
-            lo = h__771;
+            lo = h__775;
             if left
-                h__772 = hi;
+                h__776 = hi;
             else
-                h__772 = mid;
+                h__776 = mid;
             end
-            hi = h__772;
+            hi = h__776;
         end
         k__664 = k__664 + 1;
         if (~(lo < hi)), break; end

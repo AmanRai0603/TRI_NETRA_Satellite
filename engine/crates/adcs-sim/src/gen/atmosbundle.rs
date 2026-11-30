@@ -33,11 +33,11 @@ pub fn bundle_activity(level: i64) -> (f64, f64, f64) {
         l = crate::gen::activity::ACTIVITYLEVEL_HIGH;
     }
     let mut ap: f64 = 0.0;
-    let __t5 = crate::gen::activity::activity_level(l);
-    f107 = __t5.0;
-    f107a = __t5.1;
-    ap = __t5.2;
-    kp = __t5.3;
+    let __t6 = crate::gen::activity::activity_level(l);
+    f107 = __t6.0;
+    f107a = __t6.1;
+    ap = __t6.2;
+    kp = __t6.3;
     (f107, f107a, kp)
 }
 

@@ -12,8 +12,8 @@ function [q] = c2ixys(x, y, s)
     if (r2v > 0)
         e = atan2(y, x);
     end
-    h__325 = (r2v / (1 - r2v));
-    if h__325 < 0, h__325 = NaN; else, h__325 = sqrt(h__325); end
-    d = atan(h__325);
+    h__329 = (r2v / (1 - r2v));
+    if h__329 < 0, h__329 = NaN; else, h__329 = sqrt(h__329); end
+    d = atan(h__329);
     q = asils.pc.mm(asils.pc.mm(asils.models.earthframes.rot3((-((e + s)))), asils.models.earthframes.rot2(d)), asils.models.earthframes.rot3(e));
 end

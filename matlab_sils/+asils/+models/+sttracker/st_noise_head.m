@@ -24,7 +24,7 @@ function [q, g] = st_noise_head(q_old, dq, bs, noise_cross, noise_roll, smear, g
     e0 = (n0 * (noise_cross * smear));
     e = ((e0 - (bs * (bs(1)*e0(1) + bs(2)*e0(2) + bs(3)*e0(3)))) + (bs * ((noise_roll * smear) * nr)));
     u = asils.models.math.mat3t_vec(asils.models.math.dcm(q_old), bs);
-    h__800 = (vb / 299792458);
-    ab = asils.models.math.fromrotvec([h__800(2)*u(3) - h__800(3)*u(2); h__800(3)*u(1) - h__800(1)*u(3); h__800(1)*u(2) - h__800(2)*u(1)]);
+    h__804 = (vb / 299792458);
+    ab = asils.models.math.fromrotvec([h__804(2)*u(3) - h__804(3)*u(2); h__804(3)*u(1) - h__804(1)*u(3); h__804(1)*u(2) - h__804(2)*u(1)]);
     q = asils.models.math.qnorm(asils.models.math.qmult(ab, asils.models.math.qmult(q_old, asils.models.math.qmult(dq, asils.models.math.fromrotvec(e)))));
 end

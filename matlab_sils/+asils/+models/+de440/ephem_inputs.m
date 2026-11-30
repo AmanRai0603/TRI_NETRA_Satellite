@@ -26,7 +26,7 @@ function [e] = ephem_inputs(jd_tdb, rs, vs, rm, vm)
     e.earth_helio_pos = (-(rs));
     e.earth_helio_vel = (-(vs));
     e.sun_ra = atan2(rs(2), rs(1));
-    h__170 = asin((rs(3) / d));
-    if ~isreal(h__170), h__170 = NaN; end
-    e.sun_dec = h__170;
+    h__174 = asin((rs(3) / d));
+    if ~isreal(h__174), h__174 = NaN; end
+    e.sun_dec = h__174;
 end

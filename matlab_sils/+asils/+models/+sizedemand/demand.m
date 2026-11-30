@@ -79,22 +79,22 @@ function [worst, tau_dist, h_dist, h_secular, w0, h_detumble, slew_deg, slew_s, 
     h_dist = (-(1.7976931348623157e+308));
     h_secular = (-(1.7976931348623157e+308));
     for a = (0):((4) - 1)
-        h__127 = h_dist;
-        h__128 = (h_cyclic((a) + 1) + (held * h_secular_orbit((a) + 1)));
-        if h__128 > h__127, h__127 = h__128; end
-        h_dist = h__127;
-        h__129 = h_secular;
-        h__130 = h_secular_orbit((a) + 1);
-        if h__130 > h__129, h__129 = h__130; end
-        h_secular = h__129;
+        h__128 = h_dist;
+        h__129 = (h_cyclic((a) + 1) + (held * h_secular_orbit((a) + 1)));
+        if h__129 > h__128, h__128 = h__129; end
+        h_dist = h__128;
+        h__130 = h_secular;
+        h__131 = h_secular_orbit((a) + 1);
+        if h__131 > h__130, h__130 = h__131; end
+        h_secular = h__130;
     end
     w0 = w0_hi;
     jmax = (-(1.7976931348623157e+308));
     for i = (0):((3) - 1)
-        h__131 = jmax;
-        h__132 = j((i) + 1);
-        if h__132 > h__131, h__131 = h__132; end
-        jmax = h__131;
+        h__132 = jmax;
+        h__133 = j((i) + 1);
+        if h__133 > h__132, h__132 = h__133; end
+        jmax = h__132;
     end
     h_detumble = (((jmax * w0) * pi) / 180);
     slew_deg = sangle_case;
@@ -110,10 +110,10 @@ function [worst, tau_dist, h_dist, h_secular, w0, h_detumble, slew_deg, slew_s, 
     if isnan(k_h_knob)
         k_h = dkh;
         if ((isfinite(hsat) && (hsat > 0)) && (hsat < 1))
-            h__133 = dkh;
-            h__134 = (1 / (1 - hsat));
-            if h__134 > h__133, h__133 = h__134; end
-            k_h = h__133;
+            h__134 = dkh;
+            h__135 = (1 / (1 - hsat));
+            if h__135 > h__134, h__134 = h__135; end
+            k_h = h__134;
         end
     else
         k_h = k_h_knob;

@@ -5309,3 +5309,28 @@ replaces = true
 file = "design/revisions/S12.12/mc_detumble_ais.toml"
 kind = "campaign"
 replaces = true
+
+[[revision]]
+id = "S12.13"
+at = "2026-11-30T17:00:00Z"
+by = "the developer"
+about = "Y3 of docs/S12_INVENTORY.md (S12.13; decision DR-design-003, owner question 22, the default, the developer's proposal, unsigned). The imaging ADCS read 'feasible' at 1.794 of 1.85 kg on a coil of 5.3 g from an invented anchor, no electronics or harness and no growth. The coil's mass is the copper bound, the least an air-core coil of its side, dipole and power can weigh (mtq_copper_mass: rho_cu rho_e (4a)^2 (m/A)^2 / P, derived in the pseudocode; rho_cu 8960 kg/m^3 and rho_e 1.678e-8 ohm m quoted from memory of the CRC Handbook, for the owner to check; the side 0.9 of the box's shortest side, the developer's), about 36 g for 0.08 A m^2 at 0.054 W where the anchor gave 5.3 g; its power and volume stay linear from the SYN-CT-1 anchor. gb_0 is the parts' current best estimate plus a mass growth allowance by maturity (AIAA S-120A: 0.30 for a new design, which is every part the product makes, 0.05 for an existing off-the-shelf part, which is every part it buys; the two percentages from memory, for the owner to check; a propellant is not grown), plus the electronics, harness and brackets only where a datasheet states them (no catalogue part does: the line is not stated, never a number of the developer's)."
+
+[[revision.method]]
+nodes = ["design_sizing_mtq", "l3_budget_row_02", "gm_4", "gm_5"]
+pseudocode = "design/revisions/S12.13/sizemtq.pc"
+path = "design/sizemtq.pc"
+transcribes = "design/revisions/S7.15/sizemtq.pc as S7.15 left it, with the coil's mass the copper bound (mtq_copper_mass, with the copper's density and resistivity and the coil's side as named values) in place of the SYN-CT-1 anchor's linear mass, and the unreachable blank-req.detumble branch of mtq_dipoles removed (S12.12 refuses a blank)"
+source = "CRC Handbook of Chemistry and Physics (copper's density 8.96 g/cm^3 and resistivity 1.678e-8 ohm m at 20 C, quoted from memory, for the owner to check); the bound's algebra is derived in the pseudocode (M = rho_cu rho_e (4a)^2 (m/A)^2 / P); DR-design-003 (owner question 22, the developer's proposal, unsigned)"
+generate = ["adcs-design"]
+uses = ["design/sizedemand.pc"]
+why = "the coil's mass is physics's floor, not an invented anchor (Y3)"
+
+[[revision.method]]
+nodes = ["l3_budget_row_06", "l3_budget_row_07", "l3_budget_row_08", "gb_0", "gb_1", "gb_2", "gb_3"]
+pseudocode = "design/revisions/S12.13/sizebudget.pc"
+path = "design/sizebudget.pc"
+transcribes = "design/revisions/S11.8/sizebudget.pc as S11.8 left it, with the maturity choice, budget_growth_allowance (0.30 new design, 0.05 existing), budget_growth (on the dry mass), budget_electronics, budget_growth_total and budget_mass (gb_0: the parts, their growth, and the electronics only where stated)"
+source = "AIAA S-120A-2015 Mass Properties Control for Space Systems, mass growth allowance by maturity (the two percentages from memory, for the owner to check); DR-design-003 (owner question 22, the developer's proposal, unsigned)"
+generate = ["adcs-design", "adcs-sim"]
+why = "the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"

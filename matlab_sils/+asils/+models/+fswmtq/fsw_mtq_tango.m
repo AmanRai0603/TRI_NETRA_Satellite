@@ -22,27 +22,27 @@ function [pth, pw] = fsw_mtq_tango(ii, wn, z, gp, gd)
     ax = ((0):((3) - 1)).';
     mi((ax) + 1) = ((((7 / 15) .* reshape(d((ax) + 1), [], 1)) + (trd / 15)) ./ r);
     mref = (((mi(1) + mi(2)) + mi(3)) / 3);
-    h__584 = (((jm * wn) * wn) * r);
-    qt = (mref * (h__584 * h__584));
-    h__585 = ((((2 * z) * jm) * wn) * r);
-    h__586 = (qt / mref);
-    if h__586 < 0, h__586 = NaN; else, h__586 = sqrt(h__586); end
-    qw0 = ((mref * (h__585 * h__585)) - (2 * h__586));
+    h__588 = (((jm * wn) * wn) * r);
+    qt = (mref * (h__588 * h__588));
+    h__589 = ((((2 * z) * jm) * wn) * r);
+    h__590 = (qt / mref);
+    if h__590 < 0, h__590 = NaN; else, h__590 = sqrt(h__590); end
+    qw0 = ((mref * (h__589 * h__589)) - (2 * h__590));
     if (qw0 > 0)
-        h__587 = qw0;
+        h__591 = qw0;
     else
-        h__587 = 0;
+        h__591 = 0;
     end
-    qw = h__587;
+    qw = h__591;
     pth = zeros(3, 3);
     pw = zeros(3, 3);
     for ax = (0):((3) - 1)
-        h__588 = (qt / mi((ax) + 1));
-        if h__588 < 0, h__588 = NaN; else, h__588 = sqrt(h__588); end
-        p12 = h__588;
-        h__589 = ((qw + (2 * p12)) / mi((ax) + 1));
-        if h__589 < 0, h__589 = NaN; else, h__589 = sqrt(h__589); end
-        p22 = h__589;
+        h__592 = (qt / mi((ax) + 1));
+        if h__592 < 0, h__592 = NaN; else, h__592 = sqrt(h__592); end
+        p12 = h__592;
+        h__593 = ((qw + (2 * p12)) / mi((ax) + 1));
+        if h__593 < 0, h__593 = NaN; else, h__593 = sqrt(h__593); end
+        p22 = h__593;
         pth((ax) + 1, (ax) + 1) = ((gp * p12) / r);
         pw((ax) + 1, (ax) + 1) = ((gd * p22) / r);
     end

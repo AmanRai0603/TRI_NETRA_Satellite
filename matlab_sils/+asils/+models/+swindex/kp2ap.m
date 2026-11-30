@@ -7,12 +7,12 @@ function [ap] = kp2ap(kp)
     if isnan(kp)
         ap = NaN;
     else
-        h__528 = kp;
-        h__529 = 9;
-        if h__529 < h__528, h__528 = h__529; end
-        h__530 = h__528;
-        h__531 = 0;
-        if h__531 > h__530, h__530 = h__531; end
-        ap = asils.models.swindex.kp_ap_nearest(true, h__530);
+        h__532 = kp;
+        h__533 = 9;
+        if h__533 < h__532, h__532 = h__533; end
+        h__534 = h__532;
+        h__535 = 0;
+        if h__535 > h__534, h__534 = h__535; end
+        ap = asils.models.swindex.kp_ap_nearest(true, h__534);
     end
 end

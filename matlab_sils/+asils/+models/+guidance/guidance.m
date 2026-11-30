@@ -22,21 +22,21 @@ function [q_ref, w_ref, wd_ref] = guidance(kind, r, v, t, q_off, roll_deg, t0, t
     q_ref = zeros(4, 1);
     w_ref = zeros(3, 1);
     wd_ref = zeros(3, 1);
-    h__628 = sqrt(r(1)*r(1) + r(2)*r(2) + r(3)*r(3));
-    if 1e-30 > h__628, h__628 = 1e-30; end
-    rh = (r / h__628);
-    h__629 = sqrt(v(1)*v(1) + v(2)*v(2) + v(3)*v(3));
-    if 1e-30 > h__629, h__629 = 1e-30; end
-    vh = (v / h__629);
-    mr = (rh * (-(1)));
-    h__630 = [vh(2)*mr(3) - vh(3)*mr(2); vh(3)*mr(1) - vh(1)*mr(3); vh(1)*mr(2) - vh(2)*mr(1)];
-    h__631 = sqrt(h__630(1)*h__630(1) + h__630(2)*h__630(2) + h__630(3)*h__630(3));
-    if 1e-30 > h__631, h__631 = 1e-30; end
-    nrm = (h__630 / h__631);
-    h__632 = [mr(2)*nrm(3) - mr(3)*nrm(2); mr(3)*nrm(1) - mr(1)*nrm(3); mr(1)*nrm(2) - mr(2)*nrm(1)];
-    h__633 = sqrt(h__632(1)*h__632(1) + h__632(2)*h__632(2) + h__632(3)*h__632(3));
+    h__632 = sqrt(r(1)*r(1) + r(2)*r(2) + r(3)*r(3));
+    if 1e-30 > h__632, h__632 = 1e-30; end
+    rh = (r / h__632);
+    h__633 = sqrt(v(1)*v(1) + v(2)*v(2) + v(3)*v(3));
     if 1e-30 > h__633, h__633 = 1e-30; end
-    ram = (h__632 / h__633);
+    vh = (v / h__633);
+    mr = (rh * (-(1)));
+    h__634 = [vh(2)*mr(3) - vh(3)*mr(2); vh(3)*mr(1) - vh(1)*mr(3); vh(1)*mr(2) - vh(2)*mr(1)];
+    h__635 = sqrt(h__634(1)*h__634(1) + h__634(2)*h__634(2) + h__634(3)*h__634(3));
+    if 1e-30 > h__635, h__635 = 1e-30; end
+    nrm = (h__634 / h__635);
+    h__636 = [mr(2)*nrm(3) - mr(3)*nrm(2); mr(3)*nrm(1) - mr(1)*nrm(3); mr(1)*nrm(2) - mr(2)*nrm(1)];
+    h__637 = sqrt(h__636(1)*h__636(1) + h__636(2)*h__636(2) + h__636(3)*h__636(3));
+    if 1e-30 > h__637, h__637 = 1e-30; end
+    ram = (h__636 / h__637);
     rr = zeros(3, 3);
     i = ((0):((3) - 1)).';
     rr(1, (i) + 1) = ((-(reshape(ram((i) + 1), [], 1)))).';
@@ -49,9 +49,9 @@ function [q_ref, w_ref, wd_ref] = guidance(kind, r, v, t, q_off, roll_deg, t0, t
     if flip
         u = [1; 0; 0];
         if (sqrt(roll_axis(1)*roll_axis(1) + roll_axis(2)*roll_axis(2) + roll_axis(3)*roll_axis(3)) > 0)
-            h__634 = sqrt(roll_axis(1)*roll_axis(1) + roll_axis(2)*roll_axis(2) + roll_axis(3)*roll_axis(3));
-            if 1e-30 > h__634, h__634 = 1e-30; end
-            u = (roll_axis / h__634);
+            h__638 = sqrt(roll_axis(1)*roll_axis(1) + roll_axis(2)*roll_axis(2) + roll_axis(3)*roll_axis(3));
+            if 1e-30 > h__638, h__638 = 1e-30; end
+            u = (roll_axis / h__638);
         end
         q_nad = asils.models.math.qmult(q_nad, [u(1); u(2); u(3); 0]);
     end
@@ -59,21 +59,21 @@ function [q_ref, w_ref, wd_ref] = guidance(kind, r, v, t, q_off, roll_deg, t0, t
     wd_ref = zeros(3, 1);
     ax = [1; 0; 0];
     if (sqrt(axis(1)*axis(1) + axis(2)*axis(2) + axis(3)*axis(3)) > 0)
-        h__635 = sqrt(axis(1)*axis(1) + axis(2)*axis(2) + axis(3)*axis(3));
-        if 1e-30 > h__635, h__635 = 1e-30; end
-        ax = (axis / h__635);
+        h__639 = sqrt(axis(1)*axis(1) + axis(2)*axis(2) + axis(3)*axis(3));
+        if 1e-30 > h__639, h__639 = 1e-30; end
+        ax = (axis / h__639);
     end
     if (kind == 1)
         q_ref = asils.models.math.qmult(q_nad, asils.models.math.fromrotvec((ax * (roll_deg * (pi / 180)))));
-        h__636 = asils.models.math.dcm(q_ref);
-        w_ref = [h__636(1, 1)*w_orb(1) + h__636(1, 2)*w_orb(2) + h__636(1, 3)*w_orb(3); h__636(2, 1)*w_orb(1) + h__636(2, 2)*w_orb(2) + h__636(2, 3)*w_orb(3); h__636(3, 1)*w_orb(1) + h__636(3, 2)*w_orb(2) + h__636(3, 3)*w_orb(3)];
+        h__640 = asils.models.math.dcm(q_ref);
+        w_ref = [h__640(1, 1)*w_orb(1) + h__640(1, 2)*w_orb(2) + h__640(1, 3)*w_orb(3); h__640(2, 1)*w_orb(1) + h__640(2, 2)*w_orb(2) + h__640(2, 3)*w_orb(3); h__640(3, 1)*w_orb(1) + h__640(3, 2)*w_orb(2) + h__640(3, 3)*w_orb(3)];
     elseif (kind == 2)
-        h__637 = ((t - t0) / t_slew);
-        h__638 = 0;
-        if h__638 > h__637, h__637 = h__638; end
-        h__638 = 1;
-        if h__638 < h__637, h__637 = h__638; end
-        tau = h__637;
+        h__641 = ((t - t0) / t_slew);
+        h__642 = 0;
+        if h__642 > h__641, h__641 = h__642; end
+        h__642 = 1;
+        if h__642 < h__641, h__641 = h__642; end
+        tau = h__641;
         sd = 0;
         sdd = 0;
         ph = (roll_deg * (pi / 180));
@@ -83,10 +83,10 @@ function [q_ref, w_ref, wd_ref] = guidance(kind, r, v, t, q_off, roll_deg, t0, t
         end
         s = (tau - (sin(((2 * pi) * tau)) / (2 * pi)));
         q_ref = asils.models.math.qmult(q_nad, asils.models.math.fromrotvec((ax * (ph * s))));
-        h__639 = asils.models.math.dcm(q_ref);
-        wo = [h__639(1, 1)*w_orb(1) + h__639(1, 2)*w_orb(2) + h__639(1, 3)*w_orb(3); h__639(2, 1)*w_orb(1) + h__639(2, 2)*w_orb(2) + h__639(2, 3)*w_orb(3); h__639(3, 1)*w_orb(1) + h__639(3, 2)*w_orb(2) + h__639(3, 3)*w_orb(3)];
-        h__640 = (ax * (ph * sd));
-        tr = [h__640(2)*wo(3) - h__640(3)*wo(2); h__640(3)*wo(1) - h__640(1)*wo(3); h__640(1)*wo(2) - h__640(2)*wo(1)];
+        h__643 = asils.models.math.dcm(q_ref);
+        wo = [h__643(1, 1)*w_orb(1) + h__643(1, 2)*w_orb(2) + h__643(1, 3)*w_orb(3); h__643(2, 1)*w_orb(1) + h__643(2, 2)*w_orb(2) + h__643(2, 3)*w_orb(3); h__643(3, 1)*w_orb(1) + h__643(3, 2)*w_orb(2) + h__643(3, 3)*w_orb(3)];
+        h__644 = (ax * (ph * sd));
+        tr = [h__644(2)*wo(3) - h__644(3)*wo(2); h__644(3)*wo(1) - h__644(1)*wo(3); h__644(1)*wo(2) - h__644(2)*wo(1)];
         i = ((0):((3) - 1)).';
         w_ref((i) + 1) = (reshape(wo((i) + 1), [], 1) + ((reshape(ax((i) + 1), [], 1) .* ph) .* sd));
         wd_ref((i) + 1) = (((reshape(ax((i) + 1), [], 1) .* ph) .* sdd) - reshape(tr((i) + 1), [], 1));
@@ -96,9 +96,9 @@ function [q_ref, w_ref, wd_ref] = guidance(kind, r, v, t, q_off, roll_deg, t0, t
     elseif (kind == 4)
         a = [0; 0; (-(1))];
         if (sqrt(sun_axis(1)*sun_axis(1) + sun_axis(2)*sun_axis(2) + sun_axis(3)*sun_axis(3)) > 0)
-            h__641 = sqrt(sun_axis(1)*sun_axis(1) + sun_axis(2)*sun_axis(2) + sun_axis(3)*sun_axis(3));
-            if 1e-30 > h__641, h__641 = 1e-30; end
-            a = (sun_axis / h__641);
+            h__645 = sqrt(sun_axis(1)*sun_axis(1) + sun_axis(2)*sun_axis(2) + sun_axis(3)*sun_axis(3));
+            if 1e-30 > h__645, h__645 = 1e-30; end
+            a = (sun_axis / h__645);
         end
         b = [1; 0; 0];
         if (sqrt(roll_axis(1)*roll_axis(1) + roll_axis(2)*roll_axis(2) + roll_axis(3)*roll_axis(3)) > 0)
@@ -110,21 +110,21 @@ function [q_ref, w_ref, wd_ref] = guidance(kind, r, v, t, q_off, roll_deg, t0, t
         if (sqrt(b(1)*b(1) + b(2)*b(2) + b(3)*b(3)) < 0.000001)
             b = [((-(a(2))) * a(1)); (1 - (a(2) * a(2))); ((-(a(2))) * a(3))];
         end
-        h__642 = sqrt(b(1)*b(1) + b(2)*b(2) + b(3)*b(3));
-        if 1e-30 > h__642, h__642 = 1e-30; end
-        b = (b / h__642);
-        h__643 = sqrt(sun_eci(1)*sun_eci(1) + sun_eci(2)*sun_eci(2) + sun_eci(3)*sun_eci(3));
-        if 1e-30 > h__643, h__643 = 1e-30; end
-        s = (sun_eci / h__643);
+        h__646 = sqrt(b(1)*b(1) + b(2)*b(2) + b(3)*b(3));
+        if 1e-30 > h__646, h__646 = 1e-30; end
+        b = (b / h__646);
+        h__647 = sqrt(sun_eci(1)*sun_eci(1) + sun_eci(2)*sun_eci(2) + sun_eci(3)*sun_eci(3));
+        if 1e-30 > h__647, h__647 = 1e-30; end
+        s = (sun_eci / h__647);
         e2 = zeros(3, 1);
         i = ((0):((3) - 1)).';
         e2((i) + 1) = (reshape(nrm((i) + 1), [], 1) - ((nrm(1)*s(1) + nrm(2)*s(2) + nrm(3)*s(3)) .* reshape(s((i) + 1), [], 1)));
         if (sqrt(e2(1)*e2(1) + e2(2)*e2(2) + e2(3)*e2(3)) < 0.000001)
             e2 = [((-(s(3))) * s(1)); ((-(s(3))) * s(2)); (1 - (s(3) * s(3)))];
         end
-        h__644 = sqrt(e2(1)*e2(1) + e2(2)*e2(2) + e2(3)*e2(3));
-        if 1e-30 > h__644, h__644 = 1e-30; end
-        e2 = (e2 / h__644);
+        h__648 = sqrt(e2(1)*e2(1) + e2(2)*e2(2) + e2(3)*e2(3));
+        if 1e-30 > h__648, h__648 = 1e-30; end
+        e2 = (e2 / h__648);
         b3 = [a(2)*b(3) - a(3)*b(2); a(3)*b(1) - a(1)*b(3); a(1)*b(2) - a(2)*b(1)];
         e3 = [s(2)*e2(3) - s(3)*e2(2); s(3)*e2(1) - s(1)*e2(3); s(1)*e2(2) - s(2)*e2(1)];
         m = zeros(3, 3);
@@ -135,7 +135,7 @@ function [q_ref, w_ref, wd_ref] = guidance(kind, r, v, t, q_off, roll_deg, t0, t
         w_ref = zeros(3, 1);
     else
         q_ref = q_nad;
-        h__645 = asils.models.math.dcm(q_nad);
-        w_ref = [h__645(1, 1)*w_orb(1) + h__645(1, 2)*w_orb(2) + h__645(1, 3)*w_orb(3); h__645(2, 1)*w_orb(1) + h__645(2, 2)*w_orb(2) + h__645(2, 3)*w_orb(3); h__645(3, 1)*w_orb(1) + h__645(3, 2)*w_orb(2) + h__645(3, 3)*w_orb(3)];
+        h__649 = asils.models.math.dcm(q_nad);
+        w_ref = [h__649(1, 1)*w_orb(1) + h__649(1, 2)*w_orb(2) + h__649(1, 3)*w_orb(3); h__649(2, 1)*w_orb(1) + h__649(2, 2)*w_orb(2) + h__649(2, 3)*w_orb(3); h__649(3, 1)*w_orb(1) + h__649(3, 2)*w_orb(2) + h__649(3, 3)*w_orb(3)];
     end
 end
