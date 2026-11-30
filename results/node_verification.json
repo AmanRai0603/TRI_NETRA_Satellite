@@ -422,7 +422,7 @@
    "case": "ais_3u",
    "check": "class from req.ake (fine when <= 0.05 deg)",
    "ok": true,
-   "detail": "coarse"
+   "detail": "coarse (the sizing took req.ake 5.0 deg; the case states none now)"
   },
   {
    "node": "demand",
@@ -443,7 +443,7 @@
    "case": "ais_img_3u",
    "check": "class from req.ake (fine when <= 0.05 deg)",
    "ok": true,
-   "detail": "fine"
+   "detail": "fine (the sizing took req.ake 0.005 deg; the case states none now)"
   },
   {
    "node": "size_mtq",

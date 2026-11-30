@@ -67,7 +67,13 @@ def verify_case(C, case, cat):
     d = z["demand"]
     C("demand", case, "momentum and torque demand positive and finite", d["h_req"] > 0 and d["tau_req"] > 0 and math.isfinite(d["h_req"]),
       f"h_req {d['h_req']:.3e} N m s, tau_req {d['tau_req']:.3e} N m")
-    C("demand", case, "class from req.ake (fine when <= 0.05 deg)", (z["class"] == "fine") == (req.get("req.ake", math.inf) <= 0.05), z["class"])
+    # the decision is recomputed from the requirement the sizing itself recorded (demand.req.ake), not from the case as it is now: since S12.12
+    # (Y14, DR-design-004) the case states none of the developer's UNCONFIRMED reference values, and the sizing refuses a case that does not state
+    # req.ake, so a stored sizing is one made before that; it is said, not failed, that the case no longer states what it took
+    took = d.get("req", {}).get("ake")
+    now = req.get("req.ake")
+    C("demand", case, "class from req.ake (fine when <= 0.05 deg)", (z["class"] == "fine") == ((took if took is not None else math.inf) <= 0.05),
+      f"{z['class']} (the sizing took req.ake {took} deg" + ("" if now == took else "; the case states " + ("none" if now is None else f"{now}") + " now") + ")")
     parts = z["parts"]
     for key, node in (("mtq", "size_mtq"), ("mtqp", "size_mtq"), ("fmr_x", "size_fmr"), ("fmr_y", "size_fmr"), ("fmr_z", "size_fmr"), ("rcs", "size_rcs")):
         nm = parts[key]["nominal"]

@@ -62,10 +62,10 @@
 | `catalogue` | — | CAT-TENSOR-TECH-TENSORCMG-10M: selectable iff momentum, torque, mass and steady power are stated | pass | missing mass_g, power_steady_W |
 | `demand` | ais_3u | sizing of the final iteration (iter_8) present | pass |  |
 | `demand` | ais_3u | momentum and torque demand positive and finite | pass | h_req 2.806e-03 N m s, tau_req 5.757e-05 N m |
-| `demand` | ais_3u | class from req.ake (fine when <= 0.05 deg) | pass | coarse |
+| `demand` | ais_3u | class from req.ake (fine when <= 0.05 deg) | pass | coarse (the sizing took req.ake 5.0 deg; the case states none now) |
 | `demand` | ais_img_3u | sizing of the final iteration (iter_9) present | pass |  |
 | `demand` | ais_img_3u | momentum and torque demand positive and finite | pass | h_req 2.894e-03 N m s, tau_req 5.757e-05 N m |
-| `demand` | ais_img_3u | class from req.ake (fine when <= 0.05 deg) | pass | fine |
+| `demand` | ais_img_3u | class from req.ake (fine when <= 0.05 deg) | pass | fine (the sizing took req.ake 0.005 deg; the case states none now) |
 | `size_mtq` | ais_3u | SZ-ais_3u-MTQ: designed part with positive mass | pass | 0.008314 kg |
 | `size_mtq` | ais_3u | SZ-ais_3u-MTQP: designed part with positive mass | pass | 0.008314 kg |
 | `size_mtq` | ais_img_3u | SZ-ais_img_3u-MTQ: designed part with positive mass | pass | 0.006927 kg |
