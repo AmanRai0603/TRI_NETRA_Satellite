@@ -53,15 +53,15 @@ function [q, ok, cr, cm, g] = st_quest_head(rold, dq, bs, fov, noise_cross, smea
     ok = (ns >= 3);
     if ok
         rm = asils.pc.mm((asils.models.math.dcm(dq)).', rold);
-        h__800 = 8;
-        if h__800 < 0, h__800 = NaN; else, h__800 = sqrt(h__800); end
-        sc = ((noise_cross * smear) * h__800);
+        h__804 = 8;
+        if h__804 < 0, h__804 = NaN; else, h__804 = sqrt(h__804); end
+        sc = ((noise_cross * smear) * h__804);
         bm = zeros(32, 3);
         rr = zeros(32, 3);
         for i = (0):((ns) - 1)
             r = (cr((sel((i) + 1)) + 1, :)).';
-            h__801 = asils.models.starcat.st_aberrate(r, vb);
-            v = [rm(1, 1)*h__801(1) + rm(1, 2)*h__801(2) + rm(1, 3)*h__801(3); rm(2, 1)*h__801(1) + rm(2, 2)*h__801(2) + rm(2, 3)*h__801(3); rm(3, 1)*h__801(1) + rm(3, 2)*h__801(2) + rm(3, 3)*h__801(3)];
+            h__805 = asils.models.starcat.st_aberrate(r, vb);
+            v = [rm(1, 1)*h__805(1) + rm(1, 2)*h__805(2) + rm(1, 3)*h__805(3); rm(2, 1)*h__805(1) + rm(2, 2)*h__805(2) + rm(2, 3)*h__805(3); rm(3, 1)*h__805(1) + rm(3, 2)*h__805(2) + rm(3, 3)*h__805(3)];
             [t__729, t__730] = asils.pc.stream_normal3(g);
             n0 = t__729;
             g = t__730;

@@ -13,18 +13,18 @@ function [pass] = kpi_verdict(val, rv, sense_min)
             pass = 0;
         elseif sense_min
             if (val >= rv)
-                h__666 = 1;
+                h__670 = 1;
             else
-                h__666 = 0;
+                h__670 = 0;
             end
-            pass = h__666;
+            pass = h__670;
         else
             if (val <= rv)
-                h__667 = 1;
+                h__671 = 1;
             else
-                h__667 = 0;
+                h__671 = 0;
             end
-            pass = h__667;
+            pass = h__671;
         end
     end
 end

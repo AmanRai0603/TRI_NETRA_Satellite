@@ -1,7 +1,7 @@
-function [raan, a, inc, u0] = fast_orbit_start(sun, ltan_h, alt_km, inc_deg, u0_deg)
-%FAST_ORBIT_START  The fast orbit's start: its RAAN from the LTAN and the Sun at the epoch, its semi-major axis from the altitude
+function [raan, a, inc, u0] = fast_orbit_start(ra_sun, ltan_h, alt_km, inc_deg, u0_deg)
+%FAST_ORBIT_START  The fast orbit's start: its RAAN from the LTAN and the mean Sun at the epoch, its mean semi-major axis from the altitude
 %   alt_km [km], its inclination and argument of latitude from inc_deg and u0_deg [deg].
-%   sun: real[m][3] (passed in m)
+%   ra_sun: real[1] (passed a plain number)
 %   ltan_h: real[1] (passed a plain number)
 %   alt_km: real[1] (passed a plain number)
 %   inc_deg: real[1] (passed a plain number)
@@ -15,7 +15,7 @@ function [raan, a, inc, u0] = fast_orbit_start(sun, ltan_h, alt_km, inc_deg, u0_
     a = 0;
     inc = 0;
     u0 = 0;
-    raan = asils.models.orbitstart.ltan_raan(sun, ltan_h);
+    raan = asils.models.orbitstart.ltan_raan(ra_sun, ltan_h);
     a = (6378137 + (alt_km * 1000));
     inc = (inc_deg * (pi / 180));
     u0 = (u0_deg * (pi / 180));

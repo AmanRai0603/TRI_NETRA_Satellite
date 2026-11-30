@@ -28,11 +28,11 @@ function [a] = tb_legendre(s, b, gm, nmax)
     a = zeros(3, 1);
     for m = (2):(((nmax + 1)) - 1)
         mf = m;
-        h__552 = (rb)^((mf + 1));
-        if ~isreal(h__552), h__552 = NaN; end
-        h__553 = (rho)^((mf - 1));
-        if ~isreal(h__553), h__553 = NaN; end
-        k = ((gm / h__552) * h__553);
+        h__556 = (rb)^((mf + 1));
+        if ~isreal(h__556), h__556 = NaN; end
+        h__557 = (rho)^((mf - 1));
+        if ~isreal(h__557), h__557 = NaN; end
+        k = ((gm / h__556) * h__557);
         i = ((0):((3) - 1)).';
         a((i) + 1) = (reshape(a((i) + 1), [], 1) + (k .* (((mf * p((m) + 1)) .* reshape(rs((i) + 1), [], 1)) + (dp((m) + 1) .* (reshape(rbh((i) + 1), [], 1) - (u .* reshape(rs((i) + 1), [], 1)))))));
     end

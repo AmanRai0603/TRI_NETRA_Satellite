@@ -1632,8 +1632,14 @@ function y = call(name, x)
         case 'forcemodel::pop_coe2rv'
             [o1, o2] = asils.models.forcemodel.pop_coe2rv(x(1), x(2), x(3), x(4), x(5), x(6), x(7));
             y = [reshape(o1, [], 1); reshape(o2, [], 1)];
+        case 'forcemodel::mean_sun_ra'
+            [o1] = asils.models.forcemodel.mean_sun_ra(x(1));
+            y = [double(o1)];
+        case 'forcemodel::mean_to_osculating'
+            [o1, o2] = asils.models.forcemodel.mean_to_osculating(x(1), x(2), x(3), x(4), x(5), x(6), x(7), x(8), x(9));
+            y = [reshape(o1, [], 1); reshape(o2, [], 1)];
         case 'forcemodel::sso_initial'
-            [o1, o2, o3] = asils.models.forcemodel.sso_initial(reshape(x(1:3), 3, 1), x(4), x(5), x(6), x(7), x(8), x(9));
+            [o1, o2, o3] = asils.models.forcemodel.sso_initial(x(1), x(2), x(3), x(4), x(5), x(6), x(7));
             y = [reshape(o1, [], 1); reshape(o2, [], 1); double(o3)];
         case 'geodesy::geodetic_with'
             [o1, o2, o3] = asils.models.geodesy.geodetic_with(reshape(x(1:3), 3, 1), x(4), x(5));
@@ -1846,10 +1852,10 @@ function y = call(name, x)
             [o1] = asils.models.orbitfast.fast_start_sun(x(1));
             y = [reshape(o1, [], 1)];
         case 'orbitstart::ltan_raan'
-            [o1] = asils.models.orbitstart.ltan_raan(reshape(x(1:3), 3, 1), x(4));
+            [o1] = asils.models.orbitstart.ltan_raan(x(1), x(2));
             y = [double(o1)];
         case 'orbitstart::fast_orbit_start'
-            [o1, o2, o3, o4] = asils.models.orbitstart.fast_orbit_start(reshape(x(1:3), 3, 1), x(4), x(5), x(6), x(7));
+            [o1, o2, o3, o4] = asils.models.orbitstart.fast_orbit_start(x(1), x(2), x(3), x(4), x(5));
             y = [double(o1); double(o2); double(o3); double(o4)];
         case 'radiation::radiation_torque'
             [o1] = asils.models.radiation.radiation_torque(struct('n', {reshape(x(1:18), 3, 6).'}, 'a', {reshape(x(19:24), 6, 1)}, 'rho', {reshape(x(25:42), 3, 6).'}, 'sigma_n', {x(43)}, 'sigma_t', {x(44)}, 'vb_ratio', {x(45)}, 'rho_spec', {x(46)}, 'rho_diff', {x(47)}), reshape(x(48:50), 3, 1), x(51));

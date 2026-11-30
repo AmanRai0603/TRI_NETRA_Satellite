@@ -8,9 +8,9 @@ function [n] = onorm(v)
     scl = 0;
     sum = 1;
     for i = (0):((3) - 1)
-        h__288 = v((i) + 1);
-        if h__288 < 0, h__288 = -h__288; elseif h__288 == 0, h__288 = 0; end
-        t = h__288;
+        h__292 = v((i) + 1);
+        if h__292 < 0, h__292 = -h__292; elseif h__292 == 0, h__292 = 0; end
+        t = h__292;
         if (scl == t)
             sum = (sum + 1);
         elseif (scl < t)
@@ -23,7 +23,7 @@ function [n] = onorm(v)
             sum = (sum + (q2 * q2));
         end
     end
-    h__289 = sum;
-    if h__289 < 0, h__289 = NaN; else, h__289 = sqrt(h__289); end
-    n = (scl * h__289);
+    h__293 = sum;
+    if h__293 < 0, h__293 = NaN; else, h__293 = sqrt(h__293); end
+    n = (scl * h__293);
 end

@@ -212,7 +212,7 @@ class BuiltIn(unittest.TestCase):
             rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
             self.assertEqual(self.beh(nid), "method", nid)
             self.assertEqual(x["body"]["node"]["group_id"], "env", nid)
-            rev = {"env_srp_force": "S11.8c", "env_force_model": "S12.8"}.get(nid, "S7.6")      # S11.8c states the shadow's tolerance, S12.8 the SILS field's degree (EGM2008 20), the S7.6 text otherwise
+            rev = {"env_srp_force": "S11.8c", "env_force_model": "S12.10b", "env_orbit_start": "S12.10b"}.get(nid, "S7.6")      # S11.8c states the shadow's tolerance, S12.8 the SILS field's degree (EGM2008 20), S12.10b the mean start (E12, P12) of both, the S7.6 text otherwise
             self.assertIn(f"the developer's revision {rev}", rows[("code", "pseudocode")][1], nid)
             self.assertTrue(rows[("code", "transcribes")][0], nid)
             self.assertEqual(rows[("code", "generate")][0], target, nid)

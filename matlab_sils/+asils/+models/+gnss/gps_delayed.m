@@ -29,11 +29,11 @@ function [te, r, v] = gps_delayed(ht, hr, hv, hn, latency, t)
         end
         if (((k + 1) == hn) || (tl <= ht((k) + 1)))
             if (tl > ht((k) + 1))
-                h__723 = tl;
+                h__727 = tl;
             else
-                h__723 = ht((k) + 1);
+                h__727 = ht((k) + 1);
             end
-            te = h__723;
+            te = h__727;
             r = (hr((k) + 1, :)).';
             v = (hv((k) + 1, :)).';
         else

@@ -65,6 +65,7 @@
   "env_force_third_body": 1.0,
   "env_kp_default": 2.0,
   "env_leap_second_expiry_mjd": 61584.0,
+  "env_ltan_convention": 1.0,
   "env_orbit_precision_default": 1.0,
   "env_orbit_step": 10.0,
   "env_refresh_step": 1.0,

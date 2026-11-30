@@ -9,8 +9,8 @@ function [r, phi, lam] = body_angles(rb)
     phi = 0;
     lam = 0;
     r = asils.models.gravity.onorm(rb);
-    h__497 = asin((rb(3) / r));
-    if ~isreal(h__497), h__497 = NaN; end
-    phi = h__497;
+    h__501 = asin((rb(3) / r));
+    if ~isreal(h__501), h__501 = NaN; end
+    phi = h__501;
     lam = atan2(rb(2), rb(1));
 end

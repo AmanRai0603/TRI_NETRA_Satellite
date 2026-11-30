@@ -4,8 +4,8 @@ function O = init(P)
 %
 %   The orbit is env's: the force set (asils.models.forcemodel.sils_forces with the reflectivity's Cr, sils_cr), every
 %   force and what it reads (the time scales, DE440, the Earth's frame and rate, the field, the atmosphere and its
-%   indices: asils.orbit.accel) and the start (forcemodel's sso_initial: a = Re + alt, the RAAN from the LTAN and the
-%   DE440 Sun's right ascension at the epoch, the argument of latitude u0), all generated into +asils/+models. What is
+%   indices: asils.orbit.accel) and the start (forcemodel's sso_initial: the mean a = Re + alt, the RAAN from the LTAN as mean solar time and the mean
+%   Sun's right ascension at the epoch, the argument of latitude u0, the mean elements converted to the osculating state), all generated into +asils/+models. What is
 %   written here is the world those calls are handed (the engine's adcs-pop World::new): the epoch, the spacecraft, the
 %   run's space weather, the gravity workspace, the Earth's rate. The Octave POP (matlab_sils/pop) is not called: it is
 %   the vendored referent the generated models are held to (tests/run_all_tests.m t_orbit_vs_pop).
@@ -21,10 +21,10 @@ function O = init(P)
     W = asils.orbit.world(W, P.env);
     K = asils.models.de440.de440_constants();
 
-    % the start: the DE440 Sun at the epoch, the geometry env's
-    T  = asils.models.timescales.convert_utc(W.epoch(1), W.epoch(2), W.epoch(3), W.epoch(4), W.epoch(5), W.epoch(6), 0);
-    E  = asils.orbit.ephem(T.tdb_jd);
-    [r0, v0, raan] = asils.models.forcemodel.sso_initial(E.sun_unit, o.alt_km, o.ecc, o.inc_deg, o.ltan_h, o.argp_deg, o.u0_deg);
+    % the start: the mean elements and the mean Sun at the epoch's UTC Julian date, converted to the osculating state, the
+    % geometry env's (S12.10b: env_ltan_convention, mean solar time; P12, mean elements)
+    jd = asils.models.timescales.cal2jd(W.epoch(1), W.epoch(2), W.epoch(3), W.epoch(4), W.epoch(5), W.epoch(6));
+    [r0, v0, raan] = asils.models.forcemodel.sso_initial(jd, o.alt_km, o.ecc, o.inc_deg, o.ltan_h, o.argp_deg, o.u0_deg);
 
     O.W = W; O.h = o.step_s;
     O.raan_rad = raan; O.inc_rad = o.inc_deg*pi/180; O.a_m = asils.relations.orbit.radius(o.alt_km*1e3);

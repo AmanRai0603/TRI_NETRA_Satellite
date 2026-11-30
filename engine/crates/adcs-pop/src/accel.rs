@@ -410,12 +410,11 @@ pub fn frac_rot(c0: &M3, c1: &M3, s: f64) -> M3 {
     mm(&r, c0)
 }
 
-/// The orbit geometry of asils.orbit.init: a = Re + alt, RAAN from the LTAN and the DE440
-/// Sun right ascension at the epoch, argument of latitude u0 -> (r0, v0, raan).
+/// The orbit geometry of asils.orbit.init: the mean elements a = Re + alt, i, the RAAN from the LTAN as mean solar time (the
+/// mean Sun at the epoch, env_ltan_convention) and the argument of latitude u0, converted to the osculating state the
+/// integrator starts from -> (r0, v0, mean raan) (S12.10b, P12 and E12).
 pub fn sso_initial(w: &World, alt_km: f64, ecc: f64, inc_deg: f64, ltan_h: f64, argp_deg: f64, u0_deg: f64) -> Result<(V3, V3, f64), crate::PopError> {
     let e = w.epoch;
-    let t = time::convert_utc(e[0], e[1], e[2], e[3], e[4], e[5], 0.0);
-    let eph = w.eph.as_ref().ok_or_else(|| crate::PopError::Data("the SSO geometry needs the DE440 kernel".into()))?;
-    let ei = eph.inputs(t.tdb_jd);
-    Ok(fm::sso_initial(ei.sun_unit, alt_km, ecc, inc_deg, ltan_h, argp_deg, u0_deg))
+    let jd_utc = time::cal2jd(e[0], e[1], e[2], e[3], e[4], e[5]);
+    Ok(fm::sso_initial(jd_utc, alt_km, ecc, inc_deg, ltan_h, argp_deg, u0_deg))
 }

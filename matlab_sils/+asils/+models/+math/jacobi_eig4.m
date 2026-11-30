@@ -16,21 +16,21 @@ function [lam, v] = jacobi_eig4(k)
             p = pp((pi_) + 1);
             q = qq((pi_) + 1);
             apq = a((p) + 1, (q) + 1);
-            h__611 = apq;
-            if h__611 < 0, h__611 = -h__611; elseif h__611 == 0, h__611 = 0; end
-            if (h__611 >= 1e-300)
+            h__615 = apq;
+            if h__615 < 0, h__615 = -h__615; elseif h__615 == 0, h__615 = 0; end
+            if (h__615 >= 1e-300)
                 th = ((a((q) + 1, (q) + 1) - a((p) + 1, (p) + 1)) / (2 * apq));
-                h__612 = th;
-                if h__612 < 0, h__612 = -h__612; elseif h__612 == 0, h__612 = 0; end
-                h__613 = ((th * th) + 1);
-                if h__613 < 0, h__613 = NaN; else, h__613 = sqrt(h__613); end
-                t = (sign(th) / (h__612 + h__613));
+                h__616 = th;
+                if h__616 < 0, h__616 = -h__616; elseif h__616 == 0, h__616 = 0; end
+                h__617 = ((th * th) + 1);
+                if h__617 < 0, h__617 = NaN; else, h__617 = sqrt(h__617); end
+                t = (sign(th) / (h__616 + h__617));
                 if (th == 0)
                     t = 1;
                 end
-                h__614 = ((t * t) + 1);
-                if h__614 < 0, h__614 = NaN; else, h__614 = sqrt(h__614); end
-                c = (1 / h__614);
+                h__618 = ((t * t) + 1);
+                if h__618 < 0, h__618 = NaN; else, h__618 = sqrt(h__618); end
+                c = (1 / h__618);
                 sn = (t * c);
                 i = ((0):((4) - 1)).';
                 aip = a((i) + 1, (p) + 1);

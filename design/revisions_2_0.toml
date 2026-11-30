@@ -5163,3 +5163,39 @@ source = "Montenbruck and Gill (2000), Satellite Orbits, section 3.4.2 (the coni
 generate = ["adcs-sim-core"]
 uses = ["spec/physics/constants.pc"]
 why = "the loop's shadow is POP's fine model, an oblate Earth with its atmosphere, not a sphere (E11)"
+
+[[revision]]
+id = "S12.10b"
+at = "2026-11-30T09:00:00Z"
+by = "the developer"
+about = "P12 and E12 of docs/S12_INVENTORY.md (S12.10; decision DR-env-009, owner questions 12 and 13, the defaults, the developer's proposal, unsigned). E12: the start took the RAAN from the apparent Sun (the DE440 Sun's right ascension) plus (LTAN - 12) 15 deg, up to 4 deg of RAAN from the mean solar time a launch provider quotes (3.5 deg on 2027-02-11, 4.1 deg on 2027-11-03); it takes it from the MEAN Sun now (env_ltan_convention, stated: 1 mean solar time), mean_sun_ra: the Sun's mean longitude less the aberration constant (Meeus, Astronomical Algorithms, ch. 28), carried to J2000 by the precession in right ascension. P12: the start took its elements as osculating, so the orbit's mean semi-major axis sat 9.4 km off the altitude asked at u0 = 0 and the node drifted against the mean Sun at 0.003 deg/day on J2-J6 (the case's inclination 97.593 deg is the J2 closed form at the MEAN a); it takes them as MEAN elements now and converts them to the osculating state by J2's first-order short-period terms of a near-circular orbit (mean_to_osculating, Kozai 1959 and Brouwer 1959 with e = 0, as Hoots and Roehrich 1980 give them). THE EXPRESSIONS ARE FROM MEMORY: neither Eckstein-Ustinov's papers (the owner's question 13 names them) nor Meeus nor Hoots and Roehrich could be read here, so the conversion is the near-circular J2 first-order theory in the form of SGP4's final step, not Eckstein-Ustinov as written; adcs-pop tests/mean_start.rs holds it to what does not depend on the memory (Lagrange's equation for the semi-major axis, the average of the flown osculating elements, the node's drift, and the mean Sun from the sidereal-time relation with Meeus's whole precession rotation). Unsigned: the developer's revision"
+
+[[revision.node]]
+id = "env_ltan_convention"
+group = "env"
+parent = "m2"
+label = "What the LTAN is, mean or apparent solar time"
+behaviour = "stated"
+question = "Is the local time of the ascending node (the case's orbit.ltan) read as mean solar time, 1, or as apparent solar time (the Sun the ephemeris gives), 0, when the orbit's RAAN is set from it?"
+content = [["value", "number", "1"], ["value", "source", "DR-env-009 (owner question 12, the default, the launch-provider convention; the developer's proposal, unsigned): LTAN is mean solar time, so RAAN = RA(mean Sun) + (LTAN - 12) 15 deg with the mean Sun of env_force_model's mean_sun_ra (Meeus 1998, ch. 28; the Astronomical Almanac's sidereal-time relation). Measured against the sidereal-time relation with Meeus's whole precession rotation (adcs-pop tests/mean_start.rs): the RAAN is within 0.01 deg of RA(mean Sun) + (LTAN - 12) 15 deg on six dates between 2026 and 2030; with the apparent Sun it was 3.5 deg off on 2027-02-11 and 4.1 deg on 2027-11-03. The apparent reading (0) is not kept as a switch: the engine and the twin fly the mean Sun, and a case that states its LTAN as apparent revisits the decision (DR-env-009's revisit_when)"]]
+why = "the reading of the LTAN as a stated node (DR-env-009's sets: env_ltan_convention), so that a run's record says which Sun the RAAN was taken from"
+
+[[revision.method]]
+node = "env_force_model"
+pseudocode = "design/revisions/S12.10b/forcemodel.pc"
+path = "env/forcemodel.pc"
+transcribes = "design/revisions/S12.8/forcemodel.pc as S12.8 left it, with sso_initial taking the UTC Julian date (not the DE440 Sun) and the elements as mean elements: the RAAN from mean_sun_ra, the state from mean_to_osculating"
+source = "Meeus (1998), Astronomical Algorithms, 2nd ed., ch. 28 (the Sun's mean longitude, the equation of time) and eq. 21.2 (precession; from memory, not read here); Kozai (1959), The motion of a close earth satellite, and Brouwer (1959), Solution of the problem of artificial satellite theory without drag (the first-order J2 short-period terms; from memory); Hoots and Roehrich (1980), Spacetrack Report No. 3 (the same terms for e = 0 as SGP4's final step; from memory); Vallado (2013), Fundamentals of Astrodynamics and Applications, 4th ed., algorithm 10 and section 11.4.2; Eckstein and Ustinov (owner question 13: NOT READ HERE); EGM2008 (Pavlis et al. 2012) for J2 and its radius"
+generate = ["adcs-pop"]
+uses = ["env/drag.pc", "env/srp.pc", "env/erp.pc", "env/thirdbody.pc", "env/gsi.pc", "env/gravity.pc", "env/densitymodel.pc", "env/de440.pc", "env/timescales.pc", "env/egm2008.pc"]
+why = "the sun-synchronous start from the mean Sun and mean elements, generated into adcs-pop and the twin (E12, P12)"
+
+[[revision.method]]
+node = "env_orbit_start"
+pseudocode = "design/revisions/S12.10b/orbitstart.pc"
+path = "env/orbitstart.pc"
+transcribes = "design/revisions/S7.6/orbitstart.pc as S7.6 left it, with the RAAN from the mean Sun's right ascension (a number the engine's set-up takes from env_force_model's mean_sun_ra) in place of the Sun vector, the semi-major axis a mean one"
+source = "Vallado (2013), Fundamentals of Astrodynamics and Applications, 4th ed., section 11.4.2 (the sun-synchronous node and its local time: mean solar time); DR-env-009"
+generate = ["adcs-sim"]
+uses = ["spec/physics/constants.pc"]
+why = "the fast orbit's start from the mean Sun, as a method of env (E12)"

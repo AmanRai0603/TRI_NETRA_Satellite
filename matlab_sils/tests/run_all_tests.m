@@ -60,13 +60,43 @@ function m = t_kinematics()
 end
 
 function m = t_sso_start()
-    % env's sso_initial: the ascending node sits at the LTAN's angle from the Sun's right ascension
-    s = [cosd(30); sind(30); 0];
-    [r, v, raan] = asils.models.forcemodel.sso_initial(s, 550, 0, 97.6, 10.5, 0, 0);
-    want = mod(30 + (10.5 - 12)*15, 360);
-    assert(abs(raan*180/pi - want) < 1e-9, 'RAAN %.6f deg vs %.6f', raan*180/pi, want);
-    assert(abs(norm(r) - 6378137 - 550e3) < 1e-3 && abs(acosd(dot(cross(r, v), [0;0;1])/norm(cross(r, v))) - 97.6) < 1e-9, 'a, i');
-    m = sprintf('RAAN %.2f deg at LTAN 10:30, a and i as asked', raan*180/pi);
+    % env's sso_initial (S12.10b): the node is the mean Sun's right ascension plus the LTAN's angle from noon, and the start is
+    % the MEAN elements converted to the osculating state. The expected mean Sun is the sidereal-time relation, GMST = RA(mean
+    % Sun) + 12 h + UT (Meeus 12.4), brought to J2000 by Meeus 21's rotation (zeta, z, theta) in the Octave test, the Rust
+    % test's oracle again (adcs-pop tests/mean_start.rs): 2027-02-11 12 h UTC, JD 2461448.0.
+    jd = 2461448.0;
+    T = (jd - 2451545.0)/36525;
+    gmst = 280.46061837 + 360.98564736629*(jd - 2451545.0) + 0.000387933*T^2 - T^3/38710000;
+    ut = 360*mod(jd + 0.5, 1);
+    ra_date = mod(gmst - 180 - ut, 360)*pi/180;
+    s_ = pi/180/3600;
+    zeta = (2306.2181*T + 0.30188*T^2 + 0.017998*T^3)*s_;
+    z_   = (2306.2181*T + 1.09468*T^2 + 0.018203*T^3)*s_;
+    th   = (2004.3109*T - 0.42665*T^2 - 0.041833*T^3)*s_;
+    % the equator-of-date point back to J2000: the transpose of the rotation Meeus's equations make of J2000 unit vectors
+    img = @(a, d) deal_(a, d, zeta, z_, th);
+    P = [img(0, 0), img(pi/2, 0), img(0, pi/2)];          % columns: the images of x, y, z of J2000
+    vj = P'*[cos(ra_date); sin(ra_date); 0];
+    ra_mean = mod(atan2(vj(2), vj(1))*180/pi, 360);
+    [r, v, raan] = asils.models.forcemodel.sso_initial(jd, 550, 0, 97.593, 10.5, 0, 0);
+    want = mod(ra_mean + (10.5 - 12)*15, 360);
+    assert(abs(mod(raan*180/pi - want + 180, 360) - 180) < 0.01, 'RAAN %.4f deg vs %.4f', raan*180/pi, want);
+    % the osculating a is the mean a plus 3/2 J2 Re^2/a sin^2 i (Lagrange's equation, cos 2u = 1 at u = 0)
+    K = asils.models.de440.de440_constants();
+    a_mean = K.re_earth + 550e3;
+    a_osc = 1/(2/norm(r) - dot(v, v)/K.mu_earth);
+    j2 = 1.0826e-3;
+    want_da = 1.5*j2*6378136.3^2/a_mean*sind(97.593)^2;
+    assert(abs((a_osc - a_mean) - want_da) < 0.02*want_da, 'osculating a - mean a %.1f m vs %.1f m', a_osc - a_mean, want_da);
+    m = sprintf('RAAN %.2f deg at LTAN 10:30 from the mean Sun; osculating a %.0f m above the mean (closed form %.0f)', raan*180/pi, a_osc - a_mean, want_da);
+end
+
+function p = deal_(a, d, zeta, z_, th)
+    A = cos(d)*sin(a + zeta);
+    B = cos(th)*cos(d)*cos(a + zeta) - sin(th)*sin(d);
+    C = sin(th)*cos(d)*cos(a + zeta) + cos(th)*sin(d);
+    ra = atan2(A, B) + z_;  de = asin(C);
+    p = [cos(de)*cos(ra); cos(de)*sin(ra); sin(de)];
 end
 
 function m = t_case()

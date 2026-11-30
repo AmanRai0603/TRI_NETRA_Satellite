@@ -45,9 +45,11 @@ impl Truth {
             let (r0, v0, raan) = sso_initial(&w, c.alt_km, c.ecc, c.inc_deg, c.ltan_h, 0.0, c.u0_deg)?;
             Ok((Truth::Pop(Box::new(InLoop::new(w, c.orbit_step_s, r0, v0)?)), raan))
         } else {
-            // env_orbit_start: the RAAN from the LTAN and the Sun at the epoch, a, i and u0 (gen::orbitstart)
-            let (raan, a, inc, u0) = crate::gen::orbitstart::fast_orbit_start(orbit::start_sun(c.jd0), c.ltan_h, c.alt_km, c.inc_deg, c.u0_deg);
-            let (r0, v0) = orbit::coe2rv(a, c.ecc, inc, raan, 0.0, u0);
+            // env_orbit_start: the RAAN from the LTAN and the MEAN Sun at the epoch (env_ltan_convention), the mean a, i and u0
+            // (gen::orbitstart), the mean elements converted to the osculating state by J2's short-period terms (S12.10b, P12)
+            use adcs_pop::gen::forcemodel::{mean_sun_ra, mean_to_osculating};
+            let (raan, a, inc, u0) = crate::gen::orbitstart::fast_orbit_start(mean_sun_ra(c.jd0), c.ltan_h, c.alt_km, c.inc_deg, c.u0_deg);
+            let (r0, v0) = mean_to_osculating(a, c.ecc, inc, raan, 0.0, u0, orbit::MU, orbit::RE, adcs_sim_core::gen::orbitfast::FAST_J[2]);
             let o = Orbit::new(OrbitCfg { jd0_utc: c.jd0, step_s: c.orbit_step_s, zonal_max: c.zonal_max, third_body: c.third_body, drag: c.drag, srp: c.srp,
                 mass_kg: c.mass_kg, area_m2: c.aref_m2, cd: c.cd, cr: adcs_pop::gen::forcemodel::sils_cr(c.refl), density_scale: c.density_scale }, r0, v0);
             Ok((Truth::Fast(o, c.jd0), raan))

@@ -1,7 +1,9 @@
-function [r, v, raan] = sso_initial(sun_unit, alt_km, ecc, inc_deg, ltan_h, argp_deg, u0_deg)
-%SSO_INITIAL  The orbit geometry of asils.orbit.init: a = Re + alt, the RAAN from the LTAN and the Sun's right ascension (its unit
-%   vector at the epoch, DE440), the argument of latitude u0 [deg]: the state and the RAAN [rad].
-%   sun_unit: real[1][3] (passed a plain number)
+function [r, v, raan] = sso_initial(jd_utc, alt_km, ecc, inc_deg, ltan_h, argp_deg, u0_deg)
+%SSO_INITIAL  The orbit geometry of asils.orbit.init: the MEAN elements a = Re + alt, the inclination, the RAAN from the LTAN as mean solar
+%   time (the mean Sun's right ascension at the epoch, jd_utc, mean_sun_ra) and the argument of latitude u0 [deg], converted to
+%   the osculating state the integrator starts from (mean_to_osculating, over the default field's J2): the state and the mean
+%   RAAN [rad]. Before S12.10b the RAAN came from the DE440 Sun (the apparent Sun) and the elements were taken as osculating.
+%   jd_utc: real[1] (passed a plain number)
 %   alt_km: real[1] (passed a plain number)
 %   ecc: real[1] (passed a plain number)
 %   inc_deg: real[1] (passed a plain number)
@@ -15,12 +17,15 @@ function [r, v, raan] = sso_initial(sun_unit, alt_km, ecc, inc_deg, ltan_h, argp
     r = zeros(3, 1);
     v = zeros(3, 1);
     raan = 0;
+    D__EGM2008_C = asils.models.egm2008.EGM2008_C();
+    D__EGM2008_RE = asils.models.egm2008.EGM2008_RE();
     k = asils.models.de440.de440_constants();
     a = (k.re_earth + (alt_km * 1000));
     inc = ((inc_deg * pi) / 180);
-    ra_sun = atan2(sun_unit(2), sun_unit(1));
-    raan = asils.models.timescales.omod((ra_sun + ((((ltan_h - 12) * 15) * pi) / 180)), (2 * pi));
-    [t__492, t__493] = asils.models.forcemodel.pop_coe2rv(a, ecc, inc, raan, ((argp_deg * pi) / 180), ((u0_deg * pi) / 180), k.mu_earth);
+    raan = asils.models.timescales.omod((asils.models.forcemodel.mean_sun_ra(jd_utc) + ((((ltan_h - 12) * 15) * pi) / 180)), (2 * pi));
+    h__288 = 5;
+    if h__288 < 0, h__288 = NaN; else, h__288 = sqrt(h__288); end
+    [t__492, t__493] = asils.models.forcemodel.mean_to_osculating(a, ecc, inc, raan, ((argp_deg * pi) / 180), ((u0_deg * pi) / 180), k.mu_earth, D__EGM2008_RE(1), ((-(D__EGM2008_C(43))) * h__288));
     r = t__492;
     v = t__493;
 end

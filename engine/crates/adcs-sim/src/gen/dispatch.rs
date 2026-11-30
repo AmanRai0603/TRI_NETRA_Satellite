@@ -274,13 +274,13 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             out.push(r.1.rho_gcm3); out.push(r.1.rho_kgm3); out.push(r.1.t_k); out.push(r.1.tinf_k); for v in r.1.n_cm3.iter() { let v = *v; out.push(v); } for v in r.1.rho_species.iter() { let v = *v; out.push(v); } out.push(r.1.mbar_amu);
         }
         "orbitstart::ltan_raan" => {
-            if x.len() != 4 { return None; }
-            let r = crate::orbitstart::ltan_raan([x[0], x[1], x[2]], x[3]);
+            if x.len() != 2 { return None; }
+            let r = crate::orbitstart::ltan_raan(x[0], x[1]);
             out.push(r);
         }
         "orbitstart::fast_orbit_start" => {
-            if x.len() != 7 { return None; }
-            let r = crate::orbitstart::fast_orbit_start([x[0], x[1], x[2]], x[3], x[4], x[5], x[6]);
+            if x.len() != 5 { return None; }
+            let r = crate::orbitstart::fast_orbit_start(x[0], x[1], x[2], x[3], x[4]);
             out.push(r.0);
             out.push(r.1);
             out.push(r.2);

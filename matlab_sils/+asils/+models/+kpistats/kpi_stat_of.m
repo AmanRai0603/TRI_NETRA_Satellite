@@ -14,10 +14,10 @@ function [v, w, tmp] = kpi_stat_of(w, m, st, tmp)
         if (st == 0)
             acc = (-(1.7976931348623157e+308));
             for i = (0):((m) - 1)
-                h__676 = acc;
-                h__677 = w((i) + 1);
-                if h__677 > h__676, h__676 = h__677; end
-                acc = h__676;
+                h__680 = acc;
+                h__681 = w((i) + 1);
+                if h__681 > h__680, h__680 = h__681; end
+                acc = h__680;
             end
             v = acc;
         elseif (st == 1)
@@ -25,9 +25,9 @@ function [v, w, tmp] = kpi_stat_of(w, m, st, tmp)
             for i = (0):((m) - 1)
                 s = (s + (w((i) + 1) * w((i) + 1)));
             end
-            h__678 = (s / m);
-            if h__678 < 0, h__678 = NaN; else, h__678 = sqrt(h__678); end
-            v = h__678;
+            h__682 = (s / m);
+            if h__682 < 0, h__682 = NaN; else, h__682 = sqrt(h__682); end
+            v = h__682;
         elseif (st == 2)
             s2 = (-(0));
             for i = (0):((m) - 1)

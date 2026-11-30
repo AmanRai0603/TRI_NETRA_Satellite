@@ -29,20 +29,20 @@ function [t] = kpi_binomial_tail(n, k, p, upper)
             end
         end
     else
-        h__679 = log(p);
-        if ~isreal(h__679), h__679 = NaN; end
-        lp = h__679;
-        h__680 = log((1 - p));
-        if ~isreal(h__680), h__680 = NaN; end
-        lq = h__680;
+        h__683 = log(p);
+        if ~isreal(h__683), h__683 = NaN; end
+        lp = h__683;
+        h__684 = log((1 - p));
+        if ~isreal(h__684), h__684 = NaN; end
+        lq = h__684;
         lc = 0;
         for i = (0):(((n + 1)) - 1)
             if (i > 0)
-                h__681 = log(((n - i) + 1));
-                if ~isreal(h__681), h__681 = NaN; end
-                h__682 = log(i);
-                if ~isreal(h__682), h__682 = NaN; end
-                lc = ((lc + h__681) - h__682);
+                h__685 = log(((n - i) + 1));
+                if ~isreal(h__685), h__685 = NaN; end
+                h__686 = log(i);
+                if ~isreal(h__686), h__686 = NaN; end
+                lc = ((lc + h__685) - h__686);
             end
             inside = (i <= k);
             if upper
@@ -52,9 +52,9 @@ function [t] = kpi_binomial_tail(n, k, p, upper)
                 t = (t + exp(((lc + (i * lp)) + ((n - i) * lq))));
             end
         end
-        h__683 = t;
-        h__684 = 1;
-        if h__684 < h__683, h__683 = h__684; end
-        t = h__683;
+        h__687 = t;
+        h__688 = 1;
+        if h__688 < h__687, h__687 = h__688; end
+        t = h__687;
     end
 end
