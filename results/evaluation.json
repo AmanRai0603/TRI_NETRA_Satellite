@@ -1396,7 +1396,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 17 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 18 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_dst_default",
@@ -2015,6 +2015,24 @@
     "si": null,
     "value": "",
     "why": "computed during a run (generated into adcs-sim-core): its inputs a, e, inc, raan, argp, nu, mu are the run's state and the product it flies, not rows of the design"
+   },
+   {
+    "id": "env_wind_model",
+    "group": "env",
+    "label": "Thermospheric wind (the truth)",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 3 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
+    "id": "env_wind_scale_default",
+    "group": "env",
+    "label": "Thermospheric wind's scale a run takes when it states none",
+    "state": "stated",
+    "si": 1.0,
+    "value": "1",
+    "why": "the design, DR-env-008 (owner question 11, the default, the developer's proposal, unsigned): the wind is on at its stated magnitude, and a campaign's wind dispersion scales it; 0 gives the co-rotating atmosphere alone, the flight before S12.10c"
    },
    {
     "id": "env_xys06_series",
@@ -13398,7 +13416,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-pop): its module's 17 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-pop): its module's 18 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "env_dst_default",
@@ -14017,6 +14035,24 @@
     "si": null,
     "value": "",
     "why": "computed during a run (generated into adcs-sim-core): its inputs a, e, inc, raan, argp, nu, mu are the run's state and the product it flies, not rows of the design"
+   },
+   {
+    "id": "env_wind_model",
+    "group": "env",
+    "label": "Thermospheric wind (the truth)",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 3 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
+    "id": "env_wind_scale_default",
+    "group": "env",
+    "label": "Thermospheric wind's scale a run takes when it states none",
+    "state": "stated",
+    "si": 1.0,
+    "value": "1",
+    "why": "the design, DR-env-008 (owner question 11, the default, the developer's proposal, unsigned): the wind is on at its stated magnitude, and a campaign's wind dispersion scales it; 0 gives the co-rotating atmosphere alone, the flight before S12.10c"
    },
    {
     "id": "env_xys06_series",

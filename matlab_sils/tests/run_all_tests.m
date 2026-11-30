@@ -767,7 +767,7 @@ function m = t_orbit_vs_pop()
     pop_path_();
     P = asils.config('nadir_hold_ais', fullfile(asils.util.root(), 'cases', 'ais_3u.csv'), struct());
     P.sim.duration_s = 600;
-    O = asils.orbit.init(P);
+    O = nofacets_(asils.orbit.init(P));
     assert(strcmp(O.W.build, 'A') && P.env.frame_build == 1, 'the twin flies the Earth frame the design states (env_earth_frame_build 1: build A)');
     cfg = pop_cfg_(P, O.y0);
     evalc('W = op.buildWorld(cfg);');
@@ -778,7 +778,7 @@ function m = t_orbit_vs_pop()
         da = max(da, norm(a1 - a2)/norm(a2));
     end
     assert(da < 1e-14, 'the generated force model vs POP''s op.accel: %.2e relative', da);
-    O = asils.orbit.init(P);
+    O = nofacets_(asils.orbit.init(P));
     cfg.tspan = 600; cfg.output = struct('times', [0; 300; 555; 600]);
     cfg.integrator = struct('method', 'rk78', 'rtol', 1e-12, 'atol', 1e-12);
     evalc('sol = op.propagate(cfg);');
@@ -789,6 +789,17 @@ function m = t_orbit_vs_pop()
     end
     assert(e < 1.0, 'in-loop vs POP rk78 differ by %.3f m', e);
     m = sprintf('force model vs POP %.1e relative; in-loop orbit vs POP op.propagate rk78: max %.3f m over 600 s', da, e);
+end
+
+function O = nofacets_(O)   % the world without the facets and the wind
+    % The vendored POP, the referent, has no projected-area drag (S12.10c, P10: the cannonball on the area the facets present): its
+    % cannonball is the reference area. The comparison holds what the two share, the force set on the reference area (a spacecraft with
+    % no facets, which the design's `projected` takes as the reference area), so the facets are taken off the world and the two nodes
+    % the start computed are made again; the facets' drag is held by t_facet_drag. Nor has POP the wind (S12.10c, E15, env_wind_model:
+    % the truth's), so the world's wind scale is 0 (held by t_wind).
+    O.W.sc = rmfield(O.W.sc, 'facets'); O.W.wind_scale = 0;
+    [O.a0, O.x0] = asils.orbit.node(0, O.y0, O.W);
+    O = asils.orbit.advance(O);
 end
 
 function pop_path_()
@@ -809,7 +820,7 @@ function cfg = pop_cfg_(P, y0)
     cfg.gravityField = struct('field', fullfile(asils.util.root(), '..', 'engine', 'crates', 'adcs-pop', 'data', 'gravity_tides', 'EGM2008_n20.gfc'), 'degree', fs.grav_degree);
     gm = {'twobody', 'zonal', 'sphharm'}; tb = {'battin', 'direct', 'tidal', 'legendre'};
     at = {'exponential', 'nrlmsise', 'jb2008', 'dtm2020', 'dtm2020_research'}; ec = {'cylindrical', 'conical', 'fine'};
-    dm = {'cannonball', 'panel'}; sm = {'cannonball', 'boxwing'};
+    dm = {'cannonball', 'panel', 'cannonball'}; sm = {'cannonball', 'boxwing'};      % the design's 'projected' (2) is POP's cannonball with no facets
     cfg.forces.gravity   = struct('on', true, 'model', gm{fs.grav_model + 1}, 'degree', fs.grav_degree, 'order', fs.grav_order);
     cfg.forces.thirdbody = struct('on', fs.tb_on, 'model', tb{fs.tb_model + 1});
     cfg.forces.drag      = struct('on', fs.drag_on, 'model', dm{fs.drag_model + 1}, 'atmos', at{fs.drag_atmos + 1}, 'corotate', fs.drag_corotate);

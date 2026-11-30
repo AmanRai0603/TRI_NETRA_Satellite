@@ -4,7 +4,7 @@
 
 ## ais_3u
 
-From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not computed, 191 stated. Closures: 34 blocked, 4 fail.
+From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1042 not computed, 192 stated. Closures: 34 blocked, 4 fail.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -107,6 +107,7 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 | `env_torque_gravity_gradient` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_on: [true; 4], the first) |
 | `env_torque_magnetic` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_on: [true; 4], the fourth) |
 | `env_torque_radiation` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_on: [true; 4], the third) |
+| `env_wind_scale_default` | env | stated | 1 | the design, DR-env-008 (owner question 11, the default, the developer's proposal, unsigned): the wind is on at its stated magnitude, and a campaign's wind dispersion scales it; 0 gives the co-rotating atmosphere alone, the flight before S12.10c |
 | `fsw_param_J` | fsw | computed | [[0.0067, 0, 0], [0, 0.042, 0], [0, 0, 0.042]] (SI) | fsw_body_model(j, m_res, sun_axis, boresight) -> jf |
 | `fsw_param_aberration_source` | fsw | stated | 1 | the design, DR-nav-001 (design/decisions/DR-nav-001.toml), the owner's default: the onboard correction of the star tracker's attitude takes the GNSS velocity plus the Earth's velocity from the Sun model's derivative, 1; 0 takes none; the developer's, unsigned |
 | `fsw_param_auto_next` | fsw | stated | 255 | the design, the scenario's fsw.auto_next; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs modes_and_laws (none when it names none: MODE_NONE, 255) |
@@ -300,7 +301,7 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1041), by why:**
+**Not computed (1042), by why:**
 
 - no value, relation or pseudocode yet: 755 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
@@ -315,8 +316,8 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
 - its module has 10 functions and names none for this node (by its id or its output's symbol): 4 (design_loop_converge, design_loop_redundancy, design_loop_robustness, fsw_param_mtq_Klqr)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
+- its module has 3 functions and names none for this node (by its id or its output's symbol): 3 (design_sizing_rcs, env_wind_model, l3_budget_row_05)
 - its module has 7 functions and names none for this node (by its id or its output's symbol): 2 (catalogue_datasheet_derive, design_sizing_sensors)
-- its module has 3 functions and names none for this node (by its id or its output's symbol): 2 (design_sizing_rcs, l3_budget_row_05)
 - its module has 17 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 6 functions and names none for this node (by its id or its output's symbol): 1 (design_power_system)
 - the case does not state pointing.et: 1 (gp_3)
@@ -368,7 +369,7 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1041 not 
 
 ## ais_img_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not computed, 194 stated. Closures: 33 blocked, 4 fail, 1 pass.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1034 not computed, 195 stated. Closures: 33 blocked, 4 fail, 1 pass.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -471,6 +472,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not 
 | `env_torque_gravity_gradient` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_on: [true; 4], the first) |
 | `env_torque_magnetic` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_on: [true; 4], the fourth) |
 | `env_torque_radiation` | env | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (env_on: [true; 4], the third) |
+| `env_wind_scale_default` | env | stated | 1 | the design, DR-env-008 (owner question 11, the default, the developer's proposal, unsigned): the wind is on at its stated magnitude, and a campaign's wind dispersion scales it; 0 gives the co-rotating atmosphere alone, the flight before S12.10c |
 | `fsw_param_J` | fsw | computed | [[0.0067, 0, 0], [0, 0.042, 0], [0, 0, 0.042]] (SI) | fsw_body_model(j, m_res, sun_axis, boresight) -> jf |
 | `fsw_param_aberration_source` | fsw | stated | 1 | the design, DR-nav-001 (design/decisions/DR-nav-001.toml), the owner's default: the onboard correction of the star tracker's attitude takes the GNSS velocity plus the Earth's velocity from the Sun model's derivative, 1; 0 takes none; the developer's, unsigned |
 | `fsw_param_auto_next` | fsw | stated | 255 | the design, the scenario's fsw.auto_next; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs modes_and_laws (none when it names none: MODE_NONE, 255) |
@@ -672,7 +674,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not 
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1033), by why:**
+**Not computed (1034), by why:**
 
 - no value, relation or pseudocode yet: 755 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
@@ -687,8 +689,8 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1033 not 
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
 - its module has 10 functions and names none for this node (by its id or its output's symbol): 4 (design_loop_converge, design_loop_redundancy, design_loop_robustness, fsw_param_mtq_Klqr)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
+- its module has 3 functions and names none for this node (by its id or its output's symbol): 3 (design_sizing_rcs, env_wind_model, l3_budget_row_05)
 - its module has 7 functions and names none for this node (by its id or its output's symbol): 2 (catalogue_datasheet_derive, design_sizing_sensors)
-- its module has 3 functions and names none for this node (by its id or its output's symbol): 2 (design_sizing_rcs, l3_budget_row_05)
 - its module has 17 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 6 functions and names none for this node (by its id or its output's symbol): 1 (design_power_system)
 - the case does not state pointing.et: 1 (gp_3)
