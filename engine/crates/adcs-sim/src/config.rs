@@ -39,7 +39,7 @@ pub struct Config {
     /// date in its blob is the epoch that long before (scenario time.fsw_boot_age_s; 0: it boots with the run)
     pub fsw_boot_age_s: f64,
     pub alt_km: f64, pub inc_deg: f64, pub ecc: f64, pub ltan_h: f64, pub u0_deg: f64, pub orbit_step_s: f64, pub period_s: f64, pub mu: f64,
-    pub zonal_max: usize, pub third_body: bool, pub drag: bool, pub srp: bool, pub density_scale: f64,
+    pub zonal_max: usize, pub third_body: bool, pub drag: bool, pub srp: bool, pub density_scale: f64, pub wind_scale: f64,
     /// truth orbit/environment: "pop" (the POP port, as the MATLAB twin) or "fast" (analytic)
     pub orbit_model: String,
     /// the Earth frame the precision orbit is built on (env_earth_frame_build; DR-env-002): A, the IAU 2006/2000A chain with
@@ -282,9 +282,9 @@ pub const CASE_UNMODELLED: [(&str, &str); 4] = [
     ("resources.nif", "the OBC data interfaces are not checked by the design loop yet (the data budget is B2.4)"),
 ];
 
-pub const ENGINE_KEYS: [&str; 24] = ["engine.orbit", "engine.inertia_scale", "engine.cm_offset_m", "engine.m_res", "engine.density_scale", "engine.duration_s",
+pub const ENGINE_KEYS: [&str; 25] = ["engine.orbit", "engine.inertia_scale", "engine.cm_offset_m", "engine.m_res", "engine.density_scale", "engine.duration_s",
     "engine.orbit_step_s", "engine.zonal_max", "engine.igrf_nmax", "engine.f107", "engine.f107a", "engine.kp", "engine.ap", "engine.accommodation", "engine.refl", "engine.mass_kg",
-    "engine.vb_ratio", "engine.spec_frac", "engine.epoch_days", "engine.ltan_h", "engine.alt_km", "engine.inertia_products", "engine.dst_nt", "engine.sw_source"];
+    "engine.vb_ratio", "engine.spec_frac", "engine.epoch_days", "engine.ltan_h", "engine.alt_km", "engine.inertia_products", "engine.dst_nt", "engine.sw_source", "engine.wind_scale"];
 
 /// The surface model's settings when no `--set engine.*` changes them (recorded in every run's
 /// manifest under "assumptions"): momentum accommodation, the ratio of the re-emitted to the
@@ -617,6 +617,7 @@ fn apply_engine(cfg: &mut Config, eng: &[(String, String)]) -> Result<(), Error>
         let x = finite(&k, &val)?;
         match k.as_str() {
             "engine.density_scale" => cfg.density_scale = x,
+            "engine.wind_scale" => cfg.wind_scale = x,
             "engine.duration_s" => cfg.duration_s = x,
             "engine.orbit_step_s" => cfg.orbit_step_s = x,
             "engine.zonal_max" => cfg.zonal_max = whole(&k, x, 1, 6)?,
@@ -749,6 +750,7 @@ impl Config {
         }
         within("engine.orbit_step_s", self.orbit_step_s, 1e-3, 30.0)?;
         within("engine.density_scale", self.density_scale, 0.0, 100.0)?;
+        within("engine.wind_scale", self.wind_scale, 0.0, 10.0)?;
         within("engine.f107", self.f107, 0.0, 400.0)?;
         within("engine.f107a", self.f107a, 0.0, 400.0)?;
         within("engine.kp", self.kp, 0.0, 9.0)?;
@@ -826,7 +828,7 @@ impl Config {
             u0_deg: json::f(&init, "arg_lat_deg", st.get("env_start_arg_lat_default")?),
             orbit_step_s: st.get("env_orbit_step")?, period_s, mu, zonal_max: st.whole("env_fast_zonal_degree", 1, 6)?,
             third_body: st.flag("env_force_third_body")?, drag: st.flag("env_force_drag")?, srp: st.flag("env_force_srp")?,
-            density_scale: st.get("env_density_scale_default")?,
+            density_scale: st.get("env_density_scale_default")?, wind_scale: st.get("env_wind_scale_default")?,
             orbit_model: if st.flag("env_orbit_precision_default")? { "pop" } else { "fast" }.into(),
             frame_build: frame_build(&st)?, epoch_span,
             f107: st.get("env_f107_default")?, f107a: st.get("env_f107a_default")?, kp: st.get("env_kp_default")?, ap: st.get("env_ap_default")?,

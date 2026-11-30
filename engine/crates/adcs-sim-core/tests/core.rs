@@ -108,7 +108,7 @@ fn the_gravity_gradient_is_its_closed_form() {
 fn a_circular_orbit_keeps_its_radius_and_period() {
     let a = 6378137.0 + 550e3;
     let (r0, v0) = coe2rv(a, 0.0, 97.6f64.to_radians(), 0.3, 0.0, 0.0);
-    let cfg = OrbitCfg { jd0_utc: 2461407.25, step_s: 10.0, zonal_max: 0, third_body: false, drag: false, srp: false, mass_kg: 4.0, area_m2: 0.03, cd: 2.2, cr: 1.3, density_scale: 1.0 };
+    let cfg = OrbitCfg { jd0_utc: 2461407.25, step_s: 10.0, zonal_max: 0, third_body: false, drag: false, srp: false, mass_kg: 4.0, area_m2: 0.03, cd: 2.2, cr: 1.3, density_scale: 1.0, wind_scale: 0.0, kp: 2.0 };
     let mut o = Orbit::new(cfg, r0, v0);
     let period = 2.0*std::f64::consts::PI*(a*a*a/MU).sqrt();
     let mut t = 0.0;

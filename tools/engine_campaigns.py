@@ -91,6 +91,8 @@ def draw(C, k):
             v = U(s["lo"], s["hi"]); sets.append(("engine.accommodation", v)); d["sigma_accom"] = v
         elif kind == "reflectivity":
             v = U(s["lo"], s["hi"]); sets.append(("engine.refl", v)); d["reflectivity"] = v
+        elif kind == "wind_scale":          # the thermospheric wind's scale (env_wind_model, S12.10c, E15; 1 the stated wind)
+            v = U(s["lo"], s["hi"]); sets.append(("engine.wind_scale", v)); d["wind_scale"] = v
         elif kind == "initial_error_deg":
             u = unit(); v = U(s["lo"], s["hi"])
             sets += [("initial.attitude.axis_body", u), ("initial.attitude.angle_deg", v)]; d["initial_error_deg"] = v

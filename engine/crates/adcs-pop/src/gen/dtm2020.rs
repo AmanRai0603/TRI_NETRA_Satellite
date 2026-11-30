@@ -114,9 +114,9 @@ pub fn dtm_column(set: i64, j: i64) -> [f64; 97] {
     let mut a: [f64; 97] = [0.0; 97];
     a = [0.0; 97];
     {
-        let __end18: i64 = 97;
+        let __end19: i64 = 97;
         let mut k: i64 = 1;
-        while k < __end18 {
+        while k < __end19 {
             if (set == crate::gen::dtm2020::DTMSET_OPERATIONAL) {
                 a[(k) as usize] = crate::gen::dtm2020coeffs::DATA_DTM2020_OPER[((k - 1)) as usize][(j) as usize];
             } else {
@@ -331,9 +331,9 @@ pub fn dtm_profile(set: i64, gd_tt: f64, gd_t0: f64, gd_tp: f64, gd_sp: [f64; 6]
     let mut tz: f64 = (tinf - ((tinf - t120) * expsz));
     let mut dbase: [f64; 6] = [0.0; 6];
     {
-        let __end19: i64 = 6;
+        let __end20: i64 = 6;
         let mut i: i64 = 0;
-        while i < __end19 {
+        while i < __end20 {
             let mut sp: [f64; 97] = crate::gen::dtm2020::dtm_column(set, (i + 1));
             dbase[(i) as usize] = (sp[1] * f64::exp(gd_sp[(i) as usize]));
             i += 1;
@@ -346,9 +346,9 @@ pub fn dtm_profile(set: i64, gd_tt: f64, gd_t0: f64, gd_tp: f64, gd_sp: [f64; 6]
     let mut cc: [f64; 6] = [0.0; 6];
     let mut ro: f64 = 0.0;
     {
-        let __end20: i64 = 6;
+        let __end21: i64 = 6;
         let mut i: i64 = 0;
-        while i < __end20 {
+        while i < __end21 {
             let mut gamma: f64 = (ma[(i) as usize] * glb);
             let mut upapg: f64 = ((1.0 + alefa[(i) as usize]) + gamma);
             let mut fz_i: f64 = (f64::powf(t120tz, core::hint::black_box(upapg)) * f64::exp(((-(sigzeta)) * gamma)));
@@ -360,9 +360,9 @@ pub fn dtm_profile(set: i64, gd_tt: f64, gd_t0: f64, gd_tp: f64, gd_sp: [f64; 6]
     }
     let mut sum_cc: f64 = 0.0;
     {
-        let __end21: i64 = 6;
+        let __end22: i64 = 6;
         let mut i: i64 = 0;
-        while i < __end21 {
+        while i < __end22 {
             sum_cc = (sum_cc + cc[(i) as usize]);
             i += 1;
         }
@@ -398,9 +398,9 @@ pub fn dtm3_gdel(f: f64, fbar: f64, akp: [f64; 4], day: f64, plg: Plg, hloc: Hlo
     gd_tp = crate::gen::dtm2020::gldtm(f, fbar, akp, day, crate::gen::dtm2020::dtm_column(crate::gen::dtm2020::DTMSET_OPERATIONAL, 8), plg, hloc, xlon, 1.0);
     gd = [0.0; 6];
     {
-        let __end22: i64 = 6;
+        let __end23: i64 = 6;
         let mut i: i64 = 0;
-        while i < __end22 {
+        while i < __end23 {
             gd[(i) as usize] = crate::gen::dtm2020::gldtm(f, fbar, akp, day, crate::gen::dtm2020::dtm_column(crate::gen::dtm2020::DTMSET_OPERATIONAL, (i + 1)), plg, hloc, xlon, ff0[(i) as usize]);
             i += 1;
         }
@@ -451,9 +451,9 @@ pub fn dtm_pack(r: DtmRaw) -> DtmDensity {
     let mut vma: [f64; 6] = crate::gen::dtm2020::dtm_vma();
     o = DtmDensity::default();
     {
-        let __end23: i64 = 6;
+        let __end24: i64 = 6;
         let mut i: i64 = 0;
-        while i < __end23 {
+        while i < __end24 {
             o.n_cm3[(i) as usize] = (r.d[(i) as usize] / vma[(i) as usize]);
             i += 1;
         }

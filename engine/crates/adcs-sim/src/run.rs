@@ -37,11 +37,14 @@ impl Truth {
                 ..Default::default() };
             let w = World::new(c.epoch_utc, c.frame_build, frame,
                 adcs_pop::gravity::Field::default_field(), Forces::sils(cr),
-                Sc { mass: c.mass_kg, aref: c.aref_m2, cd: Some(c.cd), cr: Some(cr), r_bi: adcs_pop::la::I3, srp_facets: vec![], drag_facets: None },
+                Sc { mass: c.mass_kg, aref: c.aref_m2, cd: Some(c.cd), cr: Some(cr), r_bi: adcs_pop::la::I3, srp_facets: vec![],
+                    // the torques' box and the case's Cd: the orbit's drag on the area the faces present to the flow (S12.10c, P10)
+                    drag_facets: Some(adcs_pop::drag::geom::build_box(c.box_m[0], c.box_m[1], c.box_m[2])) },
                 Some(adcs_pop::spaceweather::ManualIndices { f107: c.f107, f107a: Some(c.f107a), kp: Some(adcs_pop::atmos::dtm2020::KpIn::Scalar(c.kp)), ap: Some(c.ap), ap3: None }),
                 Some(crate::pop_kernel()))?;
             let mut w = w;
             w.set_sw_source(c.sw_source);       // env_sw_source: the manual indices above, the dated table or JB2008's (S12.9a)
+            w.set_wind(c.wind_scale, c.kp);     // env_wind_model: the truth's thermospheric wind at the case's Kp (S12.10c, E15)
             let (r0, v0, raan) = sso_initial(&w, c.alt_km, c.ecc, c.inc_deg, c.ltan_h, 0.0, c.u0_deg)?;
             Ok((Truth::Pop(Box::new(InLoop::new(w, c.orbit_step_s, r0, v0)?)), raan))
         } else {
@@ -51,7 +54,8 @@ impl Truth {
             let (raan, a, inc, u0) = crate::gen::orbitstart::fast_orbit_start(mean_sun_ra(c.jd0), c.ltan_h, c.alt_km, c.inc_deg, c.u0_deg);
             let (r0, v0) = mean_to_osculating(a, c.ecc, inc, raan, 0.0, u0, orbit::MU, orbit::RE, adcs_sim_core::gen::orbitfast::FAST_J[2]);
             let o = Orbit::new(OrbitCfg { jd0_utc: c.jd0, step_s: c.orbit_step_s, zonal_max: c.zonal_max, third_body: c.third_body, drag: c.drag, srp: c.srp,
-                mass_kg: c.mass_kg, area_m2: c.aref_m2, cd: c.cd, cr: adcs_pop::gen::forcemodel::sils_cr(c.refl), density_scale: c.density_scale }, r0, v0);
+                mass_kg: c.mass_kg, area_m2: c.aref_m2, cd: c.cd, cr: adcs_pop::gen::forcemodel::sils_cr(c.refl), density_scale: c.density_scale,
+                wind_scale: c.wind_scale, kp: c.kp }, r0, v0);
             Ok((Truth::Fast(o, c.jd0), raan))
         }
     }
@@ -65,14 +69,16 @@ impl Truth {
             Truth::Pop(o) => {
                 let x = o.context(t);
                 let w = o.omega_e;
+                // the air moves with env_wind_model's wind (S12.10c, E15): the co-rotating velocity less the wind
+                let wind = o.world.wind(&x.c, &mv(&x.c, r));
                 Env { b_eci: pop_field(o, &x.c, t, jd0, r, gh, nmax, e), sun_rel: sub(&x.sun_eci, r), moon_rel: sub(&x.moon_eci, r), nu: ephem::shadow(r, &x.sun_eci),
-                      v_rel: adcs_sim_core::gen::orbitfast::corotating_velocity(*r, *v, w), rho: x.rho, p_srp: x.p_srp, v_earth: x.v_earth }
+                      v_rel: sub(&adcs_sim_core::gen::orbitfast::corotating_velocity(*r, *v, w), &wind), rho: x.rho, p_srp: x.p_srp, v_earth: x.v_earth }
             }
             Truth::Fast(o, jd0) => {
                 let xc = o.context(t);
                 let cm = time::eci2ecef(jd0 + t/86400.0);
                 Env { b_eci: field::eci(&mv(&cm, r), &cm, gh, nmax, e), sun_rel: sub(&xc.sun, r), moon_rel: sub(&xc.moon, r), nu: ephem::shadow(r, &xc.sun),
-                      v_rel: orbit::corotating(r, v), rho: xc.rho, p_srp: xc.p_srp, v_earth: [0.0; 3] }
+                      v_rel: sub(&orbit::corotating(r, v), &xc.wind), rho: xc.rho, p_srp: xc.p_srp, v_earth: [0.0; 3] }
             }
         }
     }

@@ -78,7 +78,7 @@ fn momentum_conserved_without_external_torque() {
 
 #[test]
 fn zonal_gravity_is_gradient_of_potential() {
-    let cfg = OrbitCfg { jd0_utc: 2461407.25, step_s: 10.0, zonal_max: 6, third_body: false, drag: false, srp: false, mass_kg: 1.0, area_m2: 0.0, cd: 0.0, cr: 0.0, density_scale: 0.0 };
+    let cfg = OrbitCfg { jd0_utc: 2461407.25, step_s: 10.0, zonal_max: 6, third_body: false, drag: false, srp: false, mass_kg: 1.0, area_m2: 0.0, cd: 0.0, cr: 0.0, density_scale: 0.0, wind_scale: 0.0, kp: 0.0 };
     let jn = [0.0, 0.0, 1.08262668e-3, -2.53265649e-6, -1.61962159e-6, -2.27296083e-7, 5.40681239e-7];
     let u = |r: &V3| {
         let rn = norm(r); let s = r[2]/rn;

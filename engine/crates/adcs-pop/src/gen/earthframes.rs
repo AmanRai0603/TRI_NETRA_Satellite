@@ -83,13 +83,13 @@ pub fn earth_rate_from(ctp: [[f64; 3]; 3], ctm: [[f64; 3]; 3], c0: [[f64; 3]; 3]
     let mut w: [f64; 3] = [0.0; 3];
     let mut cdot: [[f64; 3]; 3] = [[0.0; 3]; 3];
     {
-        let __end28: i64 = 3;
+        let __end29: i64 = 3;
         let mut i: i64 = 0;
-        while i < __end28 {
+        while i < __end29 {
             {
-                let __end29: i64 = 3;
+                let __end30: i64 = 3;
                 let mut j: i64 = 0;
-                while j < __end29 {
+                while j < __end30 {
                     cdot[(i) as usize][(j) as usize] = ((ctp[(i) as usize][(j) as usize] - ctm[(i) as usize][(j) as usize]) / (2.0 * d));
                     j += 1;
                 }

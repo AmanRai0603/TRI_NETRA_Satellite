@@ -49,10 +49,13 @@ function [a, C, E, rho] = accel(W, t, r, v)
             f107, f107a, akp, NaN, NaN, NaN, false, false, 0);
         if st ~= 0, error('asils:orbit', 'density model %d at t = %g s: status %d', fs.drag_atmos, t, st); end
         sun = z; if ~isempty(E), sun = E.sun_eci; end
+        % the thermospheric wind (env_wind_model, S12.10c, E15): the world's scale and Kp, at the satellite's geodetic point
+        wind = asils.orbit.wind(W, C, r);
+        fac = asils.models.srp.ScFacets_zero(); if isfield(W.sc, 'facets'), fac = W.sc.facets; end
         [st, ~, adr] = asils.models.drag.drag_force(fs.drag_model, fs.drag_panel, r, v, atm, true, W.omega_eci, fs.drag_corotate, ...
-            fs.has_drag_cd, fs.drag_cd, true, W.sc.cd, W.sc.aref, W.sc.mass, W.sc.R_bi, asils.models.srp.ScFacets_zero(), ...
-            fs.drag_gsi, ~isempty(E), sun);
-        if st ~= 0, error('asils:orbit', 'drag at t = %g s: status %d (the twin''s spacecraft has no facets)', t, st); end
+            fs.has_drag_cd, fs.drag_cd, true, W.sc.cd, W.sc.aref, W.sc.mass, W.sc.R_bi, fac, ...
+            fs.drag_gsi, ~isempty(E), sun, wind);
+        if st ~= 0, error('asils:orbit', 'drag at t = %g s: status %d', t, st); end
         rho = atm.rho;
     end
     asr = z;

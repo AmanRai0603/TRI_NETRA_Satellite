@@ -23,6 +23,8 @@ pub struct OrbitCfg {
     pub jd0_utc: f64, pub step_s: f64, pub zonal_max: usize,
     pub third_body: bool, pub drag: bool, pub srp: bool,
     pub mass_kg: f64, pub area_m2: f64, pub cd: f64, pub cr: f64, pub density_scale: f64,
+    /// the thermospheric wind (env_wind_model, E15): its scale (0 none) and the Kp it is taken at
+    pub wind_scale: f64, pub kp: f64,
 }
 
 /// What the environment needs at a node (interpolated in between): env_orbit_fast's record.
@@ -34,7 +36,7 @@ struct Node { t: f64, r: V3, v: V3, a: V3, x: Ctx }
 #[derive(Clone, Copy, Debug)]
 pub struct Orbit { pub cfg: OrbitCfg, n0: Node, n1: Node }
 
-fn ctx(cfg: &OrbitCfg, t: f64, r: &V3) -> Ctx { of::fast_context(cfg.jd0_utc, t, *r, cfg.density_scale) }
+fn ctx(cfg: &OrbitCfg, t: f64, r: &V3) -> Ctx { of::fast_context(cfg.jd0_utc, t, *r, cfg.density_scale, cfg.kp, cfg.wind_scale) }
 
 /// Acceleration [m/s^2] at (t, r, v) with the node context x (env_orbit_fast's `fast_accel`).
 pub fn accel(cfg: &OrbitCfg, r: &V3, v: &V3, x: &Ctx) -> V3 {
@@ -101,7 +103,7 @@ impl Orbit {
         let (a, b) = (&self.n0.x, &self.n1.x);
         let lerp = |x: &V3, y: &V3| [x[0] + s*(y[0] - x[0]), x[1] + s*(y[1] - x[1]), x[2] + s*(y[2] - x[2])];
         let rho = if a.rho > 0.0 && b.rho > 0.0 { exp(ln(a.rho) + s*(ln(b.rho) - ln(a.rho))) } else { a.rho + s*(b.rho - a.rho) };
-        Ctx { sun: lerp(&a.sun, &b.sun), moon: lerp(&a.moon, &b.moon), p_srp: a.p_srp + s*(b.p_srp - a.p_srp), rho }
+        Ctx { sun: lerp(&a.sun, &b.sun), moon: lerp(&a.moon, &b.moon), p_srp: a.p_srp + s*(b.p_srp - a.p_srp), rho, wind: lerp(&a.wind, &b.wind) }
     }
 }
 

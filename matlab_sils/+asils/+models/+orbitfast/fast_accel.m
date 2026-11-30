@@ -52,7 +52,8 @@ function [a] = fast_accel(r, v, x, zonal_max, third_body, drag, srp, mass_kg, ar
     end
     am = (area_m2 / mass_kg);
     if (drag && (x.rho > 0))
-        vr = asils.models.orbitfast.corotating_velocity(r, v, 0.00007292115);
+        vc = asils.models.orbitfast.corotating_velocity(r, v, 0.00007292115);
+        vr = (vc - x.wind);
         vn = sqrt(vr(1)*vr(1) + vr(2)*vr(2) + vr(3)*vr(3));
         i = ((0):((3) - 1)).';
         a((i) + 1) = (reshape(a((i) + 1), [], 1) - (((((0.5 * cd) * am) * x.rho) * vn) .* reshape(vr((i) + 1), [], 1)));

@@ -5199,3 +5199,67 @@ source = "Vallado (2013), Fundamentals of Astrodynamics and Applications, 4th ed
 generate = ["adcs-sim"]
 uses = ["spec/physics/constants.pc"]
 why = "the fast orbit's start from the mean Sun, as a method of env (E12)"
+
+[[revision]]
+id = "S12.10c"
+at = "2026-11-30T12:00:00Z"
+by = "the developer"
+about = "P10 and E15 of docs/S12_INVENTORY.md (S12.10; decisions DR-env-007 and DR-env-008, owner questions 10 and 11, the defaults, the developer's proposal, unsigned). P10: the precision orbit's drag was a fixed cannonball (the case's reference area, whatever the attitude) while the attitude torques press on the facets of the satellite's box, and set_attitude had no effect on it; sils_forces takes the new drag model `projected` (env_drag_force): the cannonball 1/2 Cd A_proj rho |v_r|^2 on the area the facets present to the relative flow, A_proj the sum of a_j cos(theta_j) over the faces the flow meets, with the case's Cd (the cannonball's, not the panel model's), the facets the torques' box (drag_box on the case's box; with no facets, the reference area as before). A 3U of 0.34 x 0.1 x 0.1 m presents 0.01 m^2 to a flow along its long axis and 0.034 m^2 across it: the orbit's drag along Z is 3.4 times along X. The fast analytic orbit keeps its fixed cannonball (it takes no attitude; recorded). E15: the relative velocity was co-rotation only; a thermospheric wind (env_wind_model, windmodel.pc) of a stated magnitude by latitude and Kp, horizontal, truth only, is subtracted from it in the orbit's drag (both orbits) and in the velocity the attitude torques take (Env.v_rel), scaled by the wind scale (env_wind_scale_default, 1, the nominal wind; 0 none; a campaign dispersion draws it). THE MAGNITUDES ARE THE DEVELOPER'S AND NOT SOURCED: HWM14 (Drob et al. 2015) is not in the repository and its paper could not be reached from here; TECHNICAL_ROADMAP E15 states no magnitude; the speed is 30 + 70 sin^2(lat) + 15 Kp m/s (182 m/s at 70 deg and Kp 6), 0.8 of it equatorward and 0.6 eastward, numbers chosen to be of the order DR-env-008 names and to be dispersed, not a model of the thermosphere. The wind takes the case's Kp, not the dated table's. Unsigned: the developer's revision"
+
+[[revision.node]]
+id = "env_wind_model"
+group = "env"
+parent = "m3"
+label = "Thermospheric wind (the truth)"
+behaviour = "method"
+question = "What wind does the air at the satellite move with, relative to the Earth-fixed frame, by latitude and Kp, in the truth: its speed, its direction in the local horizontal plane, and the inertial vector the drag subtracts from the relative velocity?"
+why = "the wind of DR-env-008 (owner question 11, the default, the developer's proposal, unsigned), a node of env with stated magnitudes the developer's and not sourced; read by env_drag_force's relative velocity through the orbit and by the attitude torques' relative velocity"
+
+[[revision.node]]
+id = "env_wind_scale_default"
+group = "env"
+parent = "m3"
+label = "Thermospheric wind's scale a run takes when it states none"
+behaviour = "stated"
+question = "By what is env_wind_model's wind scaled when the run states none (engine.wind_scale): 1 the stated wind, 0 no wind?"
+content = [["value", "number", "1"], ["value", "source", "DR-env-008 (owner question 11, the default, the developer's proposal, unsigned): the wind is on at its stated magnitude, and a campaign's wind dispersion scales it; 0 gives the co-rotating atmosphere alone, the flight before S12.10c"]]
+why = "the wind's scale as a stated node, read by the engine and the twin by name (DR-env-008's sets)"
+
+[[revision.method]]
+node = "env_wind_model"
+pseudocode = "design/revisions/S12.10c/windmodel.pc"
+path = "env/windmodel.pc"
+transcribes = "new in S12.10c (no code to transcribe: the engine's relative velocity was co-rotation only, adcs-sim run.rs Truth::env and orbitfast.pc corotating_velocity)"
+source = "the developer's stated magnitudes, NOT SOURCED (DR-env-008; HWM14, Drob et al. 2015, Earth and Space Science 2:301, is the model they stand in for: its coefficient file is not in the repository and the paper could not be read here)"
+generate = ["adcs-pop", "adcs-sim-core"]
+why = "the thermospheric wind as a method of env, generated into the precision orbit and the engine (E15)"
+
+[[revision.method]]
+node = "env_drag_force"
+pseudocode = "design/revisions/S12.10c/drag.pc"
+path = "env/drag.pc"
+transcribes = "design/revisions/S7.6/drag.pc as S7.6 left it, with the drag model `projected` (the cannonball on the facets' projected area, drag_projected_area) and the wind (ECI) an argument of drag_force, in the relative velocity of both models"
+source = "Montenbruck and Gill (2000), Satellite Orbits, eq. 3.97 (the cannonball) with the area the facets present to the flow (the sum of a_j cos(theta_j) over the faces the flow meets: Sentman 1961, LMSC-448514, for the facet and its projected area; Moe and Moe 2005, Planet. Space Sci. 53:793); DR-env-007"
+generate = ["adcs-pop"]
+uses = ["env/srp.pc", "env/gsi.pc", "env/densitymodel.pc", "env/gravity.pc", "env/thirdbody.pc", "env/timescales.pc", "env/de440.pc"]
+why = "the orbit's drag on the torques' facets with the case's Cd, and the wind in its relative velocity (P10, E15)"
+
+[[revision.method]]
+node = "env_orbit_fast"
+pseudocode = "design/revisions/S12.10c/orbitfast.pc"
+path = "env/orbitfast.pc"
+transcribes = "design/revisions/S7.6/orbitfast.pc as S7.6 left it, with the wind in the node's context and subtracted from the co-rotating velocity in the drag"
+source = "as S7.6's; DR-env-008 (the wind)"
+generate = ["adcs-sim-core"]
+uses = ["env/sunfast.pc", "env/moonfast.pc", "env/shadow.pc", "env/caltime.pc", "env/truthfield.pc", "env/truthdensity.pc", "env/windmodel.pc", "spec/physics/constants.pc"]
+why = "the fast orbit's air moves with the wind (E15)"
+
+[[revision.method]]
+node = "env_force_model"
+pseudocode = "design/revisions/S12.10c/forcemodel.pc"
+path = "env/forcemodel.pc"
+transcribes = "design/revisions/S12.10b/forcemodel.pc as S12.10b left it, with sils_forces taking the drag model `projected` (the cannonball on the facets' area) in place of the cannonball"
+source = "DR-env-007 (owner question 10, the default, the developer's proposal, unsigned): the torques' facets with the case's Cd"
+generate = ["adcs-pop"]
+uses = ["env/drag.pc", "env/srp.pc", "env/erp.pc", "env/thirdbody.pc", "env/gsi.pc", "env/gravity.pc", "env/densitymodel.pc", "env/de440.pc", "env/timescales.pc", "env/egm2008.pc"]
+why = "the SILS force set's drag is the facets' projected-area cannonball (P10)"

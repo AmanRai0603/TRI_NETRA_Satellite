@@ -11,7 +11,7 @@ function ok = run_all_tests()
          @t_torques, @t_plant_conservation, @t_cmg_plant, @t_mekf, @t_quest, @t_lqr_blob, ...
          @t_fmr_spin_down, @t_cmg_steering, @t_hal_link, @t_hal_codec, @t_select, @t_gen_bdot, @t_sun_spin_law, @t_sun_guidance, ...
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
-         @t_sizing, @t_modes_table, @t_leap_status, @t_epoch_span, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
+         @t_sizing, @t_modes_table, @t_leap_status, @t_epoch_span, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
          @t_solution_scenario, @t_coil_lag, @t_wheel_motor, @t_st_moon_blind, @t_gps_latency, @t_earth_radiation, ...
          @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_engine_parity, @t_physics_vectors, ...
          @test_trinetra_open};
@@ -688,6 +688,75 @@ function m = t_sw_source()
     assert(refused, 'a dated epoch past SW-All''s last observed day is refused by name');
     assert(P.env.sw_source == 0, 'env_sw_source states 0 (manual)');
     m = sprintf('dated and JB2008 densities = the engine''s to %.1e over %d states (dated/manual %.2f; storm/quiet %.2f)', worst, n, rho(2)/rho(1), rho(3)/rho(2));
+end
+
+function m = t_facet_drag()
+    % P10 (S12.10c; DR-env-007, unsigned): the precision orbit's drag is the cannonball on the area the box's facets present to the
+    % relative flow, with the case's Cd: a 3U of 0.34 x 0.1 x 0.1 m presents 0.01 m^2 along X and 0.034 m^2 along Z, so the orbit's drag
+    % is 3.4 times greater along Z (the engine's adcs-pop tests/facet_drag.rs again, in the twin). The expected value is the closed form
+    % 1/2 Cd A rho |v_r|^2 / m (Montenbruck and Gill, eq. 3.97) with the density and flow the call used.
+    P = asils.config('fine_hold_img', fullfile(asils.util.root(), 'cases', 'ais_3u.csv'), struct());
+    P.env.frame_build = 0; P.env.wind_scale = 0;
+    O = asils.orbit.init(P); W = O.W;
+    [W.fs.tb_on, W.fs.srp_on] = deal(false);
+    assert(abs(P.sc.box_m(1) - 0.34) < 1e-12 && abs(P.sc.box_m(2) - 0.1) < 1e-12, 'the 3U box');
+    r = O.y0(1:3); v = O.y0(4:6);
+    vr = v - cross(W.omega_eci, r);                 % the flow the drag sees (no wind set)
+    u = vr/norm(vr);
+    t = cross(u, [0; 0; 1]); t = t/norm(t); n = cross(u, t);
+    W.sc.R_bi = [u, t, n];                          % +x along the flow
+    [adx, rho] = drag_only_(W, r, v);
+    W.sc.R_bi = [t, n, u];                          % +z along the flow
+    adz = drag_only_(W, r, v);
+    ratio = norm(adz)/norm(adx);
+    assert(abs(ratio - 3.4) < 1e-5, 'Z-ram / X-ram drag = %.9f, not 3.4', ratio);
+    want = 0.5*P.sc.cd*0.01/P.sc.mass_kg*rho*norm(vr)^2;
+    worst = abs(norm(adx)/want - 1);
+    assert(worst < 1e-5, 'X-ram drag %.6e, closed form %.6e', norm(adx), want);
+    m = sprintf('Z-ram / X-ram = %.9f (3.4); X-ram drag within %.1e of the closed form', ratio, worst);
+end
+
+function [a, rho] = drag_only_(W, r, v)
+    Wg = W; Wg.fs.drag_on = false;
+    [a1, ~, ~, rho] = asils.orbit.accel(W, 0, r, v);
+    a = a1 - asils.orbit.accel(Wg, 0, r, v);
+end
+
+function m = t_wind()
+    % E15 (S12.10c; DR-env-008, unsigned): the thermospheric wind of env_wind_model: horizontal, 30 + 70 sin^2(lat) + 15 Kp m/s (the
+    % developer's, unsourced; restated here by hand), 0.8 of it equatorward and 0.6 eastward, in the relative velocity of the drag
+    % and of the torques. At 550 km, 70 deg, Kp 6 the relative velocity leaves co-rotation by at least 50 m/s (adcs-pop tests/wind.rs).
+    P = asils.config('fine_hold_img', fullfile(asils.util.root(), 'cases', 'ais_3u.csv'), struct());
+    assert(P.env.wind_scale == 1, 'env_wind_scale_default is 1');
+    O = asils.orbit.init(P);
+    a = 6378137; f = 1/298.257223563; e2 = f*(2 - f);
+    worst = 0;
+    for lat_kp_scale = [70 6 1; -55 3 1; 10 0 1; 70 6 0.5]'
+        lat = lat_kp_scale(1); kp = lat_kp_scale(2); sc = lat_kp_scale(3);
+        W = O.W; W.wind_scale = sc; W.wind_kp = kp;
+        C = asils.orbit.eci2ecef(W, W.epoch);
+        p_ = lat*pi/180; l_ = 30*pi/180; N = a/sqrt(1 - e2*sin(p_)^2); h = 550e3;
+        re = [(N + h)*cos(p_)*cos(l_); (N + h)*cos(p_)*sin(l_); (N*(1 - e2) + h)*sin(p_)];
+        r = C'*re;
+        w = asils.orbit.wind(W, C, r);
+        we = C*w;
+        east = [-sin(l_); cos(l_); 0]; north = [-sin(p_)*cos(l_); -sin(p_)*sin(l_); cos(p_)]; up = [cos(p_)*cos(l_); cos(p_)*sin(l_); sin(p_)];
+        w0 = sc*(30 + 70*sin(p_)^2 + 15*kp); toward = -sign(lat);
+        err = max(abs([dot(we, up), dot(we, east) - 0.6*w0, dot(we, north) - toward*0.8*w0]));
+        worst = max(worst, err);
+        assert(err < 1e-9, 'the wind at %g deg, Kp %g, scale %g is off by %.2e', lat, kp, sc, err);
+        if lat == 70 && kp == 6 && sc == 1, assert(norm(w) >= 50 && abs(norm(w) - w0) < 1e-9, 'at 70 deg, Kp 6: %g m/s', norm(w)); end
+    end
+    W = O.W; W.wind_scale = 0; assert(all(asils.orbit.wind(W, eye(3), [7e6; 0; 0]) == 0), 'scale 0 is no wind');
+    % a campaign draws the wind's scale (the dispersion kind wind_scale), inside its bounds and as the run's word
+    C = struct('seed', 5, 'dispersions', {{struct('kind', 'wind_scale', 'lo', 0.5, 'hi', 1.5)}});
+    for k = 1:10
+        [set_, d] = asils.campaign.draw(C, P, k);
+        assert(d.wind_scale >= 0.5 && d.wind_scale <= 1.5 && set_.engine__wind_scale == d.wind_scale, 'the wind scale draw');
+    end
+    P1 = asils.config('fine_hold_img', fullfile(asils.util.root(), 'cases', 'ais_3u.csv'), struct('set', struct('engine__wind_scale', 0.25)));
+    assert(P1.env.wind_scale == 0.25, 'engine.wind_scale reaches the truth');
+    m = sprintf('horizontal, 0.6 east / 0.8 equatorward of 30 + 70 sin^2 + 15 Kp m/s to %.1e; 182 m/s at 70 deg, Kp 6', worst);
 end
 
 function m = t_orbit_vs_pop()

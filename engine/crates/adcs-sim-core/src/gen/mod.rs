@@ -56,6 +56,7 @@ pub mod shadow;
 pub mod sunfast;
 pub mod truthdensity;
 pub mod truthfield;
+pub mod windmodel;
 pub mod math;
 pub mod igrf14coeffs;
 pub mod frames;

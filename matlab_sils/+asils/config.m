@@ -53,7 +53,7 @@ function P = config(scenarioId, caseFile, opts)
         'ap', st.get('env_ap_default'), 'igrf_nmax', st.whole('env_field_degree', 1, 13), 'dt_s', st.get('env_refresh_step'), 'field_interp', st.flag('env_field_interpolation'), 'field_error', st.flag('env_field_error_on'), ...
         'crust_rms_nt', st.get('env_field_crustal_rms'), 'dst_nt', st.get('env_dst_default'), ...
         'on', [st.flag('env_torque_gravity_gradient'), st.flag('env_torque_aero'), st.flag('env_torque_radiation'), st.flag('env_torque_magnetic')], ...
-        'density_scale', st.get('env_density_scale_default'), 'frame_build', st.whole('env_earth_frame_build', 0, 3), ...
+        'density_scale', st.get('env_density_scale_default'), 'wind_scale', st.get('env_wind_scale_default'), 'frame_build', st.whole('env_earth_frame_build', 0, 3), ...
         'sw_source', st.whole('env_sw_source', 0, 2), 'erp_torque_source', st.whole('env_erp_torque_source', 0, 1));
     P.sc = struct();
     P.sc.mass_kg = v.mass_m;
@@ -109,6 +109,7 @@ function P = apply_engine_(P, eng)
             case 'engine.cm_offset_m', P.sc.cm_offset_m = x(:);
             case 'engine.m_res', P.sc.m_res = x(:);
             case 'engine.density_scale', P.env.density_scale = x;
+            case 'engine.wind_scale', P.env.wind_scale = x;
             case 'engine.duration_s', P.sim.duration_s = x;
             case 'engine.orbit_step_s', P.orbit.step_s = x;
             case 'engine.zonal_max', P.orbit.zonal_max = x;

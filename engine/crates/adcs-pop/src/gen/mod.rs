@@ -36,6 +36,7 @@ pub mod tidaleop;
 pub mod tidaleopterms;
 pub mod tidelines;
 pub mod timescales;
+pub mod windmodel;
 pub mod xys06;
 pub mod constants;
 pub mod env;

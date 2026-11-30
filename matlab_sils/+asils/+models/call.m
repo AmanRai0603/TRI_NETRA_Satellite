@@ -1180,6 +1180,9 @@ function y = call(name, x)
         case 'drag::drag_array_normal'
             [o1] = asils.models.drag.drag_array_normal(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1));
             y = [reshape(o1, [], 1)];
+        case 'drag::drag_projected_area'
+            [o1] = asils.models.drag.drag_projected_area(struct('nf', {x(1)}, 'kind', {reshape(x(2:17), 16, 1)}, 'n', {reshape(x(18:65), 3, 16).'}, 'a', {reshape(x(66:81), 16, 1)}, 'alpha', {reshape(x(82:97), 16, 1)}, 'rho_s', {reshape(x(98:113), 16, 1)}, 'rho_d', {reshape(x(114:129), 16, 1)}, 'axis', {reshape(x(130:177), 3, 16).'}, 'dbl', {reshape(x(178:193), 16, 1)}), reshape(x(194:202), 3, 3).', reshape(x(203:205), 3, 1), x(206));
+            y = [double(o1)];
         case 'drag::panel_force'
             [o1, o2, o3] = asils.models.drag.panel_force(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), struct('rho', {x(7)}, 't', {x(8)}, 'species', {(x(9) ~= 0)}, 'n', {reshape(x(10:15), 6, 1)}, 'mmol', {x(16)}, 'n_o', {x(17)}), struct('nf', {x(18)}, 'kind', {reshape(x(19:34), 16, 1)}, 'n', {reshape(x(35:82), 3, 16).'}, 'a', {reshape(x(83:98), 16, 1)}, 'alpha', {reshape(x(99:114), 16, 1)}, 'rho_s', {reshape(x(115:130), 16, 1)}, 'rho_d', {reshape(x(131:146), 16, 1)}, 'axis', {reshape(x(147:194), 3, 16).'}, 'dbl', {reshape(x(195:210), 16, 1)}), x(211), struct('tw', {x(212)}, 'a_t', {x(213)}, 'sig_n', {x(214)}, 'sig_t', {x(215)}), x(216), x(217), reshape(x(218:226), 3, 3).', reshape(x(227:229), 3, 1), reshape(x(230:232), 3, 1), (x(233) ~= 0), reshape(x(234:236), 3, 1));
             y = [double(o1); double(o2); [reshape(o3.f, [], 1); reshape(o3.a, [], 1); reshape(o3.fbody, [], 1); double(o3.drag); double(o3.side); double(o3.lift); reshape(o3.drag_vec, [], 1); reshape(o3.lift_vec, [], 1); reshape(o3.uhat, [], 1); double(o3.vrel); double(o3.s_o); double(o3.qd); double(o3.alpha); double(o3.beta); double(o3.cd); double(o3.cl); double(o3.cs); double(o3.a_proj); double(o3.cd_a); double(o3.aref_used)]];
@@ -1193,7 +1196,7 @@ function y = call(name, x)
             [o1] = asils.models.drag.drag_facets(struct('nf', {x(1)}, 'kind', {reshape(x(2:17), 16, 1)}, 'n', {reshape(x(18:65), 3, 16).'}, 'a', {reshape(x(66:81), 16, 1)}, 'alpha', {reshape(x(82:97), 16, 1)}, 'rho_s', {reshape(x(98:113), 16, 1)}, 'rho_d', {reshape(x(114:129), 16, 1)}, 'axis', {reshape(x(130:177), 3, 16).'}, 'dbl', {reshape(x(178:193), 16, 1)}), x(194));
             y = [[double(o1.nf); reshape(o1.kind, [], 1); reshape((o1.n).', [], 1); reshape(o1.a, [], 1); reshape(o1.alpha, [], 1); reshape(o1.rho_s, [], 1); reshape(o1.rho_d, [], 1); reshape((o1.axis).', [], 1); reshape(o1.dbl, [], 1)]];
         case 'drag::drag_force'
-            [o1, o2, o3, o4, o5, o6] = asils.models.drag.drag_force(x(1), x(2), reshape(x(3:5), 3, 1), reshape(x(6:8), 3, 1), struct('rho', {x(9)}, 't', {x(10)}, 'species', {(x(11) ~= 0)}, 'n', {reshape(x(12:17), 6, 1)}, 'mmol', {x(18)}, 'n_o', {x(19)}), (x(20) ~= 0), reshape(x(21:23), 3, 1), (x(24) ~= 0), (x(25) ~= 0), x(26), (x(27) ~= 0), x(28), x(29), x(30), reshape(x(31:39), 3, 3).', struct('nf', {x(40)}, 'kind', {reshape(x(41:56), 16, 1)}, 'n', {reshape(x(57:104), 3, 16).'}, 'a', {reshape(x(105:120), 16, 1)}, 'alpha', {reshape(x(121:136), 16, 1)}, 'rho_s', {reshape(x(137:152), 16, 1)}, 'rho_d', {reshape(x(153:168), 16, 1)}, 'axis', {reshape(x(169:216), 3, 16).'}, 'dbl', {reshape(x(217:232), 16, 1)}), struct('tw', {x(233)}, 'a_t', {x(234)}, 'sig_n', {x(235)}, 'sig_t', {x(236)}), (x(237) ~= 0), reshape(x(238:240), 3, 1));
+            [o1, o2, o3, o4, o5, o6] = asils.models.drag.drag_force(x(1), x(2), reshape(x(3:5), 3, 1), reshape(x(6:8), 3, 1), struct('rho', {x(9)}, 't', {x(10)}, 'species', {(x(11) ~= 0)}, 'n', {reshape(x(12:17), 6, 1)}, 'mmol', {x(18)}, 'n_o', {x(19)}), (x(20) ~= 0), reshape(x(21:23), 3, 1), (x(24) ~= 0), (x(25) ~= 0), x(26), (x(27) ~= 0), x(28), x(29), x(30), reshape(x(31:39), 3, 3).', struct('nf', {x(40)}, 'kind', {reshape(x(41:56), 16, 1)}, 'n', {reshape(x(57:104), 3, 16).'}, 'a', {reshape(x(105:120), 16, 1)}, 'alpha', {reshape(x(121:136), 16, 1)}, 'rho_s', {reshape(x(137:152), 16, 1)}, 'rho_d', {reshape(x(153:168), 16, 1)}, 'axis', {reshape(x(169:216), 3, 16).'}, 'dbl', {reshape(x(217:232), 16, 1)}), struct('tw', {x(233)}, 'a_t', {x(234)}, 'sig_n', {x(235)}, 'sig_t', {x(236)}), (x(237) ~= 0), reshape(x(238:240), 3, 1), reshape(x(241:243), 3, 1));
             y = [double(o1); double(o2); reshape(o3, [], 1); reshape(o4, [], 1); [reshape(o5.f, [], 1); reshape(o5.a, [], 1); double(o5.drag); reshape(o5.uhat, [], 1); double(o5.vrel); double(o5.cd); double(o5.qd); double(o5.a_proj)]; [reshape(o6.f, [], 1); reshape(o6.a, [], 1); reshape(o6.fbody, [], 1); double(o6.drag); double(o6.side); double(o6.lift); reshape(o6.drag_vec, [], 1); reshape(o6.lift_vec, [], 1); reshape(o6.uhat, [], 1); double(o6.vrel); double(o6.s_o); double(o6.qd); double(o6.alpha); double(o6.beta); double(o6.cd); double(o6.cl); double(o6.cs); double(o6.a_proj); double(o6.cd_a); double(o6.aref_used)]];
         case 'drag::drag_box'
             [o1] = asils.models.drag.drag_box(x(1), x(2), x(3));
@@ -1840,13 +1843,13 @@ function y = call(name, x)
             [o1] = asils.models.orbitfast.corotating_velocity(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), x(7));
             y = [reshape(o1, [], 1)];
         case 'orbitfast::fast_context'
-            [o1] = asils.models.orbitfast.fast_context(x(1), x(2), reshape(x(3:5), 3, 1), x(6));
-            y = [[reshape(o1.sun, [], 1); reshape(o1.moon, [], 1); double(o1.p_srp); double(o1.rho)]];
+            [o1] = asils.models.orbitfast.fast_context(x(1), x(2), reshape(x(3:5), 3, 1), x(6), x(7), x(8));
+            y = [[reshape(o1.sun, [], 1); reshape(o1.moon, [], 1); double(o1.p_srp); double(o1.rho); reshape(o1.wind, [], 1)]];
         case 'orbitfast::point_mass'
             [o1] = asils.models.orbitfast.point_mass(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), x(7));
             y = [reshape(o1, [], 1)];
         case 'orbitfast::fast_accel'
-            [o1] = asils.models.orbitfast.fast_accel(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), struct('sun', {reshape(x(7:9), 3, 1)}, 'moon', {reshape(x(10:12), 3, 1)}, 'p_srp', {x(13)}, 'rho', {x(14)}), x(15), (x(16) ~= 0), (x(17) ~= 0), (x(18) ~= 0), x(19), x(20), x(21), x(22));
+            [o1] = asils.models.orbitfast.fast_accel(reshape(x(1:3), 3, 1), reshape(x(4:6), 3, 1), struct('sun', {reshape(x(7:9), 3, 1)}, 'moon', {reshape(x(10:12), 3, 1)}, 'p_srp', {x(13)}, 'rho', {x(14)}, 'wind', {reshape(x(15:17), 3, 1)}), x(18), (x(19) ~= 0), (x(20) ~= 0), (x(21) ~= 0), x(22), x(23), x(24), x(25));
             y = [reshape(o1, [], 1)];
         case 'orbitfast::fast_start_sun'
             [o1] = asils.models.orbitfast.fast_start_sun(x(1));
@@ -2171,6 +2174,15 @@ function y = call(name, x)
             y = [reshape(o1, [], 1)];
         case 'truthfield::field_eci_err_ecef'
             [o1] = asils.models.truthfield.field_eci_err_ecef(reshape(x(1:3), 3, 1), reshape(x(4:12), 3, 3).', reshape(x(13:207), 195, 1), x(208), reshape(x(209:453), 245, 1), x(454));
+            y = [reshape(o1, [], 1)];
+        case 'windmodel::thermo_wind_speed'
+            [o1] = asils.models.windmodel.thermo_wind_speed(x(1), x(2));
+            y = [double(o1)];
+        case 'windmodel::thermo_wind_enu'
+            [o1, o2] = asils.models.windmodel.thermo_wind_enu(x(1), x(2), x(3));
+            y = [double(o1); double(o2)];
+        case 'windmodel::wind_eci'
+            [o1] = asils.models.windmodel.wind_eci(reshape(x(1:9), 3, 3).', x(10), x(11), x(12), x(13));
             y = [reshape(o1, [], 1)];
         case 'fswbody::fsw_epoch_earth'
             [o1, o2] = asils.models.fswbody.fsw_epoch_earth(x(1));

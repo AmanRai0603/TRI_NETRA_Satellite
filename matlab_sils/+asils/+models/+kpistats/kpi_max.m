@@ -8,9 +8,9 @@ function [c] = kpi_max(a, b)
     if isnan(a)
         c = b;
     else
-        h__672 = a;
-        h__673 = b;
-        if h__673 > h__672, h__672 = h__673; end
-        c = h__672;
+        h__674 = a;
+        h__675 = b;
+        if h__675 > h__674, h__674 = h__675; end
+        c = h__674;
     end
 end

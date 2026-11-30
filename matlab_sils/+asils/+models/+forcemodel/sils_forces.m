@@ -1,6 +1,7 @@
 function [s] = sils_forces(cr)
 %SILS_FORCES  The SILS force set of asils.orbit.init, the solar pressure's Cr given: the degree and order 20 field (EGM2008_NMAX, env_egm2008_20x20), Battin's Sun and
-%   Moon, cannonball drag in DTM2020 with the air turning with the Earth (forces.drag's gsi), cannonball solar pressure
+%   Moon, drag in DTM2020 with the air turning with the Earth (forces.drag's gsi) as a cannonball of the Cd on the area the spacecraft's facets present
+%   to the flow (S12.10c, P10: with no facets, its reference area), cannonball solar pressure
 %   in the conical shadow; no Earth radiation, relativity, tides or empirical acceleration.
 %   cr: real[1] (passed a plain number)
 %   returns s: ForceSet (passed rec)
@@ -16,7 +17,7 @@ function [s] = sils_forces(cr)
     s.tb_model = 0;
     s.tb_nmax = 4;
     s.drag_on = true;
-    s.drag_model = 0;
+    s.drag_model = 2;
     s.drag_panel = 0;
     s.drag_atmos = 3;
     s.has_drag_cd = false;

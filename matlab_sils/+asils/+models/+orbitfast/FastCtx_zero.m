@@ -6,4 +6,5 @@ function s = FastCtx_zero()
     s.moon = zeros(3, 1);
     s.p_srp = 0;
     s.rho = 0;
+    s.wind = zeros(3, 1);
 end

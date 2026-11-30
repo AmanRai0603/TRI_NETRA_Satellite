@@ -576,7 +576,7 @@ fn forces_drag_chain() {
         };
         let man = manual(&c["manual"]);
         let inp = DragInput {
-            r_eci: v3(&c["r"]),
+            r_eci: v3(&c["r"]), wind: [0.0; 3],
             v_eci: v3(&c["v"]),
             lat_rad: f(&c["lat"]),
             lon_rad: f(&c["lon"]),
@@ -607,7 +607,7 @@ fn forces_drag_chain() {
     let man = ManualIndices::SILS;
     let cfg = DragConfig::sils();
     let mut inp = DragInput {
-        r_eci: v3(&c["r"]),
+        r_eci: v3(&c["r"]), wind: [0.0; 3],
         v_eci: v3(&c["v"]),
         lat_rad: f(&c["lat"]),
         lon_rad: f(&c["lon"]),
@@ -674,7 +674,7 @@ fn golden_16u_dria_dtm2020() {
     let mut worst = [0.0f64; 7]; // a, rho, T, nO, Cd, A_proj, |a| vs golden CSV
     for row in g["rows"].as_array().unwrap() {
         let mk = |omega: V3, r_bi: M3| DragInput {
-            r_eci: v3(&row["r"]),
+            r_eci: v3(&row["r"]), wind: [0.0; 3],
             v_eci: v3(&row["v"]),
             lat_rad: f(&row["lat"]),
             lon_rad: f(&row["lon"]),

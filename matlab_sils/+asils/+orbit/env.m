@@ -10,7 +10,8 @@ function E = env(O, t, jd0, r, v, gh, nmax, err)
     E.b_eci = asils.orbit.field_at(O, X, t, jd0, r, gh, nmax, err);
     E.sun_rel = X.sun_eci - r; E.moon_rel = X.moon_eci - r;
     E.nu = asils.models.shadow.shadow_fraction(r, X.sun_eci);
-    E.v_rel = asils.models.orbitfast.corotating_velocity(r, v, O.omega_e);
+    % co-rotation less the wind of env_wind_model (S12.10c, E15; zero with no wind)
+    E.v_rel = asils.models.orbitfast.corotating_velocity(r, v, O.omega_e) - asils.orbit.wind(O.W, X.C, r);
     E.rho = X.rho; E.p_srp = X.P_srp;
     E.v_earth = X.v_earth;          % the geocentre's velocity from the solar-system barycentre [m/s]: the star tracker's aberration adds it to the spacecraft's
 end

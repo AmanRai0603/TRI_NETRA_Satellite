@@ -150,6 +150,9 @@ pub enum DragModel {
     Cannonball,
     /// a free-molecular panel model through drag.force
     Panel(PanelModel),
+    /// the cannonball on the area the facets present to the relative flow, the case's Cd (the SILS default since S12.10c, P10;
+    /// the spacecraft's reference area when it has no facets)
+    Projected,
 }
 
 impl DragModel {
@@ -157,6 +160,7 @@ impl DragModel {
     pub fn from_name(s: &str) -> Option<DragModel> {
         match s.to_ascii_lowercase().as_str() {
             "cannonball" => Some(DragModel::Cannonball),
+            "projected" => Some(DragModel::Projected),
             "sentman" => Some(DragModel::Panel(PanelModel::Sentman)),
             "dria" => Some(DragModel::Panel(PanelModel::Dria)),
             "sesam" => Some(DragModel::Panel(PanelModel::Sesam)),
@@ -193,6 +197,7 @@ impl DragConfig {
         match self.model {
             DragModel::Cannonball => (gd::DRAGMODEL_CANNONBALL, crate::gen::gsi::PANELMODEL_SENTMAN),
             DragModel::Panel(p) => (gd::DRAGMODEL_PANEL, p.choice()),
+            DragModel::Projected => (gd::DRAGMODEL_PROJECTED, crate::gen::gsi::PANELMODEL_SENTMAN),
         }
     }
 }
@@ -266,6 +271,9 @@ pub struct DragInput<'a> {
     pub sun_eci: Option<V3>,
     /// `ctx.sc`
     pub sc: Spacecraft<'a>,
+    /// the thermospheric wind [m/s] in J2000 at the satellite (env_wind_model's `wind_eci`, E15; `[0; 3]` for none), subtracted from
+    /// the co-rotating velocity of the air
+    pub wind: V3,
     /// `ctx.cfg.forces.drag`
     pub cfg: &'a DragConfig,
     /// `ctx.swmanual` / `swtable` / `drv` / `jbidx`
@@ -348,13 +356,13 @@ pub fn accel(inp: &DragInput) -> Result<(V3, DragInfo), DragError> {
     let sc = &inp.sc;
     let (model, pm) = d.choice();
     let facets = match (d.model, sc.facets) {
-        (DragModel::Panel(_), Some(f)) => geom::rec(f),
+        (DragModel::Panel(_) | DragModel::Projected, Some(f)) => geom::rec(f),
         _ => crate::gen::srp::ScFacets::default(),
     };
     let (st, k, a, v_rel, cb, po) = gd::drag_force(model, pm, inp.r_eci, inp.v_eci, atm_rec(&atm), inp.omega_eci.is_some(), inp.omega_eci.unwrap_or([0.0; 3]),
         d.corotate, d.cd.is_some(), d.cd.unwrap_or(0.0), sc.cd.is_some(), sc.cd.unwrap_or(0.0), sc.aref, sc.mass, sc.r_bi, facets, d.gsi.rec(),
-        inp.sun_eci.is_some(), inp.sun_eci.unwrap_or([0.0; 3]));
+        inp.sun_eci.is_some(), inp.sun_eci.unwrap_or([0.0; 3]), inp.wind);
     status(st, k)?;
-    let out = match d.model { DragModel::Cannonball => DragOut::Cannonball(cb), DragModel::Panel(_) => DragOut::Panel(po) };
+    let out = match d.model { DragModel::Cannonball | DragModel::Projected => DragOut::Cannonball(cb), DragModel::Panel(_) => DragOut::Panel(po) };
     Ok((a, DragInfo { rho: atm.rho, atm, geo, sw: swu, v_rel, out }))
 }

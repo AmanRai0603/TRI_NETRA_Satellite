@@ -9,12 +9,12 @@ status = "proposed"
 owner_question = 11
 owner_question_stage = "S12"
 items = ["E15"]
-context = "The relative velocity is co-rotation only (adcs-sim/src/run.rs:64,70; S7.6/orbitfast.pc:34); POP's wind hook is zero in the loop (adcs-pop/src/drag.rs:32-35). The roadmap cites HWM14 at the order of 100-200 m/s."
+context = "The relative velocity is co-rotation only (adcs-sim/src/run.rs:64,70; S7.6/orbitfast.pc:34); POP's wind hook is zero in the loop (adcs-pop/src/drag.rs:32-35). The inventory's question 11 names HWM14 and the order of 100-200 m/s; TECHNICAL_ROADMAP E15 itself states no magnitude (it says only \"no thermospheric wind\") and no source for one could be reached when S12.10c was written, so the order is from the developer's memory of HWM14, not from a page."
 current = "no wind"
-choice = "A wind of stated magnitude by latitude and Kp, truth only, dispersed per draw, its magnitudes the developer's and unsigned, of the order of the roadmap's cited 100-200 m/s (HWM14). HWM14's coefficient file is not in the repository. S12.1 (the developer's proposal, unsigned)."
+choice = "A wind of stated magnitude by latitude and Kp, truth only, dispersed per draw, its magnitudes the developer's and unsigned, of the order of the roadmap's cited 100-200 m/s (HWM14). HWM14's coefficient file is not in the repository. S12.1 (the developer's proposal, unsigned). S12.10c (the developer's revision, unsigned): env_wind_model (windmodel.pc) states the wind as 30 + 70 sin^2(lat) + 15 Kp m/s (182 m/s at 70 deg, Kp 6), horizontal, 0.8 of it equatorward and 0.6 eastward, and env_wind_scale_default (1) its scale, which a campaign draws (the dispersion kind wind_scale, 0.5 to 1.5 in the MC campaigns); the wind is subtracted from the co-rotating velocity of both orbits' drag and of the velocity the attitude torques take, and takes the case's Kp, not the dated table's. THE MAGNITUDES AND THE SPLIT ARE THE DEVELOPER'S AND NOT SOURCED: the HWM14 paper (Drob et al. 2015) could not be reached from here, and a citation is not made up for them."
 rationale = "A stated wind exercises the effect on drag torque and the orbit without a file we do not hold."
-consequences = "Drag torque and the orbit carry a wind error; campaigns draw it."
-sets = ["a wind node in env (to be stated in S12.10 as env_wind_model), read by env_drag_force rel_velocity"]
+consequences = "Drag torque and the orbit carry a wind error; campaigns draw it. Measured (S12.10c; adcs-pop tests/wind.rs, adcs-sim tests/wind_run.rs, the twin's t_wind): at 550 km, 70 deg, Kp 6 the relative velocity leaves co-rotation by 181.9 m/s on the precision and the fast orbit (it was 0), horizontal and in the stated shares to 1e-9; with the scale 0 the run is the co-rotating atmosphere alone."
+sets = ["env_wind_model (S12.10c: windmodel.pc, the wind by latitude and Kp), env_wind_scale_default (stated: 1), read by env_drag_force's relative velocity (the orbit) and by the engine's and the twin's relative velocity for the torques"]
 revisit_when = "the HWM14 file is added"
 signature = {}
 

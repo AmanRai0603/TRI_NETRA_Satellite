@@ -69,6 +69,22 @@ class Draws(unittest.TestCase):
         s, d = C.draw(one, 1)
         self.assertEqual(list(sets(s)), ["engine.refl"])
 
+    def test_the_thermospheric_wind_is_a_dispersion_of_its_scale(self):
+        # S12.10c (E15, DR-env-008): the wind's scale, uniform in its bounds, named as the run's key; an edge puts it on a bound;
+        # the draws of the dispersions before it do not move when it is appended
+        one = {"case": "ais_3u", "seed": 1, "dispersions": [{"kind": "wind_scale", "lo": 0.5, "hi": 1.5}]}
+        for k in range(1, 20):
+            s, d = C.draw(one, k)
+            o = sets(s)
+            self.assertEqual(list(o), ["engine.wind_scale"])
+            self.assertTrue(0.5 <= o["engine.wind_scale"] <= 1.5)
+            self.assertEqual(d, {"wind_scale": o["engine.wind_scale"]})
+        both = dict(self.MC, dispersions=self.MC["dispersions"] + [{"kind": "wind_scale", "lo": 0.5, "hi": 1.5}])
+        for k in (1, 2, 3):
+            self.assertEqual({a: b for a, b in sets(C.draw(both, k)[0]).items() if a != "engine.wind_scale"}, sets(C.draw(self.MC, k)[0]))
+        E = dict(one, type="edge")
+        self.assertEqual([sets(C.draw(E, k)[0])["engine.wind_scale"] for k in (1, 2)], [0.5, 1.5])
+
     def test_an_unknown_dispersion_is_refused(self):
         with self.assertRaisesRegex(ValueError, "unknown dispersion gravity"):
             C.draw({"case": "ais_3u", "seed": 1, "dispersions": [{"kind": "gravity"}]}, 1)

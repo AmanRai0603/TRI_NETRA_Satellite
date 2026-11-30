@@ -48,4 +48,8 @@ function W = world(W, env)
     up = asils.models.timescales.addsec(W.epoch, d); um = asils.models.timescales.addsec(W.epoch, -d);
     ctp = asils.orbit.eci2ecef(W, up)'; ctm = asils.orbit.eci2ecef(W, um)'; c0 = asils.orbit.eci2ecef(W, W.epoch);
     W.omega_eci = asils.models.earthframes.earth_rate_from(ctp, ctm, c0, d);
+
+    % the thermospheric wind (env_wind_model, E15; the engine's World::set_wind): its scale (0 none) and the Kp it is taken at
+    W.wind_scale = 0; W.wind_kp = env.Kp;
+    if isfield(env, 'wind_scale'), W.wind_scale = env.wind_scale; end
 end

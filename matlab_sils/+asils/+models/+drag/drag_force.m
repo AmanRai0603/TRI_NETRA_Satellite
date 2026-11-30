@@ -1,8 +1,9 @@
-function [st, k, a, v_rel, cb, po] = drag_force(model, pm, r, v, atm, has_omega, omega, corotate, has_cfg_cd, cfg_cd, has_sc_cd, sc_cd, aref, mass, r_bi, f, g, has_sun, sun)
+function [st, k, a, v_rel, cb, po] = drag_force(model, pm, r, v, atm, has_omega, omega, corotate, has_cfg_cd, cfg_cd, has_sc_cd, sc_cd, aref, mass, r_bi, f, g, has_sun, sun, wind)
 %DRAG_FORCE  [a, info] = forces.drag(ctx) after the density: the acceleration [m/s^2] at r, v (ECI) of the air atm on the
-%   spacecraft (mass, aref, its Cd when it states one, its attitude r_bi and facets) by the model (cannonball or panel,
-%   the force set's Cd when it states one, the gsi), in an atmosphere that turns with the Earth (corotate) at omega (the
-%   world's, has_omega, else the nominal rate about z); the velocity relative to the air and the model's out.
+%   spacecraft (mass, aref, its Cd when it states one, its attitude r_bi and facets) by the model (cannonball, panel, or the
+%   cannonball on the facets' projected area, the force set's Cd when it states one, the gsi), in an atmosphere that turns with
+%   the Earth (corotate) at omega (the world's, has_omega, else the nominal rate about z) and moves with the wind (E15: ECI [m/s],
+%   the thermospheric wind of windmodel's wind_eci; zero for none); the velocity relative to the air and the model's out.
 %   model: DragModel (passed a choice, as its option's number)
 %   pm: PanelModel (passed a choice, as its option's number)
 %   r: real[1][3] (passed a plain number)
@@ -22,6 +23,7 @@ function [st, k, a, v_rel, cb, po] = drag_force(model, pm, r, v, atm, has_omega,
 %   g: Gsi (passed rec)
 %   has_sun: bool (passed true or false)
 %   sun: real[1][3] (passed a plain number)
+%   wind: real[1][3] (passed a plain number)
 %   returns st: DragStatus (passed a choice, as its option's number)
 %   returns k: int (passed a whole number)
 %   returns a: real[1][3] (passed a plain number)
@@ -40,10 +42,10 @@ function [st, k, a, v_rel, cb, po] = drag_force(model, pm, r, v, atm, has_omega,
         om_ctx = omega;
     end
     om = [0; 0; 0];
-    v_rel = v;
+    v_rel = [(v(1) - wind(1)); (v(2) - wind(2)); (v(3) - wind(3))];
     if corotate
         c = [om_ctx(2)*r(3) - om_ctx(3)*r(2); om_ctx(3)*r(1) - om_ctx(1)*r(3); om_ctx(1)*r(2) - om_ctx(2)*r(1)];
-        v_rel = [(v(1) - c(1)); (v(2) - c(2)); (v(3) - c(3))];
+        v_rel = [((v(1) - c(1)) - wind(1)); ((v(2) - c(2)) - wind(2)); ((v(3) - c(3)) - wind(3))];
         om = om_ctx;
     end
     st = 0;
@@ -51,10 +53,16 @@ function [st, k, a, v_rel, cb, po] = drag_force(model, pm, r, v, atm, has_omega,
     cb = asils.models.drag.CannonballOut_zero();
     po = asils.models.drag.PanelOut_zero();
     if (model == 0)
-        cb = asils.models.drag.drag_cannonball(r, v, atm.rho, asils.models.drag.drag_cd(has_cfg_cd, cfg_cd, has_sc_cd, sc_cd), aref, mass, [0; 0; 0], om);
+        cb = asils.models.drag.drag_cannonball(r, v, atm.rho, asils.models.drag.drag_cd(has_cfg_cd, cfg_cd, has_sc_cd, sc_cd), aref, mass, wind, om);
+        a = cb.a;
+    elseif (model == 2)
+        vm = asils.models.gravity.onorm(v_rel);
+        uh = [(v_rel(1) / vm); (v_rel(2) / vm); (v_rel(3) / vm)];
+        area = asils.models.drag.drag_projected_area(f, r_bi, uh, aref);
+        cb = asils.models.drag.drag_cannonball(r, v, atm.rho, asils.models.drag.drag_cd(has_cfg_cd, cfg_cd, has_sc_cd, sc_cd), area, mass, wind, om);
         a = cb.a;
     else
-        [t__396, t__397, t__398] = asils.models.drag.panel_force(r, v, atm, asils.models.drag.drag_facets(f, aref), pm, g, mass, aref, r_bi, [0; 0; 0], om, has_sun, sun);
+        [t__396, t__397, t__398] = asils.models.drag.panel_force(r, v, atm, asils.models.drag.drag_facets(f, aref), pm, g, mass, aref, r_bi, wind, om, has_sun, sun);
         st = t__396;
         k = t__397;
         po = t__398;

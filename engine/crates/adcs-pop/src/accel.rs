@@ -76,7 +76,7 @@ impl Forces {
         };
         let atmos = Forces::atmos_of(s.drag_atmos);
         let drag = s.drag_on.then(|| DragConfig {
-            model: if s.drag_model == gd::DRAGMODEL_PANEL { drag::DragModel::Panel(panel) } else { drag::DragModel::Cannonball },
+            model: match s.drag_model { gd::DRAGMODEL_PANEL => drag::DragModel::Panel(panel), gd::DRAGMODEL_PROJECTED => drag::DragModel::Projected, _ => drag::DragModel::Cannonball },
             atmos,
             cd: s.has_drag_cd.then_some(s.drag_cd),
             corotate: s.drag_corotate,
@@ -117,6 +117,9 @@ pub struct World {
     /// the density takes the design's dated indices (env_sw_all_table; S12.9a) in place of `sw_manual`: `set_sw_source`
     pub sw_dated: bool,
     pub forces: Forces,
+    /// the thermospheric wind (env_wind_model, E15; truth only): its scale (0 none, the default of a world) and the Kp it takes
+    pub wind_scale: f64,
+    pub wind_kp: f64,
 }
 
 /// What a run records of the data's validity at an instant (S12.4a, P9; DR-env-002): `eop_flag` 1 when the EOP table is
@@ -148,7 +151,7 @@ impl World {
             if !(sc.mass > 0.0) { return Err(crate::PopError::Unsupported("spacecraft.mass must be a positive scalar for drag/SRP".into())); }
             if !(sc.aref > 0.0) { return Err(crate::PopError::Unsupported("spacecraft.Aref must be a positive scalar for drag/SRP".into())); }
         }
-        Ok(World { epoch, build, frame, omega_eci, grav, eph, sc, sw_manual, sw_dated: false, forces })
+        Ok(World { epoch, build, frame, omega_eci, grav, eph, sc, sw_manual, sw_dated: false, forces, wind_scale: 0.0, wind_kp: 0.0 })
     }
 
     /// Where the density takes its indices from (env_sw_source, S12.9a; `gen::swindex::SWSOURCE_*`): the manual values the world
@@ -159,6 +162,18 @@ impl World {
         if let Some(d) = self.forces.drag.as_mut() {
             d.atmos = Forces::atmos_of(crate::gen::swindex::atmos_for_source(source));
         }
+    }
+
+    /// The thermospheric wind of env_wind_model (E15): its scale (1 the stated wind, 0 none; a world has none until this is called)
+    /// and the Kp it is taken at.
+    pub fn set_wind(&mut self, scale: f64, kp: f64) { self.wind_scale = scale; self.wind_kp = kp; }
+
+    /// The wind [m/s] in J2000 at the point r_ecef (Earth-fixed) of the frame c (r_ecef = c r): env_wind_model's `wind_eci` at the
+    /// point's geodetic latitude and longitude; zero for a world with no wind set.
+    pub fn wind(&self, c: &M3, r_ecef: &V3) -> V3 {
+        if self.wind_scale == 0.0 { return [0.0; 3]; }
+        let (lat, lon, _) = geodetic::geodetic(r_ecef);
+        crate::gen::windmodel::wind_eci(*c, lat, lon, self.wind_kp, self.wind_scale)
     }
 
     /// The space-weather sources the drag's density switch reads: the manual indices, the dated table when chosen, and
@@ -226,7 +241,7 @@ impl World {
             let inp = drag::DragInput {
                 r_eci: *r, v_eci: *v, lat_rad: lat, lon_rad: lon, alt_m: alt, utc: ctx.utc, doy: ctx.times.doy,
                 omega_eci: Some(self.omega_eci), sun_eci: ctx.e.as_ref().map(|e| e.sun_eci), sc: dsc, cfg: dc,
-                sw: self.sw_sources(),
+                wind: self.wind(&ctx.c, &ctx.r_ecef), sw: self.sw_sources(),
             };
             let (a, i) = drag::accel(&inp).map_err(|e| crate::PopError::Run(format!("drag at t = {t}: {e:?}")))?;
             p.drag = a;

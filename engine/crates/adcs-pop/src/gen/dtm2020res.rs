@@ -28,9 +28,9 @@ pub fn bint_oe(ap: f64) -> f64 {
     let mut done: bool = false;
     kp = 0.0;
     {
-        let __end24: i64 = n;
+        let __end25: i64 = n;
         let mut i: i64 = 0;
-        while i < __end24 {
+        while i < __end25 {
             if ((!done) && (crate::gen::kpap::DATA_DTM_AAP[(i) as usize] == ap)) {
                 kp = crate::gen::kpap::DATA_DTM_KP[(i) as usize];
                 done = true;
@@ -39,9 +39,9 @@ pub fn bint_oe(ap: f64) -> f64 {
         }
     }
     {
-        let __end25: i64 = n;
+        let __end26: i64 = n;
         let mut i: i64 = 0;
-        while i < __end25 {
+        while i < __end26 {
             if ((!done) && (crate::gen::kpap::DATA_DTM_AAP[(i) as usize] > ap)) {
                 if (i == 0) {
                     kp = (crate::gen::kpap::DATA_DTM_KP[0] + (((crate::gen::kpap::DATA_DTM_KP[1] - crate::gen::kpap::DATA_DTM_KP[0]) / (crate::gen::kpap::DATA_DTM_AAP[1] - crate::gen::kpap::DATA_DTM_AAP[0])) * (ap - crate::gen::kpap::DATA_DTM_AAP[0])));
@@ -139,9 +139,9 @@ pub fn gldtm_hp(f: f64, fbar: f64, akp: [f64; 8], day: f64, a: [f64; 97], plg: P
     let mut m: [f64; 8] = akp;
     let mut sat: [i64; 6] = [1, 4, 5, 6, 7, 8];
     {
-        let __end26: i64 = 6;
+        let __end27: i64 = 6;
         let mut q: i64 = 0;
-        while q < __end26 {
+        while q < __end27 {
             let mut k: i64 = sat[(q) as usize];
             if ((akp[((k - 1)) as usize] >= 9.0) && (akp[2] > 7.5)) {
                 m[((k - 1)) as usize] = (9.0 + ((akp[((k - 1)) as usize] - 9.0) / 5.0));
@@ -284,9 +284,9 @@ pub fn dtm5_gdel(f: f64, fbar: f64, akp: [f64; 8], day: f64, plg: Plg, hloc: Hlo
     gd_tp = crate::gen::dtm2020res::gldtm_hp(f, fbar, akp, day, crate::gen::dtm2020::dtm_column(crate::gen::dtm2020::DTMSET_RESEARCH, 8), plg, hloc, xlon, 1.0);
     gd = [0.0; 6];
     {
-        let __end27: i64 = 6;
+        let __end28: i64 = 6;
         let mut i: i64 = 0;
-        while i < __end27 {
+        while i < __end28 {
             gd[(i) as usize] = crate::gen::dtm2020res::gldtm_hp(f, fbar, akp, day, crate::gen::dtm2020::dtm_column(crate::gen::dtm2020::DTMSET_RESEARCH, (i + 1)), plg, hloc, xlon, ff0[(i) as usize]);
             i += 1;
         }

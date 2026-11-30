@@ -17,7 +17,9 @@ function O = init(P)
     cr = asils.models.forcemodel.sils_cr(P.sc.refl);              % env_force_model: Cr = 1 + the reflectivity
     W.fs = asils.models.forcemodel.sils_forces(cr);
     W.epoch = reshape(P.epoch_utc, 6, 1);
-    W.sc = struct('mass', P.sc.mass_kg, 'aref', P.sc.aref_m2, 'cd', P.sc.cd, 'cr', cr, 'R_bi', eye(3));
+    % the facets of the drag (S12.10c, P10: the torques' box, drag_box; the cannonball takes the area they present to the flow)
+    W.sc = struct('mass', P.sc.mass_kg, 'aref', P.sc.aref_m2, 'cd', P.sc.cd, 'cr', cr, 'R_bi', eye(3), ...
+        'facets', asils.models.drag.drag_box(P.sc.box_m(1), P.sc.box_m(2), P.sc.box_m(3)));
     W = asils.orbit.world(W, P.env);
     K = asils.models.de440.de440_constants();
 

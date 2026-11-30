@@ -53,6 +53,8 @@ function [set, d] = draw(C, P0, k)
                 v = U(s.lo, s.hi); set.engine__accommodation = v; d.sigma_accom = v;
             case 'reflectivity'
                 v = U(s.lo, s.hi); set.engine__refl = v; d.reflectivity = v;
+            case 'wind_scale'          % the thermospheric wind's scale (env_wind_model, S12.10c, E15; 1 the stated wind)
+                v = U(s.lo, s.hi); set.engine__wind_scale = v; d.wind_scale = v;
             case 'initial_error_deg'
                 u = randn(3,1); u = u/norm(u); v = U(s.lo, s.hi);
                 set.initial__attitude__axis_body = u; set.initial__attitude__angle_deg = v;

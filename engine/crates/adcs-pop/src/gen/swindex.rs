@@ -84,9 +84,9 @@ pub fn kp_ap_nearest(to_ap: bool, xi: f64) -> f64 {
         let mut k: i64 = 0;
         let mut stop: bool = false;
         {
-            let __end125: i64 = (n - 1);
+            let __end126: i64 = (n - 1);
             let mut i: i64 = 0;
-            while i < __end125 {
+            while i < __end126 {
                 let mut a: f64 = (if to_ap { crate::gen::kpap::DATA_KP_AP_KP[(i) as usize] } else { crate::gen::kpap::DATA_KP_AP_AP[(i) as usize] });
                 let mut b: f64 = (if to_ap { crate::gen::kpap::DATA_KP_AP_KP[((i + 1)) as usize] } else { crate::gen::kpap::DATA_KP_AP_AP[((i + 1)) as usize] });
                 if (!stop) {
@@ -145,8 +145,8 @@ pub fn ap2kp_forecast(ap: f64) -> f64 {
     let mut lo: i64 = 0;
     let mut hi: i64 = n;
     {
-        let __n127: i64 = 16;
-        let mut __k126: i64 = 0;
+        let __n128: i64 = 16;
+        let mut __k127: i64 = 0;
         loop {
             let mut mid: i64 = ((lo + hi) / 2);
             if (crate::gen::kpap::DATA_KP_AP_AP[(mid) as usize] <= xi) {
@@ -154,9 +154,9 @@ pub fn ap2kp_forecast(ap: f64) -> f64 {
             } else {
                 hi = mid;
             }
-            __k126 += 1;
+            __k127 += 1;
             if (lo >= hi) { break; }
-            if __k126 >= __n127 {
+            if __k127 >= __n128 {
                 break;
             }
         }
@@ -229,9 +229,9 @@ pub fn from_manual(f107: f64, has_f107a: bool, f107a: f64, kp_kind: i64, akp: [f
         sw.ap = ap;
         sw.ap3 = (if has_ap3 { ap3_in } else { ap });
         {
-            let __end128: i64 = 7;
+            let __end129: i64 = 7;
             let mut i: i64 = 0;
-            while i < __end128 {
+            while i < __end129 {
                 sw.aph[(i) as usize] = sw.ap3;
                 i += 1;
             }
@@ -295,9 +295,9 @@ pub fn dtm_akp(kp8: [f64; 8]) -> [f64; 4] {
     let mut akp: [f64; 4] = [0.0; 4];
     let mut s: f64 = 0.0;
     {
-        let __end129: i64 = 8;
+        let __end130: i64 = 8;
         let mut i: i64 = 0;
-        while i < __end129 {
+        while i < __end130 {
             s = (s + kp8[(i) as usize]);
             i += 1;
         }
@@ -330,9 +330,9 @@ pub fn dated_window_sw(hour: f64, kp3: [f64; 16], ap3: [f64; 8], ap_daily: f64, 
     let mut j: i64 = rt::imin((f64::floor((hour / 3.0)) as i64), 7);
     let mut kp8: [f64; 8] = [0.0; 8];
     {
-        let __end130: i64 = 8;
+        let __end131: i64 = 8;
         let mut i: i64 = 0;
-        while i < __end130 {
+        while i < __end131 {
             kp8[(i) as usize] = kp3[((j + i)) as usize];
             i += 1;
         }
@@ -346,9 +346,9 @@ pub fn dated_window_sw(hour: f64, kp3: [f64; 16], ap3: [f64; 8], ap_daily: f64, 
     sw.ap = ap_daily;
     sw.ap3 = ap3[(j) as usize];
     {
-        let __end131: i64 = 7;
+        let __end132: i64 = 7;
         let mut i: i64 = 0;
-        while i < __end131 {
+        while i < __end132 {
             sw.aph[(i) as usize] = ap_daily;
             i += 1;
         }
@@ -407,9 +407,9 @@ pub fn dated_sw(utc: [f64; 6]) -> (i64, SwManual) {
             let mut kp3: [f64; 16] = [0.0; 16];
             let mut ap3: [f64; 8] = [0.0; 8];
             {
-                let __end132: i64 = 8;
+                let __end133: i64 = 8;
                 let mut i: i64 = 0;
-                while i < __end132 {
+                while i < __end133 {
                     kp3[(i) as usize] = (crate::gen::swall::DATA_SW_DAILY[((k - 1)) as usize][((4 + i)) as usize] / 10.0);
                     kp3[((8 + i)) as usize] = (crate::gen::swall::DATA_SW_DAILY[(k) as usize][((4 + i)) as usize] / 10.0);
                     ap3[(i) as usize] = crate::gen::swall::DATA_SW_DAILY[(k) as usize][((12 + i)) as usize];
@@ -417,9 +417,9 @@ pub fn dated_sw(utc: [f64; 6]) -> (i64, SwManual) {
                 }
             }
             let mut hour: f64 = ((utc[3] + (utc[4] / 60.0)) + (utc[5] / 3600.0));
-            let __t133 = crate::gen::swindex::dated_window_sw(hour, kp3, ap3, crate::gen::swall::DATA_SW_DAILY[(k) as usize][20], crate::gen::swall::DATA_SW_DAILY[((k - 1)) as usize][24], crate::gen::swall::DATA_SW_DAILY[(k) as usize][24], crate::gen::swall::DATA_SW_DAILY[(k) as usize][25]);
-            st = __t133.0;
-            sw = __t133.1;
+            let __t134 = crate::gen::swindex::dated_window_sw(hour, kp3, ap3, crate::gen::swall::DATA_SW_DAILY[(k) as usize][20], crate::gen::swall::DATA_SW_DAILY[((k - 1)) as usize][24], crate::gen::swall::DATA_SW_DAILY[(k) as usize][24], crate::gen::swall::DATA_SW_DAILY[(k) as usize][25]);
+            st = __t134.0;
+            sw = __t134.1;
         }
     }
     (st, sw)
