@@ -37,13 +37,13 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1047 not 
 | `kpi_momentum_dump_interval_verified` | Momentum dump interval | blocked | not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_momentum_dump_interval_analysis` | Momentum dump interval | blocked | not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_mass_verified` | ADCS mass | blocked | p4a_0 has no value (evidence: no engine campaign of this case judges a metric against req.mass) |
-| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_adcs_orbit_average_power_verified` | ADCS orbit-average power | blocked | not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_orbit_average_power_analysis` | ADCS orbit-average power | blocked | not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_peak_power_verified` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_peak_power_analysis` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_volume_verified` | ADCS volume | blocked | p4a_3 has no value (evidence: no engine campaign of this case judges a metric against req.vol) |
-| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_rcs_propellant_per_year_verified` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_rcs_propellant_per_year_analysis` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 
@@ -305,17 +305,18 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1047 not 
 - computed during a run (by the flight software or the engine, at each step): 19 (act_cmg_axes, act_cmg_steering, dyn_kinematics, fdir_rotor_health, fdir_safe_mode, fdir_sensor_health, fsw_allocation, fsw_control, fsw_drivers, fsw_guidance, gdn_boresight_offset, gdn_guidance, …)
 - a relation, but no pseudocode yet: its author writes it: 18 (rk1_0, rk1_1, rk1_2, rk1_3, rk1_4, rk2_0, rk2_1, rk2_2, rk2_3, rk2_4, rk2_5, rk3_0, …)
 - needs an input that has no value: 17 (env_activity_table, fsw_param_mtq_k1, fsw_param_mtq_k16, fsw_param_mtq_k2, fsw_param_mtq_lam16, fsw_param_sb_kd, fsw_param_sb_kp, gf_9, gp_5, gr_3, gr_4, gw_3, …)
-- its module has 2 functions and names none for this node (by its id or its output's symbol): 10 (gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08, l3_fmr_row_14, l3_fmr_row_15, sens_power)
+- its module has 7 functions and names none for this node (by its id or its output's symbol): 9 (catalogue_datasheet_derive, design_sizing_sensors, gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08)
 - its module has 8 functions and names none for this node (by its id or its output's symbol): 9 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gw_5, gw_6, l3_budget_row_03, l3_budget_row_04)
-- its module has 5 functions and names none for this node (by its id or its output's symbol): 5 (design_sizing_mtq, gm_4, gm_5, gp_4, l3_budget_row_02)
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
 - its module has 10 functions and names none for this node (by its id or its output's symbol): 4 (design_loop_converge, design_loop_redundancy, design_loop_robustness, fsw_param_mtq_Klqr)
+- its module has 9 functions and names none for this node (by its id or its output's symbol): 4 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
 - its module has 6 functions and names none for this node (by its id or its output's symbol): 3 (design_power_system, design_sizing_rcs, l3_budget_row_05)
-- its module has 7 functions and names none for this node (by its id or its output's symbol): 2 (catalogue_datasheet_derive, design_sizing_sensors)
+- its module has 2 functions and names none for this node (by its id or its output's symbol): 3 (l3_fmr_row_14, l3_fmr_row_15, sens_power)
 - its module has 20 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 3 functions and names none for this node (by its id or its output's symbol): 1 (env_wind_model)
 - the case does not state pointing.et: 1 (gp_3)
+- its module has 5 functions and names none for this node (by its id or its output's symbol): 1 (gp_4)
 - computed during a run (generated into adcs-sim, adcs-sim-core): 1 (kpi_metric_channels)
 - the case does not state mission.life: 1 (m1_0)
 - the case does not state mission.duty: 1 (m1_2)
@@ -402,13 +403,13 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1046 not 
 | `kpi_momentum_dump_interval_verified` | Momentum dump interval | blocked | not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_momentum_dump_interval_analysis` | Momentum dump interval | blocked | not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_mass_verified` | ADCS mass | blocked | p4a_0 has no value (evidence: no engine campaign of this case judges a metric against req.mass) |
-| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_adcs_orbit_average_power_verified` | ADCS orbit-average power | blocked | not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_orbit_average_power_analysis` | ADCS orbit-average power | blocked | not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_peak_power_verified` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_peak_power_analysis` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_volume_verified` | ADCS volume | blocked | p4a_3 has no value (evidence: no engine campaign of this case judges a metric against req.vol) |
-| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_rcs_propellant_per_year_verified` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_rcs_propellant_per_year_analysis` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 
@@ -671,17 +672,18 @@ From the merged releases (design.tndb). Rows: 55 computed, 4 evidence, 1046 not 
 - computed during a run (by the flight software or the engine, at each step): 19 (act_cmg_axes, act_cmg_steering, dyn_kinematics, fdir_rotor_health, fdir_safe_mode, fdir_sensor_health, fsw_allocation, fsw_control, fsw_drivers, fsw_guidance, gdn_boresight_offset, gdn_guidance, …)
 - a relation, but no pseudocode yet: its author writes it: 18 (rk1_0, rk1_1, rk1_2, rk1_3, rk1_4, rk2_0, rk2_1, rk2_2, rk2_3, rk2_4, rk2_5, rk3_0, …)
 - needs an input that has no value: 17 (env_activity_table, fsw_param_mtq_k1, fsw_param_mtq_k16, fsw_param_mtq_k2, fsw_param_mtq_lam16, fsw_param_sb_kd, fsw_param_sb_kp, gf_9, gp_5, gr_3, gr_4, gw_3, …)
-- its module has 2 functions and names none for this node (by its id or its output's symbol): 10 (gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08, l3_fmr_row_14, l3_fmr_row_15, sens_power)
+- its module has 7 functions and names none for this node (by its id or its output's symbol): 9 (catalogue_datasheet_derive, design_sizing_sensors, gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08)
 - its module has 8 functions and names none for this node (by its id or its output's symbol): 9 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gw_5, gw_6, l3_budget_row_03, l3_budget_row_04)
-- its module has 5 functions and names none for this node (by its id or its output's symbol): 5 (design_sizing_mtq, gm_4, gm_5, gp_4, l3_budget_row_02)
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
 - its module has 10 functions and names none for this node (by its id or its output's symbol): 4 (design_loop_converge, design_loop_redundancy, design_loop_robustness, fsw_param_mtq_Klqr)
+- its module has 9 functions and names none for this node (by its id or its output's symbol): 4 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
 - its module has 6 functions and names none for this node (by its id or its output's symbol): 3 (design_power_system, design_sizing_rcs, l3_budget_row_05)
-- its module has 7 functions and names none for this node (by its id or its output's symbol): 2 (catalogue_datasheet_derive, design_sizing_sensors)
+- its module has 2 functions and names none for this node (by its id or its output's symbol): 3 (l3_fmr_row_14, l3_fmr_row_15, sens_power)
 - its module has 20 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 3 functions and names none for this node (by its id or its output's symbol): 1 (env_wind_model)
 - the case does not state pointing.et: 1 (gp_3)
+- its module has 5 functions and names none for this node (by its id or its output's symbol): 1 (gp_4)
 - computed during a run (generated into adcs-sim, adcs-sim-core): 1 (kpi_metric_channels)
 - the case does not state mission.life: 1 (m1_0)
 - the case does not state mission.duty: 1 (m1_2)

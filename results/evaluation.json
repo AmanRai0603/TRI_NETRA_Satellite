@@ -742,7 +742,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_sizing_rcs",
@@ -4343,7 +4343,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_1",
@@ -4352,7 +4352,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_2",
@@ -4361,7 +4361,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_3",
@@ -4370,7 +4370,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gc",
@@ -4820,7 +4820,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gm_5",
@@ -4829,7 +4829,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gp",
@@ -5387,7 +5387,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_03",
@@ -5423,7 +5423,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_07",
@@ -5432,7 +5432,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_08",
@@ -5441,7 +5441,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_ctl",
@@ -11964,7 +11964,7 @@
     "id": "kpi_adcs_mass_analysis",
     "kpi": "ADCS mass",
     "answer": "blocked",
-    "why": "gb_0 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_orbit_average_power_verified",
@@ -12000,7 +12000,7 @@
     "id": "kpi_adcs_volume_analysis",
     "kpi": "ADCS volume",
     "answer": "blocked",
-    "why": "gb_3 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_rcs_propellant_per_year_verified",
@@ -12759,7 +12759,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_sizing_rcs",
@@ -16360,7 +16360,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_1",
@@ -16369,7 +16369,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_2",
@@ -16378,7 +16378,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_3",
@@ -16387,7 +16387,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gc",
@@ -16837,7 +16837,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gm_5",
@@ -16846,7 +16846,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gp",
@@ -17404,7 +17404,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_03",
@@ -17440,7 +17440,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_07",
@@ -17449,7 +17449,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_08",
@@ -17458,7 +17458,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 2 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_ctl",
@@ -23981,7 +23981,7 @@
     "id": "kpi_adcs_mass_analysis",
     "kpi": "ADCS mass",
     "answer": "blocked",
-    "why": "gb_0 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_orbit_average_power_verified",
@@ -24017,7 +24017,7 @@
     "id": "kpi_adcs_volume_analysis",
     "kpi": "ADCS volume",
     "answer": "blocked",
-    "why": "gb_3 has no value (its module has 2 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_rcs_propellant_per_year_verified",
