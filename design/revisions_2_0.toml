@@ -5334,3 +5334,19 @@ transcribes = "design/revisions/S11.8/sizebudget.pc as S11.8 left it, with the m
 source = "AIAA S-120A-2015 Mass Properties Control for Space Systems, mass growth allowance by maturity (the two percentages from memory, for the owner to check); DR-design-003 (owner question 22, the developer's proposal, unsigned)"
 generate = ["adcs-design", "adcs-sim"]
 why = "the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+
+[[revision]]
+id = "S12.13b"
+at = "2026-11-30T18:00:00Z"
+by = "the developer"
+about = "the jb2008 translators' vector (env::jb2008::dtsub, 1.93e-12 relative against the 1e-12 held, drawn after S12.13 shifted the vector drawer's single stream): not a translator fault. dtsub's polynomial has coefficients of order 1e3 to 1e4 that cancel to a dtc of tens of K, so a last-bit difference in cos between the interpreter and the platform's maths library grows in dtc; Rust, C and MATLAB agree with one another. dtsub now states the tolerance 1e-10 its translations are held to (the language's `## tolerance:`), its reason beside it. No relation changed; the global 1e-12 is unchanged. Unsigned: the developer's"
+
+[[revision.method]]
+node = "env_jb2008"
+pseudocode = "design/revisions/S12.13b/jb2008.pc"
+path = "env/jb2008.pc"
+transcribes = "design/revisions/S7.3b/jb2008.pc as S7.3b left it, with the tolerance stated (dtsub) and its reason; no relation changed"
+source = "cancellation in the DTSUB polynomial, measured 1.93e-12; the developer's"
+generate = ["adcs-pop"]
+uses = ["env/jbset.pc", "env/timescales.pc"]
+why = "a polynomial that cancels to a small correction states the tolerance its translations are held to, rather than loosening the global limit"

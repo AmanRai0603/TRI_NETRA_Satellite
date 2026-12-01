@@ -1,5 +1,9 @@
 function [dtc] = dtsub(f10, xlst, xlat, zht)
 %DTSUB  DTSUB: the dTc correction [K] for the local solar time [h], the latitude [rad] and the height [km].
+%   tolerance: 1e-10
+%   (The polynomial's coefficients are of order 1e3 to 1e4 and cancel to a dtc of tens of K, so a last-bit difference in cos
+%   between the reference interpreter and the platform's maths library grows in dtc: measured 1.93e-12 relative on a drawn
+%   vector, against the 1e-12 held for the rest.)
 %   f10: real[1] (passed a plain number)
 %   xlst: real[1] (passed a plain number)
 %   xlat: real[1] (passed a plain number)
