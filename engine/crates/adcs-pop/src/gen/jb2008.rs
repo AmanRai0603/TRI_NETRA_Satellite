@@ -395,14 +395,16 @@ pub fn finddays(year: f64, month: f64, day: f64, hr: f64, min_: f64, sec: f64) -
     days
 }
 
-/// TMOUTD(MJD) = finddays(invjday(MJD + 2400000.5)): as the MATLAB, which hands invjday a Julian date where it takes a
-/// modified one, so the calendar date of the semiannual phase is offset by 2400000.5 days.
+/// TMOUTD(MJD) = finddays(invjday(MJD)): the fractional day of the year of the calendar date of a modified Julian date,
+/// which is what Bowman's core takes (pyatmos 1.2.7 takes the calendar's). S7.3b to S12.13b handed invjday MJD + 2400000.5,
+/// a Julian date where it takes a modified one, as the Octave POP's MATLAB does (S12.14 V1 found it), so the semiannual
+/// term's phase was taken at another date than the calendar's.
 /// - mjd: real[1] (passed a plain number)
 /// - returns d: real[1] (passed a plain number)
 #[allow(clippy::too_many_arguments)]
 pub fn tmoutd(mjd: f64) -> f64 {
     let mut d: f64 = 0.0;
-    let mut u: [f64; 6] = crate::gen::jb2008::invjday((mjd + 2400000.5));
+    let mut u: [f64; 6] = crate::gen::jb2008::invjday(mjd);
     d = crate::gen::jb2008::finddays(u[0], u[1], u[2], u[3], u[4], u[5]);
     d
 }

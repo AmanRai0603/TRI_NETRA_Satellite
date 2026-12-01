@@ -624,6 +624,7 @@ DRLOG = FZZ*GTZ;
 end
 %******************************************************************
 function doy = TMOUTD(MJD)
-[year,month,day,hr,min,sec] = invjday(MJD+2400000.5);
+% S12.14b: invjday takes a modified Julian date (it was handed MJD+2400000.5, a Julian date, so the day of the year was not the calendar's)
+[year,month,day,hr,min,sec] = invjday(MJD);
 doy = finddays(year,month,day,hr,min,sec);
 end

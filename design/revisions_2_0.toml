@@ -5352,6 +5352,22 @@ uses = ["env/jbset.pc", "env/timescales.pc"]
 why = "a polynomial that cancels to a small correction states the tolerance its translations are held to, rather than loosening the global limit"
 
 [[revision]]
+id = "S12.14b"
+at = "2026-12-01T11:30:00Z"
+by = "the developer"
+about = "the JB2008 semiannual term's day of the year (the finding of S12.14, V1, tests/test_env_referents.py): tmoutd handed invjday a Julian date (MJD + 2400000.5) where it takes a modified one, as the Octave POP's JB2008.m does, so the semiannual phase was taken at another date than the calendar's; against pyatmos 1.2.7 (Bowman's core) density differed 5 to 11 per cent at 500 km on the calendar day, and agreed to 5e-8 given the same day. tmoutd now is finddays(invjday(mjd)). The Octave POP keeps its form (it is the old oracle, not the design). Unsigned: the developer's"
+
+[[revision.method]]
+node = "env_jb2008"
+pseudocode = "design/revisions/S12.14b/jb2008.pc"
+path = "env/jb2008.pc"
+transcribes = "design/revisions/S12.13b/jb2008.pc as S12.13b left it, with tmoutd taking the calendar's day of the year (invjday of the modified Julian date itself)"
+source = "Bowman et al. (2008) AIAA 2008-6438 (the core takes the day of the year); pyatmos 1.2.7's port, which takes the calendar's"
+generate = ["adcs-pop"]
+uses = ["env/jbset.pc", "env/timescales.pc"]
+why = "the semiannual variation's phase is the calendar's day of the year, not the day of a date 2400000.5 days away"
+
+[[revision]]
 id = "S12.15"
 at = "2026-12-01T12:00:00Z"
 by = "the developer"

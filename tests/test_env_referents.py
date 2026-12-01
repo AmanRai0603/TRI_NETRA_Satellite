@@ -16,10 +16,8 @@ Moon 0.049 deg and 224 km of its distance; the onboard Earth velocity (from the 
 TT - TAI and TAI - UTC exact; TDB - TT (two terms) within 3.1e-5 s of dtdb; gmst82 within 1.3e-11 rad.
 
 JB2008 (env_jb2008): with the same day of the year the core agrees with pyatmos to 5e-8 relative in density and exactly in the
-temperatures (12 random points, 200 to 1500 km). The design takes the day of the year as the Octave POP's tmoutd does, handing
-invjday a Julian date where it takes a modified one, so its day of the year is not the calendar's, and the density differs from
-pyatmos's by up to 11 per cent at 500 km on the calendar's day (the test below, a known failure kept as such: the node's group
-decides, docs/S12_PROGRESS.md S12.14).
+temperatures (12 random points, 200 to 1500 km). The design takes the calendar's fractional day of the year (S12.14b: tmoutd had handed invjday a Julian date where it takes a
+modified one, and density differed from pyatmos's by up to 11 per cent at 500 km), and the core matches on the calendar's day too.
 
 Skipped, with its reason, only when the package is not importable. Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
@@ -257,13 +255,9 @@ class Jb2008(unittest.TestCase):
             self.assertAlmostEqual(got["temp"][1], t[1], delta=1e-9 * t[1])
         self.assertLess(worst, 1e-6, worst)
 
-    @unittest.expectedFailure
     def test_the_core_is_pyatmos_on_the_calendars_day_of_the_year(self):
-        """KNOWN FAILURE, sent back to env (docs/S12_PROGRESS.md S12.14, env_jb2008): the design's day of the year for the semiannual
-        term is tmoutd(mjd) = finddays(invjday(mjd + 2400000.5)), the Octave POP's, which hands invjday a Julian date where it takes a
-        modified one, so it is not the day of the calendar. On the calendar's fractional day of the year (what Bowman's Fortran takes)
-        the density differs by 5 to 11 per cent at 500 km (index values at their mid range) and more at high altitude with
-        the indices apart. When env fixes it this test passes, and unittest reports an unexpected success: take the decorator off."""
+        """The design's day of the year for the semiannual term is the calendar's fractional day of the year (S12.14b fixed
+        tmoutd, which handed invjday a Julian date where it takes a modified one; it differed 5 to 11 per cent at 500 km)."""
         for mjd, sun, sat, ind in jb_cases(6, 2):
             d = datetime.datetime(1858, 11, 17) + datetime.timedelta(days=mjd)
             yrday = (d - datetime.datetime(d.year, 1, 1)).total_seconds() / 86400 + 1
