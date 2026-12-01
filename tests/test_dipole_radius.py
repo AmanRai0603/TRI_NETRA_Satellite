@@ -1,4 +1,4 @@
-"""E10 (docs/S12_INVENTORY.md, S12.6): the dipole rows scale by IGRF's reference radius a = 6371.2 km, the radius the Gauss coefficients are
+"""E10 (docs/S12_INVENTORY.md, S12.6; the ledger row env_dipole of docs/references.toml): the dipole rows scale by IGRF's reference radius a = 6371.2 km, the radius the Gauss coefficients are
 defined at, not by the WGS-84 equatorial radius R_E = 6378.137 km (1.00327 times too strong at 6928.137 km).
   - dipole_field_equator(6928.137 km) = B0 (6371.2/6928.137)^3 to 1e-12 relative, B0 = sqrt(g10^2 + g11^2 + h11^2) of the IGRF-14 file at
     2025.0, in the design's interpreter, in the relations' generated Rust (through the vectors it reproduces bit for bit) and in the twin's

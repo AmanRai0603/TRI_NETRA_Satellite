@@ -1,4 +1,4 @@
-"""An external oracle for the truth Earth frame (docs/S12_INVENTORY.md S12.4, T5/E3 truth side; DR-env-002): the engine's
+"""An external oracle for the truth Earth frame (docs/S12_INVENTORY.md S12.4, T5/E3 truth side; DR-env-002; ledger rows env_frames_flown and env_eop): the engine's
 truth GCRF -> ITRF rotation, the one the loop gives the orbit's gravity, drag and field (adcs-sim Truth::Pop's context),
 at three epochs of the span, against ERFA (pyerfa, the BSD release of the IAU SOFA library) given the same finals2000A.all
 values.
