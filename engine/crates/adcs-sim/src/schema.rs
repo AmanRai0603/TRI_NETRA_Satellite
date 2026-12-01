@@ -50,6 +50,8 @@ pub const NOT_COMPUTED: [(&str, &str); 0] = [];
 
 pub const SCENARIO: &[(&str, T)] = &[
     ("schema", T::OneOf(&["adcs-scenario/1"])), ("id", T::Str), ("label", T::Str), ("case", T::Str), ("product", T::Str),
+    ("environment.epoch", T::Num), ("environment.ltan", T::Num), ("environment.f107", T::Num), ("environment.f107a", T::Num),
+    ("environment.kp", T::Num), ("environment.ap", T::Num),
     ("time.dt_s", T::Num), ("time.duration_s", T::Num), ("time.record_dt_s", T::Num), ("time.fsw_boot_age_s", T::Num),
     ("initial.arg_lat_deg", T::Num), ("initial.wheel_momentum_Nms", T::Num),
     ("initial.attitude.kind", T::OneOf(&["nadir", "random", "error_from_target", "error_from_guidance"])),

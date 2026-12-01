@@ -172,7 +172,7 @@ pub fn check_id(what: &str, id: &str) -> Result<(), Error> {
 }
 
 /// The sections a scenario has; an override outside them would be read by nothing.
-pub const SCENARIO_SECTIONS: [&str; 10] = ["case", "fsw", "id", "initial", "label", "metrics", "product", "schema", "time", "faults"];
+pub const SCENARIO_SECTIONS: [&str; 11] = ["case", "environment", "fsw", "id", "initial", "label", "metrics", "product", "schema", "time", "faults"];
 
 /// Apply `--set k=v` to the scenario. The key must be a dotted path of names inside a
 /// section the scenario has; the value is JSON (a number, true/false, a list) or plain
@@ -223,6 +223,33 @@ pub fn fsw_eop_uplink(epoch_utc: &[f64; 6]) -> Result<[f64; 3], Error> {
     let a = e.at(t.utc_mjd, adcs_pop::frames::Build::A, false).map_err(|x| Error::refused(format!("the Earth orientation of the flight blob at MJD {}: {x}", t.utc_mjd)))?;
     let as_ = std::f64::consts::PI/648000.0;
     Ok([a.dut1, a.xp/as_, a.yp/as_])
+}
+
+/// The scenario's `environment` block (S12.15; owner decisions 23 and 8): the epoch the run starts at (years after J2000.0, the unit of the
+/// case's mission.epoch), the orbit's LTAN [h], and the solar and geomagnetic activity (F10.7 and its 81-day mean [sfu], Kp, Ap). A key
+/// the block leaves out keeps the case's value (epoch, LTAN) or the design's (the activity); `engine.*` settings, the campaigns' knobs, are
+/// applied after it. Each value is checked against the range the engine models and refused by name. The keys are in schema.rs.
+pub struct EnvBlock { pub epoch_years: Option<f64>, pub ltan_h: Option<f64>, pub f107: Option<f64>, pub f107a: Option<f64>, pub kp: Option<f64>, pub ap: Option<f64> }
+
+impl EnvBlock {
+    pub fn read(s: &Value) -> Result<EnvBlock, Error> {
+        let b = s.get("environment");
+        // `hi_open`: the range is lo <= x < hi (an LTAN of 24 h is 0 h)
+        let num = |k: &str, lo: f64, hi: f64, hi_open: bool, unit: &str| -> Result<Option<f64>, Error> {
+            let Some(x) = b.and_then(|b| b.get(k)) else { return Ok(None) };
+            match x.as_f64() {
+                Some(v) if v.is_finite() && v >= lo && (v < hi || (!hi_open && v == hi)) => Ok(Some(v)),
+                Some(v) => Err(Error::refused(format!("environment.{k} = {v}{unit}: the engine models {lo} to {hi}{}", if hi_open { " (not including the upper end)" } else { "" }))),
+                None => Err(Error::refused(format!("environment.{k} = {x}: a finite number"))),
+            }
+        };
+        Ok(EnvBlock {
+            epoch_years: num("epoch", -50.0, 50.0, false, " years after J2000.0")?,
+            ltan_h: num("ltan", 0.0, 24.0, true, " h")?,
+            f107: num("f107", 0.0, 400.0, false, " sfu")?, f107a: num("f107a", 0.0, 400.0, false, " sfu")?,
+            kp: num("kp", 0.0, 9.0, false, "")?, ap: num("ap", 0.0, 400.0, false, "")?,
+        })
+    }
 }
 
 fn check_epoch_span(what: &str, shown: f64, jd: f64, span: [f64; 2]) -> Result<(), Error> {
@@ -791,9 +818,12 @@ impl Config {
         // the values the case and the scenario leave to the design: dyn's, env's, vv's, fsw's (data/stated.json)
         let st = Stated::load(root)?;
         // env_case_orbit: the mission's epoch (its seconds rounded), the orbit's mean motion and period
-        let (epoch, jd0) = crate::gen::caseorbit::mission_epoch(v("mission.epoch"));
+        // the scenario's environment block (S12.15) states the epoch, the LTAN and the activity where the case or the design would
+        let eb = EnvBlock::read(&s)?;
+        let (epoch_what, epoch_years) = match eb.epoch_years { Some(y) => ("environment.epoch", y), None => ("mission.epoch", v("mission.epoch")) };
+        let (epoch, jd0) = crate::gen::caseorbit::mission_epoch(epoch_years);
         let epoch_span: [f64; 2] = st.list("env_epoch_span")?;
-        check_epoch_span("mission.epoch", v("mission.epoch"), jd0, epoch_span)?;
+        check_epoch_span(epoch_what, epoch_years, jd0, epoch_span)?;
         let mu = crate::gen::constants::MU_E;
         let (n, period_s) = crate::gen::caseorbit::case_mean_motion(v("orbit.alt")*1e3);
         // dyn_truth_plant and s1_4: the inertia, the residual dipole on each axis, the centre of mass's offset
@@ -824,14 +854,15 @@ impl Config {
         // the run's defaults where the case and the scenario state none: env's, vv's and dyn's stated values
         let mut cfg = Config {
             id: json::s(&s, "id", scenario).into(), case: c.clone(), dev, seed, epoch_utc: epoch, jd0, fsw_boot_age_s: get(&tm, "fsw_boot_age_s").and_then(|v| v.as_f64()).unwrap_or(0.0),
-            alt_km: v("orbit.alt"), inc_deg: v("orbit.inc"), ecc: v("orbit.ecc"), ltan_h: v("orbit.ltan"),
+            alt_km: v("orbit.alt"), inc_deg: v("orbit.inc"), ecc: v("orbit.ecc"), ltan_h: eb.ltan_h.unwrap_or(v("orbit.ltan")),
             u0_deg: json::f(&init, "arg_lat_deg", st.get("env_start_arg_lat_default")?),
             orbit_step_s: st.get("env_orbit_step")?, period_s, mu, zonal_max: st.whole("env_fast_zonal_degree", 1, 6)?,
             third_body: st.flag("env_force_third_body")?, drag: st.flag("env_force_drag")?, srp: st.flag("env_force_srp")?,
             density_scale: st.get("env_density_scale_default")?, wind_scale: st.get("env_wind_scale_default")?,
             orbit_model: if st.flag("env_orbit_precision_default")? { "pop" } else { "fast" }.into(),
             frame_build: frame_build(&st)?, epoch_span,
-            f107: st.get("env_f107_default")?, f107a: st.get("env_f107a_default")?, kp: st.get("env_kp_default")?, ap: st.get("env_ap_default")?,
+            f107: eb.f107.map_or_else(|| st.get("env_f107_default"), Ok)?, f107a: eb.f107a.map_or_else(|| st.get("env_f107a_default"), Ok)?,
+            kp: eb.kp.map_or_else(|| st.get("env_kp_default"), Ok)?, ap: eb.ap.map_or_else(|| st.get("env_ap_default"), Ok)?,
             sw_source: st.whole("env_sw_source", 0, 2)? as i64,
             erp_torque_source: st.whole("env_erp_torque_source", 0, 1)? as i64,
             igrf_nmax: st.whole("env_field_degree", 1, 13)?, env_dt_s: st.get("env_refresh_step")?, field_interp: st.flag("env_field_interpolation")?, field_error: st.flag("env_field_error_on")?,

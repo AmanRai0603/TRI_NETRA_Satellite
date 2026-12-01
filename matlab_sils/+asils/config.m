@@ -40,17 +40,22 @@ function P = config(scenarioId, caseFile, opts)
     tm = asils.util.getf(S, 'time', struct()); ini = asils.util.getf(S, 'initial', struct());
 
     %% the set-up: env_case_orbit (the epoch, its seconds rounded; the mean motion and period), dyn_truth_plant, s1_4
-    [P.epoch_utc, P.jd0] = asils.models.caseorbit.mission_epoch(v.mission_epoch);
+    % the scenario's environment block (S12.15; the engine's config.rs EnvBlock): the epoch (years after J2000.0), the LTAN [h] and the
+    % activity, each checked against the range the engine models; a key left out keeps the case's value or the design's
+    EB = environment_block_(S);
+    epoch_what = 'mission.epoch'; epoch_years = v.mission_epoch;
+    if ~isempty(EB.epoch), epoch_what = 'environment.epoch'; epoch_years = EB.epoch; end
+    [P.epoch_utc, P.jd0] = asils.models.caseorbit.mission_epoch(epoch_years);
     P.epoch_utc = reshape(P.epoch_utc, 1, 6);
     P.epoch_span = st.list('env_epoch_span', 2);
-    check_epoch_span_('mission.epoch', v.mission_epoch, P.jd0, P.epoch_span);
+    check_epoch_span_(epoch_what, epoch_years, P.jd0, P.epoch_span);
     [n, period_s] = asils.models.caseorbit.case_mean_motion(v.orbit_alt*1e3);
-    P.orbit = struct('alt_km', v.orbit_alt, 'inc_deg', v.orbit_inc, 'ecc', v.orbit_ecc, 'ltan_h', v.orbit_ltan, 'argp_deg', 0, ...
+    P.orbit = struct('alt_km', v.orbit_alt, 'inc_deg', v.orbit_inc, 'ecc', v.orbit_ecc, 'ltan_h', pick_(EB.ltan, v.orbit_ltan), 'argp_deg', 0, ...
         'u0_deg', asils.util.getf(ini, 'arg_lat_deg', st.get('env_start_arg_lat_default')), 'step_s', st.get('env_orbit_step'), ...
         'n', n, 'period_s', period_s, 'atmos', 'dtm2020', ...
         'model', ifelse_(st.flag('env_orbit_precision_default'), 'pop', 'fast'));
-    P.env = struct('F107', st.get('env_f107_default'), 'F107a', st.get('env_f107a_default'), 'Kp', st.get('env_kp_default'), ...
-        'ap', st.get('env_ap_default'), 'igrf_nmax', st.whole('env_field_degree', 1, 13), 'dt_s', st.get('env_refresh_step'), 'field_interp', st.flag('env_field_interpolation'), 'field_error', st.flag('env_field_error_on'), ...
+    P.env = struct('F107', pick_(EB.f107, st.get('env_f107_default')), 'F107a', pick_(EB.f107a, st.get('env_f107a_default')), 'Kp', pick_(EB.kp, st.get('env_kp_default')), ...
+        'ap', pick_(EB.ap, st.get('env_ap_default')), 'igrf_nmax', st.whole('env_field_degree', 1, 13), 'dt_s', st.get('env_refresh_step'), 'field_interp', st.flag('env_field_interpolation'), 'field_error', st.flag('env_field_error_on'), ...
         'crust_rms_nt', st.get('env_field_crustal_rms'), 'dst_nt', st.get('env_dst_default'), ...
         'on', [st.flag('env_torque_gravity_gradient'), st.flag('env_torque_aero'), st.flag('env_torque_radiation'), st.flag('env_torque_magnetic')], ...
         'density_scale', st.get('env_density_scale_default'), 'wind_scale', st.get('env_wind_scale_default'), 'frame_build', st.whole('env_earth_frame_build', 0, 3), ...
@@ -214,6 +219,30 @@ function b = class_box_(C)
         error('asils:case:class', 'case %s: meta.class = "%s" is no class in catalogue/classes.toml (%s)', C.id, C.class, strjoin(ids, ', '));
     end
     b = reshape(L{k}.box_m, 3, 1);
+end
+
+function EB = environment_block_(S)
+% The scenario's environment block with each value checked as the engine does (config.rs EnvBlock): [] where the block states none.
+    b = asils.util.getf(S, 'environment', struct());
+    EB = struct('epoch', num_(b, 'epoch', -50, 50, false, ' years after J2000.0'), 'ltan', num_(b, 'ltan', 0, 24, true, ' h'), ...
+                'f107', num_(b, 'f107', 0, 400, false, ' sfu'), 'f107a', num_(b, 'f107a', 0, 400, false, ' sfu'), ...
+                'kp', num_(b, 'kp', 0, 9, false, ''), 'ap', num_(b, 'ap', 0, 400, false, ''));
+end
+
+function x = num_(b, k, lo, hi, hi_open, unit)
+    x = [];
+    if ~isfield(b, k), return, end
+    x = b.(k);
+    if ~(isnumeric(x) && isscalar(x) && isfinite(x))
+        error('asils:config:refused', 'environment.%s: a finite number', k);
+    end
+    if ~(x >= lo && (x < hi || (~hi_open && x == hi)))
+        error('asils:config:refused', 'environment.%s = %g%s: the engine models %g to %g%s', k, x, unit, lo, hi, ifelse_(hi_open, ' (not including the upper end)', ''));
+    end
+end
+
+function y = pick_(x, d)
+    if isempty(x), y = d; else, y = x; end
 end
 
 function check_epoch_span_(what, shown, jd, span)

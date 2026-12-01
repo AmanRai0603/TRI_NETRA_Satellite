@@ -5350,3 +5350,81 @@ source = "cancellation in the DTSUB polynomial, measured 1.93e-12; the developer
 generate = ["adcs-pop"]
 uses = ["env/jbset.pc", "env/timescales.pc"]
 why = "a polynomial that cancels to a small correction states the tolerance its translations are held to, rather than loosening the global limit"
+
+[[revision]]
+id = "S12.15"
+at = "2026-12-01T12:00:00Z"
+by = "the developer"
+about = "ENV-beta, ENV-storm and ENV-season of docs/S12_INVENTORY.md (S12.15; owner decisions 23 and 8, the defaults, the developer's proposal, unsigned): a scenario's `environment` block (epoch in years after J2000.0, ltan in hours, f107 and f107a in sfu, kp, ap; each checked against the range the engine models, an unknown key refused by name, a key left out keeping the case's value or the design's), read by the engine (adcs-sim config.rs, schema.rs) and by the twin (+asils/config.m, data/scenario_schema.json), and 18 scenarios that use it: beta minimum and maximum per case (the case's own LTAN, the epoch of the extreme |beta| in the year 28 June 2026 to 28 June 2027; ais_3u LTAN 6, ais_img_3u LTAN 10), the seasons (the epochs at which the Sun's apparent ecliptic longitude is 0, 90, 180, 270 deg: the equinoxes and solstices) per case, and the activity levels (F10.7 70, 150, 250 sfu with Kp 0, 4, 9, with the truth's field error) per case. The dated storm of 10-11 May 2024 is NOT a scenario: SW-All holds it, but the truth's EOP snapshot, the leap-second table and the flight software's blob span start at 2025.0 (env_epoch_span, env_flight_epoch_span), so the engine refuses the epoch by name; opening the span is a design change to those data nodes and is left open (docs/S12_PROGRESS.md). The scenarios are the base scenarios' (nadir_hold_ais, fine_hold_img) with the block: their verdicts are the run's, not predicted. No pseudocode changes"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_beta_min_ais.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_beta_max_ais.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_ais_mar.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_ais_jun.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_ais_sep.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_ais_dec.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_activity_low_ais.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_activity_moderate_ais.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_activity_high_ais.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_beta_min_img.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_beta_max_img.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_img_mar.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_img_jun.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_img_sep.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_season_img_dec.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_activity_low_img.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_activity_moderate_img.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S12.15/env_activity_high_img.toml"
+kind = "scenario"

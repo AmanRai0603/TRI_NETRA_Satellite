@@ -26,6 +26,30 @@
       "type": "str"
     },
     {
+      "path": "environment.epoch",
+      "type": "num"
+    },
+    {
+      "path": "environment.ltan",
+      "type": "num"
+    },
+    {
+      "path": "environment.f107",
+      "type": "num"
+    },
+    {
+      "path": "environment.f107a",
+      "type": "num"
+    },
+    {
+      "path": "environment.kp",
+      "type": "num"
+    },
+    {
+      "path": "environment.ap",
+      "type": "num"
+    },
+    {
       "path": "time.dt_s",
       "type": "num"
     },

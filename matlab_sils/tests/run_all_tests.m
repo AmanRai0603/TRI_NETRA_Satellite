@@ -11,7 +11,7 @@ function ok = run_all_tests()
          @t_torques, @t_plant_conservation, @t_cmg_plant, @t_mekf, @t_quest, @t_lqr_blob, ...
          @t_fmr_spin_down, @t_cmg_steering, @t_hal_link, @t_hal_codec, @t_select, @t_gen_bdot, @t_sun_spin_law, @t_sun_guidance, ...
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
-         @t_sizing, @t_mass, @t_requirements, @t_modes_table, @t_leap_status, @t_epoch_span, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
+         @t_sizing, @t_mass, @t_requirements, @t_modes_table, @t_leap_status, @t_epoch_span, @t_environment_block, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
          @t_solution_scenario, @t_coil_lag, @t_wheel_motor, @t_st_moon_blind, @t_gps_latency, @t_earth_radiation, ...
          @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_engine_parity, @t_physics_vectors, ...
          @test_trinetra_open};
@@ -621,6 +621,57 @@ function m = t_epoch_span()
     P = asils.config('nadir_hold_ais', fullfile(R, 'cases', 'ais_3u.csv'), struct('set', struct('engine__epoch_days', 344.28)));
     assert(P.jd0 > P.epoch_span(2), 'a season shift past the span is not refused');
     m = sprintf('mission.epoch %s refused by name; engine.epoch_days = 344.28 (past the span) flown; 27.0 inside [%.1f, %.1f]', strjoin(got, ', '), P.epoch_span(1), P.epoch_span(2));
+end
+
+function m = t_environment_block()
+    % S12.15 (ENV-beta, ENV-storm, ENV-season): a scenario's environment block (epoch in years after J2000.0, ltan in hours, f107, f107a,
+    % kp, ap), read as the engine reads it (adcs-sim tests/environment.rs). The twin takes the block's values, refuses an unknown key and a
+    % value outside the engine's range by name, refuses the storm of 10-11 May 2024 (outside env_epoch_span), and its run of a scenario
+    % with the block flies the engine's Sun, field and density value for value.
+    R = asils.util.root(); cs = fullfile(R, 'cases', 'ais_3u.csv'); ci = fullfile(R, 'cases', 'ais_img_3u.csv');
+    P = asils.config('env_season_ais_mar', cs, struct());
+    S = asils.scenario.load('env_season_ais_mar');
+    assert(abs(P.jd0 - (2451545 + S.environment.epoch*365.25)) < 0.5/86400, 'the block''s epoch is the run''s: jd0 %.6f', P.jd0);
+    assert(P.orbit.ltan_h == 6 && P.env.F107 == 130 && P.env.Kp == 2, 'a key left out keeps the case''s LTAN and the design''s activity');
+    P = asils.config('env_activity_high_img', ci, struct());
+    assert(isequal([P.env.F107 P.env.F107a P.env.Kp P.env.ap], [250 250 9 400]) && P.orbit.ltan_h == 10, 'the activity levels');
+    P = asils.config('nadir_hold_ais', cs, struct('set', struct('environment__ltan', 10.5, 'environment__f107', 70, 'environment__kp', 4)));
+    assert(P.orbit.ltan_h == 10.5 && P.env.F107 == 70 && P.env.Kp == 4, 'environment.* under set');
+    P = asils.config('env_season_ais_mar', cs, struct('set', struct('engine__epoch_days', 10, 'engine__ltan_h', 7)));
+    assert(abs(P.jd0 - (2451545 + S.environment.epoch*365.25) - 10) < 1/86400 && P.orbit.ltan_h == 7, 'engine.* is applied after the block');
+    S0 = asils.scenario.load('nadir_hold_ais');
+    bad = {'bogus', 1; 'F107', 70; 'ltan', 24; 'ltan', -0.5; 'kp', 9.5; 'kp', -0.1; 'f107', 401; 'f107a', -1; 'ap', 401};
+    for i = 1:size(bad, 1)
+        S1 = S0; S1.environment = struct(bad{i, 1}, bad{i, 2});
+        assert_refused_(S1, cs, ['environment.' bad{i, 1}]);
+    end
+    S1 = S0; S1.environment = struct('kp', 9, 'f107', 400, 'ltan', 0, 'ap', 400); asils.config(S1, cs, struct());
+    S1 = S0; S1.environment = struct('epoch', (2460441.25 - 2451545)/365.25);         % 10 May 2024 18:00 UTC, the storm
+    assert_refused_(S1, cs, 'environment.epoch');
+    % the twin's run against the engine's: the Sun, the field and the density, 10 s of two of the scenarios
+    out = tempname(); mkdir(out); c = onCleanup(@() rmdir(out, 's')); worst = 0;
+    for sc = {'env_season_ais_mar', 'env_activity_high_ais'}
+        [rc, txt] = system(sprintf('ADCS_ROOT=''%s'' ''%s'' run %s --set engine.duration_s=10 --out ''%s'' --quiet', R, asils.util.engine(), sc{1}, fullfile(out, ['eng_' sc{1}])));
+        assert(rc == 0, 'engine: %s', txt);
+        rec = asils.run(sc{1}, cs, 'set', struct('engine__duration_s', 10), 'quiet', true);
+        asils.rec.write(rec, fullfile(out, ['twin_' sc{1}]));
+        A = csv_(fullfile(out, ['twin_' sc{1}], 'channels.csv')); E = csv_(fullfile(out, ['eng_' sc{1}], 'channels.csv'));
+        for nm = {'B_x_T', 'B_y_T', 'B_z_T', 'sun_x', 'sun_y', 'sun_z', 'r_x_m', 'r_y_m', 'r_z_m', 'rho_kgm3', 'shadow_nu'}
+            worst = max(worst, max(abs(A.(nm{1}) - E.(nm{1}))./max(abs(E.(nm{1})), 1e-12)));
+        end
+    end
+    assert(worst < 1e-7, 'the twin''s Sun, field, position and density differ from the engine''s by %.2e relative', worst);
+    m = sprintf('block read and refused as the engine does (unknown key, 7 ranges, 10 May 2024 by name); twin = engine on 2 scenarios to %.1e', worst);
+end
+
+function assert_refused_(S, casefile, says)
+    try
+        asils.config(S, casefile, struct());
+    catch e
+        assert(~isempty(strfind(e.message, says)), 'refused, but not by name %s: %s', says, e.message);
+        return
+    end
+    error('accepted: %s', says);
 end
 
 function m = t_field_interp()

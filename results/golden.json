@@ -304,6 +304,1266 @@
     }
    }
   },
+  "env_activity_high_ais": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 175.40936755463363,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 12.514093333707025,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 0.9637107134168856,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5107535381786654,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 5.417628458216016,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 4.67983231226018,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_activity_high_img": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005187869556386255,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.006804285600402332,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.006496369902615161,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.002473021060422644,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.0036619741754035646,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 42.900000000000006,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.002596655474989269,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.065330842614345,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.0038421781250524397,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005527697045061838,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0017777092643082484,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.8109949874144242,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 26.238488153708992,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_activity_low_ais": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 48.99901222385569,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 4.755587950390414,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 1.8206859015185082,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5103819954558397,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 4.671587113737209,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 4.683373273597735,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_activity_low_img": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005185010304042163,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.006812532136598692,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.006492350799276817,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.0024727402926130655,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.003661429378124608,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 42.900000000000006,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.002615018578157598,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.065036292323975,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.0038450170695874027,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005529829851315628,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0017811986145239757,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.810713658793533,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 26.2365385139223,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_activity_moderate_ais": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 179.96515049788874,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 9.977115393647878,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 1.5282743071195708,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5107865035784458,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 5.558381206347762,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 4.678226665077146,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_activity_moderate_img": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.0051720250302448945,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.006814784185834829,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.00649446796276072,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.0024702655041234922,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.0036598223014967794,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 42.900000000000006,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.0026125691720168174,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.065077825632662,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.003840491333625308,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005516932897104046,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0017796207801430975,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.8107538109982866,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 26.23681807092362,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_beta_max_ais": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 179.76241104993383,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 10.079424178290994,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 0.8262218595175127,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5107049213823012,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 8.598756444577448,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 0.0,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_beta_max_img": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005260270299219394,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.00654886050305273,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.005941705919386776,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.00250292958393158,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.0036591535005533336,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 42.800000000000004,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.002532535528029576,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.063621160442054,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.003935553565766322,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.0056271154320287784,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0017857221477513047,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.1656294789477677,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 20.88207165784971,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_beta_min_ais": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 179.96558682796112,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 15.238476499113784,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 1.0236941997691922,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.510660063126199,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 5.342506420144912,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 4.779816948803461,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_beta_min_img": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005151520197595957,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.005875109338823818,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.006421814315765432,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.0024362876430915744,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.0036553895475349607,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 42.800000000000004,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.002643891237640076,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.067979967468343,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.003859555175807292,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005542372225624262,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0017424063414721235,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -2.0593392753483553,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 28.24779071649851,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_ais_dec": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 179.9616499849818,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 8.83359164773934,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 0.9640108678436886,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5105158985901346,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 5.550395547172343,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 4.782374456770199,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_ais_jun": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 144.86461724568565,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 10.23413705937281,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 0.9293253332215083,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5109180446215495,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 8.537664939172766,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 0.0,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_ais_mar": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 179.9797291344887,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 13.030585168181547,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 0.6857121320642705,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5108035337228092,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 8.250997771784,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 0.0,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_ais_sep": {
+   "algorithms": {
+    "allocation": "",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_3axis_last_orbit": {
+     "kind": "ape",
+     "value": 137.4133954268536,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_los_last_orbit": {
+     "kind": "ape_los",
+     "value": 12.980472828107258,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "ake_los_last_orbit": {
+     "kind": "ake_los",
+     "value": 1.3519006597956442,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 1.5105256404949694,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": 7.988791967586555,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 0.0,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_img_dec": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005181031656466367,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.006296870110299113,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.006125305594282267,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.0024374781554338406,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.0036577510454551534,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 43.0,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.002562162592454124,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.062320261402408,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.0038779617552135767,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005552807166674257,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0017856705561891443,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.9122684675927872,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 27.123380266527086,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_img_jun": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005284725908010954,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.006419751710889401,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.006040066660705018,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.002585935209390733,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.003652005604190904,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 43.0,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.0025143054563640708,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.07217695085008,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.003848237183794172,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005498002987382192,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0017729088139900658,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.2910753762861753,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 21.925170190552336,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_img_mar": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005286585171566254,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.006136501752879814,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.00631484187718053,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.0026265685389291822,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.003670160547054775,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 42.800000000000004,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.0025512926809861504,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.062336102561906,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.0039013413925740674,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005611785606756912,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.0018074188768788658,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.2262206005339022,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 21.36797929577512,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "env_season_img_sep": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "ape_los_p9973": {
+     "kind": "ape_los",
+     "value": 0.005227388241913052,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "ape_los_max": {
+     "kind": "ape_los",
+     "value": 0.006491709903885253,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ape_3ax_p9973": {
+     "kind": "ape",
+     "value": 0.006415537188303205,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "ake_los_p9973": {
+     "kind": "ake_los",
+     "value": 0.002612699135328993,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "rate_stability_p9973": {
+     "kind": "rate_stability",
+     "value": 0.0036685471216490397,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "time_to_0p01_deg": {
+     "kind": "time_to_threshold",
+     "value": 42.800000000000004,
+     "pass": null,
+     "rel_tol": 0.01
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.0026287001511514627,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_mean": {
+     "kind": "power_mean",
+     "value": 5.067364617653362,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "rpe_los_10s_p9973": {
+     "kind": "rpe_los",
+     "value": 0.0038746312634252256,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "pde_los_10s_60s_max": {
+     "kind": "pde_los",
+     "value": 0.005626624660064311,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "rke_los_10s_p9973": {
+     "kind": "rke_los",
+     "value": 0.001799791548046376,
+     "pass": null,
+     "rel_tol": 1e-06
+    },
+    "power_margin_last_orbit": {
+     "kind": "power_margin",
+     "value": -1.5242169958147644,
+     "pass": 0,
+     "rel_tol": 1e-06
+    },
+    "battery_dod_last_orbit": {
+     "kind": "battery_dod",
+     "value": 23.92562432455171,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
   "fault_bus_coils_brownout": {
    "algorithms": {
     "allocation": "rotor_pinv",
