@@ -259,28 +259,29 @@ def gen(check_only):
 
 
 def fixtures():
-    """Every seeded fixture of a physics row, through the interpreter: (label, ok, line)."""
+    """Every sourced fixture of a physics relation, through the interpreter: (label, ok, line). Those of the seed content's
+    rows (spec/plan/seed_content.toml) and those of tests/data/physics_sourced.toml (S12.14, written by physics_sourced_make.py)."""
     rows = tomllib.loads(from_design.text(SEED_PATH))["row"]
     sigs = {f"{s['module']}::{s['name']}": s for s in cli("signatures", *map(str, sources()))}
+    todo = [(r["tree_id"], r["physics"], fx) for r in rows if "physics" in r for fx in r.get("fixture", [])]
+    extra = ROOT / "tests" / "data" / "physics_sourced.toml"
+    if extra.is_file():
+        todo += [("sourced", fx["relation"], fx) for fx in tomllib.loads(extra.read_text(encoding="utf-8")).get("fixture", [])]
     out = []
-    for r in rows:
-        if "physics" not in r:
+    for tid, rel, fx in todo:
+        s = sigs.get(rel)
+        if s is None:
+            out.append((fx["label"], False, f"{tid}: {rel} is not defined"))
             continue
-        for fx in r.get("fixture", []):
-            s = sigs.get(r["physics"])
-            if s is None:
-                out.append((fx["label"], False, f"{r['tree_id']}: {r['physics']} is not defined"))
-                continue
-            names = [i["name"] for i in s["inputs"]]
-            if set(names) != set(fx["inputs"]):
-                out.append((fx["label"], False, f"{r['tree_id']}: the fixture's inputs {sorted(fx['inputs'])} are not {names}"))
-                continue
-            args = [round(fx["inputs"][n]) if s["inputs"][k]["type"] == "int" else fx["inputs"][n] for k, n in enumerate(names)]
-            got = cli("run", *map(str, sources()), "--fn", s["name"], "--args", json.dumps(args))[0]
-            rel = abs(got - fx["expect"]) / abs(fx["expect"])
-            ok = rel <= fx["tolerance"]
-            out.append((fx["label"], ok, f"{r['tree_id']} {r['physics']}: {got:.6g} against {fx['expect']:.6g} "
-                        f"({rel*100:.2f} % of {fx['tolerance']*100:.0f} %), {fx['source']}"))
+        names = [i["name"] for i in s["inputs"]]
+        if set(names) != set(fx["inputs"]):
+            out.append((fx["label"], False, f"{tid}: the fixture's inputs {sorted(fx['inputs'])} are not {names}"))
+            continue
+        args = [round(fx["inputs"][n]) if s["inputs"][k]["type"] == "int" else fx["inputs"][n] for k, n in enumerate(names)]
+        got = cli("run", *map(str, sources()), "--fn", s["name"], "--args", json.dumps(args))[0]
+        err = abs(got - fx["expect"]) / abs(fx["expect"])
+        out.append((fx["label"], err <= fx["tolerance"], f"{tid} {rel}: {got:.6g} against {fx['expect']:.6g} "
+                    f"({err*100:.4g} % of {fx['tolerance']*100:.4g} %), {fx['source']}"))
     return out
 
 

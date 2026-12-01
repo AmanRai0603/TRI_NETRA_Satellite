@@ -11,10 +11,10 @@ owner_question_stage = "S12"
 items = ["V1", "PV"]
 context = "docs/references.toml holds 15 rows (time_frames and igrf13 checked; orbit_propagation and atmosphere owed); spec/plan/physics.toml has 39 relations, 7 sourced vectors cover 4 relations, 35 have interpreter vectors only; 8 relations are used by no row (31 are used)."
 current = "15 rows; 35 of 39 relations with interpreter vectors only"
-choice = "The ledger stays docs/references.toml: one row per model, each with a test or 'owed' with its reason. The 31 used relations are sourced; the 8 no row uses are marked unused, not sourced. The precise-orbit arcs are S13's. S12.1 (the developer's proposal, unsigned)."
+choice = "The ledger stays docs/references.toml: one row per model, each with a test or 'owed' with its reason. The 31 used relations are sourced; the 8 no row uses are marked unused, not sourced. The precise-orbit arcs are S13's. S12.1 (the developer's proposal, unsigned). S12.14 (PV, the developer's, unsigned, owner decision 17 on its default): of the 39 relations, 8 are marked unused (no row uses them: orbit eclipse_fraction and beta_angle, env sun_distance_au, mtq coil_dipole, rw cyclic_momentum_quarter_orbit, fmr reynolds and conduction_pump_pressure, mission closure) and are not sourced; of the 31 used, 28 have a fixture from outside the code (provenance independent-derivation, published-source or independent-tool, naming its source), and 3 (risk highest_level, net_closed, share_tested: the project's own de-risking bookkeeping, no outside source) are owed with that reason. Every equation and published number recalled by the developer is marked 'from memory, unverified' in its fixture; the owner checks them against the books."
 rationale = "A table next to the tests is the one the checks read; sourcing an unused relation buys nothing."
 consequences = "35 relations gain a sourced vector or an owed reason; 8 are flagged unused."
-sets = ["docs/references.toml and tests/test_env_sources.py (S12.14); the unused flag on the 8 relations (to be stated in S12.14 as lib_spec_physics_unused)"]
+sets = ["docs/references.toml and tests/test_env_sources.py (S12.14); the unused and owed marks and the sourced fixtures of the relations (S12.14: tests/data/physics_sourced.toml, written by tests/data/physics_sourced_make.py, held by tests/test_physics_sourced.py and run by tools/pcode.py fixtures; a test fixture, not a design node, so no lib_spec_physics_unused node was made)"]
 revisit_when = "a relation becomes used by a row"
 signature = {}
 
