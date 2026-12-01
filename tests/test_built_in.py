@@ -111,8 +111,8 @@ class BuiltIn(unittest.TestCase):
             self.assertEqual(self.beh(nid), "method" if nid in added else "lookup", nid)
             if nid in added:
                 # S12.9a: the dated and JB2008 sources of the space-weather indices (env_space_weather's text)
-                # S12.13b: JB2008's dtsub states its tolerance
-                rev = {"env_space_weather": "S12.9a", "env_jb2008": "S12.13b"}.get(nid, "S7.3b")
+                # S12.13b: JB2008's dtsub states its tolerance; S12.14b: its day of the year
+                rev = {"env_space_weather": "S12.9a", "env_jb2008": "S12.14b"}.get(nid, "S7.3b")
                 self.assertIn(f"the developer's revision {rev}", rows[("code", "pseudocode")][1], nid)
                 self.assertTrue(rows[("code", "transcribes")][0], nid)
                 self.assertEqual(rows[("code", "generate")][0], "adcs-pop", nid)
