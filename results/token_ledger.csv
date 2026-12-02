@@ -68,3 +68,16 @@ acea199c4a8bf7cc0,2026-11-13,S12,code,standard,standard,628880,26,187.3,ok,code:
 abfbf3b668bff5645,2026-11-14,S12,unclassified,standard,,275100,207,370.5,ok,S12.8 EGM2008 20x20 in POP
 af99f64131da1be1b,2026-11-14,S12,code,standard,standard,0,0,0.0,ok,"code: S12.7 E5 field error, E8 interpolation"
 aa8a6017c793a2040,2026-11-15,S12,unclassified,standard,,0,0,0.0,ok,S12.9 space weather
+a87f26b5ae41a622e,2026-11-29,S12,code,deep,standard,340324,190,305.4,,code: S12.10a E13 E11 albedo rings and fine eclipse
+ac5404842efaec458,2026-11-29,S12,code,standard,standard,232047,150,391.8,,code: S12.10b E12 P12 mean-Sun LTAN and mean-element start
+a3f888dbf86277642,2026-11-30,S12,code,standard,standard,0,0,0.0,,code: S12.13b jb2008 dtsub stated tolerance
+a894da4a85fe10e6b,2026-11-30,S12,code,standard,standard,416586,246,308.2,,code: S12.12 requirements Y14 Y15 Y17 Y18
+aa888024f09d7cd79,2026-11-30,S12,code,standard,standard,240627,136,328.2,,code: S12.13 Y3 mass coil bound growth electronics
+afbc9e096d057ff5d,2026-11-30,S12,code,standard,standard,317514,170,380.2,,code: S12.10c P10 E15 facet drag and thermospheric wind
+a0bf4146766649477,2026-12-01,S12,unclassified,standard,,264032,141,245.1,,S12.15 environment scenarios
+a0f934a6f444d8b74,2026-12-01,S12,code,standard,standard,74467,78,268.9,,S12.14b JB2008 day-of-year fix
+a44cdcacfd33ef10f,2026-12-01,S12,unclassified,standard,,252809,237,325.9,,S12.14 V1 environment references
+a48c790daf1ffc01f,2026-12-01,S12,unclassified,standard,,125869,101,331.5,,S12.14 PV physics vectors
+af58b6a7b2ff5b24d,2026-12-01,S12,watch,light,light,147697,81,243.1,,S12.16-17 re-fly and counts
+aaee5aa1b4d314308,2026-12-02,S12,watch,light,light,68348,55,230.5,,S12.16-17 finish (relaunch)
+ac043b147cc503b9f,2026-12-02,S12,run,light,light,0,0,0.0,,"S12.16-17 finish: tables, zip, gates"

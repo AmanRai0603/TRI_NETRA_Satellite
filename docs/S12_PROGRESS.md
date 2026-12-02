@@ -132,4 +132,4 @@ This is the working record of S12 (`docs/PLAN_2_0.md`, S12 Environment, frames, 
 
 ## Steps left, in order
 
-only S12.18 is left of `docs/S12_INVENTORY.md` §6, the phase review and `docs/S12_REPORT.md` with the token ledger (S12.16 and S12.17 are done; S12.14 is done: V1 and PV, each its own record; S12.15 is done; S12.13 is done; S12.12 is done; S12.10 is complete: E13 and E11 in S12.10a, E12 and P12 in S12.10b, P10 and E15 in S12.10c).
+None: S12 is complete (S12.18: `docs/S12_REPORT.md`, 2 Dec 2026). S13 waits for the owner's word.
