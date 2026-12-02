@@ -14,399 +14,320 @@ so a ratio away from 1 or a verdict that differs is a difference to trace, not c
 
 Every twin run here was flown by the twin of today.
 
-**Verdict agreement: 171 of 171 judged metrics** (304 metrics over 80 scenarios).
+**Verdict agreement: 169 of 171 judged metrics** (304 metrics over 80 scenarios).
 
 | scenario | metric | MATLAB | engine | engine/MATLAB | req | MATLAB | engine |
 |---|---|---:|---:|---:|---:|---|---|
 | agile_slew_cmg | settle_time_after_slew (s) | 24.5 | 24.5 | 1 | — | — | — |
-| agile_slew_cmg | ape_los_on_target_p9973 (deg) | 0.004502 | 0.004502 | 1 | 0.01 | pass | pass |
+| agile_slew_cmg | ape_los_on_target_p9973 (deg) | 0.004502 | 0.004441 | 0.9864 | 0.01 | pass | pass |
 | agile_slew_cmg | wheel_momentum_peak (N m s) | 0.004 | 0.004 | 1 | — | — | — |
-| agile_slew_fmr_rcs | settle_time_after_slew (s) | 26.4 | 26.4 | 1 | — | — | — |
-| agile_slew_fmr_rcs | ape_los_on_target_p9973 (deg) | 0.006668 | 0.006668 | 1 | 0.01 | pass | pass |
+| agile_slew_fmr_rcs | settle_time_after_slew (s) | 26.4 | 26.6 | 1.008 | — | — | — |
+| agile_slew_fmr_rcs | ape_los_on_target_p9973 (deg) | 0.006668 | 0.006555 | 0.983 | 0.01 | pass | pass |
 | agile_slew_fmr_rcs | wheel_momentum_peak (N m s) | 0.001017 | 0.001017 | 1 | — | — | — |
 | agile_slew_img | settle_time_after_slew (s) | 37.2 | 37.2 | 1 | — | — | — |
-| agile_slew_img | ape_los_on_target_p9973 (deg) | 0.006681 | 0.006681 | 1 | 0.01 | pass | pass |
+| agile_slew_img | ape_los_on_target_p9973 (deg) | 0.006681 | 0.006626 | 0.9918 | 0.01 | pass | pass |
 | agile_slew_img | wheel_momentum_peak (N m s) | 0.007236 | 0.007236 | 1 | — | — | — |
 | agile_slew_rw_rcs | settle_time_after_slew (s) | 24.5 | 24.5 | 1 | — | — | — |
-| agile_slew_rw_rcs | ape_los_on_target_p9973 (deg) | 0.006559 | 0.006559 | 1 | 0.01 | pass | pass |
+| agile_slew_rw_rcs | ape_los_on_target_p9973 (deg) | 0.006559 | 0.006452 | 0.9838 | 0.01 | pass | pass |
 | agile_slew_rw_rcs | wheel_momentum_peak (N m s) | 0.003565 | 0.003565 | 1 | — | — | — |
 | agile_slew_vscmg | settle_time_after_slew (s) | 41.3 | 41.3 | 1 | — | — | — |
-| agile_slew_vscmg | ape_los_on_target_p9973 (deg) | 0.009575 | 0.009575 | 1 | 0.01 | pass | pass |
+| agile_slew_vscmg | ape_los_on_target_p9973 (deg) | 0.009575 | 0.009719 | 1.015 | 0.01 | pass | pass |
 | agile_slew_vscmg | wheel_momentum_peak (N m s) | 0.008099 | 0.008099 | 1 | — | — | — |
-| detumble_ais | detumble_time (min) | 37.74 | 37.74 | 1 | 284 | pass | pass |
+| detumble_ais | detumble_time (min) | 38.16 | 38.16 | 1 | 284 | pass | pass |
 | detumble_ais | power_mean (W) | 1.522 | 1.522 | 1 | 0.5 | FAIL | FAIL |
-| detumble_ais | power_peak (W) | 2.048 | 2.048 | 1 | 1.5 | FAIL | FAIL |
-| detumble_ais_bangbang | detumble_time (min) | 55.74 | 55.74 | 1 | 284 | pass | pass |
-| detumble_ais_bangbang | power_mean (W) | 1.956 | 1.956 | 1 | 0.5 | FAIL | FAIL |
+| detumble_ais | power_peak (W) | 2.054 | 2.054 | 1 | 1.5 | FAIL | FAIL |
+| detumble_ais_bangbang | detumble_time (min) | 55.74 | 36.92 | 0.6624 | 284 | pass | pass |
+| detumble_ais_bangbang | power_mean (W) | 1.956 | 1.962 | 1.003 | 0.5 | FAIL | FAIL |
 | detumble_ais_bangbang | power_peak (W) | 2.217 | 2.217 | 1 | 1.5 | FAIL | FAIL |
-| detumble_ais_mag | detumble_time (min) | 41.09 | 41.09 | 1 | 284 | pass | pass |
-| detumble_ais_mag | power_mean (W) | 1.577 | 1.577 | 1 | 0.5 | FAIL | FAIL |
-| detumble_ais_mag | power_peak (W) | 2.148 | 2.148 | 1 | 1.5 | FAIL | FAIL |
-| detumble_img | detumble_time (min) | 47.58 | 47.58 | 1 | 284 | pass | pass |
+| detumble_ais_mag | detumble_time (min) | 41.09 | 41.84 | 1.018 | 284 | pass | pass |
+| detumble_ais_mag | power_mean (W) | 1.577 | 1.575 | 0.9984 | 0.5 | FAIL | FAIL |
+| detumble_ais_mag | power_peak (W) | 2.148 | 2.123 | 0.9881 | 1.5 | FAIL | FAIL |
+| detumble_img | detumble_time (min) | 47.58 | 47.51 | 0.9986 | 284 | pass | pass |
 | detumble_rcs | detumble_time (min) | — | — | — | 284 | FAIL | FAIL |
 | detumble_rcs | propellant (g) | 0.1021 | 0.1021 | 1 | — | — | — |
 | fault_bus_coils_brownout | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_coils_brownout | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_coils_brownout | ape_los_max (deg) | 0.005779 | 0.005779 | 1 | — | — | — |
+| fault_bus_coils_brownout | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_coils_brownout | ape_los_max (deg) | 0.005779 | 0.005556 | 0.9615 | — | — | — |
 | fault_bus_coils_nack | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_coils_nack | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_coils_nack | ape_los_max (deg) | 0.005714 | 0.005714 | 1 | — | — | — |
+| fault_bus_coils_nack | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_coils_nack | ape_los_max (deg) | 0.005714 | 0.005538 | 0.9691 | — | — | — |
 | fault_bus_coils_stuck | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_coils_stuck | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_coils_stuck | ape_los_max (deg) | 0.005714 | 0.005714 | 1 | — | — | — |
+| fault_bus_coils_stuck | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_coils_stuck | ape_los_max (deg) | 0.005714 | 0.005538 | 0.9691 | — | — | — |
 | fault_bus_gnss_brownout | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_gnss_brownout | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_gnss_brownout | ape_los_max (deg) | 0.005599 | 0.005599 | 1 | — | — | — |
+| fault_bus_gnss_brownout | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_gnss_brownout | ape_los_max (deg) | 0.005599 | 0.005435 | 0.9706 | — | — | — |
 | fault_bus_gnss_crc | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_gnss_crc | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_gnss_crc | ape_los_max (deg) | 0.005599 | 0.005599 | 1 | — | — | — |
+| fault_bus_gnss_crc | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_gnss_crc | ape_los_max (deg) | 0.005599 | 0.005435 | 0.9706 | — | — | — |
 | fault_bus_gnss_nack | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_gnss_nack | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_gnss_nack | ape_los_max (deg) | 0.005599 | 0.005599 | 1 | — | — | — |
+| fault_bus_gnss_nack | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_gnss_nack | ape_los_max (deg) | 0.005599 | 0.005435 | 0.9706 | — | — | — |
 | fault_bus_gnss_stuck | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_gnss_stuck | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_gnss_stuck | ape_los_max (deg) | 8.817 | 8.817 | 1 | — | — | — |
+| fault_bus_gnss_stuck | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_gnss_stuck | ape_los_max (deg) | 8.817 | 8.807 | 0.9989 | — | — | — |
 | fault_bus_gyro_brownout | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_gyro_brownout | ake_los_max (deg) | 0.03586 | 0.03586 | 1 | — | — | — |
-| fault_bus_gyro_brownout | ape_los_max (deg) | 0.02729 | 0.02729 | 1 | — | — | — |
+| fault_bus_gyro_brownout | ake_los_max (deg) | 0.03586 | 0.03171 | 0.8842 | — | — | — |
+| fault_bus_gyro_brownout | ape_los_max (deg) | 0.02729 | 0.0247 | 0.9051 | — | — | — |
 | fault_bus_gyro_delay | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_gyro_delay | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_gyro_delay | ape_los_max (deg) | 0.005973 | 0.005973 | 1 | — | — | — |
+| fault_bus_gyro_delay | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_gyro_delay | ape_los_max (deg) | 0.005973 | 0.005803 | 0.9714 | — | — | — |
 | fault_bus_gyro_nack | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_gyro_nack | ake_los_max (deg) | 0.03586 | 0.03586 | 1 | — | — | — |
-| fault_bus_gyro_nack | ape_los_max (deg) | 0.02729 | 0.02729 | 1 | — | — | — |
+| fault_bus_gyro_nack | ake_los_max (deg) | 0.03586 | 0.03171 | 0.8842 | — | — | — |
+| fault_bus_gyro_nack | ape_los_max (deg) | 0.02729 | 0.0247 | 0.9051 | — | — | — |
 | fault_bus_gyro_stuck | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_gyro_stuck | ake_los_max (deg) | 0.03586 | 0.03586 | 1 | — | — | — |
-| fault_bus_gyro_stuck | ape_los_max (deg) | 0.02729 | 0.02729 | 1 | — | — | — |
+| fault_bus_gyro_stuck | ake_los_max (deg) | 0.03586 | 0.03171 | 0.8842 | — | — | — |
+| fault_bus_gyro_stuck | ape_los_max (deg) | 0.02729 | 0.0247 | 0.9051 | — | — | — |
 | fault_bus_mag_brownout | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_mag_brownout | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_mag_brownout | ape_los_max (deg) | 0.005765 | 0.005765 | 1 | — | — | — |
+| fault_bus_mag_brownout | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_mag_brownout | ape_los_max (deg) | 0.005765 | 0.005588 | 0.9694 | — | — | — |
 | fault_bus_mag_nack | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_mag_nack | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_mag_nack | ape_los_max (deg) | 0.005765 | 0.005765 | 1 | — | — | — |
+| fault_bus_mag_nack | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_mag_nack | ape_los_max (deg) | 0.005765 | 0.005588 | 0.9694 | — | — | — |
 | fault_bus_mag_stuck | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_mag_stuck | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_mag_stuck | ape_los_max (deg) | 0.005806 | 0.005806 | 1 | — | — | — |
+| fault_bus_mag_stuck | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_mag_stuck | ape_los_max (deg) | 0.005806 | 0.0056 | 0.9646 | — | — | — |
 | fault_bus_mex_brownout | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_mex_brownout | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_mex_brownout | ape_los_max (deg) | 5.921 | 5.921 | 1 | — | — | — |
+| fault_bus_mex_brownout | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_mex_brownout | ape_los_max (deg) | 5.921 | 6.029 | 1.018 | — | — | — |
 | fault_bus_mex_can_error | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_mex_can_error | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_mex_can_error | ape_los_max (deg) | 36.68 | 36.68 | 1 | — | — | — |
+| fault_bus_mex_can_error | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_mex_can_error | ape_los_max (deg) | 36.68 | 32.23 | 0.8789 | — | — | — |
 | fault_bus_mex_nack | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_mex_nack | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_mex_nack | ape_los_max (deg) | 36.68 | 36.68 | 1 | — | — | — |
+| fault_bus_mex_nack | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_mex_nack | ape_los_max (deg) | 36.68 | 32.23 | 0.8789 | — | — | — |
 | fault_bus_mex_stuck | fault_flag (count) | 1 | 1 | 1 | 1 | pass | pass |
-| fault_bus_mex_stuck | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_mex_stuck | ape_los_max (deg) | 36.68 | 36.68 | 1 | — | — | — |
+| fault_bus_mex_stuck | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_mex_stuck | ape_los_max (deg) | 36.68 | 32.23 | 0.8789 | — | — | — |
 | fault_bus_st_brownout | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_st_brownout | ake_los_max (deg) | 0.2007 | 0.2007 | 1 | — | — | — |
-| fault_bus_st_brownout | ape_los_max (deg) | 0.2016 | 0.2016 | 1 | — | — | — |
+| fault_bus_st_brownout | ake_los_max (deg) | 0.2007 | 0.1998 | 0.9953 | — | — | — |
+| fault_bus_st_brownout | ape_los_max (deg) | 0.2016 | 0.2006 | 0.9953 | — | — | — |
 | fault_bus_st_crc | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_st_crc | ake_los_max (deg) | 0.3418 | 0.3418 | 1 | — | — | — |
-| fault_bus_st_crc | ape_los_max (deg) | 0.3407 | 0.3407 | 1 | — | — | — |
+| fault_bus_st_crc | ake_los_max (deg) | 0.3418 | 0.3401 | 0.9948 | — | — | — |
+| fault_bus_st_crc | ape_los_max (deg) | 0.3407 | 0.339 | 0.9948 | — | — | — |
 | fault_bus_st_nack | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_st_nack | ake_los_max (deg) | 0.3418 | 0.3418 | 1 | — | — | — |
-| fault_bus_st_nack | ape_los_max (deg) | 0.3407 | 0.3407 | 1 | — | — | — |
+| fault_bus_st_nack | ake_los_max (deg) | 0.3418 | 0.3401 | 0.9948 | — | — | — |
+| fault_bus_st_nack | ape_los_max (deg) | 0.3407 | 0.339 | 0.9948 | — | — | — |
 | fault_bus_st_stuck | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_st_stuck | ake_los_max (deg) | 177.6 | 177.6 | 1 | — | — | — |
-| fault_bus_st_stuck | ape_los_max (deg) | 178.2 | 178.2 | 1 | — | — | — |
+| fault_bus_st_stuck | ake_los_max (deg) | 177.6 | 176.8 | 0.9957 | — | — | — |
+| fault_bus_st_stuck | ape_los_max (deg) | 178.2 | 177.4 | 0.9959 | — | — | — |
 | fault_bus_sun_brownout | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_sun_brownout | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_sun_brownout | ape_los_max (deg) | 0.005734 | 0.005734 | 1 | — | — | — |
+| fault_bus_sun_brownout | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_sun_brownout | ape_los_max (deg) | 0.005734 | 0.005539 | 0.9661 | — | — | — |
 | fault_bus_sun_nack | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_sun_nack | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_sun_nack | ape_los_max (deg) | 0.005734 | 0.005734 | 1 | — | — | — |
+| fault_bus_sun_nack | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_sun_nack | ape_los_max (deg) | 0.005734 | 0.005539 | 0.9661 | — | — | — |
 | fault_bus_sun_stuck | fault_flag (count) | 0 | 0 | — | 1 | FAIL | FAIL |
-| fault_bus_sun_stuck | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
-| fault_bus_sun_stuck | ape_los_max (deg) | 0.005734 | 0.005734 | 1 | — | — | — |
+| fault_bus_sun_stuck | ake_los_max (deg) | 0.0242 | 0.01747 | 0.7217 | — | — | — |
+| fault_bus_sun_stuck | ape_los_max (deg) | 0.005734 | 0.005539 | 0.9661 | — | — | — |
 | fault_clock_jitter_1us | fine_law_fraction (%) | 100 | 100 | 1 | 99.9 | pass | pass |
-| fault_clock_jitter_1us | ape_los_p9973 (deg) | 0.004616 | 0.004616 | 1 | 0.01 | pass | pass |
-| fault_clock_jitter_1us | ake_los_p9973 (deg) | 0.002289 | 0.002289 | 1 | 0.005 | pass | pass |
+| fault_clock_jitter_1us | ape_los_p9973 (deg) | 0.004616 | 0.004595 | 0.9955 | 0.01 | pass | pass |
+| fault_clock_jitter_1us | ake_los_p9973 (deg) | 0.002289 | 0.002222 | 0.9706 | 0.005 | pass | pass |
 | fault_clock_jitter_5ms | fine_law_fraction (%) | 100 | 100 | 1 | 99.9 | pass | pass |
-| fault_clock_jitter_5ms | ape_los_p9973 (deg) | 0.004633 | 0.004633 | 1 | 0.01 | pass | pass |
-| fault_clock_jitter_5ms | ake_los_p9973 (deg) | 0.002288 | 0.002288 | 1 | 0.005 | pass | pass |
-| fault_clock_step_back | ape_los_last_orbit (deg) | 11.35 | 11.35 | 1 | — | — | — |
-| fault_clock_step_back | ake_los_last_orbit (deg) | 1.158 | 1.158 | 1 | 5 | pass | pass |
+| fault_clock_jitter_5ms | ape_los_p9973 (deg) | 0.004633 | 0.004591 | 0.9909 | 0.01 | pass | pass |
+| fault_clock_jitter_5ms | ake_los_p9973 (deg) | 0.002288 | 0.00222 | 0.9701 | 0.005 | pass | pass |
+| fault_clock_step_back | ape_los_last_orbit (deg) | 11.35 | 8.259 | 0.7275 | — | — | — |
+| fault_clock_step_back | ake_los_last_orbit (deg) | 1.158 | 1.246 | 1.075 | 5 | pass | pass |
 | fault_clock_step_back | date_error_s (s) | 4.47e-06 | 4.47e-06 | 1 | 0.001 | pass | pass |
 | fault_clock_step_back | schedule_replays (count) | 0 | 0 | — | 0 | pass | pass |
-| fault_clock_step_fwd | ape_los_last_orbit (deg) | 11.35 | 11.35 | 1 | — | — | — |
-| fault_clock_step_fwd | ake_los_last_orbit (deg) | 1.158 | 1.158 | 1 | 5 | pass | pass |
+| fault_clock_step_fwd | ape_los_last_orbit (deg) | 11.35 | 8.259 | 0.7275 | — | — | — |
+| fault_clock_step_fwd | ake_los_last_orbit (deg) | 1.158 | 1.246 | 1.075 | 5 | pass | pass |
 | fault_clock_step_fwd | date_error_s (s) | 1.819e-12 | 1.819e-12 | 1 | 0.001 | pass | pass |
 | fault_clock_step_fwd | schedule_replays (count) | 0 | 0 | — | 0 | pass | pass |
-| fault_coil_ais | detumble_time (min) | 82.19 | 82.19 | 1 | 284 | pass | pass |
-| fault_coil_ais | power_mean (W) | 1.518 | 1.518 | 1 | 0.5 | FAIL | FAIL |
-| fault_coil_ais | power_peak (W) | 2.048 | 2.048 | 1 | 1.5 | FAIL | FAIL |
-| fault_fsw_reset_day30 | ape_los_last_orbit (deg) | 8.968 | 8.968 | 1 | — | — | — |
-| fault_fsw_reset_day30 | ake_los_last_orbit (deg) | 1.047 | 1.047 | 1 | 5 | pass | pass |
+| fault_coil_ais | detumble_time (min) | 82.19 | 79.62 | 0.9688 | 284 | pass | pass |
+| fault_coil_ais | power_mean (W) | 1.518 | 1.519 | 1 | 0.5 | FAIL | FAIL |
+| fault_coil_ais | power_peak (W) | 2.048 | 2.054 | 1.003 | 1.5 | FAIL | FAIL |
+| fault_fsw_reset_day30 | ape_los_last_orbit (deg) | 8.968 | 9.96 | 1.111 | — | — | — |
+| fault_fsw_reset_day30 | ake_los_last_orbit (deg) | 1.047 | 1.188 | 1.135 | 5 | pass | pass |
 | fault_fsw_reset_day30 | date_error_s (s) | 4.471e-06 | 4.471e-06 | 1 | 0.001 | pass | pass |
 | fault_fsw_reset_day30 | schedule_replays (count) | 0 | 0 | — | 0 | pass | pass |
-| fault_gimbal_cmg | ape_los_p9973 (deg) | 0.00502 | 0.00502 | 1 | 0.01 | pass | pass |
-| fault_gimbal_cmg | ape_los_max (deg) | 0.005653 | 0.005653 | 1 | — | — | — |
-| fault_gimbal_cmg | ape_3ax_p9973 (deg) | 0.006683 | 0.006683 | 1 | — | — | — |
-| fault_gimbal_cmg | ake_los_p9973 (deg) | 0.002853 | 0.002853 | 1 | 0.005 | pass | pass |
-| fault_gimbal_cmg | rate_stability_p9973 (deg/s) | 0.003289 | 0.003289 | 1 | 0.005 | pass | pass |
-| fault_gimbal_cmg | time_to_0p01_deg (s) | 42.5 | 42.5 | 1 | — | — | — |
+| fault_gimbal_cmg | ape_los_p9973 (deg) | 0.00502 | 0.004814 | 0.9591 | 0.01 | pass | pass |
+| fault_gimbal_cmg | ape_los_max (deg) | 0.005653 | 0.00559 | 0.9889 | — | — | — |
+| fault_gimbal_cmg | ape_3ax_p9973 (deg) | 0.006683 | 0.006285 | 0.9405 | — | — | — |
+| fault_gimbal_cmg | ake_los_p9973 (deg) | 0.002853 | 0.002766 | 0.9695 | 0.005 | pass | pass |
+| fault_gimbal_cmg | rate_stability_p9973 (deg/s) | 0.003289 | 0.003315 | 1.008 | 0.005 | pass | pass |
+| fault_gimbal_cmg | time_to_0p01_deg (s) | 42.5 | 43 | 1.012 | — | — | — |
 | fault_gimbal_cmg | wheel_momentum_peak (N m s) | 0.004 | 0.004 | 1 | — | — | — |
 | fault_gimbal_cmg | power_mean (W) | 5.11 | 5.11 | 1 | 2 | FAIL | FAIL |
-| fault_gps_img | ape_los_p9973 (deg) | 0.01047 | 0.01047 | 1 | 0.01 | FAIL | FAIL |
-| fault_gps_img | ake_los_p9973 (deg) | 0.002828 | 0.00283 | 1.001 | 0.005 | pass | pass |
+| fault_gps_img | ape_los_p9973 (deg) | 0.01047 | 0.009312 | 0.8893 | 0.01 | FAIL | pass ⚠ |
+| fault_gps_img | ake_los_p9973 (deg) | 0.002828 | 0.00276 | 0.9761 | 0.005 | pass | pass |
 | fault_gps_img | power_mean (W) | 5.059 | 5.059 | 1 | 2 | FAIL | FAIL |
-| fault_gyro_ais | ape_3axis_last_orbit (deg) | 142.2 | 142.2 | 1 | — | — | — |
-| fault_gyro_ais | ape_los_last_orbit (deg) | 11.57 | 11.57 | 1 | 10 | FAIL | FAIL |
-| fault_gyro_ais | ake_los_last_orbit (deg) | 1.044 | 1.044 | 1 | 5 | pass | pass |
+| fault_gyro_ais | ape_3axis_last_orbit (deg) | 142.2 | 109.1 | 0.7669 | — | — | — |
+| fault_gyro_ais | ape_los_last_orbit (deg) | 11.57 | 13 | 1.124 | 10 | FAIL | FAIL |
+| fault_gyro_ais | ake_los_last_orbit (deg) | 1.044 | 1.107 | 1.061 | 5 | pass | pass |
 | fault_gyro_ais | power_mean (W) | 1.511 | 1.511 | 1 | 0.5 | FAIL | FAIL |
-| fault_gyro_silent | ake_3ax_max (deg) | 0.02421 | 0.02421 | 1 | 1 | pass | pass |
-| fault_gyro_silent | ake_los_max (deg) | 0.0242 | 0.0242 | 1 | — | — | — |
+| fault_gyro_silent | ake_3ax_max (deg) | 0.02421 | 0.02622 | 1.083 | 1 | pass | pass |
+| fault_gyro_silent | ake_los_max (deg) | 0.0242 | 0.02047 | 0.8458 | — | — | — |
 | fault_gyro_silent | ape_los_max (deg) | 1.633 | 1.633 | 1 | — | — | — |
-| fault_st_blind | rate_max_blind (deg/s) | 0.09574 | 0.09574 | 1 | 0.2 | pass | pass |
-| fault_st_img | ape_los_p9973 (deg) | 0.00551 | 0.005508 | 0.9995 | 0.01 | pass | pass |
-| fault_st_img | ape_los_max (deg) | 0.006915 | 0.006934 | 1.003 | — | — | — |
-| fault_st_img | ape_3ax_p9973 (deg) | 0.007403 | 0.007405 | 1 | — | — | — |
-| fault_st_img | ake_los_p9973 (deg) | 0.003062 | 0.003059 | 0.9991 | 0.005 | pass | pass |
-| fault_st_img | rate_stability_p9973 (deg/s) | 0.003555 | 0.003552 | 0.9991 | 0.005 | pass | pass |
-| fault_st_img | time_to_0p01_deg (s) | 42.7 | 42.7 | 1 | — | — | — |
-| fault_st_img | wheel_momentum_peak (N m s) | 0.002615 | 0.002615 | 1 | — | — | — |
+| fault_st_blind | rate_max_blind (deg/s) | 0.09574 | 0.09565 | 0.9991 | 0.2 | pass | pass |
+| fault_st_img | ape_los_p9973 (deg) | 0.00551 | 0.00541 | 0.9817 | 0.01 | pass | pass |
+| fault_st_img | ape_los_max (deg) | 0.006915 | 0.006864 | 0.9926 | — | — | — |
+| fault_st_img | ape_3ax_p9973 (deg) | 0.007403 | 0.007059 | 0.9535 | — | — | — |
+| fault_st_img | ake_los_p9973 (deg) | 0.003062 | 0.003023 | 0.9872 | 0.005 | pass | pass |
+| fault_st_img | rate_stability_p9973 (deg/s) | 0.003555 | 0.003555 | 1 | 0.005 | pass | pass |
+| fault_st_img | time_to_0p01_deg (s) | 42.7 | 42.9 | 1.005 | — | — | — |
+| fault_st_img | wheel_momentum_peak (N m s) | 0.002615 | 0.002614 | 0.9993 | — | — | — |
 | fault_st_img | power_mean (W) | 5.059 | 5.059 | 1 | 2 | FAIL | FAIL |
-| fault_valve_rcs | ape_los_p9973 (deg) | 1.221 | 1.221 | 1 | 0.01 | FAIL | FAIL |
-| fault_valve_rcs | ake_los_p9973 (deg) | 0.002747 | 0.002747 | 1 | 0.005 | pass | pass |
+| fault_valve_rcs | ape_los_p9973 (deg) | 1.221 | 1.221 | 0.9998 | 0.01 | FAIL | FAIL |
+| fault_valve_rcs | ake_los_p9973 (deg) | 0.002747 | 0.002798 | 1.019 | 0.005 | pass | pass |
 | fault_valve_rcs | power_mean (W) | 5.013 | 5.013 | 1 | 2 | FAIL | FAIL |
-| fault_wheel_img | ape_los_p9973 (deg) | 0.4724 | 0.4723 | 0.9997 | 0.01 | FAIL | FAIL |
-| fault_wheel_img | ape_los_max (deg) | 0.4909 | 0.4909 | 1 | — | — | — |
-| fault_wheel_img | ape_3ax_p9973 (deg) | 0.4724 | 0.4723 | 0.9997 | — | — | — |
-| fault_wheel_img | ake_los_p9973 (deg) | 0.00298 | 0.002984 | 1.001 | 0.005 | pass | pass |
-| fault_wheel_img | rate_stability_p9973 (deg/s) | 0.04021 | 0.04016 | 0.9988 | 0.005 | FAIL | FAIL |
-| fault_wheel_img | time_to_0p01_deg (s) | 42.7 | 42.7 | 1 | — | — | — |
-| fault_wheel_img | wheel_momentum_peak (N m s) | 0.002596 | 0.002596 | 1 | — | — | — |
+| fault_wheel_img | ape_los_p9973 (deg) | 0.4724 | 0.4766 | 1.009 | 0.01 | FAIL | FAIL |
+| fault_wheel_img | ape_los_max (deg) | 0.4909 | 0.4948 | 1.008 | — | — | — |
+| fault_wheel_img | ape_3ax_p9973 (deg) | 0.4724 | 0.4766 | 1.009 | — | — | — |
+| fault_wheel_img | ake_los_p9973 (deg) | 0.00298 | 0.002702 | 0.9068 | 0.005 | pass | pass |
+| fault_wheel_img | rate_stability_p9973 (deg/s) | 0.04021 | 0.04211 | 1.047 | 0.005 | FAIL | FAIL |
+| fault_wheel_img | time_to_0p01_deg (s) | 42.7 | 42.9 | 1.005 | — | — | — |
+| fault_wheel_img | wheel_momentum_peak (N m s) | 0.002596 | 0.002597 | 1.001 | — | — | — |
 | fault_wheel_img | power_mean (W) | 4.641 | 4.641 | 1 | 2 | FAIL | FAIL |
-| fine_hold_cmg | ape_los_p9973 (deg) | 0.004074 | 0.004055 | 0.9953 | 0.01 | pass | pass |
-| fine_hold_cmg | ape_los_max (deg) | 0.0048 | 0.00479 | 0.9979 | — | — | — |
-| fine_hold_cmg | ape_3ax_p9973 (deg) | 0.005819 | 0.005821 | 1 | — | — | — |
-| fine_hold_cmg | ake_los_p9973 (deg) | 0.002597 | 0.002597 | 1 | 0.005 | pass | pass |
-| fine_hold_cmg | rate_stability_p9973 (deg/s) | 0.002673 | 0.002673 | 1 | 0.005 | pass | pass |
-| fine_hold_cmg | time_to_0p01_deg (s) | 42.5 | 42.5 | 1 | — | — | — |
+| fine_hold_cmg | ape_los_p9973 (deg) | 0.004074 | 0.003971 | 0.9747 | 0.01 | pass | pass |
+| fine_hold_cmg | ape_los_max (deg) | 0.0048 | 0.0062 | 1.292 | — | — | — |
+| fine_hold_cmg | ape_3ax_p9973 (deg) | 0.005819 | 0.005954 | 1.023 | — | — | — |
+| fine_hold_cmg | ake_los_p9973 (deg) | 0.002597 | 0.00245 | 0.9434 | 0.005 | pass | pass |
+| fine_hold_cmg | rate_stability_p9973 (deg/s) | 0.002673 | 0.002695 | 1.008 | 0.005 | pass | pass |
+| fine_hold_cmg | time_to_0p01_deg (s) | 42.5 | 43 | 1.012 | — | — | — |
 | fine_hold_cmg | wheel_momentum_peak (N m s) | 0.004 | 0.004 | 1 | — | — | — |
 | fine_hold_cmg | power_mean (W) | 5.11 | 5.11 | 1 | 2 | FAIL | FAIL |
-| fine_hold_fmr | ape_los_p9973 (deg) | 0.004904 | 0.004915 | 1.002 | 0.01 | pass | pass |
-| fine_hold_fmr | ape_los_max (deg) | 0.006288 | 0.006244 | 0.9929 | — | — | — |
-| fine_hold_fmr | ape_3ax_p9973 (deg) | 0.006064 | 0.006064 | 1 | — | — | — |
-| fine_hold_fmr | ake_los_p9973 (deg) | 0.002585 | 0.002591 | 1.002 | 0.005 | pass | pass |
-| fine_hold_fmr | rate_stability_p9973 (deg/s) | 0.004962 | 0.00498 | 1.004 | 0.005 | pass | pass |
-| fine_hold_fmr | time_to_0p01_deg (s) | 43.6 | 43.6 | 1 | — | — | — |
-| fine_hold_fmr | wheel_momentum_peak (N m s) | 0.0002841 | 0.0002841 | 1 | — | — | — |
-| fine_hold_fmr | power_mean (W) | 3.601 | 3.601 | 1 | 2 | FAIL | FAIL |
-| fine_hold_fmr_rcs | ape_los_p9973 (deg) | 0.004904 | 0.004915 | 1.002 | 0.01 | pass | pass |
-| fine_hold_fmr_rcs | ape_los_max (deg) | 0.006288 | 0.006244 | 0.9929 | — | — | — |
-| fine_hold_fmr_rcs | ape_3ax_p9973 (deg) | 0.006064 | 0.006064 | 1 | — | — | — |
-| fine_hold_fmr_rcs | ake_los_p9973 (deg) | 0.002585 | 0.002591 | 1.002 | 0.005 | pass | pass |
-| fine_hold_fmr_rcs | rate_stability_p9973 (deg/s) | 0.004962 | 0.00498 | 1.004 | 0.005 | pass | pass |
-| fine_hold_fmr_rcs | time_to_0p01_deg (s) | 43.6 | 43.6 | 1 | — | — | — |
-| fine_hold_fmr_rcs | wheel_momentum_peak (N m s) | 0.0002841 | 0.0002841 | 1 | — | — | — |
-| fine_hold_fmr_rcs | power_mean (W) | 3.601 | 3.601 | 1 | 2 | FAIL | FAIL |
-| fine_hold_img | ape_los_p9973 (deg) | 0.005202 | 0.005202 | 0.9999 | 0.01 | pass | pass |
-| fine_hold_img | ape_los_max (deg) | 0.005977 | 0.005989 | 1.002 | — | — | — |
-| fine_hold_img | ape_3ax_p9973 (deg) | 0.006157 | 0.006157 | 1 | — | — | — |
-| fine_hold_img | ake_los_p9973 (deg) | 0.002603 | 0.002605 | 1.001 | 0.005 | pass | pass |
-| fine_hold_img | rate_stability_p9973 (deg/s) | 0.003651 | 0.003654 | 1.001 | 0.005 | pass | pass |
-| fine_hold_img | time_to_0p01_deg (s) | 42.7 | 42.7 | 1 | — | — | — |
-| fine_hold_img | wheel_momentum_peak (N m s) | 0.002615 | 0.002615 | 1 | — | — | — |
+| fine_hold_fmr | ape_los_p9973 (deg) | 0.004904 | 0.004887 | 0.9965 | 0.01 | pass | pass |
+| fine_hold_fmr | ape_los_max (deg) | 0.006288 | 0.006369 | 1.013 | — | — | — |
+| fine_hold_fmr | ape_3ax_p9973 (deg) | 0.006064 | 0.006056 | 0.9987 | — | — | — |
+| fine_hold_fmr | ake_los_p9973 (deg) | 0.002585 | 0.002463 | 0.9526 | 0.005 | pass | pass |
+| fine_hold_fmr | rate_stability_p9973 (deg/s) | 0.004962 | 0.004955 | 0.9986 | 0.005 | pass | pass |
+| fine_hold_fmr | time_to_0p01_deg (s) | 43.6 | 43.7 | 1.002 | — | — | — |
+| fine_hold_fmr | wheel_momentum_peak (N m s) | 0.0002841 | 0.0002812 | 0.9899 | — | — | — |
+| fine_hold_fmr | power_mean (W) | 3.601 | 3.609 | 1.002 | 2 | FAIL | FAIL |
+| fine_hold_fmr_rcs | ape_los_p9973 (deg) | 0.004904 | 0.004887 | 0.9965 | 0.01 | pass | pass |
+| fine_hold_fmr_rcs | ape_los_max (deg) | 0.006288 | 0.006369 | 1.013 | — | — | — |
+| fine_hold_fmr_rcs | ape_3ax_p9973 (deg) | 0.006064 | 0.006056 | 0.9987 | — | — | — |
+| fine_hold_fmr_rcs | ake_los_p9973 (deg) | 0.002585 | 0.002463 | 0.9526 | 0.005 | pass | pass |
+| fine_hold_fmr_rcs | rate_stability_p9973 (deg/s) | 0.004962 | 0.004955 | 0.9986 | 0.005 | pass | pass |
+| fine_hold_fmr_rcs | time_to_0p01_deg (s) | 43.6 | 43.7 | 1.002 | — | — | — |
+| fine_hold_fmr_rcs | wheel_momentum_peak (N m s) | 0.0002841 | 0.0002812 | 0.9899 | — | — | — |
+| fine_hold_fmr_rcs | power_mean (W) | 3.601 | 3.609 | 1.002 | 2 | FAIL | FAIL |
+| fine_hold_img | ape_los_p9973 (deg) | 0.005202 | 0.005188 | 0.9973 | 0.01 | pass | pass |
+| fine_hold_img | ape_los_max (deg) | 0.005977 | 0.006818 | 1.141 | — | — | — |
+| fine_hold_img | ape_3ax_p9973 (deg) | 0.006157 | 0.006486 | 1.053 | — | — | — |
+| fine_hold_img | ake_los_p9973 (deg) | 0.002603 | 0.002471 | 0.9493 | 0.005 | pass | pass |
+| fine_hold_img | rate_stability_p9973 (deg/s) | 0.003651 | 0.00366 | 1.002 | 0.005 | pass | pass |
+| fine_hold_img | time_to_0p01_deg (s) | 42.7 | 42.9 | 1.005 | — | — | — |
+| fine_hold_img | wheel_momentum_peak (N m s) | 0.002615 | 0.002614 | 0.9993 | — | — | — |
 | fine_hold_img | power_mean (W) | 5.065 | 5.065 | 1 | 2 | FAIL | FAIL |
-| fine_hold_img | rpe_los_10s_p9973 (deg) | 0.003877 | 0.003882 | 1.001 | — | — | — |
-| fine_hold_img | pde_los_10s_60s_max (deg) | 0.005467 | 0.00545 | 0.9969 | — | — | — |
-| fine_hold_img | rke_los_10s_p9973 (deg) | 0.001834 | 0.001834 | 1 | — | — | — |
-| fine_hold_img | power_margin_last_orbit (W) | -1.866 | -1.866 | 1 | 0 | FAIL | FAIL |
-| fine_hold_img | battery_dod_last_orbit (%) | 26.77 | 26.77 | 1 | — | — | — |
-| fine_hold_img_lqr | ape_los_p9973 (deg) | 0.004126 | 0.004128 | 1 | 0.01 | pass | pass |
-| fine_hold_img_lqr | ape_los_max (deg) | 0.006415 | 0.006412 | 0.9995 | — | — | — |
-| fine_hold_img_lqr | ape_3ax_p9973 (deg) | 0.006701 | 0.006703 | 1 | — | — | — |
-| fine_hold_img_lqr | ake_los_p9973 (deg) | 0.00264 | 0.002639 | 0.9994 | 0.005 | pass | pass |
-| fine_hold_img_lqr | rate_stability_p9973 (deg/s) | 0.006661 | 0.006662 | 1 | 0.005 | FAIL | FAIL |
-| fine_hold_img_lqr | time_to_0p01_deg (s) | 9.1 | 9.1 | 1 | — | — | — |
-| fine_hold_img_lqr | wheel_momentum_peak (N m s) | 0.002995 | 0.002995 | 1 | — | — | — |
+| fine_hold_img | rpe_los_10s_p9973 (deg) | 0.003877 | 0.003841 | 0.9907 | — | — | — |
+| fine_hold_img | pde_los_10s_60s_max (deg) | 0.005467 | 0.005516 | 1.009 | — | — | — |
+| fine_hold_img | rke_los_10s_p9973 (deg) | 0.001834 | 0.001778 | 0.9699 | — | — | — |
+| fine_hold_img | power_margin_last_orbit (W) | -1.866 | -1.811 | 0.9704 | 0 | FAIL | FAIL |
+| fine_hold_img | battery_dod_last_orbit (%) | 26.77 | 26.24 | 0.98 | — | — | — |
+| fine_hold_img_lqr | ape_los_p9973 (deg) | 0.004126 | 0.004072 | 0.9868 | 0.01 | pass | pass |
+| fine_hold_img_lqr | ape_los_max (deg) | 0.006415 | 0.006311 | 0.9838 | — | — | — |
+| fine_hold_img_lqr | ape_3ax_p9973 (deg) | 0.006701 | 0.006641 | 0.991 | — | — | — |
+| fine_hold_img_lqr | ake_los_p9973 (deg) | 0.00264 | 0.002475 | 0.9375 | 0.005 | pass | pass |
+| fine_hold_img_lqr | rate_stability_p9973 (deg/s) | 0.006661 | 0.006689 | 1.004 | 0.005 | FAIL | FAIL |
+| fine_hold_img_lqr | time_to_0p01_deg (s) | 9.1 | 10.4 | 1.143 | — | — | — |
+| fine_hold_img_lqr | wheel_momentum_peak (N m s) | 0.002995 | 0.002999 | 1.001 | — | — | — |
 | fine_hold_img_lqr | power_mean (W) | 5.066 | 5.066 | 1 | 2 | FAIL | FAIL |
-| fine_hold_img_smc | ape_los_p9973 (deg) | 0.01078 | 0.01077 | 0.9996 | 0.01 | FAIL | FAIL |
-| fine_hold_img_smc | ape_los_max (deg) | 0.01306 | 0.01306 | 0.9995 | — | — | — |
-| fine_hold_img_smc | ape_3ax_p9973 (deg) | 0.011 | 0.01098 | 0.9985 | — | — | — |
-| fine_hold_img_smc | ake_los_p9973 (deg) | 0.002592 | 0.002592 | 1 | 0.005 | pass | pass |
-| fine_hold_img_smc | rate_stability_p9973 (deg/s) | 0.003473 | 0.003477 | 1.001 | 0.005 | pass | pass |
-| fine_hold_img_smc | time_to_0p01_deg (s) | 42 | 42 | 1 | — | — | — |
-| fine_hold_img_smc | wheel_momentum_peak (N m s) | 0.002616 | 0.002616 | 1 | — | — | — |
+| fine_hold_img_smc | ape_los_p9973 (deg) | 0.01078 | 0.01084 | 1.005 | 0.01 | FAIL | FAIL |
+| fine_hold_img_smc | ape_los_max (deg) | 0.01306 | 0.01299 | 0.9947 | — | — | — |
+| fine_hold_img_smc | ape_3ax_p9973 (deg) | 0.011 | 0.01101 | 1.001 | — | — | — |
+| fine_hold_img_smc | ake_los_p9973 (deg) | 0.002592 | 0.002479 | 0.9566 | 0.005 | pass | pass |
+| fine_hold_img_smc | rate_stability_p9973 (deg/s) | 0.003473 | 0.003469 | 0.9989 | 0.005 | pass | pass |
+| fine_hold_img_smc | time_to_0p01_deg (s) | 42 | 42.1 | 1.002 | — | — | — |
+| fine_hold_img_smc | wheel_momentum_peak (N m s) | 0.002616 | 0.002614 | 0.9994 | — | — | — |
 | fine_hold_img_smc | power_mean (W) | 5.065 | 5.065 | 1 | 2 | FAIL | FAIL |
-| fine_hold_rw_rcs | ape_los_p9973 (deg) | 0.005186 | 0.005185 | 0.9997 | 0.01 | pass | pass |
-| fine_hold_rw_rcs | ape_los_max (deg) | 0.005999 | 0.005981 | 0.997 | — | — | — |
-| fine_hold_rw_rcs | ape_3ax_p9973 (deg) | 0.00617 | 0.006165 | 0.9992 | — | — | — |
-| fine_hold_rw_rcs | ake_los_p9973 (deg) | 0.002607 | 0.002606 | 0.9998 | 0.005 | pass | pass |
-| fine_hold_rw_rcs | rate_stability_p9973 (deg/s) | 0.003648 | 0.003648 | 1 | 0.005 | pass | pass |
-| fine_hold_rw_rcs | time_to_0p01_deg (s) | 42.7 | 42.7 | 1 | — | — | — |
+| fine_hold_rw_rcs | ape_los_p9973 (deg) | 0.005186 | 0.005189 | 1 | 0.01 | pass | pass |
+| fine_hold_rw_rcs | ape_los_max (deg) | 0.005999 | 0.006774 | 1.129 | — | — | — |
+| fine_hold_rw_rcs | ape_3ax_p9973 (deg) | 0.00617 | 0.006507 | 1.055 | — | — | — |
+| fine_hold_rw_rcs | ake_los_p9973 (deg) | 0.002607 | 0.002471 | 0.9481 | 0.005 | pass | pass |
+| fine_hold_rw_rcs | rate_stability_p9973 (deg/s) | 0.003648 | 0.003644 | 0.9989 | 0.005 | pass | pass |
+| fine_hold_rw_rcs | time_to_0p01_deg (s) | 42.7 | 42.9 | 1.005 | — | — | — |
 | fine_hold_rw_rcs | wheel_momentum_peak (N m s) | 0.002821 | 0.002821 | 1 | — | — | — |
 | fine_hold_rw_rcs | power_mean (W) | 5.037 | 5.037 | 1 | 2 | FAIL | FAIL |
-| fine_hold_vscmg | ape_los_p9973 (deg) | 0.006405 | 0.006398 | 0.9988 | 0.01 | pass | pass |
-| fine_hold_vscmg | ape_los_max (deg) | 0.008855 | 0.008852 | 0.9997 | — | — | — |
-| fine_hold_vscmg | ape_3ax_p9973 (deg) | 0.006849 | 0.006842 | 0.999 | — | — | — |
-| fine_hold_vscmg | ake_los_p9973 (deg) | 0.00263 | 0.002635 | 1.002 | 0.005 | pass | pass |
-| fine_hold_vscmg | rate_stability_p9973 (deg/s) | 0.004646 | 0.004649 | 1.001 | 0.005 | pass | pass |
-| fine_hold_vscmg | time_to_0p01_deg (s) | 40.9 | 40.9 | 1 | — | — | — |
-| fine_hold_vscmg | wheel_momentum_peak (N m s) | 0.004489 | 0.004489 | 1 | — | — | — |
+| fine_hold_vscmg | ape_los_p9973 (deg) | 0.006405 | 0.006326 | 0.9877 | 0.01 | pass | pass |
+| fine_hold_vscmg | ape_los_max (deg) | 0.008855 | 0.008867 | 1.001 | — | — | — |
+| fine_hold_vscmg | ape_3ax_p9973 (deg) | 0.006849 | 0.006804 | 0.9934 | — | — | — |
+| fine_hold_vscmg | ake_los_p9973 (deg) | 0.00263 | 0.002471 | 0.9394 | 0.005 | pass | pass |
+| fine_hold_vscmg | rate_stability_p9973 (deg/s) | 0.004646 | 0.004639 | 0.9985 | 0.005 | pass | pass |
+| fine_hold_vscmg | time_to_0p01_deg (s) | 40.9 | 41.1 | 1.005 | — | — | — |
+| fine_hold_vscmg | wheel_momentum_peak (N m s) | 0.004489 | 0.004487 | 0.9995 | — | — | — |
 | fine_hold_vscmg | power_mean (W) | 5.515 | 5.515 | 1 | 2 | FAIL | FAIL |
-| mission_ais | detumble_time (min) | 37.74 | 37.74 | 1 | 284 | pass | pass |
-| mission_ais | ape_los_last_orbit (deg) | 10.78 | 10.78 | 1 | 10 | FAIL | FAIL |
-| mission_ais | ape_3axis_last_orbit (deg) | 140.2 | 140.2 | 1 | — | — | — |
-| mission_ais | ake_los_last_orbit (deg) | 1.286 | 1.286 | 1 | 5 | pass | pass |
-| mission_ais | power_margin_last_orbit (W) | 4.951 | 4.952 | 1 | 0 | pass | pass |
-| mission_ais | battery_dod_last_orbit (%) | 4.714 | 4.714 | 1 | — | — | — |
-| mission_cmg | detumble_time (min) | 56.79 | 56.79 | 1 | 284 | pass | pass |
-| mission_cmg | ape_los_last_half_orbit_p9973 (deg) | 0.004289 | 0.00431 | 1.005 | 0.01 | pass | pass |
-| mission_fmr | detumble_time (min) | 61.44 | 61.44 | 1 | 284 | pass | pass |
-| mission_fmr | ape_los_last_half_orbit_p9973 (deg) | 0.004848 | 0.004874 | 1.005 | 0.01 | pass | pass |
-| mission_fmr_rcs | detumble_time (min) | 61.44 | 61.44 | 1 | 284 | pass | pass |
-| mission_fmr_rcs | ape_los_last_half_orbit_p9973 (deg) | 0.004848 | 0.004874 | 1.005 | 0.01 | pass | pass |
-| mission_img | detumble_time (min) | 49.86 | 49.86 | 1 | 284 | pass | pass |
-| mission_img | ape_los_last_half_orbit_p9973 (deg) | 0.005448 | 0.005449 | 1 | 0.01 | pass | pass |
-| mission_img | power_margin_last_orbit (W) | -1.866 | -1.866 | 1 | 0 | FAIL | FAIL |
-| mission_img | battery_dod_last_orbit (%) | 32.6 | 32.6 | 1 | — | — | — |
-| mission_rw_rcs | detumble_time (min) | 49.86 | 49.86 | 1 | 284 | pass | pass |
-| mission_rw_rcs | ape_los_last_half_orbit_p9973 (deg) | 0.00537 | 0.005363 | 0.9988 | 0.01 | pass | pass |
-| mission_vscmg | detumble_time (min) | 56.89 | 56.89 | 1 | 284 | pass | pass |
-| mission_vscmg | ape_los_last_half_orbit_p9973 (deg) | 0.006873 | 0.006916 | 1.006 | 0.01 | pass | pass |
-| nadir_hold_ais | ape_3axis_last_orbit (deg) | 141.2 | 141.2 | 1 | — | — | — |
-| nadir_hold_ais | ape_los_last_orbit (deg) | 10.61 | 10.61 | 1 | 10 | FAIL | FAIL |
-| nadir_hold_ais | ake_los_last_orbit (deg) | 1.605 | 1.605 | 1 | 5 | pass | pass |
+| mission_ais | detumble_time (min) | 37.74 | 38.16 | 1.011 | 284 | pass | pass |
+| mission_ais | ape_los_last_orbit (deg) | 10.78 | 10.89 | 1.01 | 10 | FAIL | FAIL |
+| mission_ais | ape_3axis_last_orbit (deg) | 140.2 | 180 | 1.284 | — | — | — |
+| mission_ais | ake_los_last_orbit (deg) | 1.286 | 0.9039 | 0.7026 | 5 | pass | pass |
+| mission_ais | power_margin_last_orbit (W) | 4.951 | 4.879 | 0.9854 | 0 | pass | pass |
+| mission_ais | battery_dod_last_orbit (%) | 4.714 | 4.681 | 0.9929 | — | — | — |
+| mission_cmg | detumble_time (min) | 56.79 | 57.04 | 1.004 | 284 | pass | pass |
+| mission_cmg | ape_los_last_half_orbit_p9973 (deg) | 0.004289 | 0.004123 | 0.9613 | 0.01 | pass | pass |
+| mission_fmr | detumble_time (min) | 61.44 | 61.38 | 0.9989 | 284 | pass | pass |
+| mission_fmr | ape_los_last_half_orbit_p9973 (deg) | 0.004848 | 0.004837 | 0.9977 | 0.01 | pass | pass |
+| mission_fmr_rcs | detumble_time (min) | 61.44 | 61.38 | 0.9989 | 284 | pass | pass |
+| mission_fmr_rcs | ape_los_last_half_orbit_p9973 (deg) | 0.004848 | 0.004837 | 0.9977 | 0.01 | pass | pass |
+| mission_img | detumble_time (min) | 49.86 | 49.69 | 0.9967 | 284 | pass | pass |
+| mission_img | ape_los_last_half_orbit_p9973 (deg) | 0.005448 | 0.005384 | 0.9881 | 0.01 | pass | pass |
+| mission_img | power_margin_last_orbit (W) | -1.866 | -1.811 | 0.9705 | 0 | FAIL | FAIL |
+| mission_img | battery_dod_last_orbit (%) | 32.6 | 31.8 | 0.9755 | — | — | — |
+| mission_rw_rcs | detumble_time (min) | 49.86 | 49.69 | 0.9967 | 284 | pass | pass |
+| mission_rw_rcs | ape_los_last_half_orbit_p9973 (deg) | 0.00537 | 0.005274 | 0.9822 | 0.01 | pass | pass |
+| mission_vscmg | detumble_time (min) | 56.89 | 57.09 | 1.004 | 284 | pass | pass |
+| mission_vscmg | ape_los_last_half_orbit_p9973 (deg) | 0.006873 | 0.006804 | 0.9899 | 0.01 | pass | pass |
+| nadir_hold_ais | ape_3axis_last_orbit (deg) | 141.2 | 150.2 | 1.064 | — | — | — |
+| nadir_hold_ais | ape_los_last_orbit (deg) | 10.61 | 10.78 | 1.016 | 10 | FAIL | FAIL |
+| nadir_hold_ais | ake_los_last_orbit (deg) | 1.605 | 1.136 | 0.7078 | 5 | pass | pass |
 | nadir_hold_ais | power_mean (W) | 1.511 | 1.511 | 1 | 0.5 | FAIL | FAIL |
-| nadir_hold_ais | power_margin_last_orbit (W) | 4.949 | 4.949 | 1 | 0 | pass | pass |
-| nadir_hold_ais | battery_dod_last_orbit (%) | 4.716 | 4.716 | 1 | — | — | — |
+| nadir_hold_ais | power_margin_last_orbit (W) | 4.949 | 5.096 | 1.03 | 0 | pass | pass |
+| nadir_hold_ais | battery_dod_last_orbit (%) | 4.716 | 4.679 | 0.9921 | — | — | — |
 | nadir_hold_ais_css | ape_3axis_last_orbit (deg) | 180 | 180 | 1 | — | — | — |
-| nadir_hold_ais_css | ape_los_last_orbit (deg) | 9.709 | 9.709 | 1 | 10 | pass | pass |
-| nadir_hold_ais_css | ake_los_last_orbit (deg) | 1.563 | 1.563 | 1 | 5 | pass | pass |
+| nadir_hold_ais_css | ape_los_last_orbit (deg) | 9.709 | 10.15 | 1.045 | 10 | pass | FAIL ⚠ |
+| nadir_hold_ais_css | ake_los_last_orbit (deg) | 1.563 | 1.605 | 1.027 | 5 | pass | pass |
 | nadir_hold_ais_css | power_mean (W) | 1.231 | 1.231 | 1 | 0.5 | FAIL | FAIL |
 | safe_mode_ais | safe_mode_entry (min) | 101 | 101 | 1 | — | — | — |
-| safe_mode_ais | recovery_to_ape (min) | 85.87 | 85.87 | 1 | — | — | — |
-| safe_mode_ais | ape_los_last_orbit (deg) | 12.04 | 12.04 | 1 | 10 | FAIL | FAIL |
-| slew_cmg | settle_time_after_slew (s) | 5.7 | 5.7 | 1 | 20 | pass | pass |
-| slew_cmg | ape_los_on_target_p9973 (deg) | 0.003666 | 0.003666 | 1 | 0.01 | pass | pass |
+| safe_mode_ais | recovery_to_ape (min) | 85.87 | 98.56 | 1.148 | — | — | — |
+| safe_mode_ais | ape_los_last_orbit (deg) | 12.04 | 13.89 | 1.153 | 10 | FAIL | FAIL |
+| slew_cmg | settle_time_after_slew (s) | 5.7 | 5.8 | 1.018 | 20 | pass | pass |
+| slew_cmg | ape_los_on_target_p9973 (deg) | 0.003666 | 0.003726 | 1.016 | 0.01 | pass | pass |
 | slew_cmg | wheel_momentum_peak (N m s) | 0.004 | 0.004 | 1 | — | — | — |
-| slew_fmr | settle_time_after_slew (s) | 10.1 | 10.1 | 1 | 20 | pass | pass |
-| slew_fmr | ape_los_on_target_p9973 (deg) | 0.006051 | 0.006051 | 1 | 0.01 | pass | pass |
-| slew_fmr | wheel_momentum_peak (N m s) | 0.0001057 | 0.0001057 | 1 | — | — | — |
-| slew_fmr_rcs | settle_time_after_slew (s) | 10.1 | 10.1 | 1 | 20 | pass | pass |
-| slew_fmr_rcs | ape_los_on_target_p9973 (deg) | 0.006051 | 0.006051 | 1 | 0.01 | pass | pass |
-| slew_fmr_rcs | wheel_momentum_peak (N m s) | 0.0001057 | 0.0001057 | 1 | — | — | — |
+| slew_fmr | settle_time_after_slew (s) | 10.1 | 10.2 | 1.01 | 20 | pass | pass |
+| slew_fmr | ape_los_on_target_p9973 (deg) | 0.006051 | 0.005894 | 0.974 | 0.01 | pass | pass |
+| slew_fmr | wheel_momentum_peak (N m s) | 0.0001057 | 0.0001062 | 1.005 | — | — | — |
+| slew_fmr_rcs | settle_time_after_slew (s) | 10.1 | 10.2 | 1.01 | 20 | pass | pass |
+| slew_fmr_rcs | ape_los_on_target_p9973 (deg) | 0.006051 | 0.005894 | 0.974 | 0.01 | pass | pass |
+| slew_fmr_rcs | wheel_momentum_peak (N m s) | 0.0001057 | 0.0001062 | 1.005 | — | — | — |
 | slew_img | settle_time_after_slew (s) | 8.9 | 8.9 | 1 | 20 | pass | pass |
-| slew_img | ape_los_on_target_p9973 (deg) | 0.006261 | 0.006261 | 1 | 0.01 | pass | pass |
-| slew_img | wheel_momentum_peak (N m s) | 0.002759 | 0.002759 | 1 | — | — | — |
+| slew_img | ape_los_on_target_p9973 (deg) | 0.006261 | 0.006151 | 0.9824 | 0.01 | pass | pass |
+| slew_img | wheel_momentum_peak (N m s) | 0.002759 | 0.00276 | 1 | — | — | — |
 | slew_img_lqr | settle_time_after_slew (s) | 0 | 0 | — | 20 | pass | pass |
-| slew_img_lqr | ape_los_on_target_p9973 (deg) | 0.00469 | 0.00469 | 1 | 0.01 | pass | pass |
-| slew_img_lqr | wheel_momentum_peak (N m s) | 0.002759 | 0.002759 | 1 | — | — | — |
+| slew_img_lqr | ape_los_on_target_p9973 (deg) | 0.00469 | 0.004619 | 0.9848 | 0.01 | pass | pass |
+| slew_img_lqr | wheel_momentum_peak (N m s) | 0.002759 | 0.00276 | 1 | — | — | — |
 | slew_img_smc | settle_time_after_slew (s) | 8.9 | 8.9 | 1 | 20 | pass | pass |
-| slew_img_smc | ape_los_on_target_p9973 (deg) | 0.01097 | 0.01097 | 1 | 0.01 | FAIL | FAIL |
-| slew_img_smc | wheel_momentum_peak (N m s) | 0.002759 | 0.002759 | 1 | — | — | — |
+| slew_img_smc | ape_los_on_target_p9973 (deg) | 0.01097 | 0.01105 | 1.007 | 0.01 | FAIL | FAIL |
+| slew_img_smc | wheel_momentum_peak (N m s) | 0.002759 | 0.00276 | 1 | — | — | — |
 | slew_rw_rcs | settle_time_after_slew (s) | 8.9 | 8.9 | 1 | 20 | pass | pass |
-| slew_rw_rcs | ape_los_on_target_p9973 (deg) | 0.006262 | 0.006262 | 1 | 0.01 | pass | pass |
+| slew_rw_rcs | ape_los_on_target_p9973 (deg) | 0.006262 | 0.006168 | 0.985 | 0.01 | pass | pass |
 | slew_rw_rcs | wheel_momentum_peak (N m s) | 0.002795 | 0.002795 | 1 | — | — | — |
 | slew_vscmg | settle_time_after_slew (s) | 9 | 9 | 1 | 20 | pass | pass |
-| slew_vscmg | ape_los_on_target_p9973 (deg) | 0.007254 | 0.007254 | 1 | 0.01 | pass | pass |
-| slew_vscmg | wheel_momentum_peak (N m s) | 0.004124 | 0.004124 | 1 | — | — | — |
+| slew_vscmg | ape_los_on_target_p9973 (deg) | 0.007254 | 0.007204 | 0.9932 | 0.01 | pass | pass |
+| slew_vscmg | wheel_momentum_peak (N m s) | 0.004124 | 0.004123 | 0.9997 | — | — | — |
 | sun_acq_rotor_img | sun_acquisition_time (min) | 2.208 | 2.208 | 1 | 95 | pass | pass |
-| sun_acq_rotor_img | power_margin_orbit (W) | 0.9352 | 0.9352 | 1 | — | — | — |
-| sun_acq_rotor_img | battery_dod_orbit (%) | 10.54 | 10.54 | 1 | — | — | — |
-| sun_fine_img | sun_angle_p95 (deg) | 0.005963 | 0.005969 | 1.001 | 5 | pass | pass |
-| sun_fine_img | power_margin_orbit (W) | -1.202 | -1.202 | 1 | 0 | FAIL | FAIL |
+| sun_acq_rotor_img | power_margin_orbit (W) | 0.9352 | 0.9512 | 1.017 | — | — | — |
+| sun_acq_rotor_img | battery_dod_orbit (%) | 10.54 | 10.5 | 0.9956 | — | — | — |
+| sun_fine_img | sun_angle_p95 (deg) | 0.005963 | 0.006015 | 1.009 | 5 | pass | pass |
+| sun_fine_img | power_margin_orbit (W) | -1.202 | -1.187 | 0.9869 | 0 | FAIL | FAIL |
 | sun_fine_img | power_mean (W) | 5.026 | 5.026 | 1 | 2 | FAIL | FAIL |
-| sun_mtq_ais | sun_angle_last_orbit_p95 (deg) | 87.27 | 87.27 | 1 | 20 | FAIL | FAIL |
-| sun_mtq_ais | power_margin_last_orbit (W) | 4.826 | 4.826 | 1 | 0 | pass | pass |
+| sun_mtq_ais | sun_angle_last_orbit_p95 (deg) | 87.27 | 88.38 | 1.013 | 20 | FAIL | FAIL |
+| sun_mtq_ais | power_margin_last_orbit (W) | 4.826 | 4.794 | 0.9934 | 0 | pass | pass |
 | sun_mtq_ais | power_mean (W) | 1.511 | 1.511 | 1 | 0.5 | FAIL | FAIL |
-| sun_spin_ais | sun_spin_entry (min) | 63.44 | 63.22 | 0.9966 | 95 | pass | pass |
-| sun_spin_ais | sun_angle_last_orbit (deg) | 110.9 | 142.3 | 1.284 | 20 | FAIL | FAIL |
-| sun_spin_ais | spin_rate_error_last_orbit (deg/s) | 1.394 | 1.954 | 1.402 | 0.5 | FAIL | FAIL |
-| sun_spin_ais | sun_spin_share_last_orbit (%) | 0.7318 | 0 | 0 | 90 | FAIL | FAIL |
-| sun_spin_ais | power_mean (W) | 1.972 | 1.964 | 0.9962 | 0.5 | FAIL | FAIL |
-| target_img | ape_los_p9973 (deg) | 0.01173 | 0.01163 | 0.9915 | 0.01 | FAIL | FAIL |
-| target_img | ake_los_p9973 (deg) | 0.01151 | 0.01144 | 0.9936 | 0.005 | FAIL | FAIL |
-| target_img | power_mean (W) | 5.064 | 5.064 | 1 | 2 | FAIL | FAIL |
+| sun_spin_ais | sun_spin_entry (min) | 63.44 | 70.52 | 1.112 | 95 | pass | pass |
+| sun_spin_ais | sun_angle_last_orbit (deg) | 110.9 | 40.46 | 0.365 | 20 | FAIL | FAIL |
+| sun_spin_ais | spin_rate_error_last_orbit (deg/s) | 1.394 | 0.8976 | 0.6441 | 0.5 | FAIL | FAIL |
+| sun_spin_ais | sun_spin_share_last_orbit (%) | 0.7318 | 19.41 | 26.52 | 90 | FAIL | FAIL |
+| sun_spin_ais | power_mean (W) | 1.972 | 1.932 | 0.9797 | 0.5 | FAIL | FAIL |
+| target_img | ape_los_p9973 (deg) | 0.01173 | 0.01721 | 1.468 | 0.01 | FAIL | FAIL |
+| target_img | ake_los_p9973 (deg) | 0.01151 | 0.01701 | 1.478 | 0.005 | FAIL | FAIL |
+| target_img | power_mean (W) | 5.064 | 5.065 | 1 | 2 | FAIL | FAIL |
 
 ## Truth environment: engine vs MATLAB twin, every recorded sample
 
 | scenario | samples | max |r| difference [m] | max density ratio - 1 | max Sun-direction difference | max |B| ratio - 1 | max B angle [deg] | max Sun angle [deg] | max nadir angle [deg] |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| agile_slew_cmg | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| agile_slew_fmr_rcs | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| agile_slew_img | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| agile_slew_rw_rcs | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| agile_slew_vscmg | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| detumble_ais | 17221 | 0 | 0 | 0 | 5.84e-09 | 0.00267 | 0 | 0 |
-| detumble_ais_bangbang | 17221 | 0 | 0 | 0 | 6.79e-09 | 0.352 | 0 | 0 |
-| detumble_ais_mag | 17221 | 0 | 0 | 0 | 9.98e-10 | 1.21e-07 | 0 | 0 |
-| detumble_img | 17221 | 0 | 0 | 0 | 4.43e-09 | 2.35e-07 | 0 | 0 |
-| detumble_rcs | 1801 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_coils_brownout | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_coils_nack | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_coils_stuck | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gnss_brownout | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gnss_crc | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gnss_nack | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gnss_stuck | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gyro_brownout | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gyro_delay | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gyro_nack | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_gyro_stuck | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_mag_brownout | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_mag_nack | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_mag_stuck | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_mex_brownout | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_mex_can_error | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_mex_nack | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_mex_stuck | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_st_brownout | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_st_crc | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_st_nack | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_st_stuck | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_sun_brownout | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_sun_nack | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_bus_sun_stuck | 1501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_clock_jitter_1us | 20001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| fault_clock_jitter_5ms | 20001 | 0 | 0 | 0 | 4.45e-11 | 1.3e-08 | 0 | 0 |
-| fault_clock_step_back | 17221 | 0 | 0 | 0 | 3.82e-09 | 2.29e-07 | 0 | 0 |
-| fault_clock_step_fwd | 17221 | 0 | 0 | 0 | 3.91e-09 | 2.28e-07 | 0 | 0 |
-| fault_coil_ais | 17221 | 0 | 0 | 0 | 5.74e-09 | 3.05e-05 | 0 | 0 |
-| fault_fsw_reset_day30 | 17221 | 0 | 0 | 0 | 4.66e-09 | 3.77e-07 | 0 | 0 |
-| fault_gimbal_cmg | 57401 | 0 | 0 | 0 | 2.81e-09 | 7.33e-08 | 0 | 0 |
-| fault_gps_img | 57401 | 0 | 0 | 0 | 5.09e-09 | 5.61e-05 | 0 | 0 |
-| fault_gyro_ais | 17221 | 0 | 0 | 0 | 4.22e-09 | 2.47e-07 | 0 | 0 |
-| fault_gyro_silent | 57401 | 0 | 0 | 0 | 1.47e-09 | 1.42e-07 | 0 | 0 |
-| fault_st_blind | 3301 | 0 | 0 | 0 | 8.88e-15 | 2.31e-10 | 0 | 0 |
-| fault_st_img | 57401 | 0 | 0 | 0 | 4.88e-09 | 5.29e-05 | 0 | 0 |
-| fault_valve_rcs | 57401 | 0 | 0 | 0 | 4.76e-09 | 2.97e-05 | 0 | 0 |
-| fault_wheel_img | 57401 | 0 | 0 | 0 | 4.94e-09 | 0.000528 | 0 | 0 |
-| fine_hold_cmg | 114801 | 0 | 0 | 0 | 5.26e-09 | 0.000188 | 0 | 0 |
-| fine_hold_fmr | 114801 | 0 | 0 | 0 | 5.37e-09 | 0.000123 | 0 | 0 |
-| fine_hold_fmr_rcs | 114801 | 0 | 0 | 0 | 5.37e-09 | 0.000123 | 0 | 0 |
-| fine_hold_img | 114801 | 0 | 0 | 0 | 5.69e-09 | 5.63e-05 | 0 | 0 |
-| fine_hold_img_lqr | 114801 | 0 | 0 | 0 | 5.59e-09 | 5.4e-05 | 0 | 0 |
-| fine_hold_img_smc | 114801 | 0 | 0 | 0 | 5.26e-09 | 0.000174 | 0 | 0 |
-| fine_hold_rw_rcs | 114801 | 0 | 0 | 0 | 5.81e-09 | 0.000246 | 0 | 0 |
-| fine_hold_vscmg | 114801 | 0 | 0 | 0 | 5.81e-09 | 0.000129 | 0 | 0 |
-| mission_ais | 28701 | 0 | 0 | 0 | 5.87e-09 | 0.00341 | 0 | 0 |
-| mission_cmg | 17221 | 0 | 0 | 0 | 5.12e-09 | 0.000298 | 0 | 0 |
-| mission_fmr | 17221 | 0 | 0 | 0 | 4.86e-09 | 0.000134 | 0 | 0 |
-| mission_fmr_rcs | 17221 | 0 | 0 | 0 | 4.86e-09 | 0.000134 | 0 | 0 |
-| mission_img | 17221 | 0 | 0 | 0 | 5.26e-09 | 5.63e-05 | 0 | 0 |
-| mission_rw_rcs | 17221 | 0 | 0 | 0 | 5.52e-09 | 0.000264 | 0 | 0 |
-| mission_vscmg | 17221 | 0 | 0 | 0 | 5.32e-09 | 0.000123 | 0 | 0 |
-| nadir_hold_ais | 17221 | 0 | 0 | 0 | 5.89e-09 | 4.5e-07 | 0 | 0 |
-| nadir_hold_ais_css | 17221 | 0 | 0 | 0 | 5.2e-09 | 2.31e-07 | 0 | 0 |
-| safe_mode_ais | 17221 | 0 | 0 | 0 | 4.8e-09 | 2.33e-07 | 0 | 0 |
-| slew_cmg | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| slew_fmr | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| slew_fmr_rcs | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| slew_img | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| slew_img_lqr | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| slew_img_smc | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| slew_rw_rcs | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| slew_vscmg | 6001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| sun_acq_rotor_img | 5741 | 0 | 0 | 0 | 3.74e-09 | 2.02e-07 | 0 | 0 |
-| sun_fine_img | 5741 | 0 | 0 | 0 | 5.16e-09 | 4.8e-05 | 0 | 0 |
-| sun_mtq_ais | 17221 | 0 | 0 | 0 | 6.51e-09 | 0.000387 | 0 | 0 |
-| sun_spin_ais | 17221 | 0 | 0 | 0 | 5.94e-09 | 178 | 0 | 0 |
-| target_img | 57401 | 0 | 0 | 0 | 4.9e-09 | 0.000184 | 0 | 0 |
+| detumble_ais | 17221 | 0 | 0 | 0 | 5.33e-09 | 4.23e-07 | 0 | 0 |
 
 Channels are filed with 9 significant digits, so differences below ~1e-8 relative are the
 file's rounding, not the models.
@@ -459,83 +380,85 @@ reflectivity; the engine Monte Carlo disperses the units and the initial state o
 
 | scenario | MATLAB/Octave [s] | engine [s] | speed-up |
 |---|---:|---:|---:|
-| agile_slew_cmg | 287 | 0.15 | 1912x |
-| agile_slew_fmr_rcs | 303 | 0.17 | 1783x |
-| agile_slew_img | 294 | 0.16 | 1826x |
-| agile_slew_rw_rcs | 300 | 0.16 | 1913x |
-| agile_slew_vscmg | 291 | 0.15 | 2005x |
-| detumble_ais | 1676 | 0.40 | 4195x |
-| detumble_ais_bangbang | 1669 | 0.39 | 4239x |
-| detumble_ais_mag | 1667 | 0.42 | 4010x |
-| detumble_img | 5182 | 2.09 | 2483x |
-| detumble_rcs | 685 | 0.25 | 2790x |
-| fault_bus_coils_brownout | 74 | 0.07 | 1131x |
-| fault_bus_coils_nack | 76 | 0.07 | 1138x |
-| fault_bus_coils_stuck | 74 | 0.07 | 1132x |
-| fault_bus_gnss_brownout | 75 | 0.06 | 1153x |
-| fault_bus_gnss_crc | 75 | 0.07 | 1104x |
-| fault_bus_gnss_nack | 75 | 0.07 | 1107x |
-| fault_bus_gnss_stuck | 77 | 0.06 | 1203x |
-| fault_bus_gyro_brownout | 68 | 0.07 | 936x |
-| fault_bus_gyro_delay | 84 | 0.08 | 1013x |
-| fault_bus_gyro_nack | 78 | 0.06 | 1292x |
-| fault_bus_gyro_stuck | 74 | 0.06 | 1197x |
-| fault_bus_mag_brownout | 77 | 0.06 | 1271x |
-| fault_bus_mag_nack | 75 | 0.06 | 1242x |
-| fault_bus_mag_stuck | 89 | 0.07 | 1311x |
-| fault_bus_mex_brownout | 89 | 0.06 | 1418x |
-| fault_bus_mex_can_error | 84 | 0.06 | 1323x |
-| fault_bus_mex_nack | 83 | 0.07 | 1226x |
-| fault_bus_mex_stuck | 81 | 0.06 | 1256x |
-| fault_bus_st_brownout | 70 | 0.06 | 1106x |
-| fault_bus_st_crc | 69 | 0.06 | 1089x |
-| fault_bus_st_nack | 68 | 0.06 | 1096x |
-| fault_bus_st_stuck | 70 | 0.06 | 1147x |
-| fault_bus_sun_brownout | 76 | 0.07 | 1137x |
-| fault_bus_sun_nack | 76 | 0.06 | 1189x |
-| fault_bus_sun_stuck | 73 | 0.07 | 1099x |
-| fault_clock_jitter_1us | 1107 | 0.40 | 2763x |
-| fault_clock_jitter_5ms | 1079 | 0.38 | 2837x |
-| fault_clock_step_back | 1811 | 0.48 | 3780x |
-| fault_clock_step_fwd | 1811 | 0.47 | 3821x |
-| fault_coil_ais | 1657 | 0.41 | 4048x |
-| fault_fsw_reset_day30 | 1768 | 0.46 | 3830x |
-| fault_gimbal_cmg | 2544 | 1.02 | 2495x |
-| fault_gps_img | 2604 | 1.02 | 2548x |
-| fault_gyro_ais | 1770 | 0.48 | 3691x |
-| fault_gyro_silent | 1844 | 0.77 | 2407x |
-| fault_st_blind | 1411 | 0.49 | 2880x |
-| fault_st_img | 2409 | 0.93 | 2582x |
-| fault_valve_rcs | 2655 | 1.03 | 2575x |
-| fault_wheel_img | 2520 | 1.04 | 2428x |
-| fine_hold_cmg | 4898 | 1.93 | 2539x |
-| fine_hold_fmr | 5026 | 2.02 | 2491x |
-| fine_hold_fmr_rcs | 5066 | 2.08 | 2440x |
-| fine_hold_img | 4855 | 2.05 | 2366x |
-| fine_hold_img_lqr | 4813 | 2.00 | 2404x |
-| fine_hold_img_smc | 4860 | 2.12 | 2298x |
-| fine_hold_rw_rcs | 5131 | 2.14 | 2392x |
-| fine_hold_vscmg | 4987 | 2.13 | 2344x |
-| mission_ais | 2835 | 0.75 | 3759x |
-| mission_cmg | 6768 | 2.72 | 2492x |
-| mission_fmr | 6955 | 2.79 | 2494x |
-| mission_fmr_rcs | 7153 | 2.76 | 2595x |
-| mission_img | 7348 | 2.71 | 2713x |
-| mission_rw_rcs | 7521 | 2.83 | 2657x |
-| mission_vscmg | 7312 | 2.66 | 2745x |
-| nadir_hold_ais | 1735 | 0.48 | 3600x |
-| nadir_hold_ais_css | 1776 | 0.51 | 3467x |
-| safe_mode_ais | 1718 | 0.45 | 3782x |
-| slew_cmg | 289 | 0.15 | 1878x |
-| slew_fmr | 310 | 0.14 | 2205x |
-| slew_fmr_rcs | 316 | 0.14 | 2215x |
-| slew_img | 312 | 0.14 | 2228x |
-| slew_img_lqr | 312 | 0.14 | 2205x |
-| slew_img_smc | 313 | 0.14 | 2236x |
-| slew_rw_rcs | 319 | 0.15 | 2122x |
-| slew_vscmg | 335 | 0.14 | 2337x |
-| sun_acq_rotor_img | 2276 | 0.96 | 2370x |
-| sun_fine_img | 2438 | 0.94 | 2602x |
-| sun_mtq_ais | 1692 | 0.53 | 3180x |
-| sun_spin_ais | 1520 | 0.40 | 3839x |
-| target_img | 2566 | 1.00 | 2555x |
+| agile_slew_cmg | 287 | 0.31 | 935x |
+| agile_slew_fmr_rcs | 303 | 0.34 | 885x |
+| agile_slew_img | 294 | 0.33 | 887x |
+| agile_slew_rw_rcs | 300 | 0.33 | 922x |
+| agile_slew_vscmg | 291 | 0.28 | 1057x |
+| detumble_ais | 5097 | 3.73 | 1368x |
+| detumble_ais_bangbang | 1669 | 3.67 | 455x |
+| detumble_ais_mag | 1667 | 4.02 | 414x |
+| detumble_img | 5182 | 5.15 | 1007x |
+| detumble_rcs | 685 | 0.73 | 933x |
+| fault_bus_coils_brownout | 74 | 0.10 | 746x |
+| fault_bus_coils_nack | 76 | 0.14 | 555x |
+| fault_bus_coils_stuck | 74 | 0.12 | 608x |
+| fault_bus_gnss_brownout | 75 | 0.12 | 646x |
+| fault_bus_gnss_crc | 75 | 0.13 | 586x |
+| fault_bus_gnss_nack | 75 | 0.11 | 714x |
+| fault_bus_gnss_stuck | 77 | 0.11 | 693x |
+| fault_bus_gyro_brownout | 68 | 0.13 | 535x |
+| fault_bus_gyro_delay | 84 | 0.13 | 640x |
+| fault_bus_gyro_nack | 78 | 0.12 | 657x |
+| fault_bus_gyro_stuck | 74 | 0.13 | 570x |
+| fault_bus_mag_brownout | 77 | 0.10 | 751x |
+| fault_bus_mag_nack | 75 | 0.11 | 702x |
+| fault_bus_mag_stuck | 89 | 0.12 | 759x |
+| fault_bus_mex_brownout | 89 | 0.10 | 860x |
+| fault_bus_mex_can_error | 84 | 0.11 | 780x |
+| fault_bus_mex_nack | 83 | 0.11 | 732x |
+| fault_bus_mex_stuck | 81 | 0.12 | 680x |
+| fault_bus_st_brownout | 70 | 0.11 | 661x |
+| fault_bus_st_crc | 69 | 0.11 | 652x |
+| fault_bus_st_nack | 68 | 0.11 | 632x |
+| fault_bus_st_stuck | 70 | 0.10 | 690x |
+| fault_bus_sun_brownout | 76 | 0.10 | 730x |
+| fault_bus_sun_nack | 76 | 0.11 | 702x |
+| fault_bus_sun_stuck | 73 | 0.10 | 726x |
+| fault_clock_jitter_1us | 1107 | 0.79 | 1394x |
+| fault_clock_jitter_5ms | 1079 | 0.76 | 1422x |
+| fault_clock_step_back | 1811 | 3.63 | 499x |
+| fault_clock_step_fwd | 1811 | 3.84 | 471x |
+| fault_coil_ais | 1657 | 3.63 | 456x |
+| fault_fsw_reset_day30 | 1768 | 3.71 | 477x |
+| fault_gimbal_cmg | 2544 | 2.17 | 1170x |
+| fault_gps_img | 2604 | 2.18 | 1196x |
+| fault_gyro_ais | 1770 | 3.75 | 472x |
+| fault_gyro_silent | 1844 | 1.96 | 942x |
+| fault_st_blind | 1411 | 1.18 | 1200x |
+| fault_st_img | 2409 | 2.08 | 1158x |
+| fault_valve_rcs | 2655 | 2.47 | 1076x |
+| fault_wheel_img | 2520 | 2.29 | 1100x |
+| fine_hold_cmg | 4898 | 4.07 | 1204x |
+| fine_hold_fmr | 5026 | 4.70 | 1069x |
+| fine_hold_fmr_rcs | 5066 | 4.63 | 1094x |
+| fine_hold_img | 4855 | 4.66 | 1042x |
+| fine_hold_img_lqr | 4813 | 3.97 | 1212x |
+| fine_hold_img_smc | 4860 | 4.65 | 1046x |
+| fine_hold_rw_rcs | 5131 | 4.82 | 1064x |
+| fine_hold_vscmg | 4987 | 4.27 | 1168x |
+| mission_ais | 2835 | 6.07 | 467x |
+| mission_cmg | 6768 | 6.00 | 1128x |
+| mission_fmr | 6955 | 6.48 | 1072x |
+| mission_fmr_rcs | 7153 | 6.26 | 1142x |
+| mission_img | 7348 | 5.65 | 1300x |
+| mission_rw_rcs | 7521 | 6.03 | 1247x |
+| mission_vscmg | 7312 | 6.48 | 1128x |
+| nadir_hold_ais | 1735 | 4.15 | 418x |
+| nadir_hold_ais_css | 1776 | 4.06 | 437x |
+| safe_mode_ais | 1718 | 3.58 | 480x |
+| slew_cmg | 289 | 0.25 | 1148x |
+| slew_fmr | 310 | 0.28 | 1098x |
+| slew_fmr_rcs | 316 | 0.26 | 1218x |
+| slew_img | 312 | 0.30 | 1029x |
+| slew_img_lqr | 312 | 0.31 | 1013x |
+| slew_img_smc | 313 | 0.27 | 1167x |
+| slew_rw_rcs | 319 | 0.26 | 1205x |
+| slew_vscmg | 335 | 0.29 | 1163x |
+| sun_acq_rotor_img | 2276 | 2.01 | 1130x |
+| sun_fine_img | 2438 | 2.12 | 1149x |
+| sun_mtq_ais | 1692 | 3.75 | 452x |
+| sun_spin_ais | 1520 | 3.89 | 391x |
+| target_img | 2566 | 2.25 | 1140x |
+
+Not compared (a run is missing on one side): env_activity_high_ais (no twin run), env_activity_high_img (no twin run), env_activity_low_ais (no twin run), env_activity_low_img (no twin run), env_activity_moderate_ais (no twin run), env_activity_moderate_img (no twin run), env_beta_max_ais (no twin run), env_beta_max_img (no twin run), env_beta_min_ais (no twin run), env_beta_min_img (no twin run), env_season_ais_dec (no twin run), env_season_ais_jun (no twin run), env_season_ais_mar (no twin run), env_season_ais_sep (no twin run), env_season_img_dec (no twin run), env_season_img_jun (no twin run), env_season_img_mar (no twin run), env_season_img_sep (no twin run).

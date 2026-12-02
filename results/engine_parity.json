@@ -11,21 +11,21 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 287.3506729602814,
-  "wall_engine_s": 0.150270753
+  "wall_engine_s": 0.307423844
  },
  {
   "scenario": "agile_slew_cmg",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.004501986730391352,
-  "engine": 0.004501986730391352,
-  "ratio": 1.0,
+  "engine": 0.0044408632229746775,
+  "ratio": 0.9864229925414816,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 287.3506729602814,
-  "wall_engine_s": 0.150270753
+  "wall_engine_s": 0.307423844
  },
  {
   "scenario": "agile_slew_cmg",
@@ -39,49 +39,49 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 287.3506729602814,
-  "wall_engine_s": 0.150270753
+  "wall_engine_s": 0.307423844
  },
  {
   "scenario": "agile_slew_fmr_rcs",
   "metric": "settle_time_after_slew",
   "unit": "s",
   "matlab": 26.400000000000006,
-  "engine": 26.400000000000006,
-  "ratio": 1.0,
+  "engine": 26.600000000000023,
+  "ratio": 1.0075757575757582,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 303.43990993499756,
-  "wall_engine_s": 0.17022184
+  "wall_engine_s": 0.342719721
  },
  {
   "scenario": "agile_slew_fmr_rcs",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.006668274438431209,
-  "engine": 0.006668274438431209,
-  "ratio": 1.0,
+  "engine": 0.006554833258175502,
+  "ratio": 0.9829879256915534,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 303.43990993499756,
-  "wall_engine_s": 0.17022184
+  "wall_engine_s": 0.342719721
  },
  {
   "scenario": "agile_slew_fmr_rcs",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0010165331274092251,
-  "engine": 0.0010165331274092251,
-  "ratio": 1.0,
+  "engine": 0.0010166942496492883,
+  "ratio": 1.0001585017110792,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 303.43990993499756,
-  "wall_engine_s": 0.17022184
+  "wall_engine_s": 0.342719721
  },
  {
   "scenario": "agile_slew_img",
@@ -95,35 +95,35 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 294.33997082710266,
-  "wall_engine_s": 0.16116074
+  "wall_engine_s": 0.33191768
  },
  {
   "scenario": "agile_slew_img",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.006680638634424929,
-  "engine": 0.006680638634424929,
-  "ratio": 1.0,
+  "engine": 0.006626172089755286,
+  "ratio": 0.9918471050972612,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 294.33997082710266,
-  "wall_engine_s": 0.16116074
+  "wall_engine_s": 0.33191768
  },
  {
   "scenario": "agile_slew_img",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.007235810384612466,
-  "engine": 0.007235810384612466,
-  "ratio": 1.0,
+  "engine": 0.007235837892805643,
+  "ratio": 1.000003801674134,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 294.33997082710266,
-  "wall_engine_s": 0.16116074
+  "wall_engine_s": 0.33191768
  },
  {
   "scenario": "agile_slew_rw_rcs",
@@ -137,35 +137,35 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 300.2691879272461,
-  "wall_engine_s": 0.156948081
+  "wall_engine_s": 0.325593576
  },
  {
   "scenario": "agile_slew_rw_rcs",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.006558789456718461,
-  "engine": 0.006558789456718461,
-  "ratio": 1.0,
+  "engine": 0.00645231625782971,
+  "ratio": 0.9837663337737292,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 300.2691879272461,
-  "wall_engine_s": 0.156948081
+  "wall_engine_s": 0.325593576
  },
  {
   "scenario": "agile_slew_rw_rcs",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0035648871947207192,
-  "engine": 0.0035648871947207192,
-  "ratio": 1.0,
+  "engine": 0.003564863874082818,
+  "ratio": 0.9999934582395943,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 300.2691879272461,
-  "wall_engine_s": 0.156948081
+  "wall_engine_s": 0.325593576
  },
  {
   "scenario": "agile_slew_vscmg",
@@ -179,105 +179,105 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 291.41832184791565,
-  "wall_engine_s": 0.145354501
+  "wall_engine_s": 0.275648536
  },
  {
   "scenario": "agile_slew_vscmg",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.00957475761171806,
-  "engine": 0.00957475761171806,
-  "ratio": 1.0,
+  "engine": 0.009718885841163996,
+  "ratio": 1.0150529376607451,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 291.41832184791565,
-  "wall_engine_s": 0.145354501
+  "wall_engine_s": 0.275648536
  },
  {
   "scenario": "agile_slew_vscmg",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.008099454426044492,
-  "engine": 0.008099454426044492,
-  "ratio": 1.0,
+  "engine": 0.008099247120295756,
+  "ratio": 0.9999744049737388,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 291.41832184791565,
-  "wall_engine_s": 0.145354501
+  "wall_engine_s": 0.275648536
  },
  {
   "scenario": "detumble_ais",
   "metric": "detumble_time",
   "unit": "min",
-  "matlab": 37.74,
-  "engine": 37.74,
+  "matlab": 38.156666666666666,
+  "engine": 38.156666666666666,
   "ratio": 1.0,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
-  "wall_matlab_s": 1676.3357338905334,
-  "wall_engine_s": 0.399599046
+  "wall_matlab_s": 5096.885603904724,
+  "wall_engine_s": 3.725033927
  },
  {
   "scenario": "detumble_ais",
   "metric": "power_mean",
   "unit": "W",
-  "matlab": 1.5219232880766556,
-  "engine": 1.5219232923298602,
-  "ratio": 1.000000002794625,
+  "matlab": 1.522357058501941,
+  "engine": 1.522357058501941,
+  "ratio": 1.0,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
-  "wall_matlab_s": 1676.3357338905334,
-  "wall_engine_s": 0.399599046
+  "wall_matlab_s": 5096.885603904724,
+  "wall_engine_s": 3.725033927
  },
  {
   "scenario": "detumble_ais",
   "metric": "power_peak",
   "unit": "W",
-  "matlab": 2.0476232337412643,
-  "engine": 2.0476232337412643,
+  "matlab": 2.054215964232307,
+  "engine": 2.054215964232307,
   "ratio": 1.0,
   "req": 1.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
-  "wall_matlab_s": 1676.3357338905334,
-  "wall_engine_s": 0.399599046
+  "wall_matlab_s": 5096.885603904724,
+  "wall_engine_s": 3.725033927
  },
  {
   "scenario": "detumble_ais_bangbang",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 55.74,
-  "engine": 55.74,
-  "ratio": 1.0,
+  "engine": 36.92333333333333,
+  "ratio": 0.6624207630666188,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1669.4194951057434,
-  "wall_engine_s": 0.39386918
+  "wall_engine_s": 3.665792214
  },
  {
   "scenario": "detumble_ais_bangbang",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.95553839341364,
-  "engine": 1.9555881469664376,
-  "ratio": 1.0000254423809654,
+  "engine": 1.9623340939782845,
+  "ratio": 1.0034751046502246,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1669.4194951057434,
-  "wall_engine_s": 0.39386918
+  "wall_engine_s": 3.665792214
  },
  {
   "scenario": "detumble_ais_bangbang",
@@ -291,63 +291,63 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1669.4194951057434,
-  "wall_engine_s": 0.39386918
+  "wall_engine_s": 3.665792214
  },
  {
   "scenario": "detumble_ais_mag",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 41.09,
-  "engine": 41.09,
-  "ratio": 1.0,
+  "engine": 41.84,
+  "ratio": 1.0182526162083232,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1666.5868439674377,
-  "wall_engine_s": 0.415627264
+  "wall_engine_s": 4.021771086
  },
  {
   "scenario": "detumble_ais_mag",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.577340114137595,
-  "engine": 1.577340114137595,
-  "ratio": 1.0,
+  "engine": 1.574870033041036,
+  "ratio": 0.9984340212523477,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1666.5868439674377,
-  "wall_engine_s": 0.415627264
+  "wall_engine_s": 4.021771086
  },
  {
   "scenario": "detumble_ais_mag",
   "metric": "power_peak",
   "unit": "W",
   "matlab": 2.1482654194769126,
-  "engine": 2.1482654194769126,
-  "ratio": 1.0,
+  "engine": 2.122806161687063,
+  "ratio": 0.9881489235180033,
   "req": 1.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1666.5868439674377,
-  "wall_engine_s": 0.415627264
+  "wall_engine_s": 4.021771086
  },
  {
   "scenario": "detumble_img",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 47.575,
-  "engine": 47.575,
-  "ratio": 1.0,
+  "engine": 47.50833333333333,
+  "ratio": 0.9985987038010159,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5181.597779989243,
-  "wall_engine_s": 2.086970837
+  "wall_engine_s": 5.145328639
  },
  {
   "scenario": "detumble_rcs",
@@ -361,7 +361,7 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 685.0906131267548,
-  "wall_engine_s": 0.245552089
+  "wall_engine_s": 0.73433125
  },
  {
   "scenario": "detumble_rcs",
@@ -375,7 +375,7 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 685.0906131267548,
-  "wall_engine_s": 0.245552089
+  "wall_engine_s": 0.73433125
  },
  {
   "scenario": "fault_bus_coils_brownout",
@@ -389,35 +389,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 73.84323811531067,
-  "wall_engine_s": 0.065306631
+  "wall_engine_s": 0.099023707
  },
  {
   "scenario": "fault_bus_coils_brownout",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 73.84323811531067,
-  "wall_engine_s": 0.065306631
+  "wall_engine_s": 0.099023707
  },
  {
   "scenario": "fault_bus_coils_brownout",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005778526232596504,
-  "engine": 0.005778526232596504,
-  "ratio": 1.0,
+  "engine": 0.005556157317458266,
+  "ratio": 0.9615180573406658,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 73.84323811531067,
-  "wall_engine_s": 0.065306631
+  "wall_engine_s": 0.099023707
  },
  {
   "scenario": "fault_bus_coils_nack",
@@ -431,35 +431,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 76.1925880908966,
-  "wall_engine_s": 0.066970201
+  "wall_engine_s": 0.137368145
  },
  {
   "scenario": "fault_bus_coils_nack",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 76.1925880908966,
-  "wall_engine_s": 0.066970201
+  "wall_engine_s": 0.137368145
  },
  {
   "scenario": "fault_bus_coils_nack",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005714272574838753,
-  "engine": 0.005714272574838753,
-  "ratio": 1.0,
+  "engine": 0.0055379035631720865,
+  "ratio": 0.9691353519880623,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 76.1925880908966,
-  "wall_engine_s": 0.066970201
+  "wall_engine_s": 0.137368145
  },
  {
   "scenario": "fault_bus_coils_stuck",
@@ -473,35 +473,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 74.03992199897766,
-  "wall_engine_s": 0.065411148
+  "wall_engine_s": 0.121842921
  },
  {
   "scenario": "fault_bus_coils_stuck",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 74.03992199897766,
-  "wall_engine_s": 0.065411148
+  "wall_engine_s": 0.121842921
  },
  {
   "scenario": "fault_bus_coils_stuck",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005714272574838753,
-  "engine": 0.005714272574838753,
-  "ratio": 1.0,
+  "engine": 0.0055379035631720865,
+  "ratio": 0.9691353519880623,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 74.03992199897766,
-  "wall_engine_s": 0.065411148
+  "wall_engine_s": 0.121842921
  },
  {
   "scenario": "fault_bus_gnss_brownout",
@@ -515,35 +515,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 74.61954307556152,
-  "wall_engine_s": 0.064699788
+  "wall_engine_s": 0.115461739
  },
  {
   "scenario": "fault_bus_gnss_brownout",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 74.61954307556152,
-  "wall_engine_s": 0.064699788
+  "wall_engine_s": 0.115461739
  },
  {
   "scenario": "fault_bus_gnss_brownout",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005599432462273965,
-  "engine": 0.005599432462273965,
-  "ratio": 1.0,
+  "engine": 0.005434865594972645,
+  "ratio": 0.9706100808590717,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 74.61954307556152,
-  "wall_engine_s": 0.064699788
+  "wall_engine_s": 0.115461739
  },
  {
   "scenario": "fault_bus_gnss_crc",
@@ -557,35 +557,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 74.54762005805969,
-  "wall_engine_s": 0.067552342
+  "wall_engine_s": 0.127245869
  },
  {
   "scenario": "fault_bus_gnss_crc",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 74.54762005805969,
-  "wall_engine_s": 0.067552342
+  "wall_engine_s": 0.127245869
  },
  {
   "scenario": "fault_bus_gnss_crc",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005599432462273965,
-  "engine": 0.005599432462273965,
-  "ratio": 1.0,
+  "engine": 0.005434865594972645,
+  "ratio": 0.9706100808590717,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 74.54762005805969,
-  "wall_engine_s": 0.067552342
+  "wall_engine_s": 0.127245869
  },
  {
   "scenario": "fault_bus_gnss_nack",
@@ -599,35 +599,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 75.07750701904297,
-  "wall_engine_s": 0.067849545
+  "wall_engine_s": 0.105134378
  },
  {
   "scenario": "fault_bus_gnss_nack",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 75.07750701904297,
-  "wall_engine_s": 0.067849545
+  "wall_engine_s": 0.105134378
  },
  {
   "scenario": "fault_bus_gnss_nack",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005599432462273965,
-  "engine": 0.005599432462273965,
-  "ratio": 1.0,
+  "engine": 0.005434865594972645,
+  "ratio": 0.9706100808590717,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 75.07750701904297,
-  "wall_engine_s": 0.067849545
+  "wall_engine_s": 0.105134378
  },
  {
   "scenario": "fault_bus_gnss_stuck",
@@ -641,35 +641,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 76.85287094116211,
-  "wall_engine_s": 0.063867147
+  "wall_engine_s": 0.110847427
  },
  {
   "scenario": "fault_bus_gnss_stuck",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 76.85287094116211,
-  "wall_engine_s": 0.063867147
+  "wall_engine_s": 0.110847427
  },
  {
   "scenario": "fault_bus_gnss_stuck",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 8.816875064911198,
-  "engine": 8.816875064911198,
-  "ratio": 1.0,
+  "engine": 8.806820559856302,
+  "ratio": 0.9988596294060114,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 76.85287094116211,
-  "wall_engine_s": 0.063867147
+  "wall_engine_s": 0.110847427
  },
  {
   "scenario": "fault_bus_gyro_brownout",
@@ -683,35 +683,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 67.50457811355591,
-  "wall_engine_s": 0.072152114
+  "wall_engine_s": 0.126084719
  },
  {
   "scenario": "fault_bus_gyro_brownout",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.0358584140421548,
-  "engine": 0.0358584140421548,
-  "ratio": 1.0,
+  "engine": 0.03170554141092839,
+  "ratio": 0.8841869407178932,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 67.50457811355591,
-  "wall_engine_s": 0.072152114
+  "wall_engine_s": 0.126084719
  },
  {
   "scenario": "fault_bus_gyro_brownout",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.027291902200707877,
-  "engine": 0.027291902200707877,
-  "ratio": 1.0,
+  "engine": 0.024702210332382558,
+  "ratio": 0.9051113458754022,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 67.50457811355591,
-  "wall_engine_s": 0.072152114
+  "wall_engine_s": 0.126084719
  },
  {
   "scenario": "fault_bus_gyro_delay",
@@ -725,35 +725,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 84.32537007331848,
-  "wall_engine_s": 0.083245139
+  "wall_engine_s": 0.131827811
  },
  {
   "scenario": "fault_bus_gyro_delay",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 84.32537007331848,
-  "wall_engine_s": 0.083245139
+  "wall_engine_s": 0.131827811
  },
  {
   "scenario": "fault_bus_gyro_delay",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005973372695367717,
-  "engine": 0.005973372695367717,
-  "ratio": 1.0,
+  "engine": 0.005802675211537488,
+  "ratio": 0.971423600613,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 84.32537007331848,
-  "wall_engine_s": 0.083245139
+  "wall_engine_s": 0.131827811
  },
  {
   "scenario": "fault_bus_gyro_nack",
@@ -767,35 +767,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 78.19084811210632,
-  "wall_engine_s": 0.060531864
+  "wall_engine_s": 0.118933542
  },
  {
   "scenario": "fault_bus_gyro_nack",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.0358584140421548,
-  "engine": 0.0358584140421548,
-  "ratio": 1.0,
+  "engine": 0.03170554141092839,
+  "ratio": 0.8841869407178932,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 78.19084811210632,
-  "wall_engine_s": 0.060531864
+  "wall_engine_s": 0.118933542
  },
  {
   "scenario": "fault_bus_gyro_nack",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.027291902200707877,
-  "engine": 0.027291902200707877,
-  "ratio": 1.0,
+  "engine": 0.024702210332382558,
+  "ratio": 0.9051113458754022,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 78.19084811210632,
-  "wall_engine_s": 0.060531864
+  "wall_engine_s": 0.118933542
  },
  {
   "scenario": "fault_bus_gyro_stuck",
@@ -809,35 +809,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 73.72636985778809,
-  "wall_engine_s": 0.061580939
+  "wall_engine_s": 0.129372557
  },
  {
   "scenario": "fault_bus_gyro_stuck",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.0358584140421548,
-  "engine": 0.0358584140421548,
-  "ratio": 1.0,
+  "engine": 0.03170554141092839,
+  "ratio": 0.8841869407178932,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 73.72636985778809,
-  "wall_engine_s": 0.061580939
+  "wall_engine_s": 0.129372557
  },
  {
   "scenario": "fault_bus_gyro_stuck",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.027291902200707877,
-  "engine": 0.027291902200707877,
-  "ratio": 1.0,
+  "engine": 0.024702210332382558,
+  "ratio": 0.9051113458754022,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 73.72636985778809,
-  "wall_engine_s": 0.061580939
+  "wall_engine_s": 0.129372557
  },
  {
   "scenario": "fault_bus_mag_brownout",
@@ -851,35 +851,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 77.15818309783936,
-  "wall_engine_s": 0.060697175
+  "wall_engine_s": 0.102723232
  },
  {
   "scenario": "fault_bus_mag_brownout",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 77.15818309783936,
-  "wall_engine_s": 0.060697175
+  "wall_engine_s": 0.102723232
  },
  {
   "scenario": "fault_bus_mag_brownout",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005764720504326141,
-  "engine": 0.005764720504326141,
-  "ratio": 1.0,
+  "engine": 0.005588205882342365,
+  "ratio": 0.9693801942607086,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 77.15818309783936,
-  "wall_engine_s": 0.060697175
+  "wall_engine_s": 0.102723232
  },
  {
   "scenario": "fault_bus_mag_nack",
@@ -893,35 +893,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 75.0431399345398,
-  "wall_engine_s": 0.06042017
+  "wall_engine_s": 0.106896694
  },
  {
   "scenario": "fault_bus_mag_nack",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 75.0431399345398,
-  "wall_engine_s": 0.06042017
+  "wall_engine_s": 0.106896694
  },
  {
   "scenario": "fault_bus_mag_nack",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005764720504326141,
-  "engine": 0.005764720504326141,
-  "ratio": 1.0,
+  "engine": 0.005588205882342365,
+  "ratio": 0.9693801942607086,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 75.0431399345398,
-  "wall_engine_s": 0.06042017
+  "wall_engine_s": 0.106896694
  },
  {
   "scenario": "fault_bus_mag_stuck",
@@ -935,35 +935,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 88.7299370765686,
-  "wall_engine_s": 0.067656024
+  "wall_engine_s": 0.116953426
  },
  {
   "scenario": "fault_bus_mag_stuck",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 88.7299370765686,
-  "wall_engine_s": 0.067656024
+  "wall_engine_s": 0.116953426
  },
  {
   "scenario": "fault_bus_mag_stuck",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005805859233198816,
-  "engine": 0.005805859233198816,
-  "ratio": 1.0,
+  "engine": 0.00560017332797702,
+  "ratio": 0.9645727019963467,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 88.7299370765686,
-  "wall_engine_s": 0.067656024
+  "wall_engine_s": 0.116953426
  },
  {
   "scenario": "fault_bus_mex_brownout",
@@ -977,35 +977,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 88.8796648979187,
-  "wall_engine_s": 0.062671455
+  "wall_engine_s": 0.103366325
  },
  {
   "scenario": "fault_bus_mex_brownout",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 88.8796648979187,
-  "wall_engine_s": 0.062671455
+  "wall_engine_s": 0.103366325
  },
  {
   "scenario": "fault_bus_mex_brownout",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 5.920718512883662,
-  "engine": 5.920718512883662,
-  "ratio": 1.0,
+  "engine": 6.028541898680741,
+  "ratio": 1.0182111994621013,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 88.8796648979187,
-  "wall_engine_s": 0.062671455
+  "wall_engine_s": 0.103366325
  },
  {
   "scenario": "fault_bus_mex_can_error",
@@ -1019,35 +1019,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 84.39851808547974,
-  "wall_engine_s": 0.063787546
+  "wall_engine_s": 0.108166309
  },
  {
   "scenario": "fault_bus_mex_can_error",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 84.39851808547974,
-  "wall_engine_s": 0.063787546
+  "wall_engine_s": 0.108166309
  },
  {
   "scenario": "fault_bus_mex_can_error",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 36.676562065235686,
-  "engine": 36.676562065235686,
-  "ratio": 1.0,
+  "engine": 32.23390108578471,
+  "ratio": 0.8788692088547196,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 84.39851808547974,
-  "wall_engine_s": 0.063787546
+  "wall_engine_s": 0.108166309
  },
  {
   "scenario": "fault_bus_mex_nack",
@@ -1061,35 +1061,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 82.75463199615479,
-  "wall_engine_s": 0.067484258
+  "wall_engine_s": 0.113113496
  },
  {
   "scenario": "fault_bus_mex_nack",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 82.75463199615479,
-  "wall_engine_s": 0.067484258
+  "wall_engine_s": 0.113113496
  },
  {
   "scenario": "fault_bus_mex_nack",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 36.676562065235686,
-  "engine": 36.676562065235686,
-  "ratio": 1.0,
+  "engine": 32.23390108578471,
+  "ratio": 0.8788692088547196,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 82.75463199615479,
-  "wall_engine_s": 0.067484258
+  "wall_engine_s": 0.113113496
  },
  {
   "scenario": "fault_bus_mex_stuck",
@@ -1103,35 +1103,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 81.15082693099976,
-  "wall_engine_s": 0.064608025
+  "wall_engine_s": 0.119264895
  },
  {
   "scenario": "fault_bus_mex_stuck",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 81.15082693099976,
-  "wall_engine_s": 0.064608025
+  "wall_engine_s": 0.119264895
  },
  {
   "scenario": "fault_bus_mex_stuck",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 36.676562065235686,
-  "engine": 36.676562065235686,
-  "ratio": 1.0,
+  "engine": 32.23390108578471,
+  "ratio": 0.8788692088547196,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 81.15082693099976,
-  "wall_engine_s": 0.064608025
+  "wall_engine_s": 0.119264895
  },
  {
   "scenario": "fault_bus_st_brownout",
@@ -1145,35 +1145,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 70.1174430847168,
-  "wall_engine_s": 0.063384036
+  "wall_engine_s": 0.106070045
  },
  {
   "scenario": "fault_bus_st_brownout",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.20073603859234596,
-  "engine": 0.20073603859234596,
-  "ratio": 1.0,
+  "engine": 0.19979094175399922,
+  "ratio": 0.9952918427354939,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 70.1174430847168,
-  "wall_engine_s": 0.063384036
+  "wall_engine_s": 0.106070045
  },
  {
   "scenario": "fault_bus_st_brownout",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.20156610992535132,
-  "engine": 0.20156610992535132,
-  "ratio": 1.0,
+  "engine": 0.20061957703751748,
+  "ratio": 0.9953041069841335,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 70.1174430847168,
-  "wall_engine_s": 0.063384036
+  "wall_engine_s": 0.106070045
  },
  {
   "scenario": "fault_bus_st_crc",
@@ -1187,35 +1187,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 69.44355988502502,
-  "wall_engine_s": 0.063762734
+  "wall_engine_s": 0.10651085
  },
  {
   "scenario": "fault_bus_st_crc",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.34184351972406124,
-  "engine": 0.34184351972406124,
-  "ratio": 1.0,
+  "engine": 0.340082375728794,
+  "ratio": 0.9948480989293322,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 69.44355988502502,
-  "wall_engine_s": 0.063762734
+  "wall_engine_s": 0.10651085
  },
  {
   "scenario": "fault_bus_st_crc",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.34074234205000886,
-  "engine": 0.34074234205000886,
-  "ratio": 1.0,
+  "engine": 0.3389738559896811,
+  "ratio": 0.9948099022572657,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 69.44355988502502,
-  "wall_engine_s": 0.063762734
+  "wall_engine_s": 0.10651085
  },
  {
   "scenario": "fault_bus_st_nack",
@@ -1229,35 +1229,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 67.87899112701416,
-  "wall_engine_s": 0.061949564
+  "wall_engine_s": 0.107480074
  },
  {
   "scenario": "fault_bus_st_nack",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.34184351972406124,
-  "engine": 0.34184351972406124,
-  "ratio": 1.0,
+  "engine": 0.340082375728794,
+  "ratio": 0.9948480989293322,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 67.87899112701416,
-  "wall_engine_s": 0.061949564
+  "wall_engine_s": 0.107480074
  },
  {
   "scenario": "fault_bus_st_nack",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.34074234205000886,
-  "engine": 0.34074234205000886,
-  "ratio": 1.0,
+  "engine": 0.3389738559896811,
+  "ratio": 0.9948099022572657,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 67.87899112701416,
-  "wall_engine_s": 0.061949564
+  "wall_engine_s": 0.107480074
  },
  {
   "scenario": "fault_bus_st_stuck",
@@ -1271,35 +1271,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 70.48552799224854,
-  "wall_engine_s": 0.061433785
+  "wall_engine_s": 0.102223933
  },
  {
   "scenario": "fault_bus_st_stuck",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 177.57041027795577,
-  "engine": 177.57041027795606,
-  "ratio": 1.0000000000000016,
+  "engine": 176.80993809266744,
+  "ratio": 0.9957173484923645,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 70.48552799224854,
-  "wall_engine_s": 0.061433785
+  "wall_engine_s": 0.102223933
  },
  {
   "scenario": "fault_bus_st_stuck",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 178.17704136361647,
-  "engine": 178.17704136361687,
-  "ratio": 1.0000000000000022,
+  "engine": 177.44404336671724,
+  "ratio": 0.9958861254441679,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 70.48552799224854,
-  "wall_engine_s": 0.061433785
+  "wall_engine_s": 0.102223933
  },
  {
   "scenario": "fault_bus_sun_brownout",
@@ -1313,35 +1313,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 76.20627212524414,
-  "wall_engine_s": 0.067029233
+  "wall_engine_s": 0.104342361
  },
  {
   "scenario": "fault_bus_sun_brownout",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 76.20627212524414,
-  "wall_engine_s": 0.067029233
+  "wall_engine_s": 0.104342361
  },
  {
   "scenario": "fault_bus_sun_brownout",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.00573403661135093,
-  "engine": 0.00573403661135093,
-  "ratio": 1.0,
+  "engine": 0.0055393759279559526,
+  "ratio": 0.9660517194798456,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 76.20627212524414,
-  "wall_engine_s": 0.067029233
+  "wall_engine_s": 0.104342361
  },
  {
   "scenario": "fault_bus_sun_nack",
@@ -1355,35 +1355,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 75.97331309318542,
-  "wall_engine_s": 0.063908727
+  "wall_engine_s": 0.108164524
  },
  {
   "scenario": "fault_bus_sun_nack",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 75.97331309318542,
-  "wall_engine_s": 0.063908727
+  "wall_engine_s": 0.108164524
  },
  {
   "scenario": "fault_bus_sun_nack",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.00573403661135093,
-  "engine": 0.00573403661135093,
-  "ratio": 1.0,
+  "engine": 0.0055393759279559526,
+  "ratio": 0.9660517194798456,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 75.97331309318542,
-  "wall_engine_s": 0.063908727
+  "wall_engine_s": 0.108164524
  },
  {
   "scenario": "fault_bus_sun_stuck",
@@ -1397,35 +1397,35 @@
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 72.59961986541748,
-  "wall_engine_s": 0.066030442
+  "wall_engine_s": 0.100059119
  },
  {
   "scenario": "fault_bus_sun_stuck",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.017467464472801418,
+  "ratio": 0.7217186937690805,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 72.59961986541748,
-  "wall_engine_s": 0.066030442
+  "wall_engine_s": 0.100059119
  },
  {
   "scenario": "fault_bus_sun_stuck",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.00573403661135093,
-  "engine": 0.00573403661135093,
-  "ratio": 1.0,
+  "engine": 0.0055393759279559526,
+  "ratio": 0.9660517194798456,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 72.59961986541748,
-  "wall_engine_s": 0.066030442
+  "wall_engine_s": 0.100059119
  },
  {
   "scenario": "fault_clock_jitter_1us",
@@ -1439,35 +1439,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1107.270448923111,
-  "wall_engine_s": 0.400715441
+  "wall_engine_s": 0.79453987
  },
  {
   "scenario": "fault_clock_jitter_1us",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.004615648311626789,
-  "engine": 0.004615648469552475,
-  "ratio": 1.0000000342152773,
+  "engine": 0.004595000961105761,
+  "ratio": 0.9955266629675799,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1107.270448923111,
-  "wall_engine_s": 0.400715441
+  "wall_engine_s": 0.79453987
  },
  {
   "scenario": "fault_clock_jitter_1us",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.002289135282988594,
-  "engine": 0.002289134805343484,
-  "ratio": 0.9999997913425592,
+  "engine": 0.00222192471359253,
+  "ratio": 0.9706393196175296,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1107.270448923111,
-  "wall_engine_s": 0.400715441
+  "wall_engine_s": 0.79453987
  },
  {
   "scenario": "fault_clock_jitter_5ms",
@@ -1481,63 +1481,63 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1078.6409978866577,
-  "wall_engine_s": 0.380253279
+  "wall_engine_s": 0.758497558
  },
  {
   "scenario": "fault_clock_jitter_5ms",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.0046328368398399315,
-  "engine": 0.004632836682500168,
-  "ratio": 0.9999999660381383,
+  "engine": 0.004590737959645115,
+  "ratio": 0.9909129370081009,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1078.6409978866577,
-  "wall_engine_s": 0.380253279
+  "wall_engine_s": 0.758497558
  },
  {
   "scenario": "fault_clock_jitter_5ms",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0022883758605892505,
-  "engine": 0.0022883757013213877,
-  "ratio": 0.9999999304013534,
+  "engine": 0.002220008332165012,
+  "ratio": 0.9701239950998984,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1078.6409978866577,
-  "wall_engine_s": 0.380253279
+  "wall_engine_s": 0.758497558
  },
  {
   "scenario": "fault_clock_step_back",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 11.352709246002753,
-  "engine": 11.352709246027764,
-  "ratio": 1.0000000000022031,
+  "engine": 8.25937176617573,
+  "ratio": 0.727524292854045,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1810.803346157074,
-  "wall_engine_s": 0.478985962
+  "wall_engine_s": 3.625471619
  },
  {
   "scenario": "fault_clock_step_back",
   "metric": "ake_los_last_orbit",
   "unit": "deg",
   "matlab": 1.158312104803032,
-  "engine": 1.1583121047297131,
-  "ratio": 0.999999999936702,
+  "engine": 1.2455425796019763,
+  "ratio": 1.0753082648771746,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1810.803346157074,
-  "wall_engine_s": 0.478985962
+  "wall_engine_s": 3.625471619
  },
  {
   "scenario": "fault_clock_step_back",
@@ -1551,7 +1551,7 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1810.803346157074,
-  "wall_engine_s": 0.478985962
+  "wall_engine_s": 3.625471619
  },
  {
   "scenario": "fault_clock_step_back",
@@ -1565,35 +1565,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1810.803346157074,
-  "wall_engine_s": 0.478985962
+  "wall_engine_s": 3.625471619
  },
  {
   "scenario": "fault_clock_step_fwd",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 11.352704486484196,
-  "engine": 11.352704486509369,
-  "ratio": 1.0000000000022173,
+  "engine": 8.25937176617573,
+  "ratio": 0.727524597862017,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1810.9472329616547,
-  "wall_engine_s": 0.473942925
+  "wall_engine_s": 3.84293155
  },
  {
   "scenario": "fault_clock_step_fwd",
   "metric": "ake_los_last_orbit",
   "unit": "deg",
   "matlab": 1.1583121083358658,
-  "engine": 1.158312108262547,
-  "ratio": 0.999999999936702,
+  "engine": 1.2455425796037323,
+  "ratio": 1.075308261599017,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1810.9472329616547,
-  "wall_engine_s": 0.473942925
+  "wall_engine_s": 3.84293155
  },
  {
   "scenario": "fault_clock_step_fwd",
@@ -1607,7 +1607,7 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1810.9472329616547,
-  "wall_engine_s": 0.473942925
+  "wall_engine_s": 3.84293155
  },
  {
   "scenario": "fault_clock_step_fwd",
@@ -1621,77 +1621,77 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1810.9472329616547,
-  "wall_engine_s": 0.473942925
+  "wall_engine_s": 3.84293155
  },
  {
   "scenario": "fault_coil_ais",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 82.19000000000001,
-  "engine": 82.19000000000001,
-  "ratio": 1.0,
+  "engine": 79.62333333333335,
+  "ratio": 0.9687715456057104,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1656.9968709945679,
-  "wall_engine_s": 0.409382638
+  "wall_engine_s": 3.634387777
  },
  {
   "scenario": "fault_coil_ais",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.5181857031346975,
-  "engine": 1.5181857031346975,
-  "ratio": 1.0,
+  "engine": 1.5185959438901917,
+  "ratio": 1.0002702177702287,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1656.9968709945679,
-  "wall_engine_s": 0.409382638
+  "wall_engine_s": 3.634387777
  },
  {
   "scenario": "fault_coil_ais",
   "metric": "power_peak",
   "unit": "W",
   "matlab": 2.0476232337412643,
-  "engine": 2.0476232337412643,
-  "ratio": 1.0,
+  "engine": 2.054215964232307,
+  "ratio": 1.0032196990063436,
   "req": 1.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1656.9968709945679,
-  "wall_engine_s": 0.409382638
+  "wall_engine_s": 3.634387777
  },
  {
   "scenario": "fault_fsw_reset_day30",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 8.96831057722639,
-  "engine": 8.968310575373899,
-  "ratio": 0.9999999997934403,
+  "engine": 9.959991292338247,
+  "ratio": 1.110576089729773,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1767.9963309764862,
-  "wall_engine_s": 0.461603214
+  "wall_engine_s": 3.705771217
  },
  {
   "scenario": "fault_fsw_reset_day30",
   "metric": "ake_los_last_orbit",
   "unit": "deg",
   "matlab": 1.0467047231320847,
-  "engine": 1.0467047231192004,
-  "ratio": 0.9999999999876905,
+  "engine": 1.1878641573903232,
+  "ratio": 1.134860798025104,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1767.9963309764862,
-  "wall_engine_s": 0.461603214
+  "wall_engine_s": 3.705771217
  },
  {
   "scenario": "fault_fsw_reset_day30",
@@ -1705,7 +1705,7 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1767.9963309764862,
-  "wall_engine_s": 0.461603214
+  "wall_engine_s": 3.705771217
  },
  {
   "scenario": "fault_fsw_reset_day30",
@@ -1719,91 +1719,91 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1767.9963309764862,
-  "wall_engine_s": 0.461603214
+  "wall_engine_s": 3.705771217
  },
  {
   "scenario": "fault_gimbal_cmg",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.005019645239610679,
-  "engine": 0.005019645312218343,
-  "ratio": 1.0000000144647003,
+  "engine": 0.0048141759066147385,
+  "ratio": 0.9590669612715745,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gimbal_cmg",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005653014615352239,
-  "engine": 0.005653014615352239,
-  "ratio": 1.0,
+  "engine": 0.005590254534425803,
+  "ratio": 0.9888979446902553,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gimbal_cmg",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.00668306786793033,
-  "engine": 0.006683068304214642,
-  "ratio": 1.000000065282041,
+  "engine": 0.006285477177617703,
+  "ratio": 0.9405077580880895,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gimbal_cmg",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0028531799570773834,
-  "engine": 0.0028531798293375517,
-  "ratio": 0.9999999552289608,
+  "engine": 0.002766142684793054,
+  "ratio": 0.9694946433124797,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gimbal_cmg",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.003289125322198878,
-  "engine": 0.0032891253222244116,
-  "ratio": 1.000000000007763,
+  "engine": 0.0033151146350163217,
+  "ratio": 1.0079015878908708,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gimbal_cmg",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 42.5,
-  "engine": 42.5,
-  "ratio": 1.0,
+  "engine": 43.0,
+  "ratio": 1.011764705882353,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gimbal_cmg",
@@ -1817,147 +1817,147 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gimbal_cmg",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.110063949853588,
-  "engine": 5.110063949853588,
-  "ratio": 1.0,
+  "engine": 5.110066101530497,
+  "ratio": 1.0000004210665325,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2543.5515129566193,
-  "wall_engine_s": 1.019613585
+  "wall_engine_s": 2.174675483
  },
  {
   "scenario": "fault_gps_img",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.010471502809099868,
-  "engine": 0.010473270112387825,
-  "ratio": 1.000168772650896,
+  "engine": 0.00931187562580377,
+  "ratio": 0.8892587621436374,
   "req": 0.01,
   "pass_matlab": 0,
-  "pass_engine": 0,
-  "agree": true,
+  "pass_engine": 1,
+  "agree": false,
   "wall_matlab_s": 2604.111796140671,
-  "wall_engine_s": 1.022186174
+  "wall_engine_s": 2.177327656
  },
  {
   "scenario": "fault_gps_img",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0028277693346933663,
-  "engine": 0.002830394203562202,
-  "ratio": 1.0009282471652239,
+  "engine": 0.002760283604633816,
+  "ratio": 0.97613464109976,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2604.111796140671,
-  "wall_engine_s": 1.022186174
+  "wall_engine_s": 2.177327656
  },
  {
   "scenario": "fault_gps_img",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.059321527433108,
-  "engine": 5.059321548011998,
-  "ratio": 1.0000000040675199,
+  "engine": 5.0594701050857624,
+  "ratio": 1.0000293671101648,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2604.111796140671,
-  "wall_engine_s": 1.022186174
+  "wall_engine_s": 2.177327656
  },
  {
   "scenario": "fault_gyro_ais",
   "metric": "ape_3axis_last_orbit",
   "unit": "deg",
   "matlab": 142.21146628008665,
-  "engine": 142.21146628373995,
-  "ratio": 1.0000000000256892,
+  "engine": 109.0632830949179,
+  "ratio": 0.7669092088546283,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1769.797521829605,
-  "wall_engine_s": 0.47951858
+  "wall_engine_s": 3.750614013
  },
  {
   "scenario": "fault_gyro_ais",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 11.566343939284764,
-  "engine": 11.566343939024454,
-  "ratio": 0.9999999999774942,
+  "engine": 13.000266816352756,
+  "ratio": 1.1239737366098645,
   "req": 10,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1769.797521829605,
-  "wall_engine_s": 0.47951858
+  "wall_engine_s": 3.750614013
  },
  {
   "scenario": "fault_gyro_ais",
   "metric": "ake_los_last_orbit",
   "unit": "deg",
   "matlab": 1.04382940015813,
-  "engine": 1.0438294001686055,
-  "ratio": 1.0000000000100355,
+  "engine": 1.1071701811879608,
+  "ratio": 1.0606811620943377,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1769.797521829605,
-  "wall_engine_s": 0.47951858
+  "wall_engine_s": 3.750614013
  },
  {
   "scenario": "fault_gyro_ais",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.5108195510065716,
-  "engine": 1.5108195510065716,
-  "ratio": 1.0,
+  "engine": 1.5107510923498915,
+  "ratio": 0.9999546877344587,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1769.797521829605,
-  "wall_engine_s": 0.47951858
+  "wall_engine_s": 3.750614013
  },
  {
   "scenario": "fault_gyro_silent",
   "metric": "ake_3ax_max",
   "unit": "deg",
   "matlab": 0.024210910632024026,
-  "engine": 0.024210910632024026,
-  "ratio": 1.0,
+  "engine": 0.026222431116119233,
+  "ratio": 1.0830832228769847,
   "req": 1,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1844.452404975891,
-  "wall_engine_s": 0.766323215
+  "wall_engine_s": 1.957977107
  },
  {
   "scenario": "fault_gyro_silent",
   "metric": "ake_los_max",
   "unit": "deg",
   "matlab": 0.024202593924205974,
-  "engine": 0.024202593924205974,
-  "ratio": 1.0,
+  "engine": 0.020469448925577307,
+  "ratio": 0.8457543430956381,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1844.452404975891,
-  "wall_engine_s": 0.766323215
+  "wall_engine_s": 1.957977107
  },
  {
   "scenario": "fault_gyro_silent",
@@ -1971,371 +1971,371 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1844.452404975891,
-  "wall_engine_s": 0.766323215
+  "wall_engine_s": 1.957977107
  },
  {
   "scenario": "fault_st_blind",
   "metric": "rate_max_blind",
   "unit": "deg/s",
   "matlab": 0.09573553219499434,
-  "engine": 0.09573553219496511,
-  "ratio": 0.9999999999996947,
+  "engine": 0.09565091972301079,
+  "ratio": 0.9991161852862404,
   "req": 0.2,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1410.782385110855,
-  "wall_engine_s": 0.489870457
+  "wall_engine_s": 1.175997936
  },
  {
   "scenario": "fault_st_img",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.005510084331198055,
-  "engine": 0.005507555489227794,
-  "ratio": 0.9995410520387241,
+  "engine": 0.005409520739368181,
+  "ratio": 0.9817491737357841,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_st_img",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.0069151771649290485,
-  "engine": 0.006934232193125418,
-  "ratio": 1.0027555372395964,
+  "engine": 0.0068640965140598755,
+  "ratio": 0.9926132549245111,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_st_img",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.007402879233143261,
-  "engine": 0.007404542328374469,
-  "ratio": 1.000224655188722,
+  "engine": 0.007058871842182684,
+  "ratio": 0.9535305953093994,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_st_img",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.003061792999137323,
-  "engine": 0.0030588922562279526,
-  "ratio": 0.9990525999274975,
+  "engine": 0.003022608318034755,
+  "ratio": 0.9872020475866238,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_st_img",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.0035554878463766853,
-  "engine": 0.003552250330397096,
-  "ratio": 0.9990894312905925,
+  "engine": 0.0035553667971407947,
+  "ratio": 0.9999659542540656,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_st_img",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 42.7,
-  "engine": 42.7,
-  "ratio": 1.0,
+  "engine": 42.900000000000006,
+  "ratio": 1.0046838407494145,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_st_img",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0026153549709070963,
-  "engine": 0.0026153579821714215,
-  "ratio": 1.0000011513788218,
+  "engine": 0.002613652145166769,
+  "ratio": 0.9993489121900203,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_st_img",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.05932420116116,
-  "engine": 5.059324188766196,
-  "ratio": 0.9999999975500752,
+  "engine": 5.059472801220182,
+  "ratio": 1.0000293715233723,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2408.897055864334,
-  "wall_engine_s": 0.93308059
+  "wall_engine_s": 2.08039057
  },
  {
   "scenario": "fault_valve_rcs",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 1.221320432491634,
-  "engine": 1.2213204325059592,
-  "ratio": 1.0000000000117293,
+  "engine": 1.221133068306819,
+  "ratio": 0.999846588839562,
   "req": 0.01,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2655.40794301033,
-  "wall_engine_s": 1.031033498
+  "wall_engine_s": 2.4671109319999998
  },
  {
   "scenario": "fault_valve_rcs",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0027472991277812174,
-  "engine": 0.0027472991277812174,
-  "ratio": 1.0,
+  "engine": 0.0027982993597453535,
+  "ratio": 1.0185637710318516,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2655.40794301033,
-  "wall_engine_s": 1.031033498
+  "wall_engine_s": 2.4671109319999998
  },
  {
   "scenario": "fault_valve_rcs",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.013014335358601,
-  "engine": 5.013014331861799,
-  "ratio": 0.9999999993024551,
+  "engine": 5.013013436765033,
+  "ratio": 0.9999998207478558,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2655.40794301033,
-  "wall_engine_s": 1.031033498
+  "wall_engine_s": 2.4671109319999998
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.4723914648138202,
-  "engine": 0.4722638507379407,
-  "ratio": 0.999729855246369,
+  "engine": 0.47655893392734944,
+  "ratio": 1.008822066916835,
   "req": 0.01,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.49086961785125105,
-  "engine": 0.4908862421195382,
-  "ratio": 1.0000338669733928,
+  "engine": 0.49482481159083436,
+  "ratio": 1.008057524026231,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.4724089491315027,
-  "engine": 0.4722788631751435,
-  "ratio": 0.9997246327433077,
+  "engine": 0.4766100212407154,
+  "ratio": 1.0088928715616758,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.002979754301072421,
-  "engine": 0.0029841186818188653,
-  "ratio": 1.0014646780591518,
+  "engine": 0.0027020592494533995,
+  "ratio": 0.9068060572916772,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.04021088358019624,
-  "engine": 0.04016387474431995,
-  "ratio": 0.9988309424789799,
+  "engine": 0.042114617485965115,
+  "ratio": 1.0473437471716354,
   "req": 0.005,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 42.7,
-  "engine": 42.7,
-  "ratio": 1.0,
+  "engine": 42.900000000000006,
+  "ratio": 1.0046838407494145,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.002595717805279762,
-  "engine": 0.002595717805279762,
-  "ratio": 1.0,
+  "engine": 0.0025974242948074433,
+  "ratio": 1.0006574249035123,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fault_wheel_img",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 4.640772096106697,
-  "engine": 4.640765519141343,
-  "ratio": 0.9999985827863948,
+  "engine": 4.640939395801372,
+  "ratio": 1.000036049969964,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2519.9724428653717,
-  "wall_engine_s": 1.03777532
+  "wall_engine_s": 2.291742463
  },
  {
   "scenario": "fine_hold_cmg",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.004074001190818933,
-  "engine": 0.004054851044060973,
-  "ratio": 0.9952994253410831,
+  "engine": 0.003970945010180032,
+  "ratio": 0.9747039394904582,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_cmg",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.004799566598699519,
-  "engine": 0.004789670156866076,
-  "ratio": 0.9979380551076998,
+  "engine": 0.006199846685610495,
+  "ratio": 1.2917513609021267,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_cmg",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.005819350233774219,
-  "engine": 0.005821342522337122,
-  "ratio": 1.0003423558443587,
+  "engine": 0.005953718150249885,
+  "ratio": 1.0230898487078204,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_cmg",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.002596810335430818,
-  "engine": 0.002596709421158531,
-  "ratio": 0.9999611391440837,
+  "engine": 0.0024499296237612176,
+  "ratio": 0.9434380286979133,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_cmg",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.0026733371783804858,
-  "engine": 0.0026733371783919393,
-  "ratio": 1.0000000000042844,
+  "engine": 0.002695261707558006,
+  "ratio": 1.0082011836572005,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_cmg",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 42.5,
-  "engine": 42.5,
-  "ratio": 1.0,
+  "engine": 43.0,
+  "ratio": 1.011764705882353,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_cmg",
@@ -2349,1295 +2349,1295 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_cmg",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.1100754871230745,
-  "engine": 5.1100754991655375,
-  "ratio": 1.0000000023566116,
+  "engine": 5.110078498540076,
+  "ratio": 1.00000058930969,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4898.240481138229,
-  "wall_engine_s": 1.928994806
+  "wall_engine_s": 4.068020254
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.004903827669025721,
-  "engine": 0.0049154433761112275,
-  "ratio": 1.0023687021383063,
+  "engine": 0.004886596568428195,
+  "ratio": 0.9964861936918454,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.006288441322878893,
-  "engine": 0.00624384625459706,
-  "ratio": 0.9929084067112807,
+  "engine": 0.006369445983746424,
+  "ratio": 1.0128815165330105,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.006063986810595738,
-  "engine": 0.006063876219788018,
-  "ratio": 0.9999817626899309,
+  "engine": 0.006056298349615016,
+  "ratio": 0.9987321111966656,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0025852743927783266,
-  "engine": 0.002590890603812391,
-  "ratio": 1.0021723848925872,
+  "engine": 0.0024627870011456852,
+  "ratio": 0.9526211252566473,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.004962283503573934,
-  "engine": 0.004980130040155819,
-  "ratio": 1.0035964363118375,
+  "engine": 0.004955297378069075,
+  "ratio": 0.9985921551036278,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 43.6,
-  "engine": 43.6,
-  "ratio": 1.0,
+  "engine": 43.7,
+  "ratio": 1.0022935779816513,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0002841242285440845,
-  "engine": 0.0002841242285440845,
-  "ratio": 1.0,
+  "engine": 0.00028124346000719356,
+  "ratio": 0.9898608839110531,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 3.6010454649140593,
-  "engine": 3.6012782855152783,
-  "ratio": 1.0000646536133708,
+  "engine": 3.6087441597729546,
+  "ratio": 1.0021379054871442,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 5026.4040949344635,
-  "wall_engine_s": 2.017485816
+  "wall_engine_s": 4.702559662
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.004903827669025721,
-  "engine": 0.0049154433761112275,
-  "ratio": 1.0023687021383063,
+  "engine": 0.004886596568428195,
+  "ratio": 0.9964861936918454,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.006288441322878893,
-  "engine": 0.00624384625459706,
-  "ratio": 0.9929084067112807,
+  "engine": 0.006369445983746424,
+  "ratio": 1.0128815165330105,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.006063986810595738,
-  "engine": 0.006063876219788018,
-  "ratio": 0.9999817626899309,
+  "engine": 0.006056298349615016,
+  "ratio": 0.9987321111966656,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0025852743927783266,
-  "engine": 0.002590890603812391,
-  "ratio": 1.0021723848925872,
+  "engine": 0.0024627870011456852,
+  "ratio": 0.9526211252566473,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.004962283503573934,
-  "engine": 0.004980130040155819,
-  "ratio": 1.0035964363118375,
+  "engine": 0.004955297378069075,
+  "ratio": 0.9985921551036278,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 43.6,
-  "engine": 43.6,
-  "ratio": 1.0,
+  "engine": 43.7,
+  "ratio": 1.0022935779816513,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0002841242285440845,
-  "engine": 0.0002841242285440845,
-  "ratio": 1.0,
+  "engine": 0.00028124346000719356,
+  "ratio": 0.9898608839110531,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_fmr_rcs",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 3.6010454649140593,
-  "engine": 3.6012782855152783,
-  "ratio": 1.0000646536133708,
+  "engine": 3.6087441597729546,
+  "ratio": 1.0021379054871442,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 5066.36912894249,
-  "wall_engine_s": 2.076238874
+  "wall_engine_s": 4.632480376
  },
  {
   "scenario": "fine_hold_img",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.005202179307082111,
-  "engine": 0.0052018575115159804,
-  "ratio": 0.9999381421617489,
+  "engine": 0.005188119581693968,
+  "ratio": 0.9972973393344973,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005977329360310587,
-  "engine": 0.005988618617292062,
-  "ratio": 1.001888679090772,
+  "engine": 0.006818060475750169,
+  "ratio": 1.140653302630775,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.006157341666465767,
-  "engine": 0.006157081926953337,
-  "ratio": 0.9999578162904545,
+  "engine": 0.006486413221537346,
+  "ratio": 1.0534437705258057,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.00260285495134926,
-  "engine": 0.002604876407188162,
-  "ratio": 1.0007766302297614,
+  "engine": 0.0024709159254738284,
+  "ratio": 0.9493098815179702,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.00365096111865814,
-  "engine": 0.00365365427876921,
-  "ratio": 1.000737657845028,
+  "engine": 0.003659961867373849,
+  "ratio": 1.0024653093865368,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 42.7,
-  "engine": 42.7,
-  "ratio": 1.0,
+  "engine": 42.900000000000006,
+  "ratio": 1.0046838407494145,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.002615361405485405,
-  "engine": 0.00261536134706655,
-  "ratio": 0.9999999776631808,
+  "engine": 0.0026136577254592553,
+  "ratio": 0.9993485871502974,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.0649444943305335,
-  "engine": 5.0649445109477975,
-  "ratio": 1.0000000032808383,
+  "engine": 5.065058510995223,
+  "ratio": 1.000022510940607,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "rpe_los_10s_p9973",
   "unit": "deg",
   "matlab": 0.0038769229902048488,
-  "engine": 0.0038817090930697773,
-  "ratio": 1.0012345106872178,
+  "engine": 0.0038409831794323297,
+  "ratio": 0.9907298105060839,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "pde_los_10s_60s_max",
   "unit": "deg",
   "matlab": 0.005467140704710271,
-  "engine": 0.005450092329503976,
-  "ratio": 0.9968816651834832,
+  "engine": 0.005516008411520721,
+  "ratio": 1.00893843957013,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "rke_los_10s_p9973",
   "unit": "deg",
   "matlab": 0.0018335691296012433,
-  "engine": 0.0018336596460490524,
-  "ratio": 1.0000493662585979,
+  "engine": 0.00177840825693447,
+  "ratio": 0.9699161205453053,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "power_margin_last_orbit",
   "unit": "W",
   "matlab": -1.8659857583100958,
-  "engine": -1.8659857577437402,
-  "ratio": 0.9999999996964845,
+  "engine": -1.8107353062874258,
+  "ratio": 0.970390742921475,
   "req": 0,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img",
   "metric": "battery_dod_last_orbit",
   "unit": "%",
   "matlab": 26.77259822000896,
-  "engine": 26.77259838235756,
-  "ratio": 1.0000000060639838,
+  "engine": 26.236687190300255,
+  "ratio": 0.9799828531655855,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4854.762903928757,
-  "wall_engine_s": 2.051686635
+  "wall_engine_s": 4.658890364
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.004126257913437108,
-  "engine": 0.004127704298343715,
-  "ratio": 1.0003505318709953,
+  "engine": 0.004071662811138302,
+  "ratio": 0.9867688585046954,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.0064148743578476405,
-  "engine": 0.006411830196100714,
-  "ratio": 0.9995254526313204,
+  "engine": 0.006311087462048221,
+  "ratio": 0.9838208996763199,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.006701447684345772,
-  "engine": 0.006703474016706184,
-  "ratio": 1.000302372331451,
+  "engine": 0.006641267848610681,
+  "ratio": 0.9910198753210194,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.002640360258583322,
-  "engine": 0.002638709108043389,
-  "ratio": 0.999374649525736,
+  "engine": 0.0024752335155581156,
+  "ratio": 0.9374605255141188,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.006661099359309891,
-  "engine": 0.0066618987243270205,
-  "ratio": 1.0001200049682508,
+  "engine": 0.006688995887379084,
+  "ratio": 1.0041879765732968,
   "req": 0.005,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 9.1,
-  "engine": 9.1,
-  "ratio": 1.0,
+  "engine": 10.4,
+  "ratio": 1.142857142857143,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0029951503837778253,
-  "engine": 0.0029951503837778253,
-  "ratio": 1.0,
+  "engine": 0.0029993034694120475,
+  "ratio": 1.0013866033761496,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_lqr",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.065522428830626,
-  "engine": 5.065522433859561,
-  "ratio": 1.0000000009927772,
+  "engine": 5.0656355175113665,
+  "ratio": 1.0000223251761944,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4813.353559970856,
-  "wall_engine_s": 2.002576645
+  "wall_engine_s": 3.972410867
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.010778475954554842,
-  "engine": 0.010773858255432919,
-  "ratio": 0.9995715814423678,
+  "engine": 0.010836833483508569,
+  "ratio": 1.0054142653562321,
   "req": 0.01,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.013062102608547666,
-  "engine": 0.013056083611040027,
-  "ratio": 0.9995392014832513,
+  "engine": 0.012992812652595307,
+  "ratio": 0.9946953443845238,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.010997992657949473,
-  "engine": 0.010981314969868013,
-  "ratio": 0.9984835698113141,
+  "engine": 0.011011527526741918,
+  "ratio": 1.0012306671965872,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0025915415501913787,
-  "engine": 0.0025921464967891238,
-  "ratio": 1.0002334311783272,
+  "engine": 0.002478990848638331,
+  "ratio": 0.9565699799238271,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.003472880494960895,
-  "engine": 0.0034769326626164733,
-  "ratio": 1.0011668030793048,
+  "engine": 0.0034692110615880817,
+  "ratio": 0.9989434035008871,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 42,
-  "engine": 42.0,
-  "ratio": 1.0,
+  "engine": 42.1,
+  "ratio": 1.0023809523809524,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0026157651717684735,
-  "engine": 0.0026157651645609624,
-  "ratio": 0.9999999972445879,
+  "engine": 0.00261409156682626,
+  "ratio": 0.9993601853253967,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_img_smc",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.064935523840303,
-  "engine": 5.064935525325232,
-  "ratio": 1.0000000002931784,
+  "engine": 5.065050295211615,
+  "ratio": 1.000022659986642,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4860.399449110031,
-  "wall_engine_s": 2.115067783
+  "wall_engine_s": 4.64550028
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.005186424807797125,
-  "engine": 0.005184915901033059,
-  "ratio": 0.9997090661062323,
+  "engine": 0.005188722641768304,
+  "ratio": 1.0004430477749768,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.005998636607843416,
-  "engine": 0.005980923214987426,
-  "ratio": 0.9970470968631724,
+  "engine": 0.006774066788890986,
+  "ratio": 1.1292677372777788,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.006169928388406382,
-  "engine": 0.0061652474694297845,
-  "ratio": 0.9992413333377754,
+  "engine": 0.006506596579731949,
+  "ratio": 1.0545659803699157,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0026068656774257586,
-  "engine": 0.0026063116931215294,
-  "ratio": 0.9997874902765316,
+  "engine": 0.002471490968351667,
+  "ratio": 0.9480699330823319,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.003647685608548237,
-  "engine": 0.0036477307426626255,
-  "ratio": 1.0000123733564874,
+  "engine": 0.0036438509684886293,
+  "ratio": 0.9989487471040209,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 42.7,
-  "engine": 42.7,
-  "ratio": 1.0,
+  "engine": 42.900000000000006,
+  "ratio": 1.0046838407494145,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0028211119925005217,
-  "engine": 0.0028211119925005217,
-  "ratio": 1.0,
+  "engine": 0.0028213724688861386,
+  "ratio": 1.0000923311042984,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_rw_rcs",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.037341859330066,
-  "engine": 5.0373418362759494,
-  "ratio": 0.9999999954233567,
+  "engine": 5.03727068111327,
+  "ratio": 0.9999858698855897,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 5130.576856136322,
-  "wall_engine_s": 2.144675043
+  "wall_engine_s": 4.819846432
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.006404967902911905,
-  "engine": 0.006397532851524678,
-  "ratio": 0.9988391742940902,
+  "engine": 0.00632647919825026,
+  "ratio": 0.9877456521482393,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "ape_los_max",
   "unit": "deg",
   "matlab": 0.008854618539474701,
-  "engine": 0.008851758624774962,
-  "ratio": 0.9996770143527935,
+  "engine": 0.008866965714231071,
+  "ratio": 1.001394433278105,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "ape_3ax_p9973",
   "unit": "deg",
   "matlab": 0.0068486433176634404,
-  "engine": 0.006841639137127378,
-  "ratio": 0.9989772893387515,
+  "engine": 0.006803701564101282,
+  "ratio": 0.9934378603940069,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.0026302506120184574,
-  "engine": 0.0026346937365829015,
-  "ratio": 1.0016892400078312,
+  "engine": 0.002470828602823786,
+  "ratio": 0.9393890420683789,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "rate_stability_p9973",
   "unit": "deg/s",
   "matlab": 0.004645856905956283,
-  "engine": 0.004649220405659617,
-  "ratio": 1.00072397832551,
+  "engine": 0.00463900599431416,
+  "ratio": 0.9985253717923728,
   "req": 0.005,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "time_to_0p01_deg",
   "unit": "s",
   "matlab": 40.900000000000006,
-  "engine": 40.900000000000006,
-  "ratio": 1.0,
+  "engine": 41.1,
+  "ratio": 1.0048899755501222,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.004488844734354511,
-  "engine": 0.004488844734354511,
-  "ratio": 1.0,
+  "engine": 0.004486813202413108,
+  "ratio": 0.9995474265514566,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "fine_hold_vscmg",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.514639060004154,
-  "engine": 5.514637510769088,
-  "ratio": 0.9999997190686372,
+  "engine": 5.5146448073758965,
+  "ratio": 1.0000010422027044,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 4987.371327161789,
-  "wall_engine_s": 2.127592989
+  "wall_engine_s": 4.269199975
  },
  {
   "scenario": "mission_ais",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 37.74,
-  "engine": 37.74,
-  "ratio": 1.0,
+  "engine": 38.156666666666666,
+  "ratio": 1.0110404522169227,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2834.518625020981,
-  "wall_engine_s": 0.754149117
+  "wall_engine_s": 6.072285232
  },
  {
   "scenario": "mission_ais",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 10.776443207900677,
-  "engine": 10.776010796950027,
-  "ratio": 0.9999598744277395,
+  "engine": 10.886010915928805,
+  "ratio": 1.010167334983754,
   "req": 10,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2834.518625020981,
-  "wall_engine_s": 0.754149117
+  "wall_engine_s": 6.072285232
  },
  {
   "scenario": "mission_ais",
   "metric": "ape_3axis_last_orbit",
   "unit": "deg",
   "matlab": 140.23320758528547,
-  "engine": 140.23663373992187,
-  "ratio": 1.0000244318353362,
+  "engine": 179.98944716638633,
+  "ratio": 1.2835008930172431,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2834.518625020981,
-  "wall_engine_s": 0.754149117
+  "wall_engine_s": 6.072285232
  },
  {
   "scenario": "mission_ais",
   "metric": "ake_los_last_orbit",
   "unit": "deg",
   "matlab": 1.2864209554127353,
-  "engine": 1.2863630309063974,
-  "ratio": 0.9999549723548158,
+  "engine": 0.9038502103309125,
+  "ratio": 0.7026084319661298,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2834.518625020981,
-  "wall_engine_s": 0.754149117
+  "wall_engine_s": 6.072285232
  },
  {
   "scenario": "mission_ais",
   "metric": "power_margin_last_orbit",
   "unit": "W",
   "matlab": 4.951451831915288,
-  "engine": 4.951545834827896,
-  "ratio": 1.0000189849191305,
+  "engine": 4.879059998253026,
+  "ratio": 0.9853796752710688,
   "req": 0,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2834.518625020981,
-  "wall_engine_s": 0.754149117
+  "wall_engine_s": 6.072285232
  },
  {
   "scenario": "mission_ais",
   "metric": "battery_dod_last_orbit",
   "unit": "%",
   "matlab": 4.714273218775677,
-  "engine": 4.7142725184195715,
-  "ratio": 0.9999998514392202,
+  "engine": 4.680872933180136,
+  "ratio": 0.9929150721552333,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2834.518625020981,
-  "wall_engine_s": 0.754149117
+  "wall_engine_s": 6.072285232
  },
  {
   "scenario": "mission_cmg",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 56.791666666666664,
-  "engine": 56.791666666666664,
-  "ratio": 1.0,
+  "engine": 57.041666666666664,
+  "ratio": 1.004402054292003,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 6767.77268910408,
-  "wall_engine_s": 2.715943973
+  "wall_engine_s": 6.001077477
  },
  {
   "scenario": "mission_cmg",
   "metric": "ape_los_last_half_orbit_p9973",
   "unit": "deg",
   "matlab": 0.004288973275772828,
-  "engine": 0.004310214505809001,
-  "ratio": 1.0049525209579082,
+  "engine": 0.0041231523636795124,
+  "ratio": 0.9613378537399638,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 6767.77268910408,
-  "wall_engine_s": 2.715943973
+  "wall_engine_s": 6.001077477
  },
  {
   "scenario": "mission_fmr",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 61.44166666666667,
-  "engine": 61.44166666666667,
-  "ratio": 1.0,
+  "engine": 61.375,
+  "ratio": 0.9989149599891496,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 6954.670253038406,
-  "wall_engine_s": 2.788653205
+  "wall_engine_s": 6.484962494
  },
  {
   "scenario": "mission_fmr",
   "metric": "ape_los_last_half_orbit_p9973",
   "unit": "deg",
   "matlab": 0.004847849611680336,
-  "engine": 0.004873926347472491,
-  "ratio": 1.0053790315048812,
+  "engine": 0.004836698766818933,
+  "ratio": 0.9976998368855057,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 6954.670253038406,
-  "wall_engine_s": 2.788653205
+  "wall_engine_s": 6.484962494
  },
  {
   "scenario": "mission_fmr_rcs",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 61.44166666666667,
-  "engine": 61.44166666666667,
-  "ratio": 1.0,
+  "engine": 61.375,
+  "ratio": 0.9989149599891496,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7153.4545929431915,
-  "wall_engine_s": 2.756519486
+  "wall_engine_s": 6.263739877
  },
  {
   "scenario": "mission_fmr_rcs",
   "metric": "ape_los_last_half_orbit_p9973",
   "unit": "deg",
   "matlab": 0.004847849611680336,
-  "engine": 0.004873926347472491,
-  "ratio": 1.0053790315048812,
+  "engine": 0.004836698766818933,
+  "ratio": 0.9976998368855057,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7153.4545929431915,
-  "wall_engine_s": 2.756519486
+  "wall_engine_s": 6.263739877
  },
  {
   "scenario": "mission_img",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 49.858333333333334,
-  "engine": 49.858333333333334,
-  "ratio": 1.0,
+  "engine": 49.69166666666667,
+  "ratio": 0.9966571953869297,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7347.9534640312195,
-  "wall_engine_s": 2.708517863
+  "wall_engine_s": 5.6527880889999995
  },
  {
   "scenario": "mission_img",
   "metric": "ape_los_last_half_orbit_p9973",
   "unit": "deg",
   "matlab": 0.005448211546718674,
-  "engine": 0.005448684348636976,
-  "ratio": 1.0000867811233554,
+  "engine": 0.005383587509440609,
+  "ratio": 0.9881384860474101,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7347.9534640312195,
-  "wall_engine_s": 2.708517863
+  "wall_engine_s": 5.6527880889999995
  },
  {
   "scenario": "mission_img",
   "metric": "power_margin_last_orbit",
   "unit": "W",
   "matlab": -1.865735251902661,
-  "engine": -1.8657352262134745,
-  "ratio": 0.9999999862310655,
+  "engine": -1.8107436962961452,
+  "ratio": 0.9705255311275081,
   "req": 0,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 7347.9534640312195,
-  "wall_engine_s": 2.708517863
+  "wall_engine_s": 5.6527880889999995
  },
  {
   "scenario": "mission_img",
   "metric": "battery_dod_last_orbit",
   "unit": "%",
   "matlab": 32.59854864663924,
-  "engine": 32.59854875031557,
-  "ratio": 1.0000000031803973,
+  "engine": 31.798871388777595,
+  "ratio": 0.9754689306407485,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 7347.9534640312195,
-  "wall_engine_s": 2.708517863
+  "wall_engine_s": 5.6527880889999995
  },
  {
   "scenario": "mission_rw_rcs",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 49.858333333333334,
-  "engine": 49.858333333333334,
-  "ratio": 1.0,
+  "engine": 49.69166666666667,
+  "ratio": 0.9966571953869297,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7521.0397119522095,
-  "wall_engine_s": 2.831032123
+  "wall_engine_s": 6.0322144
  },
  {
   "scenario": "mission_rw_rcs",
   "metric": "ape_los_last_half_orbit_p9973",
   "unit": "deg",
   "matlab": 0.0053699249873322644,
-  "engine": 0.005363464080085006,
-  "ratio": 0.998796834730001,
+  "engine": 0.005274367110438296,
+  "ratio": 0.982204988501815,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7521.0397119522095,
-  "wall_engine_s": 2.831032123
+  "wall_engine_s": 6.0322144
  },
  {
   "scenario": "mission_vscmg",
   "metric": "detumble_time",
   "unit": "min",
   "matlab": 56.891666666666666,
-  "engine": 56.891666666666666,
-  "ratio": 1.0,
+  "engine": 57.09166666666667,
+  "ratio": 1.0035154533470045,
   "req": 284,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7311.731202125549,
-  "wall_engine_s": 2.663625772
+  "wall_engine_s": 6.48106144
  },
  {
   "scenario": "mission_vscmg",
   "metric": "ape_los_last_half_orbit_p9973",
   "unit": "deg",
   "matlab": 0.006873278535057285,
-  "engine": 0.006915833364304232,
-  "ratio": 1.0061913436258834,
+  "engine": 0.006803703388431263,
+  "ratio": 0.9898774440361827,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 7311.731202125549,
-  "wall_engine_s": 2.663625772
+  "wall_engine_s": 6.48106144
  },
  {
   "scenario": "nadir_hold_ais",
   "metric": "ape_3axis_last_orbit",
   "unit": "deg",
   "matlab": 141.22857267447424,
-  "engine": 141.2285725878308,
-  "ratio": 0.9999999993865021,
+  "engine": 150.22376627919127,
+  "ratio": 1.0636924485914798,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1735.0648288726807,
-  "wall_engine_s": 0.482006771
+  "wall_engine_s": 4.1541112590000004
  },
  {
   "scenario": "nadir_hold_ais",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 10.612696269336887,
-  "engine": 10.612696276488737,
-  "ratio": 1.0000000006738958,
+  "engine": 10.779699603357727,
+  "ratio": 1.0157361833206666,
   "req": 10,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1735.0648288726807,
-  "wall_engine_s": 0.482006771
+  "wall_engine_s": 4.1541112590000004
  },
  {
   "scenario": "nadir_hold_ais",
   "metric": "ake_los_last_orbit",
   "unit": "deg",
   "matlab": 1.604838100148418,
-  "engine": 1.6048381000516592,
-  "ratio": 0.999999999939708,
+  "engine": 1.1358561178964628,
+  "ratio": 0.707769910118296,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1735.0648288726807,
-  "wall_engine_s": 0.482006771
+  "wall_engine_s": 4.1541112590000004
  },
  {
   "scenario": "nadir_hold_ais",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.5106001783302687,
-  "engine": 1.5106001783302687,
-  "ratio": 1.0,
+  "engine": 1.5107481392468187,
+  "ratio": 1.0000979484304797,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1735.0648288726807,
-  "wall_engine_s": 0.482006771
+  "wall_engine_s": 4.1541112590000004
  },
  {
   "scenario": "nadir_hold_ais",
   "metric": "power_margin_last_orbit",
   "unit": "W",
   "matlab": 4.948792862229892,
-  "engine": 4.948792864022725,
-  "ratio": 1.0000000003622767,
+  "engine": 5.096416847374653,
+  "ratio": 1.029830301904825,
   "req": 0,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1735.0648288726807,
-  "wall_engine_s": 0.482006771
+  "wall_engine_s": 4.1541112590000004
  },
  {
   "scenario": "nadir_hold_ais",
   "metric": "battery_dod_last_orbit",
   "unit": "%",
   "matlab": 4.715924861411858,
-  "engine": 4.715924861409537,
-  "ratio": 0.9999999999995078,
+  "engine": 4.67873022818196,
+  "ratio": 0.9921129716178807,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1735.0648288726807,
-  "wall_engine_s": 0.482006771
+  "wall_engine_s": 4.1541112590000004
  },
  {
   "scenario": "nadir_hold_ais_css",
   "metric": "ape_3axis_last_orbit",
   "unit": "deg",
   "matlab": 179.98900754008204,
-  "engine": 179.98900753763718,
-  "ratio": 0.9999999999864166,
+  "engine": 179.9992274870087,
+  "ratio": 1.0000567809504943,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1775.877389907837,
-  "wall_engine_s": 0.512249852
+  "wall_engine_s": 4.063284535
  },
  {
   "scenario": "nadir_hold_ais_css",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 9.70941695870275,
-  "engine": 9.709416958725154,
-  "ratio": 1.0000000000023075,
+  "engine": 10.150574174488122,
+  "ratio": 1.0454360151244668,
   "req": 10,
   "pass_matlab": 1,
-  "pass_engine": 1,
-  "agree": true,
+  "pass_engine": 0,
+  "agree": false,
   "wall_matlab_s": 1775.877389907837,
-  "wall_engine_s": 0.512249852
+  "wall_engine_s": 4.063284535
  },
  {
   "scenario": "nadir_hold_ais_css",
   "metric": "ake_los_last_orbit",
   "unit": "deg",
   "matlab": 1.5627541384652364,
-  "engine": 1.562754138306161,
-  "ratio": 0.9999999998982083,
+  "engine": 1.6049666272072378,
+  "ratio": 1.027011599395576,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1775.877389907837,
-  "wall_engine_s": 0.512249852
+  "wall_engine_s": 4.063284535
  },
  {
   "scenario": "nadir_hold_ais_css",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.230992412190479,
-  "engine": 1.230992412190479,
-  "ratio": 1.0,
+  "engine": 1.2309829528552263,
+  "ratio": 0.999992315683542,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1775.877389907837,
-  "wall_engine_s": 0.512249852
+  "wall_engine_s": 4.063284535
  },
  {
   "scenario": "safe_mode_ais",
@@ -3651,63 +3651,63 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1717.8691821098328,
-  "wall_engine_s": 0.454231743
+  "wall_engine_s": 3.577903288
  },
  {
   "scenario": "safe_mode_ais",
   "metric": "recovery_to_ape",
   "unit": "min",
   "matlab": 85.87333333333336,
-  "engine": 85.87333333333336,
-  "ratio": 1.0,
+  "engine": 98.55666666666669,
+  "ratio": 1.147698160080739,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 1717.8691821098328,
-  "wall_engine_s": 0.454231743
+  "wall_engine_s": 3.577903288
  },
  {
   "scenario": "safe_mode_ais",
   "metric": "ape_los_last_orbit",
   "unit": "deg",
   "matlab": 12.044261581774554,
-  "engine": 12.044261581738368,
-  "ratio": 0.9999999999969955,
+  "engine": 13.89184617691501,
+  "ratio": 1.1533995739461713,
   "req": 10,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1717.8691821098328,
-  "wall_engine_s": 0.454231743
+  "wall_engine_s": 3.577903288
  },
  {
   "scenario": "slew_cmg",
   "metric": "settle_time_after_slew",
   "unit": "s",
   "matlab": 5.699999999999989,
-  "engine": 5.699999999999989,
-  "ratio": 1.0,
+  "engine": 5.800000000000011,
+  "ratio": 1.0175438596491269,
   "req": 20,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 288.7611508369446,
-  "wall_engine_s": 0.153732961
+  "wall_engine_s": 0.251607077
  },
  {
   "scenario": "slew_cmg",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.003666005913984359,
-  "engine": 0.003666005913984359,
-  "ratio": 1.0,
+  "engine": 0.003726380539244034,
+  "ratio": 1.0164687746490997,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 288.7611508369446,
-  "wall_engine_s": 0.153732961
+  "wall_engine_s": 0.251607077
  },
  {
   "scenario": "slew_cmg",
@@ -3721,91 +3721,91 @@
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 288.7611508369446,
-  "wall_engine_s": 0.153732961
+  "wall_engine_s": 0.251607077
  },
  {
   "scenario": "slew_fmr",
   "metric": "settle_time_after_slew",
   "unit": "s",
   "matlab": 10.100000000000023,
-  "engine": 10.100000000000023,
-  "ratio": 1.0,
+  "engine": 10.199999999999989,
+  "ratio": 1.0099009900990066,
   "req": 20,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 309.93692111968994,
-  "wall_engine_s": 0.140531315
+  "wall_engine_s": 0.282193263
  },
  {
   "scenario": "slew_fmr",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.006050906400064399,
-  "engine": 0.006050906400064399,
-  "ratio": 1.0,
+  "engine": 0.005893850860035287,
+  "ratio": 0.974044295243529,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 309.93692111968994,
-  "wall_engine_s": 0.140531315
+  "wall_engine_s": 0.282193263
  },
  {
   "scenario": "slew_fmr",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.00010570112340879342,
-  "engine": 0.00010570112340879342,
-  "ratio": 1.0,
+  "engine": 0.00010623357325766617,
+  "ratio": 1.0050373149471035,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 309.93692111968994,
-  "wall_engine_s": 0.140531315
+  "wall_engine_s": 0.282193263
  },
  {
   "scenario": "slew_fmr_rcs",
   "metric": "settle_time_after_slew",
   "unit": "s",
   "matlab": 10.100000000000023,
-  "engine": 10.100000000000023,
-  "ratio": 1.0,
+  "engine": 10.199999999999989,
+  "ratio": 1.0099009900990066,
   "req": 20,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 316.39654779434204,
-  "wall_engine_s": 0.142868855
+  "wall_engine_s": 0.259848763
  },
  {
   "scenario": "slew_fmr_rcs",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.006050906400064399,
-  "engine": 0.006050906400064399,
-  "ratio": 1.0,
+  "engine": 0.005893850860035287,
+  "ratio": 0.974044295243529,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 316.39654779434204,
-  "wall_engine_s": 0.142868855
+  "wall_engine_s": 0.259848763
  },
  {
   "scenario": "slew_fmr_rcs",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.00010570112340879342,
-  "engine": 0.00010570112340879342,
-  "ratio": 1.0,
+  "engine": 0.00010623357325766617,
+  "ratio": 1.0050373149471035,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 316.39654779434204,
-  "wall_engine_s": 0.142868855
+  "wall_engine_s": 0.259848763
  },
  {
   "scenario": "slew_img",
@@ -3819,35 +3819,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 311.70366191864014,
-  "wall_engine_s": 0.139911577
+  "wall_engine_s": 0.302851722
  },
  {
   "scenario": "slew_img",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.006261416145712064,
-  "engine": 0.006261416145712064,
-  "ratio": 1.0,
+  "engine": 0.0061511998733274065,
+  "ratio": 0.9823975487621701,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 311.70366191864014,
-  "wall_engine_s": 0.139911577
+  "wall_engine_s": 0.302851722
  },
  {
   "scenario": "slew_img",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.002759030578402754,
-  "engine": 0.002759030578402754,
-  "ratio": 1.0,
+  "engine": 0.0027601771831231377,
+  "ratio": 1.0004155824619556,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 311.70366191864014,
-  "wall_engine_s": 0.139911577
+  "wall_engine_s": 0.302851722
  },
  {
   "scenario": "slew_img_lqr",
@@ -3861,35 +3861,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 311.84751296043396,
-  "wall_engine_s": 0.141453069
+  "wall_engine_s": 0.307808807
  },
  {
   "scenario": "slew_img_lqr",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.004690490685871201,
-  "engine": 0.004690490763574098,
-  "ratio": 1.0000000165660488,
+  "engine": 0.0046190531970241935,
+  "ratio": 0.9847697194960447,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 311.84751296043396,
-  "wall_engine_s": 0.141453069
+  "wall_engine_s": 0.307808807
  },
  {
   "scenario": "slew_img_lqr",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0027591318600510444,
-  "engine": 0.0027591318600510444,
-  "ratio": 1.0,
+  "engine": 0.0027602662851441712,
+  "ratio": 1.000411152909925,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 311.84751296043396,
-  "wall_engine_s": 0.141453069
+  "wall_engine_s": 0.307808807
  },
  {
   "scenario": "slew_img_smc",
@@ -3903,35 +3903,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 313.23762607574463,
-  "wall_engine_s": 0.140066716
+  "wall_engine_s": 0.268359823
  },
  {
   "scenario": "slew_img_smc",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.010970524011422228,
-  "engine": 0.010970524011422228,
-  "ratio": 1.0,
+  "engine": 0.011046871452275064,
+  "ratio": 1.0069593248939928,
   "req": 0.01,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 313.23762607574463,
-  "wall_engine_s": 0.140066716
+  "wall_engine_s": 0.268359823
  },
  {
   "scenario": "slew_img_smc",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.002758935346553623,
-  "engine": 0.002758935346553623,
-  "ratio": 1.0,
+  "engine": 0.0027600849520191414,
+  "ratio": 1.0004166844529192,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 313.23762607574463,
-  "wall_engine_s": 0.140066716
+  "wall_engine_s": 0.268359823
  },
  {
   "scenario": "slew_rw_rcs",
@@ -3945,35 +3945,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 319.3770840167999,
-  "wall_engine_s": 0.150493643
+  "wall_engine_s": 0.264985266
  },
  {
   "scenario": "slew_rw_rcs",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.006262269475542446,
-  "engine": 0.006262269417342344,
-  "ratio": 0.9999999907062285,
+  "engine": 0.0061684201200176625,
+  "ratio": 0.9850135233095101,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 319.3770840167999,
-  "wall_engine_s": 0.150493643
+  "wall_engine_s": 0.264985266
  },
  {
   "scenario": "slew_rw_rcs",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.0027954958713652302,
-  "engine": 0.0027954958713652302,
-  "ratio": 1.0,
+  "engine": 0.002795449061405228,
+  "ratio": 0.9999832552212,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 319.3770840167999,
-  "wall_engine_s": 0.150493643
+  "wall_engine_s": 0.264985266
  },
  {
   "scenario": "slew_vscmg",
@@ -3987,35 +3987,35 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 334.5662589073181,
-  "wall_engine_s": 0.143190391
+  "wall_engine_s": 0.28769409
  },
  {
   "scenario": "slew_vscmg",
   "metric": "ape_los_on_target_p9973",
   "unit": "deg",
   "matlab": 0.007253681202601475,
-  "engine": 0.007253681252846958,
-  "ratio": 1.0000000069268944,
+  "engine": 0.007204377984357731,
+  "ratio": 0.9932030072915168,
   "req": 0.01,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 334.5662589073181,
-  "wall_engine_s": 0.143190391
+  "wall_engine_s": 0.28769409
  },
  {
   "scenario": "slew_vscmg",
   "metric": "wheel_momentum_peak",
   "unit": "N m s",
   "matlab": 0.004124198185984917,
-  "engine": 0.004124198185984917,
-  "ratio": 1.0,
+  "engine": 0.004122791548918162,
+  "ratio": 0.9996589307779788,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 334.5662589073181,
-  "wall_engine_s": 0.143190391
+  "wall_engine_s": 0.28769409
  },
  {
   "scenario": "sun_acq_rotor_img",
@@ -4029,230 +4029,230 @@
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2275.85897898674,
-  "wall_engine_s": 0.960238274
+  "wall_engine_s": 2.014193784
  },
  {
   "scenario": "sun_acq_rotor_img",
   "metric": "power_margin_orbit",
   "unit": "W",
   "matlab": 0.9352492507157784,
-  "engine": 0.9352492505762023,
-  "ratio": 0.9999999998507606,
+  "engine": 0.9512496438718101,
+  "ratio": 1.0171081592888591,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2275.85897898674,
-  "wall_engine_s": 0.960238274
+  "wall_engine_s": 2.014193784
  },
  {
   "scenario": "sun_acq_rotor_img",
   "metric": "battery_dod_orbit",
   "unit": "%",
   "matlab": 10.544574838124966,
-  "engine": 10.544574838137821,
-  "ratio": 1.0000000000012192,
+  "engine": 10.497762234913012,
+  "ratio": 0.9955605034882299,
   "req": null,
   "pass_matlab": null,
   "pass_engine": null,
   "agree": null,
   "wall_matlab_s": 2275.85897898674,
-  "wall_engine_s": 0.960238274
+  "wall_engine_s": 2.014193784
  },
  {
   "scenario": "sun_fine_img",
   "metric": "sun_angle_p95",
   "unit": "deg",
   "matlab": 0.005962655454780056,
-  "engine": 0.005969383246429632,
-  "ratio": 1.0011283213830815,
+  "engine": 0.006015148241416333,
+  "ratio": 1.0088035921301128,
   "req": 5,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 2438.085629940033,
-  "wall_engine_s": 0.937020502
+  "wall_engine_s": 2.121055591
  },
  {
   "scenario": "sun_fine_img",
   "metric": "power_margin_orbit",
   "unit": "W",
   "matlab": -1.2024305362999328,
-  "engine": -1.202430476697121,
-  "ratio": 0.9999999504313888,
+  "engine": -1.1866542568721252,
+  "ratio": 0.9868796749986459,
   "req": 0,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2438.085629940033,
-  "wall_engine_s": 0.937020502
+  "wall_engine_s": 2.121055591
  },
  {
   "scenario": "sun_fine_img",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.025921079241304,
-  "engine": 5.025921027856286,
-  "ratio": 0.9999999897759998,
+  "engine": 5.026105185874455,
+  "ratio": 1.0000366314214346,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2438.085629940033,
-  "wall_engine_s": 0.937020502
+  "wall_engine_s": 2.121055591
  },
  {
   "scenario": "sun_mtq_ais",
   "metric": "sun_angle_last_orbit_p95",
   "unit": "deg",
   "matlab": 87.26712701014657,
-  "engine": 87.26728117574987,
-  "ratio": 1.000001766594233,
+  "engine": 88.3827917077586,
+  "ratio": 1.0127844783692983,
   "req": 20,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1692.3752858638763,
-  "wall_engine_s": 0.53218065
+  "wall_engine_s": 3.745581451
  },
  {
   "scenario": "sun_mtq_ais",
   "metric": "power_margin_last_orbit",
   "unit": "W",
   "matlab": 4.826035570590442,
-  "engine": 4.826034421162089,
-  "ratio": 0.9999997618276253,
+  "engine": 4.793976330162332,
+  "ratio": 0.9933570235943812,
   "req": 0,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1692.3752858638763,
-  "wall_engine_s": 0.53218065
+  "wall_engine_s": 3.745581451
  },
  {
   "scenario": "sun_mtq_ais",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.5111282819849403,
-  "engine": 1.5111282849621837,
-  "ratio": 1.0000000019702122,
+  "engine": 1.5111352264832016,
+  "ratio": 1.0000045955716295,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1692.3752858638763,
-  "wall_engine_s": 0.53218065
+  "wall_engine_s": 3.745581451
  },
  {
   "scenario": "sun_spin_ais",
   "metric": "sun_spin_entry",
   "unit": "min",
   "matlab": 63.440000000000005,
-  "engine": 63.223333333333336,
-  "ratio": 0.9965846994535519,
+  "engine": 70.52333333333334,
+  "ratio": 1.1116540563261874,
   "req": 95,
   "pass_matlab": 1,
   "pass_engine": 1,
   "agree": true,
   "wall_matlab_s": 1520.2249228954315,
-  "wall_engine_s": 0.395952548
+  "wall_engine_s": 3.887033622
  },
  {
   "scenario": "sun_spin_ais",
   "metric": "sun_angle_last_orbit",
   "unit": "deg",
   "matlab": 110.85255003368825,
-  "engine": 142.34976005965504,
-  "ratio": 1.2841360890335383,
+  "engine": 40.46021539254602,
+  "ratio": 0.3649912914069194,
   "req": 20,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1520.2249228954315,
-  "wall_engine_s": 0.395952548
+  "wall_engine_s": 3.887033622
  },
  {
   "scenario": "sun_spin_ais",
   "metric": "spin_rate_error_last_orbit",
   "unit": "deg/s",
   "matlab": 1.393503366382601,
-  "engine": 1.9540002372320848,
-  "ratio": 1.4022213970709514,
+  "engine": 0.8975953380278716,
+  "ratio": 0.6441285752742325,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1520.2249228954315,
-  "wall_engine_s": 0.395952548
+  "wall_engine_s": 3.887033622
  },
  {
   "scenario": "sun_spin_ais",
   "metric": "sun_spin_share_last_orbit",
   "unit": "%",
   "matlab": 0.7318348144276007,
-  "engine": 0.0,
-  "ratio": 0.0,
+  "engine": 19.41104722077017,
+  "ratio": 26.523809523809522,
   "req": 90,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1520.2249228954315,
-  "wall_engine_s": 0.395952548
+  "wall_engine_s": 3.887033622
  },
  {
   "scenario": "sun_spin_ais",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 1.9716146642231993,
-  "engine": 1.964137810899969,
-  "ratio": 0.9962077512107691,
+  "engine": 1.9316399977210286,
+  "ratio": 0.9797249091176138,
   "req": 0.5,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 1520.2249228954315,
-  "wall_engine_s": 0.395952548
+  "wall_engine_s": 3.887033622
  },
  {
   "scenario": "target_img",
   "metric": "ape_los_p9973",
   "unit": "deg",
   "matlab": 0.011728611004940851,
-  "engine": 0.01162914241745898,
-  "ratio": 0.9915191502693738,
+  "engine": 0.017213779598920342,
+  "ratio": 1.4676741850905262,
   "req": 0.01,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2566.2311038970947,
-  "wall_engine_s": 1.004557607
+  "wall_engine_s": 2.250511725
  },
  {
   "scenario": "target_img",
   "metric": "ake_los_p9973",
   "unit": "deg",
   "matlab": 0.01151017801651256,
-  "engine": 0.011436750574903787,
-  "ratio": 0.9936206510878083,
+  "engine": 0.01701366693560197,
+  "ratio": 1.4781410775049768,
   "req": 0.005,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2566.2311038970947,
-  "wall_engine_s": 1.004557607
+  "wall_engine_s": 2.250511725
  },
  {
   "scenario": "target_img",
   "metric": "power_mean",
   "unit": "W",
   "matlab": 5.064444501751366,
-  "engine": 5.064444530939061,
-  "ratio": 1.000000005763257,
+  "engine": 5.0646608199468846,
+  "ratio": 1.0000427131140333,
   "req": 2,
   "pass_matlab": 0,
   "pass_engine": 0,
   "agree": true,
   "wall_matlab_s": 2566.2311038970947,
-  "wall_engine_s": 1.004557607
+  "wall_engine_s": 2.250511725
  }
 ]
