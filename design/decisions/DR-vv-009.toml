@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-vv-009"
+decisions = []
+title = "The attitude and orbit referents"
+group = "vv"
+parent = "v1"
+owner_team = "vv"
+status = "proposed"
+owner_question = [13, 14]
+owner_question_stage = "S13"
+items = ["TS12", "TS12-OREKIT"]
+context = "Engine-against-twin parity is one author's verification. Basilisk 2.12.2 is on PyPI (its SPICE and magnetic data come through pooch from GitHub); NASA 42 is GitHub only (403 through the proxy). orekit-jpype 13.1.9.0 is on PyPI with its jars; orekit-data is not, and gitlab.orekit.org is unreachable."
+current = "no independent attitude or orbit referent"
+choice = "The attitude referent is Basilisk alone, on scenarios that need no SPICE or downloaded field; NASA 42 is recorded as unobtainable unless GitHub access to nasa/42 is granted. Orekit's data is composed from astropy-iers-data (leap seconds, EOP) and the committed EGM2008 file; gravity, frames and drag first, the third body last. S13.1 (the developer's proposal, unsigned)."
+rationale = "It uses what the registries give; a referent is only a referent if it is not this project's code."
+consequences = "Three shared Basilisk scenarios within about 0.1 deg; a 7-day Orekit orbit within 100 m along track; the Sun and Moon ephemeris for Orekit has no registry source and is last."
+sets = ["tests and tools (a referent is a test fixture, not a design node), to be built in S13.12; the references ledger's rows (DR-vv-004) change then; none is made by this record"]
+revisit_when = "access to nasa/42 or the Orekit data is granted"
+signature = {}
+
+[[option]]
+name = "Basilisk alone; Orekit data composed from astropy-iers-data and EGM2008"
+evidence = "TECHNICAL_ROADMAP TS12; docs/S13_INVENTORY.md section 3 decision 13 and 14"
+rejected_because = ""
+
+[[option]]
+name = "wait for 42 and the Orekit data zip"
+evidence = "the network"
+rejected_because = "both are unreachable today, and Basilisk and Orekit cover the shared scenarios"

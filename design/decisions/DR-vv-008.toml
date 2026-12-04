@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-vv-008"
+decisions = []
+title = "Dispersion pedigree"
+group = "vv"
+parent = "v2"
+owner_team = "vv"
+status = "proposed"
+owner_question = 7
+owner_question_stage = "S13"
+items = ["A15"]
+context = "Every dispersion is uniform and has no stated source (engine_campaigns.py:46-80)."
+current = "all uniform, no source"
+choice = "A dispersion carries a dist (uniform or normal) and a source field; an unsourced dispersion is reported by name in the claim, not refused. S13.1 (the developer's proposal, unsigned)."
+rationale = "A refusal would stop every existing campaign for a missing citation; reporting keeps them flying and visible."
+consequences = "A normal dispersion's mean and sigma agree with their standard error over 5,000 draws; an unsourced one is labelled."
+sets = ["the dispersions' definition (campaign code and cases), to be stated in S13.4 (A15); the change lands in its S13 step, none is made by this record"]
+revisit_when = "the owner wants an unsourced dispersion refused"
+signature = {}
+
+[[option]]
+name = "dist and source fields; unsourced reported, not refused"
+evidence = "TECHNICAL_ROADMAP A15; docs/S13_INVENTORY.md section 3 decision 7"
+rejected_because = ""
+
+[[option]]
+name = "an unsourced dispersion is refused"
+evidence = "the evidence rule"
+rejected_because = "every present campaign would be refused before its sources are written"

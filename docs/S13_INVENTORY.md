@@ -208,26 +208,32 @@ other step's evidence.
 
 ## 3 · Owner decisions, each with the developer's default
 
-| # | question | default |
+| # | question | default | record |
 |---|---|---|
-| 1 | Which loops are "every mode" for margins (T1) | each mode's closed attitude loop (detumble, nadir hold, fine hold, slew); the magnetic loops by the Floquet certificate, kept; a delay margin for each sampled loop |
-| 2 | Sensitivity sample sizes (T2) | Morris r = 20 trajectories; Sobol n = 1,024 only if Morris ranks more than 5 factors; the search seeded and budgeted at 200 runs |
-| 3 | The budget's combination rule (A4) | biases linear, random RSS, periodic at peak, summed (ECSS-E-HB-60-10A); the flown term from a campaign, not one run |
-| 4 | The default interpretation and confidence (A6) | temporal p99.73 for pointing and knowledge (ECSS-E-ST-60-10C) at 95 % confidence; other requirements "each run"; a case may override |
-| 5 | The adverse corner (A9) | by the seeded search, starting from a stated sign table |
-| 6 | Credibility levels (T3) | from the repository's evidence only; no validation level above 1 without an independent referent |
-| 7 | Dispersion pedigree (A15) | `dist` and `source` fields; an unsourced dispersion is reported, not refused |
-| 8 | May robustness break the mass budget (Y6) | no: the move is blocked and the family reported infeasible with the cause |
-| 9 | The tracker gate (S6) | chi-square 99.9 % at 3 dof (16.27), reinitialise after 30 consecutive refusals |
-| 10 | The vector gate (G10) | the tangent plane's 2 dof, 13.8155 at 99.9 % |
-| 11 | Pointing allocations (D2): payload alignment, thermal distortion, RPE value and window, CMG/VSCMG imbalance | refused by name until the owner states them; the developer proposes none |
-| 12 | The eclipse window (S3) | 60 s half width |
-| 13 | The attitude referents (TS12) | Basilisk alone; 42 recorded as unobtainable unless GitHub access to `nasa/42` is granted |
-| 14 | Orekit's data (TS12-OREKIT) | composed from `astropy-iers-data` and the committed EGM2008 file; gravity, frames and drag first, the third body last |
-| 15 | Where the validation readers live (P13) | Python in `tools/` for the campaign; Rust only for the OEM export |
-| 16 | The validation campaign's scope this release (VAL) | items 3, 4, 7 and the reachable parts of 5 and 6; items 1, 2 and DTM2020's outputs stated as open with the hosts they need |
-| 17 | OEM | export first, frame written as ICRF; import and OPM later |
-| 18 | The tip-off envelope and LEOP (TS9) | 2/10/20/30 deg/s on the three principal axes; LEOP of one day; the dated storm stays with S12's decision 8 |
+| 1 | Which loops are "every mode" for margins (T1) | each mode's closed attitude loop (detumble, nadir hold, fine hold, slew); the magnetic loops by the Floquet certificate, kept; a delay margin for each sampled loop | DR-ctl-002 |
+| 2 | Sensitivity sample sizes (T2) | Morris r = 20 trajectories; Sobol n = 1,024 only if Morris ranks more than 5 factors; the search seeded and budgeted at 200 runs | DR-vv-006 |
+| 3 | The budget's combination rule (A4) | biases linear, random RSS, periodic at peak, summed (ECSS-E-HB-60-10A); the flown term from a campaign, not one run | DR-pnt-001 |
+| 4 | The default interpretation and confidence (A6) | temporal p99.73 for pointing and knowledge (ECSS-E-ST-60-10C) at 95 % confidence; other requirements "each run"; a case may override | DR-kpi-002 |
+| 5 | The adverse corner (A9) | by the seeded search, starting from a stated sign table | DR-vv-006 |
+| 6 | Credibility levels (T3) | from the repository's evidence only; no validation level above 1 without an independent referent | DR-vv-007 |
+| 7 | Dispersion pedigree (A15) | `dist` and `source` fields; an unsourced dispersion is reported, not refused | DR-vv-008 |
+| 8 | May robustness break the mass budget (Y6) | no: the move is blocked and the family reported infeasible with the cause | DR-design-006 |
+| 9 | The tracker gate (S6) | chi-square 99.9 % at 3 dof (16.27), reinitialise after 30 consecutive refusals | DR-nav-002 |
+| 10 | The vector gate (G10) | the tangent plane's 2 dof, 13.8155 at 99.9 % | DR-nav-002 |
+| 11 | Pointing allocations (D2): payload alignment, thermal distortion, RPE value and window, CMG/VSCMG imbalance | refused by name until the owner states them; the developer proposes none | DR-pnt-002 |
+| 12 | The eclipse window (S3) | 60 s half width | DR-kpi-003 |
+| 13 | The attitude referents (TS12) | Basilisk alone; 42 recorded as unobtainable unless GitHub access to `nasa/42` is granted | DR-vv-009 |
+| 14 | Orekit's data (TS12-OREKIT) | composed from `astropy-iers-data` and the committed EGM2008 file; gravity, frames and drag first, the third body last | DR-vv-009 |
+| 15 | Where the validation readers live (P13) | Python in `tools/` for the campaign; Rust only for the OEM export | DR-vv-010 |
+| 16 | The validation campaign's scope this release (VAL) | items 3, 4, 7 and the reachable parts of 5 and 6; items 1, 2 and DTM2020's outputs stated as open with the hosts they need | DR-vv-010 |
+| 17 | OEM | export first, frame written as ICRF; import and OPM later | DR-env-012 |
+| 18 | The tip-off envelope and LEOP (TS9) | 2/10/20/30 deg/s on the three principal axes; LEOP of one day; the dated storm stays with S12's decision 8 | DR-vv-011 |
+
+S13.1 (the developer's, unsigned): the 18 decisions are recorded in `design/decisions/` on these defaults, in 14 records
+(DR-ctl-002, DR-vv-006 to -011, DR-pnt-001 and -002, DR-kpi-002 and -003, DR-design-006, DR-nav-002, DR-env-012), each with
+`owner_question_stage = "S13"`; decision 11's record proposes no value. The two owner asks found by S12.19's design loop
+(each case's electronics, harness and bracket mass; req.ppk, the ADCS peak power) are in DR-design-007, with no default.
+No record changes the design: each says which S13 step lands its change.
 
 ## 4 · Blocked by the network
 

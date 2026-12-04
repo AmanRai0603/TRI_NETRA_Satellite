@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-ctl-002"
+decisions = []
+title = "Which loops report margins"
+group = "ctl"
+parent = "gc"
+owner_team = "ctl"
+status = "proposed"
+owner_question = 1
+owner_question_stage = "S13"
+items = ["T1"]
+context = "No loop reports a gain, phase, modulus or delay margin; the 'margin' in adcs-sim/run.rs:245 is the deadline. Only ctl_floquet_certificate (S7.15b) certifies the coils-only nadir loop. S13's done-when is 'every mode reports margins'."
+current = "one Floquet certificate (coils-only nadir loop); no other margin"
+choice = "'Every mode' is each mode's closed attitude loop (detumble, nadir hold, fine hold, slew), each reporting gain, phase and modulus margin from its linearisation; the magnetic loops keep the Floquet certificate; every sampled loop also reports a delay margin (phase margin over gain crossover, in ticks). S13.1 (the developer's proposal, unsigned)."
+rationale = "The modes the satellite flies are the modes that are judged; the Floquet certificate is the periodic-system form of the same question and stays where it is exact."
+consequences = "Each mode's loop gets margin rows beside its performance rows; a loop with no margin (Kd = 0) says 'no margin' by name."
+sets = ["design nodes of the ctl group (linearisation, open-loop response, margins, mu over the dispersion corners, the filter lag G14), to be stated in S13.7 as ctl_margin_*; the change lands in its S13 step (section 5 of the inventory), none is made by this record"]
+revisit_when = "a mode is added, or the owner names a loop out of scope"
+signature = {}
+
+[[option]]
+name = "each mode's closed loop; Floquet kept for the magnetic loops; a delay margin for each sampled loop"
+evidence = "TECHNICAL_ROADMAP T1; docs/S13_INVENTORY.md section 3 decision 1"
+rejected_because = ""
+
+[[option]]
+name = "margins for the pointing modes' attitude loops only"
+evidence = "the done-when says every mode"
+rejected_because = "leaves detumble and slew without a margin, against S13's done-when"

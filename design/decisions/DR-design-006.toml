@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-design-006"
+decisions = []
+title = "May the robustness move break the mass budget"
+group = "design"
+parent = "ct2"
+owner_team = "design"
+status = "proposed"
+owner_question = 8
+owner_question_stage = "S13"
+items = ["Y6"]
+context = "The design loop's robustness node raises authority with no did-it-help check, ignores the budget and deletes the previous pass's runs (tools/pipeline_verify.py:425-502; design/groups/looprules.pc:487-525)."
+current = "robustness raises authority without checking the budget or its effect"
+choice = "No: a robustness move that breaks the mass budget is blocked, and the family is reported infeasible with the cause. S13.1 (the developer's proposal, unsigned)."
+rationale = "The budget is a stated line; a move that crosses it is not robustness but a different design."
+consequences = "A move after which the pass rate falls is undone and its lever closed; a budget-breaking move is blocked."
+sets = ["the looprules nodes of the design group, to be stated in S13.10 (Y6); the change lands in its S13 step, none is made by this record"]
+revisit_when = "the owner allows a stated mass growth for robustness"
+signature = {}
+
+[[option]]
+name = "block the move, report infeasible with the cause"
+evidence = "TECHNICAL_ROADMAP Y6; docs/S13_INVENTORY.md section 3 decision 8"
+rejected_because = ""
+
+[[option]]
+name = "allow it and report the mass"
+evidence = "the loop today"
+rejected_because = "a budget the loop may break is not a budget"

@@ -8,6 +8,9 @@ import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FILES = sorted((ROOT / "design" / "decisions").glob("DR-*.toml"))
+# S13.1: the records of stage S13 are the developer's proposals; a revision carries them into the design in the S13 step that
+# lands each (docs/S13_INVENTORY.md section 5), so until then the regression copy does not hold them.
+NOT_YET_IN_DESIGN = "S13"
 REQUIRED = ["schema", "id", "decisions", "title", "group", "parent", "owner_team", "status", "context", "current", "choice",
             "rationale", "consequences", "signature", "option"]
 COVER = ["DD8", "DD2", "DD39", "DD15", "DD40", "DD50", "DD12", "DD59", "DD60", "DD9", "DD61", "DD14", "DD19", "DD46", "DD47",
@@ -20,7 +23,7 @@ def load():
 
 def test_records_complete_and_unsigned():
     recs = load()
-    assert len(recs) == 36
+    assert len(recs) == 36 + 15
     for f, d in recs.items():
         assert not [k for k in REQUIRED if k not in d], f.name
         assert d["status"] == "proposed", f.name
@@ -52,10 +55,26 @@ def test_s12_questions_carried_once():
     assert sorted(carried) == list(range(1, 25)), sorted(carried)
 
 
+def test_s13_questions_carried_once():
+    """S13.1: every owner decision 1-18 of docs/S13_INVENTORY.md section 3 is carried by exactly one record, on its default,
+    proposed and unsigned; the two owner asks of S12.19 (DR-design-007) carry no default and no question number."""
+    carried = []
+    recs = load()
+    for d in recs.values():
+        if d.get("owner_question_stage") == "S13" and "owner_question" in d:
+            n = d["owner_question"]
+            carried += n if isinstance(n, list) else [n]
+    assert sorted(carried) == list(range(1, 19)), sorted(carried)
+    ask = recs[ROOT / "design" / "decisions" / "DR-design-007.toml"]
+    assert ask["choice"] == "" and ask["owner_ask"] == ["S12.19-mass", "S12.19-power"]
+    pnt = recs[ROOT / "design" / "decisions" / "DR-pnt-002.toml"]
+    assert pnt["choice"].startswith("Refused by name until the owner states the values; the developer proposes none")
+
+
 def test_regression_copy_holds_them():
     c = sqlite3.connect(ROOT / "tests" / "regression" / "design.tndb")
     got = {r[0]: r[1] for r in c.execute("SELECT id, group_id FROM design_node WHERE kind = 'decision'")}
-    recs = load()
+    recs = {f: d for f, d in load().items() if d.get("owner_question_stage") != NOT_YET_IN_DESIGN}
     assert len(got) == len(recs)
     for f, d in recs.items():
         nid = d["id"].lower().replace("-", "_")

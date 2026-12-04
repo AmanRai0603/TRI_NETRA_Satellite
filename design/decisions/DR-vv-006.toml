@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-vv-006"
+decisions = []
+title = "Sensitivity sample sizes and the adverse corner"
+group = "vv"
+parent = "v1"
+owner_team = "vv"
+status = "proposed"
+owner_question = [2, 5]
+owner_question_stage = "S13"
+items = ["T2", "A9"]
+context = "The sensitivity analysis is a one-at-a-time tornado (tools/health.py:115-166); no Morris, Sobol or worst-case search exists, and the failing runs' directories are deleted (engine_campaigns.py:390). Edge campaigns take random directions with 'all upper bounds' assumed adverse and the dispersions left out (engine_campaigns.py:43-80), so they are not worst cases."
+current = "one-at-a-time tornado; random-direction edge campaigns with all-upper bounds assumed adverse"
+choice = "Morris with r = 20 trajectories; Sobol with n = 1,024 only if Morris ranks more than 5 factors; the worst-case search is seeded and budgeted at 200 runs. The adverse corner is found by that seeded search, starting from a stated sign table, not assumed from the bounds. S13.1 (the developer's proposal, unsigned)."
+rationale = "Morris ranks cheaply and says whether a variance method is worth its cost; a seed and a budget make the search repeatable and bounded; a stated sign table is the starting point, the search the proof."
+consequences = "Each failing closure names its drivers; A9's edge campaigns take the searched corner (y = 3 - x1 + x2 gives (lo, hi), not all-upper)."
+sets = ["a method node and a sensitivity/search campaign type, to be stated in S13.9 (T2, then A9), the sample sizes as stated parameters so the owner changes them in one place; the change lands in its S13 step, none is made by this record"]
+revisit_when = "Morris ranks more than 5 factors and the 200-run budget is not enough, or a campaign's cost changes"
+signature = {}
+
+[[option]]
+name = "Morris r = 20; Sobol n = 1,024 only above 5 factors; a seeded search of 200 runs from a sign table"
+evidence = "TECHNICAL_ROADMAP T2, A9; docs/S13_INVENTORY.md section 3 decision 2 and 5"
+rejected_because = ""
+
+[[option]]
+name = "Sobol on every factor"
+evidence = "Saltelli"
+rejected_because = "n(2k+2) runs for k factors is not affordable on every campaign; Morris says first whether it is needed"

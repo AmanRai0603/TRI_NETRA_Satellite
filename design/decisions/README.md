@@ -14,6 +14,14 @@ the group that owns it as a node of kind `decision`, so the regression copy hold
 - `sets` names where the choice lands: one stated node or one switch, so the owner can change it in one place.
 - `signature` stays empty until the owner signs.
 
+**S13.1.** The 18 owner decisions of `docs/S13_INVENTORY.md` section 3 are carried the same way, in 14 records with
+`owner_question_stage = "S13"` (`owner_question` a number or a list), each on its default, proposed and unsigned. Decision 11
+(DR-pnt-002) is refused by name until the owner states the values; the developer proposes none. DR-design-007 is not a
+decision but two owner asks found by S12.19's design loop (each case's electronics, harness and bracket mass; req.ppk): it
+carries `owner_ask` instead of `owner_question` and an empty `choice`. The S13 records are not yet nodes of the regression
+copy: a revision in the S13 step that lands each carries it in (`tests/test_decisions.py` holds the S11 and S12 records to the
+regression copy and the S13 records to their files, every decision 1-18 carried once).
+
 Thirty-six records (S11: twenty; S12.1: sixteen new, two amended): the 15 decisions of `docs/DESIGN_DECISIONS.md` that most need one, and five of the inventory's owner
 questions that none of the 15 covers (A5, F5, O12, TS11, M5).
 
