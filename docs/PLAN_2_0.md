@@ -1,14 +1,17 @@
 # The plan to 2.0.0
 
-> **Answer first.** One release, **2.0.0**, at the end of S17. Before it, the database and the code are built
-> **in parallel** and everything is fixed; the people take the design over only **after** the release
-> (re-planned on the owner's word, 6 Oct 2026, "The re-plan of 6 October", below). The stages to 2.0.0:
+> **Answer first.** **2.0.0** ships the application and the database after S13, S8 and S17; the rest of the
+> technical upgrade follows as **2.1 (S14), 2.2 (S15) and 2.3 (S16)** (re-planned on the user's word,
+> 4 Dec 2026, "The re-plan of 4 December", below; before it, 6 Oct 2026, "The re-plan of 6 October"). The database
+> and the code are built **in parallel**; the people take the design over only **after** 2.0.0. The stages to 2.0.0:
 > 1. ground and the model (S0, S1);
 > 2. the database (S2–S4);
 > 3. everything computed from the database, the flight software included (S5–S7);
-> 4. the technical upgrade, made by the developer in the code and in the database together (S11–S16);
+> 4. the technical upgrade's first half, made by the developer in the code and in the database together (S11–S13);
 > 5. the application: open the database, see it, run the engine, see the impact (S8);
-> 6. the one release (S17).
+> 6. the release 2.0.0 (S17);
+> 7. the upgrade's second half as releases: 2.1 devices and GNC (S14), 2.2 flight-software assurance (S15),
+>    2.3 OILS and HILS ready (S16).
 >
 > After it, the ownership stage (S18–S21): people, keys and the drive; the switch-over; each group taking its
 > branch over, understanding it, breaking it down further and editing it in the application, release after
@@ -47,8 +50,9 @@ This page is only how we get there. It replaces:
 
 The phase ids are S0–S21 so they do not collide with the roadmap's item ids (E, M, G, F, A, Y, T, P, O, TS, DD,
 DB, D, B). They keep the numbers they were given on 5 October, so every commit and result that names one still
-points at the right phase; the re-plan changed their order, not their names. The order is: S0–S7, S11–S16, S8,
-S17, then S18–S21 after the release (S18 and S19 were S9 and S10).
+points at the right phase; the re-plans changed their order, not their names. The order is (since 4 Dec 2026):
+S0–S7, S11–S13, S8, S17 (2.0.0), then S14 (2.1), S15 (2.2), S16 (2.3); S18–S21 after 2.0.0 (S18 and S19 were S9
+and S10).
 
 ## Why one release, 2.0.0
 
@@ -74,6 +78,24 @@ After it, once the ownership stage (S18–S21) has handed each group to its peop
 | today's design | the application, from the drive, for everyone | whenever anyone opens it |
 | a released design, with its flight images | the system engineer, and no one else | when today's design is right |
 | a programme decision | the programme manager, as a release of the programme's branch | after a released design |
+
+## The re-plan of 4 December
+
+On 4 December 2026, with S12 done and S13's inventory written, the user (for the owner) moved the application
+forward: **release the application and the database after S13, and ship the rest of the upgrade as updates.**
+People get the real tool about two months earlier, and their use shapes S14–S16. What changed:
+
+| was (6 October) | now (4 December) |
+|---|---|
+| S11–S16, then S8, then S17 the one release | S11–S13, then S8, then S17 = 2.0.0; then S14 = 2.1, S15 = 2.2, S16 = 2.3, each a release with its own re-fly, notes and tag |
+| one tag, `v2.0.0` | a tag per release: `v2.0.0`, `v2.1.0`, `v2.2.0`, `v2.3.0` |
+| 2.0.0's flight software assured (S15) and its rigs proven on emulation (S16) | 2.0.0's flight software **not yet assured**: no TM/TC, reproducible build, coverage or MISRA evidence until 2.2; the release notes say so plainly, and no 2.0.0 image is to be treated as qualified |
+| the application's flight build seals with S15's reproducibility | 2.0.0's flight build works as today; "seal" carries its full guarantee from 2.2 |
+
+What did not change: every phase's contents and done-when, the database/code boundary, the gates and the parity
+checks on every release, the ownership stage after 2.0.0, and that the owner says "Ship" and pushes each tag.
+Possible rework: if S14 or S15 changes how runs, faults or flight images are stored, the application follows in
+the same release.
 
 ## The re-plan of 6 October
 
@@ -271,12 +293,12 @@ The estimate is about half the tokens of S6–S7 for the same work. Each phase's
 | **4 · The technical upgrade, code and database together** | S11 Corrections (U0) | 1.0.0's wrong results and critical defects fixed, in the code and in the database in the same commit, each with a test that failed before | review each phase's merge | M–L |
 | | S12 Environment, frames, requirements, orbit (U1) | cited environment and frames; the propagator's fixes | review each phase's merge | L |
 | | S13 Margins, statistics, budgets (U2) | stability margins, statistics with confidence, budgets by error class, independent referents | review each phase's merge | L |
-| | S14 Devices, GNC, completeness (U3) | devices against datasheets, the GNC items, FDIR, the FMECA and its fault matrix | review each phase's merge | L |
-| | S15 Flight-software assurance (U4) | robustness, TM/TC, coverage and MISRA on the generated code, reproducible flight builds, Renode soft OILS | review each phase's merge | L |
-| | S16 OILS and HILS ready (U5, code side) | board targets, the rig host, timing, the HILS procedures as cases; proven on emulation | **choose the board and the lab (H1, H4)** | M–L |
 | **5 · The application** | S8 The application | one installed application (and its page): open the database, see the whole design and its health, run the time engine (SILS, campaigns, soft OILS), see the impact of a change on every closure and KPI; the flight build | — (proven by CI, no trial) | L |
-| **6 · The one release** | S17 Release 2.0.0 | the whole chain from the drive, every closure answered or named, the release notes, the tag | **say "Ship 2.0.0", push the tag** | M |
-| **7 · Ownership, after 2.0.0** | S18 The people and the drive (was S9) | a guide per role; START HERE for people; keys; sharing | **name people, share, register keys** | S–M |
+| **6 · The release** | S17 Release 2.0.0 | the whole chain from the drive, every closure answered or named, the release notes, the tag | **say "Ship 2.0.0", push the tag** | M |
+| **7 · The upgrade's second half, as releases** | S14 Devices, GNC, completeness (U3) → **2.1** | devices against datasheets, the GNC items, FDIR, the FMECA and its fault matrix | review each phase's merge | L |
+| | S15 Flight-software assurance (U4) → **2.2** | robustness, TM/TC, coverage and MISRA on the generated code, reproducible flight builds, Renode soft OILS | review each phase's merge | L |
+| | S16 OILS and HILS ready (U5, code side) → **2.3** | board targets, the rig host, timing, the HILS procedures as cases; proven on emulation | **choose the board and the lab (H1, H4)** | M–L |
+| **8 · Ownership, after 2.0.0** | S18 The people and the drive (was S9) | a guide per role; START HERE for people; keys; sharing | **name people, share, register keys** | S–M |
 | | S19 Switch-over (was S10) | the first released design signed by people, with its flight images; `env` round the whole cycle, no developer | **do the round** | M |
 | | S20 Each group takes its branch over | the developer's revisions since S3 signed or answered by their owners, group by group; understanding through the application's views | **sign, or ask** | L |
 | | S21 Breakdown and editing | groups break their branches down further and edit them in the application; each change released as usual; new features as application releases | the groups | continuing |
@@ -579,6 +601,9 @@ Zip 1.x carries the converted methods to the drive as a corrected conversion, si
 
 ## Stage 4 · The technical upgrade, code and database together
 
+> **Since 4 Dec 2026** S11–S13 come before the application and 2.0.0; S14, S15 and S16 below follow 2.0.0 as the
+> releases 2.1, 2.2 and 2.3 ("The re-plan of 4 December"). Their contents are unchanged and stay here.
+
 Each phase is made by the developer, in parallel:
 - the **code** half (toolbox, engine core, runtime, rigs, translators) by pull request, as always;
 - the **design** half as revisions of the database, in the same commit: each a transcription from a cited source,
@@ -691,8 +716,8 @@ waits for the first board run is your decision (below).
 ### S8 · The application
 
 One application, installed and as a page, the same screens. You point it at the database (the drive's folder, or
-a copy) and it shows the whole design and runs it. It is built after the technical upgrade, so it shows the
-design as 2.0.0 ships it.
+a copy) and it shows the whole design and runs it. It is built after S13 (since 4 Dec 2026), so it shows the
+design as 2.0.0 ships it; S14–S16 add to the design and the application shows what they add, release by release.
 
 - **See:** the tree, group by group and node by node: every value with its state, maturity, range and source;
   every method, wire, mount, closure and loop; every case; who owns what. The health map with trace to cause, and
@@ -731,9 +756,9 @@ There is no trial in the middle: you first use the application as released.
 
 1. **The whole chain from the drive:**
    - the design as the developer leaves it (today's design, built from the drive's latest corrected conversion);
-   - its flight images on every target;
+   - its flight images on every target (not yet assured: S15's evidence comes in 2.2, and the notes say so);
    - every case and campaign re-flown;
-   - soft OILS on QEMU and Renode;
+   - soft OILS on QEMU (Renode comes with S15, in 2.2);
    - every closure answered, or named as open with its owner;
    - the health map;
    - the V&V report and the software verification report generated from it.
@@ -830,7 +855,8 @@ This phase does not end; it is how the design is worked from then on.
 ## What needs your word
 
 - **The decisions in S1:**
-  1. one release, 2.0.0, at the end of S17;
+  1. one release, 2.0.0, at the end of S17 (changed 4 Dec 2026: 2.0.0 after S13, S8 and S17; S14, S15 and S16 as
+     2.1, 2.2 and 2.3);
   2. the model: one recursive block, layers as perspectives;
   3. the role names, deputies, and the checker kept where a group asks;
   4. the mount table, `programme` and `systems` as groups, `case` dissolved;
@@ -853,7 +879,7 @@ This phase does not end; it is how the design is worked from then on.
 - **Each phase's merge.**
 - **Zip 1's upload** (done), the corrected conversions' (zip 1.x), and zip 2's at the release.
 - **The board and lab choices** (H1, H4), in S16.
-- **"Ship 2.0.0",** and the tag.
+- **"Ship 2.0.0",** and the tag; then "Ship" and the tag for each of 2.1, 2.2 and 2.3.
 - After the release: **the people**, **the switch-over date**, and **signing the developer's revisions** in S20,
   as the node, subsystem and system engineer (or the people you name).
 
@@ -931,4 +957,6 @@ supplies a relation.
 | Re-plan (6 Oct 2026) | given by the owner: the database and the code in parallel until the release; the upgrade S11–S16 before the application S8; no trial and no people before 2.0.0; the ownership stage S18–S21 after it ("The re-plan of 6 October") | this page; `CONTRIBUTING.md` |
 | S7 Every relation from the database | **done** (6 Nov 2026). Built-in nodes 0 of 1,275; the parity gate equal everywhere; the boundary check 0 problems and 0 exceptions in 1,916 files; the twin opens the database and flies only generated code; all 48 scenarios flown again by the final twin, the engine and the twin agreeing on all 129 judged verdicts (the twin's campaigns are flown with the S11 twin, S11.16) | `docs/S7_REPORT.md`, `docs/S7_INVENTORY.md`, `results/s7_inventory.json` |
 | S11 Corrections (U0) | **done** (10 Nov 2026; the owner's word for S12 on 12 Nov). Every verdict from one design function at a stated confidence (0.95), or "not demonstrated"; power whole-ADCS; the twin's frame equal to the engine's (Sun and nadir angle 0 over every sample of 80 scenarios); fault cases for the gyro, reset, timing and 25 bus faults. Gates: check_all 25 of 25, parity equal in every part, golden 80 bit-exact, engine and twin 171 of 171 verdicts. Neither case has a feasible design | `docs/S11_REPORT.md`, `docs/S11_PROGRESS.md`, `docs/S11_INVENTORY.md` |
-| S12 Environment, frames, requirements, orbit (U1) | **done, the owner's word for S13 pending** (2 Dec 2026; `docs/S12_REPORT.md`). Every requirement stated or refused (the design loop refuses both cases until ten lines are stated); every environment model names its source, 8 of 17 with a published-vector case, 2 in part, 7 owed with their reasons; 28 of 39 physics relations sourced (most from memory, marked), 8 unused, 3 owed. Gates on 5c7aa76c: check_all 25 of 25, parity equal in every part, golden 98 of 98. Unsigned, on `claude/brave-dijkstra-rshrb7`. |
+| S12 Environment, frames, requirements, orbit (U1) | **done; S13 started on the user's word (4 Dec 2026)** (2 Dec 2026; `docs/S12_REPORT.md`). Every requirement stated or refused (the design loop refuses both cases until ten lines are stated); every environment model names its source, 8 of 17 with a published-vector case, 2 in part, 7 owed with their reasons; 28 of 39 physics relations sourced (most from memory, marked), 8 unused, 3 owed. Gates on 5c7aa76c: check_all 25 of 25, parity equal in every part, golden 98 of 98. Unsigned, on `claude/brave-dijkstra-rshrb7`. |
+| Re-plan (4 Dec 2026) | given by the user for the owner: S11–S13, then the application S8, then 2.0.0 (S17); S14, S15, S16 as 2.1, 2.2, 2.3 ("The re-plan of 4 December") | this page |
+| S13 Margins, statistics, budgets (U2) | in progress (from 4 Dec 2026, on the user's word). Step 1 done: the inventory, 30 items (18 open, 9 partly fixed, 1 blocked: NASA 42), 18 owner decisions each with a default, 15 steps | `docs/S13_INVENTORY.md` |
