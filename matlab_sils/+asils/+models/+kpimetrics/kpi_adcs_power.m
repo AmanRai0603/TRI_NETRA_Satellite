@@ -1,7 +1,8 @@
 function [mean, peak, p_mtq, p_rw, p_rcs, p_sens, idx] = kpi_adcs_power(p_mtq, p_rw, p_rcs, p_sens, idx, ni)
 %KPI_ADCS_POWER  The power the ADCS draws [W] at the window's samples idx[0..ni], its coils', rotors', thrusters' and sensors' (p_mtq,
-%   p_rw, p_rcs, p_sens [W]; S11.8: the sensors are in it): the mean (nan-free, from -0 as the code's sum) and the peak
-%   (from the least number).
+%   p_rw, p_rcs, p_sens [W]; S11.8: the sensors are in it): the mean (from -0 as the code's sum; a value that is not a number
+%   makes it none) and the peak (the largest number among them). S13.2 (A18): over no sample the mean is none, and the peak
+%   is none over no sample or no number (it was the least double, a value that a limit judged to pass), both nan.
 %   length: 64
 %   p_mtq: inout real[1][*] (passed a plain number)
 %   p_rw: inout real[1][*] (passed a plain number)
@@ -16,16 +17,25 @@ function [mean, peak, p_mtq, p_rw, p_rcs, p_sens, idx] = kpi_adcs_power(p_mtq, p
     peak = 0;
     s = (-(0));
     acc = (-(1.7976931348623157e+308));
+    seen = 0;
     for i = (0):((ni) - 1)
         j = idx((i) + 1);
         p = (((p_mtq((j) + 1) + p_rw((j) + 1)) + p_rcs((j) + 1)) + p_sens((j) + 1));
         s = (s + p);
-        acc = asils.models.kpistats.kpi_max(acc, p);
+        if (~isnan(p))
+            h__672 = acc;
+            h__673 = p;
+            if h__673 > h__672, h__672 = h__673; end
+            acc = h__672;
+            seen = (seen + 1);
+        end
     end
-    d = ni;
-    if (d < 1)
-        d = 1;
+    mean = NaN;
+    peak = NaN;
+    if (ni > 0)
+        mean = (s / ni);
     end
-    mean = (s / d);
-    peak = acc;
+    if (seen > 0)
+        peak = acc;
+    end
 end

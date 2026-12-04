@@ -10,9 +10,9 @@ function [r] = kpi_cp_lower(n, k, g)
     r = 0;
     r = 0;
     if ((n > 0) && (k >= n))
-        h__690 = log((1 - g));
-        if ~isreal(h__690), h__690 = NaN; end
-        r = exp((h__690 / n));
+        h__695 = log((1 - g));
+        if ~isreal(h__695), h__695 = NaN; end
+        r = exp((h__695 / n));
     elseif (k > 0)
         lo = 0;
         hi = 1;

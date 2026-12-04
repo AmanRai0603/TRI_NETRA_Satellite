@@ -917,35 +917,6 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             for v in r.iter() { let v = *v; out.push(v); }
             out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
         }
-        "kpiecss::kpi_ecss_block" => {
-            if x.len() != 3 { return None; }
-            let r = crate::kpiecss::kpi_ecss_block(x[0], x[1], x[2]);
-            out.push(r as f64);
-        }
-        "kpiecss::kpi_ecss_blocks" => {
-            let mut at: usize = 0;
-            if x.len() < at + 1 { return None; }
-            let n0 = x[at] as usize;
-            if x.len() < at + 1 + n0 { return None; }
-            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
-            at += 1 + n0;
-            if x.len() < at + 1 { return None; }
-            let n1 = x[at] as usize;
-            if x.len() < at + 1 + n1 { return None; }
-            let mut io1 = x[at + 1..at + 1 + n1].iter().map(|v| *v as i64).collect::<Vec<i64>>();
-            at += 1 + n1;
-            if x.len() < at + 1 { return None; }
-            let a2 = { let x = &x[at..]; x[0] as i64 };
-            at += 1;
-            if x.len() < at + 1 { return None; }
-            let a3 = { let x = &x[at..]; x[0] };
-            at += 1;
-            if x.len() != at { return None; }
-            let r = crate::kpiecss::kpi_ecss_blocks(&mut io0, &mut io1, a2, a3);
-            out.push(r as f64);
-            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
-            out.push(io1.len() as f64); for v in io1.iter() { let v = *v; out.push(v as f64); }
-        }
         "kpiecss::kpi_ecss" => {
             let mut at: usize = 0;
             if x.len() < at + 1 { return None; }
@@ -1031,6 +1002,12 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::kpimetrics::kpi_kind_channel(x[0] as i64);
             out.push(if r.0 { 1.0 } else { 0.0 });
             out.push(r.1 as f64);
+        }
+        "kpimetrics::kpi_default_claim" => {
+            if x.len() != 1 { return None; }
+            let r = crate::kpimetrics::kpi_default_claim(x[0] as i64);
+            out.push(r.0 as f64);
+            out.push(r.1);
         }
         "kpimetrics::kpi_ecss_kind" => {
             if x.len() != 1 { return None; }
@@ -1607,6 +1584,66 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
             out.push(io3.len() as f64); for v in io3.iter() { let v = *v; out.push(v); }
             out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v); }
+        }
+        "kpistats::kpi_stat_of_sense" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a3 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n4 = x[at] as usize;
+            if x.len() < at + 1 + n4 { return None; }
+            let mut io4 = x[at + 1..at + 1 + n4].to_vec();
+            at += 1 + n4;
+            if x.len() != at { return None; }
+            let r = crate::kpistats::kpi_stat_of_sense(&mut io0, a1, a2, a3, &mut io4);
+            out.push(r);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v); }
+        }
+        "kpistats::kpi_statistic_sense" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a3 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n4 = x[at] as usize;
+            if x.len() < at + 1 + n4 { return None; }
+            let mut io4 = x[at + 1..at + 1 + n4].to_vec();
+            at += 1 + n4;
+            if x.len() < at + 1 { return None; }
+            let n5 = x[at] as usize;
+            if x.len() < at + 1 + n5 { return None; }
+            let mut io5 = x[at + 1..at + 1 + n5].to_vec();
+            at += 1 + n5;
+            if x.len() != at { return None; }
+            let r = crate::kpistats::kpi_statistic_sense(&mut io0, a1, a2, a3, &mut io4, &mut io5);
+            out.push(r);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v); }
+            out.push(io5.len() as f64); for v in io5.iter() { let v = *v; out.push(v); }
         }
         "kpistats::kpi_channel_stat" => {
             let mut at: usize = 0;

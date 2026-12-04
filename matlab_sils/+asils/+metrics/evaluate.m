@@ -133,14 +133,12 @@ function v = stat_(x, st)
 end
 
 function out = ecss_(rec, k, know, los, t, idx, delta, sep)
-% the ECSS-E-ST-60-10C indices over the window's samples, in blocks of delta (a drift over sep), in degrees (kpiecss)
+% the ECSS-E-ST-60-10C indices over the window's samples, over sliding windows of delta (a drift over sep), in degrees (kpiecss)
     if know, e = rec.e_ake; else, e = rec.e_vec; end
     e = e(:);
     ni = numel(idx);
-    [nb, t, idx] = asils.models.kpiecss.kpi_ecss_blocks(t, idx, ni, delta);
-    nb = max(nb, 0);
     [nout, ~, ~, ~, ~, ~, out] = asils.models.kpiecss.kpi_ecss(k, los, e, rec.P.dev.boresight, t, idx, ni, delta, sep, ...
-                                                              zeros(3*nb, 1), zeros(nb, 1), zeros(max(ni, nb), 1));
+                                                              zeros(3*ni, 1), zeros(ni, 1), zeros(ni, 1));
     out = out(1:max(nout, 0));
 end
 

@@ -21,16 +21,16 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
     if ~isempty(l)
         work((l) + 1) = reshape(img((l) + 1), [], 1);
     end
-    [t__639, t__640] = asils.models.stcentroid.st_median(work, np);
-    bg = t__639;
-    work = t__640;
+    [t__651, t__652] = asils.models.stcentroid.st_median(work, np);
+    bg = t__651;
+    work = t__652;
     l2 = ((0):((np) - 1)).';
     if ~isempty(l2)
         work((l2) + 1) = asils.pc.vfabs_((reshape(img((l2) + 1), [], 1) - bg));
     end
-    [t__641, t__642] = asils.models.stcentroid.st_median(work, np);
-    mad = t__641;
-    work = t__642;
+    [t__653, t__654] = asils.models.stcentroid.st_median(work, np);
+    mad = t__653;
+    work = t__654;
     sg = (1.4826 * mad);
     thr = (bg + (cam.k_sigma * sg));
     m = 0;
@@ -40,15 +40,15 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
             m = (m + 1);
         end
     end
-    [t__643, t__644, t__645, t__646] = asils.models.stcentroid.st_sort_desc(img, ia, ib, m);
-    passes = t__643;
-    img = t__644;
-    ia = t__645;
-    ib = t__646;
-    h__759 = cam.max_spots;
-    h__760 = 32;
-    if h__760 < h__759, h__759 = h__760; end
-    cap = h__759;
+    [t__655, t__656, t__657, t__658] = asils.models.stcentroid.st_sort_desc(img, ia, ib, m);
+    passes = t__655;
+    img = t__656;
+    ia = t__657;
+    ib = t__658;
+    h__764 = cam.max_spots;
+    h__765 = 32;
+    if h__765 < h__764, h__764 = h__765; end
+    cap = h__764;
     ns = 0;
     done = false;
     for q = (0):((m) - 1)
@@ -61,9 +61,9 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
                 yf = y;
                 near = false;
                 for s = (0):((ns) - 1)
-                    h__761 = (spots((s) + 1, 1) - xf);
-                    if h__761 < 0, h__761 = -h__761; elseif h__761 == 0, h__761 = 0; end
-                    if ((h__761 < 4) && (asils.pc.fabs((spots((s) + 1, 2) - yf)) < 4))
+                    h__766 = (spots((s) + 1, 1) - xf);
+                    if h__766 < 0, h__766 = -h__766; elseif h__766 == 0, h__766 = 0; end
+                    if ((h__766 < 4) && (asils.pc.fabs((spots((s) + 1, 2) - yf)) < 4))
                         near = true;
                     end
                 end
@@ -73,10 +73,10 @@ function [spots, ns, img, work, ia, ib] = st_centroid(img, cam, work, ia, ib)
                     sy = 0;
                     for c = (0):((5) - 1)
                         for r = (0):((5) - 1)
-                            h__762 = (img(((((((x + c) - 2) - 1) * n) + (((y + r) - 2) - 1))) + 1) - bg);
-                            h__763 = 0;
-                            if h__763 > h__762, h__762 = h__763; end
-                            w = h__762;
+                            h__767 = (img(((((((x + c) - 2) - 1) * n) + (((y + r) - 2) - 1))) + 1) - bg);
+                            h__768 = 0;
+                            if h__768 > h__767, h__767 = h__768; end
+                            w = h__767;
                             tot = (tot + w);
                             sx = (sx + ((c - 2) * w));
                             sy = (sy + ((r - 2) * w));

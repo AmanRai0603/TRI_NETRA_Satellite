@@ -30,8 +30,8 @@ function [q, ok, cr, cm, g] = st_quest_head(rold, dq, bs, fov, noise_cross, smea
         smag((i) + 1) = 1000000000;
     end
     ns = 0;
-    t__729 = ((0):((4000) - 1)).';
-    for s = t__729(logical((~((bs_eci(1) .* cr((t__729) + 1, 1) + bs_eci(2) .* cr((t__729) + 1, 2) + bs_eci(3) .* cr((t__729) + 1, 3)) <= cf)))).'
+    t__741 = ((0):((4000) - 1)).';
+    for s = t__741(logical((~((bs_eci(1) .* cr((t__741) + 1, 1) + bs_eci(2) .* cr((t__741) + 1, 2) + bs_eci(3) .* cr((t__741) + 1, 3)) <= cf)))).'
         if (ns < 12)
             sel((ns) + 1) = s;
             smag((ns) + 1) = cm((s) + 1);
@@ -53,18 +53,18 @@ function [q, ok, cr, cm, g] = st_quest_head(rold, dq, bs, fov, noise_cross, smea
     ok = (ns >= 3);
     if ok
         rm = asils.pc.mm((asils.models.math.dcm(dq)).', rold);
-        h__805 = 8;
-        if h__805 < 0, h__805 = NaN; else, h__805 = sqrt(h__805); end
-        sc = ((noise_cross * smear) * h__805);
+        h__810 = 8;
+        if h__810 < 0, h__810 = NaN; else, h__810 = sqrt(h__810); end
+        sc = ((noise_cross * smear) * h__810);
         bm = zeros(32, 3);
         rr = zeros(32, 3);
         for i = (0):((ns) - 1)
             r = (cr((sel((i) + 1)) + 1, :)).';
-            h__806 = asils.models.starcat.st_aberrate(r, vb);
-            v = [rm(1, 1)*h__806(1) + rm(1, 2)*h__806(2) + rm(1, 3)*h__806(3); rm(2, 1)*h__806(1) + rm(2, 2)*h__806(2) + rm(2, 3)*h__806(3); rm(3, 1)*h__806(1) + rm(3, 2)*h__806(2) + rm(3, 3)*h__806(3)];
-            [t__730, t__731] = asils.pc.stream_normal3(g);
-            n0 = t__730;
-            g = t__731;
+            h__811 = asils.models.starcat.st_aberrate(r, vb);
+            v = [rm(1, 1)*h__811(1) + rm(1, 2)*h__811(2) + rm(1, 3)*h__811(3); rm(2, 1)*h__811(1) + rm(2, 2)*h__811(2) + rm(2, 3)*h__811(3); rm(3, 1)*h__811(1) + rm(3, 2)*h__811(2) + rm(3, 3)*h__811(3)];
+            [t__742, t__743] = asils.pc.stream_normal3(g);
+            n0 = t__742;
+            g = t__743;
             e0 = (n0 * sc);
             e = (e0 - (v * (v(1)*e0(1) + v(2)*e0(2) + v(3)*e0(3))));
             bm((i) + 1, :) = asils.models.facets.unit_or_zero((v + e)).';

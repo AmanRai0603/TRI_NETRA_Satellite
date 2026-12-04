@@ -2540,25 +2540,6 @@ function y = call(name, x)
             at = at + 3;
             [o1, io1] = asils.models.kpiecss.kpi_ecss_vec(a1, a2, a3, a4);
             y = [reshape(o1, [], 1); numel(io1); reshape(io1, [], 1)];
-        case 'kpiecss::kpi_ecss_block'
-            [o1] = asils.models.kpiecss.kpi_ecss_block(x(1), x(2), x(3));
-            y = [double(o1)];
-        case 'kpiecss::kpi_ecss_blocks'
-            at = 0;
-            n1 = x(at + 1);
-            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
-            at = at + 1 + n1;
-            n2 = x(at + 1);
-            a2 = reshape(x(at + 2:at + 1 + n2), [], 1);
-            at = at + 1 + n2;
-            xa = x(at + 1:end);
-            a3 = xa(1);
-            at = at + 1;
-            xa = x(at + 1:end);
-            a4 = xa(1);
-            at = at + 1;
-            [o1, io1, io2] = asils.models.kpiecss.kpi_ecss_blocks(a1, a2, a3, a4);
-            y = [double(o1); numel(io1); reshape(io1, [], 1); numel(io2); reshape(io2, [], 1)];
         case 'kpiecss::kpi_ecss'
             at = 0;
             xa = x(at + 1:end);
@@ -2607,6 +2588,9 @@ function y = call(name, x)
             y = [double(o1)];
         case 'kpimetrics::kpi_kind_channel'
             [o1, o2] = asils.models.kpimetrics.kpi_kind_channel(x(1));
+            y = [double(o1); double(o2)];
+        case 'kpimetrics::kpi_default_claim'
+            [o1, o2] = asils.models.kpimetrics.kpi_default_claim(x(1));
             y = [double(o1); double(o2)];
         case 'kpimetrics::kpi_ecss_kind'
             [o1, o2, o3, o4] = asils.models.kpimetrics.kpi_ecss_kind(x(1));
@@ -2977,6 +2961,47 @@ function y = call(name, x)
             at = at + 1 + n5;
             [o1, io1, io4, io5] = asils.models.kpistats.kpi_statistic(a1, a2, a3, a4, a5);
             y = [double(o1); numel(io1); reshape(io1, [], 1); numel(io4); reshape(io4, [], 1); numel(io5); reshape(io5, [], 1)];
+        case 'kpistats::kpi_stat_of_sense'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a3 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a4 = (xa(1) ~= 0);
+            at = at + 1;
+            n5 = x(at + 1);
+            a5 = reshape(x(at + 2:at + 1 + n5), [], 1);
+            at = at + 1 + n5;
+            [o1, io1, io5] = asils.models.kpistats.kpi_stat_of_sense(a1, a2, a3, a4, a5);
+            y = [double(o1); numel(io1); reshape(io1, [], 1); numel(io5); reshape(io5, [], 1)];
+        case 'kpistats::kpi_statistic_sense'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a3 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a4 = (xa(1) ~= 0);
+            at = at + 1;
+            n5 = x(at + 1);
+            a5 = reshape(x(at + 2:at + 1 + n5), [], 1);
+            at = at + 1 + n5;
+            n6 = x(at + 1);
+            a6 = reshape(x(at + 2:at + 1 + n6), [], 1);
+            at = at + 1 + n6;
+            [o1, io1, io5, io6] = asils.models.kpistats.kpi_statistic_sense(a1, a2, a3, a4, a5, a6);
+            y = [double(o1); numel(io1); reshape(io1, [], 1); numel(io5); reshape(io5, [], 1); numel(io6); reshape(io6, [], 1)];
         case 'kpistats::kpi_channel_stat'
             at = 0;
             n1 = x(at + 1);

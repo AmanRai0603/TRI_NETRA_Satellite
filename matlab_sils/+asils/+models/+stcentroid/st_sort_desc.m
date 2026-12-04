@@ -13,17 +13,17 @@ function [passes, key, ix, tmp] = st_sort_desc(key, ix, tmp, m)
     for it = (0):((62) - 1)
         if (w < m)
             if (rem(passes, 2) == 0)
-                [t__631, t__632, t__633, t__634] = asils.models.stcentroid.st_merge_desc(key, ix, tmp, m, w);
-                z0 = t__631;
-                key = t__632;
-                ix = t__633;
-                tmp = t__634;
+                [t__643, t__644, t__645, t__646] = asils.models.stcentroid.st_merge_desc(key, ix, tmp, m, w);
+                z0 = t__643;
+                key = t__644;
+                ix = t__645;
+                tmp = t__646;
             else
-                [t__635, t__636, t__637, t__638] = asils.models.stcentroid.st_merge_desc(key, tmp, ix, m, w);
-                z1 = t__635;
-                key = t__636;
-                tmp = t__637;
-                ix = t__638;
+                [t__647, t__648, t__649, t__650] = asils.models.stcentroid.st_merge_desc(key, tmp, ix, m, w);
+                z1 = t__647;
+                key = t__648;
+                tmp = t__649;
+                ix = t__650;
             end
             passes = (passes + 1);
             w = (2 * w);

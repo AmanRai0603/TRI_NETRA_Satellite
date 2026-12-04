@@ -32,26 +32,26 @@ function [id, ok, pi, pj, pa, cr, cm] = st_identify(b, mag, n, pi, pj, pa, cr, c
         cand = zeros(32, 1);
         for p = (0):((n) - 1)
             votes = zeros(4000, 1);
-            t__666 = ((0):((n) - 1)).';
-            for q = t__666(logical((t__666 ~= p))).'
-                h__777 = (b((p) + 1, 1)*b((q) + 1, 1) + b((p) + 1, 2)*b((q) + 1, 2) + b((p) + 1, 3)*b((q) + 1, 3));
-                h__778 = 1;
-                if h__778 < h__777, h__777 = h__778; end
-                h__779 = acos(h__777);
-                if ~isreal(h__779), h__779 = NaN; end
-                th = h__779;
-                [t__667, t__668] = asils.models.stidentify.st_first_not_below(pa, np, (th - id_tol));
-                lo = t__667;
-                pa = t__668;
-                [t__669, t__670] = asils.models.stidentify.st_first_above(pa, np, (th + id_tol));
-                hi = t__669;
-                pa = t__670;
+            t__678 = ((0):((n) - 1)).';
+            for q = t__678(logical((t__678 ~= p))).'
+                h__782 = (b((p) + 1, 1)*b((q) + 1, 1) + b((p) + 1, 2)*b((q) + 1, 2) + b((p) + 1, 3)*b((q) + 1, 3));
+                h__783 = 1;
+                if h__783 < h__782, h__782 = h__783; end
+                h__784 = acos(h__782);
+                if ~isreal(h__784), h__784 = NaN; end
+                th = h__784;
+                [t__679, t__680] = asils.models.stidentify.st_first_not_below(pa, np, (th - id_tol));
+                lo = t__679;
+                pa = t__680;
+                [t__681, t__682] = asils.models.stidentify.st_first_above(pa, np, (th + id_tol));
+                hi = t__681;
+                pa = t__682;
                 mp = mag((p) + 1);
                 mq = mag((q) + 1);
-                h__780 = hi;
-                h__781 = lo;
-                if h__781 > h__780, h__780 = h__781; end
-                for k = (lo):((h__780) - 1)
+                h__785 = hi;
+                h__786 = lo;
+                if h__786 > h__785, h__785 = h__786; end
+                for k = (lo):((h__785) - 1)
                     i = pi((k) + 1);
                     j = pj((k) + 1);
                     mi = cm((i) + 1);
@@ -60,16 +60,16 @@ function [id, ok, pi, pj, pa, cr, cm] = st_identify(b, mag, n, pi, pj, pa, cr, c
                     djq = (mj - mq);
                     djp = (mj - mp);
                     diq = (mi - mq);
-                    h__782 = dip;
-                    h__783 = (-(dip));
-                    if h__783 > h__782, h__782 = h__783; end
-                    if ((h__782 < mag_tol) && (asils.pc.fmax(djq, (-(djq))) < mag_tol))
+                    h__787 = dip;
+                    h__788 = (-(dip));
+                    if h__788 > h__787, h__787 = h__788; end
+                    if ((h__787 < mag_tol) && (asils.pc.fmax(djq, (-(djq))) < mag_tol))
                         votes((i) + 1) = (votes((i) + 1) + 1);
                     end
-                    h__784 = djp;
-                    h__785 = (-(djp));
-                    if h__785 > h__784, h__784 = h__785; end
-                    if ((h__784 < mag_tol) && (asils.pc.fmax(diq, (-(diq))) < mag_tol))
+                    h__789 = djp;
+                    h__790 = (-(djp));
+                    if h__790 > h__789, h__789 = h__790; end
+                    if ((h__789 < mag_tol) && (asils.pc.fmax(diq, (-(diq))) < mag_tol))
                         votes((j) + 1) = (votes((j) + 1) + 1);
                     end
                 end
@@ -91,26 +91,26 @@ function [id, ok, pi, pj, pa, cr, cm] = st_identify(b, mag, n, pi, pj, pa, cr, c
         end
         for pass = (0):((3) - 1)
             was = keep;
-            t__671 = ((0):((n) - 1)).';
-            for p3 = t__671(logical(was((t__671) + 1))).'
+            t__683 = ((0):((n) - 1)).';
+            for p3 = t__683(logical(was((t__683) + 1))).'
                 good = 0;
                 for q3 = (0):((n) - 1)
                     if ((q3 ~= p3) && keep((q3) + 1))
-                        h__786 = (b((p3) + 1, 1)*b((q3) + 1, 1) + b((p3) + 1, 2)*b((q3) + 1, 2) + b((p3) + 1, 3)*b((q3) + 1, 3));
-                        h__787 = 1;
-                        if h__787 < h__786, h__786 = h__787; end
-                        h__788 = acos(h__786);
-                        if ~isreal(h__788), h__788 = NaN; end
-                        th3 = h__788;
-                        h__789 = (cr((cand((p3) + 1)) + 1, 1)*cr((cand((q3) + 1)) + 1, 1) + cr((cand((p3) + 1)) + 1, 2)*cr((cand((q3) + 1)) + 1, 2) + cr((cand((p3) + 1)) + 1, 3)*cr((cand((q3) + 1)) + 1, 3));
-                        h__790 = 1;
-                        if h__790 < h__789, h__789 = h__790; end
-                        h__791 = acos(h__789);
-                        if ~isreal(h__791), h__791 = NaN; end
-                        tc = h__791;
-                        h__792 = (th3 - tc);
-                        if h__792 < 0, h__792 = -h__792; elseif h__792 == 0, h__792 = 0; end
-                        if (h__792 < (3 * id_tol))
+                        h__791 = (b((p3) + 1, 1)*b((q3) + 1, 1) + b((p3) + 1, 2)*b((q3) + 1, 2) + b((p3) + 1, 3)*b((q3) + 1, 3));
+                        h__792 = 1;
+                        if h__792 < h__791, h__791 = h__792; end
+                        h__793 = acos(h__791);
+                        if ~isreal(h__793), h__793 = NaN; end
+                        th3 = h__793;
+                        h__794 = (cr((cand((p3) + 1)) + 1, 1)*cr((cand((q3) + 1)) + 1, 1) + cr((cand((p3) + 1)) + 1, 2)*cr((cand((q3) + 1)) + 1, 2) + cr((cand((p3) + 1)) + 1, 3)*cr((cand((q3) + 1)) + 1, 3));
+                        h__795 = 1;
+                        if h__795 < h__794, h__794 = h__795; end
+                        h__796 = acos(h__794);
+                        if ~isreal(h__796), h__796 = NaN; end
+                        tc = h__796;
+                        h__797 = (th3 - tc);
+                        if h__797 < 0, h__797 = -h__797; elseif h__797 == 0, h__797 = 0; end
+                        if (h__797 < (3 * id_tol))
                             good = (good + 1);
                         end
                     end
@@ -121,8 +121,8 @@ function [id, ok, pi, pj, pa, cr, cm] = st_identify(b, mag, n, pi, pj, pa, cr, c
             end
         end
         kept = 0;
-        t__672 = ((0):((n) - 1)).';
-        for p4 = t__672(logical(keep((t__672) + 1))).'
+        t__684 = ((0):((n) - 1)).';
+        for p4 = t__684(logical(keep((t__684) + 1))).'
             id((p4) + 1) = cand((p4) + 1);
             kept = (kept + 1);
         end

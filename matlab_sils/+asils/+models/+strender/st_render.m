@@ -27,21 +27,21 @@ function [drawn, cr, cm, img, g, tx, ty, tk] = st_render(r_eh, cr, cm, nc, cam, 
     if ~isempty(l)
         img((l) + 1) = cam.bg;
     end
-    h__796 = 2;
-    if h__796 < 0, h__796 = NaN; else, h__796 = sqrt(h__796); end
-    cmin = cos((cam.fov * h__796));
+    h__801 = 2;
+    if h__801 < 0, h__801 = NaN; else, h__801 = sqrt(h__801); end
+    cmin = cos((cam.fov * h__801));
     s2 = ((2 * cam.psf_px) * cam.psf_px);
     drawn = 0;
     for k = (0):((nc) - 1)
-        h__797 = asils.models.starcat.st_aberrate((cr((k) + 1, :)).', vb);
-        v = [r_eh(1, 1)*h__797(1) + r_eh(1, 2)*h__797(2) + r_eh(1, 3)*h__797(3); r_eh(2, 1)*h__797(1) + r_eh(2, 2)*h__797(2) + r_eh(2, 3)*h__797(3); r_eh(3, 1)*h__797(1) + r_eh(3, 2)*h__797(2) + r_eh(3, 3)*h__797(3)];
+        h__802 = asils.models.starcat.st_aberrate((cr((k) + 1, :)).', vb);
+        v = [r_eh(1, 1)*h__802(1) + r_eh(1, 2)*h__802(2) + r_eh(1, 3)*h__802(3); r_eh(2, 1)*h__802(1) + r_eh(2, 2)*h__802(2) + r_eh(2, 3)*h__802(3); r_eh(3, 1)*h__802(1) + r_eh(3, 2)*h__802(2) + r_eh(3, 3)*h__802(3)];
         if (v(3) > cmin)
             x = (((cam.f * v(1)) / v(3)) + cam.c);
             y = (((cam.f * v(2)) / v(3)) + cam.c);
             if (~((((x < 6) || (y < 6)) || (x > (nf - 5))) || (y > (nf - 5))))
-                h__798 = (10)^(((-(0.4)) * (cm((k) + 1) - 6)));
-                if ~isreal(h__798), h__798 = NaN; end
-                fl = (cam.flux0 * h__798);
+                h__803 = (10)^(((-(0.4)) * (cm((k) + 1) - 6)));
+                if ~isreal(h__803), h__803 = NaN; end
+                fl = (cam.flux0 * h__803);
                 rx = round(x);
                 ry = round(y);
                 w = zeros(9, 9);
@@ -76,18 +76,18 @@ function [drawn, cr, cm, img, g, tx, ty, tk] = st_render(r_eh, cr, cm, nc, cam, 
     if noisy
         for l3 = (0):((np) - 1)
             v3 = img((l3) + 1);
-            [t__716, t__717] = asils.pc.stream_normal(g);
-            n1 = t__716;
-            g = t__717;
-            [t__718, t__719] = asils.pc.stream_normal(g);
-            n2 = t__718;
-            g = t__719;
-            h__799 = v3;
-            h__800 = 0;
-            if h__800 > h__799, h__799 = h__800; end
-            h__801 = h__799;
-            if h__801 < 0, h__801 = NaN; else, h__801 = sqrt(h__801); end
-            img((l3) + 1) = ((v3 + (h__801 * n1)) + (cam.read_noise * n2));
+            [t__728, t__729] = asils.pc.stream_normal(g);
+            n1 = t__728;
+            g = t__729;
+            [t__730, t__731] = asils.pc.stream_normal(g);
+            n2 = t__730;
+            g = t__731;
+            h__804 = v3;
+            h__805 = 0;
+            if h__805 > h__804, h__804 = h__805; end
+            h__806 = h__804;
+            if h__806 < 0, h__806 = NaN; else, h__806 = sqrt(h__806); end
+            img((l3) + 1) = ((v3 + (h__806 * n1)) + (cam.read_noise * n2));
         end
     end
 end

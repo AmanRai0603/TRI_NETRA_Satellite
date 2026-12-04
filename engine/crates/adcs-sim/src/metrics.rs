@@ -151,7 +151,7 @@ pub fn derive(c: &Config, rec: &Record) -> Derived {
 fn usize_ix(idx: &[usize]) -> Vec<i64> { idx.iter().map(|&j| j as i64).collect() }
 
 /// The ECSS-E-ST-60-10C error indices of `kind` (an ECSS kind; any other gives none) over the window's samples `idx`
-/// (times `t`), in blocks of `delta_s` (a drift over `separation_s`), in degrees: kpi_metric_ecss's (gen::kpiecss), the
+/// (times `t`), over sliding windows of `delta_s` (a drift over `separation_s`; S13.2, A8), in degrees: kpi_metric_ecss's (gen::kpiecss), the
 /// kind's index and error kpi_metric_evaluate's (kpi_ecss_kind). The metric's statistic is taken over them.
 pub fn ecss(kind: &str, d: &Derived, t: &[f64], idx: &[usize], delta_s: f64, separation_s: f64) -> Vec<f64> {
     use crate::gen::{kpiecss as ke, kpimetrics as km};
@@ -160,8 +160,8 @@ pub fn ecss(kind: &str, d: &Derived, t: &[f64], idx: &[usize], delta_s: f64, sep
     let mut e: Vec<f64> = if knowledge { &d.e_ake } else { &d.e_ape }.iter().flat_map(|v| v.iter().copied()).collect();
     let (mut tt, mut ix) = (t.to_vec(), usize_ix(idx));
     let ni = ix.len() as i64;
-    let nb = ke::kpi_ecss_blocks(&mut tt, &mut ix, ni, delta_s).max(0) as usize;
-    let (mut sums, mut cnt, mut out) = (vec![0.0; 3*nb], vec![0i64; nb], vec![0.0; idx.len().max(nb)]);
+    let nb = idx.len();                     // a window's mean at each sample: three numbers and a count a sample
+    let (mut sums, mut cnt, mut out) = (vec![0.0; 3*nb], vec![0i64; nb], vec![0.0; nb]);
     let nout = ke::kpi_ecss(k, los, &mut e, d.bs, &mut tt, &mut ix, ni, delta_s, separation_s, &mut sums, &mut cnt, &mut out);
     out.truncate(nout.max(0) as usize);
     out

@@ -5460,3 +5460,40 @@ replaces = true
 file = "design/revisions/S12.19/ais_img_3u.csv"
 kind = "case"
 replaces = true
+
+[[revision]]
+id = "S13.2"
+at = "2026-12-05T09:00:00Z"
+by = "the developer"
+about = "the statistics core (docs/S13_INVENTORY.md A8, A12, A18, A6; A17 is tools/engine_campaigns.py's): the ECSS relative, mean and drift errors over windows that slide (A8: a window that ends at each sample, not consecutive blocks from the first); the statistic takes the sense of its requirement (A12: kpi_statistic_sense, the low tail for a requirement a value must exceed); the ADCS power's mean and peak over no sample or no number are no value (A18); and the default reading of a requirement by its kind (A6: kpi_default_claim, DR-kpi-002, carried as a decision node): pointing and knowledge temporal at 99.73 %, every other requirement each run. The developer's, unsigned"
+
+[[revision.decision]]
+file = "design/decisions/DR-kpi-002.toml"
+
+[[revision.method]]
+node = "kpi_metric_ecss"
+pseudocode = "design/revisions/S13.2/kpiecss.pc"
+path = "kpi/kpiecss.pc"
+transcribes = "design/revisions/S7.14b/kpiecss.pc, with the window of delta_s that ends at each sample (the mean over the samples after t - delta_s up to t, kept when it lies in the judged samples) for the relative, mean and drift indices, the drift between the window at t and the one at t - separation_s, in place of consecutive blocks from the first sample"
+source = "ECSS-E-ST-60-10C, Space engineering: control performance (2008), the relative, mean and drift error indices over windows; docs/S13_INVENTORY.md A8"
+generate = ["adcs-sim"]
+why = "a step between two blocks was averaged into them (a drift of h showed h/2) and a short last block was compared with whole ones (a ramp of 0.001 deg/s showed 0.008 deg over 10 s for 0.01); the window that ends at each sample is the developer's choice of where the standard's window sits"
+
+[[revision.method]]
+node = "kpi_metric_statistics"
+pseudocode = "design/revisions/S13.2/kpistats.pc"
+path = "kpi/kpistats.pc"
+transcribes = "design/revisions/S11.10/kpistats.pc as it stands, with kpi_stat_of_sense and kpi_statistic_sense: the statistic of a requirement of the sense 'at least' is the low tail (the smallest, the value at rank ceil((1 - q) n) for a percentile)"
+source = "docs/S13_INVENTORY.md A12; numpy.percentile (method 'inverted_cdf') as the definition of the rank; ECSS-E-ST-60-10C"
+generate = ["adcs-sim"]
+why = "a requirement 'at least 50' over the values 1 .. 100 at 95 % was judged by the 95th percentile (95) and passed; it is the 5th (5) and fails"
+
+[[revision.method]]
+node = "kpi_metric_evaluate"
+pseudocode = "design/revisions/S13.2/kpimetrics.pc"
+path = "kpi/kpimetrics.pc"
+transcribes = "design/revisions/S11.8/kpimetrics.pc as it stands, with the ADCS power's mean and peak over no sample (and the peak over no number) as no value, and kpi_default_claim: the reading and level of a requirement by the kind of metric it is judged by"
+source = "docs/S13_INVENTORY.md A18, A6; DR-kpi-002 (design/decisions/DR-kpi-002.toml); ECSS-E-ST-60-10C"
+generate = ["adcs-sim"]
+uses = ["kpi/kpistats.pc", "kpi/kpiecss.pc"]
+why = "power_peak over an empty or unread series gave the least double, a value a limit passed; a requirement of a pointing or knowledge kind is read temporal at 99.73 % and every other each run unless the case states otherwise"

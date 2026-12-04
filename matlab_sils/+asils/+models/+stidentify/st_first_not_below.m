@@ -9,27 +9,27 @@ function [lo, pa] = st_first_not_below(pa, np, x)
     lo = 0;
     lo = 0;
     hi = np;
-    n__663 = 64; k__662 = 0;
+    n__675 = 64; k__674 = 0;
     while true
         if (lo < hi)
             mid = (lo + fix(((hi - lo)) / (2)));
             left = (pa((mid) + 1) < x);
             if left
-                h__773 = (mid + 1);
+                h__778 = (mid + 1);
             else
-                h__773 = lo;
+                h__778 = lo;
             end
-            lo = h__773;
+            lo = h__778;
             if left
-                h__774 = hi;
+                h__779 = hi;
             else
-                h__774 = mid;
+                h__779 = mid;
             end
-            hi = h__774;
+            hi = h__779;
         end
-        k__662 = k__662 + 1;
+        k__674 = k__674 + 1;
         if (~(lo < hi)), break; end
-        if k__662 >= n__663
+        if k__674 >= n__675
             break;
         end
     end
