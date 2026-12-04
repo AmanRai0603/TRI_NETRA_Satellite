@@ -107,7 +107,10 @@ def verify_case(C, case, cat):
         C("size_sensors", case, f"{f}: sensor set (star tracker on the fine class)", all(s_ in slots for s_ in ("magnetometer", "sun_sensors", "gyro")) and
           (("star_tracker" in slots) == (z["class"] == "fine" or z["knobs"].get("star_tracker", False))), ", ".join(s_ for s_ in slots if s_ not in ("coils",)))
         C("budget", case, f"{f}: mass, power and volume are the sums of the fitted units",
-          all(math.isclose(B[q], sum(x[q] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12) for q in ("mass_kg", "power_W", "volume_L")),
+          # S12.13 (Y3): the mass is the parts and their growth (each item carries its own), so it is the sum of both
+          all(math.isclose(B[q], sum(x[q] + (x.get("growth_kg", 0.0) if q == "mass_kg" else 0.0) for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12)
+              for q in ("mass_kg", "power_W", "volume_L")) and math.isclose(B["mass_cbe_kg"], sum(x["mass_kg"] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12)
+          and math.isclose(B["growth_kg"], sum(x["growth_kg"] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12),
           f"{B['mass_kg']:.3f} kg, {B['power_W']:.2f} W, {B['volume_L']:.3f} L")
     # matrix and assess
     last = log[-1]

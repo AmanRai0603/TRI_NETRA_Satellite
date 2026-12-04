@@ -104,8 +104,9 @@ class Verifier(unittest.TestCase):
 
     def test_a_monte_carlo_verdict_that_is_not_its_runs_is_caught(self):
         m = load(self.dir / "mc" / "summary.json")
-        x = next(x for x in m["stats"] if x["pass"] is False)
-        x["pass"] = True
+        # S12.19: every stat of the stored loop passes (ais_3u), so the verdict is flipped whichever way it stands
+        x = next(x for x in m["stats"] if x["pass"] in (True, False))
+        x["pass"] = not x["pass"]
         save(self.dir / "mc" / "summary.json", m)
         self.assertCaught("mc", "every run's verdict is its value")
 

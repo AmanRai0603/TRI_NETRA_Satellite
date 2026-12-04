@@ -152,8 +152,8 @@ class TheClosureReadsNotStated(unittest.TestCase):
         self.assertGreater(n, 0, "some closure reads 'not stated'")
 
     def test_the_run_reports_a_metric_against_a_proposal_as_unconfirmed(self):
-        # the engine's manifest for a power metric on the AIS case: its requirement is a proposal, so it is marked
-        man = json.loads((ROOT / "matlab_sils" / "store" / "results_engine" / "nadir_hold_ais" / "manifest.json").read_text())
+        # the engine's manifest for the peak-power metric of the AIS detumble (req.ppk stays a proposal since S12.19; req.pavg is stated): marked
+        man = json.loads((ROOT / "matlab_sils" / "store" / "results_engine" / "detumble_ais" / "manifest.json").read_text())
         pw = [m for m in man["metrics"] if m.get("req_key") == "req.ppk"]
         self.assertTrue(pw and all(m.get("unconfirmed") is True and m["req"] == 1.5 for m in pw), pw)
 

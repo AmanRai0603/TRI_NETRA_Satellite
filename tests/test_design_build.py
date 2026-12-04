@@ -202,15 +202,14 @@ class DesignBuild(unittest.TestCase):
                 if n["health"] in ("closes", "tight"):
                     self.fail(f"{n['id']}: shows {n['health']}, but its release is a converted baseline nobody has signed")
             answered = [c for c in h["closures"] if c["answer"] != "blocked"]
-            # S12.12 (Y14, DR-design-004): req.ake, req.detumble, req.pavg, req.settle (and req.sunacq, req.ppk) were the developer's UNCONFIRMED
-            # reference values, which the cases carried as requirements; they are proposals now, so their closures are blocked, 'not stated'.
-            # What answers is what a person stated: req.ape (the stated 10 deg and 0.01 deg). By analysis (S7.19) ais_img_3u's settling-time
-            # closure answered 'pass' (gc_2 = 4/(zeta wn) = 2.2 s against the 20 s the reference proposed): it is blocked now, and
-            # gc_2's value is still computed (tests/test_evaluate.py)
+            # S12.19: the user stated req.ake, req.detumble, req.pavg and req.settle (4 Dec 2026, the developer's proposed values), so
+            # their closures answer where a run or the loop gives a value: req.ape, req.ake, req.detumble and req.pavg by the verified
+            # runs, ais_img_3u's settling time after a slew by analysis (gc_2 = 4/(zeta wn) = 2.2 s against the stated 20 s: pass)
             analysed = [c for c in answered if c["id"].endswith("_analysis")]
-            self.assertEqual([(c["id"], c["answer"], c["verdict"]) for c in analysed], [])
+            self.assertEqual([(c["id"], c["answer"]) for c in analysed], [("kpi_settling_time_after_a_slew_analysis", "pass")] if analysed else [])
             answered = [c for c in answered if not c["id"].endswith("_analysis")]
-            self.assertEqual(sorted(c["id"] for c in answered), ["kpi_absolute_pointing_error_ape_verified"])
+            self.assertEqual(sorted(c["id"] for c in answered), ["kpi_absolute_knowledge_error_ake_verified", "kpi_absolute_pointing_error_ape_verified",
+                                                                  "kpi_adcs_orbit_average_power_verified", "kpi_detumble_time_verified"])
             # A1 (S11.10): the verdict of the runs at the confidence the design states: ais_3u's selection is not feasible, so none
             # of its closures passes. S11.16 (every stored result flown again with today's code): ais_img_3u's 12 runs meet the
             # detumble limit in 12 of 12 and the APE, AKE and mean-power limits in none (0 of 12: the loop does not hold the
@@ -219,7 +218,7 @@ class DesignBuild(unittest.TestCase):
             stored = json.loads((ROOT / "matlab_sils" / "store" / "pipeline" / case / "mc" / "summary.json").read_text())
             met = {s["id"]: sum(1 for v in s["values"] if v is not None and v <= s["req"]) for s in stored["stats"] if s["req"] is not None}
             if case == "ais_img_3u":
-                self.assertEqual(met, {"detumble_time": 12, "ape_los_p9973": 0, "ake_los_p9973": 0, "power_mean": 0})
+                self.assertEqual(met, {"detumble_time": 12, "ape_los_p9973": 0, "ake_los_p9973": 0, "power_mean": 12})  # S12.19: the mean power meets the stated 6 W in 12 of 12 (3.58 W)
             own = {"kpi_absolute_pointing_error_ape_verified": "ape_los_p9973", "kpi_absolute_knowledge_error_ake_verified": "ake_los_p9973",
                    "kpi_detumble_time_verified": "detumble_time", "kpi_adcs_orbit_average_power_verified": "power_mean"}
             # and the re-flown selection of ais_img_3u is itself 'closest (not feasible)' (before: feasible), so its closures,

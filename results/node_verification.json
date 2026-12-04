@@ -1,5 +1,5 @@
 {
- "passed": 338,
+ "passed": 337,
  "checks": 338,
  "nodes": [
   "case",
@@ -406,163 +406,163 @@
   {
    "node": "demand",
    "case": "ais_3u",
+   "check": "sizing of the final iteration (iter_5) present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "node": "demand",
+   "case": "ais_3u",
+   "check": "momentum and torque demand positive and finite",
+   "ok": true,
+   "detail": "h_req 7.840e-03 N m s, tau_req 5.757e-05 N m"
+  },
+  {
+   "node": "demand",
+   "case": "ais_3u",
+   "check": "class from req.ake (fine when <= 0.05 deg)",
+   "ok": true,
+   "detail": "coarse (the sizing took req.ake 5.0 deg)"
+  },
+  {
+   "node": "demand",
+   "case": "ais_img_3u",
    "check": "sizing of the final iteration (iter_8) present",
    "ok": true,
    "detail": ""
   },
   {
    "node": "demand",
-   "case": "ais_3u",
-   "check": "momentum and torque demand positive and finite",
-   "ok": true,
-   "detail": "h_req 2.806e-03 N m s, tau_req 5.757e-05 N m"
-  },
-  {
-   "node": "demand",
-   "case": "ais_3u",
-   "check": "class from req.ake (fine when <= 0.05 deg)",
-   "ok": true,
-   "detail": "coarse (the sizing took req.ake 5.0 deg; the case states none now)"
-  },
-  {
-   "node": "demand",
-   "case": "ais_img_3u",
-   "check": "sizing of the final iteration (iter_9) present",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "node": "demand",
    "case": "ais_img_3u",
    "check": "momentum and torque demand positive and finite",
    "ok": true,
-   "detail": "h_req 2.894e-03 N m s, tau_req 5.757e-05 N m"
+   "detail": "h_req 7.073e-03 N m s, tau_req 5.757e-05 N m"
   },
   {
    "node": "demand",
    "case": "ais_img_3u",
    "check": "class from req.ake (fine when <= 0.05 deg)",
    "ok": true,
-   "detail": "fine (the sizing took req.ake 0.005 deg; the case states none now)"
+   "detail": "fine (the sizing took req.ake 0.005 deg)"
   },
   {
    "node": "size_mtq",
    "case": "ais_3u",
    "check": "SZ-ais_3u-MTQ: designed part with positive mass",
    "ok": true,
-   "detail": "0.008314 kg"
+   "detail": "0.1115 kg"
   },
   {
    "node": "size_mtq",
    "case": "ais_3u",
    "check": "SZ-ais_3u-MTQP: designed part with positive mass",
    "ok": true,
-   "detail": "0.008314 kg"
+   "detail": "0.05574 kg"
   },
   {
    "node": "size_mtq",
    "case": "ais_img_3u",
    "check": "SZ-ais_img_3u-MTQ: designed part with positive mass",
    "ok": true,
-   "detail": "0.006927 kg"
+   "detail": "0.1076 kg"
   },
   {
    "node": "size_mtq",
    "case": "ais_img_3u",
    "check": "SZ-ais_img_3u-MTQP: designed part with positive mass",
    "ok": true,
-   "detail": "0.01385 kg"
+   "detail": "0.1614 kg"
   },
   {
    "node": "size_fmr",
    "case": "ais_3u",
    "check": "SZ-ais_3u-FMR-X: designed part with positive mass",
    "ok": true,
-   "detail": "5.089 kg"
+   "detail": "3.042 kg"
   },
   {
    "node": "size_fmr",
    "case": "ais_3u",
    "check": "SZ-ais_3u-FMR-Y: designed part with positive mass",
    "ok": true,
-   "detail": "3.008 kg"
+   "detail": "1.796 kg"
   },
   {
    "node": "size_fmr",
    "case": "ais_3u",
    "check": "SZ-ais_3u-FMR-Z: designed part with positive mass",
    "ok": true,
-   "detail": "3.008 kg"
+   "detail": "1.796 kg"
   },
   {
    "node": "size_fmr",
    "case": "ais_3u",
    "check": "electromagnetic pump (no permanent magnet), electrode current within the bound",
    "ok": true,
-   "detail": "DC conduction pump, electromagnet C-core, electrode current 9.56 A, lambda 3 kg/W"
+   "detail": "DC conduction pump, electromagnet C-core, electrode current 9.42 A, lambda 0.9 kg/W"
   },
   {
    "node": "size_fmr",
    "case": "ais_img_3u",
    "check": "SZ-ais_img_3u-FMR-X: designed part with positive mass",
    "ok": true,
-   "detail": "5.16 kg"
+   "detail": "3.58 kg"
   },
   {
    "node": "size_fmr",
    "case": "ais_img_3u",
    "check": "SZ-ais_img_3u-FMR-Y: designed part with positive mass",
    "ok": true,
-   "detail": "3.008 kg"
+   "detail": "2.317 kg"
   },
   {
    "node": "size_fmr",
    "case": "ais_img_3u",
    "check": "SZ-ais_img_3u-FMR-Z: designed part with positive mass",
    "ok": true,
-   "detail": "3.008 kg"
+   "detail": "2.317 kg"
   },
   {
    "node": "size_fmr",
    "case": "ais_img_3u",
    "check": "electromagnetic pump (no permanent magnet), electrode current within the bound",
    "ok": true,
-   "detail": "DC conduction pump, electromagnet C-core, electrode current 9.83 A, lambda 3 kg/W"
+   "detail": "DC conduction pump, electromagnet C-core, electrode current 9.53 A, lambda 3 kg/W"
   },
   {
    "node": "size_rcs",
    "case": "ais_3u",
    "check": "SZ-ais_3u-RCS: designed part with positive mass",
    "ok": true,
-   "detail": "0.5318 kg"
+   "detail": "0.5258 kg"
   },
   {
    "node": "size_rcs",
    "case": "ais_img_3u",
    "check": "SZ-ais_img_3u-RCS: designed part with positive mass",
    "ok": true,
-   "detail": "0.4661 kg"
+   "detail": "0.468 kg"
   },
   {
    "node": "select_rotor",
    "case": "ais_3u",
    "check": "RW: lightest selectable catalogue model meeting the need",
    "ok": true,
-   "detail": "need h 2.806e-03 N m s, tau 5.757e-05 N m per unit -> CAT-CUBESPACE-CUBEWHEEL-CW0057"
+   "detail": "need h 7.840e-03 N m s, tau 5.757e-05 N m per unit -> CAT-ROCKET-LAB-RW-0-01"
   },
   {
    "node": "select_rotor",
    "case": "ais_3u",
    "check": "RW: fitted part carries the datasheet's mass and power",
    "ok": true,
-   "detail": "0.115 kg, 0.77 W (verified)"
+   "detail": "0.12 kg, 0.11 W (verified)"
   },
   {
    "node": "select_rotor",
    "case": "ais_3u",
    "check": "CMG: lightest selectable catalogue model meeting the need",
    "ok": true,
-   "detail": "need h 1.403e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
+   "detail": "need h 3.920e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
   },
   {
    "node": "select_rotor",
@@ -576,7 +576,7 @@
    "case": "ais_3u",
    "check": "VSCMG: lightest selectable catalogue model meeting the need",
    "ok": true,
-   "detail": "need h 1.403e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
+   "detail": "need h 3.920e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
   },
   {
    "node": "select_rotor",
@@ -590,21 +590,21 @@
    "case": "ais_img_3u",
    "check": "RW: lightest selectable catalogue model meeting the need",
    "ok": true,
-   "detail": "need h 2.894e-03 N m s, tau 5.757e-05 N m per unit -> CAT-CUBESPACE-CUBEWHEEL-CW0057"
+   "detail": "need h 7.073e-03 N m s, tau 5.757e-05 N m per unit -> CAT-ROCKET-LAB-RW-0-01"
   },
   {
    "node": "select_rotor",
    "case": "ais_img_3u",
    "check": "RW: fitted part carries the datasheet's mass and power",
    "ok": true,
-   "detail": "0.115 kg, 0.77 W (verified)"
+   "detail": "0.12 kg, 0.11 W (verified)"
   },
   {
    "node": "select_rotor",
    "case": "ais_img_3u",
    "check": "CMG: lightest selectable catalogue model meeting the need",
    "ok": true,
-   "detail": "need h 1.447e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
+   "detail": "need h 3.537e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
   },
   {
    "node": "select_rotor",
@@ -618,7 +618,7 @@
    "case": "ais_img_3u",
    "check": "VSCMG: lightest selectable catalogue model meeting the need",
    "ok": true,
-   "detail": "need h 1.447e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
+   "detail": "need h 3.537e-03 N m s, tau 2.879e-05 N m per unit -> CAT-TENSOR-TECH-ADCS400"
   },
   {
    "node": "select_rotor",
@@ -639,14 +639,14 @@
    "case": "ais_3u",
    "check": "mtq_fmr: sensor set (star tracker on the fine class)",
    "ok": true,
-   "detail": "rings, rings, rings, magnetometer, sun_sensors, gyro, gnss, earth_sensor"
+   "detail": "rings, rings, rings, rings, magnetometer, sun_sensors, gyro, gnss, earth_sensor"
   },
   {
    "node": "size_sensors",
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: sensor set (star tracker on the fine class)",
    "ok": true,
-   "detail": "rings, rings, rings, rcs, magnetometer, sun_sensors, gyro, gnss, earth_sensor"
+   "detail": "rings, rings, rings, rings, rcs, magnetometer, sun_sensors, gyro, gnss, earth_sensor"
   },
   {
    "node": "size_sensors",
@@ -758,126 +758,126 @@
    "case": "ais_3u",
    "check": "mtq: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "0.215 kg, 1.85 W, 0.010 L"
+   "detail": "0.424 kg, 1.85 W, 0.010 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_fmr: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "11.319 kg, 3.80 W, 0.538 L"
+   "detail": "14.765 kg, 6.54 W, 0.672 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "11.851 kg, 3.85 W, 1.556 L"
+   "detail": "15.360 kg, 6.59 W, 1.674 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_rw: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "0.560 kg, 4.16 W, 0.098 L"
+   "detail": "1.020 kg, 2.43 W, 0.245 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_rw_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.092 kg, 4.21 W, 1.116 L"
+   "detail": "1.614 kg, 2.48 W, 1.247 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_cmg: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.415 kg, 5.85 W, 0.810 L"
+   "detail": "1.902 kg, 6.10 W, 0.820 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_cmg_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.947 kg, 5.90 W, 1.828 L"
+   "detail": "2.496 kg, 6.15 W, 1.822 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_vscmg: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.415 kg, 5.85 W, 0.810 L"
+   "detail": "1.902 kg, 6.10 W, 0.820 L"
   },
   {
    "node": "budget",
    "case": "ais_3u",
    "check": "mtq_vscmg_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.947 kg, 5.90 W, 1.828 L"
+   "detail": "2.496 kg, 6.15 W, 1.822 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "0.842 kg, 4.02 W, 0.017 L"
+   "detail": "1.624 kg, 5.02 W, 0.029 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_fmr: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "11.996 kg, 5.76 W, 0.536 L"
+   "detail": "12.094 kg, 6.15 W, 0.547 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "12.462 kg, 5.81 W, 1.378 L"
+   "detail": "12.628 kg, 6.20 W, 1.394 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_rw: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.166 kg, 6.12 W, 0.097 L"
+   "detail": "1.792 kg, 5.11 W, 0.244 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_rw_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.632 kg, 6.17 W, 0.939 L"
+   "detail": "2.326 kg, 5.16 W, 1.091 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_cmg: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "2.021 kg, 7.81 W, 0.808 L"
+   "detail": "2.674 kg, 8.78 W, 0.819 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_cmg_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "2.487 kg, 7.86 W, 1.650 L"
+   "detail": "3.208 kg, 8.83 W, 1.666 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_vscmg: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "2.021 kg, 7.81 W, 0.808 L"
+   "detail": "2.674 kg, 8.78 W, 0.819 L"
   },
   {
    "node": "budget",
    "case": "ais_img_3u",
    "check": "mtq_vscmg_rcs: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "2.487 kg, 7.86 W, 1.650 L"
+   "detail": "3.208 kg, 8.83 W, 1.666 L"
   },
   {
    "node": "matrix",
@@ -898,7 +898,7 @@
    "case": "ais_3u",
    "check": "an option is feasible exactly when nothing fails",
    "ok": true,
-   "detail": "0 feasible"
+   "detail": "9 feasible"
   },
   {
    "node": "assess",
@@ -912,7 +912,7 @@
    "case": "ais_img_3u",
    "check": "an option is feasible exactly when nothing fails",
    "ok": true,
-   "detail": "2 feasible"
+   "detail": "9 feasible"
   },
   {
    "node": "assess",
@@ -920,34 +920,6 @@
    "check": "every failing requirement has a cause class",
    "ok": true,
    "detail": ""
-  },
-  {
-   "node": "tune",
-   "case": "ais_3u",
-   "check": "sun_acquisition/mtq: every sun_acquisition law flown at every grid point",
-   "ok": true,
-   "detail": "50 of 50 variants"
-  },
-  {
-   "node": "tune",
-   "case": "ais_3u",
-   "check": "sun_acquisition/mtq: the kept variant is the best worst seed",
-   "ok": true,
-   "detail": "sunspin_l1l2@spin_rate_dps=4,ss_gain=1 (sun_acquisition_time 76.37333333333335)"
-  },
-  {
-   "node": "tune",
-   "case": "ais_3u",
-   "check": "sun_referencing/mtq: every mtq_pointing law flown at every grid point",
-   "ok": true,
-   "detail": "252 of 252 variants"
-  },
-  {
-   "node": "tune",
-   "case": "ais_3u",
-   "check": "sun_referencing/mtq: the kept variant is the best worst seed",
-   "ok": true,
-   "detail": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25 (sun_ape_p9973 85.82817294585014)"
   },
   {
    "node": "tune",
@@ -961,7 +933,35 @@
    "case": "ais_3u",
    "check": "nadir_pointing/mtq: the kept variant is the best worst seed",
    "ok": true,
-   "detail": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5 (ape_los_p9973 6.49089662645339)"
+   "detail": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1 (ape_los_p9973 9.79740204317277)"
+  },
+  {
+   "node": "tune",
+   "case": "ais_3u",
+   "check": "sun_acquisition/mtq: every sun_acquisition law flown at every grid point",
+   "ok": true,
+   "detail": "50 of 50 variants"
+  },
+  {
+   "node": "tune",
+   "case": "ais_3u",
+   "check": "sun_acquisition/mtq: the kept variant is the best worst seed",
+   "ok": true,
+   "detail": "sunspin_l1l2@spin_rate_dps=2,ss_gain=0.3 (sun_acquisition_time 53.25666666666667)"
+  },
+  {
+   "node": "tune",
+   "case": "ais_3u",
+   "check": "sun_referencing/mtq: every mtq_pointing law flown at every grid point",
+   "ok": true,
+   "detail": "252 of 252 variants"
+  },
+  {
+   "node": "tune",
+   "case": "ais_3u",
+   "check": "sun_referencing/mtq: the kept variant is the best worst seed",
+   "ok": true,
+   "detail": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25 (sun_ape_p9973 85.56937986766627)"
   },
   {
    "node": "tune",
@@ -982,7 +982,7 @@
    "case": "ais_img_3u",
    "check": "nadir_pointing/mtq: the kept variant is the best worst seed",
    "ok": true,
-   "detail": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1 (ape_los_p9973 30.961778715081334)"
+   "detail": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25 (ape_los_p9973 19.487584835408462)"
   },
   {
    "node": "tune",
@@ -996,7 +996,7 @@
    "case": "ais_img_3u",
    "check": "sun_acquisition/mtq: the kept variant is the best worst seed",
    "ok": true,
-   "detail": "sunspin_deruiter2011@spin_rate_dps=2,ss_gain=1 (sun_acquisition_time 27.823333333333334)"
+   "detail": "sunspin_l1l2 (sun_acquisition_time 71.22333333333334)"
   },
   {
    "node": "tune",
@@ -1010,7 +1010,7 @@
    "case": "ais_img_3u",
    "check": "sun_referencing/mtq: the kept variant is the best worst seed",
    "ok": true,
-   "detail": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25 (sun_ape_p9973 19.201402005786175)"
+   "detail": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25 (sun_ape_p9973 19.63824973915154)"
   },
   {
    "node": "tune",
@@ -1024,38 +1024,38 @@
    "case": "ais_3u",
    "check": "converged: the last iteration proposes no change",
    "ok": true,
+   "detail": "5 iteration(s)"
+  },
+  {
+   "node": "converge",
+   "case": "ais_3u",
+   "check": "within the iteration cap",
+   "ok": true,
+   "detail": "cap 24"
+  },
+  {
+   "node": "converge",
+   "case": "ais_3u",
+   "check": "every authority scale inside its bounds",
+   "ok": true,
+   "detail": "{\"mtqp\": 0.5}"
+  },
+  {
+   "node": "converge",
+   "case": "ais_3u",
+   "check": "every family was flown and scored in every iteration",
+   "ok": true,
+   "detail": "9 families x 5 iterations"
+  },
+  {
+   "node": "converge",
+   "case": "ais_img_3u",
+   "check": "converged: the last iteration proposes no change",
+   "ok": false,
    "detail": "8 iteration(s)"
   },
   {
    "node": "converge",
-   "case": "ais_3u",
-   "check": "within the iteration cap",
-   "ok": true,
-   "detail": "cap 24"
-  },
-  {
-   "node": "converge",
-   "case": "ais_3u",
-   "check": "every authority scale inside its bounds",
-   "ok": true,
-   "detail": "{\"mtqp\": 0.5, \"fmr\": 3.375}"
-  },
-  {
-   "node": "converge",
-   "case": "ais_3u",
-   "check": "every family was flown and scored in every iteration",
-   "ok": true,
-   "detail": "9 families x 8 iterations"
-  },
-  {
-   "node": "converge",
-   "case": "ais_img_3u",
-   "check": "converged: the last iteration proposes no change",
-   "ok": true,
-   "detail": "9 iteration(s)"
-  },
-  {
-   "node": "converge",
    "case": "ais_img_3u",
    "check": "within the iteration cap",
    "ok": true,
@@ -1066,14 +1066,14 @@
    "case": "ais_img_3u",
    "check": "every authority scale inside its bounds",
    "ok": true,
-   "detail": "{\"mtqp\": 1.0, \"fmr\": 3.375}"
+   "detail": "{\"mtqp\": 2.25}"
   },
   {
    "node": "converge",
    "case": "ais_img_3u",
    "check": "every family was flown and scored in every iteration",
    "ok": true,
-   "detail": "9 families x 9 iterations"
+   "detail": "9 families x 8 iterations"
   },
   {
    "node": "faults",
@@ -1108,14 +1108,14 @@
    "case": "ais_3u",
    "check": "mtq / coil_fail: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "breaks ape_los_p9973"
+   "detail": "survived"
   },
   {
    "node": "faults",
    "case": "ais_3u",
    "check": "mtq / gyro_bias_step: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "breaks ape_los_p9973"
+   "detail": "survived"
   },
   {
    "node": "faults",
@@ -1129,7 +1129,7 @@
    "case": "ais_3u",
    "check": "mtq: one gap per fault not survived",
    "ok": true,
-   "detail": "fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
+   "detail": "none"
   },
   {
    "node": "faults",
@@ -1143,7 +1143,7 @@
    "case": "ais_3u",
    "check": "mtq_fmr: injected 0.25 orbit before the requirement window (the last half orbit)",
    "ok": true,
-   "detail": "t = 24391 s of 28695 s"
+   "detail": "t = 12913 s of 17217 s"
   },
   {
    "node": "faults",
@@ -1213,7 +1213,7 @@
    "case": "ais_3u",
    "check": "mtq_fmr_rcs / gyro_bias_step: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "breaks ape_los_p9973"
+   "detail": "survived"
   },
   {
    "node": "faults",
@@ -1227,14 +1227,14 @@
    "case": "ais_3u",
    "check": "mtq_fmr_rcs / rcs_valve_fail: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "breaks ape_los_p9973"
+   "detail": "survived"
   },
   {
    "node": "faults",
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: one gap per fault not survived",
    "ok": true,
-   "detail": "fault: gyro_bias_step: ape_los_p9973; fault: rcs_valve_fail: ape_los_p9973"
+   "detail": "none"
   },
   {
    "node": "faults",
@@ -1276,14 +1276,14 @@
    "case": "ais_img_3u",
    "check": "mtq / st_head_fail: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "survived"
+   "detail": "breaks ake_los_p9973"
   },
   {
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq / gyro_bias_step: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "breaks ake_los_p9973"
+   "detail": "survived"
   },
   {
    "node": "faults",
@@ -1297,7 +1297,7 @@
    "case": "ais_img_3u",
    "check": "mtq: one gap per fault not survived",
    "ok": true,
-   "detail": "fault: gyro_bias_step: ake_los_p9973"
+   "detail": "fault: st_head_fail: ake_los_p9973"
   },
   {
    "node": "faults",
@@ -1430,63 +1430,63 @@
    "case": "ais_3u",
    "check": "mtq: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance), power_mean (power); sun_referencing: sun_ape_p9973 (performance), power_mean (power); nadir_pointing: power_mean (power); budget: power_peak_W 1.85 > 1.5; fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
+   "detail": "detumble: power_peak (power); sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance); sun_referencing: sun_ape_p9973 (performance); budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_fmr: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: sun_ape_p9973 (performance), power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 11.3 > 1.6; budget: power_peak_W 3.86 > 1.5"
+   "detail": "detumble: power_peak (power); budget: mass_kg 14.8 > 1.6; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 11.9 > 1.6; budget: volume_L 1.56 > 1; budget: power_peak_W 3.91 > 1.5; fault: gyro_bias_step: ape_los_p9973; fault: rcs_valve_fail: ape_los_p9973"
+   "detail": "detumble: power_peak (power); budget: mass_kg 15.4 > 1.6; budget: volume_L 1.67 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_rw: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: power_peak_W 9.95 > 1.5"
+   "detail": "detumble: power_peak (power); budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_rw_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: volume_L 1.12 > 1; budget: power_peak_W 10 > 1.5"
+   "detail": "detumble: power_peak (power); budget: mass_kg 1.61 > 1.6; budget: volume_L 1.25 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_cmg: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: power_peak_W 5.85 > 1.5"
+   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); budget: mass_kg 1.9 > 1.6; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_cmg_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 1.95 > 1.6; budget: volume_L 1.83 > 1; budget: power_peak_W 5.9 > 1.5"
+   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); budget: mass_kg 2.5 > 1.6; budget: volume_L 1.82 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_vscmg: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: power_peak_W 5.85 > 1.5"
+   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); budget: mass_kg 1.9 > 1.6; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_vscmg_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 1.95 > 1.6; budget: volume_L 1.83 > 1; budget: power_peak_W 5.9 > 1.5"
+   "detail": "detumble: power_peak (power); sun_acquisition: power_mean (power); sun_referencing: power_mean (power); budget: mass_kg 2.5 > 1.6; budget: volume_L 1.82 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
@@ -1500,14 +1500,14 @@
    "case": "ais_3u",
    "check": "mtq: its fault gaps are the campaign's",
    "ok": true,
-   "detail": "fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
+   "detail": "none"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq: fault gaps are feasibility gaps (fault_policy gap)",
    "ok": true,
-   "detail": "fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
+   "detail": "none in gaps"
   },
   {
    "node": "select",
@@ -1528,14 +1528,14 @@
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: its fault gaps are the campaign's",
    "ok": true,
-   "detail": "fault: gyro_bias_step: ape_los_p9973; fault: rcs_valve_fail: ape_los_p9973"
+   "detail": "none"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: fault gaps are feasibility gaps (fault_policy gap)",
    "ok": true,
-   "detail": "fault: gyro_bias_step: ape_los_p9973; fault: rcs_valve_fail: ape_los_p9973"
+   "detail": "none in gaps"
   },
   {
    "node": "select",
@@ -1626,63 +1626,63 @@
    "case": "ais_3u",
    "check": "mtq: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "58.609542"
+   "detail": "30.101893"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_fmr: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "30.880214"
+   "detail": "8.418368"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "50.718306"
+   "detail": "11.339965"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_rw: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "26.453392"
+   "detail": "0.190094"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_rw_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "26.569021"
+   "detail": "2.322106"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_cmg: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "33.747591"
+   "detail": "3.988542"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_cmg_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "34.823425"
+   "detail": "7.057868"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_vscmg: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "33.77393"
+   "detail": "3.992611"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_vscmg_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "34.85639"
+   "detail": "7.062285"
   },
   {
    "node": "select",
@@ -1710,63 +1710,63 @@
    "case": "ais_img_3u",
    "check": "mtq: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance); sun_referencing: sun_ape_p9973 (performance); nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance), power_mean (power); budget: power_peak_W 4.02 > 4; fault: gyro_bias_step: ake_los_p9973"
+   "detail": "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance); sun_referencing: sun_ape_p9973 (performance); nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance); budget: mass_kg not closed: electronics, harness and brackets not stated; fault: st_head_fail: ake_los_p9973"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_referencing: power_mean (power); nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance), power_mean (power); budget: mass_kg 12 > 1.85; budget: power_peak_W 5.82 > 4"
+   "detail": "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance); budget: mass_kg 12.1 > 1.85; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_referencing: power_mean (power); nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance), power_mean (power); budget: mass_kg 12.5 > 1.85; budget: volume_L 1.38 > 1; budget: power_peak_W 5.87 > 4"
+   "detail": "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance); budget: mass_kg 12.6 > 1.85; budget: volume_L 1.39 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_rw: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: power_peak_W 11.9 > 4"
+   "detail": "budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_rw_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: power_peak_W 12 > 4"
+   "detail": "budget: mass_kg 2.33 > 1.85; budget: volume_L 1.09 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_cmg: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 2.02 > 1.85; budget: power_peak_W 7.81 > 4"
+   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 2.67 > 1.85; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_cmg_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 2.49 > 1.85; budget: volume_L 1.65 > 1; budget: power_peak_W 7.86 > 4"
+   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 3.21 > 1.85; budget: volume_L 1.67 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_vscmg: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 2.02 > 1.85; budget: power_peak_W 7.81 > 4"
+   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 2.67 > 1.85; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_vscmg_rcs: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 2.49 > 1.85; budget: volume_L 1.65 > 1; budget: power_peak_W 7.86 > 4"
+   "detail": "sun_acquisition: power_mean (power); sun_referencing: power_mean (power); nadir_pointing: power_mean (power); budget: mass_kg 3.21 > 1.85; budget: volume_L 1.67 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated"
   },
   {
    "node": "select",
@@ -1780,14 +1780,14 @@
    "case": "ais_img_3u",
    "check": "mtq: its fault gaps are the campaign's",
    "ok": true,
-   "detail": "fault: gyro_bias_step: ake_los_p9973"
+   "detail": "fault: st_head_fail: ake_los_p9973"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq: fault gaps are feasibility gaps (fault_policy gap)",
    "ok": true,
-   "detail": "fault: gyro_bias_step: ake_los_p9973"
+   "detail": "fault: st_head_fail: ake_los_p9973"
   },
   {
    "node": "select",
@@ -1906,63 +1906,63 @@
    "case": "ais_img_3u",
    "check": "mtq: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "3140.8938"
+   "detail": "2000.682494"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "3130.08753"
+   "detail": "1983.765944"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "3130.730321"
+   "detail": "1984.448976"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_rw: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "6.879733"
+   "detail": "0"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_rw_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "6.884737"
+   "detail": "0.348783"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_cmg: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "8.459009"
+   "detail": "1.267091"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_cmg_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "9.373452"
+   "detail": "2.221964"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_vscmg: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "8.461285"
+   "detail": "1.267712"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_vscmg_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "9.376821"
+   "detail": "2.222695"
   },
   {
    "node": "select",
@@ -2011,7 +2011,7 @@
    "case": "ais_3u",
    "check": "Floquet multipliers for every magnetic law of the coils-only family",
    "ok": true,
-   "detail": "7 laws; dispatched mtq_celani2026"
+   "detail": "7 laws; dispatched mtq_pd"
   },
   {
    "node": "certify",
@@ -2053,7 +2053,7 @@
    "case": "ais_3u",
    "check": "mtq_celani2026: certified exactly when every multiplier outside the free directions is inside the unit circle",
    "ok": true,
-   "detail": "max |mu| 0.9128"
+   "detail": "max |mu| 0.6206"
   },
   {
    "node": "certify",
@@ -2116,7 +2116,7 @@
    "case": "ais_img_3u",
    "check": "mtq_celani2026: certified exactly when every multiplier outside the free directions is inside the unit circle",
    "ok": true,
-   "detail": "max |mu| 4.158"
+   "detail": "max |mu| 2.752"
   },
   {
    "node": "certify",
@@ -2151,7 +2151,7 @@
    "case": "ais_3u",
    "check": "requirements the runs do not meet (a finding of the design, not a defect of the node)",
    "ok": true,
-   "detail": "detumble_time (83 % of runs), ape_los_p9973 (0 % of runs), power_mean (0 % of runs)"
+   "detail": "none: every requirement metric passes in every run"
   },
   {
    "node": "mc",
@@ -2172,7 +2172,7 @@
    "case": "ais_img_3u",
    "check": "requirements the runs do not meet (a finding of the design, not a defect of the node)",
    "ok": true,
-   "detail": "ape_los_p9973 (0 % of runs), ake_los_p9973 (0 % of runs), power_mean (0 % of runs)"
+   "detail": "ape_los_p9973 (0 % of runs), ake_los_p9973 (0 % of runs)"
   },
   {
    "node": "family_missions",
@@ -2200,7 +2200,7 @@
    "case": "ais_3u",
    "check": "mtq: mission verdict matches the loop's feasibility (informational for families that are not feasible)",
    "ok": true,
-   "detail": "fails power_mean"
+   "detail": "fails ape_los_p9973"
   },
   {
    "node": "family_missions",
@@ -2221,7 +2221,7 @@
    "case": "ais_3u",
    "check": "mtq_fmr: mission verdict matches the loop's feasibility (informational for families that are not feasible)",
    "ok": true,
-   "detail": "fails ape_los_p9973, power_mean"
+   "detail": "mission passes"
   },
   {
    "node": "family_missions",
@@ -2242,7 +2242,7 @@
    "case": "ais_3u",
    "check": "mtq_fmr_rcs: mission verdict matches the loop's feasibility (informational for families that are not feasible)",
    "ok": true,
-   "detail": "fails detumble_time, power_mean"
+   "detail": "mission passes"
   },
   {
    "node": "family_missions",
@@ -2270,7 +2270,7 @@
    "case": "ais_img_3u",
    "check": "mtq: mission verdict matches the loop's feasibility (informational for families that are not feasible)",
    "ok": true,
-   "detail": "fails ape_los_p9973, power_mean"
+   "detail": "fails ape_los_p9973"
   },
   {
    "node": "family_missions",
@@ -2291,7 +2291,7 @@
    "case": "ais_img_3u",
    "check": "mtq_fmr: mission verdict matches the loop's feasibility (informational for families that are not feasible)",
    "ok": true,
-   "detail": "fails ape_los_p9973, ake_los_p9973, power_mean"
+   "detail": "fails ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "family_missions",
@@ -2312,7 +2312,7 @@
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: mission verdict matches the loop's feasibility (informational for families that are not feasible)",
    "ok": true,
-   "detail": "fails ape_los_p9973, ake_los_p9973, power_mean"
+   "detail": "fails ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "soft_oils",
@@ -2326,7 +2326,7 @@
    "case": "ais_3u",
    "check": "no overrun on either firmware",
    "ok": true,
-   "detail": "oils: CPU max 6.7 %, oils_rs: CPU max 7.8 %"
+   "detail": "oils: CPU max 13.6 %, oils_rs: CPU max 18.2 %"
   },
   {
    "node": "soft_oils",
@@ -2354,7 +2354,7 @@
    "case": "ais_img_3u",
    "check": "no overrun on either firmware",
    "ok": true,
-   "detail": "oils: CPU max 7.8 %, oils_rs: CPU max 9.2 %"
+   "detail": "oils: CPU max 14.0 %, oils_rs: CPU max 19.8 %"
   },
   {
    "node": "soft_oils",
