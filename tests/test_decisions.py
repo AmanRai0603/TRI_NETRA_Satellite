@@ -11,6 +11,7 @@ FILES = sorted((ROOT / "design" / "decisions").glob("DR-*.toml"))
 # S13.1: the records of stage S13 are the developer's proposals; a revision carries them into the design in the S13 step that
 # lands each (docs/S13_INVENTORY.md section 5), so until then the regression copy does not hold them.
 NOT_YET_IN_DESIGN = "S13"
+CARRIED_BY_A_REVISION = {"DR-kpi-002"}          # S13.2 (A6) carries DR-kpi-002 as a node of kind decision; each S13 step adds the records it lands
 REQUIRED = ["schema", "id", "decisions", "title", "group", "parent", "owner_team", "status", "context", "current", "choice",
             "rationale", "consequences", "signature", "option"]
 COVER = ["DD8", "DD2", "DD39", "DD15", "DD40", "DD50", "DD12", "DD59", "DD60", "DD9", "DD61", "DD14", "DD19", "DD46", "DD47",
@@ -74,7 +75,7 @@ def test_s13_questions_carried_once():
 def test_regression_copy_holds_them():
     c = sqlite3.connect(ROOT / "tests" / "regression" / "design.tndb")
     got = {r[0]: r[1] for r in c.execute("SELECT id, group_id FROM design_node WHERE kind = 'decision'")}
-    recs = {f: d for f, d in load().items() if d.get("owner_question_stage") != NOT_YET_IN_DESIGN}
+    recs = {f: d for f, d in load().items() if d.get("owner_question_stage") != NOT_YET_IN_DESIGN or d["id"] in CARRIED_BY_A_REVISION}
     assert len(got) == len(recs)
     for f, d in recs.items():
         nid = d["id"].lower().replace("-", "_")

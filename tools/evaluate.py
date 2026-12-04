@@ -52,6 +52,8 @@ import sys
 import tempfile
 import tomllib
 
+import common
+import engine_campaigns as EC
 import verdict
 from design_call import Buf, call as call_design
 from common import ROOT, design_folder, write_text
@@ -236,17 +238,41 @@ def _text(v):
 MAX, P95, P9973 = 0, 3, 4              # kpistats' MetricStat, in its order
 
 
-def statistic(values, st):
-    """The statistic st of the finite values: the design's (kpistats' kpi_statistic, asked of the engine)."""
+def statistic(values, st, sense="<="):
+    """The statistic st of the finite values for a requirement of the sense (A12): the design's (kpistats' kpi_statistic_sense,
+    asked of the engine): the high tail for '<=' (the value must stay under), the low tail for '>=' (it must stay over)."""
     n = len(values)
-    return call_design("kpistats::kpi_statistic", Buf(values), n, st, Buf([0.0] * n), Buf([0.0] * n))[0]
+    return call_design("kpistats::kpi_statistic_sense", Buf(values), n, st, sense == ">=", Buf([0.0] * n), Buf([0.0] * n))[0]
 
 
-def evidence(case):
-    """{requirement key: (si, text, source, runs, claim, feasible)}: what the selected design's Monte Carlo (the design loop's,
-    store/pipeline/<case>/mc) shows for each requirement a metric is judged against (the metric's
-    req_key): the value at the campaign's claimed probability (99.73 % of runs), else the worst run.
-    Before the design loop has run, the case's reference-product campaigns, labelled so."""
+def judge(runs, limit, sense, p, feasible, interp, value, g=None):
+    """The verdict of a requirement over a campaign's runs (A6, DR-kpi-002): {answer: pass | fail | not demonstrated | blocked,
+    text, lower, upper, n, k}, runs and limit in SI. By its interpretation: 'each_run' (every run must meet it), 'temporal'
+    (the runs that meet it counted against the level p at the confidence g, the design's verdict: the Clopper-Pearson bounds
+    are returned with it) or 'ensemble' and 'mixed' (the campaign's value of that interpretation, in SI, against the limit)."""
+    if interp in ("ensemble", "mixed"):
+        if value is None or not math.isfinite(value):
+            return {"answer": "blocked", "text": f"the {interp} value is not computed for this campaign", "lower": None, "upper": None, "n": len(runs), "k": None}
+        ok = value <= limit if sense == "<=" else value >= limit
+        if not feasible and ok:
+            return {"answer": "fail", "text": "fail (the selected design is marked infeasible)", "lower": None, "upper": None, "n": len(runs), "k": None}
+        return {"answer": "pass" if ok else "fail", "text": f"{'pass' if ok else 'fail'} ({interp} {value:.4g} {sense} {limit:.4g})",
+                "lower": None, "upper": None, "n": len(runs), "k": None}
+    k = verdict.count(runs, limit, sense)
+    return verdict.verdict(len(runs), k, 0.0 if interp == "each_run" else p, g, feasible)
+
+
+def evidence(case, rows=None, senses=None):
+    """{requirement key: (si, text, source, runs, level, feasible, interp, ivalue)}: what the selected design's Monte Carlo (the
+    design loop's, store/pipeline/<case>/mc) shows for each requirement a metric is judged against (the metric's
+    req_key): the value at the level the requirement is read by (the case's, else the design's default for its kind:
+    engine_campaigns.level_for, A18: one metric's level is not another's), else the worst run, on the tail the requirement's sense
+    judges (A12: `senses` {requirement key: '<=' or '>='}; the low tail for '>=', and the worst of two campaigns the lower
+    value). `rows` are the case's rows (key, level, value), the case file's when not given. Before the design loop has run,
+    the case's reference-product campaigns, labelled so. The interpretation is the case's or the design's, and its value (ensemble or mixed,
+    in SI) is the campaign's `interpretations` row."""
+    rows = list(common.case_rows(case)) if rows is None else list(rows)
+    senses = senses or {}
     best = {}
     loop = STORE / "pipeline" / case / "mc" / "summary.json"
     sel = STORE / "pipeline" / case / "selection.json"
@@ -260,26 +286,31 @@ def evidence(case):
         s = json.loads(f.read_text())
         if s.get("case") != case:
             continue
-        keys = {}
+        keys, kinds = {}, {}
         for r in s.get("per_run", []):
             for m in r.get("metrics", []):
                 if m.get("req_key"):
                     keys.setdefault(m["id"], m["req_key"])
-        claim = (s.get("claim") or {}).get("probability")
+                    kinds.setdefault(m["id"], m.get("kind", "none"))
+        interps = {i["id"]: i for i in s.get("interpretations", [])}
         for st in s["stats"]:
             key, fac = keys.get(st["id"]), UNITS.get(st["unit"])
             vals = [v for v in st.get("values", []) if v is not None and math.isfinite(v)]
             if not key or fac is None or not vals:
                 continue
             runs = [None if x is None else x * fac for x in st.get("values", [])]       # every run, in SI: one with no value is a failure (A1)
-            if claim:
-                v = statistic(vals, P9973 if abs(claim - 0.9973) < 1e-9 else P95 if abs(claim - 0.95) < 1e-9 else MAX)
-                how = f"{100 * claim:g} % of {len(vals)} runs"
+            sense = senses.get(key, "<=")
+            p, interp = EC.level_for(rows, {"id": st["id"], "kind": kinds.get(st["id"], "none"), "requirement": key})
+            if p:
+                v = statistic(vals, P9973 if abs(p - 0.9973) < 1e-9 else P95 if abs(p - 0.95) < 1e-9 else MAX, sense)
+                how = f"{100 * p:g} % of {len(vals)} runs"
             else:
-                v, how = statistic(vals, MAX), f"the worst of {len(vals)} runs"
+                v, how = statistic(vals, MAX, sense), f"the {'worst' if sense == '<=' else 'lowest'} of {len(vals)} runs"
+            iv = (interps.get(st["id"]) or {}).get(interp)
             cur = best.get(key)
-            if cur is None or v * fac > cur[0]:
-                best[key] = (v * fac, f"{v:.4g} {st['unit']}", f"{label} ({s['id']}): {st['id']}, {how}", runs, claim, feasible)
+            if cur is None or (v * fac > cur[0] if sense == "<=" else v * fac < cur[0]):
+                best[key] = (v * fac, f"{v:.4g} {st['unit']}", f"{label} ({s['id']}): {st['id']}, {how}", runs, p, feasible, interp,
+                             None if iv is None else iv * fac)
     return best
 
 
@@ -288,7 +319,7 @@ def evaluate(d, case):
     stated, case_rows = case_values(d, case)
     kpis = _toml(f"{PLAN}/kpis.toml")["kpi"]
     ci = {x["tree_id"]: x for x in _toml(f"{PLAN}/case_inputs.toml").get("input", []) if x.get("tree_id")}
-    ev = evidence(case)
+    ev = evidence(case, case_rows.values(), {(ci.get(k["requirement"]) or {}).get("key"): k["sense"] for k in kpis})
     evid_runs = {}    # an evidence row's runs in SI, the claim and whether the selection is feasible: the verdict's input
     out = {}
     raw = {}          # a case's value as it states it, with its unit's factor: a row read in that unit takes it whole
@@ -538,11 +569,13 @@ def evaluate(d, case):
                 c = {"id": cid, "kpi": k["label"], "answer": "pass" if ok else "fail",
                      "why": f"{other} = {o['value']} {k['sense']} {req['value']} ({k['requirement']})"}
                 if kind == "verified" and evid_runs.get(other):
-                    runs, claim, feasible = evid_runs[other]
-                    p = verdict.level(claim, case_rows.get((ci.get(k["requirement"]) or {}).get("key"), {}).get("level"))
-                    v = verdict.verdict(len(runs), verdict.count(runs, req["si"], k["sense"]), p, feasible=feasible)
-                    c.update(answer=v["answer"], verdict=v["text"],
-                             why=f"{c['why']}; {v['k']} of {v['n']} runs within it" + (f", to show {100 * p:g} %" if p else "") + f": {v['text']}")
+                    runs, p, feasible, interp, ivalue = evid_runs[other]
+                    key = (ci.get(k["requirement"]) or {}).get("key")
+                    v = judge(runs, req["si"], k["sense"], p, feasible, interp, ivalue, EC.confidence_for(case_rows.values(), key))
+                    c.update(answer=v["answer"], verdict=v["text"], interpretation=interp, level=p, lower=v["lower"], upper=v["upper"])
+                    c["why"] = (f"{c['why']}; read {interp.replace('_', ' ')}" + (f" at {100 * p:g} %" if p and interp == "temporal" else "")
+                                + (f"; {v['k']} of {v['n']} runs within it" if v["k"] is not None else "")
+                                + (f", to show {100 * p:g} %" if p and interp == "temporal" else "") + f": {v['text']}")
                 closures.append(c)
     return {"case": case, "source": source, "rows": sorted(out.values(), key=lambda r: r["id"]), "closures": closures}
 

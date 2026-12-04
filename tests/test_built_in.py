@@ -595,7 +595,7 @@ end
             rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
             self.assertEqual(x["body"]["node"]["group_id"], "kpi", nid)
             self.assertEqual(self.beh(nid), "method", nid)
-            rev = {"kpi_metric_evaluate": "S11.8", "kpi_metric_statistics": "S11.10"}.get(nid, "S7.14b")      # S11.10: the eclipse window (A7); S11.8 put the sensors' power in the power kinds (Y1)
+            rev = {"kpi_metric_evaluate": "S13.2", "kpi_metric_statistics": "S13.2", "kpi_metric_ecss": "S13.2"}.get(nid, "S7.14b")      # S13.2: sliding windows (A8), the statistic's sense (A12), no power over no sample (A18), the default claim (A6); before: S11.10 the eclipse window (A7), S11.8 the sensors' power (Y1)
             self.assertTrue(rows[("code", "pseudocode")][1].startswith(path + f" (the developer's revision {rev}"), nid)
             self.assertTrue(rows[("code", "transcribes")][0], nid)
             self.assertEqual(rows[("code", "generate")][0], gen, nid)

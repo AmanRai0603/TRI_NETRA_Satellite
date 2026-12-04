@@ -163,10 +163,11 @@ def keep_interp(run_dir):
     f.unlink()
 
 
-def summarise(runs, levels=None, claim=(None, None)):
-    """adcs-campaign-result/1 stats (asils.campaign.collect) from per-run manifests. With a claim
-    (probability, confidence), each judged metric also carries the reliability its runs show
-    (the Clopper-Pearson lower bound) and whether that meets the claim."""
+def summarise(runs, levels=None, confidence=None):
+    """adcs-campaign-result/1 stats (asils.campaign.collect) from per-run manifests. `levels` is {metric id: the probability the
+    requirement it is judged against must be met with} (level_for) and `confidence` the campaign's: a metric with a level above
+    zero also carries the reliability its runs show (the Clopper-Pearson lower bound) and whether that meets it; a metric with
+    none, or a level of zero, is judged each run and carries no claim (A18: the campaign's strictest level is no other metric's)."""
     ids, meta = [], {}
     for r in runs:
         for m in r["metrics"]:
@@ -188,9 +189,10 @@ def summarise(runs, levels=None, claim=(None, None)):
                       "n_failed_runs": sum(1 for r in runs if r.get("failed")),
                       "pass_rate": (sum(judged) / len(judged)) if judged else None,
                       "pass": (all(judged) if judged else None)})
-        p, conf = claim
-        if p and judged:
-            shown = reliability_lower(len(judged), len(judged) - sum(judged), conf)
+        p = (levels or {}).get(i)
+        stats[-1]["level"] = p
+        if p and judged and confidence:
+            shown = reliability_lower(len(judged), len(judged) - sum(judged), confidence)
             stats[-1].update(reliability_shown=shown, claim_met=shown >= p)
     return stats
 
@@ -224,16 +226,72 @@ def reliability_lower(n, failures, confidence):
     return lo
 
 
+INTERPRETATIONS = ("each_run", "temporal", "ensemble", "mixed")        # kpimetrics' ClaimInterpretation, in its order
+
+
+def metric_kinds():
+    """The kinds of metric, in the order of the scenario schema (kpimetrics' MetricKind, then none)."""
+    schema = json.loads((DATA.parent / "scenario_schema.json").read_text())
+    return next(v["values"] for v in schema["keys"] if v.get("values") and "ape_los" in v["values"] and "power_mean" in v["values"]) + ["none"]
+
+
+def default_claim(kind):
+    """(interpretation, level) a requirement of this kind of metric is read by when the case states none: the design's
+    (kpimetrics' kpi_default_claim, DR-kpi-002: pointing and knowledge temporal at 0.9973, every other each run)."""
+    order = metric_kinds()
+    interp, level = call("kpimetrics::kpi_default_claim", order.index(kind) if kind in order else len(order) - 1)
+    return INTERPRETATIONS[int(interp)], level
+
+
+def level_for(rows, metric):
+    """(the probability, the interpretation) the requirement a scenario's metric is judged against is read by: the level the
+    case states for it (its level column, a percentage) else the design's default for the metric's kind; the interpretation
+    the case states (a row meta.interpretation.<key>: each_run, temporal, ensemble or mixed) else the design's. (None,
+    'none') for a metric with no requirement: nothing is judged. A word that is no interpretation is refused by name."""
+    req = metric.get("requirement")
+    if not req:
+        return None, "none"
+    by = {r["key"].strip(): r for r in rows}
+    interp, p = default_claim(metric.get("kind", "none"))
+    stated = (by.get(req) or {}).get("level", "").strip()
+    if stated:
+        p = round(float(stated) / 100, 12)
+        interp = interp if interp != "each_run" else "temporal"
+    word = ((by.get(f"meta.interpretation.{req}") or {}).get("value") or "").strip()
+    if word:
+        if word not in INTERPRETATIONS:
+            raise SystemExit(f"case row meta.interpretation.{req} = {word!r}: the interpretation is one of {', '.join(INTERPRETATIONS)}")
+        interp = word
+    if interp == "each_run":
+        p = 0.0
+    return p, interp
+
+
+def confidence_for(rows, req):
+    """The confidence the case states for a requirement (a row meta.confidence.<key>, between 0.5 and 0.999: kpistats' range), or
+    None: the design's (kpi_verdict_confidence) holds. A value that is no such number is refused by name."""
+    word = next(((r.get("value") or "").strip() for r in rows if r["key"].strip() == f"meta.confidence.{req}"), "")
+    if not word:
+        return None
+    try:
+        g = float(word)
+    except ValueError:
+        g = math.nan
+    if not 0.5 <= g <= 0.999:
+        raise SystemExit(f"case row meta.confidence.{req} = {word!r}: the confidence is a number from 0.5 to 0.999")
+    return g
+
+
 def claim(C):
-    """The probability the campaign must show (the strictest confidence level the case states for a
-    requirement the scenario judges) and the runs that needs at the campaign's confidence; (None,
-    runs) when the campaign states no confidence or no judged requirement has a level."""
+    """The probability the campaign must show (the strictest level any judged requirement is read by, the case's or the design's
+    default: level_for) and the runs that needs at the campaign's confidence; (None, runs) when the campaign states no confidence
+    or no judged requirement has a level. It sets the runs a campaign flies; each metric is judged at its own level (A18)."""
     conf = C.get("confidence")
     if conf is None:
         return None, C["runs"]
-    levels = {r["key"]: r.get("level", "") for r in common.case_rows(C["case"])}
+    rows = common.case_rows(C["case"])
     scen = json.loads((DATA / f"{C['scenario']}.json").read_text())
-    ps = [round(float(levels[m["requirement"]]) / 100, 12) for m in scen.get("metrics", []) if m.get("requirement") in levels and levels[m["requirement"]].strip()]
+    ps = [p for p in (level_for(rows, m)[0] for m in scen.get("metrics", [])) if p]
     if not ps:
         return None, C["runs"]
     p = max(ps)
@@ -283,7 +341,7 @@ def interpretations(run_dirs, metrics):
     """ECSS-E-ST-60-10C statistical interpretations of each error metric over a campaign
     (one value each, in the metric's unit):
       temporal  the statistic within each run, then the worst run
-      ensemble  the quantile across runs at each instant, then the worst instant
+      ensemble  the quantile across runs at each instant, then the worst instant (runs aligned by time, A17)
       mixed     the quantile over every sample of every run, pooled
     For ape/ape_los/ake/ake_los metrics with a percentile or max statistic; the runs share one time grid.
     Each run's file is parsed once into arrays (a claim-sized campaign has 1109 runs); every quantile
@@ -310,7 +368,7 @@ def interpretations(run_dirs, metrics):
         col, q = INTERP_CHANNEL.get(m.get("kind")), INTERP_Q.get(m.get("statistic", "max"))
         if col is None or q is None:
             continue
-        per_run = []
+        per_run, instants = [], []
         for head, data, period in runs:
             if col not in head:
                 continue
@@ -319,11 +377,21 @@ def interpretations(run_dirs, metrics):
                                list(data[:, head.index("mode")]) if "mode" in head else None,
                                list(data[:, head.index("shadow_nu")]) if "shadow_nu" in head else None)
             per_run.append(data[idx, head.index(col)])
+            instants.append(np.round(t[idx], 9))
         if not per_run:
             continue
-        n = min(x.size for x in per_run)
         temporal = max((v for v in (qv(x, q) for x in per_run) if v is not None), default=None)
-        M = np.sort(np.stack([x[:n] for x in per_run]), axis=0)          # NaN sorts last
+        # the ensemble is across runs at ONE instant (A17): the runs are aligned by their times, never by the place of a sample in
+        # its run; only the instants every run has are in it, and runs that share none are refused
+        if any(np.unique(x).size != x.size for x in instants):
+            raise SystemExit(f"interpretations {m['id']}: a run holds one instant twice, so its samples cannot be aligned by time")
+        common_t = instants[0]
+        for x in instants[1:]:
+            common_t = np.intersect1d(common_t, x)
+        if common_t.size == 0:
+            raise SystemExit(f"interpretations {m['id']}: the runs' time grids share no instant (their samples are offset), so there is no "
+                             "ensemble across runs at one instant; the runs are not aligned by place")
+        M = np.sort(np.stack([x[np.isin(tt, common_t)] for x, tt in zip(per_run, instants)]), axis=0)          # NaN sorts last
         k = np.isfinite(M).sum(axis=0)
         ok = k > 0
         rank = np.maximum(1, np.ceil(q * k).astype(int)) - 1
@@ -331,8 +399,15 @@ def interpretations(run_dirs, metrics):
         ensemble = float(ens.max()) if ens.size else None
         mixed = qv(np.concatenate(per_run), q)
         out.append({"id": m["id"], "statistic": m.get("statistic", "max"), "runs": len(per_run),
-                    "temporal": temporal, "ensemble": ensemble, "mixed": mixed})
+                    "instants": int(common_t.size), "temporal": temporal, "ensemble": ensemble, "mixed": mixed})
     return out
+
+
+def levels_of(C):
+    """{metric id: level} of the metrics a campaign's scenario judges against a requirement (level_for)."""
+    rows = common.case_rows(C["case"])
+    scen = json.loads((DATA / f"{C['scenario']}.json").read_text())
+    return {m["id"]: level_for(rows, m)[0] for m in scen.get("metrics", []) if m.get("requirement")}
 
 
 def campaign(a):
@@ -380,7 +455,7 @@ def campaign(a):
         failed_total += nfail
         res = {"schema": "adcs-campaign-result/1", "owner": "Agastya", "id": cid, "scenario": C["scenario"], "case": C["case"],
                "type": C.get("type", "montecarlo"), "runs": len(runs) - nfail, "failed_runs": nfail, "engine": True, "fsw": a.fsw,
-               "stats": summarise(runs, claim=(p_claim, C.get("confidence"))), "per_run": runs, "wall_s": time.time() - t0,
+               "stats": summarise(runs, levels=levels_of(C), confidence=C.get("confidence")), "per_run": runs, "wall_s": time.time() - t0,
                "claim": {"probability": p_claim, "confidence": C.get("confidence"), "runs_needed": n_runs} if p_claim else None,
                "interpretations": interpretations([base / f"run_{r['k']:04d}" for r in runs if not r.get("failed")],
                                                   json.loads((DATA / f"{C['scenario']}.json").read_text()).get("metrics", []))}

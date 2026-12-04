@@ -226,7 +226,16 @@ class DesignBuild(unittest.TestCase):
             sel = json.loads((ROOT / "matlab_sils" / "store" / "pipeline" / case / "selection.json").read_text())
             feasible = sel["families"][sel["selected"]]["feasible"]
             for c in answered:
-                want = "fail" if not feasible or met[own[c["id"]]] == 0 else "pass"
+                # S13.2 (A6, DR-kpi-002, the developer's proposal, unsigned): a pointing or knowledge requirement is read temporal at
+                # 99.73 % (ais_3u's case states no level, so the default; ais_img_3u's states it), the others each run; the verdict
+                # is Clopper-Pearson's at 95 % (SciPy: beta.ppf), a selection marked infeasible never passing
+                from scipy.stats import beta
+                n, k = len(stored["stats"][0]["values"]), met[own[c["id"]]]
+                p = 0.9973 if own[c["id"]] in ("ape_los_p9973", "ake_los_p9973") else 0.0
+                lower = 0.0 if k == 0 else 0.05 ** (1 / n) if k == n else float(beta.ppf(0.05, k, n - k + 1))
+                upper = 1.0 if k == n else float(beta.ppf(0.95, k + 1, n - k))
+                want = ("pass" if k == n else "fail") if p == 0 else "pass" if lower >= p else "fail" if upper < p else "not demonstrated"
+                want = "fail" if not feasible and want == "pass" else want
                 self.assertEqual(c["answer"], want, c["id"])
                 self.assertIn(c["verdict"], ("whole", "part", "fails"), c["id"])
                 self.assertTrue(any("Monte Carlo" in x for x in c["range_from"]), c["id"])

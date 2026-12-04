@@ -290,10 +290,10 @@ class Claims(unittest.TestCase):
 
     def test_a_summary_says_whether_the_runs_meet_the_claim(self):
         runs = [{"metrics": [{"id": "ape", "value": 0.005, "req": 0.01, "pass": 1}]} for _ in range(1109)]
-        s = C.summarise(runs, claim=(0.9973, 0.95))[0]
+        s = C.summarise(runs, levels={"ape": 0.9973}, confidence=0.95)[0]      # S13.2 (A18): each metric's own level
         self.assertTrue(s["claim_met"])
         runs[0]["metrics"][0]["pass"] = 0
-        s = C.summarise(runs, claim=(0.9973, 0.95))[0]
+        s = C.summarise(runs, levels={"ape": 0.9973}, confidence=0.95)[0]
         self.assertFalse(s["claim_met"], "one failure in 1109 no longer shows 99.73 %")
         self.assertNotIn("claim_met", C.summarise(runs)[0], "no claim, no verdict on it")
 
