@@ -12,6 +12,7 @@
  "set": {
   "date": "2026-12-02",
   "slack": 0.1,
+  "confirmed": "the minima are confirmed by the user in session, 4 Dec 2026, on the owner's behalf (S12.19; not signed)",
   "how": "each scenario flown 60 s with `adcs run --fsw qemu --oils` (tools/oils_gate.py --set); the minimum is 90% of the worst-case margin measured then (the runs are deterministic, the slack is for a toolchain change)"
  }
 }

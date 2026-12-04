@@ -5444,3 +5444,19 @@ kind = "scenario"
 [[revision.case]]
 file = "design/revisions/S12.15/env_activity_high_img.toml"
 kind = "scenario"
+
+[[revision]]
+id = "S12.19"
+at = "2026-12-04T12:00:00Z"
+by = "the developer"
+about = "The user's answers to docs/S12_REPORT.md section 8, applied (stated by the user in session, 4 Dec 2026, on the owner's behalf, the developer's proposed values adopted; recorded as the user's statement, not as signed). Stated in both cases: req.ake (ais_3u 5 deg; ais_img_3u 0.005 deg at 99.73 %), req.detumble 284 min, req.slew 60 s, req.wmax 2 deg/s, req.dump 6 h, mission.life 3 y, mission.spd 10, mission.sangle 30 deg, mission.w0 value 10 with the range lo 1 and hi 30 deg/s (lo raised from 0 to 1: a 0 deg/s draw is degenerate, S12.12 Open bullet), and for ais_img_3u req.settle 20 s; mission.epoch 27.0 confirmed. req.pavg is stated too, by the user to match the design's draw with margin (worst scenario 1.96 W / 5.51 W), 4 Dec 2026: ais_3u 2.0 W, ais_img_3u 6.0 W (a later word than the first answer, which left it a proposal at 0.5 W and 2 W). The proposal.<key> rows of every stated line are removed; req.sunacq and req.ppk stay proposals (not stated). The soft-OILS deadline minima of S12.16b (results/oils_deadline_min.json) are confirmed by the user and the values marked from memory, unverified, are accepted for now and stay marked. No merge to main. The sizing now has every line it needs, so the shipped cases are sized."
+
+[[revision.case]]
+file = "design/revisions/S12.19/ais_3u.csv"
+kind = "case"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S12.19/ais_img_3u.csv"
+kind = "case"
+replaces = true
