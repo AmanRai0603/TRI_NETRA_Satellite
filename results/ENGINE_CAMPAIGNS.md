@@ -11,7 +11,7 @@ on the engine keeps the NOMINAL (ground-calibrated) inertia while the plant is d
 MATLAB twin's control laws read the dispersed inertia.
 
 The run counts are not the same on both sides (mc_agile_rw_rcs: MATLAB twin 20, engine 1109; mc_fine_img: MATLAB twin 24, engine 1109; mc_slew_cmg: MATLAB twin 20, engine 1109; mc_slew_img: MATLAB twin 40, engine 1109), so pass rates and spreads compare samples of different size.
-Of the 26 judged metrics that both sides report, the engine's pass rate is lower than the twin's on 9 (the engine the more conservative there), higher on 3 (the MATLAB twin the more conservative there), equal on 14.
+Of the 26 judged metrics that both sides report, the engine's pass rate is lower than the twin's on 9 (the engine the more conservative there), higher on 8 (the MATLAB twin the more conservative there), equal on 9.
 
 ## edge_fine_img — fine_hold_img on ais_img_3u (edge, 15 runs)
 
@@ -23,7 +23,7 @@ every dispersion of the imaging fine hold at its low and high bound, one at a ti
 | ake_los_p9973 (deg) | 0.005 | 0.002652 ± 0.000441 [0.002288, 0.004083] | 100 % | 0.00267 ± 0.000404 [0.002284, 0.003948] | 100 % |
 | rate_stability_p9973 (deg/s) | 0.005 | 0.00372 ± 5.97e-05 [0.00359, 0.003804] | 100 % | 0.003724 ± 5.86e-05 [0.003579, 0.00379] | 100 % |
 | wheel_momentum_peak (N m s) | — | 0.002747 ± 0.000175 [0.002609, 0.003189] | — | 0.002694 ± 9.19e-05 [0.002598, 0.003001] | — |
-| power_mean (W) | 2 | 5.065 ± 0.0011 [5.064, 5.069] | 0 % | 5.066 ± 0.000908 [5.065, 5.068] | 0 % |
+| power_mean (W) | 6 | 5.065 ± 0.0011 [5.064, 5.069] | 0 % | 5.066 ± 0.000908 [5.065, 5.068] | 100 % |
 | power_margin_last_orbit (W) | 0 | -1.866 ± 0.000753 [-1.869, -1.865] | 100 % | -1.811 ± 0.000992 [-1.813, -1.81] | 0 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
@@ -64,7 +64,7 @@ every dispersion of the AIS nadir hold at its low and high bound, one at a time,
 |---|---:|---|---:|---|---:|
 | ape_los_last_orbit (deg) | 10 | 21.47 ± 23.7 [5.719, 80.15] | 35 % | 19.57 ± 22.1 [4.925, 91.93] | 29 % |
 | ake_los_last_orbit (deg) | 5 | 1.929 ± 0.975 [0.4543, 3.836] | 100 % | 1.931 ± 0.985 [0.5127, 4.263] | 100 % |
-| power_mean (W) | 0.5 | 1.511 ± 0.00136 [1.506, 1.513] | 0 % | 1.511 ± 0.00164 [1.507, 1.516] | 0 % |
+| power_mean (W) | 2 | 1.511 ± 0.00136 [1.506, 1.513] | 0 % | 1.511 ± 0.00164 [1.507, 1.516] | 100 % |
 | power_margin_last_orbit (W) | 0 | 5.056 ± 0.427 [4.109, 5.651] | 0 % | 5.123 ± 0.399 [4.272, 5.788] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
@@ -120,9 +120,9 @@ B-dot detumble of the AIS 3U across inertia, dipole, CM, flux and initial-rate d
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| detumble_time (min) | 284 | 56.64 ± 12.5 [31.17, 74.86] | 100 % | 59.83 ± 27.7 [9.057, 97.52] | 100 % |
-| power_mean (W) | 0.5 | 1.527 ± 0.00791 [1.516, 1.547] | 0 % | 1.542 ± 0.0213 [1.51, 1.571] | 0 % |
-| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0 % | 1.935 ± 0.234 [1.526, 2.146] | 0 % |
+| detumble_time (min) | 284 | 56.64 ± 12.5 [31.17, 74.86] | 100 % | 63.18 ± 23.8 [20.82, 95.69] | 100 % |
+| power_mean (W) | 2 | 1.527 ± 0.00791 [1.516, 1.547] | 0 % | 1.542 ± 0.0209 [1.511, 1.571] | 100 % |
+| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0 % | 1.943 ± 0.219 [1.564, 2.153] | 0 % |
 
 ## mc_fine_img — fine_hold_img on ais_img_3u (montecarlo, 1109 runs)
 
@@ -134,7 +134,7 @@ Fine nadir hold of the imaging 3U (0.01 deg 3-sigma) across mass-property, magne
 | ake_los_p9973 (deg) | 0.005 | 0.004011 ± 0.00642 [0.002236, 0.03409] | 96 % | 0.004848 ± 0.00834 [0.002103, 0.07085] | 91 % |
 | rate_stability_p9973 (deg/s) | 0.005 | 0.003774 ± 0.000103 [0.003585, 0.004059] | 100 % | 0.003747 ± 8.77e-05 [0.003507, 0.004171] | 100 % |
 | wheel_momentum_peak (N m s) | — | 0.002856 ± 0.000266 [0.002455, 0.003359] | — | 0.002837 ± 0.000243 [0.00234, 0.003515] | — |
-| power_mean (W) | 2 | 5.066 ± 0.00529 [5.057, 5.073] | 0 % | 5.066 ± 0.00459 [5.056, 5.078] | 0 % |
+| power_mean (W) | 6 | 5.066 ± 0.00529 [5.057, 5.073] | 0 % | 5.066 ± 0.00459 [5.056, 5.078] | 100 % |
 | power_margin_last_orbit (W) | 0 | -1.586 ± 0.405 [-2.39, -0.894] | 100 % | -1.485 ± 0.436 [-2.649, -0.5993] | 0 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
@@ -155,7 +155,7 @@ Magnetic-only nadir hold of the AIS 3U (10 deg) across mass-property, magnetic, 
 |---|---:|---|---:|---|---:|
 | ape_los_last_orbit (deg) | 10 | 101.7 ± 47 [16.59, 163.8] | 0 % | 74.34 ± 32.2 [31.19, 151.2] | 0 % |
 | ake_los_last_orbit (deg) | 5 | 1.449 ± 0.675 [0.4562, 3.076] | 100 % | 1.59 ± 0.758 [0.4024, 3.172] | 100 % |
-| power_mean (W) | 0.5 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.51 ± 0.0028 [1.506, 1.516] | 0 % |
+| power_mean (W) | 2 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.51 ± 0.0028 [1.506, 1.516] | 100 % |
 | power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0 % | 5.609 ± 1.7 [2.091, 7.912] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;

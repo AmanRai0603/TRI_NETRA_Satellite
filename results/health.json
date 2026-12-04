@@ -6,11 +6,10 @@
   "groups": [
    {
     "group": "act",
-    "health": "blocked",
+    "health": "open",
     "count": {
-     "unproven": 110,
-     "open": 51,
-     "blocked": 5
+     "unproven": 115,
+     "open": 51
     }
    },
    {
@@ -99,10 +98,10 @@
     "group": "kpi",
     "health": "fails",
     "count": {
-     "unproven": 25,
-     "blocked": 37,
-     "fails": 2,
-     "open": 39
+     "unproven": 23,
+     "blocked": 34,
+     "fails": 8,
+     "open": 38
     }
    },
    {
@@ -185,12 +184,12 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
     "answer": "fail",
-    "why": "p1a_0 = 179.7 deg <= 10.0 Degree (p1k_0); 0 of 12 runs within it: fail",
+    "why": "p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p1k_0",
     "achieved": "p1a_0",
     "by": "evidence",
     "verdict": "part",
-    "range": "closes for part of it: 5 of 29 runs hold; it fails at edge_nadir_ais run 1, edge_nadir_ais run 3, edge_nadir_ais run 4, edge_nadir_ais run 6, edge_nadir_ais run 7, edge_nadir_ais run 8, \u2026",
+    "range": "closes for part of it: 17 of 29 runs hold; it fails at edge_nadir_ais run 1, edge_nadir_ais run 3, edge_nadir_ais run 4, edge_nadir_ais run 6, edge_nadir_ais run 7, edge_nadir_ais run 8, \u2026",
     "tornado": [
      {
       "dispersion": "residual_dipole",
@@ -339,37 +338,123 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
+    "answer": "fail",
+    "why": "p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p1k_1",
     "achieved": "p1a_1",
     "by": "evidence",
-    "verdict": "blocked",
-    "range": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
-    "cause": [
+    "verdict": "whole",
+    "range": "closes for the whole range: all 29 runs hold (least margin 0.01287)",
+    "tornado": [
      {
-      "node": "p1k_1",
-      "group": "kpi",
-      "label": "Absolute knowledge error (AKE)",
-      "why": "an open block: not decided yet"
+      "dispersion": "solar_flux",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.06582382944879936,
+      "margin_high": 0.012865582382336413,
+      "width": 0.052958247066462946,
+      "range": [
+       70.0,
+       220.0
+      ]
+     },
+     {
+      "dispersion": "accommodation",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.07468707186888156,
+      "margin_high": 0.03313081070133972,
+      "width": 0.04155626116754184,
+      "range": [
+       0.7,
+       1.0
+      ]
+     },
+     {
+      "dispersion": "cm_offset",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.07330927686909569,
+      "margin_high": 0.046275202130728735,
+      "width": 0.027034074738366956,
+      "range": [
+       0.5,
+       1.5
+      ]
+     },
+     {
+      "dispersion": "kp",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.056584832508345645,
+      "margin_high": 0.0783175049042271,
+      "width": 0.02173267239588146,
+      "range": [
+       0.0,
+       6.0
+      ]
+     },
+     {
+      "dispersion": "reflectivity",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.07516607568469498,
+      "margin_high": 0.05620729130920352,
+      "width": 0.018958784375491457,
+      "range": [
+       0.3,
+       0.9
+      ]
+     },
+     {
+      "dispersion": "initial_error_deg",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.04199591662392131,
+      "margin_high": 0.056729308061268455,
+      "width": 0.014733391437347143,
+      "range": [
+       5.0,
+       40.0
+      ]
+     },
+     {
+      "dispersion": "inertia",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.04357981421043533,
+      "margin_high": 0.03720271212711885,
+      "width": 0.006377102083316481,
+      "range": [
+       "-0.1",
+       "+0.1"
+      ]
+     },
+     {
+      "dispersion": "residual_dipole",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.050458595179946865,
+      "margin_high": 0.053332265931441324,
+      "width": 0.0028736707514944587,
+      "range": [
+       0.5,
+       2.0
+      ]
      }
+    ],
+    "range_from": [
+     "edge_nadir_ais (17 runs)",
+     "the design loop's Monte Carlo mc_dispatch_ais_3u (12 runs)"
     ]
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "ge_5 has no value (no value, relation or pseudocode yet)",
     "requirement": "p1k_1",
     "achieved": "ge_5",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "ge_5 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p1k_1",
-      "group": "kpi",
-      "label": "Absolute knowledge error (AKE)",
+      "node": "ge_5",
+      "group": "nav",
+      "label": "Knowledge error, sensors fitted",
       "why": "an open block: not decided yet"
      }
     ]
@@ -492,18 +577,18 @@
     "id": "kpi_reference_slew_time_verified",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)",
     "requirement": "p2k_0",
     "achieved": "p2a_0",
     "by": "evidence",
     "verdict": "blocked",
-    "range": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)",
     "cause": [
      {
-      "node": "p2k_0",
+      "node": "p2a_0",
       "group": "kpi",
       "label": "Reference slew time",
-      "why": "the case does not state req.slew"
+      "why": "evidence that no run gives yet (evidence: no engine campaign of this case judges a metric against req.slew)"
      }
     ]
    },
@@ -511,18 +596,18 @@
     "id": "kpi_reference_slew_time_analysis",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gc_5 has no value (no value, relation or pseudocode yet)",
     "requirement": "p2k_0",
     "achieved": "gc_5",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gc_5 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p2k_0",
-      "group": "kpi",
-      "label": "Reference slew time",
-      "why": "the case does not state req.slew"
+      "node": "gc_5",
+      "group": "ctl",
+      "label": "Reference slew time achievable",
+      "why": "an open block: not decided yet"
      }
     ]
    },
@@ -606,55 +691,51 @@
     "id": "kpi_maximum_body_rate_verified",
     "kpi": "Maximum body rate",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)",
     "requirement": "p2k_4",
     "achieved": "p2a_4",
     "by": "evidence",
     "verdict": "blocked",
-    "range": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)",
     "cause": [
      {
-      "node": "p2k_4",
+      "node": "p2a_4",
       "group": "kpi",
       "label": "Maximum body rate",
-      "why": "an open block: not decided yet"
+      "why": "evidence that no run gives yet (evidence: no engine campaign of this case judges a metric against req.wmax)"
      }
     ]
    },
    {
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
-    "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
+    "answer": "fail",
+    "why": "p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p3k_0",
     "achieved": "p3a_0",
     "by": "evidence",
-    "verdict": "blocked",
-    "range": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
-    "cause": [
-     {
-      "node": "p3k_0",
-      "group": "kpi",
-      "label": "Detumble time",
-      "why": "an open block: not decided yet"
-     }
+    "verdict": "whole",
+    "range": "closes for the whole range: all 12 runs hold (least margin 1.253e+04)",
+    "tornado": [],
+    "range_from": [
+     "the design loop's Monte Carlo mc_dispatch_ais_3u (12 runs)"
     ]
    },
    {
     "id": "kpi_detumble_time_analysis",
     "kpi": "Detumble time",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gq_0 has no value (no value, relation or pseudocode yet)",
     "requirement": "p3k_0",
     "achieved": "gq_0",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gq_0 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p3k_0",
-      "group": "kpi",
-      "label": "Detumble time",
+      "node": "gq_0",
+      "group": "gdn",
+      "label": "Detumble time estimate",
       "why": "an open block: not decided yet"
      }
     ]
@@ -796,18 +877,18 @@
     "id": "kpi_momentum_dump_interval_verified",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)",
     "requirement": "p3k_5",
     "achieved": "p3a_5",
     "by": "evidence",
     "verdict": "blocked",
-    "range": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)",
     "cause": [
      {
-      "node": "p3k_5",
+      "node": "p3a_5",
       "group": "kpi",
       "label": "Momentum dump interval",
-      "why": "an open block: not decided yet"
+      "why": "evidence that no run gives yet (evidence: no engine campaign of this case judges a metric against req.dump)"
      }
     ]
    },
@@ -815,17 +896,17 @@
     "id": "kpi_momentum_dump_interval_analysis",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gq_4 has no value (no value, relation or pseudocode yet)",
     "requirement": "p3k_5",
     "achieved": "gq_4",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gq_4 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p3k_5",
-      "group": "kpi",
-      "label": "Momentum dump interval",
+      "node": "gq_4",
+      "group": "gdn",
+      "label": "Momentum dump interval estimate",
       "why": "an open block: not decided yet"
      }
     ]
@@ -871,38 +952,124 @@
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
-    "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
+    "answer": "fail",
+    "why": "p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p4k_1",
     "achieved": "p4a_1",
     "by": "evidence",
-    "verdict": "blocked",
-    "range": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
-    "cause": [
+    "verdict": "whole",
+    "range": "closes for the whole range: all 29 runs hold (least margin 0.04477)",
+    "tornado": [
      {
-      "node": "p4k_1",
-      "group": "kpi",
-      "label": "ADCS orbit-average power",
-      "why": "an open block: not decided yet"
+      "dispersion": "residual_dipole",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.4932362964416357,
+      "margin_high": 0.4843006492922526,
+      "width": 0.008935647149383108,
+      "range": [
+       0.5,
+       2.0
+      ]
+     },
+     {
+      "dispersion": "cm_offset",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.4894557794891865,
+      "margin_high": 0.4890502032391648,
+      "width": 0.0004055762500216886,
+      "range": [
+       0.5,
+       1.5
+      ]
+     },
+     {
+      "dispersion": "inertia",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.4893885319495628,
+      "margin_high": 0.4890860726034789,
+      "width": 0.00030245934608386094,
+      "range": [
+       "-0.1",
+       "+0.1"
+      ]
+     },
+     {
+      "dispersion": "initial_error_deg",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.48936908462948336,
+      "margin_high": 0.48922718165456813,
+      "width": 0.00014190297491523118,
+      "range": [
+       5.0,
+       40.0
+      ]
+     },
+     {
+      "dispersion": "accommodation",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.48940995342725,
+      "margin_high": 0.48927991884308764,
+      "width": 0.00013003458416238622,
+      "range": [
+       0.7,
+       1.0
+      ]
+     },
+     {
+      "dispersion": "reflectivity",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.4892764727316028,
+      "margin_high": 0.48915045821345116,
+      "width": 0.00012601451815164033,
+      "range": [
+       0.3,
+       0.9
+      ]
+     },
+     {
+      "dispersion": "kp",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.48928407623441994,
+      "margin_high": 0.4893521186787442,
+      "width": 6.804244432423445e-05,
+      "range": [
+       0.0,
+       6.0
+      ]
+     },
+     {
+      "dispersion": "solar_flux",
+      "campaign": "edge_nadir_ais",
+      "margin_low": 0.48941903615673255,
+      "margin_high": 0.4893918587621531,
+      "width": 2.717739457946955e-05,
+      "range": [
+       70.0,
+       220.0
+      ]
      }
+    ],
+    "range_from": [
+     "edge_nadir_ais (17 runs)",
+     "the design loop's Monte Carlo mc_dispatch_ais_3u (12 runs)"
     ]
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_1",
     "achieved": "gb_1",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
-      "node": "p4k_1",
-      "group": "kpi",
-      "label": "ADCS orbit-average power",
-      "why": "an open block: not decided yet"
+      "node": "gb_1",
+      "group": "design",
+      "label": "ADCS orbit-average power total",
+      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -6797,15 +6964,12 @@
     "id": "gf_9",
     "group": "act",
     "label": "Ring pump pressure for the reference slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs tau from gw_4 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "56.5657 (SI)",
+    "cause": []
    },
    {
     "id": "gm",
@@ -7089,29 +7253,23 @@
     "id": "gr_3",
     "group": "act",
     "label": "Propellant per slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs h from gw_3 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "8.49422e-07 (SI)",
+    "cause": []
    },
    {
     "id": "gr_4",
     "group": "act",
     "label": "Propellant per year",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs m_p from gr_3 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "0 (SI)",
+    "cause": []
    },
    {
     "id": "gs",
@@ -7258,29 +7416,23 @@
     "id": "gw_3",
     "group": "act",
     "label": "Momentum for the reference slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs t_slew from p2k_0 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "0.000733038 (SI)",
+    "cause": []
    },
    {
     "id": "gw_4",
     "group": "act",
     "label": "Peak torque for the reference slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs t_slew from p2k_0 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "2.44346e-05 (SI)",
+    "cause": []
    },
    {
     "id": "gw_5",
@@ -7440,7 +7592,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: ge_5 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -7451,15 +7603,13 @@
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE): evidence closure",
-    "health": "blocked",
+    "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+     "fails: p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
-    "cause": [
-     "kpi_absolute_knowledge_error_ake_verified"
-    ]
+    "cause": []
    },
    {
     "id": "kpi_absolute_pointing_error_ape_analysis",
@@ -7486,7 +7636,7 @@
     "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p1a_0 = 179.7 deg <= 10.0 Degree (p1k_0); 0 of 12 runs within it: fail"
+     "fails: p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
     "cause": []
@@ -7526,7 +7676,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -7537,15 +7687,13 @@
     "id": "kpi_adcs_orbit_average_power_verified",
     "group": "kpi",
     "label": "ADCS orbit-average power: evidence closure",
-    "health": "blocked",
+    "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+     "fails: p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
-    "cause": [
-     "kpi_adcs_orbit_average_power_verified"
-    ]
+    "cause": []
    },
    {
     "id": "kpi_adcs_peak_power_analysis",
@@ -7610,7 +7758,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gq_0 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -7621,15 +7769,13 @@
     "id": "kpi_detumble_time_verified",
     "group": "kpi",
     "label": "Detumble time: evidence closure",
-    "health": "blocked",
+    "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+     "fails: p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
-    "cause": [
-     "kpi_detumble_time_verified"
-    ]
+    "cause": []
    },
    {
     "id": "kpi_faults_tolerated_analysis",
@@ -7666,7 +7812,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)"
     ],
     "value": "",
     "cause": [
@@ -7724,7 +7870,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gq_4 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -7738,7 +7884,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)"
     ],
     "value": "",
     "cause": [
@@ -7864,7 +8010,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gc_5 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -7878,7 +8024,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)"
     ],
     "value": "",
     "cause": [
@@ -13715,7 +13861,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "3.0 Year",
     "cause": []
    },
    {
@@ -13749,7 +13895,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "10 Count",
+    "value": "10.0 Count",
     "cause": []
    },
    {
@@ -13760,7 +13906,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "30 Degree",
+    "value": "30.0 Degree",
     "cause": []
    },
    {
@@ -13771,7 +13917,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "10 DegreePerSecond",
+    "value": "10.0 DegreePerSecond",
     "cause": []
    },
    {
@@ -14271,18 +14417,19 @@
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
      "fails: decides kpi_absolute_pointing_error_ape_verified, which fails"
     ],
-    "value": "179.7 deg",
+    "value": "0.5578 deg",
     "cause": []
    },
    {
     "id": "p1a_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
-    "health": "unproven",
+    "health": "fails",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
+     "fails: decides kpi_absolute_knowledge_error_ake_verified, which fails"
     ],
-    "value": "2.539 deg",
+    "value": "0.5519 deg",
     "cause": []
    },
    {
@@ -14364,7 +14511,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "5.0 Degree",
     "cause": []
    },
    {
@@ -14512,12 +14659,11 @@
     "id": "p2k_0",
     "group": "kpi",
     "label": "Reference slew time",
-    "health": "open",
+    "health": "unproven",
     "why": [
-     "open: the case does not state req.slew",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "60.0 Second",
     "cause": []
    },
    {
@@ -14565,7 +14711,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "2.0 DegreePerSecond",
     "cause": []
    },
    {
@@ -14594,11 +14740,12 @@
     "id": "p3a_0",
     "group": "kpi",
     "label": "Detumble time",
-    "health": "unproven",
+    "health": "fails",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
+     "fails: decides kpi_detumble_time_verified, which fails"
     ],
-    "value": "191.3 min",
+    "value": "75.11 min",
     "cause": []
    },
    {
@@ -14681,7 +14828,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "284.0 Minute",
     "cause": []
    },
    {
@@ -14741,7 +14888,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "6.0 Hour",
     "cause": []
    },
    {
@@ -14782,11 +14929,12 @@
     "id": "p4a_1",
     "group": "kpi",
     "label": "ADCS orbit-average power",
-    "health": "unproven",
+    "health": "fails",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
+     "fails: decides kpi_adcs_orbit_average_power_verified, which fails"
     ],
-    "value": "1.622 W",
+    "value": "1.955 W",
     "cause": []
    },
    {
@@ -14857,7 +15005,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "2.0 Watt",
     "cause": []
    },
    {
@@ -16470,11 +16618,10 @@
   "groups": [
    {
     "group": "act",
-    "health": "blocked",
+    "health": "open",
     "count": {
-     "unproven": 110,
-     "open": 51,
-     "blocked": 5
+     "unproven": 115,
+     "open": 51
     }
    },
    {
@@ -16563,10 +16710,10 @@
     "group": "kpi",
     "health": "fails",
     "count": {
-     "unproven": 25,
-     "blocked": 37,
-     "fails": 2,
-     "open": 39
+     "unproven": 24,
+     "blocked": 33,
+     "fails": 8,
+     "open": 38
     }
    },
    {
@@ -16649,7 +16796,7 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
     "answer": "fail",
-    "why": "p1a_0 = 153.7 deg <= 0.01 Degree (p1k_0); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
+    "why": "p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
     "requirement": "p1k_0",
     "achieved": "p1a_0",
     "by": "evidence",
@@ -16792,19 +16939,101 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
+    "answer": "fail",
+    "why": "p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
     "requirement": "p1k_1",
     "achieved": "p1a_1",
     "by": "evidence",
-    "verdict": "blocked",
-    "range": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
+    "verdict": "part",
+    "range": "closes for part of it: 15 of 27 runs hold; it fails at mc_dispatch_ais_img_3u run 1, mc_dispatch_ais_img_3u run 2, mc_dispatch_ais_img_3u run 3, mc_dispatch_ais_img_3u run 4, mc_dispatch_ais_img_3u run 5, mc_dispatch_ais_img_3u run 6, \u2026",
+    "tornado": [
+     {
+      "dispersion": "solar_flux",
+      "campaign": "edge_fine_img",
+      "margin_low": 3.793061037915269e-05,
+      "margin_high": 1.8366796438613688e-05,
+      "width": 1.9563813940539e-05,
+      "range": [
+       70.0,
+       220.0
+      ]
+     },
+     {
+      "dispersion": "accommodation",
+      "campaign": "edge_fine_img",
+      "margin_low": 4.5915042217319006e-05,
+      "margin_high": 3.965424212846513e-05,
+      "width": 6.2608000888538776e-06,
+      "range": [
+       0.7,
+       1.0
+      ]
+     },
+     {
+      "dispersion": "reflectivity",
+      "campaign": "edge_fine_img",
+      "margin_low": 4.093345178725681e-05,
+      "margin_high": 4.6346628596409706e-05,
+      "width": 5.413176809152894e-06,
+      "range": [
+       0.3,
+       0.9
+      ]
+     },
+     {
+      "dispersion": "residual_dipole",
+      "campaign": "edge_fine_img",
+      "margin_low": 3.5900443781862615e-05,
+      "margin_high": 4.002405182726491e-05,
+      "width": 4.123608045402292e-06,
+      "range": [
+       0.5,
+       2.0
+      ]
+     },
+     {
+      "dispersion": "cm_offset",
+      "campaign": "edge_fine_img",
+      "margin_low": 4.587533089609698e-05,
+      "margin_high": 4.3274625709518635e-05,
+      "width": 2.6007051865783434e-06,
+      "range": [
+       0.5,
+       1.5
+      ]
+     },
+     {
+      "dispersion": "inertia",
+      "campaign": "edge_fine_img",
+      "margin_low": 4.146171826784955e-05,
+      "margin_high": 3.888069422108623e-05,
+      "width": 2.5810240467633204e-06,
+      "range": [
+       "-0.1",
+       "+0.1"
+      ]
+     },
+     {
+      "dispersion": "initial_error_deg",
+      "campaign": "edge_fine_img",
+      "margin_low": 4.46357612935507e-05,
+      "margin_high": 4.3368949257316004e-05,
+      "width": 1.2668120362346996e-06,
+      "range": [
+       0.5,
+       3.0
+      ]
+     }
+    ],
+    "range_from": [
+     "edge_fine_img (15 runs)",
+     "the design loop's Monte Carlo mc_dispatch_ais_img_3u (12 runs)"
+    ],
     "cause": [
      {
-      "node": "p1k_1",
-      "group": "kpi",
-      "label": "Absolute knowledge error (AKE)",
-      "why": "an open block: not decided yet"
+      "dispersion": "solar_flux",
+      "campaign": "edge_fine_img",
+      "why": "the widest bar: margin 3.793e-05 at its low end, 1.837e-05 at its high end"
      }
     ]
    },
@@ -16812,17 +17041,17 @@
     "id": "kpi_absolute_knowledge_error_ake_analysis",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "ge_5 has no value (no value, relation or pseudocode yet)",
     "requirement": "p1k_1",
     "achieved": "ge_5",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "ge_5 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p1k_1",
-      "group": "kpi",
-      "label": "Absolute knowledge error (AKE)",
+      "node": "ge_5",
+      "group": "nav",
+      "label": "Knowledge error, sensors fitted",
       "why": "an open block: not decided yet"
      }
     ]
@@ -16945,18 +17174,18 @@
     "id": "kpi_reference_slew_time_verified",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)",
     "requirement": "p2k_0",
     "achieved": "p2a_0",
     "by": "evidence",
     "verdict": "blocked",
-    "range": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)",
     "cause": [
      {
-      "node": "p2k_0",
+      "node": "p2a_0",
       "group": "kpi",
       "label": "Reference slew time",
-      "why": "the case does not state req.slew"
+      "why": "evidence that no run gives yet (evidence: no engine campaign of this case judges a metric against req.slew)"
      }
     ]
    },
@@ -16964,18 +17193,18 @@
     "id": "kpi_reference_slew_time_analysis",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gc_5 has no value (no value, relation or pseudocode yet)",
     "requirement": "p2k_0",
     "achieved": "gc_5",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gc_5 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p2k_0",
-      "group": "kpi",
-      "label": "Reference slew time",
-      "why": "the case does not state req.slew"
+      "node": "gc_5",
+      "group": "ctl",
+      "label": "Reference slew time achievable",
+      "why": "an open block: not decided yet"
      }
     ]
    },
@@ -16983,39 +17212,33 @@
     "id": "kpi_settling_time_after_a_slew_verified",
     "kpi": "Settling time after a slew",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "p2a_1 has no value (evidence: no engine campaign of this case judges a metric against req.settle)",
     "requirement": "p2k_1",
     "achieved": "p2a_1",
     "by": "evidence",
     "verdict": "blocked",
-    "range": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "p2a_1 has no value (evidence: no engine campaign of this case judges a metric against req.settle)",
     "cause": [
      {
-      "node": "p2k_1",
+      "node": "p2a_1",
       "group": "kpi",
       "label": "Settling time after a slew",
-      "why": "an open block: not decided yet"
+      "why": "evidence that no run gives yet (evidence: no engine campaign of this case judges a metric against req.settle)"
      }
     ]
    },
    {
     "id": "kpi_settling_time_after_a_slew_analysis",
     "kpi": "Settling time after a slew",
-    "answer": "blocked",
-    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)",
+    "answer": "pass",
+    "why": "gc_2 = 2.22222 (SI) <= 20.0 Second (p2k_1)",
     "requirement": "p2k_1",
     "achieved": "gc_2",
     "by": "analysis",
-    "verdict": "blocked",
-    "range": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)",
-    "cause": [
-     {
-      "node": "p2k_1",
-      "group": "kpi",
-      "label": "Settling time after a slew",
-      "why": "an open block: not decided yet"
-     }
-    ]
+    "verdict": "whole",
+    "range": "by analysis: the design graph gives one value; its inputs carry no range yet",
+    "tornado": [],
+    "range_from": []
    },
    {
     "id": "kpi_slews_per_orbit_verified",
@@ -17059,55 +17282,51 @@
     "id": "kpi_maximum_body_rate_verified",
     "kpi": "Maximum body rate",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)",
     "requirement": "p2k_4",
     "achieved": "p2a_4",
     "by": "evidence",
     "verdict": "blocked",
-    "range": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)",
     "cause": [
      {
-      "node": "p2k_4",
+      "node": "p2a_4",
       "group": "kpi",
       "label": "Maximum body rate",
-      "why": "an open block: not decided yet"
+      "why": "evidence that no run gives yet (evidence: no engine campaign of this case judges a metric against req.wmax)"
      }
     ]
    },
    {
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
-    "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
+    "answer": "fail",
+    "why": "p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p3k_0",
     "achieved": "p3a_0",
     "by": "evidence",
-    "verdict": "blocked",
-    "range": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
-    "cause": [
-     {
-      "node": "p3k_0",
-      "group": "kpi",
-      "label": "Detumble time",
-      "why": "an open block: not decided yet"
-     }
+    "verdict": "whole",
+    "range": "closes for the whole range: all 12 runs hold (least margin 1.292e+04)",
+    "tornado": [],
+    "range_from": [
+     "the design loop's Monte Carlo mc_dispatch_ais_img_3u (12 runs)"
     ]
    },
    {
     "id": "kpi_detumble_time_analysis",
     "kpi": "Detumble time",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gq_0 has no value (no value, relation or pseudocode yet)",
     "requirement": "p3k_0",
     "achieved": "gq_0",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gq_0 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p3k_0",
-      "group": "kpi",
-      "label": "Detumble time",
+      "node": "gq_0",
+      "group": "gdn",
+      "label": "Detumble time estimate",
       "why": "an open block: not decided yet"
      }
     ]
@@ -17249,18 +17468,18 @@
     "id": "kpi_momentum_dump_interval_verified",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)",
     "requirement": "p3k_5",
     "achieved": "p3a_5",
     "by": "evidence",
     "verdict": "blocked",
-    "range": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)",
     "cause": [
      {
-      "node": "p3k_5",
+      "node": "p3a_5",
       "group": "kpi",
       "label": "Momentum dump interval",
-      "why": "an open block: not decided yet"
+      "why": "evidence that no run gives yet (evidence: no engine campaign of this case judges a metric against req.dump)"
      }
     ]
    },
@@ -17268,17 +17487,17 @@
     "id": "kpi_momentum_dump_interval_analysis",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gq_4 has no value (no value, relation or pseudocode yet)",
     "requirement": "p3k_5",
     "achieved": "gq_4",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gq_4 has no value (no value, relation or pseudocode yet)",
     "cause": [
      {
-      "node": "p3k_5",
-      "group": "kpi",
-      "label": "Momentum dump interval",
+      "node": "gq_4",
+      "group": "gdn",
+      "label": "Momentum dump interval estimate",
       "why": "an open block: not decided yet"
      }
     ]
@@ -17324,38 +17543,113 @@
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
-    "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
+    "answer": "fail",
+    "why": "p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p4k_1",
     "achieved": "p4a_1",
     "by": "evidence",
-    "verdict": "blocked",
-    "range": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
-    "cause": [
+    "verdict": "whole",
+    "range": "closes for the whole range: all 27 runs hold (least margin 0.9321)",
+    "tornado": [
      {
-      "node": "p4k_1",
-      "group": "kpi",
-      "label": "ADCS orbit-average power",
-      "why": "an open block: not decided yet"
+      "dispersion": "residual_dipole",
+      "campaign": "edge_fine_img",
+      "margin_low": 0.9332642585713131,
+      "margin_high": 0.9320914481260552,
+      "width": 0.0011728104452579657,
+      "range": [
+       0.5,
+       2.0
+      ]
+     },
+     {
+      "dispersion": "solar_flux",
+      "campaign": "edge_fine_img",
+      "margin_low": 0.9352661618653313,
+      "margin_high": 0.9342391607748022,
+      "width": 0.0010270010905291116,
+      "range": [
+       70.0,
+       220.0
+      ]
+     },
+     {
+      "dispersion": "cm_offset",
+      "campaign": "edge_fine_img",
+      "margin_low": 0.9342303710980167,
+      "margin_high": 0.9349997584514158,
+      "width": 0.0007693873533991535,
+      "range": [
+       0.5,
+       1.5
+      ]
+     },
+     {
+      "dispersion": "accommodation",
+      "campaign": "edge_fine_img",
+      "margin_low": 0.9345604578493418,
+      "margin_high": 0.934903781196847,
+      "width": 0.0003433233475051978,
+      "range": [
+       0.7,
+       1.0
+      ]
+     },
+     {
+      "dispersion": "inertia",
+      "campaign": "edge_fine_img",
+      "margin_low": 0.9349028842884293,
+      "margin_high": 0.9346128836431848,
+      "width": 0.0002900006452444259,
+      "range": [
+       "-0.1",
+       "+0.1"
+      ]
+     },
+     {
+      "dispersion": "reflectivity",
+      "campaign": "edge_fine_img",
+      "margin_low": 0.9342683093464155,
+      "margin_high": 0.9344390192073879,
+      "width": 0.0001707098609724511,
+      "range": [
+       0.3,
+       0.9
+      ]
+     },
+     {
+      "dispersion": "initial_error_deg",
+      "campaign": "edge_fine_img",
+      "margin_low": 0.9352333424164874,
+      "margin_high": 0.9352428987238124,
+      "width": 9.556307325020441e-06,
+      "range": [
+       0.5,
+       3.0
+      ]
      }
+    ],
+    "range_from": [
+     "edge_fine_img (15 runs)",
+     "the design loop's Monte Carlo mc_dispatch_ais_img_3u (12 runs)"
     ]
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
+    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_1",
     "achieved": "gb_1",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)",
+    "range": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
-      "node": "p4k_1",
-      "group": "kpi",
-      "label": "ADCS orbit-average power",
-      "why": "an open block: not decided yet"
+      "node": "gb_1",
+      "group": "design",
+      "label": "ADCS orbit-average power total",
+      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -23250,15 +23544,12 @@
     "id": "gf_9",
     "group": "act",
     "label": "Ring pump pressure for the reference slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs tau from gw_4 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "56.5657 (SI)",
+    "cause": []
    },
    {
     "id": "gm",
@@ -23542,29 +23833,23 @@
     "id": "gr_3",
     "group": "act",
     "label": "Propellant per slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs h from gw_3 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "8.49422e-07 (SI)",
+    "cause": []
    },
    {
     "id": "gr_4",
     "group": "act",
     "label": "Propellant per year",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs m_p from gr_3 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "0 (SI)",
+    "cause": []
    },
    {
     "id": "gs",
@@ -23711,29 +23996,23 @@
     "id": "gw_3",
     "group": "act",
     "label": "Momentum for the reference slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs t_slew from p2k_0 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "0.000733038 (SI)",
+    "cause": []
    },
    {
     "id": "gw_4",
     "group": "act",
     "label": "Peak torque for the reference slew",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "blocked: needs t_slew from p2k_0 (not computed)",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
-    "cause": [
-     "p2k_0"
-    ]
+    "value": "2.44346e-05 (SI)",
+    "cause": []
    },
    {
     "id": "gw_5",
@@ -23893,7 +24172,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: ge_5 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -23904,15 +24183,13 @@
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE): evidence closure",
-    "health": "blocked",
+    "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+     "fails: p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)"
     ],
     "value": "",
-    "cause": [
-     "kpi_absolute_knowledge_error_ake_verified"
-    ]
+    "cause": []
    },
    {
     "id": "kpi_absolute_pointing_error_ape_analysis",
@@ -23939,7 +24216,7 @@
     "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p1a_0 = 153.7 deg <= 0.01 Degree (p1k_0); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)"
+     "fails: p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)"
     ],
     "value": "",
     "cause": []
@@ -23979,7 +24256,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -23990,15 +24267,13 @@
     "id": "kpi_adcs_orbit_average_power_verified",
     "group": "kpi",
     "label": "ADCS orbit-average power: evidence closure",
-    "health": "blocked",
+    "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+     "fails: p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
-    "cause": [
-     "kpi_adcs_orbit_average_power_verified"
-    ]
+    "cause": []
    },
    {
     "id": "kpi_adcs_peak_power_analysis",
@@ -24063,7 +24338,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gq_0 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -24074,15 +24349,13 @@
     "id": "kpi_detumble_time_verified",
     "group": "kpi",
     "label": "Detumble time: evidence closure",
-    "health": "blocked",
+    "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+     "fails: p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
-    "cause": [
-     "kpi_detumble_time_verified"
-    ]
+    "cause": []
    },
    {
     "id": "kpi_faults_tolerated_analysis",
@@ -24119,7 +24392,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)"
     ],
     "value": "",
     "cause": [
@@ -24177,7 +24450,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gq_4 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -24191,7 +24464,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)"
     ],
     "value": "",
     "cause": [
@@ -24317,7 +24590,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: gc_5 has no value (no value, relation or pseudocode yet)"
     ],
     "value": "",
     "cause": [
@@ -24331,7 +24604,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)"
     ],
     "value": "",
     "cause": [
@@ -24384,15 +24657,12 @@
     "id": "kpi_settling_time_after_a_slew_analysis",
     "group": "kpi",
     "label": "Settling time after a slew: analysis closure",
-    "health": "blocked",
+    "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it"
     ],
     "value": "",
-    "cause": [
-     "kpi_settling_time_after_a_slew_analysis"
-    ]
+    "cause": []
    },
    {
     "id": "kpi_settling_time_after_a_slew_verified",
@@ -24401,7 +24671,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
+     "blocked: p2a_1 has no value (evidence: no engine campaign of this case judges a metric against req.settle)"
     ],
     "value": "",
     "cause": [
@@ -30168,7 +30438,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "3.0 Year",
     "cause": []
    },
    {
@@ -30202,7 +30472,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "10 Count",
+    "value": "10.0 Count",
     "cause": []
    },
    {
@@ -30213,7 +30483,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "30 Degree",
+    "value": "30.0 Degree",
     "cause": []
    },
    {
@@ -30224,7 +30494,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "10 DegreePerSecond",
+    "value": "10.0 DegreePerSecond",
     "cause": []
    },
    {
@@ -30724,18 +30994,19 @@
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
      "fails: decides kpi_absolute_pointing_error_ape_verified, which fails"
     ],
-    "value": "153.7 deg",
+    "value": "57.59 deg",
     "cause": []
    },
    {
     "id": "p1a_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
-    "health": "unproven",
+    "health": "fails",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
+     "fails: decides kpi_absolute_knowledge_error_ake_verified, which fails"
     ],
-    "value": "0.7669 deg",
+    "value": "0.03396 deg",
     "cause": []
    },
    {
@@ -30817,7 +31088,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "0.005 Degree",
     "cause": []
    },
    {
@@ -30965,12 +31236,11 @@
     "id": "p2k_0",
     "group": "kpi",
     "label": "Reference slew time",
-    "health": "open",
+    "health": "unproven",
     "why": [
-     "open: the case does not state req.slew",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "60.0 Second",
     "cause": []
    },
    {
@@ -30982,7 +31252,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "20.0 Second",
     "cause": []
    },
    {
@@ -31018,7 +31288,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "2.0 DegreePerSecond",
     "cause": []
    },
    {
@@ -31047,11 +31317,12 @@
     "id": "p3a_0",
     "group": "kpi",
     "label": "Detumble time",
-    "health": "unproven",
+    "health": "fails",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
+     "fails: decides kpi_detumble_time_verified, which fails"
     ],
-    "value": "81.19 min",
+    "value": "68.66 min",
     "cause": []
    },
    {
@@ -31134,7 +31405,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "284.0 Minute",
     "cause": []
    },
    {
@@ -31194,7 +31465,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "6.0 Hour",
     "cause": []
    },
    {
@@ -31235,11 +31506,12 @@
     "id": "p4a_1",
     "group": "kpi",
     "label": "ADCS orbit-average power",
-    "health": "unproven",
+    "health": "fails",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
+     "fails: decides kpi_adcs_orbit_average_power_verified, which fails"
     ],
-    "value": "2.885 W",
+    "value": "3.576 W",
     "cause": []
    },
    {
@@ -31310,7 +31582,7 @@
      "open: an open block: not decided yet",
      "unproven: converted from 1.0.0, not yet signed by a person"
     ],
-    "value": "",
+    "value": "6.0 Watt",
     "cause": []
    },
    {

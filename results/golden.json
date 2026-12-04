@@ -187,7 +187,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.522357058501941,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_peak": {
@@ -218,7 +218,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.9623340939782845,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_peak": {
@@ -249,7 +249,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.574870033041036,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_peak": {
@@ -336,7 +336,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5107535381786654,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -409,7 +409,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.065330842614345,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -476,7 +476,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5103819954558397,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -549,7 +549,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.065036292323975,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -616,7 +616,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5107865035784458,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -689,7 +689,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.065077825632662,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -756,7 +756,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5107049213823012,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -829,7 +829,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.063621160442054,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -896,7 +896,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.510660063126199,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -969,7 +969,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.067979967468343,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -1036,7 +1036,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5105158985901346,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -1085,7 +1085,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5109180446215495,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -1134,7 +1134,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5108035337228092,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -1183,7 +1183,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5105256404949694,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -1256,7 +1256,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.062320261402408,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -1347,7 +1347,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.07217695085008,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -1438,7 +1438,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.062336102561906,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -1529,7 +1529,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.067364617653362,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -2495,7 +2495,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5185959438901917,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_peak": {
@@ -2599,7 +2599,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.110066101530497,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -2630,7 +2630,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.0594701050857624,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -2667,7 +2667,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5107510923498915,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -2778,7 +2778,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.059472801220182,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -2809,7 +2809,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.013013436765033,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -2870,7 +2870,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 4.640939395801372,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -2931,7 +2931,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.110078498540076,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -2992,7 +2992,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 3.6087441597729546,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3053,7 +3053,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 3.6087441597729546,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3114,7 +3114,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.065058510995223,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "rpe_los_10s_p9973": {
@@ -3205,7 +3205,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.0656355175113665,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3266,7 +3266,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.065050295211615,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3327,7 +3327,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.03727068111327,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3388,7 +3388,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.5146448073758965,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3636,7 +3636,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5107481392468187,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     },
     "power_margin_last_orbit": {
@@ -3685,7 +3685,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.2309829528552263,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -4026,7 +4026,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.026105185874455,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -4057,7 +4057,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.5111352264832016,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -4100,7 +4100,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 1.9316399977210286,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -4131,7 +4131,7 @@
     "power_mean": {
      "kind": "power_mean",
      "value": 5.0646608199468846,
-     "pass": 0,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }

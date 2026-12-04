@@ -4763,10 +4763,10 @@
     "id": "gf_9",
     "group": "act",
     "label": "Ring pump pressure for the reference slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs tau from gw_4 (not computed)"
+    "state": "computed",
+    "si": 56.56565656565656,
+    "value": "56.5657 (SI)",
+    "why": "pump_pressure_for_torque(tau, l, s, d)"
    },
    {
     "id": "gm",
@@ -4988,19 +4988,19 @@
     "id": "gr_3",
     "group": "act",
     "label": "Propellant per slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs h from gw_3 (not computed)"
+    "state": "computed",
+    "si": 8.49421619093373e-07,
+    "value": "8.49422e-07 (SI)",
+    "why": "propellant_per_slew(h, r, isp)"
    },
    {
     "id": "gr_4",
     "group": "act",
     "label": "Propellant per year",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs m_p from gr_3 (not computed)"
+    "state": "computed",
+    "si": 0,
+    "value": "0 (SI)",
+    "why": "propellant_per_year(m_p, n_day, n_rcs)"
    },
    {
     "id": "gs",
@@ -5114,19 +5114,19 @@
     "id": "gw_3",
     "group": "act",
     "label": "Momentum for the reference slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs t_slew from p2k_0 (not computed)"
+    "state": "computed",
+    "si": 0.0007330382858376183,
+    "value": "0.000733038 (SI)",
+    "why": "gw_3(i_max, theta, t_slew)"
    },
    {
     "id": "gw_4",
     "group": "act",
     "label": "Peak torque for the reference slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs t_slew from p2k_0 (not computed)"
+    "state": "computed",
+    "si": 2.4434609527920612e-05,
+    "value": "2.44346e-05 (SI)",
+    "why": "gw_4(i_max, theta, t_slew)"
    },
    {
     "id": "gw_5",
@@ -9650,10 +9650,10 @@
     "id": "m1_0",
     "group": "systems",
     "label": "Mission lifetime",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state mission.life"
+    "state": "stated",
+    "si": 94672800.0,
+    "value": "3.0 Year",
+    "why": "the case, mission.life"
    },
    {
     "id": "m1_1",
@@ -9679,8 +9679,8 @@
     "label": "Slews per day",
     "state": "stated",
     "si": 10.0,
-    "value": "10 Count",
-    "why": "the design, adcs_ref_c1"
+    "value": "10.0 Count",
+    "why": "the case, mission.spd"
    },
    {
     "id": "m1_4",
@@ -9688,8 +9688,8 @@
     "label": "Reference slew angle",
     "state": "stated",
     "si": 0.5235987755982988,
-    "value": "30 Degree",
-    "why": "the design, adcs_ref_c1"
+    "value": "30.0 Degree",
+    "why": "the case, mission.sangle"
    },
    {
     "id": "m1_5",
@@ -9697,8 +9697,8 @@
     "label": "Initial tumble rate after separation",
     "state": "stated",
     "si": 0.17453292519943295,
-    "value": "10 DegreePerSecond",
-    "why": "the design, adcs_ref_c1"
+    "value": "10.0 DegreePerSecond",
+    "why": "the case, mission.w0"
    },
    {
     "id": "m2",
@@ -10092,8 +10092,8 @@
     "group": "kpi",
     "label": "Absolute pointing error (APE)",
     "state": "evidence",
-    "si": 3.1370199425766785,
-    "value": "179.7 deg",
+    "si": 0.00973503302226184,
+    "value": "0.5578 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ape_los_p9973, the worst of 12 runs"
    },
    {
@@ -10101,8 +10101,8 @@
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
     "state": "evidence",
-    "si": 0.044310240188426324,
-    "value": "2.539 deg",
+    "si": 0.0096316472769659,
+    "value": "0.5519 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ake_los_p9973, the worst of 12 runs"
    },
    {
@@ -10163,10 +10163,10 @@
     "id": "p1k_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.ake"
+    "state": "stated",
+    "si": 0.08726646259971647,
+    "value": "5.0 Degree",
+    "why": "the case, req.ake"
    },
    {
     "id": "p1k_2",
@@ -10280,10 +10280,10 @@
     "id": "p2k_0",
     "group": "kpi",
     "label": "Reference slew time",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.slew"
+    "state": "stated",
+    "si": 60.0,
+    "value": "60.0 Second",
+    "why": "the case, req.slew"
    },
    {
     "id": "p2k_1",
@@ -10316,10 +10316,10 @@
     "id": "p2k_4",
     "group": "kpi",
     "label": "Maximum body rate",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.wmax"
+    "state": "stated",
+    "si": 0.03490658503988659,
+    "value": "2.0 DegreePerSecond",
+    "why": "the case, req.wmax"
    },
    {
     "id": "p3",
@@ -10344,9 +10344,9 @@
     "group": "kpi",
     "label": "Detumble time",
     "state": "evidence",
-    "si": 11478.5,
-    "value": "191.3 min",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): detumble_time, the worst of 10 runs"
+    "si": 4506.5,
+    "value": "75.11 min",
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): detumble_time, the worst of 12 runs"
    },
    {
     "id": "p3a_1",
@@ -10406,10 +10406,10 @@
     "id": "p3k_0",
     "group": "kpi",
     "label": "Detumble time",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.detumble"
+    "state": "stated",
+    "si": 17040.0,
+    "value": "284.0 Minute",
+    "why": "the case, req.detumble"
    },
    {
     "id": "p3k_1",
@@ -10451,10 +10451,10 @@
     "id": "p3k_5",
     "group": "kpi",
     "label": "Momentum dump interval",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.dump"
+    "state": "stated",
+    "si": 21600.0,
+    "value": "6.0 Hour",
+    "why": "the case, req.dump"
    },
    {
     "id": "p4",
@@ -10488,8 +10488,8 @@
     "group": "kpi",
     "label": "ADCS orbit-average power",
     "state": "evidence",
-    "si": 1.6220946475414821,
-    "value": "1.622 W",
+    "si": 1.9552311712127466,
+    "value": "1.955 W",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): power_mean, the worst of 12 runs"
    },
    {
@@ -10541,10 +10541,10 @@
     "id": "p4k_1",
     "group": "kpi",
     "label": "ADCS orbit-average power",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.pavg"
+    "state": "stated",
+    "si": 2.0,
+    "value": "2.0 Watt",
+    "why": "the case, req.pavg"
    },
    {
     "id": "p4k_2",
@@ -11789,8 +11789,8 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
     "answer": "fail",
-    "why": "p1a_0 = 179.7 deg <= 10.0 Degree (p1k_0); 0 of 12 runs within it: fail",
-    "verdict": "fail"
+    "why": "p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)"
    },
    {
     "id": "kpi_absolute_pointing_error_ape_analysis",
@@ -11801,14 +11801,15 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+    "answer": "fail",
+    "why": "p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)"
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "ge_5 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_relative_pointing_error_rpe_verified",
@@ -11850,13 +11851,13 @@
     "id": "kpi_reference_slew_time_verified",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)"
    },
    {
     "id": "kpi_reference_slew_time_analysis",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gc_5 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_settling_time_after_a_slew_verified",
@@ -11886,19 +11887,20 @@
     "id": "kpi_maximum_body_rate_verified",
     "kpi": "Maximum body rate",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)"
    },
    {
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
-    "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+    "answer": "fail",
+    "why": "p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)"
    },
    {
     "id": "kpi_detumble_time_analysis",
     "kpi": "Detumble time",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gq_0 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_sun_acquisition_time_in_safe_mode_verified",
@@ -11946,13 +11948,13 @@
     "id": "kpi_momentum_dump_interval_verified",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)"
    },
    {
     "id": "kpi_momentum_dump_interval_analysis",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gq_4 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_adcs_mass_verified",
@@ -11969,14 +11971,15 @@
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
-    "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+    "answer": "fail",
+    "why": "p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)"
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_peak_power_verified",
@@ -16780,10 +16783,10 @@
     "id": "gf_9",
     "group": "act",
     "label": "Ring pump pressure for the reference slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs tau from gw_4 (not computed)"
+    "state": "computed",
+    "si": 56.56565656565656,
+    "value": "56.5657 (SI)",
+    "why": "pump_pressure_for_torque(tau, l, s, d)"
    },
    {
     "id": "gm",
@@ -17005,19 +17008,19 @@
     "id": "gr_3",
     "group": "act",
     "label": "Propellant per slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs h from gw_3 (not computed)"
+    "state": "computed",
+    "si": 8.49421619093373e-07,
+    "value": "8.49422e-07 (SI)",
+    "why": "propellant_per_slew(h, r, isp)"
    },
    {
     "id": "gr_4",
     "group": "act",
     "label": "Propellant per year",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs m_p from gr_3 (not computed)"
+    "state": "computed",
+    "si": 0,
+    "value": "0 (SI)",
+    "why": "propellant_per_year(m_p, n_day, n_rcs)"
    },
    {
     "id": "gs",
@@ -17131,19 +17134,19 @@
     "id": "gw_3",
     "group": "act",
     "label": "Momentum for the reference slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs t_slew from p2k_0 (not computed)"
+    "state": "computed",
+    "si": 0.0007330382858376183,
+    "value": "0.000733038 (SI)",
+    "why": "gw_3(i_max, theta, t_slew)"
    },
    {
     "id": "gw_4",
     "group": "act",
     "label": "Peak torque for the reference slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "needs t_slew from p2k_0 (not computed)"
+    "state": "computed",
+    "si": 2.4434609527920612e-05,
+    "value": "2.44346e-05 (SI)",
+    "why": "gw_4(i_max, theta, t_slew)"
    },
    {
     "id": "gw_5",
@@ -21667,10 +21670,10 @@
     "id": "m1_0",
     "group": "systems",
     "label": "Mission lifetime",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state mission.life"
+    "state": "stated",
+    "si": 94672800.0,
+    "value": "3.0 Year",
+    "why": "the case, mission.life"
    },
    {
     "id": "m1_1",
@@ -21696,8 +21699,8 @@
     "label": "Slews per day",
     "state": "stated",
     "si": 10.0,
-    "value": "10 Count",
-    "why": "the design, adcs_ref_c1"
+    "value": "10.0 Count",
+    "why": "the case, mission.spd"
    },
    {
     "id": "m1_4",
@@ -21705,8 +21708,8 @@
     "label": "Reference slew angle",
     "state": "stated",
     "si": 0.5235987755982988,
-    "value": "30 Degree",
-    "why": "the design, adcs_ref_c1"
+    "value": "30.0 Degree",
+    "why": "the case, mission.sangle"
    },
    {
     "id": "m1_5",
@@ -21714,8 +21717,8 @@
     "label": "Initial tumble rate after separation",
     "state": "stated",
     "si": 0.17453292519943295,
-    "value": "10 DegreePerSecond",
-    "why": "the design, adcs_ref_c1"
+    "value": "10.0 DegreePerSecond",
+    "why": "the case, mission.w0"
    },
    {
     "id": "m2",
@@ -22109,8 +22112,8 @@
     "group": "kpi",
     "label": "Absolute pointing error (APE)",
     "state": "evidence",
-    "si": 2.6829122335836786,
-    "value": "153.7 deg",
+    "si": 1.0051620629178484,
+    "value": "57.59 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ape_los_p9973, the worst of 12 runs"
    },
    {
@@ -22118,8 +22121,8 @@
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
     "state": "evidence",
-    "si": 0.013384276903975851,
-    "value": "0.7669 deg",
+    "si": 0.0005927283940898167,
+    "value": "0.03396 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ake_los_p9973, the worst of 12 runs"
    },
    {
@@ -22180,10 +22183,10 @@
     "id": "p1k_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.ake"
+    "state": "stated",
+    "si": 8.726646259971648e-05,
+    "value": "0.005 Degree",
+    "why": "the case, req.ake"
    },
    {
     "id": "p1k_2",
@@ -22297,19 +22300,19 @@
     "id": "p2k_0",
     "group": "kpi",
     "label": "Reference slew time",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.slew"
+    "state": "stated",
+    "si": 60.0,
+    "value": "60.0 Second",
+    "why": "the case, req.slew"
    },
    {
     "id": "p2k_1",
     "group": "kpi",
     "label": "Settling time after a slew",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.settle"
+    "state": "stated",
+    "si": 20.0,
+    "value": "20.0 Second",
+    "why": "the case, req.settle"
    },
    {
     "id": "p2k_2",
@@ -22333,10 +22336,10 @@
     "id": "p2k_4",
     "group": "kpi",
     "label": "Maximum body rate",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.wmax"
+    "state": "stated",
+    "si": 0.03490658503988659,
+    "value": "2.0 DegreePerSecond",
+    "why": "the case, req.wmax"
    },
    {
     "id": "p3",
@@ -22361,8 +22364,8 @@
     "group": "kpi",
     "label": "Detumble time",
     "state": "evidence",
-    "si": 4871.5,
-    "value": "81.19 min",
+    "si": 4119.5,
+    "value": "68.66 min",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): detumble_time, the worst of 12 runs"
    },
    {
@@ -22423,10 +22426,10 @@
     "id": "p3k_0",
     "group": "kpi",
     "label": "Detumble time",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.detumble"
+    "state": "stated",
+    "si": 17040.0,
+    "value": "284.0 Minute",
+    "why": "the case, req.detumble"
    },
    {
     "id": "p3k_1",
@@ -22468,10 +22471,10 @@
     "id": "p3k_5",
     "group": "kpi",
     "label": "Momentum dump interval",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.dump"
+    "state": "stated",
+    "si": 21600.0,
+    "value": "6.0 Hour",
+    "why": "the case, req.dump"
    },
    {
     "id": "p4",
@@ -22505,8 +22508,8 @@
     "group": "kpi",
     "label": "ADCS orbit-average power",
     "state": "evidence",
-    "si": 2.8849005030317154,
-    "value": "2.885 W",
+    "si": 3.57623783479965,
+    "value": "3.576 W",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): power_mean, the worst of 12 runs"
    },
    {
@@ -22558,10 +22561,10 @@
     "id": "p4k_1",
     "group": "kpi",
     "label": "ADCS orbit-average power",
-    "state": "not computed",
-    "si": null,
-    "value": "",
-    "why": "the case does not state req.pavg"
+    "state": "stated",
+    "si": 6.0,
+    "value": "6.0 Watt",
+    "why": "the case, req.pavg"
    },
    {
     "id": "p4k_2",
@@ -23806,7 +23809,7 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
     "answer": "fail",
-    "why": "p1a_0 = 153.7 deg <= 0.01 Degree (p1k_0); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
+    "why": "p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
     "verdict": "fail (R <= 0.2209 at 95 %)"
    },
    {
@@ -23818,14 +23821,15 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+    "answer": "fail",
+    "why": "p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
+    "verdict": "fail (R <= 0.2209 at 95 %)"
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "blocked",
-    "why": "not stated: the requirement p1k_1 has no value (the case does not state req.ake); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "ge_5 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_relative_pointing_error_rpe_verified",
@@ -23867,25 +23871,25 @@
     "id": "kpi_reference_slew_time_verified",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "p2a_0 has no value (evidence: no engine campaign of this case judges a metric against req.slew)"
    },
    {
     "id": "kpi_reference_slew_time_analysis",
     "kpi": "Reference slew time",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_0 has no value (the case does not state req.slew); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gc_5 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_settling_time_after_a_slew_verified",
     "kpi": "Settling time after a slew",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "p2a_1 has no value (evidence: no engine campaign of this case judges a metric against req.settle)"
    },
    {
     "id": "kpi_settling_time_after_a_slew_analysis",
     "kpi": "Settling time after a slew",
-    "answer": "blocked",
-    "why": "not stated: the requirement p2k_1 has no value (the case does not state req.settle); a person states it, the developer's proposal is not one (DR-design-004)"
+    "answer": "pass",
+    "why": "gc_2 = 2.22222 (SI) <= 20.0 Second (p2k_1)"
    },
    {
     "id": "kpi_slews_per_orbit_verified",
@@ -23903,19 +23907,20 @@
     "id": "kpi_maximum_body_rate_verified",
     "kpi": "Maximum body rate",
     "answer": "blocked",
-    "why": "not stated: the requirement p2k_4 has no value (the case does not state req.wmax); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax)"
    },
    {
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
-    "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+    "answer": "fail",
+    "why": "p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)"
    },
    {
     "id": "kpi_detumble_time_analysis",
     "kpi": "Detumble time",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_0 has no value (the case does not state req.detumble); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gq_0 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_sun_acquisition_time_in_safe_mode_verified",
@@ -23963,13 +23968,13 @@
     "id": "kpi_momentum_dump_interval_verified",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump)"
    },
    {
     "id": "kpi_momentum_dump_interval_analysis",
     "kpi": "Momentum dump interval",
     "answer": "blocked",
-    "why": "not stated: the requirement p3k_5 has no value (the case does not state req.dump); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gq_4 has no value (no value, relation or pseudocode yet)"
    },
    {
     "id": "kpi_adcs_mass_verified",
@@ -23986,14 +23991,15 @@
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
-    "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+    "answer": "fail",
+    "why": "p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)"
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "not stated: the requirement p4k_1 has no value (the case does not state req.pavg); a person states it, the developer's proposal is not one (DR-design-004)"
+    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_peak_power_verified",

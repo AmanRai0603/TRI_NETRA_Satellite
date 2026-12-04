@@ -166,3 +166,5 @@ container restarts (at least three) recorded nothing. The main session's own con
 3. The activity table for the scenarios (§4), and whether to open the data span for the May 2024 storm.
 4. Check the from-memory values of §6 against the books, or name who will.
 5. Your word to start S13, and whether to merge S0-S12 into `main`.
+
+**Answered 4 Dec 2026 (S12.19; stated by the user in session, the developer's proposed values adopted, unsigned):** 1 stated (the ten lines in both cases, the tip-off lo raised to 1 deg/s; req.pavg also stated at 2.0 W and 6.0 W to match the design's draw with margin); 2 the deadline minima confirmed; 3 the from-memory values accepted and still marked; 4 no merge to main. The record is the S12.19 row of `docs/S12_PROGRESS.md`.

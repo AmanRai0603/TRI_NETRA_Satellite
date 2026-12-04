@@ -54,11 +54,11 @@
  {
   "campaign": "edge_fine_img",
   "metric": "power_mean",
-  "req": 2.0,
+  "req": 6.0,
   "matlab_runs": 15,
   "engine_runs": 15,
   "matlab_pass_rate": 0,
-  "engine_pass_rate": 0.0,
+  "engine_pass_rate": 1.0,
   "matlab_mean": 5.0654837421614145,
   "engine_mean": 5.065645448408437,
   "matlab_std": 0.0010977147173176713,
@@ -106,11 +106,11 @@
  {
   "campaign": "edge_nadir_ais",
   "metric": "power_mean",
-  "req": 0.5,
+  "req": 2.0,
   "matlab_runs": 17,
   "engine_runs": 17,
   "matlab_pass_rate": 0,
-  "engine_pass_rate": 0.0,
+  "engine_pass_rate": 1.0,
   "matlab_mean": 1.510707455481975,
   "engine_mean": 1.5108661111990849,
   "matlab_std": 0.0013615680150856654,
@@ -164,22 +164,22 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 1.0,
   "matlab_mean": 56.63930555555556,
-  "engine_mean": 59.82680555555556,
+  "engine_mean": 63.18375,
   "matlab_std": 12.541647026000962,
-  "engine_std": 27.734206446665247
+  "engine_std": 23.83078065406431
  },
  {
   "campaign": "mc_detumble_ais",
   "metric": "power_mean",
-  "req": 0.5,
+  "req": 2.0,
   "matlab_runs": 24,
   "engine_runs": 24,
   "matlab_pass_rate": 0,
-  "engine_pass_rate": 0.0,
+  "engine_pass_rate": 1.0,
   "matlab_mean": 1.5269692314193695,
-  "engine_mean": 1.5415435159618125,
+  "engine_mean": 1.5421460648959464,
   "matlab_std": 0.007905862931555168,
-  "engine_std": 0.021348054216052327
+  "engine_std": 0.02092277791797552
  },
  {
   "campaign": "mc_detumble_ais",
@@ -190,9 +190,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 0.0,
   "matlab_mean": 1.8611868800927764,
-  "engine_mean": 1.935284800637837,
+  "engine_mean": 1.9433368099002044,
   "matlab_std": 0.1385480296433704,
-  "engine_std": 0.23376975766305366
+  "engine_std": 0.2191833684179635
  },
  {
   "campaign": "mc_fine_img",
@@ -249,11 +249,11 @@
  {
   "campaign": "mc_fine_img",
   "metric": "power_mean",
-  "req": 2.0,
+  "req": 6.0,
   "matlab_runs": 24,
   "engine_runs": 1109,
   "matlab_pass_rate": 0,
-  "engine_pass_rate": 0.0,
+  "engine_pass_rate": 1.0,
   "matlab_mean": 5.065734020939362,
   "engine_mean": 5.066253246647681,
   "matlab_std": 0.005286456166280814,
@@ -301,11 +301,11 @@
  {
   "campaign": "mc_nadir_ais",
   "metric": "power_mean",
-  "req": 0.5,
+  "req": 2.0,
   "matlab_runs": 24,
   "engine_runs": 24,
   "matlab_pass_rate": 0,
-  "engine_pass_rate": 0.0,
+  "engine_pass_rate": 1.0,
   "matlab_mean": 1.5117656048203367,
   "engine_mean": 1.509900424528724,
   "matlab_std": 0.002846336832390408,

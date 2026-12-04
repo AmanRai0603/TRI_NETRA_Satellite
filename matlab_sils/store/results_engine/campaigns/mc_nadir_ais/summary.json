@@ -130,7 +130,7 @@
   {
    "id": "power_mean",
    "unit": "W",
-   "req": 0.5,
+   "req": 2.0,
    "values": [
     1.506976497689476,
     1.5117852129671652,
@@ -163,8 +163,8 @@
    "max": 1.5157485806281474,
    "n_valid": 24,
    "n_failed_runs": 0,
-   "pass_rate": 0.0,
-   "pass": false
+   "pass_rate": 1.0,
+   "pass": true
   },
   {
    "id": "power_margin_last_orbit",
@@ -274,18 +274,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.506976497689476,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -325,7 +323,7 @@
     "ltan_h": 5.609845471364649,
     "alt_km": 549.5587658364462
    },
-   "wall_s": 2.46887159
+   "wall_s": 4.1622943
   },
   {
    "k": 2,
@@ -355,18 +353,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5117852129671652,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -406,7 +402,7 @@
     "ltan_h": 5.8801896380251355,
     "alt_km": 556.8463679523234
    },
-   "wall_s": 2.607383995
+   "wall_s": 3.095826017
   },
   {
    "k": 3,
@@ -436,18 +432,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5102366354706152,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -487,7 +481,7 @@
     "ltan_h": 6.1613220535613635,
     "alt_km": 557.2462073151441
    },
-   "wall_s": 2.7045271619999998
+   "wall_s": 3.62975495
   },
   {
    "k": 4,
@@ -517,18 +511,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5069963961922601,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -568,7 +560,7 @@
     "ltan_h": 6.166034756553407,
     "alt_km": 558.7325739161467
    },
-   "wall_s": 2.766207956
+   "wall_s": 3.595362481
   },
   {
    "k": 5,
@@ -598,18 +590,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5074029870810575,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -649,7 +639,7 @@
     "ltan_h": 5.984489282350557,
     "alt_km": 556.5169707697162
    },
-   "wall_s": 2.550129506
+   "wall_s": 3.000058472
   },
   {
    "k": 6,
@@ -679,18 +669,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5097107768871425,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -730,7 +718,7 @@
     "ltan_h": 6.203168919144293,
     "alt_km": 545.3053124782291
    },
-   "wall_s": 2.483276376
+   "wall_s": 3.298917261
   },
   {
    "k": 7,
@@ -760,18 +748,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5106575170641485,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -811,7 +797,7 @@
     "ltan_h": 6.14468656788953,
     "alt_km": 556.2868832350265
    },
-   "wall_s": 2.584607697
+   "wall_s": 3.735053202
   },
   {
    "k": 8,
@@ -841,18 +827,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5131929199426497,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -892,7 +876,7 @@
     "ltan_h": 5.591700649174398,
     "alt_km": 544.2904320705613
    },
-   "wall_s": 2.456917841
+   "wall_s": 3.283944938
   },
   {
    "k": 9,
@@ -922,18 +906,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5118314108413458,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -973,7 +955,7 @@
     "ltan_h": 5.714602359123181,
     "alt_km": 551.392974085322
    },
-   "wall_s": 2.721090888
+   "wall_s": 4.26317152
   },
   {
    "k": 10,
@@ -1003,18 +985,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5075138770541416,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1054,7 +1034,7 @@
     "ltan_h": 6.095819741711793,
     "alt_km": 554.0538847212166
    },
-   "wall_s": 2.742765458
+   "wall_s": 2.8677530669999998
   },
   {
    "k": 11,
@@ -1084,18 +1064,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5147543197147915,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1135,7 +1113,7 @@
     "ltan_h": 5.720200909107909,
     "alt_km": 557.5083338500021
    },
-   "wall_s": 2.771536581
+   "wall_s": 4.004573431
   },
   {
    "k": 12,
@@ -1165,18 +1143,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5077704742854676,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1216,7 +1192,7 @@
     "ltan_h": 5.999382561388499,
     "alt_km": 557.7269049216446
    },
-   "wall_s": 2.443274681
+   "wall_s": 2.948674184
   },
   {
    "k": 13,
@@ -1246,18 +1222,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.507804353882046,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1297,7 +1271,7 @@
     "ltan_h": 6.2759188238186665,
     "alt_km": 556.5579999101018
    },
-   "wall_s": 2.509608716
+   "wall_s": 3.5736149299999997
   },
   {
    "k": 14,
@@ -1327,18 +1301,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5074202644330403,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1378,7 +1350,7 @@
     "ltan_h": 5.973922454138874,
     "alt_km": 557.580090540872
    },
-   "wall_s": 2.7118796
+   "wall_s": 2.7946539120000002
   },
   {
    "k": 15,
@@ -1408,18 +1380,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5069733853278269,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1459,7 +1429,7 @@
     "ltan_h": 5.831179188256708,
     "alt_km": 540.0311050598277
    },
-   "wall_s": 2.4527754760000002
+   "wall_s": 2.8273813370000003
   },
   {
    "k": 16,
@@ -1489,18 +1459,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5084106325338769,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1540,7 +1508,7 @@
     "ltan_h": 6.0976710369344405,
     "alt_km": 543.9059687650812
    },
-   "wall_s": 2.631107863
+   "wall_s": 4.264812528
   },
   {
    "k": 17,
@@ -1570,18 +1538,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5094923274816512,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1621,7 +1587,7 @@
     "ltan_h": 5.552085833443741,
     "alt_km": 558.150867761088
    },
-   "wall_s": 2.606724374
+   "wall_s": 3.52053635
   },
   {
    "k": 18,
@@ -1651,18 +1617,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.511279034308721,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1702,7 +1666,7 @@
     "ltan_h": 6.457099784049669,
     "alt_km": 549.0612139812276
    },
-   "wall_s": 2.513347074
+   "wall_s": 2.9135770389999998
   },
   {
    "k": 19,
@@ -1732,18 +1696,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5126679545020483,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1783,7 +1745,7 @@
     "ltan_h": 6.158451547492135,
     "alt_km": 550.8378845233354
    },
-   "wall_s": 2.6015496259999997
+   "wall_s": 2.864584626
   },
   {
    "k": 20,
@@ -1813,18 +1775,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.507084760327507,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1864,7 +1824,7 @@
     "ltan_h": 6.135008158309193,
     "alt_km": 556.5380137016399
    },
-   "wall_s": 2.429645836
+   "wall_s": 3.84419741
   },
   {
    "k": 21,
@@ -1894,18 +1854,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5126110501733385,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -1945,7 +1903,7 @@
     "ltan_h": 5.921727248979366,
     "alt_km": 548.9067566182339
    },
-   "wall_s": 2.437056009
+   "wall_s": 3.917734706
   },
   {
    "k": 22,
@@ -1975,18 +1933,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5157485806281474,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -2026,7 +1982,7 @@
     "ltan_h": 6.443930133397095,
     "alt_km": 555.9874453292458
    },
-   "wall_s": 2.393740501
+   "wall_s": 2.915451145
   },
   {
    "k": 23,
@@ -2056,18 +2012,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5130883308774825,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -2107,7 +2061,7 @@
     "ltan_h": 5.500977164779411,
     "alt_km": 540.2785270332174
    },
-   "wall_s": 2.380199434
+   "wall_s": 3.091473046
   },
   {
    "k": 24,
@@ -2137,18 +2091,16 @@
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
-     "pass": 1,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_mean",
      "kind": "power_mean",
      "value": 1.5062004890234257,
      "unit": "W",
-     "req": 0.5,
+     "req": 2.0,
      "req_key": "req.pavg",
-     "pass": 0,
-     "unconfirmed": true
+     "pass": 1
     },
     {
      "id": "power_margin_last_orbit",
@@ -2188,10 +2140,10 @@
     "ltan_h": 6.373461465336608,
     "alt_km": 543.9326156487566
    },
-   "wall_s": 2.373326995
+   "wall_s": 3.207140112
   }
  ],
- "wall_s": 17.654353141784668,
+ "wall_s": 25.79237651824951,
  "claim": null,
  "interpretations": [
   {
