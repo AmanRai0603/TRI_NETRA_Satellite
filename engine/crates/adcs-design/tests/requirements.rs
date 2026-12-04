@@ -9,9 +9,11 @@ use std::path::PathBuf;
 
 fn root() -> PathBuf { PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../matlab_sils") }
 
-/// The shipped case with some rows set: (key, value, lo, hi). A row of the shipped case is replaced where it exists, added where not.
+/// A fixture case with the lines blank (the shipped ais_3u as S12.12 left it, before the user stated them) with some rows set: (key, value, lo, hi). A row of the shipped case is replaced where it exists, added where not.
+fn blanks() -> PathBuf { PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data/ais_3u_blanks.csv") }
+
 fn case_with(name: &str, set: &[(&str, &str, &str, &str)]) -> PathBuf {
-    let text = std::fs::read_to_string(root().join("cases/ais_3u.csv")).unwrap();
+    let text = std::fs::read_to_string(blanks()).unwrap();
     let mut out = vec![];
     let mut done = vec![false; set.len()];
     for (i, l) in text.lines().enumerate() {
@@ -37,9 +39,19 @@ fn refused(p: &PathBuf) -> String { demand(&root(), p, &Knobs::default()).err().
 
 #[test]
 fn every_blank_the_sizing_needs_is_refused_by_name() {
-    // the shipped case states none of them: the invented defaults (60 s, 10 deg/s, a quarter orbit, 3 years) are gone
-    let m = refused(&root().join("cases/ais_3u.csv"));
+    // a case that states none of them (the fixture): the invented defaults (60 s, 10 deg/s, a quarter orbit, 3 years) are gone
+    let m = refused(&blanks());
     for k in ["req.dump", "req.ake", "req.detumble", "mission.life", "req.slew", "req.wmax", "mission.sangle", "mission.spd", "mission.w0"] { assert!(m.contains(k), "{k} not named in: {m}"); }
+}
+
+#[test]
+fn the_shipped_cases_state_every_line_and_are_sized() {
+    // S12.19: the user stated the lines (4 Dec 2026), so neither shipped case is refused; the tip-off range is 1 to 30, sized at 30
+    for c in ["ais_3u", "ais_img_3u"] {
+        let d = demand(&root(), &root().join(format!("cases/{c}.csv")), &Knobs::default()).unwrap_or_else(|e| panic!("{c}: {}", e.message()));
+        assert!(d.notes.is_empty(), "{c}: {:?}", d.notes);
+        assert_eq!((d.w0_deg_s, d.life_yr, d.slews_per_day), (30.0, 3.0, 10.0), "{c}");
+    }
 }
 
 #[test]

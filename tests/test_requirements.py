@@ -16,12 +16,18 @@ _ = _path
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CASES = ROOT / "matlab_sils" / "cases"
 
-# the developer's reference values the cases carried as requirements (UNCONFIRMED), by hand from the cases of S12.10c
+# S12.19: the lines the user stated in session on 4 Dec 2026 (the developer's proposed values adopted), by hand from the user's words
+STATED = {
+    "ais_3u": {"req.ake": "5.0", "req.detumble": "284.0", "req.slew": "60.0", "req.wmax": "2.0", "req.dump": "6.0", "req.pavg": "2.0",
+               "mission.life": "3.0", "mission.spd": "10.0", "mission.sangle": "30.0", "mission.w0": "10.0"},
+    "ais_img_3u": {"req.ake": "0.005", "req.detumble": "284.0", "req.slew": "60.0", "req.settle": "20.0", "req.wmax": "2.0",
+                   "req.dump": "6.0", "req.pavg": "6.0", "mission.life": "3.0", "mission.spd": "10.0", "mission.sangle": "30.0",
+                   "mission.w0": "10.0"},
+}
+# what stays the developer's proposal (not stated)
 PROPOSED = {
-    "ais_3u": {"req.ake": "5.0", "req.detumble": "284.0", "req.sunacq": "95.0", "req.pavg": "0.5", "req.ppk": "1.5",
-               "mission.spd": "10.0", "mission.sangle": "30.0", "mission.w0": "10.0"},
-    "ais_img_3u": {"req.ake": "0.005", "req.slew": "60.0", "req.settle": "20.0", "req.detumble": "284.0", "req.sunacq": "95.0",
-                   "req.pavg": "2.0", "req.ppk": "4.0", "mission.spd": "10.0", "mission.sangle": "30.0", "mission.w0": "10.0"},
+    "ais_3u": {"req.sunacq": "95.0", "req.ppk": "1.5"},
+    "ais_img_3u": {"req.sunacq": "95.0", "req.ppk": "4.0"},
 }
 NEW_KEYS = ["req.temp_op", "req.cleanliness", "req.leop_energy", "req.avail", "req.data"]
 
@@ -43,7 +49,16 @@ class RequirementsAreStated(unittest.TestCase):
                 if r["section"] in ("req", "mission") and r["value"].strip() and k != "mission.epoch":
                     self.assertNotIn("UNCONFIRMED", r["note"], f"{case} {k}: an unconfirmed reference value is a proposal, not a requirement")
 
-    def test_each_reference_value_is_kept_as_the_developers_proposal(self):
+    def test_each_line_the_user_stated_is_a_requirement_and_has_no_proposal_row(self):
+        for case, want in STATED.items():
+            r = rows(case)
+            for k, v in want.items():
+                self.assertEqual(r[k]["value"].strip(), v, f"{case} {k}")
+                self.assertIn("stated by the user", r[k]["note"], f"{case} {k}")
+                self.assertNotIn("proposal." + k, r, f"{case}: proposal.{k} is stated now")
+        self.assertEqual(rows("ais_img_3u")["req.ake"]["level"], "99.73")
+
+    def test_the_lines_not_stated_stay_the_developers_proposals(self):
         for case, want in PROPOSED.items():
             r = rows(case)
             for k, v in want.items():
@@ -55,11 +70,11 @@ class RequirementsAreStated(unittest.TestCase):
             extra = {k for k in r if k.startswith("proposal.")} - {"proposal." + k for k in want}
             self.assertFalse(extra, f"{case}: proposals with no value to propose: {extra}")
 
-    def test_the_tipoff_proposal_is_the_range_0_to_30_sized_at_30(self):
-        for case in PROPOSED:
-            p = rows(case)["proposal.mission.w0"]
-            self.assertEqual((p["lo"], p["hi"]), ("0", "30"), case)
-            self.assertIn("DR-gdn-002", p["note"])
+    def test_the_tipoff_is_the_stated_range_1_to_30_sized_at_30(self):
+        for case in STATED:
+            p = rows(case)["mission.w0"]
+            self.assertEqual((p["value"], p["lo"], p["hi"]), ("10.0", "1", "30"), case)
+            self.assertIn("degenerate", p["note"])
 
     def test_stated_values_stay_stated(self):
         r = rows("ais_3u")
@@ -77,14 +92,16 @@ class RequirementsAreStated(unittest.TestCase):
 
     def test_the_readers_see_a_proposal_as_not_stated_and_as_proposed(self):
         v = common.case_values("ais_3u")
-        self.assertNotIn("mission.w0", v)
-        self.assertNotIn("proposal.mission.w0", v)
-        self.assertEqual(common.case_flown("ais_3u", "mission.w0"), (10.0, True))
+        self.assertIn("mission.w0", v)
+        self.assertNotIn("req.ppk", v)
+        self.assertNotIn("proposal.req.ppk", v)
+        self.assertEqual(common.case_flown("ais_3u", "req.ppk"), (1.5, True))
+        self.assertEqual(common.case_flown("ais_3u", "mission.w0"), (10.0, False))
         self.assertEqual(common.case_flown("ais_3u", "req.ape"), (10.0, False))
-        self.assertEqual(common.case_span("ais_3u", "mission.w0"), (0.0, 30.0, True))
+        self.assertEqual(common.case_span("ais_3u", "mission.w0"), (1.0, 30.0, False))
         with self.assertRaises(SystemExit) as e:
-            common.case_span("ais_3u", "req.dump")
-        self.assertIn("req.dump", str(e.exception))
+            common.case_span("ais_3u", "req.avail")
+        self.assertIn("req.avail", str(e.exception))
 
 
 class TheCampaignDrawsTheTipoffFromTheCase(unittest.TestCase):
@@ -102,7 +119,7 @@ class TheCampaignDrawsTheTipoffFromTheCase(unittest.TestCase):
         for k in range(1, 200):
             sets, d = ec.draw(C, k)
             seen.append(tipoff(sets))
-        self.assertGreaterEqual(min(seen), 0.0)
+        self.assertGreaterEqual(min(seen), 1.0, "the stated range's lo is 1: a 0 deg/s draw is degenerate")
         self.assertLessEqual(max(seen), 30.0)
         self.assertGreater(max(seen), 25.0, "the draw spans the range, not the 5 to 15 of the plan")
         self.assertLess(min(seen), 5.0)
@@ -110,15 +127,15 @@ class TheCampaignDrawsTheTipoffFromTheCase(unittest.TestCase):
     def test_an_edge_campaign_puts_the_tipoff_at_the_ends_of_the_range(self):
         import engine_campaigns as ec
         C = {"case": "ais_3u", "seed": 7, "type": "edge", "dispersions": [{"kind": "initial_rate_deg_s", "from_case": "mission.w0"}]}
-        self.assertEqual(tipoff(ec.draw(C, 1)[0]), 0.0)
+        self.assertEqual(tipoff(ec.draw(C, 1)[0]), 1.0)
         self.assertEqual(tipoff(ec.draw(C, 2)[0]), 30.0)
 
     def test_no_range_in_the_case_is_refused_by_name(self):
         import engine_campaigns as ec
-        C = {"case": "ais_3u", "seed": 7, "dispersions": [{"kind": "initial_rate_deg_s", "from_case": "req.dump"}]}
+        C = {"case": "ais_3u", "seed": 7, "dispersions": [{"kind": "initial_rate_deg_s", "from_case": "req.avail"}]}
         with self.assertRaises(SystemExit) as e:
             ec.draw(C, 1)
-        self.assertIn("req.dump", str(e.exception))
+        self.assertIn("req.avail", str(e.exception))
 
 
 class TheClosureReadsNotStated(unittest.TestCase):
@@ -137,8 +154,8 @@ class TheClosureReadsNotStated(unittest.TestCase):
     def test_the_run_reports_a_metric_against_a_proposal_as_unconfirmed(self):
         # the engine's manifest for a power metric on the AIS case: its requirement is a proposal, so it is marked
         man = json.loads((ROOT / "matlab_sils" / "store" / "results_engine" / "nadir_hold_ais" / "manifest.json").read_text())
-        pw = [m for m in man["metrics"] if m.get("req_key") == "req.pavg"]
-        self.assertTrue(pw and all(m.get("unconfirmed") is True and m["req"] == 0.5 for m in pw), pw)
+        pw = [m for m in man["metrics"] if m.get("req_key") == "req.ppk"]
+        self.assertTrue(pw and all(m.get("unconfirmed") is True and m["req"] == 1.5 for m in pw), pw)
 
 
 class TheDocsSayWhatTheCodeDoes(unittest.TestCase):

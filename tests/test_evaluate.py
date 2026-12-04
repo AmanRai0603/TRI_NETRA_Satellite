@@ -108,11 +108,11 @@ class WiredDesign(unittest.TestCase):
     def test_the_settling_time_closure_is_answered(self):
         # gc_2 from the flown loop's bandwidth 0.9 rad/s and damping 2 (gc_0, gc_1 since S11.6, G6): 4/(zeta wn) = 2.2 s, against
         # the case's 20 s (the relation is the underdamped one; the step of engine/crates/adcs-sim/tests/loops.rs settles in 27.8 s)
-        # S12.12 (Y14, DR-design-004): the 20 s was the developer's UNCONFIRMED reference value (a proposal now, not a requirement), so
-        # the closure is blocked, 'not stated'; the relation still gives 2.2 s
+        # S12.12 (Y14, DR-design-004): the 20 s was the developer's UNCONFIRMED reference value (a proposal, not a requirement), so the
+        # closure was blocked, 'not stated'; S12.19: the user stated it (4 Dec 2026), so 2.2 s against 20 s is a pass
         cl = {c["id"]: c for c in self.r["ais_img_3u"]["closures"]}["kpi_settling_time_after_a_slew_analysis"]
-        self.assertEqual(cl["answer"], "blocked")
-        self.assertTrue(cl["why"].startswith("not stated: the requirement"), cl["why"])
+        self.assertEqual(cl["answer"], "pass", cl["why"])
+        self.assertFalse(cl["why"].startswith("not stated"), cl["why"])
         self.assertAlmostEqual(self.rows["ais_img_3u"]["gc_2"]["si"], 4 / (2.0 * 0.9), delta=1e-2)
 
 
