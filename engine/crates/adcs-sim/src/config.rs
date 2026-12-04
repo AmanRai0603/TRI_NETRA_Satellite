@@ -500,6 +500,7 @@ fn sensor_params(p: &mut Params, k: &Knowns) -> Result<(), Error> {
     (p.mekf_sig_sun, p.mekf_sig_mag, p.mekf_mag_err_T) = fse::fsw_mekf_sigmas(d.sun.fitted, d.sun.noise, d.sun.bias_sigma, d.css.albedo,
         d.mag.misalign, d.mag.sf_sigma, d.mag.bias_t, d.mag.bias_sigma, d.mag.noise);
     p.mekf_gate = k.param("mekf_gate", "mekf_gate")?; p.mekf_rej_max = k.param("mekf_rej_max", "mekf_rej_max")?;
+    p.mekf_gate_st = k.constant("mekf_gate_st")?;       // S6, DR-nav-002: the star tracker's gate (3 dof), the design's
     p.mekf_meas_scale = k.constant("mekf_meas_scale")?;
     p.gnss_ecef = k.st.whole("fsw_param_gnss_ecef", 0, 1)? as u8;
     p.aberration_source = k.st.whole("fsw_param_aberration_source", 0, 1)? as u8;       // DR-nav-001: GNSS velocity plus the Sun model's derivative

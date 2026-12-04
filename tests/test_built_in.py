@@ -11,6 +11,7 @@ out of BUILT_IN here, in the same change.
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
 import json
+import math
 import pathlib
 import re
 import sqlite3
@@ -476,7 +477,7 @@ end
             self.assertNotIn(gone, emu, gone)
 
     def test_the_flight_parameters_are_the_designs(self):
-        """S7.13 (closes S6's finding): every one of the 155 fsw_param_* nodes has its value from the design (147 at S7.13; S11.4b added fsw_param_clock_step_max_s, S11.5 fsw_param_gyro_stale_ticks, S11.6 fsw_param_st_norm_tol and fsw_param_triad_sin_min; S12.5a the three of the Earth orientation, which the ground uplinks and the design states no one value of; S12.5b fsw_param_aberration_source). 77 are methods
+        """S7.13 (closes S6's finding): every one of the 156 fsw_param_* nodes has its value from the design (147 at S7.13; S11.4b added fsw_param_clock_step_max_s, S11.5 fsw_param_gyro_stale_ticks, S11.6 fsw_param_st_norm_tol and fsw_param_triad_sin_min; S13.5 fsw_param_mekf_gate_st, the star tracker's gate, and the value of fsw_param_mekf_gate, DR-nav-002; S12.5a the three of the Earth orientation, which the ground uplinks and the design states no one value of; S12.5b fsw_param_aberration_source). 77 are methods
         of fsw, the developer's unsigned transcriptions generated into adcs-sim (the laws, the choices of law, the copies of
         the product's, the case's and the constants' values); 67 are stated as the 1.0.0 code gave them (the constants, and
         the value a run takes when its scenario states none); the schedule's three state none (a run whose scenario states
@@ -484,7 +485,7 @@ end
         the engine held with no node are stated too; the engine reads them from data/stated.json, and config.rs holds no
         law and no constant of the flight software."""
         params = sorted(n for n in self.nodes if n.startswith("fsw_param_"))
-        self.assertEqual(len(params), 155)
+        self.assertEqual(len(params), 156)
         stated = self.stated_file()
         methods, values, none, later, uplink = [], [], [], [], []
         for nid in params:
@@ -516,13 +517,17 @@ end
                     self.assertIn(nid, stated, nid)
                 else:
                     none.append(nid)
-        self.assertEqual((len(methods), len(values)), (77, 67))
+        self.assertEqual((len(methods), len(values)), (77, 66))
         self.assertEqual(uplink, ["fsw_param_eop_dut1", "fsw_param_eop_xp", "fsw_param_eop_yp"])
-        self.assertEqual(later, ["fsw_param_aberration_source", "fsw_param_clock_step_max_s", "fsw_param_gyro_stale_ticks", "fsw_param_st_norm_tol", "fsw_param_triad_sin_min"])
+        self.assertEqual(later, ["fsw_param_aberration_source", "fsw_param_clock_step_max_s", "fsw_param_gyro_stale_ticks", "fsw_param_mekf_gate", "fsw_param_mekf_gate_st", "fsw_param_st_norm_tol", "fsw_param_triad_sin_min"])
         self.assertEqual(stated["fsw_param_aberration_source"], 1.0)
         self.assertEqual(stated["fsw_param_clock_step_max_s"], 60.0)
         self.assertEqual(stated["fsw_param_gyro_stale_ticks"], 3.0)
         self.assertEqual(stated["fsw_param_st_norm_tol"], 1e-3)
+        # S13.5 (DR-nav-002, G10 and S6): the vector gate is the 99.9 % point of chi-square with 2 degrees of freedom, whose survival
+        # function is exp(-g/2), so g = 2 ln 1000; the tracker's is chi2.ppf(0.999, 3) = 16.2662 (scipy.stats.chi2), stated 16.27
+        self.assertAlmostEqual(stated["fsw_param_mekf_gate"], 2*math.log(1000), delta=1e-4)
+        self.assertAlmostEqual(stated["fsw_param_mekf_gate_st"], 16.2662, delta=0.01)
         self.assertEqual(stated["fsw_param_triad_sin_min"], 0.2)
         self.assertEqual(none, ["fsw_param_n_sched", "fsw_param_sched_mode", "fsw_param_sched_t"])
         self.assert_stated({"fsw_param_mtq_period": 1.0, "fsw_param_mtq_meas": 0.2, "fsw_param_mtq_eps": 1e-3, "fsw_param_mtq_phi": 5e-4,
@@ -530,7 +535,7 @@ end
                             "fsw_tune_bdot_gain_scale": 3.0, "fsw_tune_mtq_wn": 0.005, "fsw_tune_avanzini_k_over_n": 0.84,
                             "fsw_tune_rw_bandwidth": 0.9, "fsw_tune_rw_rate_hz": 10.0, "fsw_tune_ss_gain": 1.0},
                            "fsw", "S7.13", "1.0.0 code: engine/crates/adcs-sim/src/config.rs")
-        self.assert_stated({"fsw_param_detumble_hold_s": 60.0, "fsw_param_dt": 0.1, "fsw_param_mekf_gate": 16.27, "fsw_param_start_mode": 0.0,
+        self.assert_stated({"fsw_param_detumble_hold_s": 60.0, "fsw_param_dt": 0.1, "fsw_param_start_mode": 0.0,
                             "fsw_param_auto_next": 255.0}, "fsw", "S7.13", "the scenario's ")
         self.assert_stated({"env_density_scale_default": 1.0, "env_force_drag": 1.0, "env_torque_magnetic": 1.0, "env_refresh_step": 1.0,
                             "env_start_arg_lat_default": 0.0}, "env", "S7.13", "1.0.0 code: engine/crates/adcs-sim/src/config.rs")

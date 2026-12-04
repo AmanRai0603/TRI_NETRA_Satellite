@@ -1,5 +1,7 @@
 function [q, b, p, took] = mekf_vector(q0, b0, p0, bm, rr, sigma, gate)
-%MEKF_VECTOR  A vector measurement: the body vector bm against the reference rr (both made unit), noise sigma.
+%MEKF_VECTOR  A vector measurement: the body vector bm against the reference rr (both made unit), noise sigma. Its innovation lies in the
+%   tangent plane of the predicted direction (H = [bh x] has rank 2), so its gate is chi-square of 2 degrees of freedom
+%   (fsw_param_mekf_gate = 2 ln 1000 = 13.8155 at 99.9 %; S13.5, G10, DR-nav-002).
 %   q0: real[1][4] (passed a plain number)
 %   b0: real[1][3] (passed a plain number)
 %   p0: real[1][6][6] (passed a plain number)

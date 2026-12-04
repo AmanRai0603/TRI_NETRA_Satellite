@@ -68,7 +68,7 @@ function [F, bus] = step(F, bus)
                 [h, found, refused] = asils.alg.estimation.st_head(z.q_st, z.st_valid, p.n_heads, p.st_norm_tol);
                 F.st_refused = F.st_refused + refused;
             end
-            F.rej = [0 0 0];
+            F.rej = [0 0 0 0];
             if found
                 % the aberration of starlight out of the tracker's attitude (estimation::st_corrected, E2, DR-nav-001)
                 qa = asils.alg.estimation.st_corrected(z.q_st(h + 1, :).', p.st_bs(h + 1, :).', F.jd, F.have_r, F.v, p.aberration_source);
@@ -100,9 +100,14 @@ function [F, bus] = step(F, bus)
                         wb = z.w - F.K.b;
                         qa = asils.alg.estimation.st_corrected(qs.', p.st_bs(h, :).', F.jd, F.have_r, F.v, p.aberration_source);
                         ql = asils.alg.estimation.latency(qa, wb, p.st_latency);
-                        [F.K.q, F.K.b, F.K.P] = asils.alg.estimation.mekf_quat(F.K.q, F.K.b, F.K.P, ql, ...
-                            p.st_noise_cross*p.mekf_meas_scale, p.st_noise_roll*p.mekf_meas_scale, p.st_bs(h, :).', 0.0);
+                        % S6 (DR-nav-002): gated on its own innovation (chi-square, 3 dof); mekf_rej_max refusals in a row start the filter again
+                        [F.K.q, F.K.b, F.K.P, ok] = asils.alg.estimation.mekf_quat(F.K.q, F.K.b, F.K.P, ql, ...
+                            p.st_noise_cross*p.mekf_meas_scale, p.st_noise_roll*p.mekf_meas_scale, p.st_bs(h, :).', p.mekf_gate_st);
+                        if ok, F.rej(4) = 0; else, F.rej(4) = F.rej(4) + 1; end
                     end
+                end
+                if p.mekf_rej_max > 0 && F.rej(4) >= p.mekf_rej_max
+                    F.ad_ok = false; F.rej(4) = 0; F.reinits = F.reinits + 1;
                 end
                 F.t_st = F.t;
             elseif p.has_st ~= 0 && asils.alg.estimation.st_coasting(F.t, F.t_st, p.st_coast_s, F.gyro_quiet)

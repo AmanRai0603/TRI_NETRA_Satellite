@@ -5460,3 +5460,36 @@ replaces = true
 file = "design/revisions/S12.19/ais_img_3u.csv"
 kind = "case"
 replaces = true
+
+[[revision]]
+id = "S13.5"
+at = "2026-12-04T15:00:00Z"
+by = "the developer"
+about = "G10 and S6 of docs/S13_INVENTORY.md (S13.5; decision DR-nav-002, owner questions 9 and 10, the developer's proposed defaults; unsigned, the owner signs or overrides in the ownership stage; TS2, the consistency tests, came first and showed the filter consistent: fsw-rs/tests/consistency.rs). G10: the vector update's gate counts the measurement's own rank, a unit direction's tangent plane, 2 degrees of freedom: fsw_param_mekf_gate 16.27 -> 13.8155 (2 ln 1000, the 99.9 % point of chi-square 2 dof, whose survival function is exp(-g/2); at 16.27 the false refusal is 2.9e-4, not the 1e-3 stated). S6: the star tracker's update was ungated (the tick passed gate 0); it is gated on its own innovation, chi-square 3 dof, the new stated flight parameter fsw_param_mekf_gate_st = 16.27 (chi2.ppf(0.999, 3) = 16.2662), and mekf_rej_max (30) refusals in a row restart the filter, from the tracker (the tracker's refusals counted as the vector sensors' are, in the tick's own counter). The pseudocode's relations are unchanged (the gate stays an argument of mekf_vector and mekf_quat, 0 = off); its notes state the degrees of freedom. The blob grows by the one field (params.toml mekf_gate_st, f64, blob 2307 bytes). DR-nav-002 is carried into the design as a node of kind decision."
+
+[[revision.decision]]
+file = "design/decisions/DR-nav-002.toml"
+
+[[revision.method]]
+node = "fsw_estimation"
+pseudocode = "design/revisions/S13.5/estimation.pc"
+path = "fsw/pseudocode/03_estimation.pc"
+transcribes = "design/revisions/S12.5b/estimation.pc as S12.5b left it, with the degrees of freedom of the two gates stated in the notes of update3, mekf_vector (2) and mekf_quat (3); no relation changes"
+source = "DR-nav-002 (design/decisions/DR-nav-002.toml); the chi-square test of the normalised innovation squared, Bar-Shalom, Li and Kirubarajan, Estimation with Applications to Tracking and Navigation (Wiley, 2001), section 5.4: the degrees of freedom are the measurement's dimension; chi-square 2 dof has the survival function exp(-g/2)"
+generate = ["flight"]
+uses = ["01_math.pc", "02_time_frames_models.pc", "02_igrf14.pc"]
+why = "the gate counts the measurement's own rank (G10: a vector is of rank 2; S6: the tracker's quaternion is of rank 3 and is gated)"
+
+[[revision.change]]
+match = { nodes = ["fsw_param_mekf_gate"] }
+from = "stated"
+to = "stated"
+content = [["value", "number", "13.8155"], ["value", "source", "DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 10: the vector update's gate is the 99.9 % point of chi-square with the tangent plane's 2 degrees of freedom, 2 ln 1000 = 13.8155 (the survival function of chi-square 2 dof is exp(-g/2)); it was 16.27, the 3-dof point; the scenario's fsw.mekf_gate still overrides it; the developer's, unsigned"]]
+why = "a unit direction's measurement is of rank 2: the gate counts 2 degrees of freedom (G10, S13.5)"
+
+[[revision.change]]
+match = { nodes = ["fsw_param_mekf_gate_st"] }
+from = "stated"
+to = "stated"
+content = [["value", "number", "16.27"], ["value", "source", "DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 9: the star tracker's update gate is the 99.9 % point of chi-square with the rotation vector's 3 degrees of freedom, 16.27 (scipy.stats.chi2.ppf(0.999, 3) = 16.2662); 0 would take every update, as before S13.5; the developer's, unsigned"]]
+why = "the star tracker's update, ungated until S13.5, gated on its own innovation (S6)"

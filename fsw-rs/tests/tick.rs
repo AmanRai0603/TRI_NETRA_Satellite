@@ -451,3 +451,37 @@ fn a_sensor_rejected_for_good_restarts_the_filter_while_another_is_accepted() {
     assert_eq!(at_60, 0, "the filter restarted with every sensor right");
     assert!(f.est_counts().1 > at_60, "a magnetometer wrong for 60 s and a Sun sensor right never restarted the filter");
 }
+
+// ---- S6 (S13.5, DR-nav-002): the star tracker's update is gated ----
+
+/// A tracker frame 5 degrees off a converged filter is refused, not taken; the filter is not moved by it. After mekf_rej_max
+/// (30) refusals in a row the filter has diverged from the tracker, not the tracker from the filter, and it starts again
+/// from the tracker (here the tracker is right again by then, so it restarts on the good frame). Before S13.5 the update passed
+/// gate 0 and the 5 degrees were taken: the filter moved 2.3 degrees in the 29 frames.
+#[test]
+fn a_tracker_5_deg_off_a_converged_filter_is_refused_and_thirty_refusals_in_a_row_restart_the_filter() {
+    let mut p = tracker_params(1);
+    p.mekf_gate_st = 16.27; p.mekf_rej_max = 30.0;
+    let sc = Scene::new();
+    let off = qnorm(&qmult(&sc.q, &fromrotvec(&scale3(&unit(&[1.0, 0.0, 0.0]), 5.0f64.to_radians()))));
+    let (mut hal, mut f) = (Stub::default(), Fsw::new());
+    f.init(ABI_VERSION, &blob(&p), 0).expect("init");
+    let r = [6.9e6, 0.0, 0.0];
+    let (mut at_29, mut reinits_29, mut reinits_30, mut at_after) = (180.0, 99, 99, 180.0);
+    for k in 0..400u64 {
+        let t = k as f64*0.1;
+        sc.feed_at(&mut hal, &r, &[0.0; 3], t, JD0 + t/DAY);
+        let bad = (200..230).contains(&k);                // 3 s (30 frames) of a tracker 5 degrees off, after 20 s of a good one
+        st_frame(&mut hal, if bad { &off } else { &sc.q }, true);
+        hal.now_ns = (t*1e9).round() as u64;
+        let now = hal.now_ns; f.step(&mut hal, now);
+        if k == 228 { at_29 = sc.err_deg(&f); reinits_29 = f.est_counts().1; }       // 29 frames refused
+        if k == 229 { reinits_30 = f.est_counts().1; }                                // the 30th: the filter is dropped
+        if k == 235 { at_after = sc.err_deg(&f); }                                    // and started again, from the good frames
+    }
+    assert!(at_29 < 0.05, "29 frames 5 degrees off moved a converged filter to {at_29} deg: the tracker's update is not gated");
+    assert_eq!(reinits_29, 0, "the filter restarted before 30 refusals");
+    assert_eq!(reinits_30, 1, "30 refusals in a row did not restart the filter");
+    assert!(at_after < 0.05, "the filter restarted from the good tracker is {at_after} deg off");
+    assert_eq!(f.est_counts().1, 1, "the filter restarted more than once");
+}

@@ -26,8 +26,9 @@ static fsw_t S;
 static int ticks_of(double seconds, double dt) { int n = (int)floor(seconds/dt + 0.5); return n < 1 ? 1 : n; }
 
 /* A star-tracker quaternion further than fsw_param_st_norm_tol from unit length is not a reading: the filter's start and its updates both
- * ask the design's estimation::st_plausible (F4). The updates' innovation is not gated: after a slew or a coast the filter's
- * covariance is too small, and a gate rejects the very updates that correct it; gating waits on a consistent filter. */
+ * ask the design's estimation::st_plausible (F4). The tracker's update is gated on its own innovation (S6, DR-nav-002: fsw_param_mekf_gate_st,
+ * chi-square of 3 dof), as the vector updates are on their two (fsw_param_mekf_gate); the filter was shown consistent (TS2, fsw-rs/tests/consistency.rs),
+ * so a refusal is the measurement's fault, and mekf_rej_max refusals in a row are the filter's: it starts again. */
 
 /* two-body + J2 acceleration in J2000 (the pole of date is 0.4 deg off: second order on J2); no orbit to
  * speak of, no acceleration (not a division by zero) */
@@ -257,7 +258,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
                 }
                 S.st_refused += (uint32_t)refused;
             }
-            S.rej[0] = S.rej[1] = S.rej[2] = 0;
+            S.rej[0] = S.rej[1] = S.rej[2] = S.rej[3] = 0;
             if (found) {
                 adcs_real q0[4], qa[4];
                 st_corrected(z->q_st[h], p->st_bs[h], S.jd, S.have_r, S.v, p->aberration_source, qa);
@@ -278,7 +279,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
         } else {
             adcs_mekf_predict(&S.K, z->w, dt, S.gyro_quiet);
             if (p->has_st && z->st_ok) {
-                int h;
+                int h, ok;
                 for (h = 0; h < p->n_heads; h++) {
                     int plausible = estimation_st_plausible(gl_v4(z->q_st[h]), z->st_valid[h] != 0, h, p->n_heads, p->st_norm_tol);
                     if (z->st_valid[h] && !plausible) S.st_refused++;                  /* counted, not taken */
@@ -288,9 +289,13 @@ int32_t adcs_fsw_step(uint64_t now_ns)
                         for (i = 0; i < 3; i++) bs[i] = p->st_bs[h][i];
                         st_corrected(z->q_st[h], bs, S.jd, S.have_r, S.v, p->aberration_source, qa);
                         adcs_latency(qa, wb, p->st_latency, ql);
-                        (void)adcs_mekf_quat(&S.K, ql, p->st_noise_cross*p->mekf_meas_scale, p->st_noise_roll*p->mekf_meas_scale, bs, 0.0);
+                        /* S6 (DR-nav-002): the update is gated on its own innovation, chi-square of 3 dof; a refused frame is counted, and
+                         * mekf_rej_max in a row mean the filter, not the tracker, has diverged: it starts again (from the tracker) */
+                        ok = adcs_mekf_quat(&S.K, ql, p->st_noise_cross*p->mekf_meas_scale, p->st_noise_roll*p->mekf_meas_scale, bs, p->mekf_gate_st);
+                        S.rej[3] = ok ? 0 : S.rej[3] + 1;
                     }
                 }
+                if (p->mekf_rej_max > 0 && S.rej[3] >= p->mekf_rej_max) { S.ad_ok = 0; S.rej[3] = 0; S.reinits++; }
                 S.t_st = S.t;
             } else if (p->has_st && estimation_st_coasting(S.t, S.t_st, p->st_coast_s, S.gyro_quiet != 0)) {
                 /* short star-tracker outage: coast on the gyro (a quiet gyro ends it: estimation::st_coasting) */
