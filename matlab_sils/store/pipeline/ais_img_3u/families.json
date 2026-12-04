@@ -5,17 +5,18 @@
   "gaps": [
    "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance)",
    "sun_referencing: sun_ape_p9973 (performance)",
-   "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance), power_mean (power)",
-   "budget: power_peak_W 4.02 > 4",
-   "fault: gyro_bias_step: ake_los_p9973"
+   "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance)",
+   "budget: mass_kg not closed: electronics, harness and brackets not stated",
+   "fault: st_head_fail: ake_los_p9973"
   ],
   "fault_gaps": [
-   "fault: gyro_bias_step: ake_los_p9973"
+   "fault: st_head_fail: ake_los_p9973"
   ],
   "budget": {
-   "mass_kg": 0.8415642174115574,
-   "power_W": 4.015642174115572,
-   "volume_L": 0.01662568696462292
+   "mass_kg": 1.6240344007602436,
+   "power_W": 5.024700676391547,
+   "volume_L": 0.028988027055661912,
+   "electronics_harness_kg": null
   },
   "methods": {
    "detumble": "mtq",
@@ -25,7 +26,7 @@
   },
   "algorithms": {
    "detumble": "bdot_gyro",
-   "sun_acquisition": "sunspin_deruiter2011",
+   "sun_acquisition": "sunspin_l1l2",
    "mtq_pointing": "mtq_celani2026"
   },
   "package": "matlab_sils/store/pipeline/ais_img_3u/families/mtq/package",
@@ -36,7 +37,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 57.34,
+     "value": 55.35666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -45,7 +46,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 15.280798162760446,
+     "value": 27.743670287330833,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -54,7 +55,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.0026293743098271195,
+     "value": 0.003438590717104918,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -63,16 +64,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 2.8711523297988313,
+     "value": 3.6079577978348802,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.7318784107643155,
+     "value": 4.717912308422013,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -92,7 +93,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 57.34,
+     "value": 55.35666666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -101,7 +102,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 15.280798162760446,
+     "value": 27.743670287330833,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -110,7 +111,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.0026293743098271195,
+     "value": 0.003438590717104918,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -119,16 +120,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 2.8711523297988313,
+     "value": 3.6079577978348802,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.7318784107643155,
+     "value": 4.717912308422013,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -151,175 +152,31 @@
     "mode": "detumble"
    },
    {
-    "t": 3439.6000000000004,
+    "t": 3321.2000000000003,
     "mode": "spinup"
    },
    {
-    "t": 4523.8,
+    "t": 6231.8,
     "mode": "sun_spin"
    },
    {
-    "t": 4554.0,
+    "t": 6276.200000000001,
     "mode": "spinup"
    },
    {
-    "t": 4751.400000000001,
+    "t": 7061.8,
     "mode": "sun_spin"
    },
    {
-    "t": 4781.6,
+    "t": 7332.200000000001,
     "mode": "spinup"
    },
    {
-    "t": 4841.6,
+    "t": 9715.0,
     "mode": "sun_spin"
    },
    {
-    "t": 4871.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 4931.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 4962.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 5022.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 5052.200000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 5112.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 5142.400000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 5202.400000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 5232.6,
-    "mode": "spinup"
-   },
-   {
-    "t": 5292.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 5322.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 6124.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6154.400000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 6214.400000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6244.6,
-    "mode": "spinup"
-   },
-   {
-    "t": 6304.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6334.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 6394.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6425.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 6494.400000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6524.6,
-    "mode": "spinup"
-   },
-   {
-    "t": 6584.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6614.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 6932.400000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6962.6,
-    "mode": "spinup"
-   },
-   {
-    "t": 9226.800000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9257.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 9317.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9347.2,
-    "mode": "spinup"
-   },
-   {
-    "t": 9443.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9473.800000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 9533.800000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9564.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 9624.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9877.400000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 10018.800000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 10085.800000000001,
+    "t": 11169.6,
     "mode": "spinup"
    },
    {
@@ -333,50 +190,50 @@
     {
      "id": "detumble_time",
      "req": 284.0,
-     "mean": 54.39833333333333,
-     "std": 12.554963001124134,
-     "min": 21.923333333333336,
-     "max": 66.99,
+     "mean": 54.58027777777778,
+     "std": 12.150297120558209,
+     "min": 21.723333333333336,
+     "max": 67.27333333333334,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ape_los_p9973",
      "req": 0.01,
-     "mean": 78.97150308814062,
-     "std": 43.80039953746226,
-     "min": 27.809570381698364,
-     "max": 175.2369961698597,
+     "mean": 24.98397707806198,
+     "std": 5.393267912428207,
+     "min": 15.139731324595129,
+     "max": 32.30721182366255,
      "pass_rate": 0.0,
      "pass": false
     },
     {
      "id": "ake_los_p9973",
      "req": 0.005,
-     "mean": 0.05520364981123946,
-     "std": 0.11332831542290231,
-     "min": 0.0018862169029553772,
-     "max": 0.38779709721277866,
-     "pass_rate": 0.5833333333333334,
+     "mean": 0.007491533853649156,
+     "std": 0.009122126943975484,
+     "min": 0.0011261371487109278,
+     "max": 0.02935960378584169,
+     "pass_rate": 0.6666666666666666,
      "pass": false
     },
     {
      "id": "power_mean",
-     "req": 2.0,
-     "mean": 2.8733548590701825,
-     "std": 0.006941246682141859,
-     "min": 2.858179414208834,
-     "max": 2.885065476472958,
-     "pass_rate": 0.0,
-     "pass": false
+     "req": 6.0,
+     "mean": 3.617191140123376,
+     "std": 0.021399045687423467,
+     "min": 3.556146911572304,
+     "max": 3.638377073726496,
+     "pass_rate": 1.0,
+     "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 3.7171336863470334,
-     "std": 0.027041870781639003,
-     "min": 3.6510291560037067,
-     "max": 3.767284019676718,
+     "mean": 4.513654186207062,
+     "std": 0.056237135683964525,
+     "min": 4.424434447982561,
+     "max": 4.607729584593527,
      "pass_rate": null,
      "pass": null
     },
@@ -397,16 +254,16 @@
   "selected": true,
   "feasible": false,
   "gaps": [
-   "sun_referencing: power_mean (power)",
-   "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance), power_mean (power)",
-   "budget: mass_kg 12 > 1.85",
-   "budget: power_peak_W 5.82 > 4"
+   "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance)",
+   "budget: mass_kg 12.1 > 1.85",
+   "budget: mass_kg not closed: electronics, harness and brackets not stated"
   ],
   "fault_gaps": [],
   "budget": {
-   "mass_kg": 11.99557328644847,
-   "power_W": 5.763282280603447,
-   "volume_L": 0.5363128434823115
+   "mass_kg": 12.093728697755479,
+   "power_W": 6.153531755403926,
+   "volume_L": 0.5473253513704412,
+   "electronics_harness_kg": null
   },
   "methods": {
    "detumble": "mtq",
@@ -427,7 +284,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 76.275,
+     "value": 57.44166666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -436,7 +293,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 121.71228001128313,
+     "value": 26.09450589477685,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -445,7 +302,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.15054781430258513,
+     "value": 0.018164779786361225,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -454,16 +311,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 2.8276904204344357,
+     "value": 3.5465577035855227,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.6458826514230718,
+     "value": 4.364780459724451,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -483,7 +340,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 76.275,
+     "value": 57.44166666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -492,7 +349,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 121.71228001128313,
+     "value": 26.09450589477685,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -501,7 +358,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.15054781430258513,
+     "value": 0.018164779786361225,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -510,16 +367,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 2.8276904204344357,
+     "value": 3.5465577035855227,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.6458826514230718,
+     "value": 4.364780459724451,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -542,7 +399,7 @@
     "mode": "detumble"
    },
    {
-    "t": 4576.5,
+    "t": 3446.4,
     "mode": "sun_acq_rotor"
    },
    {
@@ -556,50 +413,50 @@
     {
      "id": "detumble_time",
      "req": 284.0,
-     "mean": 67.1111111111111,
-     "std": 10.806266497865744,
-     "min": 40.958333333333336,
-     "max": 81.19166666666666,
+     "mean": 57.28472222222222,
+     "std": 12.62558021135665,
+     "min": 21.241666666666667,
+     "max": 68.65833333333333,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ape_los_p9973",
      "req": 0.01,
-     "mean": 73.83982559994429,
-     "std": 38.60042342551431,
-     "min": 31.013303970935183,
-     "max": 153.71954778836167,
+     "mean": 28.936736920251306,
+     "std": 14.963593198988681,
+     "min": 6.767588415686157,
+     "max": 57.59154393185602,
      "pass_rate": 0.0,
      "pass": false
     },
     {
      "id": "ake_los_p9973",
      "req": 0.005,
-     "mean": 0.10151455708046825,
-     "std": 0.2220673454586704,
-     "min": 0.011932864110640441,
-     "max": 0.7668625784322405,
+     "mean": 0.013320867436534817,
+     "std": 0.006585847649022341,
+     "min": 0.009948282059063424,
+     "max": 0.033960835378913506,
      "pass_rate": 0.0,
      "pass": false
     },
     {
      "id": "power_mean",
-     "req": 2.0,
-     "mean": 2.8397890349378403,
-     "std": 0.020450448793625935,
-     "min": 2.823516586210489,
-     "max": 2.8849005030317154,
-     "pass_rate": 0.0,
-     "pass": false
+     "req": 6.0,
+     "mean": 3.54059433036468,
+     "std": 0.014333578851846468,
+     "min": 3.5254097445604318,
+     "max": 3.57623783479965,
+     "pass_rate": 1.0,
+     "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 3.6370652266293155,
-     "std": 0.0036034744926141398,
-     "min": 3.629331216445786,
-     "max": 3.643397745112151,
+     "mean": 4.357688775617511,
+     "std": 0.010778820431332178,
+     "min": 4.340180515964976,
+     "max": 4.380567123453071,
      "pass_rate": null,
      "pass": null
     },
@@ -620,22 +477,22 @@
   "selected": false,
   "feasible": false,
   "gaps": [
-   "sun_referencing: power_mean (power)",
-   "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance), power_mean (power)",
-   "budget: mass_kg 12.5 > 1.85",
-   "budget: volume_L 1.38 > 1",
-   "budget: power_peak_W 5.87 > 4"
+   "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance)",
+   "budget: mass_kg 12.6 > 1.85",
+   "budget: volume_L 1.39 > 1",
+   "budget: mass_kg not closed: electronics, harness and brackets not stated"
   ],
   "fault_gaps": [],
   "budget": {
-   "mass_kg": 12.461681055464563,
-   "power_W": 5.813282280603446,
-   "volume_L": 1.3783413322107698
+   "mass_kg": 12.627534184849793,
+   "power_W": 6.203531755403926,
+   "volume_L": 1.3944880785348834,
+   "electronics_harness_kg": null
   },
   "methods": {
    "detumble": "mtq",
    "sun_acquisition": "fmr",
-   "sun_referencing": "fmr+mtq",
+   "sun_referencing": "fmr+rcs",
    "nadir_pointing": "mtq"
   },
   "algorithms": {
@@ -651,7 +508,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 76.275,
+     "value": 57.44166666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -660,7 +517,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 121.71228001128313,
+     "value": 26.09450589477685,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -669,7 +526,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.15054781430258513,
+     "value": 0.018164779786361225,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -678,16 +535,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 2.8276904204344357,
+     "value": 3.5465577035855227,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.6458826514230718,
+     "value": 4.364780459724451,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -707,7 +564,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 76.275,
+     "value": 57.44166666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -716,7 +573,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 121.71228001128313,
+     "value": 26.09450589477685,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -725,7 +582,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.15054781430258513,
+     "value": 0.018164779786361225,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -734,16 +591,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 2.8276904204344357,
+     "value": 3.5465577035855227,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.6458826514230718,
+     "value": 4.364780459724451,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -766,7 +623,7 @@
     "mode": "detumble"
    },
    {
-    "t": 4576.5,
+    "t": 3446.4,
     "mode": "sun_acq_rotor"
    },
    {
@@ -780,50 +637,50 @@
     {
      "id": "detumble_time",
      "req": 284.0,
-     "mean": 67.1111111111111,
-     "std": 10.806266497865744,
-     "min": 40.958333333333336,
-     "max": 81.19166666666666,
+     "mean": 57.28472222222222,
+     "std": 12.62558021135665,
+     "min": 21.241666666666667,
+     "max": 68.65833333333333,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ape_los_p9973",
      "req": 0.01,
-     "mean": 73.83982559994429,
-     "std": 38.60042342551431,
-     "min": 31.013303970935183,
-     "max": 153.71954778836167,
+     "mean": 28.936736920251306,
+     "std": 14.963593198988681,
+     "min": 6.767588415686157,
+     "max": 57.59154393185602,
      "pass_rate": 0.0,
      "pass": false
     },
     {
      "id": "ake_los_p9973",
      "req": 0.005,
-     "mean": 0.10151455708046825,
-     "std": 0.2220673454586704,
-     "min": 0.011932864110640441,
-     "max": 0.7668625784322405,
+     "mean": 0.013320867436534817,
+     "std": 0.006585847649022341,
+     "min": 0.009948282059063424,
+     "max": 0.033960835378913506,
      "pass_rate": 0.0,
      "pass": false
     },
     {
      "id": "power_mean",
-     "req": 2.0,
-     "mean": 2.8397890349378403,
-     "std": 0.020450448793625935,
-     "min": 2.823516586210489,
-     "max": 2.8849005030317154,
-     "pass_rate": 0.0,
-     "pass": false
+     "req": 6.0,
+     "mean": 3.54059433036468,
+     "std": 0.014333578851846468,
+     "min": 3.5254097445604318,
+     "max": 3.57623783479965,
+     "pass_rate": 1.0,
+     "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 3.6370652266293155,
-     "std": 0.0036034744926141398,
-     "min": 3.629331216445786,
-     "max": 3.643397745112151,
+     "mean": 4.357688775617511,
+     "std": 0.010778820431332178,
+     "min": 4.340180515964976,
+     "max": 4.380567123453071,
      "pass_rate": null,
      "pass": null
     },

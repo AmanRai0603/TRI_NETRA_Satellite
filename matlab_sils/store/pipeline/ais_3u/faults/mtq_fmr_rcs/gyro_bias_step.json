@@ -3,7 +3,7 @@
  "id": "dispatch_ais_3u_mtq_fmr_rcs__fault_gyro_bias_step",
  "case": "ais_3u",
  "product": "SZ-ais_3u-mtq_fmr_rcs",
- "label": "ais_3u \u2014 dispatched mtq_fmr_rcs: detumble -> sun_acq_rotor (auto) -> nadir_fine (schedule)",
+ "label": "ais_3u \u2014 dispatched mtq_fmr_rcs: detumble_rcs -> sun_acq_rotor (auto) -> nadir_fine (schedule)",
  "time": {
   "duration_s": 17217,
   "dt_s": 0.1,
@@ -19,13 +19,12 @@
   }
  },
  "fsw": {
-  "start_mode": "detumble",
+  "start_mode": "detumble_rcs",
   "auto_next": "sun_acq_rotor",
   "guidance": {
    "kind": "nadir"
   },
   "algorithms": {
-   "detumble": "bdot_gyro",
    "pointing": "pid"
   },
   "schedule": [
@@ -34,9 +33,8 @@
     "mode": "nadir_fine"
    }
   ],
-  "rcs_dump": 1.0,
-  "dump_gain": 0.03,
-  "rw_bandwidth": 4.0
+  "rcs_dump": 0.0,
+  "dump_gain": 0.03
  },
  "metrics": [
   {

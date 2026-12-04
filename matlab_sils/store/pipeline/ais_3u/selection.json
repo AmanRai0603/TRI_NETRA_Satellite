@@ -14,12 +14,9 @@
    "feasible": false,
    "gaps": [
     "detumble: power_peak (power)",
-    "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance), power_mean (power)",
-    "sun_referencing: sun_ape_p9973 (performance), power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: power_peak_W 1.85 > 1.5",
-    "fault: coil_fail: ape_los_p9973",
-    "fault: gyro_bias_step: ape_los_p9973"
+    "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance)",
+    "sun_referencing: sun_ape_p9973 (performance)",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
@@ -29,7 +26,7 @@
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 50.67333333333333,
      "objective_id": "detumble_time",
      "algorithms": {
       "allocation": "",
@@ -41,25 +38,24 @@
       "thrusters": ""
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
+      "detumble_time": 50.67333333333333,
+      "power_mean": 1.6259025440368091,
+      "power_peak": 1.7851407732996056,
       "propellant": 0.0
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 0.19009384886640368
      }
     },
     "sun_acquisition": {
      "option": "mtq",
-     "alg": "sunspin_l1l2@spin_rate_dps=4,ss_gain=1",
+     "alg": "sunspin_l1l2@spin_rate_dps=2,ss_gain=0.3",
      "feasible": false,
      "failing": {
       "sun_acquisition_time": "performance",
-      "sun_angle_p95": "performance",
-      "power_mean": "power"
+      "sun_angle_p95": "performance"
      },
-     "objective": 76.37333333333335,
+     "objective": 53.25666666666667,
      "objective_id": "sun_acquisition_time",
      "algorithms": {
       "allocation": "",
@@ -71,16 +67,15 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_acquisition_time": 76.37333333333335,
-      "sun_angle_p95": 167.73532212176883,
-      "power_mean": 1.7243531141487667,
-      "power_peak": 1.7956925436542646,
+      "sun_acquisition_time": 53.25666666666667,
+      "sun_angle_p95": 95.95846053719724,
+      "power_mean": 1.7227925870181648,
+      "power_peak": 1.795459743825173,
       "propellant": 0.0
      },
      "violation": {
       "sun_acquisition_time": 10.0,
-      "sun_angle_p95": 7.386766106088441,
-      "power_mean": 2.4487062282975334
+      "sun_angle_p95": 3.797923026859862
      }
     },
     "sun_referencing": {
@@ -88,10 +83,9 @@
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
      "feasible": false,
      "failing": {
-      "sun_ape_p9973": "performance",
-      "power_mean": "power"
+      "sun_ape_p9973": "performance"
      },
-     "objective": 85.82817294585014,
+     "objective": 85.56937986766627,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "",
@@ -103,72 +97,60 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 85.82817294585014,
-      "ape_3ax_p9973": 105.21087087378122,
-      "ake_3ax_p9973": 2.3652748575796987,
-      "rate_stability_p9973": 0.1589358896546079,
+      "sun_ape_p9973": 85.56937986766627,
+      "ape_3ax_p9973": 102.07439351512593,
+      "ake_3ax_p9973": 2.3771530101519747,
+      "rate_stability_p9973": 0.15229215645355862,
       "jitter": 0.0,
       "momentum_peak": null,
-      "power_mean": 1.6117044819638449,
-      "power_peak": 1.68428287652592,
+      "power_mean": 1.6117365731978732,
+      "power_peak": 1.6848259909841101,
       "propellant": 0.0
      },
      "violation": {
-      "sun_ape_p9973": 16.16563458917003,
-      "power_mean": 2.2234089639276897
+      "sun_ape_p9973": 16.113875973533254
      }
     },
     "nadir_pointing": {
      "option": "mtq",
-     "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 6.49089662645339,
+     "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
+     "feasible": true,
+     "failing": {},
+     "objective": 9.79740204317277,
      "objective_id": "ape_los_p9973",
      "algorithms": {
       "allocation": "",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
-      "mtq_pointing": "mtq_celani2026",
+      "mtq_pointing": "mtq_pd",
       "pointing": "",
       "sun_acquisition": "sunspin_l1l2",
       "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 6.49089662645339,
-      "ake_los_p9973": 0.36574352117617936,
-      "rate_stability_p9973": 0.1736728661843656,
+      "ape_los_p9973": 9.79740204317277,
+      "ake_los_p9973": 0.32764906908638003,
+      "rate_stability_p9973": 0.18977448162801883,
       "jitter": 0.0,
       "momentum_peak": null,
-      "power_mean": 1.623909383640717,
-      "power_peak": 1.7903691683439427,
+      "power_mean": 1.61880326053655,
+      "power_peak": 1.7910331911227302,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 2.247818767281434
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 0.2149434256968787,
-    "power_W": 1.8494342569687872,
-    "volume_L": 0.00997737027875148
+    "mass_kg": 0.42438321236963794,
+    "power_W": 1.850244880740746,
+    "volume_L": 0.010009795229629834,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq",
-   "budget_over": [
-    0.23295617131252477
-   ],
-   "fault_gaps": [
-    "fault: coil_fail: ape_los_p9973",
-    "fault: gyro_bias_step: ape_los_p9973"
-   ],
-   "shortfall": 58.609542,
-   "fault_over": [
-    15.998882690497968,
-    1.7150868264597277
-   ]
+   "budget_over": [],
+   "fault_gaps": [],
+   "shortfall": 30.101893,
+   "fault_over": []
   },
   "mtq_fmr": {
    "role": "solution",
@@ -177,11 +159,8 @@
    "feasible": false,
    "gaps": [
     "detumble: power_peak (power)",
-    "sun_acquisition: power_mean (power)",
-    "sun_referencing: sun_ape_p9973 (performance), power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 11.3 > 1.6",
-    "budget: power_peak_W 3.86 > 1.5"
+    "budget: mass_kg 14.8 > 1.6",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
@@ -191,7 +170,7 @@
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 50.67333333333333,
      "objective_id": "detumble_time",
      "algorithms": {
       "allocation": "",
@@ -203,23 +182,21 @@
       "thrusters": ""
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
+      "detumble_time": 50.67333333333333,
+      "power_mean": 1.6259025440368091,
+      "power_peak": 1.7851407732996056,
       "propellant": 0.0
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 0.19009384886640368
      }
     },
     "sun_acquisition": {
      "option": "fmr",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 2.2916666666666665,
+     "feasible": true,
+     "failing": {},
+     "objective": 2.275,
      "objective_id": "sun_acquisition_time",
      "algorithms": {
       "allocation": "idmas_split",
@@ -231,96 +208,84 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_acquisition_time": 2.2916666666666665,
-      "sun_angle_p95": 2.0392863460713198,
-      "power_mean": 1.7015327232734458,
-      "power_peak": 2.2868353751942454,
+      "sun_acquisition_time": 2.275,
+      "sun_angle_p95": 0.614763368434999,
+      "power_mean": 1.710190879046975,
+      "power_peak": 3.8318254201070525,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 2.4030654465468917
-     }
+     "violation": {}
     },
     "sun_referencing": {
-     "option": "mtq",
-     "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
-     "feasible": false,
-     "failing": {
-      "sun_ape_p9973": "performance",
-      "power_mean": "power"
-     },
-     "objective": 85.82817294585014,
+     "option": "fmr+mtq",
+     "alg": "pid",
+     "feasible": true,
+     "failing": {},
+     "objective": 0.4077863936753848,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
-      "allocation": "",
+      "allocation": "idmas_split",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
-      "mtq_pointing": "mtq_celani2015",
-      "pointing": "",
+      "mtq_pointing": "mtq_pd",
+      "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
       "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 85.82817294585014,
-      "ape_3ax_p9973": 105.21087087378122,
-      "ake_3ax_p9973": 2.3652748575796987,
-      "rate_stability_p9973": 0.1589358896546079,
+      "sun_ape_p9973": 0.4077863936753848,
+      "ape_3ax_p9973": 1.017566279864637,
+      "ake_3ax_p9973": 1.01146922150901,
+      "rate_stability_p9973": 0.16271885616821632,
       "jitter": 0.0,
-      "momentum_peak": null,
-      "power_mean": 1.6117044819638449,
-      "power_peak": 1.68428287652592,
+      "momentum_peak": 0.0003211719224105155,
+      "power_mean": 1.9940293267475888,
+      "power_peak": 5.266193667535761,
       "propellant": 0.0
      },
-     "violation": {
-      "sun_ape_p9973": 16.16563458917003,
-      "power_mean": 2.2234089639276897
-     }
+     "violation": {}
     },
     "nadir_pointing": {
-     "option": "mtq",
-     "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 6.49089662645339,
+     "option": "fmr+mtq",
+     "alg": "pid",
+     "feasible": true,
+     "failing": {},
+     "objective": 0.1500306570583329,
      "objective_id": "ape_los_p9973",
      "algorithms": {
-      "allocation": "",
+      "allocation": "idmas_split",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
-      "mtq_pointing": "mtq_celani2026",
-      "pointing": "",
+      "mtq_pointing": "mtq_pd",
+      "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
       "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 6.49089662645339,
-      "ake_los_p9973": 0.36574352117617936,
-      "rate_stability_p9973": 0.1736728661843656,
+      "ape_los_p9973": 0.1500306570583329,
+      "ake_los_p9973": 0.14787441462809084,
+      "rate_stability_p9973": 0.1662672904000676,
       "jitter": 0.0,
-      "momentum_peak": null,
-      "power_mean": 1.623909383640717,
-      "power_peak": 1.7903691683439427,
+      "momentum_peak": 0.00027544960217966105,
+      "power_mean": 1.917748807408507,
+      "power_peak": 5.259387361210331,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 2.247818767281434
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 11.31946685617491,
-    "power_W": 3.804721573346479,
-    "volume_L": 0.5379773702787515
+    "mass_kg": 14.765239242265787,
+    "power_W": 6.542158698158715,
+    "volume_L": 0.6719414686219362,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_fmr",
    "budget_over": [
-    6.074666785109319,
-    1.5753378247817946
+    8.228274526416117
    ],
    "fault_gaps": [],
-   "shortfall": 30.880214,
+   "shortfall": 8.418368,
    "fault_over": []
   },
   "mtq_fmr_rcs": {
@@ -330,52 +295,45 @@
    "feasible": false,
    "gaps": [
     "detumble: power_peak (power)",
-    "sun_acquisition: power_mean (power)",
-    "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 11.9 > 1.6",
-    "budget: volume_L 1.56 > 1",
-    "budget: power_peak_W 3.91 > 1.5",
-    "fault: gyro_bias_step: ape_los_p9973",
-    "fault: rcs_valve_fail: ape_los_p9973"
+    "budget: mass_kg 15.4 > 1.6",
+    "budget: volume_L 1.67 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
-     "option": "mtq",
+     "option": "rcs",
      "alg": null,
      "feasible": false,
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 27.075,
      "objective_id": "detumble_time",
      "algorithms": {
-      "allocation": "",
+      "allocation": "idmas_split",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "",
+      "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": ""
+      "thrusters": "rcs_pwm"
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
-      "propellant": 0.0
+      "detumble_time": 27.075,
+      "power_mean": 1.6110458305593687,
+      "power_peak": 4.6,
+      "propellant": 0.09654409471763886
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 2.0666666666666664
      }
     },
     "sun_acquisition": {
      "option": "fmr",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 2.2916666666666665,
+     "feasible": true,
+     "failing": {},
+     "objective": 2.275,
      "objective_id": "sun_acquisition_time",
      "algorithms": {
       "allocation": "idmas_split",
@@ -387,24 +345,20 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_acquisition_time": 2.2916666666666665,
-      "sun_angle_p95": 2.0392863460713198,
-      "power_mean": 1.7015327232734458,
-      "power_peak": 2.2868353751942454,
+      "sun_acquisition_time": 2.275,
+      "sun_angle_p95": 0.614763368434999,
+      "power_mean": 1.710190879046975,
+      "power_peak": 3.8318254201070525,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 2.4030654465468917
-     }
+     "violation": {}
     },
     "sun_referencing": {
-     "option": "fmr+rcs",
-     "alg": "pid@bw4",
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 1.7309871172164217,
+     "option": "fmr+mtq",
+     "alg": "pid",
+     "feasible": true,
+     "failing": {},
+     "objective": 0.4077863936753848,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "idmas_split",
@@ -413,31 +367,27 @@
       "mtq_pointing": "mtq_pd",
       "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": "rcs_pwm"
+      "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 1.7309871172164217,
-      "ape_3ax_p9973": 1.8224603994333668,
-      "ake_3ax_p9973": 0.9823761240976863,
-      "rate_stability_p9973": 1.7838221682204165,
+      "sun_ape_p9973": 0.4077863936753848,
+      "ape_3ax_p9973": 1.017566279864637,
+      "ake_3ax_p9973": 1.01146922150901,
+      "rate_stability_p9973": 0.16271885616821632,
       "jitter": 0.0,
-      "momentum_peak": 0.0014396370677680899,
-      "power_mean": 4.005653203115959,
-      "power_peak": 5.4973550963133295,
-      "propellant": 12.480216555296407
+      "momentum_peak": 0.0003211719224105155,
+      "power_mean": 1.9940293267475888,
+      "power_peak": 5.266193667535761,
+      "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 7.011306406231919
-     }
+     "violation": {}
     },
     "nadir_pointing": {
-     "option": "fmr+rcs",
-     "alg": "pid@bw4",
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.3747904557985121,
+     "option": "fmr+mtq",
+     "alg": "pid",
+     "feasible": true,
+     "failing": {},
+     "objective": 0.1500306570583329,
      "objective_id": "ape_los_p9973",
      "algorithms": {
       "allocation": "idmas_split",
@@ -446,43 +396,35 @@
       "mtq_pointing": "mtq_pd",
       "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": "rcs_pwm"
+      "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 0.3747904557985121,
-      "ake_los_p9973": 0.1456429327967097,
-      "rate_stability_p9973": 1.7698637457518889,
+      "ape_los_p9973": 0.1500306570583329,
+      "ake_los_p9973": 0.14787441462809084,
+      "rate_stability_p9973": 0.1662672904000676,
       "jitter": 0.0,
-      "momentum_peak": 0.003985457598095861,
-      "power_mean": 3.9652201648538603,
-      "power_peak": 5.683058703075353,
-      "propellant": 10.770704850923691
+      "momentum_peak": 0.00027544960217966105,
+      "power_mean": 1.917748807408507,
+      "power_peak": 5.259387361210331,
+      "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 6.930440329707721
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 11.851260021338007,
-    "power_W": 3.854721573346479,
-    "volume_L": 1.5557010297712468
+    "mass_kg": 15.359638972041017,
+    "power_W": 6.592158698158715,
+    "volume_L": 1.6735243506074422,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_fmr_rcs",
    "budget_over": [
-    6.407037513336254,
-    0.5557010297712468,
-    1.6086711581151278
+    8.599774357525636,
+    0.6735243506074422
    ],
-   "fault_gaps": [
-    "fault: gyro_bias_step: ape_los_p9973",
-    "fault: rcs_valve_fail: ape_los_p9973"
-   ],
-   "shortfall": 50.718306,
-   "fault_over": [
-    12.803024990905763,
-    12.808776628399972
-   ]
+   "fault_gaps": [],
+   "shortfall": 11.339965,
+   "fault_over": []
   },
   "mtq_rw": {
    "role": "benchmark",
@@ -491,10 +433,7 @@
    "feasible": false,
    "gaps": [
     "detumble: power_peak (power)",
-    "sun_acquisition: power_mean (power)",
-    "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: power_peak_W 9.95 > 1.5"
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
@@ -504,7 +443,7 @@
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 50.67333333333333,
      "objective_id": "detumble_time",
      "algorithms": {
       "allocation": "",
@@ -516,22 +455,20 @@
       "thrusters": ""
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
+      "detumble_time": 50.67333333333333,
+      "power_mean": 1.6259025440368091,
+      "power_peak": 1.7851407732996056,
       "propellant": 0.0
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 0.19009384886640368
      }
     },
     "sun_acquisition": {
      "option": "rw",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
+     "feasible": true,
+     "failing": {},
      "objective": 2.275,
      "objective_id": "sun_acquisition_time",
      "algorithms": {
@@ -545,23 +482,19 @@
      },
      "metrics": {
       "sun_acquisition_time": 2.275,
-      "sun_angle_p95": 1.7435788101611933,
-      "power_mean": 3.938738903708281,
-      "power_peak": 4.053460340379592,
+      "sun_angle_p95": 1.9922132159306036,
+      "power_mean": 1.9739770265534908,
+      "power_peak": 2.2235248217900203,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 6.877477807416562
-     }
+     "violation": {}
     },
     "sun_referencing": {
      "option": "rw+mtq",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.3700717550284989,
+     "feasible": true,
+     "failing": {},
+     "objective": 0.3656864766261953,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "rotor_pinv",
@@ -573,28 +506,24 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 0.3700717550284989,
-      "ape_3ax_p9973": 0.9785089894272649,
-      "ake_3ax_p9973": 0.9735477986698187,
-      "rate_stability_p9973": 0.014644079871860328,
-      "jitter": 0.5602112935461335,
-      "momentum_peak": 0.001895535178217572,
-      "power_mean": 3.9233235205670636,
-      "power_peak": 4.057427152573728,
+      "sun_ape_p9973": 0.3656864766261953,
+      "ape_3ax_p9973": 1.014210015257478,
+      "ake_3ax_p9973": 1.0108598013396972,
+      "rate_stability_p9973": 0.013969399308862542,
+      "jitter": 0.6069279939512002,
+      "momentum_peak": 0.00247475357388306,
+      "power_mean": 1.9426752746600962,
+      "power_peak": 2.0543474970532904,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 6.846647041134127
-     }
+     "violation": {}
     },
     "nadir_pointing": {
      "option": "rw+mtq",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.1489141232030671,
+     "feasible": true,
+     "failing": {},
+     "objective": 0.1484934473947914,
      "objective_id": "ape_los_p9973",
      "algorithms": {
       "allocation": "rotor_pinv",
@@ -606,31 +535,28 @@
       "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 0.1489141232030671,
-      "ake_los_p9973": 0.14595781227135815,
-      "rate_stability_p9973": 0.01427166186330816,
-      "jitter": 0.5602112935461335,
-      "momentum_peak": 0.002360783742187477,
-      "power_mean": 3.9530145902552345,
-      "power_peak": 4.062319919237888,
+      "ape_los_p9973": 0.1484934473947914,
+      "ake_los_p9973": 0.14757888882929024,
+      "rate_stability_p9973": 0.013933516226385029,
+      "jitter": 0.6069279939512002,
+      "momentum_peak": 0.003306582524119453,
+      "power_mean": 1.9865777164183003,
+      "power_peak": 2.0597135353580445,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 6.906029180510469
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 0.5599434256968787,
-    "power_W": 4.159434256968787,
-    "volume_L": 0.09817737027875148
+    "mass_kg": 1.01974100946251,
+    "power_W": 2.43046050419509,
+    "volume_L": 0.24501842016780356,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_rw",
-   "budget_over": [
-    5.632956171312526
-   ],
+   "budget_over": [],
    "fault_gaps": [],
-   "shortfall": 26.453392
+   "shortfall": 0.190094
   },
   "mtq_rw_rcs": {
    "role": "benchmark",
@@ -639,48 +565,44 @@
    "feasible": false,
    "gaps": [
     "detumble: power_peak (power)",
-    "sun_acquisition: power_mean (power)",
-    "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: volume_L 1.12 > 1",
-    "budget: power_peak_W 10 > 1.5"
+    "budget: mass_kg 1.61 > 1.6",
+    "budget: volume_L 1.25 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
-     "option": "mtq",
+     "option": "rcs",
      "alg": null,
      "feasible": false,
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 27.075,
      "objective_id": "detumble_time",
      "algorithms": {
-      "allocation": "",
+      "allocation": "idmas_split",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "",
+      "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": ""
+      "thrusters": "rcs_pwm"
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
-      "propellant": 0.0
+      "detumble_time": 27.075,
+      "power_mean": 1.6110458305593687,
+      "power_peak": 4.6,
+      "propellant": 0.09654409471763886
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 2.0666666666666664
      }
     },
     "sun_acquisition": {
      "option": "rw",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
+     "feasible": true,
+     "failing": {},
      "objective": 2.275,
      "objective_id": "sun_acquisition_time",
      "algorithms": {
@@ -694,23 +616,19 @@
      },
      "metrics": {
       "sun_acquisition_time": 2.275,
-      "sun_angle_p95": 1.7435788101611933,
-      "power_mean": 3.938738903708281,
-      "power_peak": 4.053460340379592,
+      "sun_angle_p95": 1.9922132159306036,
+      "power_mean": 1.9739770265534908,
+      "power_peak": 2.2235248217900203,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 6.877477807416562
-     }
+     "violation": {}
     },
     "sun_referencing": {
-     "option": "rw+rcs",
+     "option": "rw+mtq",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.3700593113229526,
+     "feasible": true,
+     "failing": {},
+     "objective": 0.3656864766261953,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "rotor_pinv",
@@ -719,31 +637,27 @@
       "mtq_pointing": "mtq_pd",
       "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": "rcs_pwm"
+      "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 0.3700593113229526,
-      "ape_3ax_p9973": 0.9784652171403388,
-      "ake_3ax_p9973": 0.9735085956755015,
-      "rate_stability_p9973": 0.014617055308081701,
-      "jitter": 0.5602112935461335,
-      "momentum_peak": 0.001898412069927329,
-      "power_mean": 3.9227483348363426,
-      "power_peak": 4.048325311595445,
+      "sun_ape_p9973": 0.3656864766261953,
+      "ape_3ax_p9973": 1.014210015257478,
+      "ake_3ax_p9973": 1.0108598013396972,
+      "rate_stability_p9973": 0.013969399308862542,
+      "jitter": 0.6069279939512002,
+      "momentum_peak": 0.00247475357388306,
+      "power_mean": 1.9426752746600962,
+      "power_peak": 2.0543474970532904,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 6.845496669672685
-     }
+     "violation": {}
     },
     "nadir_pointing": {
-     "option": "rw+rcs",
+     "option": "rw+mtq",
      "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.14888704191725113,
+     "feasible": true,
+     "failing": {},
+     "objective": 0.1484934473947914,
      "objective_id": "ape_los_p9973",
      "algorithms": {
       "allocation": "rotor_pinv",
@@ -752,35 +666,34 @@
       "mtq_pointing": "mtq_pd",
       "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": "rcs_pwm"
+      "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 0.14888704191725113,
-      "ake_los_p9973": 0.14593410904433182,
-      "rate_stability_p9973": 0.014284928211571495,
-      "jitter": 0.5602112935461335,
-      "momentum_peak": 0.0020381825079736557,
-      "power_mean": 3.936787095839225,
-      "power_peak": 4.948516638889927,
-      "propellant": 0.07362106541012181
+      "ape_los_p9973": 0.1484934473947914,
+      "ake_los_p9973": 0.14757888882929024,
+      "rate_stability_p9973": 0.013933516226385029,
+      "jitter": 0.6069279939512002,
+      "momentum_peak": 0.003306582524119453,
+      "power_mean": 1.9865777164183003,
+      "power_peak": 2.0597135353580445,
+      "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 6.87357419167845
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 1.0917365908599752,
-    "power_W": 4.209434256968787,
-    "volume_L": 1.1159010297712468
+    "mass_kg": 1.6141407392377398,
+    "power_W": 2.48046050419509,
+    "volume_L": 1.2466013021533098,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_rw_rcs",
    "budget_over": [
-    0.11590102977124683,
-    5.66628950464586
+    0.00883796202358722,
+    0.24660130215330978
    ],
    "fault_gaps": [],
-   "shortfall": 26.569021
+   "shortfall": 2.322106
   },
   "mtq_cmg": {
    "role": "benchmark",
@@ -791,8 +704,8 @@
     "detumble: power_peak (power)",
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: power_peak_W 5.85 > 1.5"
+    "budget: mass_kg 1.9 > 1.6",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
@@ -802,7 +715,7 @@
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 50.67333333333333,
      "objective_id": "detumble_time",
      "algorithms": {
       "allocation": "",
@@ -814,13 +727,13 @@
       "thrusters": ""
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
+      "detumble_time": 50.67333333333333,
+      "power_mean": 1.6259025440368091,
+      "power_peak": 1.7851407732996056,
       "propellant": 0.0
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 0.19009384886640368
      }
     },
     "sun_acquisition": {
@@ -843,13 +756,13 @@
      },
      "metrics": {
       "sun_acquisition_time": 2.275,
-      "sun_angle_p95": 0.20930578141939662,
-      "power_mean": 5.610112700118773,
-      "power_peak": 5.6531883326782015,
+      "sun_angle_p95": 0.21217939701000532,
+      "power_mean": 5.6101371655318815,
+      "power_peak": 5.654026020095856,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.220225400237545
+      "power_mean": 1.8050685827659407
      }
     },
     "sun_referencing": {
@@ -859,7 +772,7 @@
      "failing": {
       "power_mean": "power"
      },
-     "objective": 0.36767835831289997,
+     "objective": 0.36633460583247585,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "cmg_sr",
@@ -871,64 +784,61 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 0.36767835831289997,
-      "ape_3ax_p9973": 0.9783312711355051,
-      "ake_3ax_p9973": 0.9735867538095826,
-      "rate_stability_p9973": 0.013497157859329334,
+      "sun_ape_p9973": 0.36633460583247585,
+      "ape_3ax_p9973": 1.0141521286373387,
+      "ake_3ax_p9973": 1.0108258368741512,
+      "rate_stability_p9973": 0.013414712245366087,
       "jitter": 1.6483523420770514,
       "momentum_peak": 0.01,
-      "power_mean": 5.609571362675385,
-      "power_peak": 5.64199209641299,
+      "power_mean": 5.609582076504721,
+      "power_peak": 5.642068699494967,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.21914272535077
+      "power_mean": 1.8047910382523606
      }
     },
     "nadir_pointing": {
-     "option": "cmg+mtq",
-     "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.14825836155749542,
+     "option": "mtq",
+     "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
+     "feasible": true,
+     "failing": {},
+     "objective": 9.79740204317277,
      "objective_id": "ape_los_p9973",
      "algorithms": {
-      "allocation": "cmg_sr",
+      "allocation": "",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "pid",
+      "pointing": "",
       "sun_acquisition": "sunspin_l1l2",
       "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 0.14825836155749542,
-      "ake_los_p9973": 0.1459778905248036,
-      "rate_stability_p9973": 0.013276477592348145,
-      "jitter": 1.6483523420770514,
-      "momentum_peak": 0.01,
-      "power_mean": 5.6091587742188045,
-      "power_peak": 5.628604781382341,
+      "ape_los_p9973": 9.79740204317277,
+      "ake_los_p9973": 0.32764906908638003,
+      "rate_stability_p9973": 0.18977448162801883,
+      "jitter": 0.0,
+      "momentum_peak": null,
+      "power_mean": 1.61880326053655,
+      "power_peak": 1.7910331911227302,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 10.218317548437609
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 1.414943425696879,
-    "power_W": 5.849434256968785,
-    "volume_L": 0.8099773702787515
+    "mass_kg": 1.90174100946251,
+    "power_W": 6.100460504195088,
+    "volume_L": 0.8200184201678037,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_cmg",
    "budget_over": [
-    2.8996228379791904
+    0.18858813091406867
    ],
    "fault_gaps": [],
-   "shortfall": 33.747591
+   "shortfall": 3.988542
   },
   "mtq_cmg_rcs": {
    "role": "benchmark",
@@ -939,38 +849,37 @@
     "detumble: power_peak (power)",
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 1.95 > 1.6",
-    "budget: volume_L 1.83 > 1",
-    "budget: power_peak_W 5.9 > 1.5"
+    "budget: mass_kg 2.5 > 1.6",
+    "budget: volume_L 1.82 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
-     "option": "mtq",
+     "option": "rcs",
      "alg": null,
      "feasible": false,
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 27.075,
      "objective_id": "detumble_time",
      "algorithms": {
-      "allocation": "",
+      "allocation": "idmas_split",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "",
+      "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": ""
+      "thrusters": "rcs_pwm"
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
-      "propellant": 0.0
+      "detumble_time": 27.075,
+      "power_mean": 1.6110458305593687,
+      "power_peak": 4.6,
+      "propellant": 0.09654409471763886
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 2.0666666666666664
      }
     },
     "sun_acquisition": {
@@ -993,13 +902,13 @@
      },
      "metrics": {
       "sun_acquisition_time": 2.275,
-      "sun_angle_p95": 0.20930578141939662,
-      "power_mean": 5.610112700118773,
-      "power_peak": 5.6531883326782015,
+      "sun_angle_p95": 0.21217939701000532,
+      "power_mean": 5.6101371655318815,
+      "power_peak": 5.654026020095856,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.220225400237545
+      "power_mean": 1.8050685827659407
      }
     },
     "sun_referencing": {
@@ -1009,7 +918,7 @@
      "failing": {
       "power_mean": "power"
      },
-     "objective": 0.3676696633511188,
+     "objective": 0.3663175441592054,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "cmg_sr",
@@ -1021,66 +930,62 @@
       "thrusters": "rcs_pwm"
      },
      "metrics": {
-      "sun_ape_p9973": 0.3676696633511188,
-      "ape_3ax_p9973": 0.9784063144007554,
-      "ake_3ax_p9973": 0.9736748826487951,
-      "rate_stability_p9973": 0.013525430349399268,
+      "sun_ape_p9973": 0.3663175441592054,
+      "ape_3ax_p9973": 1.0141977107486497,
+      "ake_3ax_p9973": 1.0108990334119654,
+      "rate_stability_p9973": 0.013373143368174172,
       "jitter": 1.6483523420770514,
       "momentum_peak": 0.01,
-      "power_mean": 5.608887505880616,
-      "power_peak": 5.609238362201523,
+      "power_mean": 5.608886441024502,
+      "power_peak": 5.609237297065254,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.217775011761232
+      "power_mean": 1.8044432205122511
      }
     },
     "nadir_pointing": {
-     "option": "cmg+rcs",
-     "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.14824759567064955,
+     "option": "mtq",
+     "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
+     "feasible": true,
+     "failing": {},
+     "objective": 9.79740204317277,
      "objective_id": "ape_los_p9973",
      "algorithms": {
-      "allocation": "cmg_sr",
+      "allocation": "",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "pid",
+      "pointing": "",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": "rcs_pwm"
+      "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 0.14824759567064955,
-      "ake_los_p9973": 0.14596987569149122,
-      "rate_stability_p9973": 0.013270668203967781,
-      "jitter": 1.6483523420770514,
-      "momentum_peak": 0.01,
-      "power_mean": 5.608887505880616,
-      "power_peak": 5.609238362201523,
+      "ape_los_p9973": 9.79740204317277,
+      "ake_los_p9973": 0.32764906908638003,
+      "rate_stability_p9973": 0.18977448162801883,
+      "jitter": 0.0,
+      "momentum_peak": null,
+      "power_mean": 1.61880326053655,
+      "power_peak": 1.7910331911227302,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 10.217775011761232
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 1.9467365908599752,
-    "power_W": 5.899434256968785,
-    "volume_L": 1.827701029771247
+    "mass_kg": 2.496140739237739,
+    "power_W": 6.150460504195088,
+    "volume_L": 1.8216013021533097,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_cmg_rcs",
    "budget_over": [
-    0.21671036928748433,
-    0.827701029771247,
-    2.9329561713125236
+    0.5600879620235868,
+    0.8216013021533097
    ],
    "fault_gaps": [],
-   "shortfall": 34.823425
+   "shortfall": 7.057868
   },
   "mtq_vscmg": {
    "role": "benchmark",
@@ -1091,8 +996,8 @@
     "detumble: power_peak (power)",
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: power_peak_W 5.85 > 1.5"
+    "budget: mass_kg 1.9 > 1.6",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
@@ -1102,7 +1007,7 @@
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 50.67333333333333,
      "objective_id": "detumble_time",
      "algorithms": {
       "allocation": "",
@@ -1114,13 +1019,13 @@
       "thrusters": ""
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
+      "detumble_time": 50.67333333333333,
+      "power_mean": 1.6259025440368091,
+      "power_peak": 1.7851407732996056,
       "propellant": 0.0
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 0.19009384886640368
      }
     },
     "sun_acquisition": {
@@ -1143,13 +1048,13 @@
      },
      "metrics": {
       "sun_acquisition_time": 2.3916666666666666,
-      "sun_angle_p95": 1.4299189361814189,
-      "power_mean": 5.611486487485878,
-      "power_peak": 5.652920354776006,
+      "sun_angle_p95": 1.4304444403365586,
+      "power_mean": 5.611511523463369,
+      "power_peak": 5.653803051212941,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.222972974971755
+      "power_mean": 1.8057557617316844
      }
     },
     "sun_referencing": {
@@ -1159,7 +1064,7 @@
      "failing": {
       "power_mean": "power"
      },
-     "objective": 0.3674721621201874,
+     "objective": 0.3663172139196293,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "vscmg_sr",
@@ -1171,64 +1076,61 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 0.3674721621201874,
-      "ape_3ax_p9973": 0.97829659245149,
-      "ake_3ax_p9973": 0.9736358388010405,
-      "rate_stability_p9973": 0.013519580522493002,
-      "jitter": 1.6483523420770518,
-      "momentum_peak": 0.005650338703090478,
-      "power_mean": 5.616331694247046,
-      "power_peak": 5.869798089206212,
+      "sun_ape_p9973": 0.3663172139196293,
+      "ape_3ax_p9973": 1.0141291526230867,
+      "ake_3ax_p9973": 1.0107930979072766,
+      "rate_stability_p9973": 0.013480491972021466,
+      "jitter": 1.6483523420770514,
+      "momentum_peak": 0.005647194735601443,
+      "power_mean": 5.616346975388271,
+      "power_peak": 5.8681380507700585,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.232663388494093
+      "power_mean": 1.8081734876941353
      }
     },
     "nadir_pointing": {
-     "option": "vscmg+mtq",
-     "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.14830053128373388,
+     "option": "mtq",
+     "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
+     "feasible": true,
+     "failing": {},
+     "objective": 9.79740204317277,
      "objective_id": "ape_los_p9973",
      "algorithms": {
-      "allocation": "vscmg_sr",
+      "allocation": "",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "pid",
+      "pointing": "",
       "sun_acquisition": "sunspin_l1l2",
       "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 0.14830053128373388,
-      "ake_los_p9973": 0.14604505746732208,
-      "rate_stability_p9973": 0.013615842307514555,
-      "jitter": 1.6483523420770518,
-      "momentum_peak": 0.00570301579718249,
-      "power_mean": 5.61419444113539,
-      "power_peak": 5.881155930543871,
+      "ape_los_p9973": 9.79740204317277,
+      "ake_los_p9973": 0.32764906908638003,
+      "rate_stability_p9973": 0.18977448162801883,
+      "jitter": 0.0,
+      "momentum_peak": null,
+      "power_mean": 1.61880326053655,
+      "power_peak": 1.7910331911227302,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 10.22838888227078
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 1.414943425696879,
-    "power_W": 5.849434256968785,
-    "volume_L": 0.8099773702787515
+    "mass_kg": 1.90174100946251,
+    "power_W": 6.100460504195088,
+    "volume_L": 0.8200184201678037,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_vscmg",
    "budget_over": [
-    2.8996228379791904
+    0.18858813091406867
    ],
    "fault_gaps": [],
-   "shortfall": 33.77393
+   "shortfall": 3.992611
   },
   "mtq_vscmg_rcs": {
    "role": "benchmark",
@@ -1239,38 +1141,37 @@
     "detumble: power_peak (power)",
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 1.95 > 1.6",
-    "budget: volume_L 1.83 > 1",
-    "budget: power_peak_W 5.9 > 1.5"
+    "budget: mass_kg 2.5 > 1.6",
+    "budget: volume_L 1.82 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "modes": {
     "detumble": {
-     "option": "mtq",
+     "option": "rcs",
      "alg": null,
      "feasible": false,
      "failing": {
       "power_peak": "power"
      },
-     "objective": 50.74,
+     "objective": 27.075,
      "objective_id": "detumble_time",
      "algorithms": {
-      "allocation": "",
+      "allocation": "idmas_split",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "",
+      "pointing": "pid",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": ""
+      "thrusters": "rcs_pwm"
      },
      "metrics": {
-      "detumble_time": 50.74,
-      "power_mean": 1.6258202052774469,
-      "power_peak": 1.7854230870557435,
-      "propellant": 0.0
+      "detumble_time": 27.075,
+      "power_mean": 1.6110458305593687,
+      "power_peak": 4.6,
+      "propellant": 0.09654409471763886
      },
      "violation": {
-      "power_peak": 0.19028205803716225
+      "power_peak": 2.0666666666666664
      }
     },
     "sun_acquisition": {
@@ -1293,13 +1194,13 @@
      },
      "metrics": {
       "sun_acquisition_time": 2.3916666666666666,
-      "sun_angle_p95": 1.4299189361814189,
-      "power_mean": 5.611486487485878,
-      "power_peak": 5.652920354776006,
+      "sun_angle_p95": 1.4304444403365586,
+      "power_mean": 5.611511523463369,
+      "power_peak": 5.653803051212941,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.222972974971755
+      "power_mean": 1.8057557617316844
      }
     },
     "sun_referencing": {
@@ -1309,7 +1210,7 @@
      "failing": {
       "power_mean": "power"
      },
-     "objective": 0.3674721621201874,
+     "objective": 0.3663172139196293,
      "objective_id": "sun_ape_p9973",
      "algorithms": {
       "allocation": "vscmg_sr",
@@ -1321,76 +1222,73 @@
       "thrusters": ""
      },
      "metrics": {
-      "sun_ape_p9973": 0.3674721621201874,
-      "ape_3ax_p9973": 0.97829659245149,
-      "ake_3ax_p9973": 0.9736358388010405,
-      "rate_stability_p9973": 0.013519580522493002,
-      "jitter": 1.6483523420770518,
-      "momentum_peak": 0.005650338703090478,
-      "power_mean": 5.616331694247046,
-      "power_peak": 5.869798089206212,
+      "sun_ape_p9973": 0.3663172139196293,
+      "ape_3ax_p9973": 1.0141291526230867,
+      "ake_3ax_p9973": 1.0107930979072766,
+      "rate_stability_p9973": 0.013480491972021466,
+      "jitter": 1.6483523420770514,
+      "momentum_peak": 0.005647194735601443,
+      "power_mean": 5.616346975388271,
+      "power_peak": 5.8681380507700585,
       "propellant": 0.0
      },
      "violation": {
-      "power_mean": 10.232663388494093
+      "power_mean": 1.8081734876941353
      }
     },
     "nadir_pointing": {
-     "option": "vscmg+rcs",
-     "alg": null,
-     "feasible": false,
-     "failing": {
-      "power_mean": "power"
-     },
-     "objective": 0.14824789066940286,
+     "option": "mtq",
+     "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
+     "feasible": true,
+     "failing": {},
+     "objective": 9.79740204317277,
      "objective_id": "ape_los_p9973",
      "algorithms": {
-      "allocation": "vscmg_sr",
+      "allocation": "",
       "attitude": "mekf",
       "detumble": "bdot_gyro",
       "mtq_pointing": "mtq_pd",
-      "pointing": "pid",
+      "pointing": "",
       "sun_acquisition": "sunspin_l1l2",
-      "thrusters": "rcs_pwm"
+      "thrusters": ""
      },
      "metrics": {
-      "ape_los_p9973": 0.14824789066940286,
-      "ake_los_p9973": 0.14597130372630424,
-      "rate_stability_p9973": 0.013601807413370593,
-      "jitter": 1.6483523420770518,
-      "momentum_peak": 0.005710156376497683,
-      "power_mean": 5.616552111975147,
-      "power_peak": 5.8797421263219185,
+      "ape_los_p9973": 9.79740204317277,
+      "ake_los_p9973": 0.32764906908638003,
+      "rate_stability_p9973": 0.18977448162801883,
+      "jitter": 0.0,
+      "momentum_peak": null,
+      "power_mean": 1.61880326053655,
+      "power_peak": 1.7910331911227302,
       "propellant": 0.0
      },
-     "violation": {
-      "power_mean": 10.233104223950294
-     }
+     "violation": {}
     }
    },
    "budget": {
-    "mass_kg": 1.9467365908599752,
-    "power_W": 5.899434256968785,
-    "volume_L": 1.827701029771247
+    "mass_kg": 2.496140739237739,
+    "power_W": 6.150460504195088,
+    "volume_L": 1.8216013021533097,
+    "electronics_harness_kg": null
    },
    "product": "SZ-ais_3u-mtq_vscmg_rcs",
    "budget_over": [
-    0.21671036928748433,
-    0.827701029771247,
-    2.9329561713125236
+    0.5600879620235868,
+    0.8216013021533097
    ],
    "fault_gaps": [],
-   "shortfall": 34.85639
+   "shortfall": 7.062285
   }
  },
  "converged": true,
- "iterations": 8,
+ "iterations": 5,
  "knobs": {
   "scale": {
-   "mtqp": 0.5,
-   "fmr": 3.375
+   "mtqp": 0.5
   },
-  "fmr_lambda": 3.0
+  "fmr_lambda": 0.9000000000000001,
+  "fmr_flow_sigma": 0.0005,
+  "fmr_spare": true
  },
  "class": "coarse",
  "sensors": [
@@ -1410,57 +1308,57 @@
    "sun"
   ],
   "tau_peak": [
-   4.533762642792044e-07,
-   4.299552723043574e-07,
-   4.5836716279710874e-07,
-   5.658232382243399e-07
+   4.5160222882282303e-07,
+   4.280634824582423e-07,
+   4.5418327559235976e-07,
+   5.625208428381983e-07
   ],
   "h_cyclic": [
-   0.0005391700986261253,
-   0.0005408424707892868,
-   0.0005462141710903061,
-   0.00037752728435431067
+   0.0005363418359256889,
+   0.0005404392211002992,
+   0.00054546231046465,
+   0.0003734571270503997
   ],
   "h_secular_orbit": [
-   0.0004800201782261767,
-   0.00046200512460966474,
-   0.0004952922143741432,
-   0.0007620968131809491
+   0.00048021354597959937,
+   0.00046695379121128734,
+   0.0004887241270755715,
+   0.0007475934382158667
   ],
   "tau_axis_peak": [
    [
-    2.5825427658482503e-07,
-    3.0879628996624664e-07,
-    3.1611512989121235e-07,
-    3.0566368642923413e-07
+    2.495241076568097e-07,
+    3.060489293431381e-07,
+    3.1419729659411466e-07,
+    3.0990434921746585e-07
    ],
    [
-    3.064371955986349e-07,
-    1.9571790334493122e-07,
-    3.533899115458353e-07,
-    4.30248193476209e-07
+    3.0384230700024575e-07,
+    1.9517152117951027e-07,
+    3.4951297821701393e-07,
+    4.3006482371072004e-07
    ],
    [
-    3.466534531469247e-07,
-    3.363000512010567e-07,
-    1.9591333724110927e-07,
-    4.3550249942181496e-07
+    3.465914061788699e-07,
+    3.346583331520507e-07,
+    1.93713046098216e-07,
+    4.507337355898362e-07
    ]
   ],
-  "tau_dist": 5.658232382243399e-07,
+  "tau_dist": 5.625208428381983e-07,
   "worst_attitude": "sun",
-  "h_dist": 0.0006700372246838419,
-  "h_secular": 0.0007620968131809491,
-  "B_min": 1.814741070774876e-05,
-  "B_mean": 3.453387321771033e-05,
+  "h_dist": 0.0031871944475110603,
+  "h_secular": 0.0007475934382158667,
+  "B_min": 1.7983052158288773e-05,
+  "B_mean": 3.4383275711658995e-05,
   "eclipse_frac": 0.2229965156794425,
-  "w0_deg_s": 10.0,
+  "w0_deg_s": 30.0,
   "J": [
    0.0067,
    0.042,
    0.042
   ],
-  "h_detumble": 0.007330382858376184,
+  "h_detumble": 0.02199114857512855,
   "slew_deg": 30.0,
   "slew_s": 60.0,
   "w_slew": 0.017453292519943295,
@@ -1471,7 +1369,7 @@
   "slews_per_day": 10.0,
   "k_h": 2.0,
   "k_tau": 1.5,
-  "h_req": 0.0028061510210429207,
+  "h_req": 0.007840465466697357,
   "tau_req": 5.7572692339687917e-05,
   "req": {
    "ake": 5.0,
@@ -1480,18 +1378,14 @@
    "malloc": null,
    "mass": 1.6,
    "palloc": null,
-   "pavg": 0.5,
-   "ppk": 1.5,
+   "pavg": 2.0,
+   "ppk": null,
    "rks": null,
-   "sunacq": 95.0,
+   "sunacq": null,
    "valloc": null,
    "vol": 1.0
   },
-  "notes": [
-   "req.dump blank: a quarter orbit of secular momentum held between dumps taken",
-   "req.slew blank: 60 s taken for the reference slew",
-   "mission.life blank: 3 years taken"
-  ],
+  "notes": [],
   "class": "coarse",
   "body_class": "cubesat_3u",
   "box_m": [
@@ -1502,137 +1396,161 @@
   "survey_sweep": [
    {
     "epoch_days": 0.0,
-    "f107": 65.0,
+    "f107": 70.0,
+    "f107a": 70.0,
+    "kp": 0.0,
+    "ap": 0.0,
     "tau_peak": [
-     4.105481351183431e-07,
-     4.299552723043574e-07,
-     4.4758125021202354e-07,
-     5.658232382243399e-07
+     4.0854120892789163e-07,
+     4.280634824582423e-07,
+     4.447268576905245e-07,
+     5.625208428381983e-07
     ],
     "h_secular_orbit": [
-     0.0003131208670194266,
-     0.00030688609659992985,
-     0.00040053361639762127,
-     0.0007370915783627773
+     0.0003125675954057349,
+     0.0003107754564749146,
+     0.0003970912421836753,
+     0.0007370894916043729
     ],
     "eclipse_frac": 0.2229965156794425
    },
    {
     "epoch_days": 0.0,
     "f107": 250.0,
+    "f107a": 250.0,
+    "kp": 5.0,
+    "ap": 45.0,
     "tau_peak": [
-     4.272898932548849e-07,
-     4.207429810103849e-07,
-     4.5836716279710874e-07,
-     5.568662196466963e-07
+     4.2425913651882335e-07,
+     4.2001446888695543e-07,
+     4.5418327559235976e-07,
+     5.538585633422642e-07
     ],
     "h_secular_orbit": [
-     0.00029675155177660004,
-     0.00029746420788374196,
-     0.00042041835163329316,
-     0.0007228229557097686
+     0.00030699430264107794,
+     0.00030518739219717464,
+     0.00041273631587450285,
+     0.0007252394032073443
     ],
     "eclipse_frac": 0.2229965156794425
    },
    {
     "epoch_days": 91.3,
-    "f107": 65.0,
+    "f107": 70.0,
+    "f107a": 70.0,
+    "kp": 0.0,
+    "ap": 0.0,
     "tau_peak": [
-     4.1456901169144697e-07,
-     3.716771524863581e-07,
-     4.017159379465286e-07,
-     4.841277873722859e-07
+     4.1190208595314836e-07,
+     3.702002802681749e-07,
+     4.002243500139856e-07,
+     4.5428729363912156e-07
     ],
     "h_secular_orbit": [
-     0.0004800201782261767,
-     0.0004523379728083866,
-     0.0003262621226044113,
-     0.0007620968131809491
+     0.00048021354597959937,
+     0.00045005491510138825,
+     0.0003260501792223881,
+     0.0007475934382158667
     ],
     "eclipse_frac": 0.0
    },
    {
     "epoch_days": 91.3,
     "f107": 250.0,
+    "f107a": 250.0,
+    "kp": 5.0,
+    "ap": 45.0,
     "tau_peak": [
-     4.1093839807054166e-07,
-     3.773008557445089e-07,
-     3.962867434180895e-07,
-     4.853820254296077e-07
+     4.081193214049613e-07,
+     3.776422434853128e-07,
+     3.932446339821237e-07,
+     4.6002671837101915e-07
     ],
     "h_secular_orbit": [
-     0.00040055098300791504,
-     0.00046200512460966474,
-     0.0003263992201548365,
-     0.0007517385837888589
+     0.00041888632354616923,
+     0.00046695379121128734,
+     0.0003202009221198894,
+     0.0007297877760179544
     ],
     "eclipse_frac": 0.0
    },
    {
     "epoch_days": 182.6,
-    "f107": 65.0,
+    "f107": 70.0,
+    "f107a": 70.0,
+    "kp": 0.0,
+    "ap": 0.0,
     "tau_peak": [
-     4.5129996868124024e-07,
-     4.2412156036396763e-07,
-     4.175065711453809e-07,
-     4.187570380990498e-07
+     4.4864707876028245e-07,
+     4.2105791902952027e-07,
+     4.1653699195139147e-07,
+     4.195478837117842e-07
     ],
     "h_secular_orbit": [
-     0.0003247375653277358,
-     0.0003926103310149859,
-     0.0003648730466460958,
-     0.0004262406099522269
+     0.0003244377842056693,
+     0.00039192523902838573,
+     0.00036903385424206316,
+     0.00045046848056955934
     ],
     "eclipse_frac": 0.0
    },
    {
     "epoch_days": 182.6,
     "f107": 250.0,
+    "f107a": 250.0,
+    "kp": 5.0,
+    "ap": 45.0,
     "tau_peak": [
-     4.533762642792044e-07,
-     4.22053831380481e-07,
-     4.191386931255307e-07,
-     4.2190185405647925e-07
+     4.5160222882282303e-07,
+     4.1853318630094783e-07,
+     4.183767216073812e-07,
+     4.194737901553933e-07
     ],
     "h_secular_orbit": [
-     0.0002993899532894075,
-     0.0003841318403435511,
-     0.0003755421509709108,
-     0.0004381891704715974
+     0.0003052418810029348,
+     0.00038637617792544756,
+     0.0003775442775020359,
+     0.00045926656706287496
     ],
     "eclipse_frac": 0.0
    },
    {
     "epoch_days": 273.9,
-    "f107": 65.0,
+    "f107": 70.0,
+    "f107a": 70.0,
+    "kp": 0.0,
+    "ap": 0.0,
     "tau_peak": [
-     3.92361539629361e-07,
-     3.984342391931147e-07,
-     4.3431605504058524e-07,
-     5.178365178401469e-07
+     3.909052670037864e-07,
+     3.935290878807026e-07,
+     4.3029683678870387e-07,
+     5.274426742635322e-07
     ],
     "h_secular_orbit": [
-     0.0003273667605419118,
-     0.00024852736459931717,
-     0.00047117803613369743,
-     0.0006007419019511995
+     0.00032544291136125134,
+     0.0002509888643315591,
+     0.000473330652333807,
+     0.0006379748197365161
     ],
     "eclipse_frac": 0.0
    },
    {
     "epoch_days": 273.9,
     "f107": 250.0,
+    "f107a": 250.0,
+    "kp": 5.0,
+    "ap": 45.0,
     "tau_peak": [
-     3.8659160967127545e-07,
-     3.876648918855201e-07,
-     4.479086506731801e-07,
-     5.243574945893844e-07
+     3.851932872852768e-07,
+     3.8317597955231667e-07,
+     4.4384720883442754e-07,
+     5.377891502432732e-07
     ],
     "h_secular_orbit": [
-     0.00027622494455750783,
-     0.0002471587907245344,
-     0.0004952922143741432,
-     0.0005978227294773872
+     0.00029321527928476674,
+     0.0002590950538235297,
+     0.0004887241270755715,
+     0.0006400965282139007
     ],
     "eclipse_frac": 0.0
    }
@@ -1640,62 +1558,15 @@
  },
  "robustness": [
   {
-   "after_iteration": 5,
+   "after_iteration": 4,
    "family": "mtq_fmr",
-   "mc_failing": {
-    "ape_los_p9973": 0.0,
-    "power_mean": 0.0
-   },
-   "changes": [
-    "robustness (mtq_fmr): performance fails in dispersed runs -> fmr authority x1 -> x1.5"
+   "fault_gaps": [
+    "fault: rotor_fail: power_mean"
    ],
-   "blocked": [
-    "robustness (mtq_fmr): power fails in dispersed runs and no power lever is left"
-   ]
-  },
-  {
-   "after_iteration": 6,
-   "family": "mtq_fmr_rcs",
-   "mc_failing": {
-    "ape_los_p9973": 0.8333333333333334,
-    "power_mean": 0.0
-   },
    "changes": [
-    "robustness (mtq_fmr_rcs): performance fails in dispersed runs -> fmr authority x1.5 -> x2.25"
+    "redundancy (mtq_fmr): fault: rotor_fail: power_mean -> a spare fluid ring, skewed, that stands in for any one ring"
    ],
-   "blocked": [
-    "robustness (mtq_fmr_rcs): power fails in dispersed runs and no power lever is left"
-   ]
-  },
-  {
-   "after_iteration": 7,
-   "family": "mtq_fmr",
-   "mc_failing": {
-    "detumble_time": 0.9166666666666666,
-    "ape_los_p9973": 0.08333333333333333,
-    "power_mean": 0.0
-   },
-   "changes": [
-    "robustness (mtq_fmr): performance fails in dispersed runs -> fmr authority x2.25 -> x3.375"
-   ],
-   "blocked": [
-    "robustness (mtq_fmr): power fails in dispersed runs and no power lever is left"
-   ]
-  },
-  {
-   "after_iteration": 8,
-   "family": "mtq_fmr",
-   "mc_failing": {
-    "detumble_time": 0.8333333333333334,
-    "ape_los_p9973": 0.0,
-    "power_mean": 0.0
-   },
-   "changes": [
-    "robustness (mtq_fmr): performance fails in dispersed runs -> fmr authority x3.375 -> x4"
-   ],
-   "blocked": [
-    "robustness (mtq_fmr): power fails in dispersed runs and no power lever is left"
-   ]
+   "blocked": []
   }
  ]
 }

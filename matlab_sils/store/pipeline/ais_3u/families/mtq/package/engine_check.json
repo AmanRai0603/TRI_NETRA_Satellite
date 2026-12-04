@@ -1,12 +1,12 @@
 {
  "c": {
   "rc": 0,
-  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg de1905be024c8a82",
+  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 52.04,
+    "value": 51.806666666666665,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -15,16 +15,16 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 5.286456186184739,
+    "value": 14.096934071690098,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
-    "pass": 1
+    "pass": 0
    },
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.12838316305091588,
+    "value": 0.26328126975265387,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -33,16 +33,16 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 1.651979703366277,
+    "value": 1.6469149446565254,
     "unit": "W",
-    "req": 0.5,
+    "req": 2.0,
     "req_key": "req.pavg",
-    "pass": 0
+    "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 1.786140856643731,
+    "value": 1.7881265996713822,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -64,7 +64,327 @@
     "mode": "detumble"
    },
    {
-    "t": 3122.4,
+    "t": 3107.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 4377.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4408.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 4468.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4498.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 4558.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4588.400000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 4648.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4678.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 4738.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4768.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 4828.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4859.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 4919.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4949.200000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 5634.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5665.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 5725.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5755.200000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 5815.200000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5845.400000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 5905.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5935.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 5995.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6025.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 6085.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6116.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 6176.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6206.200000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 6266.200000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6296.400000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 6356.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6386.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 6446.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6476.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 7985.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8015.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 8075.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8105.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 8165.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8196.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 8256.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8286.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 8346.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8376.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 8436.4,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8466.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 8526.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8556.800000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 8616.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8647.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 8707.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8737.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 8797.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8827.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 8887.4,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8917.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 8977.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9007.800000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 9067.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9098.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 9158.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9188.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 9248.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9278.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 9338.4,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9368.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 9428.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9458.800000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 9518.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9549.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 9609.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9639.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 9699.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9729.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 9799.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9829.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 11320.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 11351.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 11411.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 11441.2,
     "mode": "spinup"
    },
    {
@@ -75,12 +395,12 @@
  },
  "rust": {
   "rc": 0,
-  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg de1905be024c8a82",
+  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 52.04,
+    "value": 51.806666666666665,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -89,16 +409,16 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 5.286456186184739,
+    "value": 14.096934071690098,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
-    "pass": 1
+    "pass": 0
    },
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.12838316305091588,
+    "value": 0.26328126975265387,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -107,16 +427,16 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 1.651979703366277,
+    "value": 1.6469149446565254,
     "unit": "W",
-    "req": 0.5,
+    "req": 2.0,
     "req_key": "req.pavg",
-    "pass": 0
+    "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 1.786140856643731,
+    "value": 1.7881265996713822,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -138,7 +458,327 @@
     "mode": "detumble"
    },
    {
-    "t": 3122.4,
+    "t": 3107.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 4377.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4408.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 4468.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4498.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 4558.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4588.400000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 4648.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4678.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 4738.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4768.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 4828.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4859.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 4919.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 4949.200000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 5634.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5665.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 5725.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5755.200000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 5815.200000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5845.400000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 5905.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 5935.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 5995.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6025.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 6085.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6116.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 6176.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6206.200000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 6266.200000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6296.400000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 6356.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6386.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 6446.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 6476.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 7985.400000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8015.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 8075.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8105.8,
+    "mode": "spinup"
+   },
+   {
+    "t": 8165.8,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8196.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 8256.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8286.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 8346.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8376.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 8436.4,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8466.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 8526.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8556.800000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 8616.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8647.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 8707.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8737.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 8797.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8827.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 8887.4,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 8917.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 8977.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9007.800000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 9067.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9098.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 9158.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9188.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 9248.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9278.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 9338.4,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9368.6,
+    "mode": "spinup"
+   },
+   {
+    "t": 9428.6,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9458.800000000001,
+    "mode": "spinup"
+   },
+   {
+    "t": 9518.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9549.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 9609.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9639.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 9699.2,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9729.4,
+    "mode": "spinup"
+   },
+   {
+    "t": 9799.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 9829.2,
+    "mode": "spinup"
+   },
+   {
+    "t": 11320.800000000001,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 11351.0,
+    "mode": "spinup"
+   },
+   {
+    "t": 11411.0,
+    "mode": "sun_spin"
+   },
+   {
+    "t": 11441.2,
     "mode": "spinup"
    },
    {

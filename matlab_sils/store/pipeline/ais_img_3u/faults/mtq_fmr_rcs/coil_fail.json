@@ -36,9 +36,9 @@
    }
   ],
   "rcs_dump": 0.0,
-  "mtq_gain_p": 1.0,
+  "mtq_gain_p": 4.0,
   "mtq_gain_d": 0.25,
-  "handover_out_dps": 1.0
+  "handover_out_dps": 0.25
  },
  "metrics": [
   {

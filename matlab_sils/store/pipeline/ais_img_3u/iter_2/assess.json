@@ -7,35 +7,27 @@
  "class": "fine",
  "selected": "mtq_fmr_rcs",
  "status": "closest (not feasible)",
- "feasible_options": 2,
+ "feasible_options": 9,
  "options": 25,
  "changes": [
-  "nadir_pointing/fmr+mtq: power -> electromagnetic pump with more copper (lambda 0.3 -> 0.9 kg/W)",
+  "rate stability: gyro noise x1 -> x0.3 (fibre-optic class)",
   "nadir_pointing/mtq: tune every mtq_pointing law's gains, min over the gains of the worst seed (Bruni & Celani 2017)",
   "sun_acquisition/mtq: tune every sun_acquisition law's gains, min over the gains of the worst seed (Bruni & Celani 2017)",
-  "sun_referencing/fmr+mtq: fly every pointing algorithm",
+  "sun_referencing/fmr+mtq: fluid-loop flow sensor 2 -> 0.5 mm/s (1 sigma)",
   "sun_referencing/mtq: tune every mtq_pointing law's gains, min over the gains of the worst seed (Bruni & Celani 2017)"
  ],
  "blocked": [
-  "detumble/rcs: power fails at the sized authority (rcs); the part's standby power is the floor",
+  "detumble/rcs: performance and power both fail \u2014 no authority change helps",
   "nadir_pointing/cmg+mtq: power fails at the sized authority (cmg); the part's standby power is the floor",
   "nadir_pointing/cmg+rcs: power fails at the sized authority (cmg); the part's standby power is the floor",
-  "nadir_pointing/fmr+mtq: performance and power both fail \u2014 no authority change helps",
   "nadir_pointing/fmr+mtq: knowledge fails with the star tracker fitted",
-  "nadir_pointing/fmr+rcs: performance and power both fail \u2014 no authority change helps",
   "nadir_pointing/fmr+rcs: knowledge fails with the star tracker fitted",
   "nadir_pointing/mtq: knowledge fails with the star tracker fitted",
-  "nadir_pointing/rw+mtq: power fails at the sized authority (rw); the part's standby power is the floor",
-  "nadir_pointing/rw+rcs: power fails at the sized authority (rw); the part's standby power is the floor",
   "nadir_pointing/vscmg+mtq: power fails at the sized authority (vscmg); the part's standby power is the floor",
   "nadir_pointing/vscmg+rcs: power fails at the sized authority (vscmg); the part's standby power is the floor",
-  "sun_acquisition/cmg: power fails at the sized authority (cmg); the part's standby power is the floor",
-  "sun_acquisition/rw: power fails at the sized authority (rw); the part's standby power is the floor",
-  "sun_acquisition/vscmg: power fails at the sized authority (vscmg); the part's standby power is the floor",
   "sun_referencing/cmg+mtq: power fails at the sized authority (cmg); the part's standby power is the floor",
   "sun_referencing/cmg+rcs: power fails at the sized authority (cmg); the part's standby power is the floor",
-  "sun_referencing/rw+mtq: power fails at the sized authority (rw); the part's standby power is the floor",
-  "sun_referencing/rw+rcs: power fails at the sized authority (rw); the part's standby power is the floor",
+  "sun_referencing/fmr+rcs: power is the thrusters' valve power (RCS dumping), not the pump",
   "sun_referencing/vscmg+mtq: power fails at the sized authority (vscmg); the part's standby power is the floor",
   "sun_referencing/vscmg+rcs: power fails at the sized authority (vscmg); the part's standby power is the floor"
  ],
@@ -43,134 +35,135 @@
   "mtq": {
    "feasible": false,
    "gaps": [
-    "sun_acquisition: sun_angle_p95 (performance), sun_acquisition_time (performance)",
+    "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance)",
     "sun_referencing: sun_ape_p9973 (performance)",
-    "nadir_pointing: ape_los_p9973 (performance), ake_los_p9973 (knowledge), rate_stability_p9973 (performance), power_mean (power)",
-    "budget: power_peak_W 4.02 > 4"
+    "nadir_pointing: ape_los_p9973 (performance), ake_los_p9973 (knowledge), rate_stability_p9973 (performance)",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 0.8415642174115574,
-    "power_W": 4.015642174115572,
-    "volume_L": 0.01662568696462292
+    "mass_kg": 1.2671896005068293,
+    "power_W": 4.083133784261031,
+    "volume_L": 0.01932535137044128,
+    "electronics_harness_kg": null
    }
   },
   "mtq_fmr": {
    "feasible": false,
    "gaps": [
     "sun_referencing: sun_ape_p9973 (performance)",
-    "nadir_pointing: ape_los_p9973 (performance), ake_los_p9973 (knowledge), rate_stability_p9973 (performance), power_mean (power)",
-    "budget: mass_kg 2.86 > 1.85",
-    "budget: power_peak_W 5.17 > 4"
+    "nadir_pointing: ape_los_p9973 (performance), ake_los_p9973 (knowledge), rate_stability_p9973 (performance)",
+    "budget: mass_kg 8.32 > 1.85",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 2.863359392046417,
-    "power_W": 5.132356540164277,
-    "volume_L": 0.5363128434823115
+    "mass_kg": 8.316820590166106,
+    "power_W": 8.396807990556223,
+    "volume_L": 0.5473253513704412,
+    "electronics_harness_kg": null
    }
   },
   "mtq_fmr_rcs": {
    "feasible": false,
    "gaps": [
     "sun_referencing: power_mean (power)",
-    "nadir_pointing: ape_los_p9973 (performance), ake_los_p9973 (knowledge), rate_stability_p9973 (performance), power_mean (power)",
-    "budget: mass_kg 3.33 > 1.85",
-    "budget: volume_L 1.38 > 1",
-    "budget: power_peak_W 5.22 > 4"
+    "nadir_pointing: ape_los_p9973 (performance), ake_los_p9973 (knowledge), rate_stability_p9973 (performance)",
+    "budget: mass_kg 8.85 > 1.85",
+    "budget: volume_L 1.39 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 3.3294671610625106,
-    "power_W": 5.182356540164276,
-    "volume_L": 1.3783413322107698
+    "mass_kg": 8.85062607726042,
+    "power_W": 8.446807990556222,
+    "volume_L": 1.3944880785348834,
+    "electronics_harness_kg": null
    }
   },
   "mtq_rw": {
    "feasible": false,
    "gaps": [
-    "sun_acquisition: power_mean (power)",
-    "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: power_peak_W 11.9 > 4"
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 1.1657821087057787,
-    "power_W": 6.117821087057785,
-    "volume_L": 0.09651284348231146
+    "mass_kg": 1.6451896005068294,
+    "power_W": 4.413133784261031,
+    "volume_L": 0.24432535137044126,
+    "electronics_harness_kg": null
    }
   },
   "mtq_rw_rcs": {
    "feasible": false,
    "gaps": [
-    "sun_acquisition: power_mean (power)",
-    "sun_referencing: power_mean (power)",
-    "nadir_pointing: power_mean (power)",
-    "budget: power_peak_W 12 > 4"
+    "budget: mass_kg 2.18 > 1.85",
+    "budget: volume_L 1.09 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 1.6318898777218722,
-    "power_W": 6.167821087057785,
-    "volume_L": 0.9385413322107697
+    "mass_kg": 2.178995087601144,
+    "power_W": 4.463133784261031,
+    "volume_L": 1.0914880785348835,
+    "electronics_harness_kg": null
    }
   },
   "mtq_cmg": {
    "feasible": false,
    "gaps": [
-    "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 2.02 > 1.85",
-    "budget: power_peak_W 7.81 > 4"
+    "budget: mass_kg 2.53 > 1.85",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 2.0207821087057787,
-    "power_W": 7.8078210870577855,
-    "volume_L": 0.8083128434823115
+    "mass_kg": 2.527189600506829,
+    "power_W": 8.083133784261031,
+    "volume_L": 0.8193253513704413,
+    "electronics_harness_kg": null
    }
   },
   "mtq_cmg_rcs": {
    "feasible": false,
    "gaps": [
-    "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 2.49 > 1.85",
-    "budget: volume_L 1.65 > 1",
-    "budget: power_peak_W 7.86 > 4"
+    "budget: mass_kg 3.06 > 1.85",
+    "budget: volume_L 1.67 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 2.4868898777218718,
-    "power_W": 7.857821087057785,
-    "volume_L": 1.6503413322107696
+    "mass_kg": 3.0609950876011434,
+    "power_W": 8.13313378426103,
+    "volume_L": 1.6664880785348835,
+    "electronics_harness_kg": null
    }
   },
   "mtq_vscmg": {
    "feasible": false,
    "gaps": [
-    "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 2.02 > 1.85",
-    "budget: power_peak_W 7.81 > 4"
+    "budget: mass_kg 2.53 > 1.85",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 2.0207821087057787,
-    "power_W": 7.8078210870577855,
-    "volume_L": 0.8083128434823115
+    "mass_kg": 2.527189600506829,
+    "power_W": 8.083133784261031,
+    "volume_L": 0.8193253513704413,
+    "electronics_harness_kg": null
    }
   },
   "mtq_vscmg_rcs": {
    "feasible": false,
    "gaps": [
-    "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 2.49 > 1.85",
-    "budget: volume_L 1.65 > 1",
-    "budget: power_peak_W 7.86 > 4"
+    "budget: mass_kg 3.06 > 1.85",
+    "budget: volume_L 1.67 > 1",
+    "budget: mass_kg not closed: electronics, harness and brackets not stated"
    ],
    "budget": {
-    "mass_kg": 2.4868898777218718,
-    "power_W": 7.857821087057785,
-    "volume_L": 1.6503413322107696
+    "mass_kg": 3.0609950876011434,
+    "power_W": 8.13313378426103,
+    "volume_L": 1.6664880785348835,
+    "electronics_harness_kg": null
    }
   }
  },
@@ -181,7 +174,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 56.373333333333335,
+   "objective": 55.373333333333335,
    "objective_id": "detumble_time",
    "objective_req": 284.0
   },
@@ -191,22 +184,23 @@
    "alg": null,
    "feasible": false,
    "failing": {
+    "detumble_time": "performance",
     "power_peak": "power"
    },
-   "objective": 32.90833333333333,
+   "objective": null,
    "objective_id": "detumble_time",
-   "objective_req": 284.0
+   "objective_req": null
   },
   {
    "mode": "sun_acquisition",
    "option": "mtq",
-   "alg": "sunspin_damped",
+   "alg": "sunspin_l1l2",
    "feasible": false,
    "failing": {
-    "sun_angle_p95": "performance",
-    "sun_acquisition_time": "performance"
+    "sun_acquisition_time": "performance",
+    "sun_angle_p95": "performance"
    },
-   "objective": 67.95666666666666,
+   "objective": 101.84,
    "objective_id": "sun_acquisition_time",
    "objective_req": 95.0,
    "variants": [
@@ -214,11 +208,11 @@
      "alg": "sunspin_damped",
      "feasible": false,
      "failing": {
-      "sun_angle_p95": "performance",
-      "sun_acquisition_time": "performance"
+      "sun_acquisition_time": "performance",
+      "sun_angle_p95": "performance"
      },
-     "objective": 67.95666666666666,
-     "violation": 13.03336236525549
+     "objective": 118.55666666666667,
+     "violation": 1.5852384967664945
     },
     {
      "alg": "sunspin_l1l2",
@@ -227,8 +221,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 99.49000000000001,
-     "violation": 0.6593671355795132
+     "objective": 101.84,
+     "violation": 0.4826509970754356
     },
     {
      "alg": "sunspin_l1l2_e2",
@@ -237,8 +231,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 99.49000000000001,
-     "violation": 0.6593671355795132
+     "objective": 101.84,
+     "violation": 0.4826509970754356
     },
     {
      "alg": "sunspin_deruiter2011",
@@ -247,8 +241,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 113.37333333333335,
-     "violation": 1.1381747628918584
+     "objective": null,
+     "violation": 16.319549838293135
     },
     {
      "alg": "sun_boresight_celani2026",
@@ -257,8 +251,8 @@
       "sun_angle_p95": "performance",
       "sun_acquisition_time": "performance"
      },
-     "objective": 104.70666666666668,
-     "violation": 2.6162086559932636
+     "objective": 103.84,
+     "violation": 2.938684876860798
     }
    ]
   },
@@ -266,11 +260,9 @@
    "mode": "sun_acquisition",
    "option": "rw",
    "alg": null,
-   "feasible": false,
-   "failing": {
-    "power_mean": "power"
-   },
-   "objective": 2.275,
+   "feasible": true,
+   "failing": {},
+   "objective": 2.2583333333333333,
    "objective_id": "sun_acquisition_time",
    "objective_req": 95.0
   },
@@ -278,10 +270,8 @@
    "mode": "sun_acquisition",
    "option": "cmg",
    "alg": null,
-   "feasible": false,
-   "failing": {
-    "power_mean": "power"
-   },
+   "feasible": true,
+   "failing": {},
    "objective": 2.275,
    "objective_id": "sun_acquisition_time",
    "objective_req": 95.0
@@ -290,10 +280,8 @@
    "mode": "sun_acquisition",
    "option": "vscmg",
    "alg": null,
-   "feasible": false,
-   "failing": {
-    "power_mean": "power"
-   },
+   "feasible": true,
+   "failing": {},
    "objective": 2.375,
    "objective_id": "sun_acquisition_time",
    "objective_req": 95.0
@@ -316,7 +304,7 @@
    "failing": {
     "sun_ape_p9973": "performance"
    },
-   "objective": 72.02908160236974,
+   "objective": 73.27686645071583,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0,
    "variants": [
@@ -326,8 +314,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.35405750039916,
-     "violation": 34.670811500079836
+     "objective": 178.09461685824442,
+     "violation": 34.61892337164888
     },
     {
      "alg": "mtq_lqr",
@@ -335,8 +323,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 179.29825834672826,
-     "violation": 34.85965166934565
+     "objective": 176.79486308200669,
+     "violation": 34.35897261640134
     },
     {
      "alg": "mtq_smc",
@@ -344,8 +332,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 172.58960915317041,
-     "violation": 33.51792183063408
+     "objective": 159.23498486948503,
+     "violation": 30.846996973897006
     },
     {
      "alg": "mtq_rate_damp",
@@ -353,8 +341,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.00344062203806,
-     "violation": 29.80068812440761
+     "objective": 154.9470002689498,
+     "violation": 29.98940005378996
     },
     {
      "alg": "mtq_lovera2004",
@@ -362,8 +350,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 149.83787357794154,
-     "violation": 28.967574715588306
+     "objective": 147.5072252213664,
+     "violation": 28.501445044273282
     },
     {
      "alg": "mtq_celani2015",
@@ -371,8 +359,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 75.40462100702305,
-     "violation": 14.08092420140461
+     "objective": 74.40444582079624,
+     "violation": 13.880889164159248
     },
     {
      "alg": "mtq_avanzini2021",
@@ -380,8 +368,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 75.40462100702305,
-     "violation": 14.08092420140461
+     "objective": 74.40444582079624,
+     "violation": 13.880889164159248
     },
     {
      "alg": "mtq_celani2026",
@@ -389,8 +377,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 72.02908160236974,
-     "violation": 13.40581632047395
+     "objective": 73.27686645071583,
+     "violation": 13.655373290143165
     },
     {
      "alg": "mtq_tango2013",
@@ -398,8 +386,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 169.29042156441616,
-     "violation": 32.858084312883236
+     "objective": 161.30944535167527,
+     "violation": 31.26188907033505
     }
    ]
   },
@@ -407,11 +395,9 @@
    "mode": "sun_referencing",
    "option": "rw+mtq",
    "alg": null,
-   "feasible": false,
-   "failing": {
-    "power_mean": "power"
-   },
-   "objective": 0.010888479395545197,
+   "feasible": true,
+   "failing": {},
+   "objective": 0.008766433851855257,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -419,11 +405,9 @@
    "mode": "sun_referencing",
    "option": "rw+rcs",
    "alg": null,
-   "feasible": false,
-   "failing": {
-    "power_mean": "power"
-   },
-   "objective": 0.010899209144101796,
+   "feasible": true,
+   "failing": {},
+   "objective": 0.00878606588113203,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -435,7 +419,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.008198125414768507,
+   "objective": 0.008265142485812985,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -447,7 +431,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.008210863320020247,
+   "objective": 0.00826216004711199,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -459,7 +443,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.008192452462345061,
+   "objective": 0.008293668124690378,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -471,20 +455,19 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.008185164688823986,
+   "objective": 0.008296887213642324,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
   {
    "mode": "sun_referencing",
    "option": "fmr+mtq",
-   "alg": null,
+   "alg": "pid@bw2.5",
    "feasible": false,
    "failing": {
-    "power_mean": "power",
     "sun_ape_p9973": "performance"
    },
-   "objective": 139.75744927530218,
+   "objective": 167.84051788834802,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -496,7 +479,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.5250768140774975,
+   "objective": 1.1793803230136624,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -508,10 +491,9 @@
    "failing": {
     "ape_los_p9973": "performance",
     "ake_los_p9973": "knowledge",
-    "rate_stability_p9973": "performance",
-    "power_mean": "power"
+    "rate_stability_p9973": "performance"
    },
-   "objective": 54.39248236451989,
+   "objective": 53.90689471827042,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01,
    "variants": [
@@ -521,11 +503,10 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 163.77502036840858,
-     "violation": 16514.457722233456
+     "objective": 160.03093260083259,
+     "violation": 16036.97057743663
     },
     {
      "alg": "mtq_lqr",
@@ -533,11 +514,10 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 176.28149812941652,
-     "violation": 17972.947766064503
+     "objective": 176.42050846701696,
+     "violation": 17783.718286677096
     },
     {
      "alg": "mtq_smc",
@@ -545,11 +525,10 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 175.12998906818518,
-     "violation": 17634.332964297857
+     "objective": 171.8946162761849,
+     "violation": 17333.57777533342
     },
     {
      "alg": "mtq_rate_damp",
@@ -557,11 +536,10 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 99.33413885757696,
-     "violation": 9991.38621822939
+     "objective": 134.6930362446122,
+     "violation": 13585.610824849091
     },
     {
      "alg": "mtq_lovera2004",
@@ -569,11 +547,10 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 158.27170837025866,
-     "violation": 15974.249990990651
+     "objective": 117.44711422631946,
+     "violation": 11872.29079056753
     },
     {
      "alg": "mtq_celani2015",
@@ -581,11 +558,10 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 57.957060458733615,
-     "violation": 5809.850025024082
+     "objective": 124.0057245153492,
+     "violation": 12442.021015688559
     },
     {
      "alg": "mtq_avanzini2021",
@@ -593,11 +569,10 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 171.93702833931283,
-     "violation": 17234.463276770228
+     "objective": 157.8572582586649,
+     "violation": 15849.13484478314
     },
     {
      "alg": "mtq_celani2026",
@@ -605,47 +580,41 @@
      "failing": {
       "ape_los_p9973": "performance",
       "ake_los_p9973": "knowledge",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power"
+      "rate_stability_p9973": "performance"
      },
-     "objective": 54.39248236451989,
-     "violation": 5468.692789445191
+     "objective": 53.90689471827042,
+     "violation": 5419.2955653166
     },
     {
      "alg": "mtq_tango2013",
      "feasible": false,
      "failing": {
       "ape_los_p9973": "performance",
-      "rate_stability_p9973": "performance",
-      "power_mean": "power",
-      "ake_los_p9973": "knowledge"
+      "ake_los_p9973": "knowledge",
+      "rate_stability_p9973": "performance"
      },
-     "objective": 121.12356043330185,
-     "violation": 12182.273912483946
+     "objective": 110.96407692588609,
+     "violation": 11187.512154487978
     }
    ]
   },
   {
    "mode": "nadir_pointing",
    "option": "rw+mtq",
-   "alg": "pid@bw2.5",
-   "feasible": false,
-   "failing": {
-    "power_mean": "power"
-   },
-   "objective": 0.004851251697794577,
+   "alg": null,
+   "feasible": true,
+   "failing": {},
+   "objective": 0.0051908182310392605,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
   {
    "mode": "nadir_pointing",
    "option": "rw+rcs",
-   "alg": "pid@bw2.5",
-   "feasible": false,
-   "failing": {
-    "power_mean": "power"
-   },
-   "objective": 0.003696647045399015,
+   "alg": null,
+   "feasible": true,
+   "failing": {},
+   "objective": 0.005261016598413086,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -657,7 +626,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004446020259269558,
+   "objective": 0.004123217421648237,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -669,7 +638,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004444424647804042,
+   "objective": 0.004126190606839357,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -681,7 +650,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004821907817009795,
+   "objective": 0.004283278660634319,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -693,37 +662,35 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004827068429558284,
+   "objective": 0.004301732226814477,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
   {
    "mode": "nadir_pointing",
    "option": "fmr+mtq",
-   "alg": "pid@bw2.5",
+   "alg": "pid",
    "feasible": false,
    "failing": {
     "ape_los_p9973": "performance",
     "ake_los_p9973": "knowledge",
-    "rate_stability_p9973": "performance",
-    "power_mean": "power"
+    "rate_stability_p9973": "performance"
    },
-   "objective": 22.09528029354314,
+   "objective": 115.84687795519775,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
   {
    "mode": "nadir_pointing",
    "option": "fmr+rcs",
-   "alg": "pid@bw4",
+   "alg": "smc",
    "feasible": false,
    "failing": {
     "ape_los_p9973": "performance",
     "ake_los_p9973": "knowledge",
-    "rate_stability_p9973": "performance",
-    "power_mean": "power"
+    "rate_stability_p9973": "performance"
    },
-   "objective": 0.522774355012682,
+   "objective": 117.18427127281903,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   }
