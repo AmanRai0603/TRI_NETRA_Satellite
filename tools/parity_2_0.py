@@ -279,9 +279,11 @@ class Gate:
         # since S7.17 the twin flies the blob the engine builds (`adcs params`, asils.config): the copy has no engine beside
         # it, so it is told which (ADCS_BIN, asils.util.engine), the one this gate flies
         env = dict(os.environ, ADCS_BIN=str(ADCS))
+        # the twin's detumble_ais took 4,980 to 6,505 s in Octave at S12.8 to S12.10 and passed 7,200 s after S12.19
+        # (the S12 physics: nutation, the albedo rings, EGM2008 20x20); the limit is the gate's plumbing, not a verdict
         for sc in scenarios:
             r = subprocess.run(["octave-cli", "--no-gui", "-q", "--eval", f"startup_asils; addpath tools; run_scenarios({{'{sc}'}})"],
-                               cwd=t, capture_output=True, text=True, timeout=7200, env=env)
+                               cwd=t, capture_output=True, text=True, timeout=TWIN_TIMEOUT_S, env=env)
             got = t / "store" / "results" / sc / "manifest.json"
             want = STORE / "results" / sc / "manifest.json"
             if r.returncode or not got.is_file():
@@ -296,6 +298,9 @@ class Gate:
             files = {p: b for p, b in c.execute('SELECT "path", "body" FROM engine_input')}
             rows = c.execute('SELECT * FROM design_case ORDER BY case_id, "ord"').fetchall()
         return files, rows
+
+
+TWIN_TIMEOUT_S = 4 * 3600   # one twin scenario in Octave, seconds
 
 
 def page(g, db):
