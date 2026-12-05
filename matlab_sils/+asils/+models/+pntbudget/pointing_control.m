@@ -1,6 +1,7 @@
 function [e_c] = pointing_control(ape, ake)
 %POINTING_CONTROL  gp_1, the control contribution, inferred from the flown loop: the flown APE ape [deg] with the knowledge ake [deg]
-%   removed in quadrature, sqrt(max(ape^2 - ake^2, 0)).
+%   removed in quadrature, sqrt(max(ape^2 - ake^2, 0)). It assumes the two independent (a control error channel would
+%   measure it); it is reported, never added: the flown APE holds both.
 %   ape: real[1] (passed a plain number)
 %   ake: real[1] (passed a plain number)
 %   returns e_c: real[1] (passed a plain number)

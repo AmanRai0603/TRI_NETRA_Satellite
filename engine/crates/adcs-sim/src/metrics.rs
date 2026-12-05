@@ -290,13 +290,23 @@ pub fn requirement(case: &crate::case::Case, key: &str) -> (f64, bool) {
     case.flown(key).unwrap_or((f64::NAN, false))
 }
 
+/// What the pointing budget takes of a run: the metrics' ids of the flown APE and AKE across the boresight (p99.73), the
+/// rotors' jitter [arcsec] and the RPE over the case's window; and the flown APE and AKE [deg] from a campaign in place of
+/// the run's (DR-pnt-001: the flown term from a campaign where one flew the scenario).
+#[derive(Clone, Copy, Debug, Default)]
+pub struct BudgetMetrics<'a> { pub flown: Option<&'a str>, pub knowledge: Option<&'a str>, pub jitter: Option<&'a str>, pub rpe: Option<&'a str>,
+                               pub flown_deg: Option<f64>, pub knowledge_deg: Option<f64> }
+
 /// The absolute pointing error budget of a stored fine-pointing run (SPEC rows gp_0 to gp_5, ECSS-E-ST-60-10C), as
-/// pnt's methods give it (gen::pntbudget): the knowledge (gp_0) and control (gp_1) contributions from the run's
-/// metrics `flown` (the APE across the boresight, p99.73) and `knowledge` (the AKE likewise), the alignment (gp_2) the
-/// product states (payload_alignment_rad), the thermal distortion (gp_3) the case states (pointing.et), the jitter
-/// (gp_4) from the metric `jitter` [arcsec]; the total, the room req.ape leaves for gp_2 and gp_3, and the verdict.
-/// A metric not named, or not computed, and a value not stated, are null. Degrees. Read by tools/pointing_budget.py.
-pub fn pointing_budget(dir: &std::path::Path, flown: Option<&str>, knowledge: Option<&str>, jitter: Option<&str>) -> Result<Value, crate::Error> {
+/// pnt's methods give it (gen::pntbudget, S13.6): the knowledge (gp_0) and control (gp_1) contributions from the flown
+/// APE and AKE (the run's metrics, or a campaign's values), the alignment (gp_2) the product states
+/// (payload_alignment_rad), the thermal distortion (gp_3) the case states (pointing.et), the jitter (gp_4) from the metric
+/// `jitter` [arcsec]; each term's class (DR-pnt-001), the total by the classes, the room req.ape leaves for gp_2 and gp_3, and
+/// the verdict; every term not stated named with what would state it (`unstated`: the product's alignment, the case's
+/// pointing.et, a rotor part that states no imbalance, a jitter not flown; DR-pnt-002); and the RPE row: the case's req.rpe
+/// and window (meta.window.req.rpe, seconds; a window that is no positive number is refused by name) against the metric `rpe`.
+/// A value not stated is null. Degrees. Read by tools/pointing_budget.py.
+pub fn pointing_budget(dir: &std::path::Path, m: &BudgetMetrics) -> Result<Value, crate::Error> {
     use crate::gen::pntbudget as pb;
     let f = dir.join("manifest.json");
     let man: Value = serde_json::from_str(&crate::source::read_to_string(&f)?).map_err(|e| crate::Error::malformed(format!("{}: {e}", f.display())))?;
@@ -304,16 +314,54 @@ pub fn pointing_budget(dir: &std::path::Path, flown: Option<&str>, knowledge: Op
     let metric = |id: Option<&str>| id.and_then(|id| ms.iter().find(|m| m["id"].as_str() == Some(id))).and_then(|m| m["value"].as_f64()).unwrap_or(f64::NAN);
     let root = crate::data_root();
     let case = crate::case::Case::read(&crate::flight::case_file(&root, json::s(&man, "scenario", ""), Some(json::s(&man, "case", "")))?)?;
-    let product: Value = serde_json::from_str(&crate::source::read_to_string(&crate::product::find(&root, "products", json::s(&man, "product", ""))?)?)
-        .map_err(|e| crate::Error::malformed(format!("product {}: {e}", json::s(&man, "product", ""))))?;
-    let (ape, ake) = (metric(flown), metric(knowledge));
+    let pid = json::s(&man, "product", "");
+    let product: Value = serde_json::from_str(&crate::source::read_to_string(&crate::product::find(&root, "products", pid)?)?)
+        .map_err(|e| crate::Error::malformed(format!("product {pid}: {e}")))?;
+    let window = match case.meta.get("meta.window.req.rpe").map(|s| s.trim()).filter(|s| !s.is_empty()) {
+        None => f64::NAN,
+        Some(s) => match s.parse::<f64>() {
+            Ok(w) if w.is_finite() && w > 0.0 => w,
+            _ => return Err(crate::Error::refused(format!("case {} row meta.window.req.rpe = {s:?}: the RPE window is a number of seconds above 0", case.id))),
+        },
+    };
+    let (ape, ake) = (m.flown_deg.unwrap_or_else(|| metric(m.flown)), m.knowledge_deg.unwrap_or_else(|| metric(m.knowledge)));
     let terms = [pb::pointing_knowledge(ake), pb::pointing_control(ape, ake), pb::pointing_alignment(json::f(&product, "payload_alignment_rad", f64::NAN)),
-                 case.get("pointing.et"), pb::pointing_jitter(metric(jitter))];
+                 case.get("pointing.et"), pb::pointing_jitter(metric(m.jitter))];
     let req = case.get("req.ape");
     let (total, room, verdict) = pb::pointing_budget(ape, terms[2], terms[3], terms[4], req);
+    // every term not stated, named with what would state it (DR-pnt-002: nothing is guessed)
+    let mut unstated = vec![];
+    if ape.is_nan() { unstated.push(json!({"term": "flown APE", "what": "no flown APE across the boresight at p99.73"})); }
+    if terms[2].is_nan() { unstated.push(json!({"term": "gp_2", "what": format!("the product {pid} states no payload_alignment_rad")})); }
+    if terms[3].is_nan() { unstated.push(json!({"term": "gp_3", "what": format!("the case {} states no pointing.et", case.id)})); }
+    if terms[4].is_nan() {
+        // the jitter is not computed when a rotor's part states no imbalance (gp_4's rotor_imbalance): name the parts
+        let dev = crate::product::Dev::load(&root, pid)?;
+        let mut parts: Vec<(String, usize)> = vec![];
+        for (u, part) in dev.imbalance.iter().zip(&dev.rotor_part) {
+            if u.is_none() {
+                match parts.iter_mut().find(|(p, _)| p == part) { Some(x) => x.1 += 1, None => parts.push((part.clone(), 1)) }
+            }
+        }
+        let what = if parts.is_empty() { "no jitter metric was flown".to_string() } else {
+            parts.iter().map(|(p, n)| format!("the rotor part {p} ({n} rotor{}) states no static_imbalance_kgm and dynamic_imbalance_kgm2", if *n == 1 { "" } else { "s" }))
+                .collect::<Vec<_>>().join("; ")
+        };
+        unstated.push(json!({"term": "gp_4", "what": what}));
+    }
+    // the RPE row (D2): the case's req.rpe over its window against the flown RPE over that window
+    let (req_rpe, rpe) = (case.get("req.rpe"), metric(m.rpe));
+    let mut rpe_unstated = vec![];
+    if req_rpe.is_nan() { rpe_unstated.push(json!({"term": "req.rpe", "what": format!("the case {} states no req.rpe", case.id)})); }
+    if window.is_nan() { rpe_unstated.push(json!({"term": "the RPE window", "what": format!("the case {} states no meta.window.req.rpe", case.id)})); }
+    if rpe_unstated.is_empty() && rpe.is_nan() { rpe_unstated.push(json!({"term": "the flown RPE", "what": "no RPE metric was flown over the stated window"})); }
+    let word = |v: i64| match v { pb::BUDGETVERDICT_INCOMPLETE => "incomplete", pb::BUDGETVERDICT_CLOSES => "closes", _ => "does not close" };
     let num = |x: f64| if x.is_finite() { json!(x) } else { Value::Null };
-    let verdict = match verdict { pb::BUDGETVERDICT_INCOMPLETE => "incomplete", pb::BUDGETVERDICT_CLOSES => "closes", _ => "does not close" };
-    Ok(json!({"scenario": json::s(&man, "scenario", ""), "case": case.id, "product": json::s(&man, "product", ""), "flown_ape_deg": num(ape),
+    let class = |c: i64| match c { pb::ERRORCLASS_BIAS => "bias", pb::ERRORCLASS_RANDOM => "random", _ => "periodic" };
+    Ok(json!({"scenario": json::s(&man, "scenario", ""), "case": case.id, "product": pid, "flown_ape_deg": num(ape),
               "terms_deg": {"gp_0": num(terms[0]), "gp_1": num(terms[1]), "gp_2": num(terms[2]), "gp_3": num(terms[3]), "gp_4": num(terms[4])},
-              "total_deg": num(total), "req_ape_deg": num(req), "room_gp2_gp3_deg": num(room), "verdict": verdict}))
+              "classes": {"flown": class(pb::ERRORCLASS_RANDOM), "gp_2": class(pb::ERRORCLASS_BIAS), "gp_3": class(pb::ERRORCLASS_PERIODIC), "gp_4": class(pb::ERRORCLASS_PERIODIC)},
+              "total_deg": num(total), "req_ape_deg": num(req), "room_gp2_gp3_deg": num(room), "verdict": word(verdict), "unstated": unstated,
+              "rpe": {"req_rpe_deg": num(req_rpe), "window_s": num(window), "flown_rpe_deg": num(rpe),
+                      "verdict": word(pb::pointing_rpe(rpe, req_rpe, window)), "unstated": rpe_unstated}}))
 }

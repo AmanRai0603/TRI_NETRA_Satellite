@@ -304,6 +304,15 @@ pub enum ResultsCmd {
         /// the run's metric of the rotors' jitter [arcsec]
         #[arg(long, value_name = "ID")]
         jitter: Option<String>,
+        /// the run's metric of the RPE across the boresight over the window the case states (meta.window.req.rpe)
+        #[arg(long, value_name = "ID")]
+        rpe: Option<String>,
+        /// the flown APE [deg] from a campaign, in place of the run's metric --flown
+        #[arg(long, value_name = "DEG")]
+        flown_deg: Option<f64>,
+        /// the flown AKE [deg] from a campaign, in place of the run's metric --knowledge
+        #[arg(long, value_name = "DEG")]
+        knowledge_deg: Option<f64>,
     },
     /// fly a stored run again from the inputs it kept, and show what changed
     Refly {

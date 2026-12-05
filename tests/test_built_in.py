@@ -566,7 +566,8 @@ end
             _k, x = self.nodes[nid]
             rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
             self.assertEqual(self.beh(nid), "method", nid)
-            rev = "S11.8" if nid == "design_power_system" else "S7.14"        # S11.8 put the sensors in the bus load (Y1)
+            # S11.8 put the sensors in the bus load (Y1); S13.6 gave the budget's terms their classes (A4) and the RPE row (D2)
+            rev = {"design_power_system": "S11.8", "gp_4": "S7.14"}.get(nid, "S13.6")
             self.assertIn(f"the developer's revision {rev}", rows[("code", "pseudocode")][1], nid)
             self.assertTrue(rows[("code", "transcribes")][0], nid)
             self.assertEqual(rows[("code", "generate")][0], "adcs-sim", nid)

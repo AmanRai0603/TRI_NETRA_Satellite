@@ -5607,6 +5607,27 @@ file = "design/decisions/DR-env-012.toml"
 file = "design/decisions/DR-vv-010.toml"
 
 [[revision]]
+id = "S13.6"
+at = "2026-12-05T20:00:00Z"
+by = "the developer"
+about = "A4 and D2's code of docs/S13_INVENTORY.md (S13.6; decisions DR-pnt-001 and DR-pnt-002, owner questions 3 and 11, the developer's proposed defaults; unsigned, the owner signs or overrides in the ownership stage). A4 (DR-pnt-001): the pointing budget's terms carry an error class and add by ECSS-E-HB-60-10A's rule, biases linearly, random terms in quadrature, periodic terms at their peak, the three summed (pointing_combine), not every term in quadrature: the flown APE (the loop's statistic, random), the payload's alignment (gp_2, a bias), the thermal distortion (gp_3, periodic) and the rotors' jitter (gp_4, periodic) in the flown budget (pointing_budget: the room req.ape leaves for alignment and thermal together is req - APE - jitter, a difference, never below 0; a flown APE that is not a number makes the budget incomplete), and knowledge and control (random, in quadrature), alignment (bias), thermal and jitter (periodic) in the design's total gp_5, which was the root sum square of all five; the flown term is the scenario's Monte Carlo campaign's, by the interpretation its requirement is read by, where a campaign flew it (tools/pointing_budget.py), else one run, and the page says which. The tracker's mount bias and latency, the onboard orbit, the aberration of starlight and the onboard nutation are flown by the loop (they sit in the flown APE) and are listed, not added again. D2 (DR-pnt-002): the RPE row (pointing_rpe: a stated req.rpe and its window, the case's meta.window.req.rpe in seconds, against the flown RPE over that window) and the refusal by name of an allocation nobody states (the product's payload_alignment_rad, the case's pointing.et, req.rpe and its window, and a rotor part's static and dynamic imbalance, which the CMG and VSCMG parts do not state); no value is proposed. DR-pnt-001 and DR-pnt-002 are carried as nodes of kind decision."
+
+[[revision.decision]]
+file = "design/decisions/DR-pnt-001.toml"
+
+[[revision.decision]]
+file = "design/decisions/DR-pnt-002.toml"
+
+[[revision.method]]
+nodes = ["gp_0", "gp_1", "gp_2", "gp_5", "l3_pnt_row_09"]
+pseudocode = "design/revisions/S13.6/pntbudget.pc"
+path = "pnt/pntbudget.pc"
+transcribes = "design/revisions/S7.14/pntbudget.pc as it stands (gp_0, gp_1, gp_2, the jitter in degrees), with each term's error class (ErrorClass), the combination rule (pointing_combine), the budget's total and room by it (pointing_budget), gp_5 by it (until now 1.0.0's gnc pointing_error_rss, the root sum square of the five) and the RPE row (pointing_rpe)"
+source = "DR-pnt-001 (design/decisions/DR-pnt-001.toml) and DR-pnt-002 (design/decisions/DR-pnt-002.toml); ECSS-E-HB-60-10A, Space engineering: control performance guidelines (2010), the combination of the contributors by their class; ECSS-E-ST-60-10C (the indices, the relative pointing error over a window); the flown run's or campaign's metrics, the product's payload_alignment_rad and its rotor parts' imbalances, the case's pointing.et, req.ape, req.rpe and meta.window.req.rpe"
+generate = ["adcs-sim"]
+why = "biases added in quadrature understated the budget (0.004 and 0.003 deg of bias with 0.002 deg random are 0.009 deg, not 0.0054); a stated RPE had no row; an allocation nobody states is named, never guessed"
+
+[[revision]]
 id = "S13.8"
 at = "2026-12-05T20:00:00Z"
 by = "the developer"

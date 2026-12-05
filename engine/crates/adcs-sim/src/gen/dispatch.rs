@@ -1842,12 +1842,27 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::pntbudget::pointing_jitter(x[0]);
             out.push(r);
         }
+        "pntbudget::pointing_combine" => {
+            if x.len() != 17 { return None; }
+            let r = crate::pntbudget::pointing_combine(x[0] as i64, [x[1], x[2], x[3], x[4], x[5], x[6], x[7], x[8]], [x[9] as i64, x[10] as i64, x[11] as i64, x[12] as i64, x[13] as i64, x[14] as i64, x[15] as i64, x[16] as i64]);
+            out.push(r);
+        }
         "pntbudget::pointing_budget" => {
             if x.len() != 5 { return None; }
             let r = crate::pntbudget::pointing_budget(x[0], x[1], x[2], x[3], x[4]);
             out.push(r.0);
             out.push(r.1);
             out.push(r.2 as f64);
+        }
+        "pntbudget::gp_5" => {
+            if x.len() != 5 { return None; }
+            let r = crate::pntbudget::gp_5([x[0], x[1], x[2], x[3], x[4]]);
+            out.push(r);
+        }
+        "pntbudget::pointing_rpe" => {
+            if x.len() != 3 { return None; }
+            let r = crate::pntbudget::pointing_rpe(x[0], x[1], x[2]);
+            out.push(r as f64);
         }
         "sensorpower::sensor_on" => {
             if x.len() != 2 { return None; }

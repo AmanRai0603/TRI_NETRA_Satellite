@@ -29,11 +29,11 @@ function [v, s] = st_select(s, m, k)
                 s((i) + 1) = s((lt) + 1);
                 s((lt) + 1) = x;
                 if (x < p)
-                    h__769 = 1;
+                    h__767 = 1;
                 else
-                    h__769 = 0;
+                    h__767 = 0;
                 end
-                lt = (lt + h__769);
+                lt = (lt + h__767);
             end
             if (k < lt)
                 hi = (lt - 1);
@@ -46,11 +46,11 @@ function [v, s] = st_select(s, m, k)
                     s((i2) + 1) = s((eq) + 1);
                     s((eq) + 1) = y;
                     if (y > p)
-                        h__770 = 0;
+                        h__768 = 0;
                     else
-                        h__770 = 1;
+                        h__768 = 1;
                     end
-                    eq = (eq + h__770);
+                    eq = (eq + h__768);
                 end
                 if (k < eq)
                     found = true;

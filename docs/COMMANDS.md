@@ -72,7 +72,7 @@
 | [`version.py version`](#versionpy-version) | One version for the repository: VERSION is the source, and the engine's Cargo workspace, the Rust flight software's Cargo package and the C flight software's build id follow it; the Rust build ids are built from their Cargo version. --check fails on any drift; --set writes a new version everywhere. |
 | [`mutation.py mutation`](#mutationpy-mutation) | Mutation testing of the flight software's guidance, control and estimation (fsw-rs/src/guid.rs, ctl.rs, est.rs) with cargo-mutants: each small deliberate fault in turn, and whether the Rust flight software's tests catch it. Writes the kill rate per function and the missed mutants; --check fails under the floor the tool states. |
 | [`trace.py trace`](#tracepy-trace) | The requirements traceability matrix: every requirement a case states, what checks it (a flown scenario's metric, the design loop's budget or mode flights, the reference slew's profile) and what the latest stored result says. --check refuses a metric that neither judges nor says why it only reports, a requirement key the case lacks, and a stated requirement nothing checks; it writes nothing. |
-| [`pointing_budget.py pointing-budget`](#pointing_budgetpy-pointing-budget) | The absolute pointing error budget (SPEC rows gp_0 to gp_5) of each fine-pointing scenario: knowledge and control from one flight on today's engine, payload alignment from the product, thermal distortion from the case, rotor jitter from the engine, their root-sum-square against req.ape, and the room req.ape leaves for alignment and thermal. A term nobody states keeps the budget incomplete. |
+| [`pointing_budget.py pointing-budget`](#pointing_budgetpy-pointing-budget) | The absolute pointing error budget (SPEC rows gp_0 to gp_5) of each fine-pointing scenario: knowledge and control from the scenario's Monte Carlo campaign where one flew it (its stored summary, by the interpretation the requirement is read by), else from one flight on today's engine, payload alignment from the product, thermal distortion from the case, rotor jitter from the engine, added by their error classes against req.ape (biases linearly, random terms in quadrature, periodic terms at their peak; S13.6, DR-pnt-001), the room req.ape leaves for alignment and thermal, and the RPE row where the case states req.rpe and its window. A term nobody states keeps the budget incomplete and is named with what would state it (DR-pnt-002). |
 | [`export_catalogue.py export-catalogue`](#export_cataloguepy-export-catalogue) | The catalogue, scenarios, campaigns and trades from TOML to the JSON the MATLAB twin and the engine read. --check says which JSON has drifted from its TOML, and changes nothing. |
 | [`nodes_doc.py nodes-doc`](#nodes_docpy-nodes-doc) | docs/NODES.md and docs/CATALOGUE.md from the node registry and the datasheet catalogue. |
 | [`components_doc.py components-doc`](#components_docpy-components-doc) | docs/COMPONENTS.md: every sensor and actuator, the model the SILS flies, and its processing chain. |
@@ -213,7 +213,7 @@ Fly the same scenario with two flight-software targets and report the largest di
 
 The results store: every run with its provenance, one line each; one run in full; runs kept (pinned) or thinned to their manifest when old; a run as one share file, and back; any read-only question to its SQLite index; the runs another engine or other inputs flew; a fine-pointing run's pointing error budget; a stored run flown again with what changed.
 
-    adcs results list [DIR] | show <run> | pin|unpin <run> | thin --older-than DAYS [DIR] [--dry-run] | export <run> --out F.trinetra | import F.trinetra --out DIR | query --sql SELECT [DIR] | stale [DIR] | budget <run> [--flown ID] [--knowledge ID] [--jitter ID] | refly <run> [--out DIR] [--fsw T]
+    adcs results list [DIR] | show <run> | pin|unpin <run> | thin --older-than DAYS [DIR] [--dry-run] | export <run> --out F.trinetra | import F.trinetra --out DIR | query --sql SELECT [DIR] | stale [DIR] | budget <run> [--flown ID] [--knowledge ID] [--jitter ID] [--rpe ID] [--flown-deg DEG] [--knowledge-deg DEG] | refly <run> [--out DIR] [--fsw T]
 
 **Steps**
 
@@ -224,7 +224,7 @@ The results store: every run with its provenance, one line each; one run in full
 5. import: check every entry's name and checksum, then write them into the folder
 6. query: bring the index up to date, then run one read-only SQL statement on its runs and metrics tables
 7. stale: compare every run's engine source, case, scenario and product fingerprints, and the design it flew (when one was in use), with today's and name what differs; exit 1 when any run is stale
-8. budget: read the run's metrics, its case and its product, and print its pointing error budget as pnt's methods give it (the terms gp_0 to gp_4, the total, the room req.ape leaves for alignment and thermal, the verdict) as JSON
+8. budget: read the run's metrics (or a campaign's flown APE and AKE, --flown-deg and --knowledge-deg), its case and its product, and print its pointing error budget as pnt's methods give it (the terms gp_0 to gp_4 and their error classes, the total by the classes: biases linearly, random terms in quadrature, periodic terms at their peak, the room req.ape leaves for alignment and thermal, the verdict, every term not stated named with what would state it, a rotor part that states no imbalance among them, and the RPE row: the case's req.rpe over its window meta.window.req.rpe against the metric --rpe) as JSON
 9. refly: fly the run again from its kept inputs into <store>/refly/<run> and print every metric stored against now
 
 - **Reads:** `matlab_sils/store/results_engine/ (or DIR)`; the case, scenario and product files the runs name (stale, budget); the run's kept inputs (refly)
@@ -1423,17 +1423,18 @@ The requirements traceability matrix: every requirement a case states, what chec
 
 ## pointing_budget.py pointing-budget
 
-The absolute pointing error budget (SPEC rows gp_0 to gp_5) of each fine-pointing scenario: knowledge and control from one flight on today's engine, payload alignment from the product, thermal distortion from the case, rotor jitter from the engine, their root-sum-square against req.ape, and the room req.ape leaves for alignment and thermal. A term nobody states keeps the budget incomplete.
+The absolute pointing error budget (SPEC rows gp_0 to gp_5) of each fine-pointing scenario: knowledge and control from the scenario's Monte Carlo campaign where one flew it (its stored summary, by the interpretation the requirement is read by), else from one flight on today's engine, payload alignment from the product, thermal distortion from the case, rotor jitter from the engine, added by their error classes against req.ape (biases linearly, random terms in quadrature, periodic terms at their peak; S13.6, DR-pnt-001), the room req.ape leaves for alignment and thermal, and the RPE row where the case states req.rpe and its window. A term nobody states keeps the budget incomplete and is named with what would state it (DR-pnt-002).
 
     python3 tools/pointing_budget.py
 
 **Steps**
 
-1. fly each fine-pointing scenario once with the jitter term added
-2. ask the engine for each run's budget (adcs results budget): pnt's methods over the run's metrics, the product's payload alignment, the case's thermal distortion and req.ape: the terms in quadrature, the room and the verdict
-3. write the budget page
+1. fly each fine-pointing scenario once with the jitter term added (and the RPE over the case's window, when the case states req.rpe and meta.window.req.rpe)
+2. find the scenario's Monte Carlo campaign, if one flew it, and its flown APE and AKE
+3. ask the engine for each run's budget (adcs results budget): pnt's methods over the flown values, the product's payload alignment, the case's thermal distortion and req.ape: the terms by their classes, the room, the verdict and the RPE row
+4. write the budget page
 
-- **Reads:** `matlab_sils/data/scenarios/`; `matlab_sils/cases/`; `matlab_sils/data/products/`
+- **Reads:** `matlab_sils/data/scenarios/`; `matlab_sils/cases/`; `matlab_sils/data/products/`; `matlab_sils/store/results_engine/campaigns/*/summary.json`
 - **Writes:** `results/POINTING_BUDGET.md`; `results/pointing_budget.json`
 - **Starts:** `engine/target/release/adcs`
 - **Checks:** the budget's total against the required pointing error

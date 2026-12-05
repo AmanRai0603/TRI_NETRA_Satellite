@@ -27,21 +27,21 @@ function [drawn, cr, cm, img, g, tx, ty, tk] = st_render(r_eh, cr, cm, nc, cam, 
     if ~isempty(l)
         img((l) + 1) = cam.bg;
     end
-    h__814 = 2;
-    if h__814 < 0, h__814 = NaN; else, h__814 = sqrt(h__814); end
-    cmin = cos((cam.fov * h__814));
+    h__812 = 2;
+    if h__812 < 0, h__812 = NaN; else, h__812 = sqrt(h__812); end
+    cmin = cos((cam.fov * h__812));
     s2 = ((2 * cam.psf_px) * cam.psf_px);
     drawn = 0;
     for k = (0):((nc) - 1)
-        h__815 = asils.models.starcat.st_aberrate((cr((k) + 1, :)).', vb);
-        v = [r_eh(1, 1)*h__815(1) + r_eh(1, 2)*h__815(2) + r_eh(1, 3)*h__815(3); r_eh(2, 1)*h__815(1) + r_eh(2, 2)*h__815(2) + r_eh(2, 3)*h__815(3); r_eh(3, 1)*h__815(1) + r_eh(3, 2)*h__815(2) + r_eh(3, 3)*h__815(3)];
+        h__813 = asils.models.starcat.st_aberrate((cr((k) + 1, :)).', vb);
+        v = [r_eh(1, 1)*h__813(1) + r_eh(1, 2)*h__813(2) + r_eh(1, 3)*h__813(3); r_eh(2, 1)*h__813(1) + r_eh(2, 2)*h__813(2) + r_eh(2, 3)*h__813(3); r_eh(3, 1)*h__813(1) + r_eh(3, 2)*h__813(2) + r_eh(3, 3)*h__813(3)];
         if (v(3) > cmin)
             x = (((cam.f * v(1)) / v(3)) + cam.c);
             y = (((cam.f * v(2)) / v(3)) + cam.c);
             if (~((((x < 6) || (y < 6)) || (x > (nf - 5))) || (y > (nf - 5))))
-                h__816 = (10)^(((-(0.4)) * (cm((k) + 1) - 6)));
-                if ~isreal(h__816), h__816 = NaN; end
-                fl = (cam.flux0 * h__816);
+                h__814 = (10)^(((-(0.4)) * (cm((k) + 1) - 6)));
+                if ~isreal(h__814), h__814 = NaN; end
+                fl = (cam.flux0 * h__814);
                 rx = round(x);
                 ry = round(y);
                 w = zeros(9, 9);
@@ -82,12 +82,12 @@ function [drawn, cr, cm, img, g, tx, ty, tk] = st_render(r_eh, cr, cm, nc, cam, 
             [t__730, t__731] = asils.pc.stream_normal(g);
             n2 = t__730;
             g = t__731;
-            h__817 = v3;
-            h__818 = 0;
-            if h__818 > h__817, h__817 = h__818; end
-            h__819 = h__817;
-            if h__819 < 0, h__819 = NaN; else, h__819 = sqrt(h__819); end
-            img((l3) + 1) = ((v3 + (h__819 * n1)) + (cam.read_noise * n2));
+            h__815 = v3;
+            h__816 = 0;
+            if h__816 > h__815, h__815 = h__816; end
+            h__817 = h__815;
+            if h__817 < 0, h__817 = NaN; else, h__817 = sqrt(h__817); end
+            img((l3) + 1) = ((v3 + (h__817 * n1)) + (cam.read_noise * n2));
         end
     end
 end

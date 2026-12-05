@@ -1,7 +1,8 @@
 function [total, room, verdict] = pointing_budget(ape, e_a, e_t, e_j, req)
-%POINTING_BUDGET  The budget against the requirement req [deg]: the total, the root-sum-square of the flown APE and the terms the loop
-%   does not fly (alignment e_a, thermal e_t, jitter e_j); the room req.ape leaves for alignment and thermal together once
-%   the flown loop and the jitter are in, sqrt(max(req^2 - ape^2 - e_j^2, 0)); and the verdict.
+%POINTING_BUDGET  The budget against the requirement req [deg]: the total of the flown APE ape (random), the alignment e_a (bias), the
+%   thermal distortion e_t (periodic) and the jitter e_j (periodic) by their classes; the room req.ape leaves for the
+%   alignment and the thermal distortion together once the flown loop and the jitter are in, req - ape - e_j (the two add
+%   linearly, so the room is a difference), never below 0; and the verdict.
 %   ape: real[1] (passed a plain number)
 %   e_a: real[1] (passed a plain number)
 %   e_t: real[1] (passed a plain number)
@@ -14,17 +15,15 @@ function [total, room, verdict] = pointing_budget(ape, e_a, e_t, e_j, req)
     total = 0;
     room = 0;
     verdict = 0;
-    h__734 = ((((ape * ape) + (e_a * e_a)) + (e_t * e_t)) + (e_j * e_j));
-    if h__734 < 0, h__734 = NaN; else, h__734 = sqrt(h__734); end
-    total = h__734;
-    h__735 = (((req * req) - (ape * ape)) - (e_j * e_j));
-    h__736 = 0;
-    if h__736 > h__735, h__735 = h__736; end
-    h__737 = h__735;
-    if h__737 < 0, h__737 = NaN; else, h__737 = sqrt(h__737); end
-    room = h__737;
+    e = [ape; e_a; e_t; e_j; 0; 0; 0; 0];
+    cls = [1; 0; 2; 2; 0; 0; 0; 0];
+    total = asils.models.pntbudget.pointing_combine(4, e, cls);
+    room = ((req - ape) - e_j);
+    if (room < 0)
+        room = 0;
+    end
     verdict = 2;
-    if ((isnan(e_a) || isnan(e_t)) || isnan(e_j))
+    if (((isnan(ape) || isnan(e_a)) || isnan(e_t)) || isnan(e_j))
         verdict = 0;
     elseif (total <= req)
         verdict = 1;

@@ -7,9 +7,12 @@ use std::path::Path;
 /// range such as the tip-off's. `proposals` holds the developer's UNCONFIRMED reference values, the case's `proposal.<key>` rows (S12.12,
 /// Y14 and Y15, DR-design-004 and DR-gdn-002): value, lo, hi. A proposal is not a requirement: `get` and `span` never see it (so nothing that
 /// sizes takes it); only `flown`, which a run's initial state and a metric's judgement read, does, and says it is unconfirmed.
+/// `meta` holds the text of the other `meta.*` rows (a requirement's interpretation, confidence or window, S13.2 and S13.6), which no
+/// run reads; the pointing budget reads the RPE's window from it.
 #[derive(Clone, Debug, Default)]
 pub struct Case { pub id: String, pub title: String, pub class: String, pub file: String, pub v: BTreeMap<String, f64>,
-                  pub span: BTreeMap<String, (f64, f64)>, pub proposals: BTreeMap<String, (f64, f64, f64)> }
+                  pub span: BTreeMap<String, (f64, f64)>, pub proposals: BTreeMap<String, (f64, f64, f64)>,
+                  pub meta: BTreeMap<String, String> }
 
 fn split(line: &str) -> Vec<String> {
     let (mut f, mut cur, mut inq) = (vec![], String::new(), false);
@@ -65,7 +68,7 @@ impl Case {
                 "meta.case_id" => c.id = f[4].clone(),
                 "meta.title" => c.title = f[4].clone(),
                 "meta.class" => c.class = f[4].trim().to_string(),
-                k if k.starts_with("meta.") => {}
+                k if k.starts_with("meta.") => { c.meta.insert(k.to_string(), f[4].trim().to_string()); }
                 k if k.starts_with("proposal.") => {
                     let at = |i: usize| f.get(i).map(|x| value(x)).unwrap_or(Ok(f64::NAN)).map_err(|e| Error::refused(format!("case {} line {line}: {k} = {e}", p.display())));
                     c.proposals.insert(k["proposal.".len()..].to_string(), (at(4)?, at(5)?, at(6)?));

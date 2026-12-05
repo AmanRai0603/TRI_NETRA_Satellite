@@ -14,11 +14,11 @@ function [ok, s, u] = css_sample(u, d, s_b, nu, nadir_b, earth_ang)
     s = zeros(3, 1);
     c0 = (-((s_b(1)*nadir_b(1) + s_b(2)*nadir_b(2) + s_b(3)*nadir_b(3))));
     if (c0 > 0)
-        h__738 = c0;
+        h__736 = c0;
     else
-        h__738 = 0;
+        h__736 = 0;
     end
-    geo = ((sin(earth_ang) * sin(earth_ang)) * h__738);
+    geo = ((sin(earth_ang) * sin(earth_ang)) * h__736);
     iv = zeros(8, 1);
     g = u.g;
     for j = (0):((d.n) - 1)
@@ -28,16 +28,16 @@ function [ok, s, u] = css_sample(u, d, s_b, nu, nadir_b, earth_ang)
         z = t__588;
         g = t__589;
         if (cs > 0)
-            h__739 = cs;
+            h__737 = cs;
         else
-            h__739 = 0;
+            h__737 = 0;
         end
         if (ce > 0)
-            h__740 = ce;
+            h__738 = ce;
         else
-            h__740 = 0;
+            h__738 = 0;
         end
-        iv((j) + 1) = ((u.scale((j) + 1) * ((nu * h__739) + ((d.albedo * geo) * h__740))) + (d.noise * z));
+        iv((j) + 1) = ((u.scale((j) + 1) * ((nu * h__737) + ((d.albedo * geo) * h__738))) + (d.noise * z));
         if u.dead((j) + 1)
             iv((j) + 1) = 0;
         end
@@ -62,7 +62,7 @@ function [ok, s, u] = css_sample(u, d, s_b, nu, nadir_b, earth_ang)
     ok = ((nu > 0.5) && (sqrt(est(1)*est(1) + est(2)*est(2) + est(3)*est(3)) > 0.3));
     s = [0; 0; 0];
     if ok
-        h__741 = asils.models.facets.unit_or_zero(est);
-        s = [u.r(1, 1)*h__741(1) + u.r(1, 2)*h__741(2) + u.r(1, 3)*h__741(3); u.r(2, 1)*h__741(1) + u.r(2, 2)*h__741(2) + u.r(2, 3)*h__741(3); u.r(3, 1)*h__741(1) + u.r(3, 2)*h__741(2) + u.r(3, 3)*h__741(3)];
+        h__739 = asils.models.facets.unit_or_zero(est);
+        s = [u.r(1, 1)*h__739(1) + u.r(1, 2)*h__739(2) + u.r(1, 3)*h__739(3); u.r(2, 1)*h__739(1) + u.r(2, 2)*h__739(2) + u.r(2, 3)*h__739(3); u.r(3, 1)*h__739(1) + u.r(3, 2)*h__739(2) + u.r(3, 3)*h__739(3)];
     end
 end
