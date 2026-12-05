@@ -5605,3 +5605,124 @@ file = "design/decisions/DR-env-012.toml"
 
 [[revision.decision]]
 file = "design/decisions/DR-vv-010.toml"
+
+[[revision]]
+id = "S13.8"
+at = "2026-12-05T20:00:00Z"
+by = "the developer"
+about = "S3 and TS9's U2 part of docs/S13_INVENTORY.md (S13.8; decisions DR-kpi-003 and DR-vv-011, owner questions 12 and 18, the developer's proposed defaults; unsigned, the owner signs or overrides in the ownership stage). S3: fine_hold_img judges req.ape on the window eclipse_s:60 (the samples within 60 s of each entry into or exit from the shadow, S11.10's kpi_window over the run's shadow factor) beside its whole last orbit, the scenario otherwise as S11.10 left it (replaced). TS9: the tip-off envelope, 2, 10, 20 and 30 deg/s about each principal axis (body x, y, z: principal_inertia puts mass.imin, mass.iint, mass.imax on them), for each case on its integrated chain (mission_ais, mission_img: detumble, then the automatic switch to the nadir hold), the start rate stated (initial.rate body) in place of mission.w0 in a random direction and a diagnostic time_to_mode of the nadir hold added, 24 scenarios (tipoff_<case>_<axis>_<rate>); and the LEOP day, the same chain from the case's own tip-off over 86,400 s (leop_ais, leop_img). Both cases state mass.iint = mass.imax (0.042 kg m^2, UNCONFIRMED), so the 'intermediate' axis is the case's y and is not distinct from the major one in either case. No bound for a degraded tip-off is stated (DR-vv-011 'or degrades within a stated bound'): none is proposed; the detumble is judged against req.detumble as the base chain judges it. The verdicts are the runs', not predicted. No relation, parameter or table changes. DR-kpi-003 and DR-vv-011 are carried as nodes of kind decision"
+
+[[revision.decision]]
+file = "design/decisions/DR-kpi-003.toml"
+
+[[revision.decision]]
+file = "design/decisions/DR-vv-011.toml"
+
+[[revision.case]]
+file = "design/revisions/S13.8/fine_hold_img.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_minor_02.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_minor_10.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_minor_20.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_minor_30.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_intermediate_02.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_intermediate_10.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_intermediate_20.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_intermediate_30.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_major_02.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_major_10.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_major_20.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_ais_major_30.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_minor_02.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_minor_10.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_minor_20.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_minor_30.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_intermediate_02.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_intermediate_10.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_intermediate_20.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_intermediate_30.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_major_02.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_major_10.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_major_20.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/tipoff_img_major_30.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/leop_ais.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.8/leop_img.toml"
+kind = "scenario"

@@ -41,6 +41,13 @@
    "window": "last_orbit"
   },
   {
+   "id": "ape_los_eclipse_60s_p9973",
+   "kind": "ape_los",
+   "requirement": "req.ape",
+   "statistic": "p99.73",
+   "window": "eclipse_s:60"
+  },
+  {
    "diagnostic": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight",
    "id": "ape_3ax_p9973",
    "kind": "ape",
