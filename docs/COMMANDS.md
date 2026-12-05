@@ -18,6 +18,7 @@
 | [`adcs plot`](#adcs-plot) | Figures described as JSON (panels stacked or in a grid; line, step, scatter, histogram and horizontal-bar series; reference lines, notes, legends; linear or log axes), drawn by adcs-plot. The report tools describe every campaign, comparison, trade and solution figure this way; the schema is in engine/crates/adcs-plot/src/lib.rs. |
 | [`adcs oem`](#adcs-oem) | States written as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, keyword-value form, version 3.0), frame ICRF (S13.11, DR-env-012). STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f]; the states are written as given, never rotated. The export comes first; the import and the OPM later. |
 | [`orbit_validation.py orbit-validation`](#orbit_validationpy-orbit-validation) | The orbit validation readers (S13.11, P13, DR-vv-010), ported from matlab_sils/pop/06_validation: read_sp3 (an SP3-a/b/c/d file's epochs, ECEF positions in m and velocities in m/s), rtn_project and rtn_stats (a series in the radial, along-track, cross-track triad of the orbit). The command prints what an SP3 file holds. The ITSG metrics and the TLE reader are not ported. |
+| [`referents.py referents`](#referentspy-referents) | The referents' ledger (S13.12, TS12-BSK, TS12-OREKIT, VAL; DR-vv-009, DR-vv-010): runs the tests that compare the engine with Basilisk (bsk 2.12.2: four attitude scenarios) and Orekit (orekit-jpype 13.1.9.0: GCRF to ITRF, the forces one at a time, a 7-day orbit, the OEM through its parser) and writes what each measured, its bound and its verdict, with the referents that could not be run and why. |
 | [`engine.py build`](#enginepy-build) | Build and test everything that flies: the C flight software, the Rust flight software (host and Cortex-M), the virtual OBC firmware and the Rust engine. |
 | [`engine.py run`](#enginepy-run) | Fly scenarios on the engine in parallel (every scenario when none is named). |
 | [`engine.py mc`](#enginepy-mc) | A seed sweep of one scenario: the same scenario flown with N sensor-noise seeds. |
@@ -346,6 +347,25 @@ The orbit validation readers (S13.11, P13, DR-vv-010), ported from matlab_sils/p
 - **Checks:** tests/test_orbit_validation.py: the printed digits of an SP3-c file, the sp3 package (1.1.1) as the independent parser, the textbook rotation for the RTN triad
 - **Undo:** It writes nothing.
 - **Code:** `tools/orbit_validation.py`
+
+## referents.py referents
+
+The referents' ledger (S13.12, TS12-BSK, TS12-OREKIT, VAL; DR-vv-009, DR-vv-010): runs the tests that compare the engine with Basilisk (bsk 2.12.2: four attitude scenarios) and Orekit (orekit-jpype 13.1.9.0: GCRF to ITRF, the forces one at a time, a 7-day orbit, the OEM through its parser) and writes what each measured, its bound and its verdict, with the referents that could not be run and why.
+
+    python3 tools/referents.py
+
+**Steps**
+
+1. run cargo test --release on engine/crates/adcs-sim-core/tests/basilisk_reference.rs and engine/crates/adcs-pop/tests/orekit_reference.rs with their printed lines
+2. run tests/test_referents.py's OEM-through-Orekit test
+3. write each test's verdict (its outcome; an expected failure is named as a finding) and its printed line, and the blocked referents
+
+- **Reads:** `tests/data/basilisk_reference.txt`; `tests/data/orekit_reference.txt`
+- **Writes:** `results/referents.json`; `results/REFERENTS.md`
+- **Starts:** cargo test; python3 -m unittest test_referents
+- **Checks:** the comparisons are the tests themselves; tests/test_referents.py holds each committed fixture to what its package writes today (python3 tests/data/basilisk_reference_make.py --check, tests/data/orekit_reference_make.py --check)
+- **Undo:** git checkout results/referents.json results/REFERENTS.md
+- **Code:** `tools/referents.py`
 
 ## engine.py build
 

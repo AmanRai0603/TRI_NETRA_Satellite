@@ -153,6 +153,18 @@ runs = []
 checks = "tests/test_orbit_validation.py: the printed digits of an SP3-c file, the sp3 package (1.1.1) as the independent parser, the textbook rotation for the RTN triad"
 undo = "It writes nothing."
 
+[[command]]
+tool = "referents.py"
+name = "referents"
+usage = "python3 tools/referents.py"
+what = "The referents' ledger (S13.12, TS12-BSK, TS12-OREKIT, VAL; DR-vv-009, DR-vv-010): runs the tests that compare the engine with Basilisk (bsk 2.12.2: four attitude scenarios) and Orekit (orekit-jpype 13.1.9.0: GCRF to ITRF, the forces one at a time, a 7-day orbit, the OEM through its parser) and writes what each measured, its bound and its verdict, with the referents that could not be run and why."
+steps = ["run cargo test --release on engine/crates/adcs-sim-core/tests/basilisk_reference.rs and engine/crates/adcs-pop/tests/orekit_reference.rs with their printed lines", "run tests/test_referents.py's OEM-through-Orekit test", "write each test's verdict (its outcome; an expected failure is named as a finding) and its printed line, and the blocked referents"]
+reads = ["tests/data/basilisk_reference.txt", "tests/data/orekit_reference.txt"]
+writes = ["results/referents.json", "results/REFERENTS.md"]
+runs = ["cargo test", "python3 -m unittest test_referents"]
+checks = "the comparisons are the tests themselves; tests/test_referents.py holds each committed fixture to what its package writes today (python3 tests/data/basilisk_reference_make.py --check, tests/data/orekit_reference_make.py --check)"
+undo = "git checkout results/referents.json results/REFERENTS.md"
+
 # ---------------------------------------------------------------- orchestration (Python)
 
 [[command]]
