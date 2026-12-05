@@ -72,7 +72,20 @@ UNITS = {"": 1, "One": 1, "Count": 1, "unit": 1, "Percent": 0.01, "%": 0.01, "De
          "Tesla": 1, "Nanotesla": 1e-9, "Hertz": 1, "KilogramPerCubicMetre": 1,
          # the units the design's own rows state their values and outputs in (S7.19: evaluate reads stated blocks)
          "KgPerCubicMetre": 1, "MetrePerSecond": 1, "KmPerSecond": 1e3, "Pascal": 1, "Kilopascal": 1e3, "PascalSecond": 1,
-         "Microtesla": 1e-6, "Milliwatt": 1e-3, "RiskLevel": 1, "UsDollar": 1}
+         "Microtesla": 1e-6, "Milliwatt": 1e-3, "RiskLevel": 1, "UsDollar": 1,
+         # S13.3 (A11): the arc units a pointing metric is stated in (1 arcsec = 1/3600 deg, 1 arcmin = 1/60 deg), and the radian's symbols
+         "rad": 1, "rad/s": 1, "arcsec": DEG / 3600, "ArcSecond": DEG / 3600, "arcmin": DEG / 60, "ArcMinute": DEG / 60}
+
+
+def si_factor(unit, what):
+    """The factor from a unit to SI. A unit this tool does not convert is refused by name, with what it was the unit of (A11): a
+    metric judged against a requirement is never left out because its unit is not known."""
+    f = UNITS.get(unit or "")
+    if f is None:
+        raise SystemExit(f"{what}: the unit {unit!r} is not one this tool converts to SI (evaluate.UNITS); the value is refused, not left out")
+    return f
+
+
 SELECT = re.compile(r"^(?:(?P<fn>[A-Za-z_]\w*)\.)?(?P<out>[A-Za-z_]\w*)?(?P<idx>(?:\[\d+\])*)$")
 ELEMENT = re.compile(r"^(?P<name>[A-Za-z_]\w*)(?P<idx>(?:\[\d+\])+)$")
 
@@ -294,10 +307,11 @@ def evidence(case, rows=None, senses=None):
                     kinds.setdefault(m["id"], m.get("kind", "none"))
         interps = {i["id"]: i for i in s.get("interpretations", [])}
         for st in s["stats"]:
-            key, fac = keys.get(st["id"]), UNITS.get(st["unit"])
+            key = keys.get(st["id"])
             vals = [v for v in st.get("values", []) if v is not None and math.isfinite(v)]
-            if not key or fac is None or not vals:
+            if not key or not vals:
                 continue
+            fac = si_factor(st["unit"], f"{s['id']}: the metric {st['id']}, judged against {key}")
             runs = [None if x is None else x * fac for x in st.get("values", [])]       # every run, in SI: one with no value is a failure (A1)
             sense = senses.get(key, "<=")
             p, interp = EC.level_for(rows, {"id": st["id"], "kind": kinds.get(st["id"], "none"), "requirement": key})

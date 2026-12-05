@@ -116,6 +116,18 @@ def trace(what):
         pass
 
 
+def parse_level(text, where):
+    """The probability a level column states: a percentage, a plain number from 0 to 100 (A11). A comma, a percent sign, a word,
+    a sign or a number outside 0 .. 100 is refused by name, never read as something near it. Blank is not a level (the caller
+    reads each run). kpistats' p is a fraction in 0 .. 1."""
+    import re
+    t = str(text or "").strip()
+    x = float(t) if re.fullmatch(r"[0-9]+(\.[0-9]*)?|\.[0-9]+", t) else float("nan")
+    if not (0.0 <= x <= 100.0):
+        raise SystemExit(f"{where}: the level {t!r} is not a percentage: a plain number from 0 to 100 (for example 99.73), no comma, sign or percent sign")
+    return round(x / 100.0, 12)
+
+
 def case_rows(case):
     """Every row of a case (matlab_sils/cases/<case>.csv, adcs-case/1) as a dict of its nine
     columns, in file order. The one reader of the case format in the tools; a missing case or a
@@ -129,7 +141,11 @@ def case_rows(case):
         r = csv.DictReader(f)
         if (r.fieldnames or [])[:9] != need:
             raise SystemExit(f"case {_rel(p)}: the header must be {','.join(need)}")
-        return [{k: (row.get(k) or "") for k in need} | {"_line": n} for n, row in enumerate(r, 2)]
+        rows = [{k: (row.get(k) or "") for k in need} | {"_line": n} for n, row in enumerate(r, 2)]
+    for row in rows:
+        if row["level"].strip():
+            parse_level(row["level"], f"case {_rel(p)} line {row['_line']} ({row['key'].strip()})")
+    return rows
 
 
 def case_values(case):

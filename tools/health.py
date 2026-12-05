@@ -124,9 +124,8 @@ def evidence_ranges(case, req_key, req_si, sense):
         for r in s["per_run"]:
             for m in r.get("metrics", []):
                 if m.get("req_key") == req_key and m.get("value") is not None:
-                    fac = evaluate.UNITS.get(m.get("unit") or next((st["unit"] for st in s["stats"] if st["id"] == m["id"]), ""))
-                    if fac is None:
-                        continue
+                    fac = evaluate.si_factor(m.get("unit") or next((st["unit"] for st in s["stats"] if st["id"] == m["id"]), ""),
+                                             f"{s['id']}: the metric {m['id']}, judged against {req_key}")
                     by_k[r["k"]] = (m["id"], m["value"] * fac)
         if not by_k:
             continue
@@ -146,10 +145,9 @@ def evidence_ranges(case, req_key, req_si, sense):
             for m in r.get("metrics", []):
                 if m.get("req_key") == req_key and m.get("value") is not None:
                     st = next((x for x in s["stats"] if x["id"] == m["id"]), None)
-                    fac = evaluate.UNITS.get((st or {}).get("unit", ""))
-                    if fac is not None:
-                        points.append((f"{s['id']} run {r['k']}", m["value"] * fac))
-                        n += 1
+                    fac = evaluate.si_factor((st or {}).get("unit", ""), f"{s['id']}: the metric {m['id']}, judged against {req_key}")
+                    points.append((f"{s['id']} run {r['k']}", m["value"] * fac))
+                    n += 1
         if n:
             sources.append(f"the design loop's Monte Carlo {s['id']} ({n} runs)")
     tornado.sort(key=lambda t: -t["width"])

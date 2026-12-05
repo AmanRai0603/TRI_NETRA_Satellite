@@ -255,7 +255,7 @@ def level_for(rows, metric):
     interp, p = default_claim(metric.get("kind", "none"))
     stated = (by.get(req) or {}).get("level", "").strip()
     if stated:
-        p = round(float(stated) / 100, 12)
+        p = common.parse_level(stated, f"case row {req} level")
         interp = interp if interp != "each_run" else "temporal"
     word = ((by.get(f"meta.interpretation.{req}") or {}).get("value") or "").strip()
     if word:

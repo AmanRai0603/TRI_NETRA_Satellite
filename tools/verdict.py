@@ -13,6 +13,7 @@ Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import json
 import math
 
+import common
 from common import ROOT
 from design_call import call
 
@@ -31,7 +32,7 @@ def level(claim=None, stated=""):
     percentage of its level column), else 0 (each run must meet it)."""
     if claim:
         return float(claim)
-    return float(stated) / 100.0 if str(stated or "").strip() else 0.0
+    return common.parse_level(stated, "the level") if str(stated or "").strip() else 0.0
 
 
 def count(values, limit, sense="<="):
