@@ -273,6 +273,21 @@ function y = call(name, x)
         case 'floquet::fq_certify'
             [o1, o2, o3, o4] = asils.models.floquet.fq_certify(x(1), struct('J', {reshape(x(2:10), 3, 3).'}, 'mtq_meas', {x(11)}, 'mtq_period', {x(12)}, 'roll_axis', {reshape(x(13:15), 3, 1)}, 'mtq_gg_ff', {x(16)}, 'mtq_Kp', {reshape(x(17:19), 3, 1)}, 'mtq_Kd', {reshape(x(20:22), 3, 1)}, 'mtq_eps', {x(23)}, 'mtq_k1', {x(24)}, 'mtq_k2', {x(25)}, 'mtq_k16', {x(26)}, 'mtq_lam16', {x(27)}, 'sb_kp', {x(28)}, 'sb_kd', {x(29)}, 'sb_kroll', {x(30)}, 'sb_kdroll', {x(31)}, 'sb_roll_gate', {x(32)}, 'sun_axis', {reshape(x(33:35), 3, 1)}, 'mtq_Pth', {reshape(x(36:44), 3, 3).'}, 'mtq_Pw', {reshape(x(45:53), 3, 3).'}), reshape(x(54:62), 3, 3).', x(63), x(64));
             y = [reshape(o1, [], 1); double(o2); double(o3); double(o4)];
+        case 'margins::mg_rotor_delay'
+            [o1] = asils.models.margins.mg_rotor_delay(x(1));
+            y = [double(o1)];
+        case 'margins::mg_response'
+            [o1, o2] = asils.models.margins.mg_response(x(1), x(2), x(3), x(4), x(5), x(6), x(7), x(8));
+            y = [double(o1); double(o2)];
+        case 'margins::mg_margins'
+            [o1, o2, o3, o4, o5, o6, o7, o8, o9] = asils.models.margins.mg_margins(x(1), x(2), x(3), x(4), x(5), x(6), x(7));
+            y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); double(o7); double(o8); double(o9)];
+        case 'margins::mg_attitude_gains'
+            [o1, o2, o3] = asils.models.margins.mg_attitude_gains(x(1), x(2), reshape(x(3:5), 3, 1), reshape(x(6:8), 3, 1), reshape(x(9:11), 3, 1), reshape(x(12:20), 3, 3).', x(21), x(22), reshape(x(23:25), 3, 1), reshape(x(26:34), 3, 3).');
+            y = [double(o1); double(o2); double(o3)];
+        case 'margins::mg_detumble_loop'
+            [o1, o2, o3] = asils.models.margins.mg_detumble_loop(x(1), x(2), x(3), x(4));
+            y = [double(o1); double(o2); double(o3)];
         case 'looprules::loop_part'
             [o1] = asils.models.looprules.loop_part(x(1));
             y = [double(o1)];

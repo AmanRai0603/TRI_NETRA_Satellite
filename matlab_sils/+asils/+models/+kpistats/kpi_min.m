@@ -9,9 +9,9 @@ function [c] = kpi_min(a, b)
     if isnan(a)
         c = b;
     else
-        h__678 = a;
-        h__679 = b;
-        if h__679 < h__678, h__678 = h__679; end
-        c = h__678;
+        h__691 = a;
+        h__692 = b;
+        if h__692 < h__691, h__691 = h__692; end
+        c = h__691;
     end
 end

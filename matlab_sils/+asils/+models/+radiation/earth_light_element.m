@@ -20,14 +20,14 @@ function [u, p_sw, p_lw] = earth_light_element(r, z, e1, e2, shat, p_sun, jd, ir
     p_lw = 0;
     q = (r * (1 / 6378137));
     qn = sqrt(q(1)*q(1) + q(2)*q(2) + q(3)*q(3));
-    h__467 = (1 / qn);
-    h__468 = (-(1));
-    if h__468 > h__467, h__467 = h__468; end
-    h__468 = 1;
-    if h__468 < h__467, h__467 = h__468; end
-    h__469 = asin(h__467);
-    if ~isreal(h__469), h__469 = NaN; end
-    deta = (h__469 / 6);
+    h__480 = (1 / qn);
+    h__481 = (-(1));
+    if h__481 > h__480, h__480 = h__481; end
+    h__481 = 1;
+    if h__481 < h__480, h__480 = h__481; end
+    h__482 = asin(h__480);
+    if ~isreal(h__482), h__482 = NaN; end
+    deta = (h__482 / 6);
     eta = ((ir + 0.5) * deta);
     daz = ((2 * pi) / 16);
     az = ((js + 0.5) * daz);
@@ -36,30 +36,30 @@ function [u, p_sw, p_lw] = earth_light_element(r, z, e1, e2, shat, p_sun, jd, ir
     b = (q(1)*u(1) + q(2)*u(2) + q(3)*u(3));
     disc = ((b * b) - ((qn * qn) - 1));
     if (disc > 0)
-        h__470 = disc;
+        h__483 = disc;
     else
-        h__470 = 0;
+        h__483 = 0;
     end
-    h__471 = h__470;
-    if h__471 < 0, h__471 = NaN; else, h__471 = sqrt(h__471); end
-    s = ((-(b)) - h__471);
+    h__484 = h__483;
+    if h__484 < 0, h__484 = NaN; else, h__484 = sqrt(h__484); end
+    s = ((-(b)) - h__484);
     n_el = (q + (u * s));
-    h__472 = n_el(3);
-    h__473 = (-(1));
-    if h__473 > h__472, h__472 = h__473; end
-    h__473 = 1;
-    if h__473 < h__472, h__472 = h__473; end
-    h__474 = asin(h__472);
-    if ~isreal(h__474), h__474 = NaN; end
-    lat = h__474;
+    h__485 = n_el(3);
+    h__486 = (-(1));
+    if h__486 > h__485, h__485 = h__486; end
+    h__486 = 1;
+    if h__486 < h__485, h__485 = h__486; end
+    h__487 = asin(h__485);
+    if ~isreal(h__487), h__487 = NaN; end
+    lat = h__487;
     w = (((se * deta) * daz) / pi);
     cz = (n_el(1)*shat(1) + n_el(2)*shat(2) + n_el(3)*shat(3));
     if (cz > 0)
-        h__475 = (asils.models.albedo.knocke_albedo(lat, jd) * cz);
+        h__488 = (asils.models.albedo.knocke_albedo(lat, jd) * cz);
     else
-        h__475 = 0;
+        h__488 = 0;
     end
-    a = h__475;
+    a = h__488;
     p_sw = ((a * p_sun) * w);
     p_lw = (((asils.models.earthir.knocke_emissivity(lat, jd) / 4) * p_sun) * w);
 end

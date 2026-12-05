@@ -16,6 +16,8 @@
 | [`adcs figures`](#adcs-figures) | A run's figures, the same for an engine run and a MATLAB twin run (both keep manifest.json and channels.csv with the same columns): attitude, disturbance torques, actuators and power, the Sun spin when the run spun up, and with --full the environment, ground track and mode timeline. Drawn by adcs-plot, the one plotting module, as SVG or PDF. |
 | [`adcs report`](#adcs-report) | A run's report: what it flew (scenario, case, product, flight software, seed, duration, engine, result id, input fingerprints), every metric against its requirement with the verdict, and every figure of `adcs figures --full`; as HTML with the figures inline (a print stylesheet, so a browser prints it to PDF) and as PDF. |
 | [`adcs plot`](#adcs-plot) | Figures described as JSON (panels stacked or in a grid; line, step, scatter, histogram and horizontal-bar series; reference lines, notes, legends; linear or log axes), drawn by adcs-plot. The report tools describe every campaign, comparison, trade and solution figure this way; the schema is in engine/crates/adcs-plot/src/lib.rs. |
+| [`adcs oem`](#adcs-oem) | States written as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, keyword-value form, version 3.0), frame ICRF (S13.11, DR-env-012). STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f]; the states are written as given, never rotated. The export comes first; the import and the OPM later. |
+| [`orbit_validation.py orbit-validation`](#orbit_validationpy-orbit-validation) | The orbit validation readers (S13.11, P13, DR-vv-010), ported from matlab_sils/pop/06_validation: read_sp3 (an SP3-a/b/c/d file's epochs, ECEF positions in m and velocities in m/s), rtn_project and rtn_stats (a series in the radial, along-track, cross-track triad of the orbit). The command prints what an SP3 file holds. The ITSG metrics and the TLE reader are not ported. |
 | [`engine.py build`](#enginepy-build) | Build and test everything that flies: the C flight software, the Rust flight software (host and Cortex-M), the virtual OBC firmware and the Rust engine. |
 | [`engine.py run`](#enginepy-run) | Fly scenarios on the engine in parallel (every scenario when none is named). |
 | [`engine.py mc`](#enginepy-mc) | A seed sweep of one scenario: the same scenario flown with N sensor-noise seeds. |
@@ -78,6 +80,7 @@
 | [`verify_nodes.py verify-nodes`](#verify_nodespy-verify-nodes) | Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict. |
 | [`rescore.py rescore`](#rescorepy-rescore) | Re-judge stored runs against the case files as they are now: a changed requirement changes a verdict, not a trajectory. |
 | [`floquet.py floquet`](#floquetpy-floquet) | Floquet multipliers of the coils-only nadir loop: the certificate that the periodic magnetic control is stable. The certificate is ctl's method (ctl_floquet_certificate, docs/S7_INVENTORY.md S7.15b), which the tool asks the engine for: it reads the inputs and writes the answers. |
+| [`margins.py margins`](#marginspy-margins) | The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned. |
 | [`run_matrix.py run-matrix`](#run_matrixpy-run-matrix) | The whole MATLAB-twin test matrix in GNU Octave on N workers, longest jobs first; campaigns and trades collected at the end. |
 | [`twin_refly.py twin-refly`](#twin_reflypy-twin-refly) | The MATLAB twin's stored runs flown again by the twin of today (docs/S7_INVENTORY.md S7.17): every scenario and every campaign the store holds, each staged and then put in place of the old one (never two full copies). Resumable: a run already swapped in or staged is skipped, a run cut short goes on from its checkpoint. status says what is flown, staged, running and left. |
 | [`tokens.py tokens`](#tokenspy-tokens) | The token ledger (docs/PLAN_2_0.md "Working economy"): what each piece of work cost, on which model tier, and whether it ran on the tier .claude/model_policy.toml gives its kind of work. report reads this project's Claude Code transcripts: the main session by tier and day, its context size and cold wakes, and every agent; record keeps the agents in the committed ledger, since transcripts go with the container. |
@@ -306,6 +309,43 @@ Figures described as JSON (panels stacked or in a grid; line, step, scatter, his
 - **Checks:** the JSON description: every kind, scale, layout, limit and grid named and valid (anything else refused with exit 2, by name)
 - **Undo:** Delete the --out file(s).
 - **Code:** `engine/crates/adcs-cli/`
+
+## adcs oem
+
+States written as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, keyword-value form, version 3.0), frame ICRF (S13.11, DR-env-012). STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f]; the states are written as given, never rotated. The export comes first; the import and the OPM later.
+
+    adcs oem STATES.csv --out FILE.oem --creation-date EPOCH --object-id ID --time-system UTC [--originator O] [--object-name N] [--center EARTH] [--frame ICRF]
+
+**Steps**
+
+1. read the states; a header that does not name the units, a short line or a value that is not a number is refused
+2. check the frame (ICRF only), the time system (the standard's names), the epochs (the standard's form, strictly increasing) and that every state is finite
+3. write the message: header, one META block with START_TIME and STOP_TIME the first and last epochs, one line per state
+
+- **Reads:** `STATES.csv`
+- **Writes:** the --out file
+- **Starts:** nothing
+- **Checks:** a frame other than ICRF, a time system the standard does not name, epochs that do not increase, a state that is not finite: refused with exit 2, by name, and nothing is written (engine/crates/adcs-pop/tests/oem.rs; tests/test_oem.py reads the file back with a hand-written reader and with the oem package)
+- **Undo:** Delete the --out file.
+- **Code:** `engine/crates/adcs-cli/`
+
+## orbit_validation.py orbit-validation
+
+The orbit validation readers (S13.11, P13, DR-vv-010), ported from matlab_sils/pop/06_validation: read_sp3 (an SP3-a/b/c/d file's epochs, ECEF positions in m and velocities in m/s), rtn_project and rtn_stats (a series in the radial, along-track, cross-track triad of the orbit). The command prints what an SP3 file holds. The ITSG metrics and the TLE reader are not ported.
+
+    python3 tools/orbit_validation.py sp3 FILE [SAT]
+
+**Steps**
+
+1. read the file; one that is not SP3, whose header epoch count the data does not keep, with no EOF, with epochs that do not increase, or with several satellites when none is named, is refused
+2. print the satellite, its epochs and ECEF positions
+
+- **Reads:** FILE (SP3)
+- **Writes:** nothing
+- **Starts:** nothing
+- **Checks:** tests/test_orbit_validation.py: the printed digits of an SP3-c file, the sp3 package (1.1.1) as the independent parser, the textbook rotation for the RTN triad
+- **Undo:** It writes nothing.
+- **Code:** `tools/orbit_validation.py`
 
 ## engine.py build
 
@@ -1529,6 +1569,25 @@ Floquet multipliers of the coils-only nadir loop: the certificate that the perio
 - **Checks:** the multipliers lie inside the unit circle (the periodic loop is stable)
 - **Undo:** Delete the floquet.json it wrote.
 - **Code:** `tools/floquet.py`
+
+## margins.py margins
+
+The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned.
+
+    python3 tools/margins.py [scenario ...]
+
+**Steps**
+
+1. build each scenario's flight parameters (adcs params) and decode them
+2. ask the design's methods for each mode's loop gains, delay and margins (adcs design call margins::mg_attitude_gains, mg_detumble_loop, mg_rotor_delay, mg_margins)
+3. write the margins, or with scenario names print them only
+
+- **Reads:** `matlab_sils/data/scenarios/`; `matlab_sils/cases/<case>.csv`; `matlab_sils/store/pipeline/<case>/floquet.json`; the flight-software parameters
+- **Writes:** `results/MARGINS.json`; `results/MARGINS.md (not when scenarios are named)`
+- **Starts:** adcs params; adcs design call
+- **Checks:** a mode with no phase margin says 'no margin', a law with no linear loop is refused by name, never given a number
+- **Undo:** Delete results/MARGINS.json and results/MARGINS.md.
+- **Code:** `tools/margins.py`
 
 ## run_matrix.py run-matrix
 

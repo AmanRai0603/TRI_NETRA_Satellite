@@ -8,9 +8,9 @@ function [c] = size_min(a, b)
     if isnan(a)
         c = b;
     else
-        h__117 = a;
-        h__118 = b;
-        if h__118 < h__117, h__117 = h__118; end
-        c = h__117;
+        h__130 = a;
+        h__131 = b;
+        if h__131 < h__130, h__130 = h__131; end
+        c = h__130;
     end
 end

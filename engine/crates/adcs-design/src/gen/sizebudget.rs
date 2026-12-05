@@ -52,9 +52,9 @@ pub fn budget_line(s: i64, na: i64, ns: i64, nb: i64, nn: i64, mass: f64, ps: f6
     n = 1.0;
     let mut counts: [i64; 4] = [na, ns, nb, nn];
     {
-        let __end44: i64 = 4;
+        let __end47: i64 = 4;
         let mut i: i64 = 0;
-        while i < __end44 {
+        while i < __end47 {
             if (counts[(i) as usize] >= 0) {
                 n = (counts[(i) as usize] as f64);
                 if (s == crate::gen::sizebudget::SLOT_COARSE_SUN_SENSORS) {
@@ -108,9 +108,9 @@ pub fn budget_total(m: &mut [f64], p: &mut [f64], pk: &mut [f64], v: &mut [f64],
     peak = 0.0;
     volume = 0.0;
     {
-        let __end45: i64 = k;
+        let __end48: i64 = k;
         let mut i: i64 = 0;
-        while i < __end45 {
+        while i < __end48 {
             mass = (mass + (*m)[(i) as usize]);
             power = (power + (*p)[(i) as usize]);
             peak = (peak + (*pk)[(i) as usize]);
@@ -187,9 +187,9 @@ pub fn budget_growth_total(g: &mut [f64], e: &mut [f64], k: i64) -> (f64, f64) {
     growth = 0.0;
     electronics = 0.0;
     {
-        let __end46: i64 = k;
+        let __end49: i64 = k;
         let mut i: i64 = 0;
-        while i < __end46 {
+        while i < __end49 {
             growth = (growth + (*g)[(i) as usize]);
             electronics = (electronics + (*e)[(i) as usize]);
             i += 1;

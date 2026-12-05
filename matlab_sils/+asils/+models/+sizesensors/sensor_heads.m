@@ -16,10 +16,10 @@ function [n, heads, residual] = sensor_heads(fine, knob)
         heads = [([(-(0.9063)); 0; 0.4226]).'; ([(-(0.9063)); 0; (-(0.4226))]).'];
     end
     if (knob == 1)
-        h__147 = 1;
+        h__160 = 1;
     else
-        h__147 = 2;
+        h__160 = 2;
     end
-    n = h__147;
+    n = h__160;
     residual = 0.00001;
 end

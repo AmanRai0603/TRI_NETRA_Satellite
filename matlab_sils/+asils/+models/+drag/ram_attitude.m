@@ -7,9 +7,9 @@ function [m] = ram_attitude(vrel)
     m = zeros(3, 3);
     x = asils.models.drag.ounit(vrel);
     zref = [0; 0; 1];
-    h__192 = (x(1)*zref(1) + x(2)*zref(2) + x(3)*zref(3));
-    if h__192 < 0, h__192 = -h__192; elseif h__192 == 0, h__192 = 0; end
-    if (h__192 > 0.98)
+    h__205 = (x(1)*zref(1) + x(2)*zref(2) + x(3)*zref(3));
+    if h__205 < 0, h__205 = -h__205; elseif h__205 == 0, h__205 = 0; end
+    if (h__205 > 0.98)
         zref = [0; 1; 0];
     end
     y = asils.models.drag.ounit([zref(2)*x(3) - zref(3)*x(2); zref(3)*x(1) - zref(1)*x(3); zref(1)*x(2) - zref(2)*x(1)]);

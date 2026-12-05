@@ -48,6 +48,11 @@ pub enum Cmd {
                             line, step, scatter, hist and hbar series, reference lines and notes. Several figures into one\n\
                             .svg are written as FILE_1.svg, FILE_2.svg, ...; into one .pdf as a page each.")]
     Plot(PlotArgs),
+    /// write states as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, KVN), frame ICRF
+    #[command(after_help = "STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f].\n\
+                            Refused (exit 2): a frame other than ICRF, a time system the standard does not name, epochs that do not\n\
+                            increase, a state that is not a number. The states are not rotated; the export is first, the import and the OPM later.")]
+    Oem(OemArgs),
 }
 
 #[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq)]
@@ -91,6 +96,36 @@ pub struct PlotArgs {
     /// the file to write: .svg or .pdf
     #[arg(long, value_name = "FILE")]
     pub out: PathBuf,
+}
+
+#[derive(clap::Args, Debug)]
+pub struct OemArgs {
+    /// the states (CSV: epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms)
+    pub states: PathBuf,
+    /// the file to write
+    #[arg(long, value_name = "FILE.oem")]
+    pub out: PathBuf,
+    /// ORIGINATOR
+    #[arg(long, default_value = "TRI-NETRA")]
+    pub originator: String,
+    /// CREATION_DATE (YYYY-MM-DDThh:mm:ss), given so that the same states give the same bytes
+    #[arg(long, value_name = "EPOCH")]
+    pub creation_date: String,
+    /// OBJECT_NAME
+    #[arg(long, default_value = "TRI-NETRA")]
+    pub object_name: String,
+    /// OBJECT_ID
+    #[arg(long)]
+    pub object_id: String,
+    /// CENTER_NAME
+    #[arg(long, default_value = "EARTH")]
+    pub center: String,
+    /// REF_FRAME: ICRF is the only frame written
+    #[arg(long, default_value = "ICRF")]
+    pub frame: String,
+    /// TIME_SYSTEM of the epochs (UTC, TAI, TT, GPS, TDB, ...)
+    #[arg(long)]
+    pub time_system: String,
 }
 
 /// What every command that builds a configuration takes.
@@ -362,7 +397,7 @@ pub fn args(cmd: &Cmd) -> Option<Args> {
             cmd: "size".into(), scenario: z.case.clone(), case: None, fsw: Impl::C, fsw_b: None, seed: 1, out: z.out.clone(),
             set: z.knobs.iter().map(|f| ("knobs".to_string(), f.clone())).collect(), quiet: false, realtime: false, oils: None,
         },
-        Cmd::Results(_) | Cmd::Replay(_) | Cmd::Design(_) | Cmd::Figures(_) | Cmd::Report(_) | Cmd::Plot(_) => return None,
+        Cmd::Results(_) | Cmd::Replay(_) | Cmd::Design(_) | Cmd::Figures(_) | Cmd::Report(_) | Cmd::Plot(_) | Cmd::Oem(_) => return None,
     })
 }
 

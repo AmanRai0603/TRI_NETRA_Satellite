@@ -14,9 +14,9 @@ function [lo] = loop_scale_floor(p, scale_min, k_h)
         if (~asils.models.sizedemand.margin_keeps_floor((k_h * b)))
             b = (b * (1 + 1e-13));
         end
-        h__52 = scale_min;
-        h__53 = b;
-        if h__53 > h__52, h__52 = h__53; end
-        lo = h__52;
+        h__65 = scale_min;
+        h__66 = b;
+        if h__66 > h__65, h__65 = h__66; end
+        lo = h__65;
     end
 end

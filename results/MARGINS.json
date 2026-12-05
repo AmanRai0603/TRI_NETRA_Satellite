@@ -1,0 +1,5841 @@
+{
+ "agile_slew_cmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "agile_slew_fmr_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "agile_slew_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "agile_slew_rw_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "agile_slew_vscmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "detumble_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   }
+  }
+ },
+ "detumble_ais_bangbang": {
+  "case": "ais_3u",
+  "modes": {
+   "detumble": {
+    "law": "bdot_bangbang",
+    "loop": "detumble",
+    "none": "no linear loop: bdot_bangbang is not a linear law (a relay, or a gain in other units)"
+   }
+  }
+ },
+ "detumble_ais_mag": {
+  "case": "ais_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.16657187357026,
+      "dm_ticks": 223.16657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 41.02947840280766,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9869086131097562,
+      "pm_deg": 89.20059181741652,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2269864851883822,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 0.7853981633974482
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.4919430880525,
+      "dm_ticks": 1409.4919430880525,
+      "gm_low_db": null,
+      "gm_up_db": 56.97296815674915,
+      "inertia": 0.042,
+      "modulus_margin": 0.9978324261548072,
+      "pm_deg": 89.87247536134977,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.14321878992735412,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 0.7853981633974482
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.4919430880525,
+      "dm_ticks": 1409.4919430880525,
+      "gm_low_db": null,
+      "gm_up_db": 56.97296815674915,
+      "inertia": 0.042,
+      "modulus_margin": 0.9978324261548072,
+      "pm_deg": 89.87247536134977,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.14321878992735412,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 0.7853981633974482
+     }
+    ],
+    "delay_s": 2.0,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_mag",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   }
+  }
+ },
+ "detumble_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   }
+  }
+ },
+ "detumble_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble_rcs": {
+    "loop": "detumble_rcs",
+    "none": "outside DR-ctl-002's four modes (detumble, nadir hold, fine hold, slew): no attitude loop closed on a margin here"
+   }
+  }
+ },
+ "env_activity_high_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_activity_high_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_activity_low_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_activity_low_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_activity_moderate_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_activity_moderate_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_beta_max_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_beta_max_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_beta_min_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_beta_min_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_season_ais_dec": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_season_ais_jun": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_season_ais_mar": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_season_ais_sep": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "env_season_img_dec": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_season_img_jun": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_season_img_mar": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "env_season_img_sep": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_coils_brownout": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_coils_nack": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_coils_stuck": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gnss_brownout": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gnss_crc": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gnss_nack": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gnss_stuck": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gyro_brownout": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gyro_delay": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gyro_nack": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_gyro_stuck": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_mag_brownout": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_mag_nack": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_mag_stuck": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_mex_brownout": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_mex_can_error": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_mex_nack": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_mex_stuck": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_st_brownout": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_st_crc": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_st_nack": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_st_stuck": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_sun_brownout": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_sun_nack": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_bus_sun_stuck": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_clock_jitter_1us": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_clock_jitter_5ms": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_clock_step_back": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   },
+   "sun_mtq": {
+    "loop": "sun_mtq",
+    "none": "outside DR-ctl-002's four modes (detumble, nadir hold, fine hold, slew): no attitude loop closed on a margin here"
+   }
+  }
+ },
+ "fault_clock_step_fwd": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   },
+   "sun_mtq": {
+    "loop": "sun_mtq",
+    "none": "outside DR-ctl-002's four modes (detumble, nadir hold, fine hold, slew): no attitude loop closed on a margin here"
+   }
+  }
+ },
+ "fault_coil_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   }
+  }
+ },
+ "fault_fsw_reset_day30": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   },
+   "sun_mtq": {
+    "loop": "sun_mtq",
+    "none": "outside DR-ctl-002's four modes (detumble, nadir hold, fine hold, slew): no attitude loop closed on a margin here"
+   }
+  }
+ },
+ "fault_gimbal_cmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_gps_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_gyro_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "fault_gyro_silent": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_st_blind": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_st_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_valve_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fault_wheel_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_cmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_fmr": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_fmr_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_img_lqr": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.04769626832433516,
+      "dm_ticks": 0.4769626832433516,
+      "gm_low_db": 12.866037607211808,
+      "gm_up_db": 2.667049850799876,
+      "inertia": 0.0067,
+      "kd": 0.01707966015827058,
+      "ki": 0.009768599999999992,
+      "kp": 0.01905626053149368,
+      "modulus_margin": 0.11677554243383646,
+      "pm_deg": 7.3042319560555935,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.766941645411509,
+      "wc_rad_s": 2.6728065201174807,
+      "wpc_rad_s": 3.3003915611311663
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.04769626832433516,
+      "dm_ticks": 0.4769626832433516,
+      "gm_low_db": 12.8660376072118,
+      "gm_up_db": 2.6670498507998683,
+      "inertia": 0.042,
+      "kd": 0.10706652636527826,
+      "ki": 0.06123600000000001,
+      "kp": 0.11945715557055744,
+      "modulus_margin": 0.11677554243383646,
+      "pm_deg": 7.3042319560555935,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.766941645411509,
+      "wc_rad_s": 2.6728065201174807,
+      "wpc_rad_s": 3.300391561131165
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.04769626832433516,
+      "dm_ticks": 0.4769626832433516,
+      "gm_low_db": 12.8660376072118,
+      "gm_up_db": 2.6670498507998683,
+      "inertia": 0.042,
+      "kd": 0.10706652636527826,
+      "ki": 0.06123600000000001,
+      "kp": 0.11945715557055744,
+      "modulus_margin": 0.11677554243383646,
+      "pm_deg": 7.3042319560555935,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.766941645411509,
+      "wc_rad_s": 2.6728065201174807,
+      "wpc_rad_s": 3.300391561131165
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "lqr",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_img_smc": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.10446902951463473,
+      "dm_ticks": 1.0446902951463473,
+      "gm_low_db": null,
+      "gm_up_db": 4.311038405461219,
+      "inertia": 0.0067,
+      "kd": 0.0256275,
+      "ki": 0.0,
+      "kp": 0.005427000000000001,
+      "modulus_margin": 0.2483333700269497,
+      "pm_deg": 18.081779381085138,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.3884415613920216,
+      "wc_rad_s": 3.020862606701526,
+      "wpc_rad_s": 4.174453423172307
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.10446902951463473,
+      "dm_ticks": 1.0446902951463473,
+      "gm_low_db": null,
+      "gm_up_db": 4.311038405461223,
+      "inertia": 0.042,
+      "kd": 0.16065000000000002,
+      "ki": 0.0,
+      "kp": 0.03402,
+      "modulus_margin": 0.2483333700269497,
+      "pm_deg": 18.081779381085138,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.3884415613920216,
+      "wc_rad_s": 3.020862606701526,
+      "wpc_rad_s": 4.174453423172308
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.10446902951463473,
+      "dm_ticks": 1.0446902951463473,
+      "gm_low_db": null,
+      "gm_up_db": 4.311038405461223,
+      "inertia": 0.042,
+      "kd": 0.16065000000000002,
+      "ki": 0.0,
+      "kp": 0.03402,
+      "modulus_margin": 0.2483333700269497,
+      "pm_deg": 18.081779381085138,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.3884415613920216,
+      "wc_rad_s": 3.020862606701526,
+      "wpc_rad_s": 4.174453423172308
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "smc",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_rw_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "fine_hold_vscmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "mission_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   },
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "mission_cmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   },
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "mission_fmr": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   },
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "mission_fmr_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   },
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "mission_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   },
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "mission_rw_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   },
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "mission_vscmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "detumble": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 223.66657187357026,
+      "dm_ticks": 223.66657187357026,
+      "gm_low_db": null,
+      "gm_up_db": 43.52825313497367,
+      "inertia": 0.0067,
+      "modulus_margin": 0.9901020530377705,
+      "pm_deg": 89.4004438630624,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.2818382931264449,
+      "wc_rad_s": 0.006976152426732728,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "y",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     },
+     {
+      "axis": "z",
+      "dm_s": 1409.9919430880527,
+      "dm_ticks": 1409.9919430880527,
+      "gm_low_db": null,
+      "gm_up_db": 59.471742888915145,
+      "inertia": 0.042,
+      "modulus_margin": 0.9983686826839062,
+      "pm_deg": 89.90435652101235,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 0.17782794100389201,
+      "wc_rad_s": 0.0011128624109311733,
+      "wpc_rad_s": 1.0471975511965976
+     }
+    ],
+    "delay_s": 1.5,
+    "gain_N_m_s": 4.674022125910929e-05,
+    "law": "bdot_gyro",
+    "loop": "detumble",
+    "rate loop": true,
+    "sample_s": 1.0
+   },
+   "nadir_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "nadir_hold_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "nadir_hold_ais_css": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "safe_mode_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "nadir_mtq": {
+    "floquet": {
+     "certified": true,
+     "dispatched": true,
+     "max_mu": 0.5434925178781909,
+     "source": "matlab_sils/store/pipeline/<case>/floquet.json (S7.15b, kept)"
+    },
+    "law": "mtq_pd",
+    "loop": "nadir hold (magnetic)"
+   }
+  }
+ },
+ "slew_cmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "slew_fmr": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "slew_fmr_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "slew_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "slew_img_lqr": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.04769626832433516,
+      "dm_ticks": 0.4769626832433516,
+      "gm_low_db": 12.866037607211808,
+      "gm_up_db": 2.667049850799876,
+      "inertia": 0.0067,
+      "kd": 0.01707966015827058,
+      "ki": 0.009768599999999992,
+      "kp": 0.01905626053149368,
+      "modulus_margin": 0.11677554243383646,
+      "pm_deg": 7.3042319560555935,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.766941645411509,
+      "wc_rad_s": 2.6728065201174807,
+      "wpc_rad_s": 3.3003915611311663
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.04769626832433516,
+      "dm_ticks": 0.4769626832433516,
+      "gm_low_db": 12.8660376072118,
+      "gm_up_db": 2.6670498507998683,
+      "inertia": 0.042,
+      "kd": 0.10706652636527826,
+      "ki": 0.06123600000000001,
+      "kp": 0.11945715557055744,
+      "modulus_margin": 0.11677554243383646,
+      "pm_deg": 7.3042319560555935,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.766941645411509,
+      "wc_rad_s": 2.6728065201174807,
+      "wpc_rad_s": 3.300391561131165
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.04769626832433516,
+      "dm_ticks": 0.4769626832433516,
+      "gm_low_db": 12.8660376072118,
+      "gm_up_db": 2.6670498507998683,
+      "inertia": 0.042,
+      "kd": 0.10706652636527826,
+      "ki": 0.06123600000000001,
+      "kp": 0.11945715557055744,
+      "modulus_margin": 0.11677554243383646,
+      "pm_deg": 7.3042319560555935,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.766941645411509,
+      "wc_rad_s": 2.6728065201174807,
+      "wpc_rad_s": 3.300391561131165
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "lqr",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "slew_img_smc": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.26838876507502263,
+      "dm_ticks": 2.683887650750226,
+      "gm_low_db": null,
+      "gm_up_db": 8.541374784547918,
+      "inertia": 0.0067,
+      "kd": 0.014204000000000001,
+      "ki": 0.0,
+      "kp": 0.0054269999999999995,
+      "modulus_margin": 0.428829327778491,
+      "pm_deg": 31.414683862866877,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.594179362118812,
+      "wc_rad_s": 2.0428935120547784,
+      "wpc_rad_s": 4.036825661445534
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.26838876507502263,
+      "dm_ticks": 2.683887650750226,
+      "gm_low_db": null,
+      "gm_up_db": 8.541374784547918,
+      "inertia": 0.042,
+      "kd": 0.08904000000000001,
+      "ki": 0.0,
+      "kp": 0.03402,
+      "modulus_margin": 0.42882932777849114,
+      "pm_deg": 31.414683862866877,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.594179362118812,
+      "wc_rad_s": 2.0428935120547784,
+      "wpc_rad_s": 4.036825661445534
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.26838876507502263,
+      "dm_ticks": 2.683887650750226,
+      "gm_low_db": null,
+      "gm_up_db": 8.541374784547918,
+      "inertia": 0.042,
+      "kd": 0.08904000000000001,
+      "ki": 0.0,
+      "kp": 0.03402,
+      "modulus_margin": 0.42882932777849114,
+      "pm_deg": 31.414683862866877,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.594179362118812,
+      "wc_rad_s": 2.0428935120547784,
+      "wpc_rad_s": 4.036825661445534
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "smc",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "slew_rw_rcs": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "slew_vscmg": {
+  "case": "ais_img_3u",
+  "modes": {
+   "slew_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.34472954231515107,
+      "dm_ticks": 3.4472954231515107,
+      "gm_low_db": 21.19360243696847,
+      "gm_up_db": 10.227347560719242,
+      "inertia": 0.0067,
+      "kd": 0.010854,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.33498562313387,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.3447295423151513,
+      "dm_ticks": 3.447295423151513,
+      "gm_low_db": 21.193602436968465,
+      "gm_up_db": 10.227347560719245,
+      "inertia": 0.042,
+      "kd": 0.06804,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.4749789954519243,
+      "pm_deg": 33.334985623133896,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 2.2080047330188957,
+      "wc_rad_s": 1.6877151036181706,
+      "wpc_rad_s": 3.925506964351034
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "slew",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "sun_acq_rotor_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "sun_acq_rotor": {
+    "loop": "sun_acq_rotor",
+    "none": "outside DR-ctl-002's four modes (detumble, nadir hold, fine hold, slew): no attitude loop closed on a margin here"
+   }
+  }
+ },
+ "sun_fine_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "sun_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ },
+ "sun_mtq_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "sun_mtq": {
+    "loop": "sun_mtq",
+    "none": "outside DR-ctl-002's four modes (detumble, nadir hold, fine hold, slew): no attitude loop closed on a margin here"
+   }
+  }
+ },
+ "sun_spin_ais": {
+  "case": "ais_3u",
+  "modes": {
+   "detumble": {
+    "law": "genbdot_l1",
+    "loop": "detumble",
+    "none": "no linear loop: genbdot_l1 is not a linear law (a relay, or a gain in other units)"
+   },
+   "spinup": {
+    "loop": "spinup",
+    "none": "outside DR-ctl-002's four modes (detumble, nadir hold, fine hold, slew): no attitude loop closed on a margin here"
+   }
+  }
+ },
+ "target_img": {
+  "case": "ais_img_3u",
+  "modes": {
+   "target_fine": {
+    "axes": [
+     {
+      "axis": "x",
+      "dm_s": 0.11886197231800279,
+      "dm_ticks": 1.1886197231800277,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.752540129914417,
+      "inertia": 0.0067,
+      "kd": 0.024120000000000003,
+      "ki": 0.0007326450000000001,
+      "kp": 0.005427,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851611,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570747,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "y",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     },
+     {
+      "axis": "z",
+      "dm_s": 0.11886197231800313,
+      "dm_ticks": 1.1886197231800313,
+      "gm_low_db": 28.54307655741625,
+      "gm_up_db": 4.75254012991442,
+      "inertia": 0.042,
+      "kd": 0.1512,
+      "ki": 0.004592700000000001,
+      "kp": 0.03402,
+      "modulus_margin": 0.27014738249908277,
+      "pm_deg": 19.73946276851616,
+      "status": 0,
+      "status_word": "margins",
+      "w_modulus_rad_s": 3.296097121774575,
+      "wc_rad_s": 2.898476368570746,
+      "wpc_rad_s": 4.155153833518346
+     }
+    ],
+    "delay_s": 0.15000000000000002,
+    "law": "pid",
+    "loop": "fine hold",
+    "rate_filter_s": 0.3,
+    "sample_s": 0.1
+   }
+  }
+ }
+}

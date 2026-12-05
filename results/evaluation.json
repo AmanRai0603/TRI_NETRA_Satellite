@@ -619,6 +619,15 @@
     "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
+    "id": "ctl_margin_loops",
+    "group": "ctl",
+    "label": "Margins of each mode's closed loop",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
     "id": "design__sizing_cmg",
     "group": "design",
     "label": "Sizing: CMGs",
@@ -808,6 +817,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_ctl_002",
+    "group": "ctl",
+    "label": "Which loops report margins",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_design_001",
     "group": "design",
     "label": "Solution versus benchmark family policy",
@@ -946,6 +964,15 @@
     "id": "dr_env_011",
     "group": "env",
     "label": "RK78 nodes in the loop",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_env_012",
+    "group": "env",
+    "label": "OEM export",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -1117,6 +1144,15 @@
     "id": "dr_vv_005",
     "group": "vv",
     "label": "Beta extremes",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_010",
+    "group": "vv",
+    "label": "The validation readers and the campaign's scope",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -12682,6 +12718,15 @@
     "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
+    "id": "ctl_margin_loops",
+    "group": "ctl",
+    "label": "Margins of each mode's closed loop",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
     "id": "design__sizing_cmg",
     "group": "design",
     "label": "Sizing: CMGs",
@@ -12871,6 +12916,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_ctl_002",
+    "group": "ctl",
+    "label": "Which loops report margins",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_design_001",
     "group": "design",
     "label": "Solution versus benchmark family policy",
@@ -13009,6 +13063,15 @@
     "id": "dr_env_011",
     "group": "env",
     "label": "RK78 nodes in the loop",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_env_012",
+    "group": "env",
+    "label": "OEM export",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -13180,6 +13243,15 @@
     "id": "dr_vv_005",
     "group": "vv",
     "label": "Beta extremes",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_010",
+    "group": "vv",
+    "label": "The validation readers and the campaign's scope",
     "state": "not computed",
     "si": null,
     "value": "",

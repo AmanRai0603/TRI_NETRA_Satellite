@@ -231,6 +231,44 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             out.push(r.2 as f64);
             out.push(if r.3 { 1.0 } else { 0.0 });
         }
+        "margins::mg_rotor_delay" => {
+            if x.len() != 1 { return None; }
+            let r = crate::margins::mg_rotor_delay(x[0]);
+            out.push(r);
+        }
+        "margins::mg_response" => {
+            if x.len() != 8 { return None; }
+            let r = crate::margins::mg_response(x[0], x[1] as i64, x[2], x[3], x[4], x[5], x[6], x[7]);
+            out.push(r.0);
+            out.push(r.1);
+        }
+        "margins::mg_margins" => {
+            if x.len() != 7 { return None; }
+            let r = crate::margins::mg_margins(x[0] as i64, x[1], x[2], x[3], x[4], x[5], x[6]);
+            out.push(r.0 as f64);
+            out.push(r.1);
+            out.push(r.2);
+            out.push(r.3);
+            out.push(r.4);
+            out.push(r.5);
+            out.push(r.6);
+            out.push(r.7);
+            out.push(r.8);
+        }
+        "margins::mg_attitude_gains" => {
+            if x.len() != 34 { return None; }
+            let r = crate::margins::mg_attitude_gains(x[0] as i64, x[1] as i64, [x[2], x[3], x[4]], [x[5], x[6], x[7]], [x[8], x[9], x[10]], [[x[11], x[12], x[13]], [x[14], x[15], x[16]], [x[17], x[18], x[19]]], x[20], x[21], [x[22], x[23], x[24]], [[x[25], x[26], x[27]], [x[28], x[29], x[30]], [x[31], x[32], x[33]]]);
+            out.push(r.0);
+            out.push(r.1);
+            out.push(r.2);
+        }
+        "margins::mg_detumble_loop" => {
+            if x.len() != 4 { return None; }
+            let r = crate::margins::mg_detumble_loop(x[0] as i64, x[1], x[2], x[3]);
+            out.push(r.0 as f64);
+            out.push(r.1);
+            out.push(r.2);
+        }
         "looprules::loop_part" => {
             if x.len() != 1 { return None; }
             let r = crate::looprules::loop_part(x[0] as i64);

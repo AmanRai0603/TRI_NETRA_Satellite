@@ -15,9 +15,9 @@ function [delta, omega, z] = flexible_mode(fmode, mpart, zeta, axis, j)
     z = 0;
     delta = zeros(3, 1);
     a = (axis - 1);
-    h__155 = (mpart * j((a) + 1, (a) + 1));
-    if h__155 < 0, h__155 = NaN; else, h__155 = sqrt(h__155); end
-    delta((a) + 1) = h__155;
+    h__168 = (mpart * j((a) + 1, (a) + 1));
+    if h__168 < 0, h__168 = NaN; else, h__168 = sqrt(h__168); end
+    delta((a) + 1) = h__168;
     omega = ((2 * pi) * fmode);
     z = zeta;
 end

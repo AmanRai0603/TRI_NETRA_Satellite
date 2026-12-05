@@ -34,11 +34,11 @@ function [n, m, p, pk, v] = budget_line(s, na, ns, nb, nn, mass, ps, pw, pm, pk_
         end
     end
     if isnan(mass)
-        h__112 = 0;
+        h__125 = 0;
     else
-        h__112 = mass;
+        h__125 = mass;
     end
-    mm = h__112;
+    mm = h__125;
     pp = 0;
     if (~isnan(ps))
         pp = ps;
@@ -52,11 +52,11 @@ function [n, m, p, pk, v] = budget_line(s, na, ns, nb, nn, mass, ps, pw, pm, pk_
         pkk = pk_part;
     end
     if isnan(vol)
-        h__113 = 0;
+        h__126 = 0;
     else
-        h__113 = vol;
+        h__126 = vol;
     end
-    vv = h__113;
+    vv = h__126;
     m = (n * mm);
     p = (n * pp);
     pk = (n * pkk);

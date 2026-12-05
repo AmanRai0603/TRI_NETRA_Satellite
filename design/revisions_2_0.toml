@@ -5530,3 +5530,44 @@ from = "stated"
 to = "stated"
 content = [["value", "number", "16.27"], ["value", "source", "DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 9: the star tracker's update gate is the 99.9 % point of chi-square with the rotation vector's 3 degrees of freedom, 16.27 (scipy.stats.chi2.ppf(0.999, 3) = 16.2662); 0 would take every update, as before S13.5; the developer's, unsigned"]]
 why = "the star tracker's update, ungated until S13.5, gated on its own innovation (S6)"
+
+[[revision]]
+id = "S13.7"
+at = "2026-12-05T12:00:00Z"
+by = "the developer"
+about = "T1 of docs/S13_INVENTORY.md (S13.7; decision DR-ctl-002, owner question 1, the developer's proposed default; unsigned, the owner signs or overrides in the ownership stage): the margins of the closed loops each mode flies, from their linearisation: the gain crossover, the phase margin, the delay margin (phase margin over crossover), the gain margins and the modulus margin of one axis of the loop L(s) = (kp + ki/s + kd s/(tf s + 1)) e^(-s Td) / (J s^n), the law's gains on the rotation (PID, LQR, the sliding mode inside its boundary layer), the rate filter's lag (rate_lpf_s) and the sampled loop's delay (one sample and the hold's half sample); the detumble's B-dot rate loop by the mean of the field's projection (2/3) and the coils' duty; a loop with no phase margin says 'no margin' by name, a law with no linear loop (the relay, the generalised L1 law) is refused by name; the magnetic pointing loops keep the Floquet certificate (ctl_floquet_certificate). A new method node of ctl, generated into adcs-design and the twin's package, which tools/margins.py asks (adcs design call). The mu over the dispersion corners of the inventory's design list is not done (docs/S13_PROGRESS.md, open). DR-ctl-002 is carried into the design as a node of kind decision."
+
+[[revision.decision]]
+file = "design/decisions/DR-ctl-002.toml"
+
+[[revision.node]]
+id = "ctl_margin_loops"
+group = "ctl"
+parent = "l3_ctl"
+perspective = "subsystem"
+layer = 3
+label = "Margins of each mode's closed loop"
+behaviour = "method"
+question = "What gain, phase, modulus and delay margins does each mode's closed loop (detumble, nadir hold, fine hold, slew), linearised about its reference with the flight software's gains, its rate filter and its sampling delay, keep?"
+why = "no loop reported a margin (the 'margin' in adcs-sim run.rs is the deadline); DR-ctl-002, the developer's proposal, unsigned: each mode's closed loop reports gain, phase, modulus and delay margins, the magnetic pointing loops keep the Floquet certificate, a loop with no margin says so by name"
+
+[[revision.method]]
+node = "ctl_margin_loops"
+pseudocode = "design/revisions/S13.7/margins.pc"
+path = "ctl/margins.pc"
+transcribes = "no earlier source: new in S13.7. The loop L(s) = C(s) e^(-s Td) / (J s^n) of one axis, the flight law of fsw/pseudocode/05_control.pc (control_law: PID, LQR, sliding mode) and 06 (bdot) linearised about zero error by hand (the error vector is sin(theta/2); fsw-rs/tests/margins_linearisation.rs holds the gains to finite differences of the flight law), swept on a logarithmic grid and each crossing refined by bisection"
+source = "DR-ctl-002 (design/decisions/DR-ctl-002.toml); Astrom and Murray, Feedback Systems (Princeton, 2008), sections 9.3 (the gain, phase and modulus margins, the delay margin) and 10.3; Franklin, Powell and Emami-Naeini, Feedback Control of Dynamic Systems, chapter 6 (the zero-order hold as half a sample of delay)"
+generate = ["adcs-design"]
+why = "the margins of each mode's closed loop as a method of ctl, generated into the engine, which tools/margins.py asks (adcs design call); held to the closed forms of a PD loop with a delay and an integrator with a delay, and to numpy's complex evaluation and scipy.signal (tests/test_margins.py)"
+
+[[revision]]
+id = "S13.11"
+at = "2026-12-05T18:00:00Z"
+by = "the developer"
+about = "OEM and P13 of docs/S13_INVENTORY.md (S13.11; decisions DR-env-012 and DR-vv-010, owner questions 17 and 15, the developer's proposed defaults; unsigned, the owner signs or overrides in the ownership stage). Text only: no relation, parameter, table or flown result changes. DR-env-012 (OEM): the orbit is exported as a CCSDS 502.0-B-3 Orbit Ephemeris Message first, with the frame written as ICRF (the design's inertial frame is the GCRF of its Earth-frame method, which has the axes of the ICRF; the writer does not rotate states, it writes them as given and names the frame), and a frame other than ICRF, a time system the standard does not name and epochs that do not increase are refused, not converted or guessed; the import and the OPM come later. The writer is format code (engine/crates/adcs-pop/src/oem.rs, `adcs oem`), not a model, so the design's statement of the frame is this decision node. DR-vv-010 (P13, the validation readers): they live in Python in tools/ for the campaign (tools/orbit_validation.py: SP3-c/d and the RTN projection); Rust only for the OEM export; the campaign's scope and the hosts it still needs stay named open. Both are carried into the design as nodes of kind decision. The developer's, unsigned"
+
+[[revision.decision]]
+file = "design/decisions/DR-env-012.toml"
+
+[[revision.decision]]
+file = "design/decisions/DR-vv-010.toml"

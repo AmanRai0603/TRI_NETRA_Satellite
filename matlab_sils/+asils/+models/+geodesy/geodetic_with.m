@@ -20,16 +20,16 @@ function [lat, lon, alt] = geodetic_with(r, re, f)
     la = atan2(z, (p * (1 - e2)));
     for k = (0):((5) - 1)
         sph = sin(la);
-        h__288 = (1 - (e2 * (sph * sph)));
-        if h__288 < 0, h__288 = NaN; else, h__288 = sqrt(h__288); end
-        n = (re / h__288);
+        h__301 = (1 - (e2 * (sph * sph)));
+        if h__301 < 0, h__301 = NaN; else, h__301 = sqrt(h__301); end
+        n = (re / h__301);
         al = ((p / cos(la)) - n);
         la = atan2(z, (p * (1 - ((e2 * n) / (n + al)))));
     end
     sph2 = sin(la);
-    h__289 = (1 - (e2 * (sph2 * sph2)));
-    if h__289 < 0, h__289 = NaN; else, h__289 = sqrt(h__289); end
-    n2 = (re / h__289);
+    h__302 = (1 - (e2 * (sph2 * sph2)));
+    if h__302 < 0, h__302 = NaN; else, h__302 = sqrt(h__302); end
+    n2 = (re / h__302);
     alt = ((p / cos(la)) - n2);
     lat = la;
 end

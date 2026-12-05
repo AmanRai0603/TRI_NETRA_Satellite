@@ -49,19 +49,19 @@ function [thrust, f_req, arm_long, arm_short, it_det, it_dump, it_slew, mprop, m
     isp = 60;
     jmax = (-(1.7976931348623157e+308));
     for i = (0):((3) - 1)
-        h__141 = jmax;
-        h__142 = j((i) + 1);
-        if h__142 > h__141, h__141 = h__142; end
-        jmax = h__141;
+        h__154 = jmax;
+        h__155 = j((i) + 1);
+        if h__155 > h__154, h__154 = h__155; end
+        jmax = h__154;
     end
     arm = [(0.45 * bx(2)); (0.45 * bx(1)); (0.45 * bx(1))];
     alpha = asils.models.sizedemand.size_max((tau_req / jmax), ((h_detumble / asils.models.sizercs.rcs_detumble_time()) / jmax));
     fr = (-(1.7976931348623157e+308));
     for i = (0):((3) - 1)
-        h__143 = fr;
-        h__144 = ((j((i) + 1) * alpha) / (2 * arm((i) + 1)));
-        if h__144 > h__143, h__143 = h__144; end
-        fr = h__143;
+        h__156 = fr;
+        h__157 = ((j((i) + 1) * alpha) / (2 * arm((i) + 1)));
+        if h__157 > h__156, h__156 = h__157; end
+        fr = h__156;
     end
     f_req = (fr * s);
     cls = [0.005; 0.01; 0.02; 0.05; 0.1];
@@ -84,9 +84,9 @@ function [thrust, f_req, arm_long, arm_short, it_det, it_dump, it_slew, mprop, m
     mprop = asils.models.sizedemand.size_max(((asils.models.sizercs.rcs_propellant_margin() * (it_det + it_dump)) / (isp * g0)), 0.01);
     mslew = ((asils.models.sizercs.rcs_propellant_margin() * it_slew) / (isp * g0));
     v = ((1.25 * mprop) / 745);
-    h__145 = (((3 * v) / (4 * pi)))^((1 / 3));
-    if ~isreal(h__145), h__145 = NaN; end
-    rtank = h__145;
+    h__158 = (((3 * v) / (4 * pi)))^((1 / 3));
+    if ~isreal(h__158), h__158 = NaN; end
+    rtank = h__158;
     pm = 7000000;
     sig = 250000000;
     t = asils.models.sizedemand.size_max(((pm * rtank) / (2 * sig)), 0.0005);
@@ -98,7 +98,7 @@ function [thrust, f_req, arm_long, arm_short, it_det, it_dump, it_slew, mprop, m
     tank_wall = t;
     arm_long = arm(2);
     arm_short = arm(1);
-    h__146 = (2 * rtank);
-    volume = (((h__146 * h__146 * h__146) * 1000) + 0.05);
+    h__159 = (2 * rtank);
+    volume = (((h__159 * h__159 * h__159) * 1000) + 0.05);
     isp_budget = isp;
 end

@@ -7,6 +7,7 @@ pub mod sizepump;
 pub mod sizering;
 pub mod catderive;
 pub mod floquet;
+pub mod margins;
 pub mod looprules;
 pub mod sizebudget;
 pub mod sizedemand;
