@@ -1,6 +1,7 @@
 """The pointing budget (tools/pointing_budget.py; since S7.14 pnt's methods, generated into the engine and asked through
-`adcs results budget`): terms add in quadrature, the control part is inferred from the flown loop, and a budget with a
-term nobody states never closes. Each check runs a stored run's manifest through the engine, on a data folder whose
+`adcs results budget`): terms add by their class (S13.6, DR-pnt-001: biases linearly, random terms in quadrature, periodic
+terms at their peak), the control part is inferred from the flown loop, and a budget with a term nobody states never
+closes and names it. Each check runs a stored run's manifest through the engine, on a data folder whose
 case and product state what the check needs. Copyright (c) 2026 Agastya.
 """
 import csv
@@ -46,6 +47,8 @@ class Budget(unittest.TestCase):
         if alignment is not None:
             p["payload_alignment_rad"] = alignment
         (root / "data" / "products" / "P.json").write_text(json.dumps(p), encoding="utf-8")
+        shutil.copytree(ROOT / "matlab_sils" / "data" / "parts", root / "data" / "parts")      # a jitter not computed names the
+        shutil.copy(ROOT / "matlab_sils" / "data" / "stated.json", root / "data" / "stated.json")   # rotor parts: the product is read
         run = self.tmp / "run"
         run.mkdir()
         m = metrics or {"ape_los_p9973": 0.006, "ake_los_p9973": 0.002, "budget_jitter": 3.6}    # jitter 3.6 arcsec = 0.001 deg
@@ -59,9 +62,10 @@ class Budget(unittest.TestCase):
         r = self._row({"req.ape": 0.01, "pointing.et": 0.002}, math.radians(0.003))
         self.assertAlmostEqual(r["terms_deg"]["gp_2"], 0.003)
         self.assertAlmostEqual(r["terms_deg"]["gp_4"], 0.001)
-        self.assertAlmostEqual(r["total_deg"], math.sqrt(0.006**2 + 0.003**2 + 0.002**2 + 0.001**2))
-        self.assertEqual(r["verdict"], "closes")
-        self.assertEqual(self._row({"req.ape": 0.006, "pointing.et": 0.002}, math.radians(0.003))["verdict"], "does not close")
+        # the flown APE (random) and the alignment (bias), thermal and jitter (periodic) add linearly: 0.006 + 0.003 + 0.002 + 0.001
+        self.assertAlmostEqual(r["total_deg"], 0.012)
+        self.assertEqual(r["verdict"], "does not close")
+        self.assertEqual(self._row({"req.ape": 0.0125, "pointing.et": 0.002}, math.radians(0.003))["verdict"], "closes")
 
     def test_the_control_part_is_the_flown_ape_less_the_knowledge(self):
         self.assertAlmostEqual(self._row({"req.ape": 0.01}, None, {"ape_los_p9973": 0.005, "ake_los_p9973": 0.003})["terms_deg"]["gp_1"], 0.004)
@@ -70,10 +74,13 @@ class Budget(unittest.TestCase):
 
     def test_an_unstated_term_keeps_the_budget_incomplete_and_names_it(self):
         r = self._row({"req.ape": 0.01}, None)
-        self.assertEqual(list(r), ["scenario", "case", "product", "flown_ape_deg", "terms_deg", "total_deg", "req_ape_deg", "room_gp2_gp3_deg", "verdict"])
-        self.assertEqual(r["verdict"], "incomplete: gp_2, gp_3 not stated")
+        self.assertEqual(list(r), ["scenario", "case", "product", "flown_ape_deg", "flown_from", "terms_deg", "classes", "total_deg",
+                                   "req_ape_deg", "room_gp2_gp3_deg", "verdict", "unstated", "rpe"])
+        self.assertEqual(r["verdict"], "incomplete: gp_2, gp_3 not stated (the product P states no payload_alignment_rad; "
+                                       "the case ais_img_3u states no pointing.et)")
         self.assertIsNone(r["total_deg"])
-        self.assertAlmostEqual(r["room_gp2_gp3_deg"], math.sqrt(0.01**2 - 0.006**2 - 0.001**2))
+        # alignment and thermal add linearly, so the room they share is what req.ape leaves after the flown APE and the jitter
+        self.assertAlmostEqual(r["room_gp2_gp3_deg"], 0.01 - 0.006 - 0.001)
         self.assertEqual(self._row({"req.ape": 0.01}, None, {"ape_los_p9973": 0.006})["terms_deg"]["gp_4"], None, "no jitter metric")
 
     def test_the_tool_computes_no_term_itself(self):

@@ -3168,9 +3168,18 @@ function y = call(name, x)
         case 'pntbudget::pointing_jitter'
             [o1] = asils.models.pntbudget.pointing_jitter(x(1));
             y = [double(o1)];
+        case 'pntbudget::pointing_combine'
+            [o1] = asils.models.pntbudget.pointing_combine(x(1), reshape(x(2:9), 8, 1), reshape(x(10:17), 8, 1));
+            y = [double(o1)];
         case 'pntbudget::pointing_budget'
             [o1, o2, o3] = asils.models.pntbudget.pointing_budget(x(1), x(2), x(3), x(4), x(5));
             y = [double(o1); double(o2); double(o3)];
+        case 'pntbudget::gp_5'
+            [o1] = asils.models.pntbudget.gp_5(reshape(x(1:5), 5, 1));
+            y = [double(o1)];
+        case 'pntbudget::pointing_rpe'
+            [o1] = asils.models.pntbudget.pointing_rpe(x(1), x(2), x(3));
+            y = [double(o1)];
         case 'css::css_new'
             [o1, io2] = asils.models.css.css_new(struct('n', {x(1)}, 'normals', {reshape(x(2:25), 3, 8).'}, 'noise', {x(26)}, 'albedo', {x(27)}, 'scale_sigma', {x(28)}, 'misalign', {x(29)}), reshape(x(30:35), 6, 1), reshape(x(36:41), 6, 1));
             y = [[reshape(o1.scale, [], 1); reshape(o1.dead, [], 1); reshape((o1.r).', [], 1); reshape(o1.g, [], 1)]; reshape(io2, [], 1)];
