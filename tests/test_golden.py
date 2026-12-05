@@ -27,7 +27,7 @@ class Table(unittest.TestCase):
     def test_every_scenario_is_in_the_table(self):
         t = json.loads(golden.TABLE.read_text())
         want = sorted(p.stem for p in DATA.glob("*.json"))
-        self.assertEqual(len(want), 98)       # 80, and S12.15's 18 environment scenarios
+        self.assertEqual(len(want), 124)      # 80, S12.15's 18 environment scenarios and S13.8's 26 (24 tip-offs, 2 LEOP days)
         self.assertEqual(sorted(t["scenarios"]), want)
         for name, r in t["scenarios"].items():
             self.assertTrue(r["metrics"], name)

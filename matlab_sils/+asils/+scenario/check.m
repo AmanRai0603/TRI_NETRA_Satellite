@@ -45,9 +45,10 @@ function check(S, C)
                 bad{end+1} = sprintf('metrics[%d] (%s): judged, so not a diagnostic', i - 1, m.id);
             end
             if isfield(m, 'window') && ~any(strcmp(m.window, K.metric_windows))
-                x = regexp(m.window, '^after_s:([-+0-9.eE]+)$', 'tokens', 'once');
-                if isempty(x) || ~isfinite(str2double(x{1}))
-                    bad{end+1} = sprintf('metrics[%d] (%s).window = "%s": one of %s or after_s:<seconds>', i - 1, m.id, m.window, strjoin(K.metric_windows(:)', ', '));
+                % a timed window, as the engine's schema takes it: after_s:<seconds> or eclipse_s:<half width> (S11.10; S13.8)
+                x = regexp(m.window, '^(after_s|eclipse_s):([-+0-9.eE]+)$', 'tokens', 'once');
+                if isempty(x) || ~isfinite(str2double(x{2}))
+                    bad{end+1} = sprintf('metrics[%d] (%s).window = "%s": one of %s, after_s:<seconds> or eclipse_s:<half width, seconds>', i - 1, m.id, m.window, strjoin(K.metric_windows(:)', ', '));
                 end
             end
         end

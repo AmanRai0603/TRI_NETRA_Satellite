@@ -186,5 +186,32 @@ class Flown(unittest.TestCase):
         self.assertAlmostEqual(w[2], 0.0, delta=1e-12)
 
 
+@unittest.skipUnless(shutil.which("octave-cli"), "GNU Octave is not here")
+class TwinTakesTheWindow(unittest.TestCase):
+    """The twin's scenario check refuses what the engine refuses and takes what it takes: the engine's schema takes
+    eclipse_s:<half width> (schema.rs), so the twin's asils.scenario.check takes fine_hold_img; a bad half width is refused."""
+
+    def check(self, window):
+        S = scenario("fine_hold_img")
+        S["metrics"] = [m for m in S["metrics"] if m["id"] == "ape_los_eclipse_60s_p9973"]
+        S["metrics"][0]["window"] = window
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "s.json"
+            f.write_text(json.dumps(S), encoding="utf-8")
+            code = (f"startup_asils; S = asils.util.readjson('{f}'); C = asils.case.read(fullfile('cases', '{S['case']}.csv')); "
+                    "try, asils.scenario.check(S, C); disp('TAKEN'); catch e, disp(['REFUSED ' e.message]); end")
+            r = subprocess.run(["octave-cli", "--no-gui", "-q", "--eval", code], cwd=ROOT / "matlab_sils",
+                               capture_output=True, text=True, timeout=600)
+        return r.stdout
+
+    def test_eclipse_window_taken(self):
+        self.assertIn("TAKEN", self.check("eclipse_s:60"))
+
+    def test_bad_half_width_refused(self):
+        out = self.check("eclipse_s:soon")
+        self.assertIn("REFUSED", out)
+        self.assertIn("eclipse_s:<half width, seconds>", out)
+
+
 if __name__ == "__main__":
     unittest.main()
