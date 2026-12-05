@@ -8,7 +8,7 @@ function [y] = dtc_interp(x)
     n = (10729 * 24);
     lo = 0;
     hi = n;
-    n__519 = 64; k__518 = 0;
+    n__551 = 64; k__550 = 0;
     while true
         mid = fix(((lo + hi)) / (2));
         if (asils.models.jb2008.dtc_hour(mid) <= x)
@@ -16,9 +16,9 @@ function [y] = dtc_interp(x)
         else
             hi = mid;
         end
-        k__518 = k__518 + 1;
+        k__550 = k__550 + 1;
         if (lo >= hi), break; end
-        if k__518 >= n__519
+        if k__550 >= n__551
             break;
         end
     end

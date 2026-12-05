@@ -24,11 +24,11 @@ function [q0, w0, h, g] = initial_state(att, q_nad, has_g, q_g, w_g, axis, angle
     q0 = zeros(4, 1);
     w0 = zeros(3, 1);
     h = zeros(8, 1);
-    [t__373, t__374] = asils.models.initstate.initial_attitude(att, q_nad, has_g, q_g, axis, angle, g);
-    q0 = t__373;
-    g = t__374;
-    [t__375, t__376] = asils.models.initstate.initial_rate(rate, q0, r, v, value, mag, has_g, q_g, w_g, extra, g);
-    w0 = t__375;
-    g = t__376;
+    [t__405, t__406] = asils.models.initstate.initial_attitude(att, q_nad, has_g, q_g, axis, angle, g);
+    q0 = t__405;
+    g = t__406;
+    [t__407, t__408] = asils.models.initstate.initial_rate(rate, q0, r, v, value, mag, has_g, q_g, w_g, extra, g);
+    w0 = t__407;
+    g = t__408;
     h = asils.models.initstate.initial_momenta(nr, h0, h_target);
 end

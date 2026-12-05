@@ -16,8 +16,8 @@ function [v, x, w, tmp] = kpi_statistic(x, n, st, w, tmp)
             m = (m + 1);
         end
     end
-    [t__563, t__564, t__565] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
-    v = t__563;
-    w = t__564;
-    tmp = t__565;
+    [t__595, t__596, t__597] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
+    v = t__595;
+    w = t__596;
+    tmp = t__597;
 end

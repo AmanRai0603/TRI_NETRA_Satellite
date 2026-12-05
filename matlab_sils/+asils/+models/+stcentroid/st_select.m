@@ -14,7 +14,7 @@ function [v, s] = st_select(s, m, k)
     lo = 0;
     hi = (m - 1);
     found = false;
-    n__640 = (m + 1); k__639 = 0;
+    n__672 = (m + 1); k__671 = 0;
     while true
         if (lo < hi)
             mid = (lo + fix(((hi - lo)) / (2)));
@@ -59,9 +59,9 @@ function [v, s] = st_select(s, m, k)
                 end
             end
         end
-        k__639 = k__639 + 1;
+        k__671 = k__671 + 1;
         if (found || (~(lo < hi))), break; end
-        if k__639 >= n__640
+        if k__671 >= n__672
             break;
         end
     end

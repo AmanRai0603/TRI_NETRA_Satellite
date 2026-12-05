@@ -20,3 +20,4 @@ pub mod activity;
 pub mod fswchoice;
 pub mod math;
 pub mod sensitivity;
+pub mod statreg;

@@ -39,10 +39,10 @@ function [v, w, tmp] = kpi_stat_of(w, m, st, tmp)
             if (st == 4)
                 q = 0.9973;
             end
-            [t__560, t__561, t__562] = asils.models.kpistats.kpi_sort(w, m, tmp);
-            passes = t__560;
-            w = t__561;
-            tmp = t__562;
+            [t__592, t__593, t__594] = asils.models.kpistats.kpi_sort(w, m, tmp);
+            passes = t__592;
+            w = t__593;
+            tmp = t__594;
             k = fix(ceil((q * m)));
             if (k < 1)
                 k = 1;

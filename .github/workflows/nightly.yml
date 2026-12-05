@@ -1,0 +1,44 @@
+# The nightly reduced Monte Carlo (S13.10, TS10; docs/TEST_STRATEGY.md TS10): the first runs of every Monte Carlo
+# campaign (vv_param_reduced_runs, the design's stated size) flown on the engine and compared with the persisted
+# baseline (results/stat_baseline.json) by the two-sample Kolmogorov-Smirnov and Anderson-Darling tests at the
+# design's stated level (vv_param_regression_alpha). A distribution that moved fails the run unless the move is
+# declared in the baseline; the report is kept as an artifact.
+name: nightly
+
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  reduced-mc:
+    name: reduced Monte Carlo against the baseline (tools/stat_regression.py reduced)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: the pinned Rust toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        with:
+          workspaces: engine
+      - name: the engine
+        run: cargo build --locked --release -p adcs-cli -p trinetra-design --manifest-path engine/Cargo.toml
+      - name: python3 tools/stat_regression.py reduced --jobs 4
+        run: |
+          python3 -m pip install -q -r tools/requirements-ci.txt
+          python3 tools/stat_regression.py reduced --jobs 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: reduced-mc
+          path: |
+            results/STAT_REGRESSION.md
+            results/stat_regression.json

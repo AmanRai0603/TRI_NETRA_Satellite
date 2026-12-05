@@ -11,7 +11,7 @@ function [cp, ct] = dria(s, delta, n_o, t, tw)
     cp = 0;
     ct = 0;
     a_t = asils.models.gsi.sesam(n_o, t);
-    [t__506, t__507] = asils.models.gsi.sentman(s, delta, a_t, tw, t);
-    cp = t__506;
-    ct = t__507;
+    [t__538, t__539] = asils.models.gsi.sentman(s, delta, a_t, tw, t);
+    cp = t__538;
+    ct = t__539;
 end

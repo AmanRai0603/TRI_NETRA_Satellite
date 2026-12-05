@@ -10,7 +10,7 @@ function [y] = sol_interp(j, x)
     n = 10729;
     lo = 0;
     hi = n;
-    n__517 = 64; k__516 = 0;
+    n__549 = 64; k__548 = 0;
     while true
         mid = fix(((lo + hi)) / (2));
         if (asils.models.jb2008.sol_day(mid) <= x)
@@ -18,9 +18,9 @@ function [y] = sol_interp(j, x)
         else
             hi = mid;
         end
-        k__516 = k__516 + 1;
+        k__548 = k__548 + 1;
         if (lo >= hi), break; end
-        if k__516 >= n__517
+        if k__548 >= n__549
             break;
         end
     end

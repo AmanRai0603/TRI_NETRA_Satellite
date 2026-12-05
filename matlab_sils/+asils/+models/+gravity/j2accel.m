@@ -36,14 +36,14 @@ function [a, c, s, f1, f2, v, w] = j2accel(r, mu, re, j, nj, use_sh, c, s, f1, f
         end
         if use_sh
             maxn = (nj + 1);
-            [t__499, t__500, t__501, t__502, t__503, t__504, t__505] = asils.models.gravity.sph_accel(r, mu, re, maxn, maxn, 0, c, s, f1, f2, v, w);
-            sh = t__499;
-            c = t__500;
-            s = t__501;
-            f1 = t__502;
-            f2 = t__503;
-            v = t__504;
-            w = t__505;
+            [t__531, t__532, t__533, t__534, t__535, t__536, t__537] = asils.models.gravity.sph_accel(r, mu, re, maxn, maxn, 0, c, s, f1, f2, v, w);
+            sh = t__531;
+            c = t__532;
+            s = t__533;
+            f1 = t__534;
+            f2 = t__535;
+            v = t__536;
+            w = t__537;
             tb = asils.models.gravity.two_body(r, mu);
             i = ((0):((3) - 1)).';
             a((i) + 1) = ((reshape(a((i) + 1), [], 1) + reshape(sh((i) + 1), [], 1)) - reshape(tb((i) + 1), [], 1));

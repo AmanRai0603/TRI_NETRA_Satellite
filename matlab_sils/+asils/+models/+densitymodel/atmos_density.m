@@ -38,25 +38,25 @@ function [st, a] = atmos_density(model, alt_km, lat_deg, lon_deg, lst_h, doy, ut
         st = 11;
     elseif (model == 3)
         if (drv == 1)
-            [t__387, t__388] = asils.models.densitymodel.dtm2020_atm(alt_km, lat_deg, lon_deg, lst_h, doy, f107, f107a, akp);
-            st = t__387;
-            a = t__388;
+            [t__419, t__420] = asils.models.densitymodel.dtm2020_atm(alt_km, lat_deg, lon_deg, lst_h, doy, f107, f107a, akp);
+            st = t__419;
+            a = t__420;
         else
             st = 1;
         end
     elseif (model == 4)
         if (drv == 2)
-            [t__389, t__390] = asils.models.densitymodel.dtm2020_research_atm(alt_km, lat_deg, lon_deg, lst_h, doy, utc, f30, f30_bar, ap60, f30_is_derived);
-            st = t__389;
-            a = t__390;
+            [t__421, t__422] = asils.models.densitymodel.dtm2020_research_atm(alt_km, lat_deg, lon_deg, lst_h, doy, utc, f30, f30_bar, ap60, f30_is_derived);
+            st = t__421;
+            a = t__422;
         else
             st = 4;
         end
     else
         if (drv == 3)
-            [t__391, t__392] = asils.models.densitymodel.jb2008_atm(alt_km, lat_deg, lon_deg, utc, has_tinf, tinf);
-            st = t__391;
-            a = t__392;
+            [t__423, t__424] = asils.models.densitymodel.jb2008_atm(alt_km, lat_deg, lon_deg, utc, has_tinf, tinf);
+            st = t__423;
+            a = t__424;
         else
             st = 7;
         end

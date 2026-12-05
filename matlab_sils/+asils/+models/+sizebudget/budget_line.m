@@ -26,8 +26,8 @@ function [n, m, p, pk, v] = budget_line(s, na, ns, nb, nn, mass, ps, pw, pm, pk_
     v = 0;
     n = 1;
     counts = [na; ns; nb; nn];
-    t__355 = ((0):((4) - 1)).';
-    for i = t__355(logical((counts((t__355) + 1) >= 0))).'
+    t__387 = ((0):((4) - 1)).';
+    for i = t__387(logical((counts((t__387) + 1) >= 0))).'
         n = counts((i) + 1);
         if (s == 12)
             n = 1;

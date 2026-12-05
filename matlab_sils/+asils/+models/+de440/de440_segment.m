@@ -14,8 +14,8 @@ function [ok, pos, vel] = de440_segment(seg, et)
     pos = zeros(3, 1);
     vel = zeros(3, 1);
     if ok
-        [t__385, t__386] = asils.models.de440.cheb_state(rec, nc, et);
-        pos = t__385;
-        vel = t__386;
+        [t__417, t__418] = asils.models.de440.cheb_state(rec, nc, et);
+        pos = t__417;
+        vel = t__418;
     end
 end

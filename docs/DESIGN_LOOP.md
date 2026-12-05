@@ -82,7 +82,11 @@ catalogue's derive rule a method of catalogue, and the loop's rules (converge, t
 ring) methods of design, all generated into `adcs-design` (`tools/engine_build.py`); the crate keeps the survey's
 step order and the files' formats, and the loop's tools ask the engine for the rules (`adcs design call`,
 `tools/design_call.py`). The robustness rule and the spare ring are the same kind of rule, `design_loop_robustness`
-and `design_loop_redundancy`. The Floquet certificate (node certify) is ctl's analysis method since S7.15b
+and `design_loop_redundancy`. Since S13.10 (Y6, DR-design-006) the robustness rule checks its own moves: each move
+is flown at the next pass and undone, its lever closed, when the worst pass rate of its class did not rise; a move whose
+sizing takes the family over a stated mass limit is blocked and the family reported infeasible with that cause; a
+performance failure all of whose failing runs lie beyond the fine loop's capture angle is gross and asks no authority; and
+the previous pass's Monte Carlo is kept as `mc_pass_<n>` with its failing runs. The Floquet certificate (node certify) is ctl's analysis method since S7.15b
 (`ctl_floquet_certificate`, generated into `adcs-design`; the owner's decision 3): `tools/floquet.py` reads the inputs,
 asks the engine (`adcs design call floquet::...`) and writes `floquet.json`. Its multipliers are the toolbox's `eig`, not
 numpy's: within 1e-12 of the committed results with every verdict the same, not bit for bit (docs/S7_INVENTORY.md S7.15b).

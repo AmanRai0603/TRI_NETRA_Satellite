@@ -54,8 +54,8 @@ function [n, blank] = demand_blanks(dump_h, ake, detumble_min, slew_s, wmax, san
         blank(10) = 1;
     end
     n = 0;
-    t__360 = ((0):((10) - 1)).';
-    for i = t__360(logical((blank((t__360) + 1) > 0.5))).'
+    t__392 = ((0):((10) - 1)).';
+    for i = t__392(logical((blank((t__392) + 1) > 0.5))).'
         n = (n + 1);
     end
 end

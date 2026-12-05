@@ -17,8 +17,8 @@ function [v, x, w, tmp] = kpi_statistic_sense(x, n, st, sense_min, w, tmp)
             m = (m + 1);
         end
     end
-    [t__575, t__576, t__577] = asils.models.kpistats.kpi_stat_of_sense(w, m, st, sense_min, tmp);
-    v = t__575;
-    w = t__576;
-    tmp = t__577;
+    [t__607, t__608, t__609] = asils.models.kpistats.kpi_stat_of_sense(w, m, st, sense_min, tmp);
+    v = t__607;
+    w = t__608;
+    tmp = t__609;
 end

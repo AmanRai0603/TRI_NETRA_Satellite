@@ -5834,3 +5834,60 @@ kind = "scenario"
 [[revision.case]]
 file = "design/revisions/S13.8/leop_img.toml"
 kind = "scenario"
+
+[[revision]]
+id = "S13.10"
+at = "2026-12-05T23:00:00Z"
+by = "the developer"
+about = "Y6 and TS10 of docs/S13_INVENTORY.md (S13.10; decision DR-design-006, owner question 8, the developer's proposed default; unsigned, the owner signs or overrides in the ownership stage). Y6: the design loop's Monte Carlo feedback (design_loop_robustness, looprules' loop_robust) checks its own moves: a move after which the worst pass rate of its class's requirements did not rise is undone and its lever closed (loop_robust_helped), and a closed lever is blocked by name, never moved again; a move whose sizing takes the family's mass over a stated mass limit (req.mass, resources.malloc) is blocked and the family reported infeasible with that cause (loop_robust_budget, DR-design-006); a performance failure all of whose failing runs lie beyond the class's stated boundary is gross, not an authority shortfall, and raises no authority (loop_robust_gross: for the fine class the fine loop's capture angle fsw_param_capture_deg, the developer's choice of boundary, unsigned; the coarse class states none and its failures are not classed). TS10: a new method node of vv, vv_statistical_regression (module statreg, generated into adcs-design, which tools/stat_regression.py asks): the two-sample Kolmogorov-Smirnov statistic with its exact p (Hodges 1957), the Anderson-Darling k-sample statistic for two samples with its interpolated significance (Scholz and Stephens 1987), the exact bootstrap interval of a percentile (Efron 1979) and the running percentile; the level below which a campaign's distribution has moved (vv_param_regression_alpha 0.01) and the reduced Monte Carlo's size (vv_param_reduced_runs 100) are stated parameters of vv, from docs/TEST_STRATEGY.md TS10 (the developer's, unsigned). DR-design-006 is carried into the design as a node of kind decision. S1 (the attribution of failing runs) is a tool (tools/attribution.py) and changes no design."
+
+[[revision.decision]]
+file = "design/decisions/DR-design-006.toml"
+
+[[revision.method]]
+nodes = ["design_loop_converge", "design_loop_robustness", "design_loop_redundancy"]
+pseudocode = "design/revisions/S13.10/looprules.pc"
+path = "design/looprules.pc"
+transcribes = "design/revisions/S11.8b/looprules.pc as S11.8b left it, with loop_robust taking whether a performance failure has a run that is not gross and the levers an earlier move closed (four new events: robust_gross, robust_closed_lambda, robust_closed_authority, robust_closed_star_tracker), and three new functions: loop_robust_gross, loop_robust_helped, loop_robust_budget"
+source = "DR-design-006 (design/decisions/DR-design-006.toml: a robustness move that breaks the mass budget is blocked and the family reported infeasible with the cause); docs/TECHNICAL_ROADMAP.md Y6 (classify failures by cause, revert if no gain, respect the budget, keep failing runs); docs/S13_INVENTORY.md Y6; the fine loop's capture angle fsw_param_capture_deg (design/revisions/S11.6/steplaws.pc: beyond it the guidance captures with a large-angle manoeuvre)"
+generate = ["adcs-design"]
+uses = ["design/sizedemand.pc"]
+why = "the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6)"
+
+[[revision.node]]
+id = "vv_statistical_regression"
+group = "vv"
+parent = "v2"
+label = "Statistical regression of the campaigns"
+behaviour = "method"
+question = "Has a campaign's distribution of a judged metric moved against its persisted baseline (two-sample Kolmogorov-Smirnov and Anderson-Darling at the stated level), and is its 99.73rd percentile pinned by its runs (the running percentile against its bootstrap interval)?"
+why = "no statistical regression or convergence evidence: no KS or Anderson-Darling against a persisted baseline, no running p99.73 with a bootstrap interval, no nightly reduced Monte Carlo (docs/S13_INVENTORY.md TS10; docs/TEST_STRATEGY.md TS10)"
+
+[[revision.method]]
+node = "vv_statistical_regression"
+pseudocode = "design/revisions/S13.10/statreg.pc"
+path = "vv/statreg.pc"
+transcribes = "no earlier source: new in S13.10. The two-sample Kolmogorov-Smirnov statistic (Smirnov 1939) and its exact p by the lattice paths (Hodges 1957); the Anderson-Darling k-sample statistic, midrank form, its standardisation and its significance by table 2 of Scholz and Stephens (1987), interpolated as SciPy's anderson_ksamp does; the exact bootstrap distribution of an order statistic (Efron 1979, section 3) and its percentile interval; the percentile's rank as kpistats' kpi_stat_of_sense takes it"
+source = "docs/TEST_STRATEGY.md TS10; Smirnov, N. (1939), Bulletin Mathematique de l'Universite de Moscou 2(2); Hodges, J. L. (1957), The significance probability of the Smirnov two-sample test, Arkiv for Matematik 3; Scholz, F. W. and Stephens, M. A. (1987), K-sample Anderson-Darling tests, Journal of the American Statistical Association 82(399); Efron, B. (1979), Bootstrap methods: another look at the jackknife, Annals of Statistics 7(1)"
+generate = ["adcs-design"]
+why = "the regression tests and the convergence interval as a method of vv, generated into the engine, which tools/stat_regression.py asks (adcs design call); held to SciPy's ks_2samp (exact) and anderson_ksamp, SciPy's binomial survival function and a NumPy bootstrap (tests/test_s13_10_statistics.py)"
+
+[[revision.node]]
+id = "vv_param_regression_alpha"
+group = "vv"
+parent = "v2"
+label = "Statistical regression level"
+behaviour = "stated"
+question = "Below which p of the Kolmogorov-Smirnov or Anderson-Darling test has a campaign's distribution of a metric moved from its baseline (a move fails unless it is declared)?"
+content = [["value", "number", "0.01"], ["value", "source", "docs/TEST_STRATEGY.md TS10 ('fail at p < 0.01 unless declared') and docs/S13_INVENTORY.md TS10; the developer's, unsigned"]]
+why = "the regression's level as one node to change"
+
+[[revision.node]]
+id = "vv_param_reduced_runs"
+group = "vv"
+parent = "v2"
+label = "Reduced Monte Carlo runs"
+behaviour = "stated"
+question = "How many runs of each Monte Carlo campaign does the nightly reduced Monte Carlo fly against the baseline?"
+content = [["value", "number", "100"], ["value", "source", "docs/TEST_STRATEGY.md TS10 ('nightly reduced MC (100 runs)'); the developer's, unsigned"]]
+why = "the nightly's size as one node to change"

@@ -41,9 +41,9 @@ function [nout, e, t, idx, sums, cnt, out] = kpi_ecss(k, los, e, bs, t, idx, ni,
             cnt((j) + 1) = 0;
             if ((tj - delta) >= (t0 - 1e-9))
                 for q = (lo):(((j + 1)) - 1)
-                    [t__536, t__537] = asils.models.kpiecss.kpi_ecss_vec(e, idx((q) + 1), los, b);
-                    v = t__536;
-                    e = t__537;
+                    [t__568, t__569] = asils.models.kpiecss.kpi_ecss_vec(e, idx((q) + 1), los, b);
+                    v = t__568;
+                    e = t__569;
                     if ((isfinite(v(1)) && isfinite(v(2))) && isfinite(v(3)))
                         sums(((3 * j)) + 1) = (sums(((3 * j)) + 1) + v(1));
                         sums((((3 * j) + 1)) + 1) = (sums((((3 * j) + 1)) + 1) + v(2));
@@ -64,9 +64,9 @@ function [nout, e, t, idx, sums, cnt, out] = kpi_ecss(k, los, e, bs, t, idx, ni,
             if (cnt((j) + 1) > 0)
                 m = [sums(((3 * j)) + 1); sums((((3 * j) + 1)) + 1); sums((((3 * j) + 2)) + 1)];
                 if (k == 0)
-                    [t__538, t__539] = asils.models.kpiecss.kpi_ecss_vec(e, idx((j) + 1), los, b);
-                    v = t__538;
-                    e = t__539;
+                    [t__570, t__571] = asils.models.kpiecss.kpi_ecss_vec(e, idx((j) + 1), los, b);
+                    v = t__570;
+                    e = t__571;
                     if ((isfinite(v(1)) && isfinite(v(2))) && isfinite(v(3)))
                         h__679 = (v - m);
                         out((nout) + 1) = (sqrt(h__679(1)*h__679(1) + h__679(2)*h__679(2) + h__679(3)*h__679(3)) * (180 / pi));

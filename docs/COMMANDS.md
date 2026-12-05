@@ -83,6 +83,8 @@
 | [`floquet.py floquet`](#floquetpy-floquet) | Floquet multipliers of the coils-only nadir loop: the certificate that the periodic magnetic control is stable. The certificate is ctl's method (ctl_floquet_certificate, docs/S7_INVENTORY.md S7.15b), which the tool asks the engine for: it reads the inputs and writes the answers. |
 | [`margins.py margins`](#marginspy-margins) | The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned. |
 | [`sensitivity.py sensitivity`](#sensitivitypy-sensitivity) | Which dispersions drive each requirement an edge campaign judges, and the corner of the dispersions' box most adverse to it (S13.9, T2 then A9, DR-vv-006, the developer's proposal, unsigned). Morris screening (r trajectories on p levels), the Sobol indices when Morris ranks more than the stated number of factors (flown only with --sobol), and a seeded search within a budget of runs from a sign table, each flown on the campaign's own adverse run; the sample sizes are the design's stated parameters (vv_param_*) and the statistics its method (vv_sensitivity_search). The corners found are stated in the edge campaigns by a design revision, never written by the tool. Reported, never tuned. |
+| [`attribution.py attribution`](#attributionpy-attribution) | The failing runs of the Monte Carlo campaigns, attributed (S13.10, S1). Each failing run of a stored campaign is flown again as drawn, once with each dispersion at nominal (its settings dropped, the run's stream and every other draw unmoved) and once with every dispersion at nominal; the named driver of a requirement the run fails is the dispersion whose reset makes it pass, else 'no single driver', or 'fails at nominal' when the nominal run fails it too. A seeded control run (mc_slew_cmg run 1 with its residual dipole forced) is attributed first and must name its forced cause. Reported, never tuned. |
+| [`stat_regression.py stat-regression`](#stat_regressionpy-stat-regression) | Statistical regression and convergence of the Monte Carlo campaigns (S13.10, TS10). baseline persists every stored Monte Carlo campaign's per-run values of each judged metric with its percentiles and Clopper-Pearson bounds; check holds the stored campaigns to it by the two-sample Kolmogorov-Smirnov and Anderson-Darling tests at the stated level (a move fails unless declared in the baseline); reduced is the nightly reduced Monte Carlo (the first vv_param_reduced_runs runs of each campaign flown on this engine against the baseline); convergence shows the running 99.73rd percentile against the exact bootstrap interval of the percentile. Every statistic is the design's (vv_statistical_regression). |
 | [`run_matrix.py run-matrix`](#run_matrixpy-run-matrix) | The whole MATLAB-twin test matrix in GNU Octave on N workers, longest jobs first; campaigns and trades collected at the end. |
 | [`twin_refly.py twin-refly`](#twin_reflypy-twin-refly) | The MATLAB twin's stored runs flown again by the twin of today (docs/S7_INVENTORY.md S7.17): every scenario and every campaign the store holds, each staged and then put in place of the old one (never two full copies). Resumable: a run already swapped in or staged is skipped, a run cut short goes on from its checkpoint. status says what is flown, staged, running and left. |
 | [`tokens.py tokens`](#tokenspy-tokens) | The token ledger (docs/PLAN_2_0.md "Working economy"): what each piece of work cost, on which model tier, and whether it ran on the tier .claude/model_policy.toml gives its kind of work. report reads this project's Claude Code transcripts: the main session by tier and day, its context size and cold wakes, and every agent; record keeps the agents in the committed ledger, since transcripts go with the container. |
@@ -1631,6 +1633,48 @@ Which dispersions drive each requirement an edge campaign judges, and the corner
 - **Checks:** tests/test_s13_9_sensitivity.py: Morris ranks y = x1 + 10 x2 + 0 x3 by its coefficients, the Ishigami indices, the adverse corner of y = 3 - x1 + x2 is (lo, hi), the same seed finds the same corner within the budget
 - **Undo:** Delete results/sensitivity.json and results/SENSITIVITY.md.
 - **Code:** `tools/sensitivity.py`
+
+## attribution.py attribution
+
+The failing runs of the Monte Carlo campaigns, attributed (S13.10, S1). Each failing run of a stored campaign is flown again as drawn, once with each dispersion at nominal (its settings dropped, the run's stream and every other draw unmoved) and once with every dispersion at nominal; the named driver of a requirement the run fails is the dispersion whose reset makes it pass, else 'no single driver', or 'fails at nominal' when the nominal run fails it too. A seeded control run (mc_slew_cmg run 1 with its residual dipole forced) is attributed first and must name its forced cause. Reported, never tuned.
+
+    python3 tools/attribution.py [CAMPAIGN ...] [--jobs N] [--runs K,K,..] [--no-control]
+
+**Steps**
+
+1. attribute the seeded control run
+2. read each campaign's failing runs from its stored summary
+3. fly the campaign's nominal run (every dispersion at nominal, run 1's stream)
+4. fly each failing run as drawn, with each dispersion at nominal and with every one at nominal
+5. name the drivers and write the report after every batch
+
+- **Reads:** `matlab_sils/data/campaigns/mc_*.json`; `matlab_sils/store/results_engine/campaigns/*/summary.json`; `matlab_sils/data/scenarios/`; `matlab_sils/cases/<case>.csv`
+- **Writes:** `results/attribution.json`; `results/ATTRIBUTION.md`; `build/attribution/ (each run's folder, removed when read)`
+- **Starts:** adcs run
+- **Checks:** tests/test_s13_10_attribution.py: a reset drops exactly that dispersion's settings, the reset that makes a run pass is its driver, a stand-in flight names its driver, the engine's control run with a forced residual dipole names it
+- **Undo:** Delete results/attribution.json and results/ATTRIBUTION.md.
+- **Code:** `tools/attribution.py`
+
+## stat_regression.py stat-regression
+
+Statistical regression and convergence of the Monte Carlo campaigns (S13.10, TS10). baseline persists every stored Monte Carlo campaign's per-run values of each judged metric with its percentiles and Clopper-Pearson bounds; check holds the stored campaigns to it by the two-sample Kolmogorov-Smirnov and Anderson-Darling tests at the stated level (a move fails unless declared in the baseline); reduced is the nightly reduced Monte Carlo (the first vv_param_reduced_runs runs of each campaign flown on this engine against the baseline); convergence shows the running 99.73rd percentile against the exact bootstrap interval of the percentile. Every statistic is the design's (vv_statistical_regression).
+
+    python3 tools/stat_regression.py baseline|check|reduced|convergence [CAMPAIGN ...] [--runs N] [--jobs J]
+
+**Steps**
+
+1. read the level and the reduced size the design states (matlab_sils/data/stated.json)
+2. baseline: take each stored campaign's values, percentiles and bounds
+3. check or reduced: compare each judged metric with the baseline (adcs design call statreg::sr_ks_2samp, sr_ad_2samp)
+4. convergence: the running percentile and its bootstrap interval (statreg::sr_running, sr_quantile_interval)
+5. write the report (reduced, convergence)
+
+- **Reads:** `matlab_sils/store/results_engine/campaigns/*/summary.json`; `matlab_sils/data/campaigns/mc_*.json`; `matlab_sils/data/stated.json`; `results/stat_baseline.json`
+- **Writes:** `results/stat_baseline.json (baseline)`; `results/stat_regression.json`; `results/STAT_REGRESSION.md`; `build/stat_regression/ (reduced: each run's folder, removed when read)`
+- **Starts:** adcs run; adcs design call
+- **Checks:** tests/test_s13_10_statistics.py: KS and Anderson-Darling equal SciPy's, a re-fly's p above 0.01 and a dispersion scaled 1.5x below it, the exact bootstrap interval against SciPy's binomial and a NumPy bootstrap, the running p99.73 of 1,109 lognormal draws inside its interval
+- **Undo:** Delete results/stat_regression.json and results/STAT_REGRESSION.md; results/stat_baseline.json is taken again with baseline.
+- **Code:** `tools/stat_regression.py`
 
 ## run_matrix.py run-matrix
 

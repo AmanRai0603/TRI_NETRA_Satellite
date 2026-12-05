@@ -138,7 +138,8 @@ EVENTS = ["gyro_back", "authority_back", "thin_fly", "thin_tune", "fly_every", "
           "star_tracker", "knowledge_blocked", "rcs_power", "lambda_up", "lambda_blocked", "power_floor", "mass_undo", "mass_gyro",
           "mass_heads", "mass_lambda", "mass_fmr", "mass_none", "frozen", "bound_up", "conflict_up", "bound_down", "conflict_down",
           "authority", "robust_lambda", "robust_power", "robust_authority", "robust_performance", "robust_star_tracker",
-          "robust_knowledge"]                                                # looprules' LoopEvent
+          "robust_knowledge", "robust_gross", "robust_closed_lambda", "robust_closed_authority",
+          "robust_closed_star_tracker"]                                      # looprules' LoopEvent
 EVENT_BUFS = 7                                                               # kind, option, part, three numbers, a flag
 
 

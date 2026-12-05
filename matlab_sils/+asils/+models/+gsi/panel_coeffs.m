@@ -12,20 +12,20 @@ function [cp, ct] = panel_coeffs(model, s, delta, g, talt, n_o)
     cp = 0;
     ct = 0;
     if (model == 0)
-        [t__508, t__509] = asils.models.gsi.sentman(s, delta, g.a_t, g.tw, talt);
-        cp = t__508;
-        ct = t__509;
+        [t__540, t__541] = asils.models.gsi.sentman(s, delta, g.a_t, g.tw, talt);
+        cp = t__540;
+        ct = t__541;
     elseif (model == 1)
-        [t__510, t__511] = asils.models.gsi.dria(s, delta, n_o, talt, g.tw);
-        cp = t__510;
-        ct = t__511;
+        [t__542, t__543] = asils.models.gsi.dria(s, delta, n_o, talt, g.tw);
+        cp = t__542;
+        ct = t__543;
     elseif (model == 3)
-        [t__512, t__513] = asils.models.gsi.cll(s, delta, g.sig_n, g.sig_t, g.tw, talt);
-        cp = t__512;
-        ct = t__513;
+        [t__544, t__545] = asils.models.gsi.cll(s, delta, g.sig_n, g.sig_t, g.tw, talt);
+        cp = t__544;
+        ct = t__545;
     else
-        [t__514, t__515] = asils.models.gsi.sentman(s, delta, asils.models.gsi.sesam(n_o, talt), g.tw, talt);
-        cp = t__514;
-        ct = t__515;
+        [t__546, t__547] = asils.models.gsi.sentman(s, delta, asils.models.gsi.sesam(n_o, talt), g.tw, talt);
+        cp = t__546;
+        ct = t__547;
     end
 end

@@ -1,4 +1,4 @@
-//! looprules: The design loop's rules (docs/DESIGN_LOOP.md, the converge node and its feedback), transcribed from tools/pipeline_design.py (node_converge, node_redundancy), tools/pipeline_verify.py (node_robust) and tools/pipeline_base.py (auth_part, rate_violation, fam_violation): which knob a failure moves and by how much. - A performance failure first flies every algorithm of the option's slot, then tunes every law's gains (a coils-only option of a tuned slot), then grades the gyro (a fine-class rate-stability failure: noise x0.3 to the floor) or the fluid loop's flow sensor (/4 to the floor), else asks the option's part for more authority (x up, to the bound). - A knowledge failure fits the star tracker on the coarse class (blocked when it is fitted); a power failure gives the fluid ring's pump more copper (lambda x3, to the bound; blocked when the thrusters dump, or the mass needs it lower), asks the pointing-grade coil for less authority, or is blocked at the part's floor; a propellant failure asks the thrusters for more authority. - A feasible coils-only option of a tuned slot with less than the tune margin left (its worst seed above margin x req) flies every algorithm, then is tuned. - A move that did not help is undone at the next iteration and its lever closed: the gyro grade when the rate-stability violation did not fall by the improvement needed, a part's authority when its options' performance violation did not; a mass move that broke an option which passed (or raised the closest family's violation) likewise. - When nothing else changes, the closest solution family with a mass gap takes one mass lever: a lighter gyro (x3, to 1), one star-tracker head, a lighter pump (lambda /3, to the bound), less fluid-loop momentum (x down, to the bound). - Authority moves are taken part by part in the parts' order; a part frozen, at its bound, or asked both ways (performance against power) is blocked. The Monte Carlo's feedback (node_robust) and the spare ring (node_redundancy) are the same kind of rule. The loop's bounds and steps are its registry's (the converge and tune nodes' parameters, handed in); a knob's value where the loop has set none is the sizing's default (sizedemand's sizing_knobs). Every decision comes back as an event in the order the loop makes them, with its numbers; the tool says each in words. Rounding a grade to three decimals is Python's round(x, 3), as the tool rounded it: the exact value of x rounded to the nearest thousandth, a tie to the even one (the product by 1000 split exactly, Dekker 1971), and the nearest double to that. The developer's transcription (S7.15), unsigned. S11.8b: the momentum parts (cmg, fmr, rw, vscmg) have their own lower bound on the authority scale, apart from the coils' (mtq, mtqp keep the registry's scale_min, 0.5): the sizing refuses a scale that takes the momentum margin k_h x scale below its floor (DR-design-003), so the loop never proposes one. The bound is derived, not stated: floor / k_h, with k_h the case's margin (the sizing's, the demand's k_h) and the floor sizedemand's momentum_margin_floor; it is never below scale_min. At the floor margin (k_h = 2, the default) it is 1: the momentum parts' authority-down levers are then closed, truthfully; a case that states a larger margin opens them.
+//! looprules: The design loop's rules (docs/DESIGN_LOOP.md, the converge node and its feedback), transcribed from tools/pipeline_design.py (node_converge, node_redundancy), tools/pipeline_verify.py (node_robust) and tools/pipeline_base.py (auth_part, rate_violation, fam_violation): which knob a failure moves and by how much. - A performance failure first flies every algorithm of the option's slot, then tunes every law's gains (a coils-only option of a tuned slot), then grades the gyro (a fine-class rate-stability failure: noise x0.3 to the floor) or the fluid loop's flow sensor (/4 to the floor), else asks the option's part for more authority (x up, to the bound). - A knowledge failure fits the star tracker on the coarse class (blocked when it is fitted); a power failure gives the fluid ring's pump more copper (lambda x3, to the bound; blocked when the thrusters dump, or the mass needs it lower), asks the pointing-grade coil for less authority, or is blocked at the part's floor; a propellant failure asks the thrusters for more authority. - A feasible coils-only option of a tuned slot with less than the tune margin left (its worst seed above margin x req) flies every algorithm, then is tuned. - A move that did not help is undone at the next iteration and its lever closed: the gyro grade when the rate-stability violation did not fall by the improvement needed, a part's authority when its options' performance violation did not; a mass move that broke an option which passed (or raised the closest family's violation) likewise. - When nothing else changes, the closest solution family with a mass gap takes one mass lever: a lighter gyro (x3, to 1), one star-tracker head, a lighter pump (lambda /3, to the bound), less fluid-loop momentum (x down, to the bound). - Authority moves are taken part by part in the parts' order; a part frozen, at its bound, or asked both ways (performance against power) is blocked. The Monte Carlo's feedback (node_robust) and the spare ring (node_redundancy) are the same kind of rule. The loop's bounds and steps are its registry's (the converge and tune nodes' parameters, handed in); a knob's value where the loop has set none is the sizing's default (sizedemand's sizing_knobs). Every decision comes back as an event in the order the loop makes them, with its numbers; the tool says each in words. Rounding a grade to three decimals is Python's round(x, 3), as the tool rounded it: the exact value of x rounded to the nearest thousandth, a tie to the even one (the product by 1000 split exactly, Dekker 1971), and the nearest double to that. The developer's transcription (S7.15), unsigned. S11.8b: the momentum parts (cmg, fmr, rw, vscmg) have their own lower bound on the authority scale, apart from the coils' (mtq, mtqp keep the registry's scale_min, 0.5): the sizing refuses a scale that takes the momentum margin k_h x scale below its floor (DR-design-003), so the loop never proposes one. The bound is derived, not stated: floor / k_h, with k_h the case's margin (the sizing's, the demand's k_h) and the floor sizedemand's momentum_margin_floor; it is never below scale_min. At the floor margin (k_h = 2, the default) it is 1: the momentum parts' authority-down levers are then closed, truthfully; a case that states a larger margin opens them. S13.10 (docs/S13_INVENTORY.md Y6; DR-design-006, owner question 8, the developer's proposed default, unsigned): the Monte Carlo's feedback checks its own moves. A move after which the worst pass rate of the requirements of its class did not rise is undone and its lever closed (loop_robust_helped: no gain is no help); a closed lever is not moved again (robust_closed_*). A move whose sizing takes the family's mass over a stated mass limit (the case's req.mass, the platform's resources.malloc) is blocked and the family reported infeasible with that cause (loop_robust_budget). A performance failure is gross when a failing run's value lies beyond the class's stated boundary (loop_robust_gross: for the fine class the fine loop's capture angle, fsw_param_capture_deg, beyond which the guidance has left the fine states; the coarse class states none, so its failures are not classed and the tool says so): a failure all of whose runs are gross is no authority shortfall and raises no authority (robust_gross). The boundary taken from the capture angle is the developer's, unsigned.
 //! Generated by tools/pcode.py from the pseudocode (trinetra-pcode/2); do not edit.
 #![allow(unused_mut, unused_variables, unused_parens, unused_assignments, unused_imports, unreachable_code, non_snake_case, clippy::all)]
 use crate::gen::rt;
@@ -32,7 +32,7 @@ pub const MASSLEVER_FMR_LAMBDA: i64 = 2;
 pub const MASSLEVER_SCALE_FMR: i64 = 3;
 
 /// What the loop decided, in order: the changes and the blocked moves the tool reports.
-/// Choice LoopEvent: gyro_back, authority_back, thin_fly, thin_tune, fly_every, tune, perf_and_power, gyro_down, flow_sensor, star_tracker, knowledge_blocked, rcs_power, lambda_up, lambda_blocked, power_floor, mass_undo, mass_gyro, mass_heads, mass_lambda, mass_fmr, mass_none, frozen, bound_up, conflict_up, bound_down, conflict_down, authority, robust_lambda, robust_power, robust_authority, robust_performance, robust_star_tracker, robust_knowledge.
+/// Choice LoopEvent: gyro_back, authority_back, thin_fly, thin_tune, fly_every, tune, perf_and_power, gyro_down, flow_sensor, star_tracker, knowledge_blocked, rcs_power, lambda_up, lambda_blocked, power_floor, mass_undo, mass_gyro, mass_heads, mass_lambda, mass_fmr, mass_none, frozen, bound_up, conflict_up, bound_down, conflict_down, authority, robust_lambda, robust_power, robust_authority, robust_performance, robust_star_tracker, robust_knowledge, robust_gross, robust_closed_lambda, robust_closed_authority, robust_closed_star_tracker.
 pub const LOOPEVENT_GYRO_BACK: i64 = 0;
 pub const LOOPEVENT_AUTHORITY_BACK: i64 = 1;
 pub const LOOPEVENT_THIN_FLY: i64 = 2;
@@ -66,6 +66,10 @@ pub const LOOPEVENT_ROBUST_AUTHORITY: i64 = 29;
 pub const LOOPEVENT_ROBUST_PERFORMANCE: i64 = 30;
 pub const LOOPEVENT_ROBUST_STAR_TRACKER: i64 = 31;
 pub const LOOPEVENT_ROBUST_KNOWLEDGE: i64 = 32;
+pub const LOOPEVENT_ROBUST_GROSS: i64 = 33;
+pub const LOOPEVENT_ROBUST_CLOSED_LAMBDA: i64 = 34;
+pub const LOOPEVENT_ROBUST_CLOSED_AUTHORITY: i64 = 35;
+pub const LOOPEVENT_ROBUST_CLOSED_STAR_TRACKER: i64 = 36;
 
 /// The part (its Part's number) that gives an option of actuator a (its Actuator's number) its authority: the
 /// pointing-grade coil for the coils, else the actuator's.
@@ -707,7 +711,10 @@ pub fn loop_converge(mode_ix: &mut [i64], act: &mut [i64], dump_rcs: &mut [i64],
 /// The Monte Carlo's feedback (pipeline_verify's node_robust): the selected family's lever for each class of failure in
 /// the dispersed runs (power, performance, knowledge, in that order), the lever against it closed. The family (fmr: it
 /// carries the fluid loop; coils_only: it is the coils-only family, whose lever is the pointing-grade coil), its class,
-/// the knobs (has_*: set; else the sizing's default) and the registry's bounds and step; the events.
+/// the knobs (has_*: set; else the sizing's default) and the registry's bounds and step; the events. S13.10 (Y6):
+/// perf_marginal is false when every failing run of the performance failures is gross (loop_robust_gross): no authority is
+/// asked (robust_gross); closed_lambda, closed_fmr, closed_mtqp and closed_st are the levers an earlier move that did not
+/// help has closed: each is blocked by name (robust_closed_*), never moved again.
 /// length: 8
 /// - f_power: bool (passed true or false)
 /// - f_perf: bool (passed true or false)
@@ -725,6 +732,11 @@ pub fn loop_converge(mode_ix: &mut [i64], act: &mut [i64], dump_rcs: &mut [i64],
 /// - lambda_max: real[1] (passed a plain number)
 /// - scale_max: real[1] (passed a plain number)
 /// - up: real[1] (passed a plain number)
+/// - perf_marginal: bool (passed true or false)
+/// - closed_lambda: bool (passed true or false)
+/// - closed_fmr: bool (passed true or false)
+/// - closed_mtqp: bool (passed true or false)
+/// - closed_st: bool (passed true or false)
 /// - ek: inout int[*] (passed a whole number)
 /// - eo: inout int[*] (passed a whole number)
 /// - ep: inout int[*] (passed a whole number)
@@ -734,13 +746,15 @@ pub fn loop_converge(mode_ix: &mut [i64], act: &mut [i64], dump_rcs: &mut [i64],
 /// - ef: inout int[*] (passed a whole number)
 /// - returns n: int (passed a whole number)
 #[allow(clippy::too_many_arguments)]
-pub fn loop_robust(f_power: bool, f_perf: bool, f_know: bool, fmr: bool, coils_only: bool, fine: bool, has_lambda: bool, lambda: f64, has_fmr_scale: bool, fmr_scale: f64, has_mtqp_scale: bool, mtqp_scale: f64, star_tracker: bool, lambda_max: f64, scale_max: f64, up: f64, ek: &mut [i64], eo: &mut [i64], ep: &mut [i64], ea: &mut [f64], eb: &mut [f64], ec: &mut [f64], ef: &mut [i64]) -> i64 {
+pub fn loop_robust(f_power: bool, f_perf: bool, f_know: bool, fmr: bool, coils_only: bool, fine: bool, has_lambda: bool, lambda: f64, has_fmr_scale: bool, fmr_scale: f64, has_mtqp_scale: bool, mtqp_scale: f64, star_tracker: bool, lambda_max: f64, scale_max: f64, up: f64, perf_marginal: bool, closed_lambda: bool, closed_fmr: bool, closed_mtqp: bool, closed_st: bool, ek: &mut [i64], eo: &mut [i64], ep: &mut [i64], ea: &mut [f64], eb: &mut [f64], ec: &mut [f64], ef: &mut [i64]) -> i64 {
     let mut n: i64 = 0;
     let (mut d_k_tau, mut d_lambda, mut d_heads, mut d_sigma, mut d_grade, mut b0, mut b1, mut b2, mut b3, mut b4, mut b5, mut b6, mut b7, mut b8, mut b9) = crate::gen::sizedemand::sizing_knobs();
     n = 0;
     if f_power {
         let mut lam: f64 = (if has_lambda { lambda } else { d_lambda });
-        if (fmr && (lam < lambda_max)) {
+        if (fmr && closed_lambda) {
+            n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_CLOSED_LAMBDA, (-(1)), (-(1)), lam, 0.0, 0.0, 0);
+        } else if (fmr && (lam < lambda_max)) {
             n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_LAMBDA, (-(1)), (-(1)), lam, rt::fmin(lambda_max, (lam * 3.0)), 0.0, 0);
         } else {
             n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_POWER, (-(1)), (-(1)), 0.0, 0.0, 0.0, 0);
@@ -749,31 +763,83 @@ pub fn loop_robust(f_power: bool, f_perf: bool, f_know: bool, fmr: bool, coils_o
     if f_perf {
         let mut part: i64 = (-(1));
         let mut s0: f64 = 1.0;
+        let mut closed: bool = false;
         if fmr {
             part = (crate::gen::looprules::PART_FMR as i64);
+            closed = closed_fmr;
             if has_fmr_scale {
                 s0 = fmr_scale;
             }
         } else if coils_only {
             part = (crate::gen::looprules::PART_MTQP as i64);
+            closed = closed_mtqp;
             if has_mtqp_scale {
                 s0 = mtqp_scale;
             }
         }
-        if ((part >= 0) && (s0 < scale_max)) {
+        if (!perf_marginal) {
+            n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_GROSS, (-(1)), part, 0.0, 0.0, 0.0, 0);
+        } else if ((part >= 0) && closed) {
+            n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_CLOSED_AUTHORITY, (-(1)), part, s0, 0.0, 0.0, 0);
+        } else if ((part >= 0) && (s0 < scale_max)) {
             n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_AUTHORITY, (-(1)), part, s0, rt::fmin(scale_max, (s0 * up)), 0.0, 0);
         } else {
             n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_PERFORMANCE, (-(1)), part, 0.0, 0.0, 0.0, 0);
         }
     }
     if f_know {
-        if ((!star_tracker) && (!fine)) {
+        if (((!star_tracker) && (!fine)) && closed_st) {
+            n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_CLOSED_STAR_TRACKER, (-(1)), (-(1)), 0.0, 0.0, 0.0, 0);
+        } else if ((!star_tracker) && (!fine)) {
             n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_STAR_TRACKER, (-(1)), (-(1)), 0.0, 0.0, 0.0, 0);
         } else {
             n = crate::gen::looprules::loop_event(&mut (*ek), &mut (*eo), &mut (*ep), &mut (*ea), &mut (*eb), &mut (*ec), &mut (*ef), n, crate::gen::looprules::LOOPEVENT_ROBUST_KNOWLEDGE, (-(1)), (-(1)), 0.0, 0.0, 0.0, 0);
         }
     }
     n
+}
+
+/// Whether a failing run's value v of a performance requirement is gross (S13.10, Y6): beyond the class's stated boundary
+/// (the fine loop's capture angle), or no number at all (a run that gave no value is no authority shortfall). With no
+/// boundary stated (nan) nothing is classed gross.
+/// - v: real[1] (passed a plain number)
+/// - boundary: real[1] (passed a plain number)
+/// - returns gross: bool (passed true or false)
+#[allow(clippy::too_many_arguments)]
+pub fn loop_robust_gross(v: f64, boundary: f64) -> bool {
+    let mut gross: bool = false;
+    gross = false;
+    if (boundary).is_finite() {
+        gross = ((!(v).is_finite()) || (v > boundary));
+    }
+    gross
+}
+
+/// Whether a robustness move helped (S13.10, Y6): the worst pass rate of its class's requirements after the move is above
+/// the rate before it. No gain is no help; a rate that is no number shows nothing.
+/// - before: real[1] (passed a plain number)
+/// - after: real[1] (passed a plain number)
+/// - returns helped: bool (passed true or false)
+#[allow(clippy::too_many_arguments)]
+pub fn loop_robust_helped(before: f64, after: f64) -> bool {
+    let mut helped: bool = false;
+    helped = (((before).is_finite() && (after).is_finite()) && (after > before));
+    helped
+}
+
+/// Whether a family's mass after a robustness move breaks a stated mass limit (S13.10, Y6; DR-design-006): over it, or a
+/// mass that is no number against a stated limit. No stated limit (nan): nothing to break.
+/// - mass: real[1] (passed a plain number)
+/// - limit: real[1] (passed a plain number)
+/// - returns over: bool (passed true or false)
+#[allow(clippy::too_many_arguments)]
+pub fn loop_robust_budget(mass: f64, limit: f64) -> bool {
+    let mut over: bool = false;
+    over = false;
+    if (limit).is_finite() {
+        over = ((!(mass).is_finite()) || (mass > limit));
+    }
+    over
 }
 
 /// The fault campaign's lever (pipeline_design's node_redundancy): a family that carries fluid rings (fmr), loses a

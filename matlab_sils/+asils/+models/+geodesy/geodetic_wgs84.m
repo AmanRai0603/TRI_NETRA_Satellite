@@ -8,8 +8,8 @@ function [lat, lon, alt] = geodetic_wgs84(r)
     lat = 0;
     lon = 0;
     alt = 0;
-    [t__495, t__496, t__497] = asils.models.geodesy.geodetic_with(r, 6378137, (1 / 298.257223563));
-    lat = t__495;
-    lon = t__496;
-    alt = t__497;
+    [t__527, t__528, t__529] = asils.models.geodesy.geodetic_with(r, 6378137, (1 / 298.257223563));
+    lat = t__527;
+    lon = t__528;
+    alt = t__529;
 end

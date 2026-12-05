@@ -18,10 +18,10 @@ function [v, w, tmp] = kpi_stat_of_sense(w, m, st, sense_min, tmp)
     v = NaN;
     if (m > 0)
         if (~sense_min)
-            [t__566, t__567, t__568] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
-            v = t__566;
-            w = t__567;
-            tmp = t__568;
+            [t__598, t__599, t__600] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
+            v = t__598;
+            w = t__599;
+            tmp = t__600;
         elseif (st == 0)
             acc = 1.7976931348623157e+308;
             for i = (0):((m) - 1)
@@ -36,20 +36,20 @@ function [v, w, tmp] = kpi_stat_of_sense(w, m, st, sense_min, tmp)
             if (st == 4)
                 q = 0.9973;
             end
-            [t__569, t__570, t__571] = asils.models.kpistats.kpi_sort(w, m, tmp);
-            passes = t__569;
-            w = t__570;
-            tmp = t__571;
+            [t__601, t__602, t__603] = asils.models.kpistats.kpi_sort(w, m, tmp);
+            passes = t__601;
+            w = t__602;
+            tmp = t__603;
             k = fix(ceil((((1 - q) * m) - 1e-9)));
             if (k < 1)
                 k = 1;
             end
             v = w(((k - 1)) + 1);
         else
-            [t__572, t__573, t__574] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
-            v = t__572;
-            w = t__573;
-            tmp = t__574;
+            [t__604, t__605, t__606] = asils.models.kpistats.kpi_stat_of(w, m, st, tmp);
+            v = t__604;
+            w = t__605;
+            tmp = t__606;
         end
     end
 end

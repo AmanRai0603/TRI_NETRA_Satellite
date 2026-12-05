@@ -13,8 +13,8 @@ function [np, cr] = st_pair_count(cr, nc, fov)
     cd = cos(((2 * h__780) * fov));
     np = 0;
     for j = (0):((nc) - 1)
-        t__659 = ((0):((j) - 1)).';
-        for i = t__659(logical(((cr((t__659) + 1, 1) .* cr((j) + 1, 1) + cr((t__659) + 1, 2) .* cr((j) + 1, 2) + cr((t__659) + 1, 3) .* cr((j) + 1, 3)) > cd))).'
+        t__691 = ((0):((j) - 1)).';
+        for i = t__691(logical(((cr((t__691) + 1, 1) .* cr((j) + 1, 1) + cr((t__691) + 1, 2) .* cr((j) + 1, 2) + cr((t__691) + 1, 3) .* cr((j) + 1, 3)) > cd))).'
             np = (np + 1);
         end
     end

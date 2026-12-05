@@ -21,9 +21,9 @@ function [epoch_days, f107, f107a, kp, ap] = survey_sweep(i)
     if (rem(i, 2) == 1)
         level = 2;
     end
-    [t__356, t__357, t__358, t__359] = asils.models.activity.activity_level(level);
-    f107 = t__356;
-    f107a = t__357;
-    ap = t__358;
-    kp = t__359;
+    [t__388, t__389, t__390, t__391] = asils.models.activity.activity_level(level);
+    f107 = t__388;
+    f107a = t__389;
+    ap = t__390;
+    kp = t__391;
 end

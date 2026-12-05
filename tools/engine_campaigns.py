@@ -156,7 +156,7 @@ def adverse_corner(C, j):
     return u
 
 
-def draw(C, k, at=None):
+def draw(C, k, at=None, reset=None, force=None):
     """asils.campaign.draw for the engine: the dispersed overrides of run k (1-based).
     MC: every dispersion drawn from its own stream (seed + 7919 k). Edge (type = "edge"): run
     2j-1 / 2j puts dispersion j at its low / high bound, every other one nominal; run 2n + j puts
@@ -165,7 +165,11 @@ def draw(C, k, at=None):
     puts dispersion i at the fraction at[i] of the way from its low to its high bound instead: the
     search's and the screening's points, which are this run at other bounds (the run's stream, its
     directions and every other draw unmoved). Random directions (CM offset, dipole, initial error
-    axis) come from Python's generator, the magnitudes follow the MATLAB rule exactly."""
+    axis) come from Python's generator, the magnitudes follow the MATLAB rule exactly.
+    S13.10 (S1, the attribution of a failing run): `reset` (a dispersion's kind, or '*' for every one) leaves that
+    dispersion at nominal, the scenario's own value: its settings are dropped after everything is drawn, so the run's
+    stream and every other draw are unmoved; `force` ({kind: ["key=value", ...]}) replaces a dispersion's settings with
+    the given ones (a control run whose cause is known). A kind the campaign does not disperse is refused by name."""
     import random
     rng = random.Random(C["seed"] + 7919 * k)
     cv = case_values(C["case"])
@@ -183,12 +187,13 @@ def draw(C, k, at=None):
             raise SystemExit(f"a point of an edge campaign is a fraction from 0 to 1 for each of its {len(ds)} dispersions, not {pos!r}")
     elif at is not None:
         raise SystemExit("only an edge campaign's adverse run takes points (at)")
-    sets, d = [], {}
+    sets, d, owner = [], {}, []
     if edge and which == 0 and at is None:
         d["adverse_for"] = (C.get("adverse") or [])[k - 2 * len(ds) - 1].get("metric")
     if "duration_s" in C:
         sets.append(("engine.duration_s", C["duration_s"]))
     unit = lambda: (lambda u: [x / math.sqrt(sum(y * y for y in u)) for x in u])([rng.gauss(0, 1) for _ in range(3)])
+    owner += ["duration"] * len(sets)
     for i, s in enumerate(ds, 1):
         U = lambda a, b: a + (b - a) * rng.random()
         if edge:
@@ -248,7 +253,32 @@ def draw(C, k, at=None):
             v = U(0, 360); sets.append(("initial.arg_lat_deg", v)); d["arg_lat_deg"] = v
         else:
             raise ValueError(f"unknown dispersion {kind}")
-    return [f"{a}={json.dumps(b)}" for a, b in sets], d
+        owner += [kind] * (len(sets) - len(owner))
+    out = [f"{a}={json.dumps(b)}" for a, b in sets]
+    kinds = [s["kind"] for s in ds]
+    for w in ([reset] if reset not in (None, "*") else []) + list(force or {}):
+        if w not in kinds:
+            raise SystemExit(f"campaign {C.get('id', '?')} run {k}: no dispersion {w!r} to reset or force (it disperses {', '.join(kinds)})")
+    if force:
+        new, own, done = [], [], set()
+        for o, x in zip(owner, out):
+            if o not in force:
+                new.append(x)
+                own.append(o)
+            elif o not in done:
+                new += list(force[o])
+                own += [o] * len(force[o])
+                done.add(o)
+        for w in force:
+            if w not in done:
+                new += list(force[w])
+                own += [w] * len(force[w])
+        out, owner = new, own
+        d["forced"] = sorted(force)
+    if reset is not None:
+        out = [x for o, x in zip(owner, out) if not (o == reset or (reset == "*" and o != "duration"))]
+        d["reset"] = reset
+    return out, d
 
 
 # The standard Kp -> ap table, nearest node: kp2ap of the propagator (atmos.spaceweather,

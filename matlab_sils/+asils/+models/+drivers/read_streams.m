@@ -21,10 +21,10 @@ function [st, st_len, gps, gps_len] = read_streams(st_junk, st_nj, st_pl, st_n, 
     st_len = 0;
     gps = zeros(96, 1);
     gps_len = 0;
-    [t__532, t__533] = asils.models.drivers.uart_stream(st_junk, st_nj, st_pl, st_n, 144, st_fault, st_k);
-    st = t__532;
-    st_len = t__533;
-    [t__534, t__535] = asils.models.drivers.uart_stream(gps_junk, gps_nj, gps_pl, gps_n, 145, gps_fault, gps_k);
-    gps = t__534;
-    gps_len = t__535;
+    [t__564, t__565] = asils.models.drivers.uart_stream(st_junk, st_nj, st_pl, st_n, 144, st_fault, st_k);
+    st = t__564;
+    st_len = t__565;
+    [t__566, t__567] = asils.models.drivers.uart_stream(gps_junk, gps_nj, gps_pl, gps_n, 145, gps_fault, gps_k);
+    gps = t__566;
+    gps_len = t__567;
 end

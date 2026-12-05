@@ -55,7 +55,7 @@ from pipeline_design import (
     run_job,
 )
 from pipeline_verify import (
-    node_certify, node_dispatch, node_family_missions, node_faults, node_mc, node_robust, node_select,
+    node_certify, node_dispatch, node_family_missions, node_faults, node_mc, node_robust, node_robust_check, node_select,
     node_soft_oils, select_pick,
 )
 from pipeline_ledger import (
@@ -105,8 +105,10 @@ def run_case(case, a, modes, families, build):
     if held.exists():
         shutil.rmtree(held)
     knobs, variants_on, history, log = {"scale": {}}, set(), {}, []
-    it, robust, first = 0, [], 1
-    for rpass in range(P("mc")["robustness_passes"] + 1):
+    it, robust, first, moves = 0, [], 1, 0
+    # the robustness passes: each move of node robust is flown and checked at the next pass (Y6); a move that did not help is
+    # undone and the loop flies the knobs it undid to again, which is not a move
+    while True:
       for it in range(first, a.max_iter + 1):
           print(f" iteration {it}: knobs {json.dumps(knobs)}")
           S(1, f"{case}, iteration {it}")
@@ -159,16 +161,27 @@ def run_case(case, a, modes, families, build):
       mc = node_mc(case, disp, sized, a.mc_runs, a.jobs) if a.mc_runs else None
       # robustness: a requirement the Monte Carlo breaks is a failure the loop must fix (node mc)
       fails = [x for x in (mc or {}).get("stats", []) if x["pass"] is False]
-      if not fails or not converged:
+      # Y6: did the last robustness move help? One that did not is undone, its lever closed, and its knobs flown again
+      if mc and history.get("_robust_last"):
+          knobs2, undone = node_robust_check(sel, fails, knobs, history)
+          if undone:
+              robust.append({"after_iteration": it, "family": sel["selected"], "mc_failing": {x["id"]: x["pass_rate"] for x in fails},
+                             "changes": undone, "blocked": [], "undone": undone})
+              print("  robustness: " + "; ".join(undone))
+              knobs, first = knobs2, it + 1
+              continue
+      if not fails or not converged or moves >= P("mc")["robustness_passes"]:
           break
       S(9, case)
-      knobs2, changes, blocked = node_robust(sel, fails, knobs, history)
+      # each move is sized first: one that breaks the mass budget is blocked and the family reported infeasible (DR-design-006)
+      knobs2, changes, blocked = node_robust(sel, fails, knobs, history, size=lambda kn: node_size(case, "robust", kn)[1])
       robust.append({"after_iteration": it, "family": sel["selected"], "mc_failing": {x["id"]: x["pass_rate"] for x in fails},
                      "changes": changes, "blocked": blocked})
       fl = ", ".join(f"{x['id']} ({100 * x['pass_rate']:.0f} % pass)" for x in fails)
       print(f"  robustness: Monte Carlo fails {fl}" + "".join(f"; change: {c}" for c in changes) + "".join(f"; blocked: {x}" for x in blocked))
       if not changes:
           break
+      moves += 1
       knobs, first = knobs2, it + 1
     sel["robustness"] = robust
     write(state / "selection.json", sel)

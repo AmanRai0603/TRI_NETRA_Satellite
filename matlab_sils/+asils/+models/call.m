@@ -760,29 +760,53 @@ function y = call(name, x)
             xa = x(at + 1:end);
             a16 = xa(1);
             at = at + 1;
-            n17 = x(at + 1);
-            a17 = reshape(x(at + 2:at + 1 + n17), [], 1);
-            at = at + 1 + n17;
-            n18 = x(at + 1);
-            a18 = reshape(x(at + 2:at + 1 + n18), [], 1);
-            at = at + 1 + n18;
-            n19 = x(at + 1);
-            a19 = reshape(x(at + 2:at + 1 + n19), [], 1);
-            at = at + 1 + n19;
-            n20 = x(at + 1);
-            a20 = reshape(x(at + 2:at + 1 + n20), [], 1);
-            at = at + 1 + n20;
-            n21 = x(at + 1);
-            a21 = reshape(x(at + 2:at + 1 + n21), [], 1);
-            at = at + 1 + n21;
+            xa = x(at + 1:end);
+            a17 = (xa(1) ~= 0);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a18 = (xa(1) ~= 0);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a19 = (xa(1) ~= 0);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a20 = (xa(1) ~= 0);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a21 = (xa(1) ~= 0);
+            at = at + 1;
             n22 = x(at + 1);
             a22 = reshape(x(at + 2:at + 1 + n22), [], 1);
             at = at + 1 + n22;
             n23 = x(at + 1);
             a23 = reshape(x(at + 2:at + 1 + n23), [], 1);
             at = at + 1 + n23;
-            [o1, io17, io18, io19, io20, io21, io22, io23] = asils.models.looprules.loop_robust(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23);
-            y = [double(o1); numel(io17); reshape(io17, [], 1); numel(io18); reshape(io18, [], 1); numel(io19); reshape(io19, [], 1); numel(io20); reshape(io20, [], 1); numel(io21); reshape(io21, [], 1); numel(io22); reshape(io22, [], 1); numel(io23); reshape(io23, [], 1)];
+            n24 = x(at + 1);
+            a24 = reshape(x(at + 2:at + 1 + n24), [], 1);
+            at = at + 1 + n24;
+            n25 = x(at + 1);
+            a25 = reshape(x(at + 2:at + 1 + n25), [], 1);
+            at = at + 1 + n25;
+            n26 = x(at + 1);
+            a26 = reshape(x(at + 2:at + 1 + n26), [], 1);
+            at = at + 1 + n26;
+            n27 = x(at + 1);
+            a27 = reshape(x(at + 2:at + 1 + n27), [], 1);
+            at = at + 1 + n27;
+            n28 = x(at + 1);
+            a28 = reshape(x(at + 2:at + 1 + n28), [], 1);
+            at = at + 1 + n28;
+            [o1, io22, io23, io24, io25, io26, io27, io28] = asils.models.looprules.loop_robust(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28);
+            y = [double(o1); numel(io22); reshape(io22, [], 1); numel(io23); reshape(io23, [], 1); numel(io24); reshape(io24, [], 1); numel(io25); reshape(io25, [], 1); numel(io26); reshape(io26, [], 1); numel(io27); reshape(io27, [], 1); numel(io28); reshape(io28, [], 1)];
+        case 'looprules::loop_robust_gross'
+            [o1] = asils.models.looprules.loop_robust_gross(x(1), x(2));
+            y = [double(o1)];
+        case 'looprules::loop_robust_helped'
+            [o1] = asils.models.looprules.loop_robust_helped(x(1), x(2));
+            y = [double(o1)];
+        case 'looprules::loop_robust_budget'
+            [o1] = asils.models.looprules.loop_robust_budget(x(1), x(2));
+            y = [double(o1)];
         case 'looprules::loop_redundancy'
             [o1] = asils.models.looprules.loop_redundancy((x(1) ~= 0), (x(2) ~= 0), (x(3) ~= 0));
             y = [double(o1)];
@@ -3770,6 +3794,115 @@ function y = call(name, x)
         case 'sensitivity::sa_adverse_side'
             [o1] = asils.models.sensitivity.sa_adverse_side(x(1), (x(2) ~= 0));
             y = [double(o1)];
+        case 'statreg::sr_rank'
+            [o1] = asils.models.statreg.sr_rank(x(1), x(2), (x(3) ~= 0));
+            y = [double(o1)];
+        case 'statreg::sr_ks_exact'
+            at = 0;
+            xa = x(at + 1:end);
+            a1 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a3 = xa(1);
+            at = at + 1;
+            n4 = x(at + 1);
+            a4 = reshape(x(at + 2:at + 1 + n4), [], 1);
+            at = at + 1 + n4;
+            [o1, io4] = asils.models.statreg.sr_ks_exact(a1, a2, a3, a4);
+            y = [double(o1); numel(io4); reshape(io4, [], 1)];
+        case 'statreg::sr_ks_2samp'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            n2 = x(at + 1);
+            a2 = reshape(x(at + 2:at + 1 + n2), [], 1);
+            at = at + 1 + n2;
+            n3 = x(at + 1);
+            a3 = reshape(x(at + 2:at + 1 + n3), [], 1);
+            at = at + 1 + n3;
+            [o1, o2, o3, o4, io1, io2, io3] = asils.models.statreg.sr_ks_2samp(a1, a2, a3);
+            y = [double(o1); double(o2); double(o3); double(o4); numel(io1); reshape(io1, [], 1); numel(io2); reshape(io2, [], 1); numel(io3); reshape(io3, [], 1)];
+        case 'statreg::sr_ad_2samp'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            n2 = x(at + 1);
+            a2 = reshape(x(at + 2:at + 1 + n2), [], 1);
+            at = at + 1 + n2;
+            [o1, o2, o3, o4, o5, o6, io1, io2] = asils.models.statreg.sr_ad_2samp(a1, a2);
+            y = [double(o1); double(o2); double(o3); double(o4); double(o5); double(o6); numel(io1); reshape(io1, [], 1); numel(io2); reshape(io2, [], 1)];
+        case 'statreg::sr_binom_upper'
+            [o1] = asils.models.statreg.sr_binom_upper(x(1), x(2), x(3));
+            y = [double(o1)];
+        case 'statreg::sr_sorted'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            n2 = x(at + 1);
+            a2 = reshape(x(at + 2:at + 1 + n2), [], 1);
+            at = at + 1 + n2;
+            [o1, io1, io2] = asils.models.statreg.sr_sorted(a1, a2);
+            y = [double(o1); numel(io1); reshape(io1, [], 1); numel(io2); reshape(io2, [], 1)];
+        case 'statreg::sr_quantile_interval'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a3 = (xa(1) ~= 0);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a4 = xa(1);
+            at = at + 1;
+            n5 = x(at + 1);
+            a5 = reshape(x(at + 2:at + 1 + n5), [], 1);
+            at = at + 1 + n5;
+            [o1, o2, o3, o4, o5, io1, io5] = asils.models.statreg.sr_quantile_interval(a1, a2, a3, a4, a5);
+            y = [double(o1); double(o2); double(o3); double(o4); double(o5); numel(io1); reshape(io1, [], 1); numel(io5); reshape(io5, [], 1)];
+        case 'statreg::sr_running'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a3 = (xa(1) ~= 0);
+            at = at + 1;
+            n4 = x(at + 1);
+            a4 = reshape(x(at + 2:at + 1 + n4), [], 1);
+            at = at + 1 + n4;
+            n5 = x(at + 1);
+            a5 = reshape(x(at + 2:at + 1 + n5), [], 1);
+            at = at + 1 + n5;
+            [o1, io1, io4, io5] = asils.models.statreg.sr_running(a1, a2, a3, a4, a5);
+            y = [double(o1); numel(io1); reshape(io1, [], 1); numel(io4); reshape(io4, [], 1); numel(io5); reshape(io5, [], 1)];
+        case 'statreg::sr_settled'
+            at = 0;
+            n1 = x(at + 1);
+            a1 = reshape(x(at + 2:at + 1 + n1), [], 1);
+            at = at + 1 + n1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a3 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a4 = xa(1);
+            at = at + 1;
+            [o1, io1] = asils.models.statreg.sr_settled(a1, a2, a3, a4);
+            y = [double(o1); numel(io1); reshape(io1, [], 1)];
         otherwise
             error('pcode:call', 'no function %s', name);
     end

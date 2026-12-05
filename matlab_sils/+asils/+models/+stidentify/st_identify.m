@@ -32,20 +32,20 @@ function [id, ok, pi, pj, pa, cr, cm] = st_identify(b, mag, n, pi, pj, pa, cr, c
         cand = zeros(32, 1);
         for p = (0):((n) - 1)
             votes = zeros(4000, 1);
-            t__678 = ((0):((n) - 1)).';
-            for q = t__678(logical((t__678 ~= p))).'
+            t__710 = ((0):((n) - 1)).';
+            for q = t__710(logical((t__710 ~= p))).'
                 h__793 = (b((p) + 1, 1)*b((q) + 1, 1) + b((p) + 1, 2)*b((q) + 1, 2) + b((p) + 1, 3)*b((q) + 1, 3));
                 h__794 = 1;
                 if h__794 < h__793, h__793 = h__794; end
                 h__795 = acos(h__793);
                 if ~isreal(h__795), h__795 = NaN; end
                 th = h__795;
-                [t__679, t__680] = asils.models.stidentify.st_first_not_below(pa, np, (th - id_tol));
-                lo = t__679;
-                pa = t__680;
-                [t__681, t__682] = asils.models.stidentify.st_first_above(pa, np, (th + id_tol));
-                hi = t__681;
-                pa = t__682;
+                [t__711, t__712] = asils.models.stidentify.st_first_not_below(pa, np, (th - id_tol));
+                lo = t__711;
+                pa = t__712;
+                [t__713, t__714] = asils.models.stidentify.st_first_above(pa, np, (th + id_tol));
+                hi = t__713;
+                pa = t__714;
                 mp = mag((p) + 1);
                 mq = mag((q) + 1);
                 h__796 = hi;
@@ -91,8 +91,8 @@ function [id, ok, pi, pj, pa, cr, cm] = st_identify(b, mag, n, pi, pj, pa, cr, c
         end
         for pass = (0):((3) - 1)
             was = keep;
-            t__683 = ((0):((n) - 1)).';
-            for p3 = t__683(logical(was((t__683) + 1))).'
+            t__715 = ((0):((n) - 1)).';
+            for p3 = t__715(logical(was((t__715) + 1))).'
                 good = 0;
                 for q3 = (0):((n) - 1)
                     if ((q3 ~= p3) && keep((q3) + 1))
@@ -121,8 +121,8 @@ function [id, ok, pi, pj, pa, cr, cm] = st_identify(b, mag, n, pi, pj, pa, cr, c
             end
         end
         kept = 0;
-        t__684 = ((0):((n) - 1)).';
-        for p4 = t__684(logical(keep((t__684) + 1))).'
+        t__716 = ((0):((n) - 1)).';
+        for p4 = t__716(logical(keep((t__716) + 1))).'
             id((p4) + 1) = cand((p4) + 1);
             kept = (kept + 1);
         end

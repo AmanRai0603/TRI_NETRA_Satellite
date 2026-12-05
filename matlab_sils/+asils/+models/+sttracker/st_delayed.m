@@ -12,8 +12,8 @@ function [q_old, ht, hq] = st_delayed(ht, hq, hn, latency, t, q_true)
     q_old = zeros(4, 1);
     tl = (t - latency);
     k = (-(1));
-    t__736 = ((0):((hn) - 1)).';
-    for i = t__736(logical((ht((t__736) + 1) <= (tl + 1e-9)))).'
+    t__768 = ((0):((hn) - 1)).';
+    for i = t__768(logical((ht((t__768) + 1) <= (tl + 1e-9)))).'
         k = i;
     end
     if (k < 0)

@@ -211,6 +211,8 @@
   "s3_0": 0.01,
   "vv_param_morris_levels": 4.0,
   "vv_param_morris_r": 20.0,
+  "vv_param_reduced_runs": 100.0,
+  "vv_param_regression_alpha": 0.01,
   "vv_param_search_budget": 200.0,
   "vv_param_sobol_factors": 5.0,
   "vv_param_sobol_n": 1024.0,

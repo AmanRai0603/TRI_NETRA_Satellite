@@ -956,50 +956,80 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let a15 = { let x = &x[at..]; x[0] };
             at += 1;
             if x.len() < at + 1 { return None; }
-            let n16 = x[at] as usize;
-            if x.len() < at + 1 + n16 { return None; }
-            let mut io16 = x[at + 1..at + 1 + n16].iter().map(|v| *v as i64).collect::<Vec<i64>>();
-            at += 1 + n16;
+            let a16 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
             if x.len() < at + 1 { return None; }
-            let n17 = x[at] as usize;
-            if x.len() < at + 1 + n17 { return None; }
-            let mut io17 = x[at + 1..at + 1 + n17].iter().map(|v| *v as i64).collect::<Vec<i64>>();
-            at += 1 + n17;
+            let a17 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
             if x.len() < at + 1 { return None; }
-            let n18 = x[at] as usize;
-            if x.len() < at + 1 + n18 { return None; }
-            let mut io18 = x[at + 1..at + 1 + n18].iter().map(|v| *v as i64).collect::<Vec<i64>>();
-            at += 1 + n18;
+            let a18 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
             if x.len() < at + 1 { return None; }
-            let n19 = x[at] as usize;
-            if x.len() < at + 1 + n19 { return None; }
-            let mut io19 = x[at + 1..at + 1 + n19].to_vec();
-            at += 1 + n19;
+            let a19 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
             if x.len() < at + 1 { return None; }
-            let n20 = x[at] as usize;
-            if x.len() < at + 1 + n20 { return None; }
-            let mut io20 = x[at + 1..at + 1 + n20].to_vec();
-            at += 1 + n20;
+            let a20 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
             if x.len() < at + 1 { return None; }
             let n21 = x[at] as usize;
             if x.len() < at + 1 + n21 { return None; }
-            let mut io21 = x[at + 1..at + 1 + n21].to_vec();
+            let mut io21 = x[at + 1..at + 1 + n21].iter().map(|v| *v as i64).collect::<Vec<i64>>();
             at += 1 + n21;
             if x.len() < at + 1 { return None; }
             let n22 = x[at] as usize;
             if x.len() < at + 1 + n22 { return None; }
             let mut io22 = x[at + 1..at + 1 + n22].iter().map(|v| *v as i64).collect::<Vec<i64>>();
             at += 1 + n22;
+            if x.len() < at + 1 { return None; }
+            let n23 = x[at] as usize;
+            if x.len() < at + 1 + n23 { return None; }
+            let mut io23 = x[at + 1..at + 1 + n23].iter().map(|v| *v as i64).collect::<Vec<i64>>();
+            at += 1 + n23;
+            if x.len() < at + 1 { return None; }
+            let n24 = x[at] as usize;
+            if x.len() < at + 1 + n24 { return None; }
+            let mut io24 = x[at + 1..at + 1 + n24].to_vec();
+            at += 1 + n24;
+            if x.len() < at + 1 { return None; }
+            let n25 = x[at] as usize;
+            if x.len() < at + 1 + n25 { return None; }
+            let mut io25 = x[at + 1..at + 1 + n25].to_vec();
+            at += 1 + n25;
+            if x.len() < at + 1 { return None; }
+            let n26 = x[at] as usize;
+            if x.len() < at + 1 + n26 { return None; }
+            let mut io26 = x[at + 1..at + 1 + n26].to_vec();
+            at += 1 + n26;
+            if x.len() < at + 1 { return None; }
+            let n27 = x[at] as usize;
+            if x.len() < at + 1 + n27 { return None; }
+            let mut io27 = x[at + 1..at + 1 + n27].iter().map(|v| *v as i64).collect::<Vec<i64>>();
+            at += 1 + n27;
             if x.len() != at { return None; }
-            let r = crate::looprules::loop_robust(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, &mut io16, &mut io17, &mut io18, &mut io19, &mut io20, &mut io21, &mut io22);
+            let r = crate::looprules::loop_robust(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, &mut io21, &mut io22, &mut io23, &mut io24, &mut io25, &mut io26, &mut io27);
             out.push(r as f64);
-            out.push(io16.len() as f64); for v in io16.iter() { let v = *v; out.push(v as f64); }
-            out.push(io17.len() as f64); for v in io17.iter() { let v = *v; out.push(v as f64); }
-            out.push(io18.len() as f64); for v in io18.iter() { let v = *v; out.push(v as f64); }
-            out.push(io19.len() as f64); for v in io19.iter() { let v = *v; out.push(v); }
-            out.push(io20.len() as f64); for v in io20.iter() { let v = *v; out.push(v); }
-            out.push(io21.len() as f64); for v in io21.iter() { let v = *v; out.push(v); }
+            out.push(io21.len() as f64); for v in io21.iter() { let v = *v; out.push(v as f64); }
             out.push(io22.len() as f64); for v in io22.iter() { let v = *v; out.push(v as f64); }
+            out.push(io23.len() as f64); for v in io23.iter() { let v = *v; out.push(v as f64); }
+            out.push(io24.len() as f64); for v in io24.iter() { let v = *v; out.push(v); }
+            out.push(io25.len() as f64); for v in io25.iter() { let v = *v; out.push(v); }
+            out.push(io26.len() as f64); for v in io26.iter() { let v = *v; out.push(v); }
+            out.push(io27.len() as f64); for v in io27.iter() { let v = *v; out.push(v as f64); }
+        }
+        "looprules::loop_robust_gross" => {
+            if x.len() != 2 { return None; }
+            let r = crate::looprules::loop_robust_gross(x[0], x[1]);
+            out.push(if r { 1.0 } else { 0.0 });
+        }
+        "looprules::loop_robust_helped" => {
+            if x.len() != 2 { return None; }
+            let r = crate::looprules::loop_robust_helped(x[0], x[1]);
+            out.push(if r { 1.0 } else { 0.0 });
+        }
+        "looprules::loop_robust_budget" => {
+            if x.len() != 2 { return None; }
+            let r = crate::looprules::loop_robust_budget(x[0], x[1]);
+            out.push(if r { 1.0 } else { 0.0 });
         }
         "looprules::loop_redundancy" => {
             if x.len() != 3 { return None; }
@@ -1885,6 +1915,187 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             if x.len() != 2 { return None; }
             let r = crate::sensitivity::sa_adverse_side(x[0], x[1] != 0.0);
             out.push(r as f64);
+        }
+        "statreg::sr_rank" => {
+            if x.len() != 3 { return None; }
+            let r = crate::statreg::sr_rank(x[0] as i64, x[1], x[2] != 0.0);
+            out.push(r as f64);
+        }
+        "statreg::sr_ks_exact" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let a0 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n3 = x[at] as usize;
+            if x.len() < at + 1 + n3 { return None; }
+            let mut io3 = x[at + 1..at + 1 + n3].to_vec();
+            at += 1 + n3;
+            if x.len() != at { return None; }
+            let r = crate::statreg::sr_ks_exact(a0, a1, a2, &mut io3);
+            out.push(r);
+            out.push(io3.len() as f64); for v in io3.iter() { let v = *v; out.push(v); }
+        }
+        "statreg::sr_ks_2samp" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let n1 = x[at] as usize;
+            if x.len() < at + 1 + n1 { return None; }
+            let mut io1 = x[at + 1..at + 1 + n1].to_vec();
+            at += 1 + n1;
+            if x.len() < at + 1 { return None; }
+            let n2 = x[at] as usize;
+            if x.len() < at + 1 + n2 { return None; }
+            let mut io2 = x[at + 1..at + 1 + n2].to_vec();
+            at += 1 + n2;
+            if x.len() != at { return None; }
+            let r = crate::statreg::sr_ks_2samp(&mut io0, &mut io1, &mut io2);
+            out.push(r.0 as f64);
+            out.push(r.1 as f64);
+            out.push(r.2);
+            out.push(r.3);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io1.len() as f64); for v in io1.iter() { let v = *v; out.push(v); }
+            out.push(io2.len() as f64); for v in io2.iter() { let v = *v; out.push(v); }
+        }
+        "statreg::sr_ad_2samp" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let n1 = x[at] as usize;
+            if x.len() < at + 1 + n1 { return None; }
+            let mut io1 = x[at + 1..at + 1 + n1].to_vec();
+            at += 1 + n1;
+            if x.len() != at { return None; }
+            let r = crate::statreg::sr_ad_2samp(&mut io0, &mut io1);
+            out.push(r.0 as f64);
+            out.push(r.1 as f64);
+            out.push(r.2);
+            out.push(r.3);
+            out.push(r.4);
+            out.push(r.5 as f64);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io1.len() as f64); for v in io1.iter() { let v = *v; out.push(v); }
+        }
+        "statreg::sr_binom_upper" => {
+            if x.len() != 3 { return None; }
+            let r = crate::statreg::sr_binom_upper(x[0] as i64, x[1] as i64, x[2]);
+            out.push(r);
+        }
+        "statreg::sr_sorted" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let n1 = x[at] as usize;
+            if x.len() < at + 1 + n1 { return None; }
+            let mut io1 = x[at + 1..at + 1 + n1].to_vec();
+            at += 1 + n1;
+            if x.len() != at { return None; }
+            let r = crate::statreg::sr_sorted(&mut io0, &mut io1);
+            out.push(r as f64);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io1.len() as f64); for v in io1.iter() { let v = *v; out.push(v); }
+        }
+        "statreg::sr_quantile_interval" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a3 = { let x = &x[at..]; x[0] };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n4 = x[at] as usize;
+            if x.len() < at + 1 + n4 { return None; }
+            let mut io4 = x[at + 1..at + 1 + n4].to_vec();
+            at += 1 + n4;
+            if x.len() != at { return None; }
+            let r = crate::statreg::sr_quantile_interval(&mut io0, a1, a2, a3, &mut io4);
+            out.push(r.0 as f64);
+            out.push(r.1 as f64);
+            out.push(r.2);
+            out.push(r.3);
+            out.push(r.4);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v); }
+        }
+        "statreg::sr_running" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n3 = x[at] as usize;
+            if x.len() < at + 1 + n3 { return None; }
+            let mut io3 = x[at + 1..at + 1 + n3].to_vec();
+            at += 1 + n3;
+            if x.len() < at + 1 { return None; }
+            let n4 = x[at] as usize;
+            if x.len() < at + 1 + n4 { return None; }
+            let mut io4 = x[at + 1..at + 1 + n4].to_vec();
+            at += 1 + n4;
+            if x.len() != at { return None; }
+            let r = crate::statreg::sr_running(&mut io0, a1, a2, &mut io3, &mut io4);
+            out.push(r as f64);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io3.len() as f64); for v in io3.iter() { let v = *v; out.push(v); }
+            out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v); }
+        }
+        "statreg::sr_settled" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a3 = { let x = &x[at..]; x[0] };
+            at += 1;
+            if x.len() != at { return None; }
+            let r = crate::statreg::sr_settled(&mut io0, a1, a2, a3);
+            out.push(r as f64);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
         }
         _ => return None,
     }
