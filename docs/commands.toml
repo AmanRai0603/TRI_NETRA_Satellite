@@ -970,6 +970,18 @@ checks = "tests/test_s13_10_statistics.py: KS and Anderson-Darling equal SciPy's
 undo = "Delete results/stat_regression.json and results/STAT_REGRESSION.md; results/stat_baseline.json is taken again with baseline."
 
 [[command]]
+tool = "credibility.py"
+name = "credibility"
+usage = "python3 tools/credibility.py [--check]"
+what = "The credibility of each model the simulator flies (S13.13, T3/A13, DR-vv-007, the developer's proposal, unsigned), in the manner of NASA-STD-7009B: verification, validation, input pedigree, uncertainty and robustness, each a level from 0 to 4 read from the repository's evidence only, the overall level the minimum. No validation above 1 without an independent referent (results/referents.json); a comparison that fails its bound lifts nothing; a level whose evidence file is missing, or whose model names a row the file does not have, is refused by name. Every level is the design's (vv_credibility); which evidence belongs to which model is the tool's stated table (MODELS). --check holds the committed table to the evidence and writes nothing. Flies nothing."
+steps = ["read the evidence files (the outside-reference ledger, the referents, the twin's parity, the campaigns, parts, products, cases and decision records, the pointing budget, the campaigns' convergence, the sensitivity screening, the attribution)", "count, model by model, what each factor's rule takes", "ask the design for each level and the overall (adcs design call credibility::cred_*)", "write the table and the page, or (--check) compare them with the committed ones"]
+reads = ["docs/references.toml", "results/referents.json", "results/engine_parity.json", "matlab_sils/data/campaigns/*.json", "matlab_sils/data/scenarios/", "matlab_sils/data/products/", "matlab_sils/data/parts/", "matlab_sils/cases/<case>.csv", "design/decisions/DR-*.toml", "results/pointing_budget.json", "results/stat_regression.json", "results/sensitivity.json", "results/attribution.json", "matlab_sils/data/stated.json"]
+writes = ["results/CREDIBILITY.json", "results/CREDIBILITY.md"]
+runs = ["adcs design call"]
+checks = "tests/test_s13_13_credibility.py: every model has five factors and the overall is the minimum; a model with no passing independent referent reads validation 0 or 1, the failing drag comparison lifts nothing, with no referent at all every model reads 1; removing the propagator's Orekit referents drops its validation to 1 and its overall to the minimum factor (2 to 1 when every input is sourced), each level read from the evidence files by the stated rule"
+undo = "Delete results/CREDIBILITY.json and results/CREDIBILITY.md."
+
+[[command]]
 tool = "run_matrix.py"
 name = "run-matrix"
 usage = "python3 tools/run_matrix.py --workers N [--only scenarios|campaigns|trades|solutions]"

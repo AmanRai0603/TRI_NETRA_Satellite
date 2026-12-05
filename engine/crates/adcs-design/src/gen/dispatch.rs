@@ -1778,6 +1778,36 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::math::qerr([x[0], x[1], x[2], x[3]], [x[4], x[5], x[6], x[7]]);
             for v in r.iter() { let v = *v; out.push(v); }
         }
+        "credibility::cred_verification" => {
+            if x.len() != 3 { return None; }
+            let r = crate::credibility::cred_verification(x[0] as i64, x[1] as i64, x[2] != 0.0);
+            out.push(r as f64);
+        }
+        "credibility::cred_validation" => {
+            if x.len() != 3 { return None; }
+            let r = crate::credibility::cred_validation(x[0] as i64, x[1] as i64, x[2] != 0.0);
+            out.push(r as f64);
+        }
+        "credibility::cred_pedigree" => {
+            if x.len() != 3 { return None; }
+            let r = crate::credibility::cred_pedigree(x[0] as i64, x[1] as i64, x[2] as i64);
+            out.push(r as f64);
+        }
+        "credibility::cred_uncertainty" => {
+            if x.len() != 4 { return None; }
+            let r = crate::credibility::cred_uncertainty(x[0] as i64, x[1] != 0.0, x[2] != 0.0, x[3] != 0.0);
+            out.push(r as f64);
+        }
+        "credibility::cred_robustness" => {
+            if x.len() != 3 { return None; }
+            let r = crate::credibility::cred_robustness(x[0] as i64, x[1] as i64, x[2] as i64);
+            out.push(r as f64);
+        }
+        "credibility::cred_overall" => {
+            if x.len() != 5 { return None; }
+            let r = crate::credibility::cred_overall(x[0] as i64, x[1] as i64, x[2] as i64, x[3] as i64, x[4] as i64);
+            out.push(r as f64);
+        }
         "sensitivity::sa_morris_delta" => {
             if x.len() != 1 { return None; }
             let r = crate::sensitivity::sa_morris_delta(x[0] as i64);

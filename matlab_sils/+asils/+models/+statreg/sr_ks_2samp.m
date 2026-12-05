@@ -33,18 +33,18 @@ function [n1, n2, d, p, a, b, w] = sr_ks_2samp(a, b, w)
         cmax = 0;
         for side = (0):((2) - 1)
             if (side == 0)
-                h__830 = numel(a);
+                h__838 = numel(a);
             else
-                h__830 = numel(b);
+                h__838 = numel(b);
             end
-            m = h__830;
+            m = h__838;
             for i = (0):((m) - 1)
                 if (side == 0)
-                    h__831 = a((i) + 1);
+                    h__839 = a((i) + 1);
                 else
-                    h__831 = b((i) + 1);
+                    h__839 = b((i) + 1);
                 end
-                x = h__831;
+                x = h__839;
                 if isfinite(x)
                     ca = 0;
                     cb = 0;

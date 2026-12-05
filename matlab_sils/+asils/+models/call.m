@@ -3709,6 +3709,24 @@ function y = call(name, x)
         case 'env::solar_pressure'
             [o1] = asils.models.env.solar_pressure(x(1));
             y = [double(o1)];
+        case 'credibility::cred_verification'
+            [o1] = asils.models.credibility.cred_verification(x(1), x(2), (x(3) ~= 0));
+            y = [double(o1)];
+        case 'credibility::cred_validation'
+            [o1] = asils.models.credibility.cred_validation(x(1), x(2), (x(3) ~= 0));
+            y = [double(o1)];
+        case 'credibility::cred_pedigree'
+            [o1] = asils.models.credibility.cred_pedigree(x(1), x(2), x(3));
+            y = [double(o1)];
+        case 'credibility::cred_uncertainty'
+            [o1] = asils.models.credibility.cred_uncertainty(x(1), (x(2) ~= 0), (x(3) ~= 0), (x(4) ~= 0));
+            y = [double(o1)];
+        case 'credibility::cred_robustness'
+            [o1] = asils.models.credibility.cred_robustness(x(1), x(2), x(3));
+            y = [double(o1)];
+        case 'credibility::cred_overall'
+            [o1] = asils.models.credibility.cred_overall(x(1), x(2), x(3), x(4), x(5));
+            y = [double(o1)];
         case 'sensitivity::sa_morris_delta'
             [o1] = asils.models.sensitivity.sa_morris_delta(x(1));
             y = [double(o1)];

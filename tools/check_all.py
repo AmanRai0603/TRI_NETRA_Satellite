@@ -60,6 +60,8 @@ CHECKS = [
      [PY, "tools/trace.py", "--check"], ".", []),
     ("stat-regression", "every stored Monte Carlo campaign's distribution of each judged metric agrees with the persisted baseline (results/stat_baseline.json) by the two-sample Kolmogorov-Smirnov and Anderson-Darling tests at the design's stated level, or the move is declared (S13.10, TS10)",
      [PY, "tools/stat_regression.py", "check"], ".", ["engine"]),
+    ("credibility", "the credibility table (results/CREDIBILITY.json and .md) is the repository's evidence of today: each model's five NASA-STD-7009B factors and the minimum, by the design's rule (S13.13, T3/A13, DR-vv-007)",
+     [PY, "tools/credibility.py", "--check"], ".", ["engine"]),
     ("fsw-stack", "the flight software's deepest stack fits the stack the OBC firmware reserves",
      [PY, "tools/fsw_stack.py"], ".", ["arm-none-eabi-gcc"]),
     ("fsw-rs", "the Rust flight software's tests",

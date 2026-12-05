@@ -5891,3 +5891,30 @@ behaviour = "stated"
 question = "How many runs of each Monte Carlo campaign does the nightly reduced Monte Carlo fly against the baseline?"
 content = [["value", "number", "100"], ["value", "source", "docs/TEST_STRATEGY.md TS10 ('nightly reduced MC (100 runs)'); the developer's, unsigned"]]
 why = "the nightly's size as one node to change"
+
+[[revision]]
+id = "S13.13"
+at = "2026-12-05T23:30:00Z"
+by = "the developer"
+about = "T3/A13 of docs/S13_INVENTORY.md (S13.13; decision DR-vv-007, owner question 6, the developer's proposed default; unsigned, the owner signs or overrides in the ownership stage). A new method node of vv, vv_credibility (module credibility, generated into adcs-design and the twin's package, which tools/credibility.py asks): the credibility of each model the simulator flies in the manner of NASA-STD-7009B, five factors (verification, validation, input pedigree, uncertainty, robustness) each a level from 0 to 4 read from the repository's evidence only, the overall level the minimum factor. The levels are the developer's reading of the standard's credibility assessment scale: verification from the outside-reference ledger (docs/references.toml, checked or owed) and the engine's agreement with the twin; validation from independent referents only (results/referents.json, S13.12: a comparison that passed its bound; measured data, VAL 1 and 2, would read 3), never above 1 without one (the twin is the same author's); input pedigree from the inputs' sources (a dispersion with no source, S13.4; a case value marked UNCONFIRMED; a synthetic part; an owed data set; an unsigned decision record); uncertainty from the Monte Carlo campaigns (an input dispersed, the claimed percentiles settled inside their bootstrap intervals, S13.10) and the pointing budget's terms (S13.6); robustness from Morris screening (S13.9), the Sobol indices and the attribution of failing runs (S13.10). No method reaches 4. Which evidence belongs to which model is the tool's stated table (tools/credibility.py MODELS), the developer's, unsigned. DR-vv-007 is carried as a node of kind decision. No relation the simulator flies changes; no run, campaign or verdict moves."
+
+[[revision.decision]]
+file = "design/decisions/DR-vv-007.toml"
+
+[[revision.node]]
+id = "vv_credibility"
+group = "vv"
+parent = "v2"
+label = "Credibility of the models"
+behaviour = "method"
+question = "How credible is each model the simulator flies, factor by factor (verification, validation, input pedigree, uncertainty, robustness) and overall (the minimum), by the repository's evidence alone (NASA-STD-7009B; DR-vv-007)?"
+why = "no credibility assessment: engine-against-twin parity is verification by one author, not validation (docs/S13_INVENTORY.md T3/A13; docs/TEST_STRATEGY.md TS12 and U2, 'credibility table backed by independent comparisons'); DR-vv-007, the developer's proposal, unsigned"
+
+[[revision.method]]
+node = "vv_credibility"
+pseudocode = "design/revisions/S13.13/credibility.pc"
+path = "vv/credibility.pc"
+transcribes = "no earlier source: new in S13.13. The five factors and the minimum of NASA-STD-7009B (its credibility factors) with the levels of the credibility assessment scale of NASA-STD-7009A's appendix, read by the developer as counts of the repository's evidence (each method's notes state its reading), unsigned"
+source = "DR-vv-007 (design/decisions/DR-vv-007.toml); NASA-STD-7009B, Standard for Models and Simulations (2024), the credibility factors; NASA-STD-7009A (2016), appendix, the credibility assessment scale; docs/S13_INVENTORY.md T3/A13 and section 3 decision 6; docs/TEST_STRATEGY.md TS12"
+generate = ["adcs-design"]
+why = "the credibility rule as a method of vv, generated into the engine, which tools/credibility.py asks (adcs design call) for each model's factors and overall; held to the rule's statement read from the evidence files themselves (tests/test_s13_13_credibility.py)"
