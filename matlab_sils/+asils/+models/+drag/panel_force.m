@@ -62,8 +62,8 @@ function [st, k, o] = panel_force(r, v, atm, f, model, g, mass, aref, r_bi, wind
                 else
                     nsun = asils.models.gravity.onorm(sun);
                     sh = [(sun(1) / nsun); (sun(2) / nsun); (sun(3) / nsun)];
-                    h__182 = (r_bi).';
-                    sb = [h__182(1, 1)*sh(1) + h__182(1, 2)*sh(2) + h__182(1, 3)*sh(3); h__182(2, 1)*sh(1) + h__182(2, 2)*sh(2) + h__182(2, 3)*sh(3); h__182(3, 1)*sh(1) + h__182(3, 2)*sh(2) + h__182(3, 3)*sh(3)];
+                    h__195 = (r_bi).';
+                    sb = [h__195(1, 1)*sh(1) + h__195(1, 2)*sh(2) + h__195(1, 3)*sh(3); h__195(2, 1)*sh(1) + h__195(2, 2)*sh(2) + h__195(2, 3)*sh(3); h__195(3, 1)*sh(1) + h__195(3, 2)*sh(2) + h__195(3, 3)*sh(3)];
                     nb = asils.models.drag.drag_array_normal((f.axis((j) + 1, :)).', sb);
                 end
             end
@@ -82,20 +82,20 @@ function [st, k, o] = panel_force(r, v, atm, f, model, g, mass, aref, r_bi, wind
                 end
                 if (~(cosd <= 0))
                     aproj = (aproj + (f.a((j) + 1) * cosd));
-                    h__183 = acos(asils.models.srp.min_one(cosd));
-                    if ~isreal(h__183), h__183 = NaN; end
-                    delta = h__183;
-                    h__184 = (cosd)^(2);
-                    if ~isreal(h__184), h__184 = NaN; end
-                    s2 = (1 - h__184);
+                    h__196 = acos(asils.models.srp.min_one(cosd));
+                    if ~isreal(h__196), h__196 = NaN; end
+                    delta = h__196;
+                    h__197 = (cosd)^(2);
+                    if ~isreal(h__197), h__197 = NaN; end
+                    s2 = (1 - h__197);
                     if (s2 > 0)
-                        h__185 = s2;
+                        h__198 = s2;
                     else
-                        h__185 = 0;
+                        h__198 = 0;
                     end
-                    h__186 = h__185;
-                    if h__186 < 0, h__186 = NaN; else, h__186 = sqrt(h__186); end
-                    sind = h__186;
+                    h__199 = h__198;
+                    if h__199 < 0, h__199 = NaN; else, h__199 = sqrt(h__199); end
+                    sind = h__199;
                     tgas = [0; 0; 0];
                     if (sind > 1e-9)
                         tgas = [(((-(uhat(1))) + (cosd * n(1))) / sind); (((-(uhat(2))) + (cosd * n(2))) / sind); (((-(uhat(3))) + (cosd * n(3))) / sind)];
@@ -113,9 +113,9 @@ function [st, k, o] = panel_force(r, v, atm, f, model, g, mass, aref, r_bi, wind
                             cp = t__395;
                             ct = t__396;
                         end
-                        h__187 = (vm)^(2);
-                        if ~isreal(h__187), h__187 = NaN; end
-                        q = (((0.5 * rho_s((jj) + 1)) * h__187) * f.a((j) + 1));
+                        h__200 = (vm)^(2);
+                        if ~isreal(h__200), h__200 = NaN; end
+                        q = (((0.5 * rho_s((jj) + 1)) * h__200) * f.a((j) + 1));
                         i = ((0):((3) - 1)).';
                         fs((i) + 1) = (reshape(fs((i) + 1), [], 1) + (q .* ((ct .* reshape(tgas((i) + 1), [], 1)) - (cp .* reshape(n((i) + 1), [], 1)))));
                     end
@@ -124,10 +124,10 @@ function [st, k, o] = panel_force(r, v, atm, f, model, g, mass, aref, r_bi, wind
         end
     end
     if (st == 0)
-        h__188 = (r_bi).';
-        fbody = [h__188(1, 1)*fs(1) + h__188(1, 2)*fs(2) + h__188(1, 3)*fs(3); h__188(2, 1)*fs(1) + h__188(2, 2)*fs(2) + h__188(2, 3)*fs(3); h__188(3, 1)*fs(1) + h__188(3, 2)*fs(2) + h__188(3, 3)*fs(3)];
-        h__189 = asils.models.drag.body_to_wind(alpha, beta);
-        fwind = [h__189(1, 1)*fbody(1) + h__189(1, 2)*fbody(2) + h__189(1, 3)*fbody(3); h__189(2, 1)*fbody(1) + h__189(2, 2)*fbody(2) + h__189(2, 3)*fbody(3); h__189(3, 1)*fbody(1) + h__189(3, 2)*fbody(2) + h__189(3, 3)*fbody(3)];
+        h__201 = (r_bi).';
+        fbody = [h__201(1, 1)*fs(1) + h__201(1, 2)*fs(2) + h__201(1, 3)*fs(3); h__201(2, 1)*fs(1) + h__201(2, 2)*fs(2) + h__201(2, 3)*fs(3); h__201(3, 1)*fs(1) + h__201(3, 2)*fs(2) + h__201(3, 3)*fs(3)];
+        h__202 = asils.models.drag.body_to_wind(alpha, beta);
+        fwind = [h__202(1, 1)*fbody(1) + h__202(1, 2)*fbody(2) + h__202(1, 3)*fbody(3); h__202(2, 1)*fbody(1) + h__202(2, 2)*fbody(2) + h__202(2, 3)*fbody(3); h__202(3, 1)*fbody(1) + h__202(3, 2)*fbody(2) + h__202(3, 3)*fbody(3)];
         d = (-(fwind(1)));
         sd = fwind(2);
         l = (-(fwind(3)));
@@ -135,9 +135,9 @@ function [st, k, o] = panel_force(r, v, atm, f, model, g, mass, aref, r_bi, wind
         for i2 = (0):((ns) - 1)
             rho_tot = (rho_tot + rho_s((i2) + 1));
         end
-        h__190 = (vm)^(2);
-        if ~isreal(h__190), h__190 = NaN; end
-        qd = ((0.5 * rho_tot) * h__190);
+        h__203 = (vm)^(2);
+        if ~isreal(h__203), h__203 = NaN; end
+        qd = ((0.5 * rho_tot) * h__203);
         fu = (fs(1)*uhat(1) + fs(2)*uhat(2) + fs(3)*uhat(3));
         dv = [(fu * uhat(1)); (fu * uhat(2)); (fu * uhat(3))];
         o.f = fs;
@@ -159,11 +159,11 @@ function [st, k, o] = panel_force(r, v, atm, f, model, g, mass, aref, r_bi, wind
         o.cs = (sd / (qd * aref));
         o.a_proj = aproj;
         if (aproj > 0)
-            h__191 = (d / (qd * aproj));
+            h__204 = (d / (qd * aproj));
         else
-            h__191 = NaN;
+            h__204 = NaN;
         end
-        o.cd_a = h__191;
+        o.cd_a = h__204;
         o.aref_used = aref;
     end
 end

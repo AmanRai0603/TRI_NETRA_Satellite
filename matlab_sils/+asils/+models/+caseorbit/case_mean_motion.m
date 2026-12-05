@@ -7,8 +7,8 @@ function [n, t] = case_mean_motion(h)
     n = 0;
     t = 0;
     r = (6378137 + h);
-    h__172 = (398600441800000 / (r * r * r));
-    if h__172 < 0, h__172 = NaN; else, h__172 = sqrt(h__172); end
-    n = h__172;
+    h__185 = (398600441800000 / (r * r * r));
+    if h__185 < 0, h__185 = NaN; else, h__185 = sqrt(h__185); end
+    n = h__185;
     t = ((2 * pi) / n);
 end

@@ -886,6 +886,18 @@ checks = "the multipliers lie inside the unit circle (the periodic loop is stabl
 undo = "Delete the floquet.json it wrote."
 
 [[command]]
+tool = "margins.py"
+name = "margins"
+usage = "python3 tools/margins.py [scenario ...]"
+what = "The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned."
+steps = ["build each scenario's flight parameters (adcs params) and decode them", "ask the design's methods for each mode's loop gains, delay and margins (adcs design call margins::mg_attitude_gains, mg_detumble_loop, mg_rotor_delay, mg_margins)", "write the margins, or with scenario names print them only"]
+reads = ["matlab_sils/data/scenarios/", "matlab_sils/cases/<case>.csv", "matlab_sils/store/pipeline/<case>/floquet.json", "the flight-software parameters"]
+writes = ["results/MARGINS.json", "results/MARGINS.md (not when scenarios are named)"]
+runs = ["adcs params", "adcs design call"]
+checks = "a mode with no phase margin says 'no margin', a law with no linear loop is refused by name, never given a number"
+undo = "Delete results/MARGINS.json and results/MARGINS.md."
+
+[[command]]
 tool = "run_matrix.py"
 name = "run-matrix"
 usage = "python3 tools/run_matrix.py --workers N [--only scenarios|campaigns|trades|solutions]"

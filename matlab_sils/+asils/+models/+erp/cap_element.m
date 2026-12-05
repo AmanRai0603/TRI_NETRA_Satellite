@@ -44,7 +44,7 @@ function [vis, n_el, es, cos_e, da, rho, lat] = cap_element(r_sat, zhat, e1, e2,
     cos_e = (n_el(1)*es(1) + n_el(2)*es(2) + n_el(3)*es(3));
     vis = (~(cos_e <= 0));
     da = ((((re * re) * sp) * dpsi) * ((2 * pi) / nsg));
-    h__258 = asin(asils.models.thirdbody.unit_clip(n_el(3)));
-    if ~isreal(h__258), h__258 = NaN; end
-    lat = h__258;
+    h__271 = asin(asils.models.thirdbody.unit_clip(n_el(3)));
+    if ~isreal(h__271), h__271 = NaN; end
+    lat = h__271;
 end

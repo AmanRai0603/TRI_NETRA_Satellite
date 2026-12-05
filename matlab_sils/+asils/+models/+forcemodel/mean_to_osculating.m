@@ -28,16 +28,16 @@ function [r, v] = mean_to_osculating(a, e, inc, raan, argp, nu, mu, re, j2)
     r = zeros(3, 1);
     v = zeros(3, 1);
     p = (a * (1 - (e * e)));
-    h__284 = (1 - (e * e));
-    if h__284 < 0, h__284 = NaN; else, h__284 = sqrt(h__284); end
-    eta = h__284;
+    h__297 = (1 - (e * e));
+    if h__297 < 0, h__297 = NaN; else, h__297 = sqrt(h__297); end
+    eta = h__297;
     rk = (p / (1 + (e * cos(nu))));
-    h__285 = (mu / p);
-    if h__285 < 0, h__285 = NaN; else, h__285 = sqrt(h__285); end
-    k = h__285;
-    h__286 = (mu / ((a * a) * a));
-    if h__286 < 0, h__286 = NaN; else, h__286 = sqrt(h__286); end
-    n = h__286;
+    h__298 = (mu / p);
+    if h__298 < 0, h__298 = NaN; else, h__298 = sqrt(h__298); end
+    k = h__298;
+    h__299 = (mu / ((a * a) * a));
+    if h__299 < 0, h__299 = NaN; else, h__299 = sqrt(h__299); end
+    n = h__299;
     u = (argp + nu);
     ci = cos(inc);
     si = sin(inc);

@@ -13,22 +13,22 @@ function [cp, ct] = sentman(s, delta, a_t, tw, talt)
     ct = 0;
     c = cos(delta);
     sn = (s * c);
-    h__317 = (s)^(2);
-    if ~isreal(h__317), h__317 = NaN; end
-    ti = (((2 / 3) * h__317) * talt);
+    h__330 = (s)^(2);
+    if ~isreal(h__330), h__330 = NaN; end
+    ti = (((2 / 3) * h__330) * talt);
     e = (1 + erf(sn));
-    h__318 = (sn)^(2);
-    if ~isreal(h__318), h__318 = NaN; end
-    p = exp((-(h__318)));
-    h__319 = pi;
-    if h__319 < 0, h__319 = NaN; else, h__319 = sqrt(h__319); end
-    sqpi = h__319;
-    h__320 = (s)^(2);
-    if ~isreal(h__320), h__320 = NaN; end
-    h__321 = (c)^(2);
-    if ~isreal(h__321), h__321 = NaN; end
-    h__322 = ((2 / 3) * (1 + (a_t * ((tw / ti) - 1))));
-    if h__322 < 0, h__322 = NaN; else, h__322 = sqrt(h__322); end
-    cp = ((((c / (sqpi * s)) * p) + (((1 / (2 * h__320)) + h__321) * e)) + ((0.5 * h__322) * (((sqpi * c) * e) + ((1 / s) * p))));
+    h__331 = (sn)^(2);
+    if ~isreal(h__331), h__331 = NaN; end
+    p = exp((-(h__331)));
+    h__332 = pi;
+    if h__332 < 0, h__332 = NaN; else, h__332 = sqrt(h__332); end
+    sqpi = h__332;
+    h__333 = (s)^(2);
+    if ~isreal(h__333), h__333 = NaN; end
+    h__334 = (c)^(2);
+    if ~isreal(h__334), h__334 = NaN; end
+    h__335 = ((2 / 3) * (1 + (a_t * ((tw / ti) - 1))));
+    if h__335 < 0, h__335 = NaN; else, h__335 = sqrt(h__335); end
+    cp = ((((c / (sqpi * s)) * p) + (((1 / (2 * h__333)) + h__334) * e)) + ((0.5 * h__335) * (((sqpi * c) * e) + ((1 / s) * p))));
     ct = ((sin(delta) / (sqpi * s)) * (p + ((sqpi * sn) * e)));
 end

@@ -14,15 +14,15 @@ function [total, room, verdict] = pointing_budget(ape, e_a, e_t, e_j, req)
     total = 0;
     room = 0;
     verdict = 0;
-    h__721 = ((((ape * ape) + (e_a * e_a)) + (e_t * e_t)) + (e_j * e_j));
-    if h__721 < 0, h__721 = NaN; else, h__721 = sqrt(h__721); end
-    total = h__721;
-    h__722 = (((req * req) - (ape * ape)) - (e_j * e_j));
-    h__723 = 0;
-    if h__723 > h__722, h__722 = h__723; end
-    h__724 = h__722;
-    if h__724 < 0, h__724 = NaN; else, h__724 = sqrt(h__724); end
-    room = h__724;
+    h__734 = ((((ape * ape) + (e_a * e_a)) + (e_t * e_t)) + (e_j * e_j));
+    if h__734 < 0, h__734 = NaN; else, h__734 = sqrt(h__734); end
+    total = h__734;
+    h__735 = (((req * req) - (ape * ape)) - (e_j * e_j));
+    h__736 = 0;
+    if h__736 > h__735, h__735 = h__736; end
+    h__737 = h__735;
+    if h__737 < 0, h__737 = NaN; else, h__737 = sqrt(h__737); end
+    room = h__737;
     verdict = 2;
     if ((isnan(e_a) || isnan(e_t)) || isnan(e_j))
         verdict = 0;

@@ -14,11 +14,11 @@ function [v, spin_z, idx, w, tmp] = kpi_spin_error_stat(spin_z, idx, ni, spin_dp
     v = 0;
     k = 0;
     for i = (0):((ni) - 1)
-        h__670 = spin_z((idx((i) + 1)) + 1);
-        if h__670 < 0, h__670 = -h__670; elseif h__670 == 0, h__670 = 0; end
-        h__671 = (h__670 - spin_dps);
-        if h__671 < 0, h__671 = -h__671; elseif h__671 == 0, h__671 = 0; end
-        x = h__671;
+        h__683 = spin_z((idx((i) + 1)) + 1);
+        if h__683 < 0, h__683 = -h__683; elseif h__683 == 0, h__683 = 0; end
+        h__684 = (h__683 - spin_dps);
+        if h__684 < 0, h__684 = -h__684; elseif h__684 == 0, h__684 = 0; end
+        x = h__684;
         if isfinite(x)
             w((k) + 1) = x;
             k = (k + 1);
