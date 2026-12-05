@@ -1,7 +1,8 @@
 ## 03 - Estimation (03_estimation.md): the multiplicative extended Kalman filter, TRIAD, the q-method
 ## and the star-tracker latency, operation for operation as fsw/src/adcs_est.c and fsw-rs/src/est.rs.
 ## The filter's record (adcs_mekf_t, est::Mekf) is passed as its parts: q, b, P. The star tracker's aberration correction
-## (st_corrected) is the developer's revision S12.5b (E2, DR-nav-001), unsigned.
+## (st_corrected) is the developer's revision S12.5b (E2, DR-nav-001), unsigned. The two gates' degrees of freedom are stated in
+## mekf_vector (2) and mekf_quat (3): the developer's revision S13.5 (G10, S6, DR-nav-002), unsigned; the relations are unchanged.
 module estimation
 
 ## A filter at q0, bias zero, attitude and bias variances sa^2 and sb^2.
@@ -125,7 +126,10 @@ fn st_coasting(t: real[s] in 0 .. 3000, t_st: real[s] in 0 .. 3000, coast_s: rea
 end
 
 ## The Joseph-form update with a 3-row measurement H (3 x 6), noise R and innovation y. With
-## gate > 0 an update whose chi-square y' S^-1 y passes the gate is refused (took = false).
+## gate > 0 an update whose chi-square y' S^-1 y passes the gate is refused (took = false). The gate counts the degrees of
+## freedom of the measurement's own rank, which the caller gives it (S13.5, DR-nav-002): a quaternion's rotation vector is of rank 3
+## (mekf_quat: chi-square 3 dof, 16.27 at 99.9 %), a unit direction is of rank 2, its tangent plane (mekf_vector: 2 dof, whose
+## survival function is exp(-g/2), so the 99.9 % point is 2 ln 1000 = 13.8155, not 16.27: at 16.27 the false refusal is 2.9e-4).
 fn update3(q0: quat in -1 .. 1, b0: vec3[1] in -1e-3 .. 1e-3, p0: real[1][6][6] in -1e-4 .. 1e-4, h: real[1][6][3] in -1 .. 1, \
            r: mat3[1] in 0 .. 1e-4, y: vec3[1] in -0.01 .. 0.01, gate: real[1] in 0 .. 20) -> (q: quat, b: vec3[1], p: real[1][6][6], took: bool)
     q = q0
@@ -220,7 +224,9 @@ fn update3(q0: quat in -1 .. 1, b0: vec3[1] in -1e-3 .. 1e-3, p0: real[1][6][6] 
     end
 end
 
-## A vector measurement: the body vector bm against the reference rr (both made unit), noise sigma.
+## A vector measurement: the body vector bm against the reference rr (both made unit), noise sigma. Its innovation lies in the
+## tangent plane of the predicted direction (H = [bh x] has rank 2), so its gate is chi-square of 2 degrees of freedom
+## (fsw_param_mekf_gate = 2 ln 1000 = 13.8155 at 99.9 %; S13.5, G10, DR-nav-002).
 fn mekf_vector(q0: quat in -1 .. 1, b0: vec3[1] in -1e-3 .. 1e-3, p0: real[1][6][6] in -1e-4 .. 1e-4, bm: vec3[1] in -1 .. 1, \
                rr: vec3[1] in -1 .. 1, sigma: real[1] in 1e-3 .. 0.05, gate: real[1] in 0 .. 20) -> (q: quat, b: vec3[1], p: real[1][6][6], took: bool)
     let bu = unit(bm)
@@ -242,7 +248,9 @@ fn mekf_vector(q0: quat in -1 .. 1, b0: vec3[1] in -1e-3 .. 1e-3, p0: real[1][6]
     q, b, p, took = update3(q0, b0, p0, h, r, bu - bh, gate)
 end
 
-## A star-tracker quaternion qm with cross-boresight and roll noises sc, sr about boresight bs.
+## A star-tracker quaternion qm with cross-boresight and roll noises sc, sr about boresight bs. Its innovation is the rotation
+## vector 2 vec(conj(q) qm), of rank 3: its gate is chi-square of 3 degrees of freedom (fsw_param_mekf_gate_st = 16.27 at 99.9 %,
+## chi2.ppf(0.999, 3) = 16.2662); the tick passes it (before S13.5 it passed 0, and the tracker's update was never refused; S6, DR-nav-002).
 fn mekf_quat(q0: quat in -1 .. 1, b0: vec3[1] in -1e-3 .. 1e-3, p0: real[1][6][6] in -1e-4 .. 1e-4, qm: quat in -1 .. 1, \
              sc: real[1] in 1e-5 .. 1e-3, sr: real[1] in 1e-5 .. 1e-2, bs: vec3[1] in -1 .. 1, gate: real[1] in 0 .. 20) -> (q: quat, b: vec3[1], p: real[1][6][6], took: bool)
     let dq = qerr(q0, qm)

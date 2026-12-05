@@ -66,7 +66,7 @@ pub struct Fsw {
     k: Mekf, ad_ok: bool, t_st: f64, mag_done: bool, n_rej: f64, gh_jd: f64,
     // F4/G1 (S11.6): star-tracker readings refused as implausible (a frame of valid head whose quaternion is not unit); the filter's re-starts after one sensor
     // was rejected mekf_rej_max times in a row; the ticks each vector sensor (Sun, field, Earth) has been rejected in a row
-    st_refused: u32, reinits: u32, rej: [f64; 3],
+    st_refused: u32, reinits: u32, rej: [f64; 4],
     es_n: V3,
     w_est: V3,
     gh: Option<[f64; 195]>, bref: Option<V3>,
@@ -276,7 +276,7 @@ impl Fsw {
                     let (hh, f, refused) = crate::alg::estimation::st_head(z.q_st, z.st_valid, p.n_heads as i64, p.st_norm_tol);
                     h = hh as usize; found = f; self.st_refused += refused as u32;
                 }
-                self.rej = [0.0; 3];
+                self.rej = [0.0; 4];
                 if found {
                     // the aberration of starlight out of the tracker's attitude (estimation::st_corrected, E2, DR-nav-001)
                     let qa = crate::alg::estimation::st_corrected(z.q_st[h], p.st_bs[h], self.jd, self.have_r, self.v, p.aberration_source as i64);
@@ -305,9 +305,11 @@ impl Fsw {
                             let wb = sub3(&z.w, &self.k.b);
                             let qa = crate::alg::estimation::st_corrected(z.q_st[h], p.st_bs[h], self.jd, self.have_r, self.v, p.aberration_source as i64);
                             let ql = est::latency(&qa, &wb, p.st_latency);
-                            self.k.quat(&ql, p.st_noise_cross*p.mekf_meas_scale, p.st_noise_roll*p.mekf_meas_scale, &p.st_bs[h], 0.0);
+                            // S6 (DR-nav-002): gated on its own innovation (chi-square, 3 dof); mekf_rej_max refusals in a row start the filter again
+                            if self.k.quat(&ql, p.st_noise_cross*p.mekf_meas_scale, p.st_noise_roll*p.mekf_meas_scale, &p.st_bs[h], p.mekf_gate_st) { self.rej[3] = 0.0; } else { self.rej[3] += 1.0; }
                         }
                     }
+                    if p.mekf_rej_max > 0.0 && self.rej[3] >= p.mekf_rej_max { self.ad_ok = false; self.rej[3] = 0.0; self.reinits += 1; }
                     self.t_st = self.t;
                 } else if p.has_st != 0 && crate::alg::estimation::st_coasting(self.t, self.t_st, p.st_coast_s, self.gyro_quiet) {
                     // short star-tracker outage: coast on the gyro (a quiet gyro ends it: estimation::st_coasting)

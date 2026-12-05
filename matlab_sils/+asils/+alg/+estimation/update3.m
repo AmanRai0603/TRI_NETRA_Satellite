@@ -1,6 +1,9 @@
 function [q, b, p, took] = update3(q0, b0, p0, h, r, y, gate)
 %UPDATE3  The Joseph-form update with a 3-row measurement H (3 x 6), noise R and innovation y. With
-%   gate > 0 an update whose chi-square y' S^-1 y passes the gate is refused (took = false).
+%   gate > 0 an update whose chi-square y' S^-1 y passes the gate is refused (took = false). The gate counts the degrees of
+%   freedom of the measurement's own rank, which the caller gives it (S13.5, DR-nav-002): a quaternion's rotation vector is of rank 3
+%   (mekf_quat: chi-square 3 dof, 16.27 at 99.9 %), a unit direction is of rank 2, its tangent plane (mekf_vector: 2 dof, whose
+%   survival function is exp(-g/2), so the 99.9 % point is 2 ln 1000 = 13.8155, not 16.27: at 16.27 the false refusal is 2.9e-4).
 %   q0: real[1][4] (passed a plain number)
 %   b0: real[1][3] (passed a plain number)
 %   p0: real[1][6][6] (passed a plain number)

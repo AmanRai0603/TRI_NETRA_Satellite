@@ -1042,6 +1042,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_nav_002",
+    "group": "nav",
+    "label": "The estimator's two gates",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_oils_001",
     "group": "oils",
     "label": "Which is the truth: the device map or the HAL header",
@@ -3187,11 +3196,20 @@
    {
     "id": "fsw_param_mekf_gate",
     "group": "fsw",
-    "label": "MEKF vector-update innovation gate on y' S^-1 y (chi-square, 3 dof; 0 = off)",
+    "label": "MEKF vector-update innovation gate on y' S^-1 y (chi-square, 2 dof: a unit direction's tangent plane, DR-nav-002; 0 = off)",
+    "state": "stated",
+    "si": 13.8155,
+    "value": "13.8155",
+    "why": "the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 10: the vector update's gate is the 99.9 % point of chi-square with the tangent plane's 2 degrees of freedom, 2 ln 1000 = 13.8155 (the survival function of chi-square 2 dof is exp(-g/2)); it was 16.27, the 3-dof point; the scenario's fsw.mekf_gate still overrides it; the developer's, unsigned"
+   },
+   {
+    "id": "fsw_param_mekf_gate_st",
+    "group": "fsw",
+    "label": "MEKF star-tracker-update innovation gate on y' S^-1 y (chi-square, 3 dof: a quaternion's rotation vector, DR-nav-002; 0 = off)",
     "state": "stated",
     "si": 16.27,
     "value": "16.27",
-    "why": "the design, the scenario's fsw.mekf_gate; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs sensor_params (json::f(fsw, mekf_gate, 16.27))"
+    "why": "the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 9: the star tracker's update gate is the 99.9 % point of chi-square with the rotation vector's 3 degrees of freedom, 16.27 (scipy.stats.chi2.ppf(0.999, 3) = 16.2662); 0 would take every update, as before S13.5; the developer's, unsigned"
    },
    {
     "id": "fsw_param_mekf_mag_err_T",
@@ -3214,7 +3232,7 @@
    {
     "id": "fsw_param_mekf_rej_max",
     "group": "fsw",
-    "label": "consecutive gated vector updates after which the estimate is dropped and re-initialised by TRIAD",
+    "label": "consecutive gated updates (a vector sensor's own, or the star tracker's) after which the estimate is dropped and re-initialised",
     "state": "stated",
     "si": 30.0,
     "value": "30",
@@ -13087,6 +13105,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_nav_002",
+    "group": "nav",
+    "label": "The estimator's two gates",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_oils_001",
     "group": "oils",
     "label": "Which is the truth: the device map or the HAL header",
@@ -15232,11 +15259,20 @@
    {
     "id": "fsw_param_mekf_gate",
     "group": "fsw",
-    "label": "MEKF vector-update innovation gate on y' S^-1 y (chi-square, 3 dof; 0 = off)",
+    "label": "MEKF vector-update innovation gate on y' S^-1 y (chi-square, 2 dof: a unit direction's tangent plane, DR-nav-002; 0 = off)",
+    "state": "stated",
+    "si": 13.8155,
+    "value": "13.8155",
+    "why": "the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 10: the vector update's gate is the 99.9 % point of chi-square with the tangent plane's 2 degrees of freedom, 2 ln 1000 = 13.8155 (the survival function of chi-square 2 dof is exp(-g/2)); it was 16.27, the 3-dof point; the scenario's fsw.mekf_gate still overrides it; the developer's, unsigned"
+   },
+   {
+    "id": "fsw_param_mekf_gate_st",
+    "group": "fsw",
+    "label": "MEKF star-tracker-update innovation gate on y' S^-1 y (chi-square, 3 dof: a quaternion's rotation vector, DR-nav-002; 0 = off)",
     "state": "stated",
     "si": 16.27,
     "value": "16.27",
-    "why": "the design, the scenario's fsw.mekf_gate; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs sensor_params (json::f(fsw, mekf_gate, 16.27))"
+    "why": "the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 9: the star tracker's update gate is the 99.9 % point of chi-square with the rotation vector's 3 degrees of freedom, 16.27 (scipy.stats.chi2.ppf(0.999, 3) = 16.2662); 0 would take every update, as before S13.5; the developer's, unsigned"
    },
    {
     "id": "fsw_param_mekf_mag_err_T",
@@ -15259,7 +15295,7 @@
    {
     "id": "fsw_param_mekf_rej_max",
     "group": "fsw",
-    "label": "consecutive gated vector updates after which the estimate is dropped and re-initialised by TRIAD",
+    "label": "consecutive gated updates (a vector sensor's own, or the star tracker's) after which the estimate is dropped and re-initialised",
     "state": "stated",
     "si": 30.0,
     "value": "30",

@@ -434,12 +434,17 @@ max = 3
 [[field]]
 name = "mekf_gate"
 type = "f64"
-doc = "MEKF vector-update innovation gate on y' S^-1 y (chi-square, 3 dof; 0 = off)"
+doc = "MEKF vector-update innovation gate on y' S^-1 y (chi-square, 2 dof: a unit direction's tangent plane, DR-nav-002; 0 = off)"
+min = 0
+[[field]]
+name = "mekf_gate_st"
+type = "f64"
+doc = "MEKF star-tracker-update innovation gate on y' S^-1 y (chi-square, 3 dof: a quaternion's rotation vector, DR-nav-002; 0 = off)"
 min = 0
 [[field]]
 name = "mekf_rej_max"
 type = "f64"
-doc = "consecutive gated vector updates after which the estimate is dropped and re-initialised by TRIAD"
+doc = "consecutive gated updates (a vector sensor's own, or the star tracker's) after which the estimate is dropped and re-initialised"
 min = 0
 [[field]]
 name = "mekf_mag_err_T"

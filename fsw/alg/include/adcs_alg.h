@@ -498,7 +498,10 @@ bool estimation_st_coasting(double t, double t_st, double coast_s, bool stale);
 typedef struct { pc_a4f q; pc_a3f b; pc_a6a6f p; bool took; } estimation_update3_out;
 
 /* The Joseph-form update with a 3-row measurement H (3 x 6), noise R and innovation y. With */
-/* gate > 0 an update whose chi-square y' S^-1 y passes the gate is refused (took = false). */
+/* gate > 0 an update whose chi-square y' S^-1 y passes the gate is refused (took = false). The gate counts the degrees of */
+/* freedom of the measurement's own rank, which the caller gives it (S13.5, DR-nav-002): a quaternion's rotation vector is of rank 3 */
+/* (mekf_quat: chi-square 3 dof, 16.27 at 99.9 %), a unit direction is of rank 2, its tangent plane (mekf_vector: 2 dof, whose */
+/* survival function is exp(-g/2), so the 99.9 % point is 2 ln 1000 = 13.8155, not 16.27: at 16.27 the false refusal is 2.9e-4). */
 /* - q0 */
 /* - b0 */
 /* - p0 */
@@ -514,7 +517,9 @@ estimation_update3_out estimation_update3(pc_a4f q0, pc_a3f b0, pc_a6a6f p0, pc_
 
 typedef struct { pc_a4f q; pc_a3f b; pc_a6a6f p; bool took; } estimation_mekf_vector_out;
 
-/* A vector measurement: the body vector bm against the reference rr (both made unit), noise sigma. */
+/* A vector measurement: the body vector bm against the reference rr (both made unit), noise sigma. Its innovation lies in the */
+/* tangent plane of the predicted direction (H = [bh x] has rank 2), so its gate is chi-square of 2 degrees of freedom */
+/* (fsw_param_mekf_gate = 2 ln 1000 = 13.8155 at 99.9 %; S13.5, G10, DR-nav-002). */
 /* - q0 */
 /* - b0 */
 /* - p0 */
@@ -530,7 +535,9 @@ estimation_mekf_vector_out estimation_mekf_vector(pc_a4f q0, pc_a3f b0, pc_a6a6f
 
 typedef struct { pc_a4f q; pc_a3f b; pc_a6a6f p; bool took; } estimation_mekf_quat_out;
 
-/* A star-tracker quaternion qm with cross-boresight and roll noises sc, sr about boresight bs. */
+/* A star-tracker quaternion qm with cross-boresight and roll noises sc, sr about boresight bs. Its innovation is the rotation */
+/* vector 2 vec(conj(q) qm), of rank 3: its gate is chi-square of 3 degrees of freedom (fsw_param_mekf_gate_st = 16.27 at 99.9 %, */
+/* chi2.ppf(0.999, 3) = 16.2662); the tick passes it (before S13.5 it passed 0, and the tracker's update was never refused; S6, DR-nav-002). */
 /* - q0 */
 /* - b0 */
 /* - p0 */

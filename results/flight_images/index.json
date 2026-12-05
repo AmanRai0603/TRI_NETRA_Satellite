@@ -3,22 +3,22 @@
  "images": [
   {
    "file": "design-today-2026-10-06.posix.tnfsw",
-   "bytes": 1261568,
+   "bytes": 1306624,
    "target": "posix",
    "design_version": "today 2026-10-06",
-   "design_fingerprint": "34c52927e65a823f6c424ff6449cbf316985c376509c51f9c35c8a8af9eebe4a",
-   "runtime_version": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
    "toolchain": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; GNU ar (GNU Binutils for Ubuntu) 2.42",
-   "built_at": "2026-11-13T21:10:32Z",
+   "built_at": "2026-12-05T01:08:15Z",
    "built_by": "root",
-   "image_sha256": "44302a7411c170806511ca75cb3e035437e0588a066ff703cd4cb03dd595ada7",
-   "files": 111,
+   "image_sha256": "7f569ca3911fec25edc109f12e0bc7f186f5c279e95cd4fee4c56ecfa989eaa6",
+   "files": 129,
    "signed": false,
    "checks": [
     {
      "name": "flight_build gen --check",
      "passed": true,
-     "note": "every generated source is what the design gives (algorithms 5c93e3a477e117fa)"
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
     },
     {
      "name": "from_design: the flight algorithm blocks",
@@ -38,28 +38,28 @@
     {
      "name": "build id",
      "passed": true,
-     "note": "the image carries 'trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa'"
+     "note": "the image carries 'trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
     }
    ]
   },
   {
    "file": "design-today-2026-10-06.posix-rs.tnfsw",
-   "bytes": 8998912,
+   "bytes": 9089024,
    "target": "posix-rs",
    "design_version": "today 2026-10-06",
-   "design_fingerprint": "34c52927e65a823f6c424ff6449cbf316985c376509c51f9c35c8a8af9eebe4a",
-   "runtime_version": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
    "toolchain": "rustc 1.94.1 (e408947bf 2026-03-25); cargo 1.94.1 (29ea6fb6a 2026-03-24)",
-   "built_at": "2026-11-13T21:10:37Z",
+   "built_at": "2026-12-05T01:08:16Z",
    "built_by": "root",
-   "image_sha256": "093e260f59d8717010707fcc64dba178309635abc0cd632d4d3d813fc9da7bcc",
-   "files": 111,
+   "image_sha256": "46d197c4eb3d87c8d06f26983c3c418e0e421ddac643ccbdcd081abf2593e502",
+   "files": 129,
    "signed": false,
    "checks": [
     {
      "name": "flight_build gen --check",
      "passed": true,
-     "note": "every generated source is what the design gives (algorithms 5c93e3a477e117fa)"
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
     },
     {
      "name": "from_design: the flight algorithm blocks",
@@ -74,28 +74,28 @@
     {
      "name": "build id",
      "passed": true,
-     "note": "the image carries 'trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa'"
+     "note": "the image carries 'trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
     }
    ]
   },
   {
    "file": "design-today-2026-10-06.qemu.tnfsw",
-   "bytes": 1187840,
+   "bytes": 1273856,
    "target": "qemu",
    "design_version": "today 2026-10-06",
-   "design_fingerprint": "34c52927e65a823f6c424ff6449cbf316985c376509c51f9c35c8a8af9eebe4a",
-   "runtime_version": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
    "toolchain": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
-   "built_at": "2026-11-13T21:10:44Z",
+   "built_at": "2026-12-05T01:08:26Z",
    "built_by": "root",
-   "image_sha256": "270b0195ff74e6e7b3f02372306af23b9876367ab92f0de346540f159fb29ee3",
-   "files": 111,
+   "image_sha256": "9957a5e13014285438d67b13af3e6fad31f76fe2a9b6a0eb9c0722c49886be92",
+   "files": 129,
    "signed": false,
    "checks": [
     {
      "name": "flight_build gen --check",
      "passed": true,
-     "note": "every generated source is what the design gives (algorithms 5c93e3a477e117fa)"
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
     },
     {
      "name": "from_design: the flight algorithm blocks",
@@ -115,33 +115,33 @@
     {
      "name": "stack",
      "passed": true,
-     "note": "deepest stack 13576 bytes of the 32768 reserved (41 %) (tools/fsw_stack.py)"
+     "note": "deepest stack 13584 bytes of the 32768 reserved (41 %) (tools/fsw_stack.py)"
     },
     {
      "name": "build id",
      "passed": true,
-     "note": "the image carries 'trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa'"
+     "note": "the image carries 'trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
     }
    ]
   },
   {
    "file": "design-today-2026-10-06.qemu-rs.tnfsw",
-   "bytes": 1904640,
+   "bytes": 1990656,
    "target": "qemu-rs",
    "design_version": "today 2026-10-06",
-   "design_fingerprint": "34c52927e65a823f6c424ff6449cbf316985c376509c51f9c35c8a8af9eebe4a",
-   "runtime_version": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
    "toolchain": "rustc 1.94.1 (e408947bf 2026-03-25); arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
-   "built_at": "2026-11-13T21:10:45Z",
+   "built_at": "2026-12-05T01:08:28Z",
    "built_by": "root",
-   "image_sha256": "273ff0c8937f4bf38031b3322aa836845a1df59f1a1dbf3d30da4bb3099b58c6",
-   "files": 111,
+   "image_sha256": "895293cb991edb877a896ace32ebb147d41d43b8f709c1b01543c5cdc4d44225",
+   "files": 129,
    "signed": false,
    "checks": [
     {
      "name": "flight_build gen --check",
      "passed": true,
-     "note": "every generated source is what the design gives (algorithms 5c93e3a477e117fa)"
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
     },
     {
      "name": "from_design: the flight algorithm blocks",
@@ -161,7 +161,7 @@
     {
      "name": "build id",
      "passed": true,
-     "note": "the image carries 'trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa'"
+     "note": "the image carries 'trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
     }
    ]
   }

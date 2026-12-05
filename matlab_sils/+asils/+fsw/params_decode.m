@@ -4,7 +4,7 @@ function p = params_decode(blob)
 %   Refused (an error): bad magic, bad length, bad CRC-32 (IEEE 802.3) of the payload.
 %   A vector is a column; a matrix [n, m] has n rows of m (the blob's row-major order).
 %   Copyright (c) 2026 Agastya. All rights reserved.
-    PAYLOAD = 2283; BLOB = 2299;
+    PAYLOAD = 2291; BLOB = 2307;
     b = uint8(blob(:));
     if numel(b) < BLOB || ~isequal(char(b(1:8)'), 'ADCSCFG1')
         error('asils:fswcfg:magic', 'not an adcs-fswcfg/1 blob (bad magic or shorter than %d bytes)', BLOB);
@@ -112,6 +112,7 @@ function p = params_decode(blob)
     p.ho_hold_s = double(typecast(b(i:i + 7), 'double')); i = i + 8;
     p.mtq_gg_ff = double(b(i:i + 0)); i = i + 1;
     p.mekf_gate = double(typecast(b(i:i + 7), 'double')); i = i + 8;
+    p.mekf_gate_st = double(typecast(b(i:i + 7), 'double')); i = i + 8;
     p.mekf_rej_max = double(typecast(b(i:i + 7), 'double')); i = i + 8;
     p.mekf_mag_err_T = double(typecast(b(i:i + 7), 'double')); i = i + 8;
     p.gnss_ecef = double(b(i:i + 0)); i = i + 1;

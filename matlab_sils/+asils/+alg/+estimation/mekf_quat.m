@@ -1,5 +1,7 @@
 function [q, b, p, took] = mekf_quat(q0, b0, p0, qm, sc, sr, bs, gate)
-%MEKF_QUAT  A star-tracker quaternion qm with cross-boresight and roll noises sc, sr about boresight bs.
+%MEKF_QUAT  A star-tracker quaternion qm with cross-boresight and roll noises sc, sr about boresight bs. Its innovation is the rotation
+%   vector 2 vec(conj(q) qm), of rank 3: its gate is chi-square of 3 degrees of freedom (fsw_param_mekf_gate_st = 16.27 at 99.9 %,
+%   chi2.ppf(0.999, 3) = 16.2662); the tick passes it (before S13.5 it passed 0, and the tracker's update was never refused; S6, DR-nav-002).
 %   q0: real[1][4] (passed a plain number)
 %   b0: real[1][3] (passed a plain number)
 %   p0: real[1][6][6] (passed a plain number)

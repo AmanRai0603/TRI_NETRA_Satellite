@@ -738,6 +738,41 @@ static void tk_sensor_rejected_for_good(void)
     CHECK(c[1] > c60[1], "a magnetometer wrong for 60 s and a Sun sensor right never restarted the filter");
 }
 
+/* S6 (S13.5, DR-nav-002): the star tracker's update is gated (fsw-rs/tests/tick.rs holds the same). A frame 5 degrees off a converged
+ * filter is refused and does not move it; mekf_rej_max (30) refusals in a row start the filter again, from the tracker (right again by
+ * then). Before S13.5 the update passed gate 0 and the 5 degrees were taken. */
+static void tk_st_gate_refuses_5deg_and_restarts_after_30(void)
+{
+    static adcs_params_t p; static uint8_t blob[ADCS_PARAMS_BLOB_SIZE];
+    adcs_fsw_init_t in; uint32_t c[2]; int k;
+    adcs_real v[3] = {0, 0, 0}, th[3] = {5.0*ADCS_PI/180.0, 0, 0}, dq[4], off[4];
+    double at_29 = 180.0, at_after = 180.0; uint32_t r29 = 99, r30 = 99;
+    tk_scene_init(); hal_stub_reset();
+    tk_params(&p, ADCS_MODE_NADIR_MTQ, 1);
+    p.has_st = 1; p.n_heads = 1; p.st_bs[0][2] = 1; p.st_noise_cross = 1e-4; p.st_noise_roll = 1e-3;
+    p.mekf_gate = 13.8155; p.mekf_gate_st = 16.27; p.mekf_rej_max = 30.0;
+    adcs_params_encode(&p, blob, sizeof blob);
+    in.abi_version = ADCS_FSW_ABI_VERSION; in.config_blob = blob; in.config_len = sizeof blob; in.start_ns = 0;
+    CHECK(adcs_fsw_init(&in) == 0, "init (tracker gate test)");
+    adcs_fromrotvec(th, dq); adcs_qmult(TK_Q, dq, off); adcs_qnorm(off);
+    for (k = 0; k < 400; k++) {
+        double t = k*0.1; int bad = k >= 200 && k < 230;
+        tk_feed_at(t, TK_JD0 + t/TK_DAY, TK_R0, v);
+        tk_st_frame(bad ? off : TK_Q);
+        HS.now_ns = (uint64_t)(t*1e9 + 0.5);
+        adcs_fsw_step(HS.now_ns);
+        if (k == 228) { at_29 = tk_err_deg(); adcs_fsw_est_counts(c); r29 = c[1]; }
+        if (k == 229) { adcs_fsw_est_counts(c); r30 = c[1]; }
+        if (k == 235) at_after = tk_err_deg();
+    }
+    adcs_fsw_est_counts(c);
+    CHECK(at_29 < 0.05, "29 frames 5 degrees off moved a converged filter to %g deg: the tracker's update is not gated", at_29);
+    CHECK(r29 == 0, "the filter restarted before 30 refusals");
+    CHECK(r30 == 1, "30 refusals in a row did not restart the filter");
+    CHECK(at_after < 0.05, "the filter restarted from the good tracker is %g deg off", at_after);
+    CHECK(c[1] == 1, "the filter restarted more than once");
+}
+
 /* ---- bus faults at the HAL (docs/S11_INVENTORY.md O11, S11.14; fsw-rs/tests/bus_faults.rs holds the same) ----
  * One test per fault point of the device map (fsw/devices/example_3u.toml) and per bus fault (a NACK, a CRC wrong, a register stuck, a
  * supply drop, a CAN error frame, a write that fails): does the flight driver raise its fault flag? Where one does (the magnetometer's
@@ -836,6 +871,7 @@ static const struct { const char *name; void (*fn)(void); } ticks[] = {
     { "with no head configured none is ever selected (F4)", tk_no_head_none_selected },
     { "TRIAD is refused when the Sun and the field are 5 deg apart (G1)", tk_triad_refused_5deg },
     { "a sensor rejected for good restarts the filter while another is accepted (G1)", tk_sensor_rejected_for_good },
+    { "a tracker 5 deg off a converged filter is refused, and 30 refusals in a row restart it (S6)", tk_st_gate_refuses_5deg_and_restarts_after_30 },
     { "bus fault rig: no flag with no fault, a failing write reaches the HAL (O11)", bf_rig },
     { "magnetometer NACK: fault raised (O11)", bf_mag_nack },
     { "magnetometer supply drop: fault raised (O11)", bf_mag_brownout },
