@@ -5607,6 +5607,93 @@ file = "design/decisions/DR-env-012.toml"
 file = "design/decisions/DR-vv-010.toml"
 
 [[revision]]
+id = "S13.9"
+at = "2026-12-05T20:00:00Z"
+by = "the developer"
+about = "T2, then A9, of docs/S13_INVENTORY.md (S13.9; decision DR-vv-006, owner questions 2 and 5, the developer's proposed defaults; unsigned, the owner signs or overrides in the ownership stage). T2: a new method node of vv, vv_sensitivity_search (module sensitivity, generated into adcs-design and the twin's package, which tools/sensitivity.py asks): Morris's elementary effects (mu*, mu, sigma) over r trajectories on a grid of p levels, the Sobol first-order and total indices (Saltelli 2010, Jansen 1999), the screen that says when the Sobol indices are owed (Morris ranks more than the stated number of factors), the worst of a list of values in a requirement's sense and the sign table's side from Morris's mean effect; the sample sizes are five stated parameters of vv (vv_param_morris_r 20, vv_param_morris_levels 4, vv_param_sobol_n 1024, vv_param_sobol_factors 5, vv_param_search_budget 200), so the owner changes them in one place. A9: the edge campaigns (kind campaign, replaced) fly every dispersion of their Monte Carlo (none left out), state their search's own seed, and their adverse runs, one per judged requirement, take the corner the seeded search found (the campaign's adverse list), never 'all upper bounds'. DR-vv-006 is carried into the design as a node of kind decision."
+
+[[revision.decision]]
+file = "design/decisions/DR-vv-006.toml"
+
+[[revision.node]]
+id = "vv_sensitivity_search"
+group = "vv"
+parent = "v2"
+label = "Sensitivity and the worst-case search"
+behaviour = "method"
+question = "Which dispersions drive each requirement a campaign judges (Morris screening; the Sobol indices when Morris ranks more than the stated number of factors), and at which corner of the dispersions' box is each requirement worst (a seeded search within a budget of runs, from a sign table)?"
+why = "the sensitivity was a one-at-a-time tornado (tools/health.py), no Morris, Sobol or worst-case search; the edge campaigns' adverse run assumed every upper bound adverse (docs/S13_INVENTORY.md T2, A9); DR-vv-006, the developer's proposal, unsigned"
+
+[[revision.method]]
+node = "vv_sensitivity_search"
+pseudocode = "design/revisions/S13.9/sensitivity.pc"
+path = "vv/sensitivity.pc"
+transcribes = "no earlier source: new in S13.9. Morris's elementary effects (Morris 1991) with mu* (Campolongo, Cariboni and Saltelli 2007); the Sobol estimators of Saltelli et al. (2010) table 2 (b) and Jansen (1999) (f); the search's rule over the corners of the dispersions' box is the developer's, stated in the method's notes"
+source = "DR-vv-006 (design/decisions/DR-vv-006.toml); Morris, M. D. (1991), Factorial sampling plans for preliminary computational experiments, Technometrics 33(2); Campolongo, F., Cariboni, J. and Saltelli, A. (2007), An effective screening design for sensitivity analysis of large models, Environmental Modelling and Software 22; Saltelli, A. et al. (2010), Variance based sensitivity analysis of model output, Computer Physics Communications 181; Jansen, M. J. W. (1999), Analysis of variance designs for model output, Computer Physics Communications 117; Saltelli, A. et al. (2008), Global Sensitivity Analysis: The Primer, Wiley"
+generate = ["adcs-design"]
+why = "the sensitivity statistics and the search's comparisons as a method of vv, generated into the engine, which tools/sensitivity.py asks (adcs design call); held to the closed forms of linear functions, Morris's effects written in numpy, the Ishigami function's analytic indices and scipy.stats.sobol_indices (tests/test_s13_9_sensitivity.py)"
+
+[[revision.node]]
+id = "vv_param_morris_r"
+group = "vv"
+parent = "v2"
+label = "Morris trajectories"
+behaviour = "stated"
+question = "How many trajectories does a Morris screening of a campaign's dispersions fly?"
+content = [["value", "number", "20"], ["value", "source", "DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: r = 20 trajectories; the developer's, unsigned"]]
+why = "the Morris screening's size as one node to change (DR-vv-006: the sample sizes are stated parameters)"
+
+[[revision.node]]
+id = "vv_param_morris_levels"
+group = "vv"
+parent = "v2"
+label = "Morris grid levels"
+behaviour = "stated"
+question = "On how many levels of each dispersion's range does a Morris trajectory move (the step is p / (2 (p - 1)))?"
+content = [["value", "number", "4"], ["value", "source", "S13.9, the developer's proposal, unsigned (DR-vv-006 states r, not p): p = 4, the usual choice of Saltelli et al. (2008), Global Sensitivity Analysis: The Primer, chapter 3; the step is then 2/3 of the range"]]
+why = "Morris's grid, which the owner's decision 2 did not state: the developer's proposal, named so it can be changed in one place"
+
+[[revision.node]]
+id = "vv_param_sobol_n"
+group = "vv"
+parent = "v2"
+label = "Sobol base sample"
+behaviour = "stated"
+question = "How many base points does a Sobol analysis take (n (k + 2) runs for k dispersions)?"
+content = [["value", "number", "1024"], ["value", "source", "DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: n = 1,024; the developer's, unsigned"]]
+why = "the Sobol analysis's size as one node to change (DR-vv-006)"
+
+[[revision.node]]
+id = "vv_param_sobol_factors"
+group = "vv"
+parent = "v2"
+label = "Factors Morris may rank before Sobol"
+behaviour = "stated"
+question = "Above how many factors ranked by Morris (a mu* above zero) are the Sobol indices owed?"
+content = [["value", "number", "5"], ["value", "source", "DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: Sobol only if Morris ranks more than 5 factors; the developer's, unsigned"]]
+why = "when the variance method is worth its cost, as one node to change (DR-vv-006)"
+
+[[revision.node]]
+id = "vv_param_search_budget"
+group = "vv"
+parent = "v2"
+label = "Worst-case search budget"
+behaviour = "stated"
+question = "How many runs may the seeded search for a requirement's adverse corner fly?"
+content = [["value", "number", "200"], ["value", "source", "DR-vv-006 (design/decisions/DR-vv-006.toml), owner questions 2 and 5, the developer's proposed default: the search is seeded and budgeted at 200 runs; the developer's, unsigned"]]
+why = "the search's budget as one node to change (DR-vv-006)"
+
+[[revision.case]]
+file = "design/revisions/S13.9/edge_nadir_ais.toml"
+kind = "campaign"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.9/edge_fine_img.toml"
+kind = "campaign"
+replaces = true
+
+[[revision]]
 id = "S13.6"
 at = "2026-12-05T20:00:00Z"
 by = "the developer"

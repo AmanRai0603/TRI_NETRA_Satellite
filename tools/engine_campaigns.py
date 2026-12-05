@@ -92,7 +92,10 @@ def pedigree_sentence(cid, C):
 
 def check_seeds(campaigns):
     """No two campaigns share a seed (A16): a shared seed is a shared stream, and two campaigns' runs would be the same draws.
-    A stream seed + 7919 k that two campaigns meet at is refused by name."""
+    A stream seed + 7919 k that two campaigns meet at is refused by name. The seed of an edge campaign's search (S13.9,
+    DR-vv-006: `search.seed`, the seed of its Morris trajectories and of its search's draws) is its own too: equal to another
+    campaign's stream, or to another search's seed, it is refused by both names. (The search's runs fly the campaign's own
+    adverse runs, seed + 7919 (2n + j), by design: they are that run at other bounds.)"""
     seen = {}
     for C in campaigns:
         for k in range(1, C.get("runs", 1) + 1):
@@ -100,6 +103,13 @@ def check_seeds(campaigns):
             if st in seen and seen[st] != C["id"]:
                 raise SystemExit(f"campaigns {seen[st]} and {C['id']} fly the same random stream (seed {C['seed']}, run {k}): every campaign has a seed of its own")
             seen[st] = C["id"]
+    for C in campaigns:
+        sd = (C.get("search") or {}).get("seed")
+        if sd is None:
+            continue
+        if sd in seen:
+            raise SystemExit(f"campaign {C['id']}'s search seed {sd} is a stream of {seen[sd]}: a search has a seed of its own (DR-vv-006)")
+        seen[sd] = C["id"]
 
 
 def check_duration(C):
@@ -118,22 +128,64 @@ def check_duration(C):
                                  "a time to reach a rate cannot be shown in less than the requirement")
 
 
-def draw(C, k):
+def edge_runs(C):
+    """The runs of an edge campaign: each dispersion at its low and its high bound (2n), then one adverse run for each
+    requirement it states a searched corner for (A9, DR-vv-006)."""
+    return 2 * len(dispersion_list(C)) + len(C.get("adverse") or [])
+
+
+def adverse_corner(C, j):
+    """The bounds of adverse run j (1-based, run 2n + j) of an edge campaign, as [0 low or 1 high] per dispersion: the corner
+    the seeded search found for its requirement (tools/sensitivity.py; the campaign's `adverse` list). The adverse corner is
+    searched, not assumed (DR-vv-006): no stated corner, a dispersion left out of it, or a side that is not lo or hi is
+    refused by name."""
+    ds, adv = dispersion_list(C), C.get("adverse") or []
+    n = len(ds)
+    if j < 1 or j > len(adv):
+        raise SystemExit(f"edge campaign {C.get('id', '?')}: run {2 * n + j} is an adverse run and the campaign states no searched "
+                         "corner for it (adverse): the adverse corner is searched (tools/sensitivity.py), never assumed from the bounds (DR-vv-006)")
+    a = adv[j - 1]
+    corner = a.get("corner") or {}
+    u = []
+    for s in ds:
+        side = corner.get(s["kind"])
+        if side not in ("lo", "hi"):
+            raise SystemExit(f"edge campaign {C.get('id', '?')}: the adverse corner for {a.get('metric')} puts {s['kind']} at {side!r}: "
+                             "every dispersion at lo or hi (DR-vv-006)")
+        u.append(1.0 if side == "hi" else 0.0)
+    return u
+
+
+def draw(C, k, at=None):
     """asils.campaign.draw for the engine: the dispersed overrides of run k (1-based).
     MC: every dispersion drawn from its own stream (seed + 7919 k). Edge (type = "edge"): run
-    2j-1 / 2j puts dispersion j at its low / high bound, every other one nominal; run 2n+1 puts
-    every dispersion at its adverse (upper) bound. Random directions (CM offset, dipole, initial
-    error axis) come from Python's generator, the magnitudes follow the MATLAB rule exactly."""
+    2j-1 / 2j puts dispersion j at its low / high bound, every other one nominal; run 2n + j puts
+    every dispersion at the bound the searched corner for the campaign's j-th judged requirement
+    states (`adverse`, A9: searched by tools/sensitivity.py, never assumed). `at` (an adverse run only)
+    puts dispersion i at the fraction at[i] of the way from its low to its high bound instead: the
+    search's and the screening's points, which are this run at other bounds (the run's stream, its
+    directions and every other draw unmoved). Random directions (CM offset, dipole, initial error
+    axis) come from Python's generator, the magnitudes follow the MATLAB rule exactly."""
     import random
     rng = random.Random(C["seed"] + 7919 * k)
     cv = case_values(C["case"])
     ds = dispersion_list(C)
     edge = C.get("type", "mc") == "edge"
     pedigree(C)                 # a dispersion's distribution is checked before anything is drawn (A15)
-    which, hi = 0, True
+    which, hi, pos = 0, True, None
     if edge and k <= 2 * len(ds):
         which, hi = (k + 1) // 2, k % 2 == 0
+        if at is not None:
+            raise SystemExit(f"run {k} of an edge campaign puts one dispersion at a bound; only an adverse run (from {2 * len(ds) + 1}) takes points")
+    elif edge:
+        pos = list(at) if at is not None else adverse_corner(C, k - 2 * len(ds))
+        if len(pos) != len(ds) or not all(isinstance(x, (int, float)) and 0.0 <= x <= 1.0 for x in pos):
+            raise SystemExit(f"a point of an edge campaign is a fraction from 0 to 1 for each of its {len(ds)} dispersions, not {pos!r}")
+    elif at is not None:
+        raise SystemExit("only an edge campaign's adverse run takes points (at)")
     sets, d = [], {}
+    if edge and which == 0 and at is None:
+        d["adverse_for"] = (C.get("adverse") or [])[k - 2 * len(ds) - 1].get("metric")
     if "duration_s" in C:
         sets.append(("engine.duration_s", C["duration_s"]))
     unit = lambda: (lambda u: [x / math.sqrt(sum(y * y for y in u)) for x in u])([rng.gauss(0, 1) for _ in range(3)])
@@ -142,7 +194,10 @@ def draw(C, k):
         if edge:
             if which > 0 and i != which:
                 continue
-            U = (lambda a, b: b if hi else a) if which > 0 else (lambda a, b: b)
+            if which > 0:
+                U = lambda a, b: b if hi else a
+            else:                               # an adverse run: the searched corner's bound, or the point's fraction of the way
+                U = lambda a, b, x=pos[i - 1]: b if x == 1.0 else a if x == 0.0 else a + (b - a) * x
             d["edge_case"], d["edge_high"] = which, int(hi)
         elif dist_of(s) == "normal" and s["kind"] not in FIXED_DIST:       # A15: drawn about its mean with its sigma, not between bounds
             U = lambda a, b, s=s: s["mean"] + s["sigma"] * rng.gauss(0, 1)
@@ -242,6 +297,25 @@ def keep_interp(run_dir):
     cols = [i for i, h in enumerate(head) if h in ("t_s", "mode", "shadow_nu") or h in INTERP_CHANNEL.values()]
     write_text(run_dir / "interp.csv", "\n".join(",".join(r[i] for i in cols) for r in (ln.split(",") for ln in lines)) + "\n")
     f.unlink()
+
+
+def failing(run):
+    """Whether a run failed to fly or failed a judged requirement (a metric whose per-run pass is 0)."""
+    return bool(run.get("failed")) or any(m.get("pass") == 0 for m in run.get("metrics", []))
+
+
+def prune_runs(base, runs):
+    """A campaign keeps run_0001 (its provenance: the manifest names the engine and the inputs) and every run that failed to
+    fly or failed a judged requirement (T2: a failing run is what its drivers are read from; it was deleted before S13.9);
+    every other run's folder is removed so a claim-sized campaign fits on disk. Returns the k kept, in order."""
+    kept = []
+    for r in runs:
+        k = r["k"]
+        if k == 1 or failing(r):
+            kept.append(k)
+        else:
+            shutil.rmtree(base / f"run_{k:04d}", ignore_errors=True)
+    return kept
 
 
 def summarise(runs, levels=None, confidence=None):
@@ -498,7 +572,10 @@ def campaign(a):
     # a campaign is refused before any run is flown: a stream shared with another (A16), a flight shorter than its requirement (A14)
     check_seeds([dict(json.loads(p.read_text()), runs=claim(json.loads(p.read_text()))[1]) for p in sorted(CAMP.glob("*.json"))])
     for cid in ids:
-        check_duration(json.loads((CAMP / f"{cid}.json").read_text()))
+        C = json.loads((CAMP / f"{cid}.json").read_text())
+        check_duration(C)
+        if C.get("type") == "edge" and C["runs"] != edge_runs(C):       # A9: 2n bounds, then one searched corner per requirement
+            raise SystemExit(f"edge campaign {cid} states {C['runs']} runs; its dispersions and searched corners make {edge_runs(C)}")
     for cid in ids:
         C = json.loads((CAMP / f"{cid}.json").read_text())
         base = ENG / "campaigns" / cid
@@ -549,8 +626,7 @@ def campaign(a):
         # a sweep keeps only what its figures need: summary.json; run_0001 stays as the campaign's
         # provenance (its manifest names the engine and the inputs, so `adcs results stale` judges it)
         if not getattr(a, "keep_runs", False):
-            for k in range(2, n_runs + 1):
-                shutil.rmtree(base / f"run_{k:04d}", ignore_errors=True)
+            prune_runs(base, runs)
         rows[cid] = res
         print(f"{cid}: {len(runs) - nfail}/{n_runs} runs flown, {nfail} failed, in {time.time() - t0:.0f} s wall")
     S(4)
@@ -600,7 +676,7 @@ def campaign_ledger(announce=False):
          "Owner: Agastya. `tools/engine.py campaign` flies every campaign of `campaigns/*.toml` on the Rust engine",
          "(POP in the loop, C flight software behind the byte HAL) with the draws of `asils.campaign.draw`:",
          "the same dispersions, bounds, run count and per-run seeds (seed + 7919 k). Edge campaigns put each",
-         "dispersion at its low and high bound one at a time, then all at the adverse end.", "",
+         "dispersion at its low and high bound one at a time, then, for each judged requirement, every dispersion at the corner the seeded search found adverse for it (A9, tools/sensitivity.py).", "",
          "Two differences are by design and are named, not hidden: the random streams (Mersenne twister vs",
          "SplitMix64 / Python) so MC realisations differ and only distributions compare; and the flight software",
          "on the engine keeps the NOMINAL (ground-calibrated) inertia while the plant is dispersed, whereas the",
@@ -635,13 +711,13 @@ def campaign_ledger(announce=False):
                 L.append(f"| {x['id']} | {x['statistic']} | {x['runs']} | {fmt(x['temporal'])} | {fmt(x['ensemble'])} | {fmt(x['mixed'])} |")
         if E.get("type") == "edge":
             req_ids = [s["id"] for s in E["stats"] if s.get("req") is not None]
-            L += ["", "Edge runs (requirement metrics; run 2j-1 low / 2j high bound of dispersion j, last run all adverse):", "",
+            L += ["", "Edge runs (requirement metrics; run 2j-1 low / 2j high bound of dispersion j, run 2n + j the searched adverse corner of the j-th judged requirement):", "",
                   "| run | case | " + " | ".join(f"{i} MATLAB / engine" for i in req_ids) + " |", "|---|---|" + "---|" * len(req_ids)]
             kinds = [x["kind"] for x in (C["dispersions"] if isinstance(C["dispersions"], list) else [C["dispersions"]])]
             for r in E["per_run"]:
                 k = r["k"]
                 j = (k + 1) // 2
-                lab = f"{kinds[j - 1]} {'high' if k % 2 == 0 else 'low'}" if j <= len(kinds) else "all adverse"
+                lab = f"{kinds[j - 1]} {'high' if k % 2 == 0 else 'low'}" if j <= len(kinds) else f"adverse for {(r.get('draws') or {}).get('adverse_for', 'a requirement')}"
                 cells = []
                 for i in req_ids:
                     ev = next((x.get("value") for x in r["metrics"] if x["id"] == i), None)

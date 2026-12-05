@@ -47,7 +47,7 @@ pub const INDEX: &str = "index.json";
 pub const MADE_BY: &str = "tndb build-matlab";
 /// The paths a node's origin may name for a text the design keeps whole (from_design.py `_held`).
 const HELD_PREFIXES: &[&str] = &["spec/", "catalogue/", "fsw/", "matlab_sils/", "env/", "dyn/", "act/", "sens/", "oils/", "pnt/",
-                                 "design/", "kpi/", "ctl/"];
+                                 "design/", "kpi/", "ctl/", "vv/"];
 const DECL_KINDS: &[&str] = &["fn", "proc", "record", "table", "const", "data", "choice"];
 
 /// FNV-1a 64 over bytes, as hex: the fingerprint the database gives every engine input (adcs-sim source.rs).

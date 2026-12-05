@@ -49,9 +49,11 @@ class Draws(unittest.TestCase):
             self.assertAlmostEqual(m * 1000, d["cm_offset_mm"], places=9)
             self.assertEqual(set(d), {"F107", "Kp", "inertia_scale_x", "inertia_scale_y", "inertia_scale_z", "cm_offset_mm", "arg_lat_deg"})
 
-    def test_an_edge_campaign_puts_one_dispersion_at_a_time_on_its_bounds_then_all_adverse(self):
+    def test_an_edge_campaign_puts_one_dispersion_at_a_time_on_its_bounds_then_its_searched_corner(self):
+        # S13.9 (A9, DR-vv-006): the last run is the corner the search found for the requirement, not every upper bound
         E = {"case": "ais_3u", "seed": 1, "type": "edge",
-             "dispersions": [{"kind": "solar_flux", "lo": 70.0, "hi": 220.0}, {"kind": "accommodation", "lo": 0.7, "hi": 1.0}]}
+             "dispersions": [{"kind": "solar_flux", "lo": 70.0, "hi": 220.0}, {"kind": "accommodation", "lo": 0.7, "hi": 1.0}],
+             "adverse": [{"metric": "m", "corner": {"solar_flux": "lo", "accommodation": "hi"}}]}
         want = {1: ({"engine.f107": 70.0}, 1, 0), 2: ({"engine.f107": 220.0}, 1, 1),
                 3: ({"engine.accommodation": 0.7}, 2, 0), 4: ({"engine.accommodation": 1.0}, 2, 1)}
         for k, (val, which, hi) in want.items():
@@ -62,7 +64,7 @@ class Draws(unittest.TestCase):
             self.assertEqual(len(o), 2 if "engine.f107" in val else 1, "the other dispersion stays nominal")
             self.assertEqual((d["edge_case"], d["edge_high"]), (which, hi))
         o = sets(C.draw(E, 5)[0])
-        self.assertEqual((o["engine.f107"], o["engine.accommodation"]), (220.0, 1.0))
+        self.assertEqual((o["engine.f107"], o["engine.accommodation"]), (70.0, 1.0))
 
     def test_a_single_dispersion_need_not_be_a_list(self):
         one = {"case": "ais_3u", "seed": 1, "dispersions": {"kind": "reflectivity", "lo": 0.3, "hi": 0.9}}

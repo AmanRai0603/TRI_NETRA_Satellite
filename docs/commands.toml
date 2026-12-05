@@ -934,6 +934,18 @@ checks = "a mode with no phase margin says 'no margin', a law with no linear loo
 undo = "Delete results/MARGINS.json and results/MARGINS.md."
 
 [[command]]
+tool = "sensitivity.py"
+name = "sensitivity"
+usage = "python3 tools/sensitivity.py [CAMPAIGN ...] [--jobs N] [--sobol] [--out DIR]"
+what = "Which dispersions drive each requirement an edge campaign judges, and the corner of the dispersions' box most adverse to it (S13.9, T2 then A9, DR-vv-006, the developer's proposal, unsigned). Morris screening (r trajectories on p levels), the Sobol indices when Morris ranks more than the stated number of factors (flown only with --sobol), and a seeded search within a budget of runs from a sign table, each flown on the campaign's own adverse run; the sample sizes are the design's stated parameters (vv_param_*) and the statistics its method (vv_sensitivity_search). The corners found are stated in the edge campaigns by a design revision, never written by the tool. Reported, never tuned."
+steps = ["read the sample sizes the design states (matlab_sils/data/stated.json)", "draw the Morris trajectories from the campaign's search seed and fly them on its first adverse run", "ask the design for mu*, mu and sigma of each factor per judged metric (adcs design call sensitivity::sa_morris) and whether Sobol is owed (sa_screen)", "for each judged metric, search the corners on its own adverse run from the sign table (sa_adverse_side, sa_worst)", "write the report"]
+reads = ["matlab_sils/data/campaigns/edge_*.json", "matlab_sils/data/scenarios/", "matlab_sils/data/stated.json", "matlab_sils/cases/<case>.csv"]
+writes = ["results/sensitivity.json", "results/SENSITIVITY.md", "build/sensitivity/ (each run's folder, removed when read)"]
+runs = ["adcs run", "adcs design call"]
+checks = "tests/test_s13_9_sensitivity.py: Morris ranks y = x1 + 10 x2 + 0 x3 by its coefficients, the Ishigami indices, the adverse corner of y = 3 - x1 + x2 is (lo, hi), the same seed finds the same corner within the budget"
+undo = "Delete results/sensitivity.json and results/SENSITIVITY.md."
+
+[[command]]
 tool = "run_matrix.py"
 name = "run-matrix"
 usage = "python3 tools/run_matrix.py --workers N [--only scenarios|campaigns|trades|solutions]"

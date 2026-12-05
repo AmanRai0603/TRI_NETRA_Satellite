@@ -209,6 +209,11 @@
   "s2_4": 0.6,
   "s2_5": 2.2,
   "s3_0": 0.01,
+  "vv_param_morris_levels": 4.0,
+  "vv_param_morris_r": 20.0,
+  "vv_param_search_budget": 200.0,
+  "vv_param_sobol_factors": 5.0,
+  "vv_param_sobol_n": 1024.0,
   "vv_record_step_default": 1.0,
   "vv_run_duration_default": 600.0
  }

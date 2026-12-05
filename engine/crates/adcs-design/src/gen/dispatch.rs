@@ -1748,6 +1748,144 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::math::qerr([x[0], x[1], x[2], x[3]], [x[4], x[5], x[6], x[7]]);
             for v in r.iter() { let v = *v; out.push(v); }
         }
+        "sensitivity::sa_morris_delta" => {
+            if x.len() != 1 { return None; }
+            let r = crate::sensitivity::sa_morris_delta(x[0] as i64);
+            out.push(r);
+        }
+        "sensitivity::sa_morris" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let a0 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n2 = x[at] as usize;
+            if x.len() < at + 1 + n2 { return None; }
+            let mut io2 = x[at + 1..at + 1 + n2].to_vec();
+            at += 1 + n2;
+            if x.len() < at + 1 { return None; }
+            let n3 = x[at] as usize;
+            if x.len() < at + 1 + n3 { return None; }
+            let mut io3 = x[at + 1..at + 1 + n3].to_vec();
+            at += 1 + n3;
+            if x.len() < at + 1 { return None; }
+            let n4 = x[at] as usize;
+            if x.len() < at + 1 + n4 { return None; }
+            let mut io4 = x[at + 1..at + 1 + n4].to_vec();
+            at += 1 + n4;
+            if x.len() < at + 1 { return None; }
+            let n5 = x[at] as usize;
+            if x.len() < at + 1 + n5 { return None; }
+            let mut io5 = x[at + 1..at + 1 + n5].to_vec();
+            at += 1 + n5;
+            if x.len() < at + 1 { return None; }
+            let n6 = x[at] as usize;
+            if x.len() < at + 1 + n6 { return None; }
+            let mut io6 = x[at + 1..at + 1 + n6].to_vec();
+            at += 1 + n6;
+            if x.len() < at + 1 { return None; }
+            let n7 = x[at] as usize;
+            if x.len() < at + 1 + n7 { return None; }
+            let mut io7 = x[at + 1..at + 1 + n7].to_vec();
+            at += 1 + n7;
+            if x.len() != at { return None; }
+            let r = crate::sensitivity::sa_morris(a0, a1, &mut io2, &mut io3, &mut io4, &mut io5, &mut io6, &mut io7);
+            out.push(r as f64);
+            out.push(io2.len() as f64); for v in io2.iter() { let v = *v; out.push(v); }
+            out.push(io3.len() as f64); for v in io3.iter() { let v = *v; out.push(v); }
+            out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v); }
+            out.push(io5.len() as f64); for v in io5.iter() { let v = *v; out.push(v); }
+            out.push(io6.len() as f64); for v in io6.iter() { let v = *v; out.push(v); }
+            out.push(io7.len() as f64); for v in io7.iter() { let v = *v; out.push(v); }
+        }
+        "sensitivity::sa_sobol" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let a0 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n2 = x[at] as usize;
+            if x.len() < at + 1 + n2 { return None; }
+            let mut io2 = x[at + 1..at + 1 + n2].to_vec();
+            at += 1 + n2;
+            if x.len() < at + 1 { return None; }
+            let n3 = x[at] as usize;
+            if x.len() < at + 1 + n3 { return None; }
+            let mut io3 = x[at + 1..at + 1 + n3].to_vec();
+            at += 1 + n3;
+            if x.len() < at + 1 { return None; }
+            let n4 = x[at] as usize;
+            if x.len() < at + 1 + n4 { return None; }
+            let mut io4 = x[at + 1..at + 1 + n4].to_vec();
+            at += 1 + n4;
+            if x.len() < at + 1 { return None; }
+            let n5 = x[at] as usize;
+            if x.len() < at + 1 + n5 { return None; }
+            let mut io5 = x[at + 1..at + 1 + n5].to_vec();
+            at += 1 + n5;
+            if x.len() < at + 1 { return None; }
+            let n6 = x[at] as usize;
+            if x.len() < at + 1 + n6 { return None; }
+            let mut io6 = x[at + 1..at + 1 + n6].to_vec();
+            at += 1 + n6;
+            if x.len() != at { return None; }
+            let r = crate::sensitivity::sa_sobol(a0, a1, &mut io2, &mut io3, &mut io4, &mut io5, &mut io6);
+            out.push(r.0 as f64);
+            out.push(r.1);
+            out.push(io2.len() as f64); for v in io2.iter() { let v = *v; out.push(v); }
+            out.push(io3.len() as f64); for v in io3.iter() { let v = *v; out.push(v); }
+            out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v); }
+            out.push(io5.len() as f64); for v in io5.iter() { let v = *v; out.push(v); }
+            out.push(io6.len() as f64); for v in io6.iter() { let v = *v; out.push(v); }
+        }
+        "sensitivity::sa_screen" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let a0 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n1 = x[at] as usize;
+            if x.len() < at + 1 + n1 { return None; }
+            let mut io1 = x[at + 1..at + 1 + n1].to_vec();
+            at += 1 + n1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() != at { return None; }
+            let r = crate::sensitivity::sa_screen(a0, &mut io1, a2);
+            out.push(r.0 as f64);
+            out.push(if r.1 { 1.0 } else { 0.0 });
+            out.push(io1.len() as f64); for v in io1.iter() { let v = *v; out.push(v); }
+        }
+        "sensitivity::sa_worst" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let a0 = { let x = &x[at..]; x[0] != 0.0 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n1 = x[at] as usize;
+            if x.len() < at + 1 + n1 { return None; }
+            let mut io1 = x[at + 1..at + 1 + n1].to_vec();
+            at += 1 + n1;
+            if x.len() < at + 1 { return None; }
+            let a2 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() != at { return None; }
+            let r = crate::sensitivity::sa_worst(a0, &mut io1, a2);
+            out.push(r as f64);
+            out.push(io1.len() as f64); for v in io1.iter() { let v = *v; out.push(v); }
+        }
+        "sensitivity::sa_adverse_side" => {
+            if x.len() != 2 { return None; }
+            let r = crate::sensitivity::sa_adverse_side(x[0], x[1] != 0.0);
+            out.push(r as f64);
+        }
         _ => return None,
     }
     Some(out)

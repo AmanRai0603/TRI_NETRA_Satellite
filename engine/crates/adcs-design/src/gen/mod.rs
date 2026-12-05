@@ -19,3 +19,4 @@ pub mod sizesensors;
 pub mod activity;
 pub mod fswchoice;
 pub mod math;
+pub mod sensitivity;

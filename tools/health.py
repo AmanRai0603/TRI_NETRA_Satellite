@@ -25,7 +25,7 @@ software's runtime and its tests: content code.boundary), which stay code and ar
 A closure's range verdict (docs/SYSTEM_MODEL.md §4) says one of three things: it closes for the whole range,
 for part of it (and where it crosses), or fails for all of it. Today's ranges are the case's dispersions:
   - by evidence: every run of the case's edge campaigns that judges the closure's requirement (each dispersion at
-    its low and high bound, one at a time, then all at the adverse end), and the design loop's Monte Carlo
+    its low and high bound, one at a time, then each judged requirement's searched adverse corner, A9), and the design loop's Monte Carlo
     (the spread of the runs);
   - by analysis: the design graph; a closure that is blocked says which row blocks it.
 Its tornado ranks the dispersions by how far each moves the margin, from the edge campaign's one-at-a-time runs:
@@ -108,6 +108,27 @@ def built_in_lines(bi):
 def _sense_margin(value, req, sense):
     """The margin in the requirement's own sense: positive holds, negative fails."""
     return (req - value) if sense == "<=" else (value - req)
+
+
+SENSITIVITY = ROOT / "results" / "sensitivity.json"
+
+
+def drivers_for(case, req_key, sens=None):
+    """The drivers of a requirement of a case (T2, DR-vv-006): the factors of every sensitivity study of the case
+    (results/sensitivity.json, tools/sensitivity.py) whose metric is judged against req_key, ranked by Morris's mu* (the
+    mean magnitude of a factor's elementary effects, in the metric's unit), the largest first. [] when no study judges it."""
+    if sens is None:
+        sens = json.loads(SENSITIVITY.read_text()) if SENSITIVITY.is_file() else {"studies": []}
+    out = []
+    for st in sens.get("studies", []):
+        if st.get("case") != case:
+            continue
+        for mid, m in ((st.get("morris") or {}).get("metrics") or {}).items():
+            if m.get("req_key") != req_key or not m.get("mu_star"):
+                continue
+            out += [{"factor": f, "mu_star": a, "mu": b, "sigma": c, "unit": m.get("unit", ""), "campaign": st["campaign"], "metric": mid}
+                    for f, a, b, c in zip(st["factors"], m["mu_star"], m["mu"], m["sigma"])]
+    return sorted(out, key=lambda x: -(x["mu_star"] if x["mu_star"] is not None else -1))
 
 
 def evidence_ranges(case, req_key, req_si, sense):
@@ -227,6 +248,8 @@ def health(d, case):
             if by == "evidence" and req in key_of:
                 verdict, text, torn, src = evidence_ranges(case, key_of[req], r_si, sense)
             item.update({"verdict": verdict or ("whole" if c["answer"] == "pass" else "fails"), "range": text, "tornado": torn, "range_from": src})
+            if (c["answer"] == "fail" or item["verdict"] in ("part", "fails")) and req in key_of:
+                item["drivers"] = drivers_for(case, key_of[req])         # T2: a closure that does not close names its drivers
             if c["answer"] == "fail" or verdict == "fails":
                 add(c["id"], "fails", c["why"])
                 if ach:
@@ -265,6 +288,13 @@ def health(d, case):
             t = item["tornado"][0]
             item["cause"] = [{"dispersion": t["dispersion"], "campaign": t["campaign"],
                               "why": f"the widest bar: margin {t['margin_low']:.4g} at its low end, {t['margin_high']:.4g} at its high end"}]
+        if "drivers" in item:
+            dv = item["drivers"]
+            item.setdefault("cause", []).append(
+                {"dispersion": ", ".join(f"{x['factor']} (mu* {x['mu_star']:.3g} {x['unit']})" for x in dv[:3]) if dv else "none ranked",
+                 "campaign": dv[0]["campaign"] if dv else "results/sensitivity.json",
+                 "why": (f"its drivers, by Morris's mu* ({dv[0]['metric']}; tools/sensitivity.py)" if dv
+                         else "no sensitivity study judges this requirement, so no driver is named (tools/sensitivity.py)")})
     node_rows = []
     for nid, f in sorted(facts.items()):
         rs = reasons[nid]

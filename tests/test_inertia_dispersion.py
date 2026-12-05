@@ -9,6 +9,7 @@ import unittest
 from _path import ROOT
 import common
 import engine
+import engine_campaigns
 
 CAMP = ROOT / "matlab_sils" / "data" / "campaigns"
 
@@ -56,7 +57,7 @@ class InertiaDispersion(unittest.TestCase):
         for p in sorted(CAMP.glob("edge_*.json")):
             C = json.loads(p.read_text())
             cv = common.case_values(C["case"])
-            for k in range(1, 2 * len(C["dispersions"]) + 2):
+            for k in range(1, engine_campaigns.edge_runs(C) + 1):            # every run, the searched corners too (S13.9)
                 sets, _d = engine.draw(C, k)
                 if any(s.startswith("engine.inertia_scale=") for s in sets):
                     n += 1
