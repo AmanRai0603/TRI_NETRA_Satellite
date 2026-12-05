@@ -1,0 +1,413 @@
+{
+ "schema": "adcs-stat-regression/1",
+ "owner": "Agastya",
+ "convergence": [
+  {
+   "campaign": "mc_agile_rw_rcs",
+   "metric": "ape_los_on_target_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.1457879305981794,
+   "lo": 0.034346007768853236,
+   "hi": 0.19787991513459197,
+   "settled_from": 100,
+   "running": {
+    "24": 0.0092403995591509,
+    "100": 0.07015751997837417,
+    "370": 0.19787991513459197,
+    "1109": 0.1457879305981794
+   }
+  },
+  {
+   "campaign": "mc_fine_img",
+   "metric": "ape_los_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.06870146763292735,
+   "lo": 0.052028148972163304,
+   "hi": 0.07063467309183669,
+   "settled_from": 20,
+   "running": {
+    "24": 0.06870146763292735,
+    "100": 0.07028615026236927,
+    "370": 0.07063467309183669,
+    "1109": 0.06870146763292735
+   }
+  },
+  {
+   "campaign": "mc_fine_img",
+   "metric": "ake_los_p9973",
+   "req": 0.005,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.0688816991146419,
+   "lo": 0.05149912456311731,
+   "hi": 0.07070022732865507,
+   "settled_from": 20,
+   "running": {
+    "24": 0.0688816991146419,
+    "100": 0.07007668475177822,
+    "370": 0.07070022732865507,
+    "1109": 0.0688816991146419
+   }
+  },
+  {
+   "campaign": "mc_fine_img",
+   "metric": "rate_stability_p9973",
+   "req": 0.005,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.004075881016235886,
+   "lo": 0.004021977456724429,
+   "hi": 0.004156263309880377,
+   "settled_from": 60,
+   "running": {
+    "24": 0.004016421023630042,
+    "100": 0.004058028142946631,
+    "370": 0.00406061961818283,
+    "1109": 0.004075881016235886
+   }
+  },
+  {
+   "campaign": "mc_nadir_ais",
+   "metric": "ape_los_last_orbit",
+   "req": 10.0,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 176.94857799634778,
+   "lo": 174.45908688200504,
+   "hi": 177.96413630834138,
+   "settled_from": 97,
+   "running": {
+    "24": 151.29897725495584,
+    "100": 174.45908688200504,
+    "370": 177.13798755627752,
+    "1109": 176.94857799634778
+   }
+  },
+  {
+   "campaign": "mc_nadir_ais",
+   "metric": "ake_los_last_orbit",
+   "req": 5.0,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 4.489750056829633,
+   "lo": 4.187266263478946,
+   "hi": 4.672697432688816,
+   "settled_from": 387,
+   "running": {
+    "24": 3.2609077325849523,
+    "100": 3.2609077325849523,
+    "370": 4.195569518444747,
+    "1109": 4.489750056829633
+   }
+  },
+  {
+   "campaign": "mc_slew_cmg",
+   "metric": "ape_los_on_target_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 3.7804638421102346,
+   "lo": 2.4103175363859473,
+   "hi": 7.1283362449071905,
+   "settled_from": 399,
+   "running": {
+    "24": 0.26257719551125186,
+    "100": 1.187562031916674,
+    "370": 2.707210412314009,
+    "1109": 3.7804638421102346
+   }
+  },
+  {
+   "campaign": "mc_slew_img",
+   "metric": "ape_los_on_target_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 3.5811708430019844,
+   "lo": 2.5432002737971717,
+   "hi": 4.852588516592459,
+   "settled_from": 80,
+   "running": {
+    "24": 0.037988935805709965,
+    "100": 3.796031543482723,
+    "370": 4.852588516592459,
+    "1109": 3.5811708430019844
+   }
+  }
+ ],
+ "reduced": {
+  "runs": 100,
+  "alpha": 0.01,
+  "campaigns": {
+   "mc_agile_rw_rcs": {
+    "wall_s": 18.763710498809814,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_agile_rw_rcs",
+      "metric": "ape_los_on_target_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.052164111812443646,
+      "ks_p": 0.9519743709027322,
+      "ad_t": -1.029449501845592,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_detumble_ais": {
+    "wall_s": 161.9021544456482,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_detumble_ais",
+      "metric": "detumble_time",
+      "n_base": 24,
+      "n_now": 100,
+      "ks_d": 0.14666666666666667,
+      "ks_p": 0.74279958832342,
+      "ad_t": -0.5446038589722467,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_detumble_ais",
+      "metric": "power_mean",
+      "n_base": 24,
+      "n_now": 100,
+      "ks_d": 0.17833333333333334,
+      "ks_p": 0.5091721156084241,
+      "ad_t": -0.4103989664042973,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_detumble_ais",
+      "metric": "power_peak",
+      "n_base": 24,
+      "n_now": 100,
+      "ks_d": 0.19166666666666668,
+      "ks_p": 0.41887896966384475,
+      "ad_t": -0.31285343714003183,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_fine_img": {
+    "wall_s": 321.4507567882538,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_fine_img",
+      "metric": "ape_los_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.0687917042380523,
+      "ks_p": 0.7497615621278091,
+      "ad_t": -0.45570872248142547,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "ake_los_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.06587015329125338,
+      "ks_p": 0.794133794118285,
+      "ad_t": -0.3321416684058892,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "rate_stability_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.13266907123534716,
+      "ks_p": 0.07169858333727708,
+      "ad_t": 1.8894844337699466,
+      "ad_p": 0.05405091934915517,
+      "ad_capped": 0,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "power_mean",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.07361587015329125,
+      "ks_p": 0.6727844012183374,
+      "ad_t": -0.7528869990678457,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "power_margin_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.14102795311091074,
+      "ks_p": 0.046741625875027754,
+      "ad_t": 1.0788436936683026,
+      "ad_p": 0.11714903858120244,
+      "ad_capped": 0,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_nadir_ais": {
+    "wall_s": 116.26306939125061,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "ape_los_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.08216411181244364,
+      "ks_p": 0.5361601692445286,
+      "ad_t": 0.040679579878397015,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "ake_los_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.10628494138863841,
+      "ks_p": 0.23286121497794332,
+      "ad_t": 0.19954826372061446,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "power_mean",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.0769161406672678,
+      "ks_p": 0.6194927749092208,
+      "ad_t": -0.6494843440402491,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "power_margin_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.146429215509468,
+      "ks_p": 0.034975478569333335,
+      "ad_t": 3.206822035663598,
+      "ad_p": 0.01618242405179154,
+      "ad_capped": 0,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_slew_cmg": {
+    "wall_s": 19.110013723373413,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_slew_cmg",
+      "metric": "settle_time_after_slew",
+      "n_base": 1091,
+      "n_now": 99,
+      "ks_d": 0.052495625364552954,
+      "ks_p": 0.9517176430561592,
+      "ad_t": -0.8600349693027842,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_slew_cmg",
+      "metric": "ape_los_on_target_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.058872858431018936,
+      "ks_p": 0.887884619724506,
+      "ad_t": -0.7642368289168702,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_slew_img": {
+    "wall_s": 18.29950213432312,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_slew_img",
+      "metric": "settle_time_after_slew",
+      "n_base": 1094,
+      "n_now": 98,
+      "ks_d": 0.08803119053837256,
+      "ks_p": 0.4605081440951022,
+      "ad_t": -0.284770397604369,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_slew_img",
+      "metric": "ape_los_on_target_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.06062218214607755,
+      "ks_p": 0.8665850222204784,
+      "ad_t": -0.9387891823929028,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   }
+  },
+  "complete": true
+ }
+}
