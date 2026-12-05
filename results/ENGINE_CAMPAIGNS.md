@@ -10,8 +10,8 @@ SplitMix64 / Python) so MC realisations differ and only distributions compare; a
 on the engine keeps the NOMINAL (ground-calibrated) inertia while the plant is dispersed, whereas the
 MATLAB twin's control laws read the dispersed inertia.
 
-The run counts are not the same on both sides (mc_agile_rw_rcs: MATLAB twin 20, engine 1109; mc_fine_img: MATLAB twin 24, engine 1109; mc_slew_cmg: MATLAB twin 20, engine 1109; mc_slew_img: MATLAB twin 40, engine 1109), so pass rates and spreads compare samples of different size.
-Of the 26 judged metrics that both sides report, the engine's pass rate is lower than the twin's on 9 (the engine the more conservative there), higher on 8 (the MATLAB twin the more conservative there), equal on 9.
+The run counts are not the same on both sides (mc_agile_rw_rcs: MATLAB twin 20, engine 1109; mc_fine_img: MATLAB twin 24, engine 1109; mc_nadir_ais: MATLAB twin 24, engine 1109; mc_slew_cmg: MATLAB twin 20, engine 1109; mc_slew_img: MATLAB twin 40, engine 1109), so pass rates and spreads compare samples of different size.
+Of the 26 judged metrics that both sides report, the engine's pass rate is lower than the twin's on 9 (the engine the more conservative there), higher on 9 (the MATLAB twin the more conservative there), equal on 8.
 
 ## edge_fine_img — fine_hold_img on ais_img_3u (edge, 15 runs)
 
@@ -142,30 +142,30 @@ ensemble = the quantile across runs at each instant, worst instant; mixed = the 
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_los_p9973 | p99.73 | 1109 | 0.07079 | 0.04866 | 0.01236 |
+| ape_los_p9973 | p99.73 | 1109 | 0.07079 | 0.04818 | 0.01236 |
 | ape_los_max | max | 1109 | 0.07266 | 0.07266 | 0.07266 |
 | ape_3ax_p9973 | p99.73 | 1109 | 0.08006 | 0.05963 | 0.01675 |
-| ake_los_p9973 | p99.73 | 1109 | 0.07085 | 0.04757 | 0.01208 |
+| ake_los_p9973 | p99.73 | 1109 | 0.07085 | 0.04709 | 0.01208 |
 
-## mc_nadir_ais — nadir_hold_ais on ais_3u (montecarlo, 24 runs)
+## mc_nadir_ais — nadir_hold_ais on ais_3u (montecarlo, 1109 runs)
 
 Magnetic-only nadir hold of the AIS 3U (10 deg) across mass-property, magnetic, aero, SRP and space-weather dispersions and sensor/actuator part errors
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_last_orbit (deg) | 10 | 101.7 ± 47 [16.59, 163.8] | 0 % | 74.34 ± 32.2 [31.19, 151.2] | 0 % |
-| ake_los_last_orbit (deg) | 5 | 1.449 ± 0.675 [0.4562, 3.076] | 100 % | 1.59 ± 0.758 [0.4024, 3.172] | 100 % |
-| power_mean (W) | 2 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.51 ± 0.0028 [1.506, 1.516] | 100 % |
-| power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0 % | 5.609 ± 1.7 [2.091, 7.912] | 100 % |
+| ape_los_last_orbit (deg) | 10 | 101.7 ± 47 [16.59, 163.8] | 0 % | 76.63 ± 39.6 [5.794, 177.3] | 1 % |
+| ake_los_last_orbit (deg) | 5 | 1.449 ± 0.675 [0.4562, 3.076] | 100 % | 1.587 ± 0.701 [0.3678, 4.674] | 100 % |
+| power_mean (W) | 2 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.511 ± 0.00284 [1.505, 1.518] | 100 % |
+| power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0 % | 6.246 ± 1.62 [0.7734, 9.217] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_3axis_last_orbit | max | 24 | 180 | 180 | 180 |
-| ape_los_last_orbit | max | 24 | 151.2 | 151.2 | 151.2 |
-| ake_los_last_orbit | max | 24 | 3.172 | 3.172 | 3.172 |
+| ape_3axis_last_orbit | max | 1109 | 180 | 180 | 180 |
+| ape_los_last_orbit | max | 1109 | 177.3 | 177.3 | 177.3 |
+| ake_los_last_orbit | max | 1109 | 4.674 | 4.674 | 4.674 |
 
 ## mc_slew_cmg — slew_cmg on ais_img_3u (montecarlo, 1109 runs)
 

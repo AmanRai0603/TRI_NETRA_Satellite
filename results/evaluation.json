@@ -1024,6 +1024,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_kpi_002",
+    "group": "kpi",
+    "label": "The default interpretation and confidence of a claim",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_nav_001",
     "group": "nav",
     "label": "Aberration of starlight, onboard",
@@ -5261,7 +5270,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim): its module's 5 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim): its module's 3 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "kpi_metric_evaluate",
@@ -5270,7 +5279,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim): its module's 19 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim): its module's 20 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "kpi_metric_statistics",
@@ -5279,7 +5288,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim): its module's 15 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim): its module's 17 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "kpi_verdict_confidence",
@@ -10094,7 +10103,7 @@
     "state": "evidence",
     "si": 0.00973503302226184,
     "value": "0.5578 deg",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ape_los_p9973, the worst of 12 runs"
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ape_los_p9973, 99.73 % of 12 runs"
    },
    {
     "id": "p1a_1",
@@ -10103,7 +10112,7 @@
     "state": "evidence",
     "si": 0.0096316472769659,
     "value": "0.5519 deg",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ake_los_p9973, the worst of 12 runs"
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ake_los_p9973, 99.73 % of 12 runs"
    },
    {
     "id": "p1a_2",
@@ -11788,9 +11797,13 @@
    {
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
-    "answer": "fail",
-    "why": "p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "answer": "not demonstrated",
+    "why": "p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "verdict": "not demonstrated (R >= 0.78 at 95 %)",
+    "interpretation": "temporal",
+    "level": 0.9973,
+    "lower": 0.7790778080544442,
+    "upper": 1.0
    },
    {
     "id": "kpi_absolute_pointing_error_ape_analysis",
@@ -11801,9 +11814,13 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "fail",
-    "why": "p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "answer": "not demonstrated",
+    "why": "p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "verdict": "not demonstrated (R >= 0.78 at 95 %)",
+    "interpretation": "temporal",
+    "level": 0.9973,
+    "lower": 0.7790778080544442,
+    "upper": 1.0
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
@@ -11893,8 +11910,12 @@
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
     "answer": "fail",
-    "why": "p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "why": "p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)",
+    "interpretation": "each_run",
+    "level": 0.0,
+    "lower": 1.0,
+    "upper": 1.0
    },
    {
     "id": "kpi_detumble_time_analysis",
@@ -11972,8 +11993,12 @@
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
     "answer": "fail",
-    "why": "p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "why": "p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)",
+    "interpretation": "each_run",
+    "level": 0.0,
+    "lower": 1.0,
+    "upper": 1.0
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",
@@ -13038,6 +13063,15 @@
     "id": "dr_kpi_001",
     "group": "kpi",
     "label": "Statistical interpretation and confidence of a verdict",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_kpi_002",
+    "group": "kpi",
+    "label": "The default interpretation and confidence of a claim",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -17281,7 +17315,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim): its module's 5 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim): its module's 3 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "kpi_metric_evaluate",
@@ -17290,7 +17324,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim): its module's 19 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim): its module's 20 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "kpi_metric_statistics",
@@ -17299,7 +17333,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "computed during a run (generated into adcs-sim): its module's 15 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
+    "why": "computed during a run (generated into adcs-sim): its module's 17 functions take the run's state and the product it flies, not rows of the design, so it has no one value"
    },
    {
     "id": "kpi_verdict_confidence",
@@ -22114,7 +22148,7 @@
     "state": "evidence",
     "si": 1.0051620629178484,
     "value": "57.59 deg",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ape_los_p9973, the worst of 12 runs"
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ape_los_p9973, 99.73 % of 12 runs"
    },
    {
     "id": "p1a_1",
@@ -22123,7 +22157,7 @@
     "state": "evidence",
     "si": 0.0005927283940898167,
     "value": "0.03396 deg",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ake_los_p9973, the worst of 12 runs"
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ake_los_p9973, 99.73 % of 12 runs"
    },
    {
     "id": "p1a_2",
@@ -23809,8 +23843,12 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
     "answer": "fail",
-    "why": "p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
-    "verdict": "fail (R <= 0.2209 at 95 %)"
+    "why": "p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
+    "verdict": "fail (R <= 0.2209 at 95 %)",
+    "interpretation": "temporal",
+    "level": 0.9973,
+    "lower": 0.0,
+    "upper": 0.22092219194555585
    },
    {
     "id": "kpi_absolute_pointing_error_ape_analysis",
@@ -23822,8 +23860,12 @@
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "fail",
-    "why": "p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
-    "verdict": "fail (R <= 0.2209 at 95 %)"
+    "why": "p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
+    "verdict": "fail (R <= 0.2209 at 95 %)",
+    "interpretation": "temporal",
+    "level": 0.9973,
+    "lower": 0.0,
+    "upper": 0.22092219194555585
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
@@ -23913,8 +23955,12 @@
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
     "answer": "fail",
-    "why": "p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "why": "p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)",
+    "interpretation": "each_run",
+    "level": 0.0,
+    "lower": 1.0,
+    "upper": 1.0
    },
    {
     "id": "kpi_detumble_time_analysis",
@@ -23992,8 +24038,12 @@
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
     "answer": "fail",
-    "why": "p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); 12 of 12 runs within it: fail (the selected design is marked infeasible)",
-    "verdict": "fail (the selected design is marked infeasible)"
+    "why": "p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "verdict": "fail (the selected design is marked infeasible)",
+    "interpretation": "each_run",
+    "level": 0.0,
+    "lower": 1.0,
+    "upper": 1.0
    },
    {
     "id": "kpi_adcs_orbit_average_power_analysis",

@@ -414,19 +414,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.0038421781250524397,
+     "value": 0.004633915296958109,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005527697045061838,
+     "value": 0.005695804343186569,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0017777092643082484,
+     "value": 0.0019922062191711208,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -554,19 +554,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.0038450170695874027,
+     "value": 0.004622973424046607,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005529829851315628,
+     "value": 0.005703967491498927,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0017811986145239757,
+     "value": 0.0019911095422339544,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -694,19 +694,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.003840491333625308,
+     "value": 0.0046221023725495506,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005516932897104046,
+     "value": 0.005677175083572987,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0017796207801430975,
+     "value": 0.0019882764159424213,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -834,19 +834,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.003935553565766322,
+     "value": 0.004641373579157758,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.0056271154320287784,
+     "value": 0.005816772458370499,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0017857221477513047,
+     "value": 0.0020196627821449484,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -974,19 +974,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.003859555175807292,
+     "value": 0.004633211779884058,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005542372225624262,
+     "value": 0.005736685735347365,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0017424063414721235,
+     "value": 0.0019055466867943505,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -1261,19 +1261,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.0038779617552135767,
+     "value": 0.004671205718955039,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005552807166674257,
+     "value": 0.005702681377865212,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0017856705561891443,
+     "value": 0.0019929221951219107,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -1352,19 +1352,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.003848237183794172,
+     "value": 0.00463204416548514,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005498002987382192,
+     "value": 0.005658384941718805,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0017729088139900658,
+     "value": 0.001990227513214837,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -1443,19 +1443,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.0039013413925740674,
+     "value": 0.004669331647927276,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005611785606756912,
+     "value": 0.005817576790867826,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.0018074188768788658,
+     "value": 0.002047464042484243,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -1534,19 +1534,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.0038746312634252256,
+     "value": 0.004660206390879226,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005626624660064311,
+     "value": 0.005736822561763809,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.001799791548046376,
+     "value": 0.0020279717950073403,
      "pass": null,
      "rel_tol": 1e-06
     },
@@ -3119,19 +3119,19 @@
     },
     "rpe_los_10s_p9973": {
      "kind": "rpe_los",
-     "value": 0.0038409831794323297,
+     "value": 0.004625984932952663,
      "pass": null,
      "rel_tol": 1e-06
     },
     "pde_los_10s_60s_max": {
      "kind": "pde_los",
-     "value": 0.005516008411520721,
+     "value": 0.005689636349808557,
      "pass": null,
      "rel_tol": 1e-06
     },
     "rke_los_10s_p9973": {
      "kind": "rke_los",
-     "value": 0.00177840825693447,
+     "value": 0.0019902960772823354,
      "pass": null,
      "rel_tol": 1e-06
     },
