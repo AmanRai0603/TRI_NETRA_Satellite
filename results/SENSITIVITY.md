@@ -6,7 +6,7 @@ The factors are the campaign's dispersions, each from its low (0) to its high (1
 
 ## edge_fine_img (ais_img_3u, fine_hold_img)
 
-12 factors; seed 20260935; Morris r = 20 on 4 levels (260 runs on run 25); search budget 200 runs a requirement; 1265 runs flown in 4461 s wall.
+12 factors; seed 20260935; Morris r = 20 on 4 levels (260 runs on run 25); search budget 200 runs a requirement; 1466 runs flown in 5471 s wall.
 
 **ape_los_p9973** (against req.ape, <=; 12 of 12 factors ranked, Sobol owed):
 
@@ -24,6 +24,23 @@ The factors are the campaign's dispersions, each from its low (0) to its high (1
 | residual_dipole | 9.604e-06 | 3.485e-06 | 1.499e-05 |
 | solar_flux | 8.922e-06 | 3.47e-07 | 1.107e-05 |
 | initial_error_deg | 4.076e-06 | -8.28e-07 | 5.999e-06 |
+
+**ape_los_eclipse_60s_p9973** (against req.ape, <=; 12 of 12 factors ranked, Sobol owed):
+
+| factor | mu* [deg] | mu | sigma |
+|---|---|---|---|
+| epoch_days | 0.3798 | 0.2776 | 0.9525 |
+| initial_error_deg | 0.1742 | 0.1742 | 0.5181 |
+| arg_lat_deg | 0.1041 | -0.104 | 0.3157 |
+| ltan_h | 0.01916 | -0.01877 | 0.0492 |
+| residual_dipole | 0.01242 | -0.01019 | 0.05099 |
+| alt_km | 0.005187 | 0.003779 | 0.01197 |
+| inertia | 0.001192 | 0.001143 | 0.005164 |
+| inertia_products | 0.001165 | 0.001139 | 0.004138 |
+| solar_flux | 0.0002138 | -0.0001979 | 0.0008893 |
+| reflectivity | 0.0001794 | -0.0001732 | 0.000758 |
+| cm_offset | 3.759e-05 | 3.109e-05 | 0.0001141 |
+| accommodation | 1.113e-05 | -2.823e-07 | 1.54e-05 |
 
 **ake_los_p9973** (against req.ake, <=; 12 of 12 factors ranked, Sobol owed):
 
@@ -100,10 +117,11 @@ The searched corners (run 2n + j of the campaign flies the j-th):
 | run | metric | requirement | searched value | all upper | runs | how | starting from | corner (high bound) |
 |---|---|---|---|---|---|---|---|---|
 | 25 | ape_los_p9973 | <= 0.01 deg | 0.006573 | 0.004852 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, solar_flux, arg_lat_deg, inertia_products |
-| 26 | ake_los_p9973 | <= 0.005 deg | 0.01857 | 0.002679 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, residual_dipole, cm_offset, accommodation, reflectivity, initial_error_deg, alt_km |
-| 27 | rate_stability_p9973 | <= 0.005 deg/s | 0.004015 | 0.003762 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | reflectivity, initial_error_deg |
-| 28 | power_mean | <= 6 W | 5.066 | 5.064 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, cm_offset, solar_flux, reflectivity, arg_lat_deg, inertia_products, epoch_days |
-| 29 | power_margin_last_orbit | >= 0 W | -2.398 | -2.382 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, cm_offset, solar_flux, reflectivity, initial_error_deg, arg_lat_deg, inertia_products, epoch_days, ltan_h |
+| 26 | ape_los_eclipse_60s_p9973 | <= 0.01 deg | 0.00564 | 0.005508 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | solar_flux, reflectivity, initial_error_deg, arg_lat_deg, inertia_products, epoch_days |
+| 27 | ake_los_p9973 | <= 0.005 deg | 0.01465 | 0.00239 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | solar_flux, accommodation, reflectivity, initial_error_deg, arg_lat_deg, alt_km |
+| 28 | rate_stability_p9973 | <= 0.005 deg/s | 0.003984 | 0.003732 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | residual_dipole, cm_offset, solar_flux, accommodation |
+| 29 | power_mean | <= 6 W | 5.067 | 5.064 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, cm_offset, solar_flux, reflectivity, initial_error_deg, arg_lat_deg, inertia_products, epoch_days, alt_km |
+| 30 | power_margin_last_orbit | >= 0 W | -2.4 | -2.384 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, residual_dipole, cm_offset, solar_flux, reflectivity, initial_error_deg, arg_lat_deg, inertia_products, epoch_days, ltan_h |
 
 ## edge_nadir_ais (ais_3u, nadir_hold_ais)
 
