@@ -13,17 +13,20 @@ function [set, d] = draw(C, P0, k)
     U = @(a, b) a + (b - a)*rand;
     ds = C.dispersions; if ~iscell(ds), ds = num2cell(ds); end
     % edge campaign (type = "edge"): run 2j-1 / 2j puts dispersion j at its
-    % low / high bound with every other dispersion nominal; run 2n+1 puts
-    % every dispersion at its adverse (upper) bound
+    % low / high bound with every other dispersion nominal; run 2n+j puts
+    % every dispersion at the bound of the corner the seeded search found
+    % for the j-th judged requirement (C.adverse; S13.9, A9, DR-vv-006: the
+    % adverse corner is searched, never assumed from the bounds)
     edge = strcmp(asils.util.getf(C, 'type', 'mc'), 'edge');
-    which = 0; hi = true;
+    which = 0; hi = true; u = [];
     if edge && k <= 2*numel(ds), which = ceil(k/2); hi = mod(k, 2) == 0; end
+    if edge && which == 0, u = adverse_(C, ds, k - 2*numel(ds)); end
     for i = 1:numel(ds)
         s = ds{i};
         if edge
             if which > 0 && i ~= which, continue, end
             if which > 0, U = @(a, b) edge_(a, b, hi);
-            else, U = @(a, b) b; end               % adverse = upper bound for every kind below
+            else, U = @(a, b) edge_(a, b, u(i) == 1); end   % the searched corner's bound for this dispersion
             d.edge_case = which; d.edge_high = double(hi);
         end
         switch s.kind
@@ -93,6 +96,25 @@ function f = redraw_inertia_(J0, f, frac, stream)
     rng(keep);
     if ~asils.models.truthplant.inertia_realisable(J0, f(:))
         error('asils:campaign:inertia', 'no realisable inertia in 1000 draws (frac %g)', frac);
+    end
+end
+
+function u = adverse_(C, ds, j)
+%ADVERSE_  The bounds (0 low, 1 high) of each dispersion in adverse run j of an edge campaign: the searched corner its
+%   adverse list states (tools/engine_campaigns.py adverse_corner); none stated, a dispersion left out or a side that is
+%   not lo or hi is refused by name.
+    adv = asils.util.getf(C, 'adverse', {});
+    if isstruct(adv), adv = num2cell(adv); end
+    if j < 1 || j > numel(adv)
+        error('asils:campaign:adverse', 'run %d of an edge campaign is an adverse run and it states no searched corner for it (DR-vv-006)', 2*numel(ds) + j);
+    end
+    corner = adv{j}.corner; u = zeros(1, numel(ds));
+    for i = 1:numel(ds)
+        kind = ds{i}.kind;
+        if ~isfield(corner, kind) || ~any(strcmp(corner.(kind), {'lo', 'hi'}))
+            error('asils:campaign:adverse', 'the adverse corner for %s puts %s at no bound: every dispersion at lo or hi (DR-vv-006)', adv{j}.metric, kind);
+        end
+        u(i) = strcmp(corner.(kind), 'hi');
     end
 end
 

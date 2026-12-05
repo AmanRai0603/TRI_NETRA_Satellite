@@ -3676,6 +3676,91 @@ function y = call(name, x)
         case 'env::solar_pressure'
             [o1] = asils.models.env.solar_pressure(x(1));
             y = [double(o1)];
+        case 'sensitivity::sa_morris_delta'
+            [o1] = asils.models.sensitivity.sa_morris_delta(x(1));
+            y = [double(o1)];
+        case 'sensitivity::sa_morris'
+            at = 0;
+            xa = x(at + 1:end);
+            a1 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            n3 = x(at + 1);
+            a3 = reshape(x(at + 2:at + 1 + n3), [], 1);
+            at = at + 1 + n3;
+            n4 = x(at + 1);
+            a4 = reshape(x(at + 2:at + 1 + n4), [], 1);
+            at = at + 1 + n4;
+            n5 = x(at + 1);
+            a5 = reshape(x(at + 2:at + 1 + n5), [], 1);
+            at = at + 1 + n5;
+            n6 = x(at + 1);
+            a6 = reshape(x(at + 2:at + 1 + n6), [], 1);
+            at = at + 1 + n6;
+            n7 = x(at + 1);
+            a7 = reshape(x(at + 2:at + 1 + n7), [], 1);
+            at = at + 1 + n7;
+            n8 = x(at + 1);
+            a8 = reshape(x(at + 2:at + 1 + n8), [], 1);
+            at = at + 1 + n8;
+            [o1, io3, io4, io5, io6, io7, io8] = asils.models.sensitivity.sa_morris(a1, a2, a3, a4, a5, a6, a7, a8);
+            y = [double(o1); numel(io3); reshape(io3, [], 1); numel(io4); reshape(io4, [], 1); numel(io5); reshape(io5, [], 1); numel(io6); reshape(io6, [], 1); numel(io7); reshape(io7, [], 1); numel(io8); reshape(io8, [], 1)];
+        case 'sensitivity::sa_sobol'
+            at = 0;
+            xa = x(at + 1:end);
+            a1 = xa(1);
+            at = at + 1;
+            xa = x(at + 1:end);
+            a2 = xa(1);
+            at = at + 1;
+            n3 = x(at + 1);
+            a3 = reshape(x(at + 2:at + 1 + n3), [], 1);
+            at = at + 1 + n3;
+            n4 = x(at + 1);
+            a4 = reshape(x(at + 2:at + 1 + n4), [], 1);
+            at = at + 1 + n4;
+            n5 = x(at + 1);
+            a5 = reshape(x(at + 2:at + 1 + n5), [], 1);
+            at = at + 1 + n5;
+            n6 = x(at + 1);
+            a6 = reshape(x(at + 2:at + 1 + n6), [], 1);
+            at = at + 1 + n6;
+            n7 = x(at + 1);
+            a7 = reshape(x(at + 2:at + 1 + n7), [], 1);
+            at = at + 1 + n7;
+            [o1, o2, io3, io4, io5, io6, io7] = asils.models.sensitivity.sa_sobol(a1, a2, a3, a4, a5, a6, a7);
+            y = [double(o1); double(o2); numel(io3); reshape(io3, [], 1); numel(io4); reshape(io4, [], 1); numel(io5); reshape(io5, [], 1); numel(io6); reshape(io6, [], 1); numel(io7); reshape(io7, [], 1)];
+        case 'sensitivity::sa_screen'
+            at = 0;
+            xa = x(at + 1:end);
+            a1 = xa(1);
+            at = at + 1;
+            n2 = x(at + 1);
+            a2 = reshape(x(at + 2:at + 1 + n2), [], 1);
+            at = at + 1 + n2;
+            xa = x(at + 1:end);
+            a3 = xa(1);
+            at = at + 1;
+            [o1, o2, io2] = asils.models.sensitivity.sa_screen(a1, a2, a3);
+            y = [double(o1); double(o2); numel(io2); reshape(io2, [], 1)];
+        case 'sensitivity::sa_worst'
+            at = 0;
+            xa = x(at + 1:end);
+            a1 = (xa(1) ~= 0);
+            at = at + 1;
+            n2 = x(at + 1);
+            a2 = reshape(x(at + 2:at + 1 + n2), [], 1);
+            at = at + 1 + n2;
+            xa = x(at + 1:end);
+            a3 = xa(1);
+            at = at + 1;
+            [o1, io2] = asils.models.sensitivity.sa_worst(a1, a2, a3);
+            y = [double(o1); numel(io2); reshape(io2, [], 1)];
+        case 'sensitivity::sa_adverse_side'
+            [o1] = asils.models.sensitivity.sa_adverse_side(x(1), (x(2) ~= 0));
+            y = [double(o1)];
         otherwise
             error('pcode:call', 'no function %s', name);
     end

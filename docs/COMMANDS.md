@@ -81,6 +81,7 @@
 | [`rescore.py rescore`](#rescorepy-rescore) | Re-judge stored runs against the case files as they are now: a changed requirement changes a verdict, not a trajectory. |
 | [`floquet.py floquet`](#floquetpy-floquet) | Floquet multipliers of the coils-only nadir loop: the certificate that the periodic magnetic control is stable. The certificate is ctl's method (ctl_floquet_certificate, docs/S7_INVENTORY.md S7.15b), which the tool asks the engine for: it reads the inputs and writes the answers. |
 | [`margins.py margins`](#marginspy-margins) | The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned. |
+| [`sensitivity.py sensitivity`](#sensitivitypy-sensitivity) | Which dispersions drive each requirement an edge campaign judges, and the corner of the dispersions' box most adverse to it (S13.9, T2 then A9, DR-vv-006, the developer's proposal, unsigned). Morris screening (r trajectories on p levels), the Sobol indices when Morris ranks more than the stated number of factors (flown only with --sobol), and a seeded search within a budget of runs from a sign table, each flown on the campaign's own adverse run; the sample sizes are the design's stated parameters (vv_param_*) and the statistics its method (vv_sensitivity_search). The corners found are stated in the edge campaigns by a design revision, never written by the tool. Reported, never tuned. |
 | [`run_matrix.py run-matrix`](#run_matrixpy-run-matrix) | The whole MATLAB-twin test matrix in GNU Octave on N workers, longest jobs first; campaigns and trades collected at the end. |
 | [`twin_refly.py twin-refly`](#twin_reflypy-twin-refly) | The MATLAB twin's stored runs flown again by the twin of today (docs/S7_INVENTORY.md S7.17): every scenario and every campaign the store holds, each staged and then put in place of the old one (never two full copies). Resumable: a run already swapped in or staged is skipped, a run cut short goes on from its checkpoint. status says what is flown, staged, running and left. |
 | [`tokens.py tokens`](#tokenspy-tokens) | The token ledger (docs/PLAN_2_0.md "Working economy"): what each piece of work cost, on which model tier, and whether it ran on the tier .claude/model_policy.toml gives its kind of work. report reads this project's Claude Code transcripts: the main session by tier and day, its context size and cold wakes, and every agent; record keeps the agents in the committed ledger, since transcripts go with the container. |
@@ -1588,6 +1589,27 @@ The gain, phase, modulus and delay margins of each mode's closed loop (detumble,
 - **Checks:** a mode with no phase margin says 'no margin', a law with no linear loop is refused by name, never given a number
 - **Undo:** Delete results/MARGINS.json and results/MARGINS.md.
 - **Code:** `tools/margins.py`
+
+## sensitivity.py sensitivity
+
+Which dispersions drive each requirement an edge campaign judges, and the corner of the dispersions' box most adverse to it (S13.9, T2 then A9, DR-vv-006, the developer's proposal, unsigned). Morris screening (r trajectories on p levels), the Sobol indices when Morris ranks more than the stated number of factors (flown only with --sobol), and a seeded search within a budget of runs from a sign table, each flown on the campaign's own adverse run; the sample sizes are the design's stated parameters (vv_param_*) and the statistics its method (vv_sensitivity_search). The corners found are stated in the edge campaigns by a design revision, never written by the tool. Reported, never tuned.
+
+    python3 tools/sensitivity.py [CAMPAIGN ...] [--jobs N] [--sobol] [--out DIR]
+
+**Steps**
+
+1. read the sample sizes the design states (matlab_sils/data/stated.json)
+2. draw the Morris trajectories from the campaign's search seed and fly them on its first adverse run
+3. ask the design for mu*, mu and sigma of each factor per judged metric (adcs design call sensitivity::sa_morris) and whether Sobol is owed (sa_screen)
+4. for each judged metric, search the corners on its own adverse run from the sign table (sa_adverse_side, sa_worst)
+5. write the report
+
+- **Reads:** `matlab_sils/data/campaigns/edge_*.json`; `matlab_sils/data/scenarios/`; `matlab_sils/data/stated.json`; `matlab_sils/cases/<case>.csv`
+- **Writes:** `results/sensitivity.json`; `results/SENSITIVITY.md`; `build/sensitivity/ (each run's folder, removed when read)`
+- **Starts:** adcs run; adcs design call
+- **Checks:** tests/test_s13_9_sensitivity.py: Morris ranks y = x1 + 10 x2 + 0 x3 by its coefficients, the Ishigami indices, the adverse corner of y = 3 - x1 + x2 is (lo, hi), the same seed finds the same corner within the budget
+- **Undo:** Delete results/sensitivity.json and results/SENSITIVITY.md.
+- **Code:** `tools/sensitivity.py`
 
 ## run_matrix.py run-matrix
 

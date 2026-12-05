@@ -1,4 +1,96 @@
 {
+ "adverse": [
+  {
+   "corner": {
+    "accommodation": "lo",
+    "alt_km": "lo",
+    "arg_lat_deg": "hi",
+    "cm_offset": "lo",
+    "epoch_days": "lo",
+    "inertia": "hi",
+    "inertia_products": "hi",
+    "initial_error_deg": "lo",
+    "ltan_h": "lo",
+    "reflectivity": "lo",
+    "residual_dipole": "lo",
+    "solar_flux": "hi"
+   },
+   "metric": "ape_los_p9973",
+   "source": "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260935, 200 runs of run 25, 0.00657271 deg against 0.00485177 at every upper bound; results/SENSITIVITY.md)"
+  },
+  {
+   "corner": {
+    "accommodation": "hi",
+    "alt_km": "hi",
+    "arg_lat_deg": "lo",
+    "cm_offset": "hi",
+    "epoch_days": "lo",
+    "inertia": "hi",
+    "inertia_products": "lo",
+    "initial_error_deg": "hi",
+    "ltan_h": "lo",
+    "reflectivity": "hi",
+    "residual_dipole": "hi",
+    "solar_flux": "lo"
+   },
+   "metric": "ake_los_p9973",
+   "source": "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260935, 200 runs of run 26, 0.0185746 deg against 0.00267904 at every upper bound; results/SENSITIVITY.md)"
+  },
+  {
+   "corner": {
+    "accommodation": "lo",
+    "alt_km": "lo",
+    "arg_lat_deg": "lo",
+    "cm_offset": "lo",
+    "epoch_days": "lo",
+    "inertia": "lo",
+    "inertia_products": "lo",
+    "initial_error_deg": "hi",
+    "ltan_h": "lo",
+    "reflectivity": "hi",
+    "residual_dipole": "lo",
+    "solar_flux": "lo"
+   },
+   "metric": "rate_stability_p9973",
+   "source": "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260935, 200 runs of run 27, 0.00401531 deg/s against 0.00376168 at every upper bound; results/SENSITIVITY.md)"
+  },
+  {
+   "corner": {
+    "accommodation": "lo",
+    "alt_km": "lo",
+    "arg_lat_deg": "hi",
+    "cm_offset": "hi",
+    "epoch_days": "hi",
+    "inertia": "hi",
+    "inertia_products": "hi",
+    "initial_error_deg": "lo",
+    "ltan_h": "lo",
+    "reflectivity": "hi",
+    "residual_dipole": "lo",
+    "solar_flux": "hi"
+   },
+   "metric": "power_mean",
+   "source": "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260935, 200 runs of run 28, 5.06611 W against 5.06382 at every upper bound; results/SENSITIVITY.md)"
+  },
+  {
+   "corner": {
+    "accommodation": "lo",
+    "alt_km": "lo",
+    "arg_lat_deg": "hi",
+    "cm_offset": "hi",
+    "epoch_days": "hi",
+    "inertia": "hi",
+    "inertia_products": "hi",
+    "initial_error_deg": "hi",
+    "ltan_h": "hi",
+    "reflectivity": "hi",
+    "residual_dipole": "lo",
+    "solar_flux": "hi"
+   },
+   "metric": "power_margin_last_orbit",
+   "source": "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260935, 200 runs of run 29, -2.39814 W against -2.38202 at every upper bound; results/SENSITIVITY.md)"
+  }
+ ],
  "case": "ais_img_3u",
  "dispersions": [
   {
@@ -34,13 +126,39 @@
    "hi": 3.0,
    "kind": "initial_error_deg",
    "lo": 0.5
+  },
+  {
+   "kind": "arg_lat_deg"
+  },
+  {
+   "hi": 0.05,
+   "kind": "inertia_products",
+   "lo": -0.05
+  },
+  {
+   "hi": 365.0,
+   "kind": "epoch_days",
+   "lo": 0.0
+  },
+  {
+   "hi": 10.5,
+   "kind": "ltan_h",
+   "lo": 9.5
+  },
+  {
+   "hi": 560,
+   "kind": "alt_km",
+   "lo": 540
   }
  ],
  "id": "edge_fine_img",
- "runs": 15,
+ "runs": 29,
  "scenario": "fine_hold_img",
  "schema": "adcs-campaign/1",
+ "search": {
+  "seed": 20260935
+ },
  "seed": 20260933,
  "type": "edge",
- "what": "every dispersion of the imaging fine hold at its low and high bound, one at a time, then all at the adverse end"
+ "what": "every dispersion of the imaging fine hold (the Monte Carlo's, none left out) at its low and high bound, one at a time, then, for each judged requirement, every dispersion at the corner the seeded search found adverse for it (S13.9, A9, DR-vv-006)"
 }
