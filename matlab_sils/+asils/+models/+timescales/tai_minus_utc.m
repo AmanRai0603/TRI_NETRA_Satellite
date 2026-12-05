@@ -17,9 +17,9 @@ function [n, status] = tai_minus_utc(jd_utc)
         end
     end
     if (jd_utc > asils.models.timescales.mjd2jd(D__LEAP_DAT_EXPIRY(4)))
-        h__572 = 1;
+        h__585 = 1;
     else
-        h__572 = 0;
+        h__585 = 0;
     end
-    status = h__572;
+    status = h__585;
 end

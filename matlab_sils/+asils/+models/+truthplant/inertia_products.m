@@ -9,19 +9,19 @@ function [jo, pd] = inertia_products(j, f)
     jo = zeros(3, 3);
     pd = false;
     jo = j;
-    h__162 = (j(1, 1) * j(2, 2));
-    if h__162 < 0, h__162 = NaN; else, h__162 = sqrt(h__162); end
-    pxy = (f(1) * h__162);
+    h__175 = (j(1, 1) * j(2, 2));
+    if h__175 < 0, h__175 = NaN; else, h__175 = sqrt(h__175); end
+    pxy = (f(1) * h__175);
     jo(1, 2) = pxy;
     jo(2, 1) = pxy;
-    h__163 = (j(1, 1) * j(3, 3));
-    if h__163 < 0, h__163 = NaN; else, h__163 = sqrt(h__163); end
-    pxz = (f(2) * h__163);
+    h__176 = (j(1, 1) * j(3, 3));
+    if h__176 < 0, h__176 = NaN; else, h__176 = sqrt(h__176); end
+    pxz = (f(2) * h__176);
     jo(1, 3) = pxz;
     jo(3, 1) = pxz;
-    h__164 = (j(2, 2) * j(3, 3));
-    if h__164 < 0, h__164 = NaN; else, h__164 = sqrt(h__164); end
-    pyz = (f(3) * h__164);
+    h__177 = (j(2, 2) * j(3, 3));
+    if h__177 < 0, h__177 = NaN; else, h__177 = sqrt(h__177); end
+    pyz = (f(3) * h__177);
     jo(2, 3) = pyz;
     jo(3, 2) = pyz;
     d2 = ((jo(1, 1) * jo(2, 2)) - (jo(1, 2) * jo(2, 1)));

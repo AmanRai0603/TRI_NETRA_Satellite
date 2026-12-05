@@ -15,20 +15,20 @@ function [cp, ct] = cll(s, delta, sig_n, sig_t, tw, talt)
     c = cos(delta);
     sn = (s * c);
     e = (1 + erf(sn));
-    h__323 = (sn)^(2);
-    if ~isreal(h__323), h__323 = NaN; end
-    p = exp((-(h__323)));
-    h__324 = (tw / talt);
-    if h__324 < 0, h__324 = NaN; else, h__324 = sqrt(h__324); end
-    vr = h__324;
-    h__325 = pi;
-    if h__325 < 0, h__325 = NaN; else, h__325 = sqrt(h__325); end
-    sqpi = h__325;
-    h__326 = (s)^(2);
-    if ~isreal(h__326), h__326 = NaN; end
-    h__327 = (c)^(2);
-    if ~isreal(h__327), h__327 = NaN; end
-    ip = (((c / (sqpi * s)) * p) + (((1 / (2 * h__326)) + h__327) * e));
+    h__336 = (sn)^(2);
+    if ~isreal(h__336), h__336 = NaN; end
+    p = exp((-(h__336)));
+    h__337 = (tw / talt);
+    if h__337 < 0, h__337 = NaN; else, h__337 = sqrt(h__337); end
+    vr = h__337;
+    h__338 = pi;
+    if h__338 < 0, h__338 = NaN; else, h__338 = sqrt(h__338); end
+    sqpi = h__338;
+    h__339 = (s)^(2);
+    if ~isreal(h__339), h__339 = NaN; end
+    h__340 = (c)^(2);
+    if ~isreal(h__340), h__340 = NaN; end
+    ip = (((c / (sqpi * s)) * p) + (((1 / (2 * h__339)) + h__340) * e));
     dp = ((vr / (2 * s)) * (((sqpi * c) * e) + ((1 / s) * p)));
     st = ((sin(delta) / (sqpi * s)) * (p + ((sqpi * sn) * e)));
     cp = (((2 - sig_n) * ip) + (sig_n * dp));

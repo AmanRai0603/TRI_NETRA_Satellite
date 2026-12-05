@@ -12,26 +12,26 @@ function [p] = norm_legendre_pot(sp, cp, nn)
     p = zeros(14641, 1);
     p(1) = 1;
     if (nn >= 1)
-        h__304 = 3;
-        if h__304 < 0, h__304 = NaN; else, h__304 = sqrt(h__304); end
-        p((st) + 1) = (h__304 * sp);
-        h__305 = 3;
-        if h__305 < 0, h__305 = NaN; else, h__305 = sqrt(h__305); end
-        p(((st + 1)) + 1) = (h__305 * cp);
+        h__317 = 3;
+        if h__317 < 0, h__317 = NaN; else, h__317 = sqrt(h__317); end
+        p((st) + 1) = (h__317 * sp);
+        h__318 = 3;
+        if h__318 < 0, h__318 = NaN; else, h__318 = sqrt(h__318); end
+        p(((st + 1)) + 1) = (h__318 * cp);
     end
     for n = (2):(((nn + 1)) - 1)
         nf = n;
-        h__306 = (((2 * nf) + 1) / (2 * nf));
-        if h__306 < 0, h__306 = NaN; else, h__306 = sqrt(h__306); end
-        p((((n * st) + n)) + 1) = ((h__306 * cp) * p((((((n - 1) * st) + n) - 1)) + 1));
+        h__319 = (((2 * nf) + 1) / (2 * nf));
+        if h__319 < 0, h__319 = NaN; else, h__319 = sqrt(h__319); end
+        p((((n * st) + n)) + 1) = ((h__319 * cp) * p((((((n - 1) * st) + n) - 1)) + 1));
         for m = (0):((n) - 1)
             mf = m;
-            h__307 = ((((2 * nf) + 1) * ((2 * nf) - 1)) / ((nf - mf) * (nf + mf)));
-            if h__307 < 0, h__307 = NaN; else, h__307 = sqrt(h__307); end
-            a = h__307;
-            h__308 = (((((2 * nf) + 1) * ((nf + mf) - 1)) * ((nf - mf) - 1)) / ((((2 * nf) - 3) * (nf - mf)) * (nf + mf)));
-            if h__308 < 0, h__308 = NaN; else, h__308 = sqrt(h__308); end
-            b = h__308;
+            h__320 = ((((2 * nf) + 1) * ((2 * nf) - 1)) / ((nf - mf) * (nf + mf)));
+            if h__320 < 0, h__320 = NaN; else, h__320 = sqrt(h__320); end
+            a = h__320;
+            h__321 = (((((2 * nf) + 1) * ((nf + mf) - 1)) * ((nf - mf) - 1)) / ((((2 * nf) - 3) * (nf - mf)) * (nf + mf)));
+            if h__321 < 0, h__321 = NaN; else, h__321 = sqrt(h__321); end
+            b = h__321;
             if (m == (n - 1))
                 p((((n * st) + m)) + 1) = ((a * sp) * p(((((n - 1) * st) + m)) + 1));
             else

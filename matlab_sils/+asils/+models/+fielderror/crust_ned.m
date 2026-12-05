@@ -14,12 +14,12 @@ function [b] = crust_ned(gc, lat, lon, alt_km)
     bb = (a * (1 - f));
     ct = cos(((pi / 2) - lat));
     st = sin(((pi / 2) - lat));
-    h__277 = (((a * st) * (a * st)) + ((bb * ct) * (bb * ct)));
-    if h__277 < 0, h__277 = NaN; else, h__277 = sqrt(h__277); end
-    rho = h__277;
-    h__278 = (((alt_km * alt_km) + ((2 * alt_km) * rho)) + (((((((a * a) * a) * a) * st) * st) + (((((bb * bb) * bb) * bb) * ct) * ct)) / (rho * rho)));
-    if h__278 < 0, h__278 = NaN; else, h__278 = sqrt(h__278); end
-    r = h__278;
+    h__290 = (((a * st) * (a * st)) + ((bb * ct) * (bb * ct)));
+    if h__290 < 0, h__290 = NaN; else, h__290 = sqrt(h__290); end
+    rho = h__290;
+    h__291 = (((alt_km * alt_km) + ((2 * alt_km) * rho)) + (((((((a * a) * a) * a) * st) * st) + (((((bb * bb) * bb) * bb) * ct) * ct)) / (rho * rho)));
+    if h__291 < 0, h__291 = NaN; else, h__291 = sqrt(h__291); end
+    r = h__291;
     cd = ((alt_km + rho) / r);
     sd = ((((((a * a) - (bb * bb)) / rho) * ct) * st) / r);
     oc = ct;
@@ -54,19 +54,19 @@ function [b] = crust_ned(gc, lat, lon, alt_km)
         if ((m < n) && (pi_ ~= 3))
             l1 = ((pi_ - n) - 1);
             l2 = (pi_ - (2 * n));
-            h__279 = ((n * n) - (m * m));
-            if h__279 < 0, h__279 = NaN; else, h__279 = sqrt(h__279); end
-            k1 = (((2 * n) - 1) / h__279);
-            h__280 = ((((n - 1) * (n - 1)) - (m * m)) / ((n * n) - (m * m)));
-            if h__280 < 0, h__280 = NaN; else, h__280 = sqrt(h__280); end
-            k2 = h__280;
+            h__292 = ((n * n) - (m * m));
+            if h__292 < 0, h__292 = NaN; else, h__292 = sqrt(h__292); end
+            k1 = (((2 * n) - 1) / h__292);
+            h__293 = ((((n - 1) * (n - 1)) - (m * m)) / ((n * n) - (m * m)));
+            if h__293 < 0, h__293 = NaN; else, h__293 = sqrt(h__293); end
+            k2 = h__293;
             pp((ix) + 1) = (((k1 * ct) * pp((l1) + 1)) - (k2 * pp((l2) + 1)));
             dp((ix) + 1) = ((k1 * ((ct * dp((l1) + 1)) - (st * pp((l1) + 1)))) - (k2 * dp((l2) + 1)));
         elseif (pi_ ~= 3)
             ln = ((pi_ - n) - 2);
-            h__281 = (1 - (1 / (2 * m)));
-            if h__281 < 0, h__281 = NaN; else, h__281 = sqrt(h__281); end
-            kk = h__281;
+            h__294 = (1 - (1 / (2 * m)));
+            if h__294 < 0, h__294 = NaN; else, h__294 = sqrt(h__294); end
+            kk = h__294;
             pp((ix) + 1) = ((kk * st) * pp((ln) + 1));
             dp((ix) + 1) = (kk * ((st * dp((ln) + 1)) + (ct * pp((ln) + 1))));
         end

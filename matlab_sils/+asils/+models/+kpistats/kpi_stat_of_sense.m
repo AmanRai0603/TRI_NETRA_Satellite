@@ -25,10 +25,10 @@ function [v, w, tmp] = kpi_stat_of_sense(w, m, st, sense_min, tmp)
         elseif (st == 0)
             acc = 1.7976931348623157e+308;
             for i = (0):((m) - 1)
-                h__687 = acc;
-                h__688 = w((i) + 1);
-                if h__688 < h__687, h__687 = h__688; end
-                acc = h__687;
+                h__700 = acc;
+                h__701 = w((i) + 1);
+                if h__701 < h__700, h__700 = h__701; end
+                acc = h__700;
             end
             v = acc;
         elseif ((st == 3) || (st == 4))

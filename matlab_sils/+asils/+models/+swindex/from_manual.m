@@ -20,11 +20,11 @@ function [st, sw] = from_manual(f107, has_f107a, f107a, kp_kind, akp, has_ap, ap
     st = 0;
     sw.f107 = f107;
     if has_f107a
-        h__545 = f107a;
+        h__558 = f107a;
     else
-        h__545 = f107;
+        h__558 = f107;
     end
-    sw.f107a = h__545;
+    sw.f107a = h__558;
     given_kp = false;
     if (kp_kind == 1)
         given_kp = (~isnan(akp(1)));
@@ -60,11 +60,11 @@ function [st, sw] = from_manual(f107, has_f107a, f107a, kp_kind, akp, has_ap, ap
         end
         sw.ap = ap;
         if has_ap3
-            h__546 = ap3_in;
+            h__559 = ap3_in;
         else
-            h__546 = ap;
+            h__559 = ap;
         end
-        sw.ap3 = h__546;
+        sw.ap3 = h__559;
         i = ((0):((7) - 1)).';
         sw.aph((i) + 1) = sw.ap3;
         sw.aph(1) = ap;

@@ -41,21 +41,21 @@ function [tau_peak, tau_axis_peak, h_cyclic, h_secular_orbit, tau, q] = survey_o
         pk = 0;
         for k = (0):((n) - 1)
             x = [tau((((12 * k) + (3 * a))) + 1); tau(((((12 * k) + (3 * a)) + 1)) + 1); tau(((((12 * k) + (3 * a)) + 2)) + 1)];
-            h__119 = pk;
-            h__120 = sqrt(x(1)*x(1) + x(2)*x(2) + x(3)*x(3));
-            if h__120 > h__119, h__119 = h__120; end
-            pk = h__119;
+            h__132 = pk;
+            h__133 = sqrt(x(1)*x(1) + x(2)*x(2) + x(3)*x(3));
+            if h__133 > h__132, h__132 = h__133; end
+            pk = h__132;
         end
         tau_peak((a) + 1) = pk;
         for i = (0):((3) - 1)
             pk = 0;
             for k = (0):((n) - 1)
-                h__121 = tau(((((12 * k) + (3 * a)) + i)) + 1);
-                if h__121 < 0, h__121 = -h__121; elseif h__121 == 0, h__121 = 0; end
-                h__122 = pk;
-                h__123 = h__121;
-                if h__123 > h__122, h__122 = h__123; end
-                pk = h__122;
+                h__134 = tau(((((12 * k) + (3 * a)) + i)) + 1);
+                if h__134 < 0, h__134 = -h__134; elseif h__134 == 0, h__134 = 0; end
+                h__135 = pk;
+                h__136 = h__134;
+                if h__136 > h__135, h__135 = h__136; end
+                pk = h__135;
             end
             tau_axis_peak((i) + 1, (a) + 1) = pk;
         end
@@ -67,10 +67,10 @@ function [tau_peak, tau_axis_peak, h_cyclic, h_secular_orbit, tau, q] = survey_o
             h((i) + 1) = (reshape(h((i) + 1), [], 1) + (reshape(ti((i) + 1), [], 1) .* dt));
             f = ((k * dt) / t_orb);
             x = [(h(1) - (hend(1) * f)); (h(2) - (hend(2) * f)); (h(3) - (hend(3) * f))];
-            h__124 = pk;
-            h__125 = sqrt(x(1)*x(1) + x(2)*x(2) + x(3)*x(3));
-            if h__125 > h__124, h__124 = h__125; end
-            pk = h__124;
+            h__137 = pk;
+            h__138 = sqrt(x(1)*x(1) + x(2)*x(2) + x(3)*x(3));
+            if h__138 > h__137, h__137 = h__138; end
+            pk = h__137;
         end
         h_cyclic((a) + 1) = pk;
         h_secular_orbit((a) + 1) = sqrt(hend(1)*hend(1) + hend(2)*hend(2) + hend(3)*hend(3));

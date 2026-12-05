@@ -13,8 +13,8 @@ function [c] = zonal_c(j, nj)
     c(1) = 1;
     for kk = (2):(((nj + 1)) - 1)
         n = (kk + 1);
-        h__312 = ((2 * n) + 1);
-        if h__312 < 0, h__312 = NaN; else, h__312 = sqrt(h__312); end
-        c(((n * st)) + 1) = ((-(j(((kk - 1)) + 1))) / h__312);
+        h__325 = ((2 * n) + 1);
+        if h__325 < 0, h__325 = NaN; else, h__325 = sqrt(h__325); end
+        c(((n * st)) + 1) = ((-(j(((kk - 1)) + 1))) / h__325);
     end
 end

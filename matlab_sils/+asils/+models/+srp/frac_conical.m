@@ -23,15 +23,15 @@ function [nu] = frac_conical(r_sat, r_sun, re, rsun)
     if (se < 0)
         nu = 1;
     else
-        h__519 = asin(asils.models.srp.min_one((rsun / ds)));
-        if ~isreal(h__519), h__519 = NaN; end
-        th_s = h__519;
-        h__520 = asin(asils.models.srp.min_one((re / rr)));
-        if ~isreal(h__520), h__520 = NaN; end
-        th_e = h__520;
-        h__521 = acos(asils.models.thirdbody.unit_clip(se));
-        if ~isreal(h__521), h__521 = NaN; end
-        th_sep = h__521;
+        h__532 = asin(asils.models.srp.min_one((rsun / ds)));
+        if ~isreal(h__532), h__532 = NaN; end
+        th_s = h__532;
+        h__533 = asin(asils.models.srp.min_one((re / rr)));
+        if ~isreal(h__533), h__533 = NaN; end
+        th_e = h__533;
+        h__534 = acos(asils.models.thirdbody.unit_clip(se));
+        if ~isreal(h__534), h__534 = NaN; end
+        th_sep = h__534;
         if (th_sep >= (th_s + th_e))
             nu = 1;
         elseif ((th_e - th_s) >= th_sep)

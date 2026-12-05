@@ -12,23 +12,23 @@ function [d] = elastic2(r_moon, r_sun, k2, mu, re)
     d = asils.models.solidtides.Dcs5_zero();
     for b = (0):((2) - 1)
         if (b == 0)
-            h__505 = r_moon;
+            h__518 = r_moon;
         else
-            h__505 = r_sun;
+            h__518 = r_sun;
         end
-        rb = h__505;
+        rb = h__518;
         if (b == 0)
-            h__506 = k4.gm_moon;
+            h__519 = k4.gm_moon;
         else
-            h__506 = k4.gm_sun;
+            h__519 = k4.gm_sun;
         end
-        gmb = h__506;
+        gmb = h__519;
         [r, phi, lam] = asils.models.solidtides.body_angles(rb);
         p = asils.models.solidtides.norm_legendre5(sin(phi), 2);
         for m = (0):((3) - 1)
-            h__507 = ((re / r))^(3);
-            if ~isreal(h__507), h__507 = NaN; end
-            fac = ((((k2 / 5) * (gmb / mu)) * h__507) * p(3, (m) + 1));
+            h__520 = ((re / r))^(3);
+            if ~isreal(h__520), h__520 = NaN; end
+            fac = ((((k2 / 5) * (gmb / mu)) * h__520) * p(3, (m) + 1));
             d.dc(3, (m) + 1) = (d.dc(3, (m) + 1) + (fac * cos((m * lam))));
             d.ds(3, (m) + 1) = (d.ds(3, (m) + 1) + (fac * sin((m * lam))));
         end

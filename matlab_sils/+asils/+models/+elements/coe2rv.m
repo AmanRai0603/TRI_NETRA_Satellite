@@ -15,11 +15,11 @@ function [r, v] = coe2rv(a, e, inc, raan, argp, nu, mu)
     v = zeros(3, 1);
     p = (a * (1 - (e * e)));
     r_pf = [((p * cos(nu)) / (1 + (e * cos(nu)))); ((p * sin(nu)) / (1 + (e * cos(nu)))); 0];
-    h__237 = (mu / p);
-    if h__237 < 0, h__237 = NaN; else, h__237 = sqrt(h__237); end
-    h__238 = (mu / p);
-    if h__238 < 0, h__238 = NaN; else, h__238 = sqrt(h__238); end
-    v_pf = [((-(h__237)) * sin(nu)); (h__238 * (e + cos(nu))); 0];
+    h__250 = (mu / p);
+    if h__250 < 0, h__250 = NaN; else, h__250 = sqrt(h__250); end
+    h__251 = (mu / p);
+    if h__251 < 0, h__251 = NaN; else, h__251 = sqrt(h__251); end
+    v_pf = [((-(h__250)) * sin(nu)); (h__251 * (e + cos(nu))); 0];
     co = cos(raan);
     so = sin(raan);
     ci = cos(inc);

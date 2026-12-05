@@ -78,6 +78,7 @@
 | [`verify_nodes.py verify-nodes`](#verify_nodespy-verify-nodes) | Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict. |
 | [`rescore.py rescore`](#rescorepy-rescore) | Re-judge stored runs against the case files as they are now: a changed requirement changes a verdict, not a trajectory. |
 | [`floquet.py floquet`](#floquetpy-floquet) | Floquet multipliers of the coils-only nadir loop: the certificate that the periodic magnetic control is stable. The certificate is ctl's method (ctl_floquet_certificate, docs/S7_INVENTORY.md S7.15b), which the tool asks the engine for: it reads the inputs and writes the answers. |
+| [`margins.py margins`](#marginspy-margins) | The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned. |
 | [`run_matrix.py run-matrix`](#run_matrixpy-run-matrix) | The whole MATLAB-twin test matrix in GNU Octave on N workers, longest jobs first; campaigns and trades collected at the end. |
 | [`twin_refly.py twin-refly`](#twin_reflypy-twin-refly) | The MATLAB twin's stored runs flown again by the twin of today (docs/S7_INVENTORY.md S7.17): every scenario and every campaign the store holds, each staged and then put in place of the old one (never two full copies). Resumable: a run already swapped in or staged is skipped, a run cut short goes on from its checkpoint. status says what is flown, staged, running and left. |
 | [`tokens.py tokens`](#tokenspy-tokens) | The token ledger (docs/PLAN_2_0.md "Working economy"): what each piece of work cost, on which model tier, and whether it ran on the tier .claude/model_policy.toml gives its kind of work. report reads this project's Claude Code transcripts: the main session by tier and day, its context size and cold wakes, and every agent; record keeps the agents in the committed ledger, since transcripts go with the container. |
@@ -1529,6 +1530,25 @@ Floquet multipliers of the coils-only nadir loop: the certificate that the perio
 - **Checks:** the multipliers lie inside the unit circle (the periodic loop is stable)
 - **Undo:** Delete the floquet.json it wrote.
 - **Code:** `tools/floquet.py`
+
+## margins.py margins
+
+The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned.
+
+    python3 tools/margins.py [scenario ...]
+
+**Steps**
+
+1. build each scenario's flight parameters (adcs params) and decode them
+2. ask the design's methods for each mode's loop gains, delay and margins (adcs design call margins::mg_attitude_gains, mg_detumble_loop, mg_rotor_delay, mg_margins)
+3. write the margins, or with scenario names print them only
+
+- **Reads:** `matlab_sils/data/scenarios/`; `matlab_sils/cases/<case>.csv`; `matlab_sils/store/pipeline/<case>/floquet.json`; the flight-software parameters
+- **Writes:** `results/MARGINS.json`; `results/MARGINS.md (not when scenarios are named)`
+- **Starts:** adcs params; adcs design call
+- **Checks:** a mode with no phase margin says 'no margin', a law with no linear loop is refused by name, never given a number
+- **Undo:** Delete results/MARGINS.json and results/MARGINS.md.
+- **Code:** `tools/margins.py`
 
 ## run_matrix.py run-matrix
 

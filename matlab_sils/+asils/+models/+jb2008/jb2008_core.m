@@ -29,20 +29,20 @@ function [o] = jb2008_core(mjd, sun, sat, f10, f10b, s10, s10b, xm10, xm10b, y10
     wt = [0.311111111111111; 1.422222222222222; 0.533333333333333; 1.422222222222222; 0.311111111111111];
     degrad = (pi / 180);
     o = asils.models.jb2008.JbOut_zero();
-    h__432 = ((f10b / 240))^((1 / 4));
-    if ~isreal(h__432), h__432 = NaN; end
-    fn_ = h__432;
+    h__445 = ((f10b / 240))^((1 / 4));
+    if ~isreal(h__445), h__445 = NaN; end
+    fn_ = h__445;
     if (fn_ > 1)
         fn_ = 1;
     end
     fsb = ((f10b * fn_) + (s10b * (1 - fn_)));
     tsubc = (((((392.4 + (3.227 * fsb)) + (0.298 * (f10 - f10b))) + (2.259 * (s10 - s10b))) + (0.312 * (xm10 - xm10b))) + (0.178 * (y10 - y10b)));
-    h__433 = (sat(2) - sun(2));
-    if h__433 < 0, h__433 = -h__433; elseif h__433 == 0, h__433 = 0; end
-    eta = (0.5 * h__433);
-    h__434 = (sat(2) + sun(2));
-    if h__434 < 0, h__434 = -h__434; elseif h__434 == 0, h__434 = 0; end
-    theta = (0.5 * h__434);
+    h__446 = (sat(2) - sun(2));
+    if h__446 < 0, h__446 = -h__446; elseif h__446 == 0, h__446 = 0; end
+    eta = (0.5 * h__446);
+    h__447 = (sat(2) + sun(2));
+    if h__447 < 0, h__447 = -h__447; elseif h__447 == 0, h__447 = 0; end
+    theta = (0.5 * h__447);
     h = (sat(1) - sun(1));
     tau = ((h - 0.64577182) + (0.10471976 * sin((h + 0.75049158))));
     glat = sat(2);
@@ -55,17 +55,17 @@ function [o] = jb2008_core(mjd, sun, sat, f10, f10b, s10, s10b, xm10, xm10b, y10
     if (glsthr < 0)
         glsthr = (glsthr + 24);
     end
-    h__435 = (cos(eta))^(2.5);
-    if ~isreal(h__435), h__435 = NaN; end
-    c = h__435;
-    h__436 = (sin(theta))^(2.5);
-    if ~isreal(h__436), h__436 = NaN; end
-    s = h__436;
-    h__437 = cos((0.5 * tau));
-    if h__437 < 0, h__437 = -h__437; elseif h__437 == 0, h__437 = 0; end
-    h__438 = (h__437)^(3);
-    if ~isreal(h__438), h__438 = NaN; end
-    df = (s + ((c - s) * h__438));
+    h__448 = (cos(eta))^(2.5);
+    if ~isreal(h__448), h__448 = NaN; end
+    c = h__448;
+    h__449 = (sin(theta))^(2.5);
+    if ~isreal(h__449), h__449 = NaN; end
+    s = h__449;
+    h__450 = cos((0.5 * tau));
+    if h__450 < 0, h__450 = -h__450; elseif h__450 == 0, h__450 = 0; end
+    h__451 = (h__450)^(3);
+    if ~isreal(h__451), h__451 = NaN; end
+    df = (s + ((c - s) * h__451));
     tsubl = (tsubc * (1 + (0.31 * df)));
     dtclst = asils.models.jb2008.dtsub(f10, glsthr, glat, zht);
     o.temp(1) = (tsubl + dstdtc);
@@ -78,13 +78,13 @@ function [o] = jb2008_core(mjd, sun, sat, f10, f10b, s10, s10b, xm10, xm10b, y10
     tcf(3) = ((tinf - tsubx) / piov2);
     tcf(4) = (gsubx / tcf(3));
     z1 = 90;
-    h__439 = sat(3);
-    h__440 = 105;
-    if h__440 < h__439, h__439 = h__440; end
-    z2 = h__439;
-    h__441 = log((z2 / z1));
-    if ~isreal(h__441), h__441 = NaN; end
-    al = h__441;
+    h__452 = sat(3);
+    h__453 = 105;
+    if h__453 < h__452, h__452 = h__453; end
+    z2 = h__452;
+    h__454 = log((z2 / z1));
+    if ~isreal(h__454), h__454 = NaN; end
+    al = h__454;
     n = (floor((al / r1)) + 1);
     zr = exp((al / n));
     ambar1 = asils.models.jb2008.xambar(z1);
@@ -117,33 +117,33 @@ function [o] = jb2008_core(mjd, sun, sat, f10, f10b, s10, s10b, xm10, xm10b, y10
     an = (anm / ambar2);
     fact2 = (anm / 28.96);
     aln = zeros(6, 1);
-    h__442 = log((frac(1) * fact2));
-    if ~isreal(h__442), h__442 = NaN; end
-    aln(1) = h__442;
-    h__443 = log((frac(3) * fact2));
-    if ~isreal(h__443), h__443 = NaN; end
-    aln(4) = h__443;
-    h__444 = log((frac(4) * fact2));
-    if ~isreal(h__444), h__444 = NaN; end
-    aln(5) = h__444;
-    h__445 = log(((fact2 * (1 + frac(2))) - an));
-    if ~isreal(h__445), h__445 = NaN; end
-    aln(2) = h__445;
-    h__446 = log((2 * (an - fact2)));
-    if ~isreal(h__446), h__446 = NaN; end
-    aln(3) = h__446;
+    h__455 = log((frac(1) * fact2));
+    if ~isreal(h__455), h__455 = NaN; end
+    aln(1) = h__455;
+    h__456 = log((frac(3) * fact2));
+    if ~isreal(h__456), h__456 = NaN; end
+    aln(4) = h__456;
+    h__457 = log((frac(4) * fact2));
+    if ~isreal(h__457), h__457 = NaN; end
+    aln(5) = h__457;
+    h__458 = log(((fact2 * (1 + frac(2))) - an));
+    if ~isreal(h__458), h__458 = NaN; end
+    aln(2) = h__458;
+    h__459 = log((2 * (an - fact2)));
+    if ~isreal(h__459), h__459 = NaN; end
+    aln(3) = h__459;
     if (sat(3) <= 105)
         o.temp(2) = tloc2;
         aln(6) = (aln(5) - 25);
         o.rho = asils.models.jb2008.jb_finish(aln, z, mjd, sat, f10b, s10b, xm10b);
     else
-        h__447 = sat(3);
-        h__448 = 500;
-        if h__448 < h__447, h__447 = h__448; end
-        z3 = h__447;
-        h__449 = log((z3 / z));
-        if ~isreal(h__449), h__449 = NaN; end
-        al = h__449;
+        h__460 = sat(3);
+        h__461 = 500;
+        if h__461 < h__460, h__460 = h__461; end
+        z3 = h__460;
+        h__462 = log((z3 / z));
+        if ~isreal(h__462), h__462 = NaN; end
+        al = h__462;
         n = (floor((al / r2)) + 1);
         zr = exp((al / n));
         sum2 = 0;
@@ -163,13 +163,13 @@ function [o] = jb2008_core(mjd, sun, sat, f10, f10b, s10, s10b, xm10, xm10b, y10
             end
             sum2 = (sum2 + (dz * sum1));
         end
-        h__450 = sat(3);
-        h__451 = 500;
-        if h__451 > h__450, h__450 = h__451; end
-        z4 = h__450;
-        h__452 = log((z4 / z));
-        if ~isreal(h__452), h__452 = NaN; end
-        al = h__452;
+        h__463 = sat(3);
+        h__464 = 500;
+        if h__464 > h__463, h__463 = h__464; end
+        z4 = h__463;
+        h__465 = log((z4 / z));
+        if ~isreal(h__465), h__465 = NaN; end
+        al = h__465;
         r = r2;
         if (sat(3) > 500)
             r = r3;
@@ -196,28 +196,28 @@ function [o] = jb2008_core(mjd, sun, sat, f10, f10b, s10, s10b, xm10, xm10b, y10
         hsign = 0;
         if (sat(3) > 500)
             o.temp(2) = tloc4;
-            h__453 = log((tloc4 / tloc2));
-            if ~isreal(h__453), h__453 = NaN; end
-            altr = h__453;
+            h__466 = log((tloc4 / tloc2));
+            if ~isreal(h__466), h__466 = NaN; end
+            altr = h__466;
             fact2 = (fact1 * (sum2 + sum3));
             hsign = (-(1));
         else
             o.temp(2) = tloc3;
-            h__454 = log((tloc3 / tloc2));
-            if ~isreal(h__454), h__454 = NaN; end
-            altr = h__454;
+            h__467 = log((tloc3 / tloc2));
+            if ~isreal(h__467), h__467 = NaN; end
+            altr = h__467;
             fact2 = (fact1 * sum2);
             hsign = 1;
         end
         i = ((0):((5) - 1)).';
         aln((i) + 1) = ((reshape(aln((i) + 1), [], 1) - ((1 + reshape(alpha((i) + 1), [], 1)) .* altr)) - (fact2 .* reshape(amw((i) + 1), [], 1)));
-        h__455 = log10(tinf);
-        if ~isreal(h__455), h__455 = NaN; end
-        al10t5 = h__455;
+        h__468 = log10(tinf);
+        if ~isreal(h__468), h__468 = NaN; end
+        al10t5 = h__468;
         alnh5 = ((((5.5 * al10t5) - 39.4) * al10t5) + 73.13);
-        h__456 = log((tloc4 / tloc3));
-        if ~isreal(h__456), h__456 = NaN; end
-        aln(6) = ((al10 * (alnh5 + 6)) + (hsign * (h__456 + ((fact1 * sum3) * amw(6)))));
+        h__469 = log((tloc4 / tloc3));
+        if ~isreal(h__469), h__469 = NaN; end
+        aln(6) = ((al10 * (alnh5 + 6)) + (hsign * (h__469 + ((fact1 * sum3) * amw(6)))));
         o.rho = asils.models.jb2008.jb_finish(aln, z, mjd, sat, f10b, s10b, xm10b);
     end
 end
