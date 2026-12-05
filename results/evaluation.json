@@ -619,6 +619,15 @@
     "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
+    "id": "ctl_margin_loops",
+    "group": "ctl",
+    "label": "Margins of each mode's closed loop",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
     "id": "design__sizing_cmg",
     "group": "design",
     "label": "Sizing: CMGs",
@@ -802,6 +811,15 @@
     "id": "dr_ctl_001",
     "group": "ctl",
     "label": "Gain design method with margins; integer-tick rate groups",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_ctl_002",
+    "group": "ctl",
+    "label": "Which loops report margins",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -12682,6 +12700,15 @@
     "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
+    "id": "ctl_margin_loops",
+    "group": "ctl",
+    "label": "Margins of each mode's closed loop",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 5 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
     "id": "design__sizing_cmg",
     "group": "design",
     "label": "Sizing: CMGs",
@@ -12865,6 +12892,15 @@
     "id": "dr_ctl_001",
     "group": "ctl",
     "label": "Gain design method with margins; integer-tick rate groups",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_ctl_002",
+    "group": "ctl",
+    "label": "Which loops report margins",
     "state": "not computed",
     "si": null,
     "value": "",
