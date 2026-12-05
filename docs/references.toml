@@ -93,7 +93,7 @@ where = "engine/crates/adcs-pop"
 reference = "a precise orbit of a real satellite (CHAMP or GRACE, ITSG kinematic orbits) as a ledger of position error over a day"
 test = ""
 status = "owed"
-note = "today checked only against its own MATLAB original (pop/08_test) and a circular two-body orbit; the orbit products could not be fetched from this environment"
+note = "owed for a real satellite: the orbit products (ITSG kinematic orbits of GRACE-FO and Swarm, VAL item 1) could not be fetched from this environment. Against an independent propagator it is now checked in part (S13.12, row orbit_orekit): a 7-day orbit on the 20x20 field alone is within 0.62 m of Orekit's along track; the third body, SRP, drag over days and the tides are not compared (Orekit has no Sun or Moon here)"
 
 [[ref]]
 id = "atmosphere"
@@ -239,7 +239,7 @@ where = "design/groups env (albedo.pc, earthir.pc, erp.pc), adcs-pop/src/erp.rs"
 reference = "Knocke (1988), AIAA 88-4292, in the form Orekit 12.2 transcribes (KnockeRediffusedForceModel.java), as DR-env-010 states; the paper itself was not read"
 test = ""
 status = "owed"
-note = "owed: the paper is not reachable and Orekit (Java, with its data) was not tried from a registry here (its PyPI wrapper needs a JVM and the data files, as I understand it); the constants and the rule e S/4 are Orekit's, so a run of Orekit would be the referent. Held today by its own formula"
+note = "owed: the paper is not reachable. S13.12 installed Orekit (orekit-jpype 13.1.9.0 from PyPI, Java 21) and runs it on composed data (row orbit_orekit), but its KnockeRediffusedForceModel takes the Sun as a CelestialBody and Orekit builds the Sun only from JPL ephemerides in its binary DE form, which no registry ships (the repository's DE440 SPK kernel is refused: tests/data/orekit_reference.txt, X lines), so Orekit is not yet the referent here. Held today by its own formula"
 
 [[ref]]
 id = "env_eclipse"
@@ -281,10 +281,10 @@ note = "the engine's rotation equals ERFA's chain built from values the oracle r
 id = "env_tidal_eop"
 what = "the tidal variations of UT1 and polar motion added to the EOP (env_tidal_eop, env_tidal_eop_terms, IERS 2010 ortho_eop and the libration terms)"
 where = "engine/crates/adcs-pop/src/eop.rs, gen/tidaleop.rs, gen/tidaleopterms.rs"
-reference = "IERS Conventions (2010), TN36, chapter 8, and its routines ORTHO_EOP and PMSDNUT2 (IERS software)"
-test = ""
-status = "owed"
-note = "owed: the IERS routines are not reachable and pyerfa 2.0.1.5 has no routine for them (a search of its names for ortho, libration, tide finds none); the terms in the design are the IERS table as the design transcribed it. To close: the IERS routine's published test case"
+reference = "Orekit 13.1.9 (orekit-jpype 13.1.9.0, PyPI, Apache 2.0): its IERS 2010 tidal EOP corrections (FramesFactory.getEOPHistory(IERS_2010, false) against the simple history), an implementation of IERS Conventions (2010), TN36, chapter 8, independent of this repository; at 18 epochs of 2025 in tests/data/orekit_reference.txt (tests/data/orekit_reference_make.py). The IERS routines ORTHO_EOP and PMSDNUT2 themselves were not reachable"
+test = "engine/crates/adcs-pop/tests/orekit_reference.rs, tests/data/orekit_reference_make.py"
+status = "checked"
+note = "S13.12: the tidal part alone (each side's tidal EOP less its own simple EOP) differs from Orekit's by at most 2.4e-6 s in UT1 (Orekit's tidal UT1 is up to 3.8e-5 s at these epochs, so about 6 per cent of it; the engine's is lower by about 1.5e-6 s at 16 of 18 epochs) and 0.028 mas in the pole; the GCRF to ITRF rotation with the tidal EOP is within 0.47 mas of Orekit's (0.02 to 0.04 mas at the tabulated midnights, where the two EOP interpolations meet), under the inventory's 1 mas. Which side's terms make the 1.5e-6 s offset is not known: neither is adjusted, and the IERS routine's published test case would decide it"
 
 [[ref]]
 id = "env_time_scales"
@@ -312,3 +312,41 @@ reference = "Sentman (1961), Free molecule flow theory and its application to th
 test = ""
 status = "owed"
 note = "owed: Sentman's report and Moe's paper are not reachable, and no registry package implements the coefficients; the closed limits (a flat plate at normal incidence, a sphere) could be derived but would be this project's own derivation of the same theory. Held today by facet-sum invariants (adcs-pop/tests/facet_drag.rs) and the interpreter"
+
+# ---- S13.12 (TS12-BSK, TS12-OREKIT, VAL; DR-vv-009, DR-vv-010): Basilisk and Orekit as referents; results/REFERENTS.md (tools/referents.py) ----
+
+[[ref]]
+id = "att_basilisk"
+what = "the attitude plant (rigid body, RK4 at 0.1 s), the gravity-gradient torque, the truth field cut to degree 1, the dipole torque and the wheels' momentum exchange"
+where = "engine/crates/adcs-sim-core/src/plant.rs, gen/rigidbody.rs, gen/gravgrad.rs, field.rs (gen/frames.rs, gen/truthfield.rs), gen/dipoletorque.rs"
+reference = "Basilisk 2.12.2 (bsk 2.12.2, PyPI, ISC; AVS Lab, University of Colorado Boulder): Spacecraft with RKF78, point-mass gravity, GravityGradientEffector, MagneticFieldCenteredDipole (IGRF-14's g10, g11, h11 at 2025.0 read from the IAGA file), MtbEffector, ReactionWheelStateEffector (balanced wheels) and MRP2C, on four scenarios that need no SPICE or downloaded field: torque-free body, gravity-gradient libration, B-dot detumble, wheel PD hold (tests/data/basilisk_reference.txt, written by tests/data/basilisk_reference_make.py; the two control laws are the test's, the same on both sides)"
+test = "engine/crates/adcs-sim-core/tests/basilisk_reference.rs, tests/data/basilisk_reference_make.py, tests/test_referents.py"
+status = "checked"
+note = "S13.12, within the inventory's 0.1 deg: torque-free 2.4e-6 deg over 1,200 s; libration 0.0125 deg over two orbits; B-dot 0.020 deg over 6,000 s (the field at the referent's positions within 1.0e-7 nT of Basilisk's dipole); wheel PD 0.0037 deg over 300 s, the initial momentum equal to Basilisk's totRotAngMomPntC_N to 8e-20 N m s. The wheel speeds differ by up to 8.9e-3 rad/s: the engine's rotor input is the rate of the wheel's relative momentum and Basilisk's is the motor torque, so the engine's wheel ends lower by the body's rate change along its axis (w0 is 0.01, -0.005, 0.008 rad/s here). NASA 42, the second referent of TS12, is not reachable (GitHub only, 403)"
+
+[[ref]]
+id = "orbit_orekit"
+what = "POP against Orekit: GCRF to ITRF on build A (with and without the tidal EOP), the EGM2008 20x20 field, the Schwarzschild term, a 7-day orbit on the 20x20 field (VAL item 3)"
+where = "engine/crates/adcs-pop/src/frames, eop.rs, gravity, relativity.rs, accel.rs, integ.rs"
+reference = "Orekit 13.1.9 (orekit-jpype 13.1.9.0, PyPI, Apache 2.0; Hipparchus 4.0.3; Java 21 through JPype1 1.8.1) on data composed as DR-vv-009 says: IERS finals2000A.all and Leap_Second.dat from astropy-iers-data 0.2026.11.30.0.36.9 and the repository's EGM2008_n20.gfc; FramesFactory.getITRF(IERS_2010), HolmesFeatherstoneAttractionModel plus NewtonianAttraction, Relativity, NumericalPropagator with Dormand-Prince 8(5,3) (tests/data/orekit_reference.txt, written by tests/data/orekit_reference_make.py)"
+test = "engine/crates/adcs-pop/tests/orekit_reference.rs, tests/data/orekit_reference_make.py, tests/test_referents.py"
+status = "checked"
+note = "S13.12: GCRF to ITRF within 0.48 mas of Orekit's at 18 epochs of 2025 (0.002 to 0.005 mas at midnight, where both take the tabulated EOP; the rest is the EOP interpolation, linear here and of higher order in Orekit: UT1 - UTC up to 3.2e-5 s apart); the EGM2008 20x20 field within 1.4e-15 of its acceleration at 9 points; the Schwarzschild term within 1.4e-16; the 7-day orbit within 0.62 m along track, 0.002 m radial, 0.0003 m cross track (bound 100 m). The engine's EOP snapshot and Orekit's file agree at the epochs' table rows. Not compared: the third body, SRP, Earth radiation and the solid tides (Orekit has no Sun or Moon: see env_albedo_ir), drag over days and the densities"
+
+[[ref]]
+id = "orbit_drag_earth_rate"
+what = "the co-rotating atmosphere's velocity in the drag (drag::cannonball's omega x r with frames::earth_rate_eci)"
+where = "engine/crates/adcs-pop/src/frames/mod.rs (earth_rate_eci), drag.rs, gen/drag.rs"
+reference = "Orekit 13.1.9's DragForce with IsotropicDrag on its SimpleExponentialAtmosphere, the density at the point handed to the engine (the shared density of the audit's item 3), and the rate of Orekit's GCRF to ITRF transform"
+test = "engine/crates/adcs-pop/tests/orekit_reference.rs"
+status = "owed"
+note = "a finding of S13.12, kept as an expected failure (the_cannonball_drag_on_a_shared_density_is_orekits_to_1e_12): the drag differs from Orekit's by up to 2.1e-8 of itself at three states against the inventory's 1e-12; the formula is the same, and the engine's Earth rate (a +-15 s central difference of the frame) is shorter than the rate of Orekit's transform by 1.9e-7 to 2.3e-7 of itself, which accounts for that order (the rate enters the relative velocity as omega x r, about 500 m/s of 7.5 km/s). Not adjusted; mending it is the propagator's (an analytic rate, or a shorter difference), after which the expected failure stops failing and is revisited"
+
+[[ref]]
+id = "orbit_oem_orekit"
+what = "the CCSDS OEM export (adcs oem, S13.11; VAL item 4) read by an independent parser"
+where = "engine/crates/adcs-pop/src/oem.rs, engine/crates/adcs-cli/src/oem.rs"
+reference = "Orekit 13.1.9's OemParser (ParserBuilder().buildOemParser(), orekit-jpype 13.1.9.0), given stand-in Earth and barycentre bodies without an ephemeris (their frames' transforms raise, so no invented value can enter); CCSDS 502.0-B-3's annex example is still not reachable"
+test = "tests/test_referents.py, tests/test_oem.py"
+status = "checked"
+note = "S13.12: a 121-state, 1-hour arc written by adcs oem reads back in Orekit with version 3.0, ORIGINATOR, CREATION_DATE, REF_FRAME ICRF, TIME_SYSTEM UTC, CENTER_NAME EARTH, OBJECT_ID, START_TIME and STOP_TIME as written, every epoch equal and every state equal to the written digits (relative difference 0)"
