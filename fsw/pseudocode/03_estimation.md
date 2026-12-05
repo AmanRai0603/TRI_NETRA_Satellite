@@ -17,15 +17,17 @@ mekf_vector(b_meas, r_ref, σ, gate) -> accepted:          # Sun, field, nadir
     b = unit(b_meas); r = unit(r_ref); b̂ = dcm(q) r
     H = [skew(b̂), 0]; R = σ² I3; y = b − b̂
     S = H P Hᵀ + R
-    if gate > 0 and yᵀ S⁻¹ y > gate: return rejected      # χ² 3 dof, 16.27 = 99.9 %
+    if gate > 0 and yᵀ S⁻¹ y > gate: return rejected      # χ² 2 dof (a direction's tangent plane): 2 ln 1000 = 13.8155 = 99.9 % (S13.5, G10)
     G = P Hᵀ S⁻¹; δx = G y
     apply(δx, G, H, R); return accepted
 
-mekf_quat(q_meas, σ_cross, σ_roll, boresight bs):   # star tracker head
+mekf_quat(q_meas, σ_cross, σ_roll, boresight bs, gate):   # star tracker head
     δq = qmult(qconj(q), q_meas); if δq.w < 0: δq = −δq
     y = 2 δq.v; H = [I, 0]
     R = σ_cross² I + (σ_roll² − σ_cross²) bs bsᵀ
-    S = H P Hᵀ + R; G = P Hᵀ S⁻¹; δx = G y
+    S = H P Hᵀ + R
+    if gate > 0 and yᵀ S⁻¹ y > gate: return rejected      # χ² 3 dof: 16.27 = 99.9 % (S13.5, S6); mekf_rej_max refusals in a row restart the filter
+    G = P Hᵀ S⁻¹; δx = G y
     apply(δx, G, H, R)
 
 apply(δx, G, H, R):
