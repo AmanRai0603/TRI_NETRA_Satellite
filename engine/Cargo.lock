@@ -10,6 +10,7 @@ dependencies = [
  "adcs-fsw",
  "adcs-fsw-abi",
  "adcs-plot",
+ "adcs-pop",
  "adcs-sim",
  "adcs-sim-core",
  "clap",

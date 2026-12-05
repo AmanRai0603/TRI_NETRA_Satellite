@@ -5559,3 +5559,15 @@ transcribes = "no earlier source: new in S13.7. The loop L(s) = C(s) e^(-s Td) /
 source = "DR-ctl-002 (design/decisions/DR-ctl-002.toml); Astrom and Murray, Feedback Systems (Princeton, 2008), sections 9.3 (the gain, phase and modulus margins, the delay margin) and 10.3; Franklin, Powell and Emami-Naeini, Feedback Control of Dynamic Systems, chapter 6 (the zero-order hold as half a sample of delay)"
 generate = ["adcs-design"]
 why = "the margins of each mode's closed loop as a method of ctl, generated into the engine, which tools/margins.py asks (adcs design call); held to the closed forms of a PD loop with a delay and an integrator with a delay, and to numpy's complex evaluation and scipy.signal (tests/test_margins.py)"
+
+[[revision]]
+id = "S13.11"
+at = "2026-12-05T18:00:00Z"
+by = "the developer"
+about = "OEM and P13 of docs/S13_INVENTORY.md (S13.11; decisions DR-env-012 and DR-vv-010, owner questions 17 and 15, the developer's proposed defaults; unsigned, the owner signs or overrides in the ownership stage). Text only: no relation, parameter, table or flown result changes. DR-env-012 (OEM): the orbit is exported as a CCSDS 502.0-B-3 Orbit Ephemeris Message first, with the frame written as ICRF (the design's inertial frame is the GCRF of its Earth-frame method, which has the axes of the ICRF; the writer does not rotate states, it writes them as given and names the frame), and a frame other than ICRF, a time system the standard does not name and epochs that do not increase are refused, not converted or guessed; the import and the OPM come later. The writer is format code (engine/crates/adcs-pop/src/oem.rs, `adcs oem`), not a model, so the design's statement of the frame is this decision node. DR-vv-010 (P13, the validation readers): they live in Python in tools/ for the campaign (tools/orbit_validation.py: SP3-c/d and the RTN projection); Rust only for the OEM export; the campaign's scope and the hosts it still needs stay named open. Both are carried into the design as nodes of kind decision. The developer's, unsigned"
+
+[[revision.decision]]
+file = "design/decisions/DR-env-012.toml"
+
+[[revision.decision]]
+file = "design/decisions/DR-vv-010.toml"

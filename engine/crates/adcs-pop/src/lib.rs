@@ -9,6 +9,8 @@
 #![allow(clippy::needless_range_loop, clippy::too_many_arguments, clippy::excessive_precision, clippy::many_single_char_names)]
 
 pub mod error;
+/// The CCSDS OEM writer (S13.11, DR-env-012): format code, not a model.
+pub mod oem;
 pub use error::{PopError, PopResult};
 pub mod la;
 /// The published models written from the design (env's methods: time scales, geodetic coordinates, Earth frames, the

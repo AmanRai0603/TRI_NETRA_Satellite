@@ -14,6 +14,7 @@ path = "src/main.rs"
 adcs-sim = { path = "../adcs-sim" }
 adcs-design = { path = "../adcs-design" }
 adcs-plot = { path = "../adcs-plot" }
+adcs-pop = { path = "../adcs-pop" }
 adcs-fsw-abi = { path = "../adcs-fsw-abi" }
 adcs-fsw = { path = "../../../fsw-rs" }
 adcs-sim-core = { path = "../adcs-sim-core" }

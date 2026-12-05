@@ -970,6 +970,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_env_012",
+    "group": "env",
+    "label": "OEM export",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_fdir_001",
     "group": "fdir",
     "label": "Safe-mode concept, independence and magnetometer redundancy",
@@ -1135,6 +1144,15 @@
     "id": "dr_vv_005",
     "group": "vv",
     "label": "Beta extremes",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_010",
+    "group": "vv",
+    "label": "The validation readers and the campaign's scope",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -13051,6 +13069,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_env_012",
+    "group": "env",
+    "label": "OEM export",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_fdir_001",
     "group": "fdir",
     "label": "Safe-mode concept, independence and magnetometer redundancy",
@@ -13216,6 +13243,15 @@
     "id": "dr_vv_005",
     "group": "vv",
     "label": "Beta extremes",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_010",
+    "group": "vv",
+    "label": "The validation readers and the campaign's scope",
     "state": "not computed",
     "si": null,
     "value": "",

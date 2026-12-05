@@ -16,6 +16,8 @@
 | [`adcs figures`](#adcs-figures) | A run's figures, the same for an engine run and a MATLAB twin run (both keep manifest.json and channels.csv with the same columns): attitude, disturbance torques, actuators and power, the Sun spin when the run spun up, and with --full the environment, ground track and mode timeline. Drawn by adcs-plot, the one plotting module, as SVG or PDF. |
 | [`adcs report`](#adcs-report) | A run's report: what it flew (scenario, case, product, flight software, seed, duration, engine, result id, input fingerprints), every metric against its requirement with the verdict, and every figure of `adcs figures --full`; as HTML with the figures inline (a print stylesheet, so a browser prints it to PDF) and as PDF. |
 | [`adcs plot`](#adcs-plot) | Figures described as JSON (panels stacked or in a grid; line, step, scatter, histogram and horizontal-bar series; reference lines, notes, legends; linear or log axes), drawn by adcs-plot. The report tools describe every campaign, comparison, trade and solution figure this way; the schema is in engine/crates/adcs-plot/src/lib.rs. |
+| [`adcs oem`](#adcs-oem) | States written as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, keyword-value form, version 3.0), frame ICRF (S13.11, DR-env-012). STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f]; the states are written as given, never rotated. The export comes first; the import and the OPM later. |
+| [`orbit_validation.py orbit-validation`](#orbit_validationpy-orbit-validation) | The orbit validation readers (S13.11, P13, DR-vv-010), ported from matlab_sils/pop/06_validation: read_sp3 (an SP3-a/b/c/d file's epochs, ECEF positions in m and velocities in m/s), rtn_project and rtn_stats (a series in the radial, along-track, cross-track triad of the orbit). The command prints what an SP3 file holds. The ITSG metrics and the TLE reader are not ported. |
 | [`engine.py build`](#enginepy-build) | Build and test everything that flies: the C flight software, the Rust flight software (host and Cortex-M), the virtual OBC firmware and the Rust engine. |
 | [`engine.py run`](#enginepy-run) | Fly scenarios on the engine in parallel (every scenario when none is named). |
 | [`engine.py mc`](#enginepy-mc) | A seed sweep of one scenario: the same scenario flown with N sensor-noise seeds. |
@@ -307,6 +309,43 @@ Figures described as JSON (panels stacked or in a grid; line, step, scatter, his
 - **Checks:** the JSON description: every kind, scale, layout, limit and grid named and valid (anything else refused with exit 2, by name)
 - **Undo:** Delete the --out file(s).
 - **Code:** `engine/crates/adcs-cli/`
+
+## adcs oem
+
+States written as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, keyword-value form, version 3.0), frame ICRF (S13.11, DR-env-012). STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f]; the states are written as given, never rotated. The export comes first; the import and the OPM later.
+
+    adcs oem STATES.csv --out FILE.oem --creation-date EPOCH --object-id ID --time-system UTC [--originator O] [--object-name N] [--center EARTH] [--frame ICRF]
+
+**Steps**
+
+1. read the states; a header that does not name the units, a short line or a value that is not a number is refused
+2. check the frame (ICRF only), the time system (the standard's names), the epochs (the standard's form, strictly increasing) and that every state is finite
+3. write the message: header, one META block with START_TIME and STOP_TIME the first and last epochs, one line per state
+
+- **Reads:** `STATES.csv`
+- **Writes:** the --out file
+- **Starts:** nothing
+- **Checks:** a frame other than ICRF, a time system the standard does not name, epochs that do not increase, a state that is not finite: refused with exit 2, by name, and nothing is written (engine/crates/adcs-pop/tests/oem.rs; tests/test_oem.py reads the file back with a hand-written reader and with the oem package)
+- **Undo:** Delete the --out file.
+- **Code:** `engine/crates/adcs-cli/`
+
+## orbit_validation.py orbit-validation
+
+The orbit validation readers (S13.11, P13, DR-vv-010), ported from matlab_sils/pop/06_validation: read_sp3 (an SP3-a/b/c/d file's epochs, ECEF positions in m and velocities in m/s), rtn_project and rtn_stats (a series in the radial, along-track, cross-track triad of the orbit). The command prints what an SP3 file holds. The ITSG metrics and the TLE reader are not ported.
+
+    python3 tools/orbit_validation.py sp3 FILE [SAT]
+
+**Steps**
+
+1. read the file; one that is not SP3, whose header epoch count the data does not keep, with no EOF, with epochs that do not increase, or with several satellites when none is named, is refused
+2. print the satellite, its epochs and ECEF positions
+
+- **Reads:** FILE (SP3)
+- **Writes:** nothing
+- **Starts:** nothing
+- **Checks:** tests/test_orbit_validation.py: the printed digits of an SP3-c file, the sp3 package (1.1.1) as the independent parser, the textbook rotation for the RTN triad
+- **Undo:** It writes nothing.
+- **Code:** `tools/orbit_validation.py`
 
 ## engine.py build
 

@@ -24,6 +24,7 @@ mod args;
 mod cli;
 mod design;
 mod fly;
+mod oem;
 mod plots;
 mod results;
 
@@ -45,6 +46,7 @@ fn main() -> ExitCode {
         cli::Cmd::Figures(a) => plots::figures(a),
         cli::Cmd::Report(a) => plots::report(a),
         cli::Cmd::Plot(a) => plots::plot(a),
+        cli::Cmd::Oem(a) => oem::main(a),
         cli::Cmd::Replay(a) => fly::replay(a),
         other => fly::main(&cli::args(other).expect("a flying command")),
     };
