@@ -1,0 +1,53 @@
+# S13.8 (TS9; DR-vv-011, owner question 18, the developer's default, unsigned): the LEOP day, one day (86,400 s) of the
+# case's integrated chain (mission_img: from the case's tip-off, mission.w0 in a random direction, detumble, then the automatic
+# switch to nadir_fine), its last-orbit metrics judged on the day's last orbit. The base scenario's chain is flown as it is:
+# no other LEOP step (deployment, commissioning, a ground pass) is stated in the design, so none is flown. The verdicts
+# are the run's, not predicted here.
+schema = "adcs-scenario/1"
+id = "leop_img"
+label = "3U imaging - LEOP day: tip-off, detumble and nadir hold over 86,400 s"
+case = "ais_img_3u"
+product = "TRN-P-3U-IMG"
+[time]
+duration_s = 86400.0          # one day
+dt_s = 0.1
+record_dt_s = 1.0
+[initial]
+attitude = { kind = "random" }
+rate = { kind = "random_direction", magnitude_deg_s = "case:mission.w0" }
+[fsw]
+start_mode = "detumble"
+auto_next = "nadir_fine"
+detumble_exit_deg_s = 0.5
+detumble_hold_s = 60.0
+guidance = { kind = "nadir" }
+rw_bandwidth = 0.9
+rw_damping = 2.0
+[[metrics]]
+id = "detumble_time"
+kind = "time_to_rate"
+rate_threshold_deg_s = 0.5
+hold_s = 600.0
+requirement = "req.detumble"
+[[metrics]]
+id = "ape_los_last_half_orbit_p9973"
+kind = "ape_los"
+window = "last_half_orbit"
+statistic = "p99.73"
+requirement = "req.ape"
+[[metrics]]
+id = "power_margin_last_orbit"
+kind = "power_margin"
+window = "last_orbit"
+limit = 0.0
+sense = "min"                # energy-positive: over an orbit the arrays give at least what everything draws
+[[metrics]]
+id = "battery_dod_last_orbit"
+kind = "battery_dod"
+window = "last_orbit"
+diagnostic = "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+[[metrics]]
+id = "nadir_entry"
+kind = "time_to_mode"
+mode = "nadir_fine"
+diagnostic = "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
