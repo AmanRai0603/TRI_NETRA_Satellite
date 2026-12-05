@@ -31,13 +31,16 @@ def outputs():
             yield f, out / f"{key}.json", json.dumps(d, indent=1, sort_keys=True) + "\n"
     # the cases a developer's revision adds (`[[revision.case]]`, design/revisions_2_0.toml): their files are their source
     folder = {"scenario": "scenarios", "campaign": "campaigns", "trade": "trades"}
+    latest = {}             # a later revision's file replaces an earlier one's for the same case (S13.4 replaces S12.12's mc_detumble_ais)
     for r in tomllib.loads((ROOT / "design" / "revisions_2_0.toml").read_text(encoding="utf-8"))["revision"]:
         for x in r.get("case", []):
             if x["kind"] == "case":
                 continue        # a case is a CSV (adcs-case/1), flown from the design (tools/from_design.py), not a TOML to export
             f = ROOT / x["file"]
             d = tomllib.loads(f.read_text())
-            yield f, ROOT / "matlab_sils" / "data" / folder[x["kind"]] / f"{d.get('id') or f.stem}.json", json.dumps(d, indent=1, sort_keys=True) + "\n"
+            latest[ROOT / "matlab_sils" / "data" / folder[x["kind"]] / f"{d.get('id') or f.stem}.json"] = (f, json.dumps(d, indent=1, sort_keys=True) + "\n")
+    for dst, (f, text) in latest.items():
+        yield f, dst, text
     for name in ("families", "classes"):
         f = V1 / "catalogue" / f"{name}.toml"
         yield f, ROOT / "matlab_sils" / "data" / f"{name}.json", json.dumps(tomllib.loads(f.read_text()), indent=1, sort_keys=True) + "\n"

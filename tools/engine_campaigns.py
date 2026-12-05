@@ -41,6 +41,83 @@ def redraw_inertia(cv, f, frac, stream):
     raise SystemExit(f"campaign draw: no realisable inertia in 1000 draws (frac {frac}, case inertia {principal_moments(cv)})")
 
 
+FIXED_DIST = {"inertia": "uniform", "mass": "normal"}      # the distribution these kinds draw by their definition (frac is the half width, resp. the sigma)
+
+
+def dispersion_list(C):
+    return C["dispersions"] if isinstance(C["dispersions"], list) else [C["dispersions"]]
+
+
+def dist_of(s):
+    """A dispersion's distribution (DR-vv-008, A15): its `dist` field, uniform when none is stated. A kind that fixes its own
+    distribution (inertia is uniform, mass normal) cannot be given another; a word that is neither uniform nor normal is refused by
+    name; a normal dispersion states its mean and a sigma above zero (they are not guessed from the bounds)."""
+    kind = s.get("kind")
+    dist = s.get("dist", FIXED_DIST.get(kind, "uniform"))
+    if dist not in ("uniform", "normal"):
+        raise SystemExit(f"dispersion {kind}: dist {dist!r} is not one of uniform, normal")
+    if kind in FIXED_DIST and dist != FIXED_DIST[kind]:
+        raise SystemExit(f"dispersion {kind}: it is drawn {FIXED_DIST[kind]} by its definition; dist {dist!r} is refused")
+    if dist == "normal" and kind not in FIXED_DIST:
+        m, g = s.get("mean"), s.get("sigma")
+        if not (isinstance(m, (int, float)) and isinstance(g, (int, float)) and math.isfinite(m) and math.isfinite(g) and g > 0):
+            raise SystemExit(f"dispersion {kind}: a normal dispersion states its mean and a sigma above zero (mean {m!r}, sigma {g!r})")
+    return dist
+
+
+def pedigree(C):
+    """[{kind, dist, source}] of a campaign's dispersions, the source None where none is stated (DR-vv-008, A15). It refuses a
+    dispersion whose distribution is not stated sensibly (dist_of) and a normal one of an edge campaign that states no bounds."""
+    out = []
+    for s in dispersion_list(C):
+        d = dist_of(s)
+        if C.get("type", "mc") == "edge" and d == "normal" and s.get("kind") not in FIXED_DIST and not ("lo" in s and "hi" in s):
+            raise SystemExit(f"dispersion {s['kind']}: an edge campaign puts a dispersion at its bounds; a normal one states lo and hi as well")
+        src = s.get("source")
+        out.append({"kind": s["kind"], "dist": d, "source": src.strip() if isinstance(src, str) and src.strip() else None})
+    return out
+
+
+def unsourced(C):
+    """The kinds of dispersion a campaign states no source for (reported, never refused: DR-vv-008)."""
+    return [x["kind"] for x in pedigree(C) if x["source"] is None]
+
+
+def pedigree_sentence(cid, C):
+    u = unsourced(C)
+    n = len(dispersion_list(C))
+    return (f"Dispersions of {cid} with no stated source (DR-vv-008, reported, not refused): {', '.join(u)} ({len(u)} of {n})." if u
+            else f"Every dispersion of {cid} states its source ({n} of {n}).")
+
+
+def check_seeds(campaigns):
+    """No two campaigns share a seed (A16): a shared seed is a shared stream, and two campaigns' runs would be the same draws.
+    A stream seed + 7919 k that two campaigns meet at is refused by name."""
+    seen = {}
+    for C in campaigns:
+        for k in range(1, C.get("runs", 1) + 1):
+            st = C["seed"] + 7919 * k
+            if st in seen and seen[st] != C["id"]:
+                raise SystemExit(f"campaigns {seen[st]} and {C['id']} fly the same random stream (seed {C['seed']}, run {k}): every campaign has a seed of its own")
+            seen[st] = C["id"]
+
+
+def check_duration(C):
+    """A campaign that judges a time to reach a rate against a requirement flies at least that long (A14): a shorter flight can
+    only say 'not reached'. The requirement is the case's, in its unit; the time flown the campaign's, else the scenario's."""
+    from evaluate import si_factor
+    scen = json.loads((DATA / f"{C['scenario']}.json").read_text())
+    flown = C.get("duration_s", scen["time"]["duration_s"])
+    rows = {r["key"].strip(): r for r in common.case_rows(C["case"])}
+    for m in scen.get("metrics", []):
+        r = rows.get(m.get("requirement") or "")
+        if m.get("kind") == "time_to_rate" and r and r["value"].strip():
+            need = float(r["value"]) * si_factor(r["unit"], f"case {C['case']} {m['requirement']}")
+            if flown < need:
+                raise SystemExit(f"campaign {C['id']} flies {flown:g} s, short of {m['requirement']} = {need:g} s of case {C['case']}: "
+                                 "a time to reach a rate cannot be shown in less than the requirement")
+
+
 def draw(C, k):
     """asils.campaign.draw for the engine: the dispersed overrides of run k (1-based).
     MC: every dispersion drawn from its own stream (seed + 7919 k). Edge (type = "edge"): run
@@ -50,8 +127,9 @@ def draw(C, k):
     import random
     rng = random.Random(C["seed"] + 7919 * k)
     cv = case_values(C["case"])
-    ds = C["dispersions"] if isinstance(C["dispersions"], list) else [C["dispersions"]]
+    ds = dispersion_list(C)
     edge = C.get("type", "mc") == "edge"
+    pedigree(C)                 # a dispersion's distribution is checked before anything is drawn (A15)
     which, hi = 0, True
     if edge and k <= 2 * len(ds):
         which, hi = (k + 1) // 2, k % 2 == 0
@@ -66,6 +144,9 @@ def draw(C, k):
                 continue
             U = (lambda a, b: b if hi else a) if which > 0 else (lambda a, b: b)
             d["edge_case"], d["edge_high"] = which, int(hi)
+        elif dist_of(s) == "normal" and s["kind"] not in FIXED_DIST:       # A15: drawn about its mean with its sigma, not between bounds
+            U = lambda a, b, s=s: s["mean"] + s["sigma"] * rng.gauss(0, 1)
+            s = dict(s, lo=s.get("lo", s["mean"]), hi=s.get("hi", s["mean"]))      # the bounds are not drawn between; the kinds read them as arguments
         kind = s["kind"]
         if kind == "inertia":
             f = [1 + s["frac"] * (2 * rng.random() - 1) for _ in range(3)]
@@ -414,6 +495,10 @@ def campaign(a):
     ids = a.ids or sorted(p.stem for p in CAMP.glob("*.json"))
     S = Steps("engine.py", "campaign")
     rows, failed_total = {}, 0
+    # a campaign is refused before any run is flown: a stream shared with another (A16), a flight shorter than its requirement (A14)
+    check_seeds([dict(json.loads(p.read_text()), runs=claim(json.loads(p.read_text()))[1]) for p in sorted(CAMP.glob("*.json"))])
+    for cid in ids:
+        check_duration(json.loads((CAMP / f"{cid}.json").read_text()))
     for cid in ids:
         C = json.loads((CAMP / f"{cid}.json").read_text())
         base = ENG / "campaigns" / cid
@@ -457,6 +542,7 @@ def campaign(a):
                "type": C.get("type", "montecarlo"), "runs": len(runs) - nfail, "failed_runs": nfail, "engine": True, "fsw": a.fsw,
                "stats": summarise(runs, levels=levels_of(C), confidence=C.get("confidence")), "per_run": runs, "wall_s": time.time() - t0,
                "claim": {"probability": p_claim, "confidence": C.get("confidence"), "runs_needed": n_runs} if p_claim else None,
+               "seed": C["seed"], "dispersions": pedigree(C), "unsourced": unsourced(C),
                "interpretations": interpretations([base / f"run_{r['k']:04d}" for r in runs if not r.get("failed")],
                                                   json.loads((DATA / f"{C['scenario']}.json").read_text()).get("metrics", []))}
         write_text(base / "summary.json", json.dumps(res, indent=1))
@@ -530,6 +616,7 @@ def campaign_ledger(announce=False):
         ms = {s["id"]: s for s in (M["stats"] if isinstance(M["stats"], list) else [M["stats"]])}
         C = json.loads((CAMP / f"{cid}.json").read_text())
         L += [f"## {cid} — {C['scenario']} on {C['case']} ({C.get('type', 'montecarlo')}, {E['runs']} runs)", "", C.get("what", ""), "",
+              f"Seed {C['seed']}, a stream of its own (A16). " + pedigree_sentence(cid, C), "",
               "| metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |", "|---|---:|---|---:|---|---:|"]
         for s in E["stats"]:
             t = ms.get(s["id"], {})

@@ -5559,3 +5559,37 @@ transcribes = "no earlier source: new in S13.7. The loop L(s) = C(s) e^(-s Td) /
 source = "DR-ctl-002 (design/decisions/DR-ctl-002.toml); Astrom and Murray, Feedback Systems (Princeton, 2008), sections 9.3 (the gain, phase and modulus margins, the delay margin) and 10.3; Franklin, Powell and Emami-Naeini, Feedback Control of Dynamic Systems, chapter 6 (the zero-order hold as half a sample of delay)"
 generate = ["adcs-design"]
 why = "the margins of each mode's closed loop as a method of ctl, generated into the engine, which tools/margins.py asks (adcs design call); held to the closed forms of a PD loop with a delay and an integrator with a delay, and to numpy's complex evaluation and scipy.signal (tests/test_margins.py)"
+
+[[revision]]
+id = "S13.4"
+at = "2026-12-05T13:00:00Z"
+by = "the developer"
+about = "A15 of docs/S13_INVENTORY.md (S13.4; decision DR-vv-008, owner question 7, the developer's proposed default, unsigned): a dispersion carries a dist (uniform or normal) and a source; an unsourced dispersion is reported by name in the campaign's summary and ledger, never refused. A16: no two campaigns share a seed (mc_slew_cmg 20260931, mc_slew_img 20260932, edge_fine_img 20260933, edge_nadir_ais 20260934; the first holder of each seed keeps it). A14: mc_detumble_ais flies the scenario's 17,220 s, not 11,480 s (the requirement is 284 min = 17,040 s). The campaigns are cases of the design (kind campaign, replaced); no relation, parameter or table changes. DR-vv-008 is carried as a node of kind decision."
+
+[[revision.decision]]
+file = "design/decisions/DR-vv-008.toml"
+
+[[revision.case]]
+file = "design/revisions/S13.4/mc_detumble_ais.toml"
+kind = "campaign"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.4/mc_slew_cmg.toml"
+kind = "campaign"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.4/mc_slew_img.toml"
+kind = "campaign"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.4/edge_fine_img.toml"
+kind = "campaign"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.4/edge_nadir_ais.toml"
+kind = "campaign"
+replaces = true

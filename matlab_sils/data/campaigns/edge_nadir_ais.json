@@ -46,7 +46,7 @@
  "runs": 17,
  "scenario": "nadir_hold_ais",
  "schema": "adcs-campaign/1",
- "seed": 20260928,
+ "seed": 20260934,
  "type": "edge",
  "what": "every dispersion of the AIS nadir hold at its low and high bound, one at a time, then all at the adverse end"
 }
