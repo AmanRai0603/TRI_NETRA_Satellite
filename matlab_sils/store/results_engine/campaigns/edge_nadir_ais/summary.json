@@ -40,7 +40,8 @@
    "n_valid": 17,
    "n_failed_runs": 0,
    "pass_rate": null,
-   "pass": null
+   "pass": null,
+   "level": null
   },
   {
    "id": "ape_los_last_orbit",
@@ -72,7 +73,8 @@
    "n_valid": 17,
    "n_failed_runs": 0,
    "pass_rate": 0.29411764705882354,
-   "pass": false
+   "pass": false,
+   "level": 0.9973
   },
   {
    "id": "ake_los_last_orbit",
@@ -104,7 +106,8 @@
    "n_valid": 17,
    "n_failed_runs": 0,
    "pass_rate": 1.0,
-   "pass": true
+   "pass": true,
+   "level": 0.9973
   },
   {
    "id": "power_mean",
@@ -136,7 +139,8 @@
    "n_valid": 17,
    "n_failed_runs": 0,
    "pass_rate": 1.0,
-   "pass": true
+   "pass": true,
+   "level": 0.0
   },
   {
    "id": "power_margin_last_orbit",
@@ -168,7 +172,8 @@
    "n_valid": 17,
    "n_failed_runs": 0,
    "pass_rate": 1.0,
-   "pass": true
+   "pass": true,
+   "level": null
   },
   {
    "id": "battery_dod_last_orbit",
@@ -200,7 +205,8 @@
    "n_valid": 17,
    "n_failed_runs": 0,
    "pass_rate": null,
-   "pass": null
+   "pass": null,
+   "level": null
   }
  ],
  "per_run": [
@@ -269,7 +275,7 @@
     "inertia_scale_y": 1.073869900697905,
     "inertia_scale_z": 0.9261300993020949
    },
-   "wall_s": 3.419001015
+   "wall_s": 5.996317544
   },
   {
    "k": 2,
@@ -336,7 +342,7 @@
     "inertia_scale_y": 0.9133247090129366,
     "inertia_scale_z": 1.0866752909870634
    },
-   "wall_s": 3.34653412
+   "wall_s": 5.861995117
   },
   {
    "k": 3,
@@ -401,7 +407,7 @@
     "edge_high": 0,
     "residual_dipole_Am2": 0.005
    },
-   "wall_s": 3.516409612
+   "wall_s": 5.984582591
   },
   {
    "k": 4,
@@ -466,7 +472,7 @@
     "edge_high": 1,
     "residual_dipole_Am2": 0.02
    },
-   "wall_s": 3.828178464
+   "wall_s": 6.067912548
   },
   {
    "k": 5,
@@ -531,7 +537,7 @@
     "edge_high": 0,
     "cm_offset_mm": 10.0
    },
-   "wall_s": 3.005542227
+   "wall_s": 5.8913112850000005
   },
   {
    "k": 6,
@@ -596,7 +602,7 @@
     "edge_high": 1,
     "cm_offset_mm": 30.0
    },
-   "wall_s": 2.861818712
+   "wall_s": 5.777660469
   },
   {
    "k": 7,
@@ -661,7 +667,7 @@
     "edge_high": 0,
     "F107": 70.0
    },
-   "wall_s": 2.908469891
+   "wall_s": 5.347128907
   },
   {
    "k": 8,
@@ -726,7 +732,7 @@
     "edge_high": 1,
     "F107": 220.0
    },
-   "wall_s": 3.197176836
+   "wall_s": 5.768511976
   },
   {
    "k": 9,
@@ -791,7 +797,7 @@
     "edge_high": 0,
     "Kp": 0.0
    },
-   "wall_s": 3.26544187
+   "wall_s": 5.293052486
   },
   {
    "k": 10,
@@ -856,7 +862,7 @@
     "edge_high": 1,
     "Kp": 6.0
    },
-   "wall_s": 3.160123765
+   "wall_s": 6.007146195
   },
   {
    "k": 11,
@@ -921,7 +927,7 @@
     "edge_high": 0,
     "sigma_accom": 0.7
    },
-   "wall_s": 2.756262176
+   "wall_s": 6.103170055
   },
   {
    "k": 12,
@@ -986,7 +992,7 @@
     "edge_high": 1,
     "sigma_accom": 1.0
    },
-   "wall_s": 3.185993548
+   "wall_s": 5.908440008
   },
   {
    "k": 13,
@@ -1051,7 +1057,7 @@
     "edge_high": 0,
     "reflectivity": 0.3
    },
-   "wall_s": 3.169348116
+   "wall_s": 6.273341067
   },
   {
    "k": 14,
@@ -1116,7 +1122,7 @@
     "edge_high": 1,
     "reflectivity": 0.9
    },
-   "wall_s": 3.112041555
+   "wall_s": 6.967691852
   },
   {
    "k": 15,
@@ -1181,7 +1187,7 @@
     "edge_high": 0,
     "initial_error_deg": 5.0
    },
-   "wall_s": 2.914625696
+   "wall_s": 6.538108841
   },
   {
    "k": 16,
@@ -1246,7 +1252,7 @@
     "edge_high": 1,
     "initial_error_deg": 40.0
    },
-   "wall_s": 3.834460525
+   "wall_s": 6.486235656
   },
   {
    "k": 17,
@@ -1320,16 +1326,17 @@
     "reflectivity": 0.9,
     "initial_error_deg": 40.0
    },
-   "wall_s": 3.193786443
+   "wall_s": 3.936390336
   }
  ],
- "wall_s": 17.291062831878662,
+ "wall_s": 29.859647750854492,
  "claim": null,
  "interpretations": [
   {
    "id": "ape_3axis_last_orbit",
    "statistic": "max",
    "runs": 17,
+   "instants": 5739,
    "temporal": 179.992211,
    "ensemble": 179.992211,
    "mixed": 179.992211
@@ -1338,6 +1345,7 @@
    "id": "ape_los_last_orbit",
    "statistic": "max",
    "runs": 17,
+   "instants": 5739,
    "temporal": 91.9290493,
    "ensemble": 91.9290493,
    "mixed": 91.9290493
@@ -1346,6 +1354,7 @@
    "id": "ake_los_last_orbit",
    "statistic": "max",
    "runs": 17,
+   "instants": 5739,
    "temporal": 4.26285643,
    "ensemble": 4.26285643,
    "mixed": 4.26285643
