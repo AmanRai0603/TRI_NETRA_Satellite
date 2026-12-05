@@ -4,7 +4,7 @@
 
 ## ais_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1036 not computed, 194 stated. Closures: 34 blocked, 2 fail, 2 not demonstrated.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1037 not computed, 195 stated. Closures: 34 blocked, 2 fail, 2 not demonstrated.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -143,7 +143,8 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1036 not 
 | `fsw_param_igrf_nmax` | fsw | stated | 10 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs sensor_params (p.igrf_nmax = 10) |
 | `fsw_param_jd0` | fsw | computed | 2.46141e+06 (SI) | fsw_epoch_earth(jd) -> jd0 |
 | `fsw_param_m_res_est` | fsw | computed | [0.0057735, 0.0057735, 0.0057735] (SI) | fsw_body_model(j, m_res, sun_axis, boresight) -> mf |
-| `fsw_param_mekf_gate` | fsw | stated | 16.27 | the design, the scenario's fsw.mekf_gate; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs sensor_params (json::f(fsw, mekf_gate, 16.27)) |
+| `fsw_param_mekf_gate` | fsw | stated | 13.8155 | the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 10: the vector update's gate is the 99.9 % point of chi-square with the tangent plane's 2 degrees of freedom, 2 ln 1000 = 13.8155 (the survival function of chi-square 2 dof is exp(-g/2)); it was 16.27, the 3-dof point; the scenario's fsw.mekf_gate still overrides it; the developer's, unsigned |
+| `fsw_param_mekf_gate_st` | fsw | stated | 16.27 | the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 9: the star tracker's update gate is the 99.9 % point of chi-square with the rotation vector's 3 degrees of freedom, 16.27 (scipy.stats.chi2.ppf(0.999, 3) = 16.2662); 0 would take every update, as before S13.5; the developer's, unsigned |
 | `fsw_param_mekf_meas_scale` | fsw | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs sensor_params (p.mekf_meas_scale = 1.0) |
 | `fsw_param_mekf_rej_max` | fsw | stated | 30 | the design, the scenario's fsw.mekf_rej_max; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs sensor_params (json::f(fsw, mekf_rej_max, 30.0)) |
 | `fsw_param_mtq_Gs` | fsw | computed | [1e-05, 1e-05, 1e-05] (SI) | fsw_mtq_smc(wn, z, phi) -> gs |
@@ -308,9 +309,9 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1036 not 
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1036), by why:**
+**Not computed (1037), by why:**
 
-- no value, relation or pseudocode yet: 756 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
+- no value, relation or pseudocode yet: 757 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
 - computed during a run (generated into adcs-sim): 47 (env_orbit_start, fsw_param_alloc, fsw_param_bdot_law, fsw_param_es_noise, fsw_param_gim_axis, fsw_param_gim_rate_max, fsw_param_gps_latency, fsw_param_gyro_arw, fsw_param_gyro_rrw, fsw_param_has_es, fsw_param_has_gps, fsw_param_has_gyro, …)
 - computed during a run (generated into adcs-pop): 23 (env_de440, env_density_model, env_drag_force, env_dtm2020_operational, env_dtm2020_research, env_earth_frames, env_eop, env_erp_force, env_exponential_atmosphere, env_force_model, env_gas_surface, env_geodetic, …)
@@ -375,7 +376,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1036 not 
 
 ## ais_img_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1034 not computed, 196 stated. Closures: 33 blocked, 4 fail, 1 pass.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1035 not computed, 197 stated. Closures: 33 blocked, 4 fail, 1 pass.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -514,7 +515,8 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1034 not 
 | `fsw_param_igrf_nmax` | fsw | stated | 10 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs sensor_params (p.igrf_nmax = 10) |
 | `fsw_param_jd0` | fsw | computed | 2.46141e+06 (SI) | fsw_epoch_earth(jd) -> jd0 |
 | `fsw_param_m_res_est` | fsw | computed | [0.0057735, 0.0057735, 0.0057735] (SI) | fsw_body_model(j, m_res, sun_axis, boresight) -> mf |
-| `fsw_param_mekf_gate` | fsw | stated | 16.27 | the design, the scenario's fsw.mekf_gate; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs sensor_params (json::f(fsw, mekf_gate, 16.27)) |
+| `fsw_param_mekf_gate` | fsw | stated | 13.8155 | the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 10: the vector update's gate is the 99.9 % point of chi-square with the tangent plane's 2 degrees of freedom, 2 ln 1000 = 13.8155 (the survival function of chi-square 2 dof is exp(-g/2)); it was 16.27, the 3-dof point; the scenario's fsw.mekf_gate still overrides it; the developer's, unsigned |
+| `fsw_param_mekf_gate_st` | fsw | stated | 16.27 | the design, DR-nav-002 (design/decisions/DR-nav-002.toml), the developer's proposed default, owner question 9: the star tracker's update gate is the 99.9 % point of chi-square with the rotation vector's 3 degrees of freedom, 16.27 (scipy.stats.chi2.ppf(0.999, 3) = 16.2662); 0 would take every update, as before S13.5; the developer's, unsigned |
 | `fsw_param_mekf_meas_scale` | fsw | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs sensor_params (p.mekf_meas_scale = 1.0) |
 | `fsw_param_mekf_rej_max` | fsw | stated | 30 | the design, the scenario's fsw.mekf_rej_max; when it states none, as the 1.0.0 code gave it: engine/crates/adcs-sim/src/config.rs sensor_params (json::f(fsw, mekf_rej_max, 30.0)) |
 | `fsw_param_mtq_Gs` | fsw | computed | [1e-05, 1e-05, 1e-05] (SI) | fsw_mtq_smc(wn, z, phi) -> gs |
@@ -681,9 +683,9 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1034 not 
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1034), by why:**
+**Not computed (1035), by why:**
 
-- no value, relation or pseudocode yet: 756 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
+- no value, relation or pseudocode yet: 757 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
 - computed during a run (generated into adcs-sim): 47 (env_orbit_start, fsw_param_alloc, fsw_param_bdot_law, fsw_param_es_noise, fsw_param_gim_axis, fsw_param_gim_rate_max, fsw_param_gps_latency, fsw_param_gyro_arw, fsw_param_gyro_rrw, fsw_param_has_es, fsw_param_has_gps, fsw_param_has_gyro, …)
 - computed during a run (generated into adcs-pop): 23 (env_de440, env_density_model, env_drag_force, env_dtm2020_operational, env_dtm2020_research, env_earth_frames, env_eop, env_erp_force, env_exponential_atmosphere, env_force_model, env_gas_surface, env_geodetic, …)
