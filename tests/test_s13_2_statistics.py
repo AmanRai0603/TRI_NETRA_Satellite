@@ -290,11 +290,16 @@ class A17AlignmentByTime(unittest.TestCase):
 
     M = [{"id": "e", "kind": "ape_los", "statistic": "max"}]
 
-    def test_runs_offset_by_half_a_step_are_refused(self):
+    def test_runs_offset_by_half_a_step_have_no_ensemble(self):
+        # runs that share no instant have no ensemble (A17): that one interpretation is refused by name, the campaign is not (S13.14:
+        # an eclipse window moves with each dispersed orbit, so mc_fine_img's eclipse metric has none); temporal and mixed stand:
+        # each run's max is 5, and the pooled max is 5
         a = ([0.0, 1.0, 2.0, 3.0], [5, 1, 1, 1])
         b = ([0.5, 1.5, 2.5, 3.5], [1, 1, 1, 5])
-        with self.assertRaisesRegex(SystemExit, "time grid|instant"):
-            C.interpretations(self.runs([a, b]), self.M)
+        x = C.interpretations(self.runs([a, b]), self.M)[0]
+        self.assertIsNone(x["ensemble"])
+        self.assertRegex(x["ensemble_refused"], "instant")
+        self.assertEqual((x["temporal"], x["mixed"], x["runs"], x["instants"]), (5.0, 5.0, 2, 0))
 
     def test_runs_that_hold_other_samples_are_aligned_by_their_times_not_their_places(self):
         # run A's window holds t = 2, 3, 4 and run B's t = 3, 4, 5 (an eclipse window moves with the run). By place 2 is paired with 3

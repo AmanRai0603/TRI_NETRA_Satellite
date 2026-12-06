@@ -567,24 +567,31 @@ def interpretations(run_dirs, metrics):
             continue
         temporal = max((v for v in (qv(x, q) for x in per_run) if v is not None), default=None)
         # the ensemble is across runs at ONE instant (A17): the runs are aligned by their times, never by the place of a sample in
-        # its run; only the instants every run has are in it, and runs that share none are refused
+        # its run; only the instants every run has are in it. Runs that share none have no ensemble: that interpretation is
+        # refused by name (ensemble None, ensemble_refused the reason; a requirement read by it is blocked), never the campaign
+        # (S13.14: an eclipse window moves with each dispersed orbit), and temporal and mixed stand
         if any(np.unique(x).size != x.size for x in instants):
             raise SystemExit(f"interpretations {m['id']}: a run holds one instant twice, so its samples cannot be aligned by time")
         common_t = instants[0]
         for x in instants[1:]:
             common_t = np.intersect1d(common_t, x)
+        ensemble, refused = None, None
         if common_t.size == 0:
-            raise SystemExit(f"interpretations {m['id']}: the runs' time grids share no instant (their samples are offset), so there is no "
-                             "ensemble across runs at one instant; the runs are not aligned by place")
-        M = np.sort(np.stack([x[np.isin(tt, common_t)] for x, tt in zip(per_run, instants)]), axis=0)          # NaN sorts last
-        k = np.isfinite(M).sum(axis=0)
-        ok = k > 0
-        rank = np.maximum(1, np.ceil(q * k).astype(int)) - 1
-        ens = M[rank[ok], np.nonzero(ok)[0]]
-        ensemble = float(ens.max()) if ens.size else None
+            refused = ("the runs' time grids share no instant in the window (their samples are offset, or the window moves with "
+                       "the run), so there is no ensemble across runs at one instant; the runs are not aligned by place")
+        else:
+            M = np.sort(np.stack([x[np.isin(tt, common_t)] for x, tt in zip(per_run, instants)]), axis=0)          # NaN sorts last
+            k = np.isfinite(M).sum(axis=0)
+            ok = k > 0
+            rank = np.maximum(1, np.ceil(q * k).astype(int)) - 1
+            ens = M[rank[ok], np.nonzero(ok)[0]]
+            ensemble = float(ens.max()) if ens.size else None
         mixed = qv(np.concatenate(per_run), q)
-        out.append({"id": m["id"], "statistic": m.get("statistic", "max"), "runs": len(per_run),
-                    "instants": int(common_t.size), "temporal": temporal, "ensemble": ensemble, "mixed": mixed})
+        row = {"id": m["id"], "statistic": m.get("statistic", "max"), "runs": len(per_run),
+               "instants": int(common_t.size), "temporal": temporal, "ensemble": ensemble, "mixed": mixed}
+        if refused:
+            row["ensemble_refused"] = refused
+        out.append(row)
     return out
 
 
