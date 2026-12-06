@@ -81,3 +81,20 @@ a48c790daf1ffc01f,2026-12-01,S12,unclassified,standard,,125869,101,331.5,,S12.14
 af58b6a7b2ff5b24d,2026-12-01,S12,watch,light,light,147697,81,243.1,,S12.16-17 re-fly and counts
 aaee5aa1b4d314308,2026-12-02,S12,watch,light,light,68348,55,230.5,,S12.16-17 finish (relaunch)
 ac043b147cc503b9f,2026-12-02,S12,run,light,light,0,0,0.0,,"S12.16-17 finish: tables, zip, gates"
+a06f4cbcddbfc32d1,2026-12-04,S13,unclassified,standard,,348179,224,261.1,,S13.5 estimator items
+a3fff9b565d710d5a,2026-12-04,S13,unclassified,standard,,88217,36,25.0,,S13.1 record 18 decisions
+a57cfb687bfb16113,2026-12-04,S13,decide,standard,deep,117415,29,4.2,,"S13 inventory A: margins, statistics"
+a600e5f6858d921c4,2026-12-04,S13,code,standard,standard,135808,41,6.6,,"S13 inventory B: referents, tests"
+aafe576323852b751,2026-12-04,S13,unclassified,standard,,285318,173,259.5,,S13.2 statistics core
+ae5f656738724aa21,2026-12-04,S12,run,standard,light,245686,190,657.9,,"S12.19 requirements stated, loop re-run"
+a06a3fe1ab2ee8781,2026-12-05,S13,unclassified,standard,,198428,98,49.2,,S13.7 margins T1
+a1282c4c2221cea61,2026-12-05,S13,code,deep,standard,122677,188,151.3,,S13.10 robustness and stats tests
+a200411e3bd3eb9ad,2026-12-05,S13,run,standard,light,141395,136,356.3,,S13.4 campaigns
+a407a1662ab79e44d,2026-12-05,S13,migrate,deep,standard,345611,160,123.5,,S13.6 pointing budget
+a5bdce79fe2766c22,2026-12-05,S13,unclassified,deep,,233886,103,66.1,,S13.8 scenarios
+a780c3db42351cbfe,2026-12-05,S13,unclassified,standard,,111512,60,76.3,,S13.3 verdict plumbing
+a8a3e8d69f061d4ed,2026-12-05,S13,watch,standard,light,75760,64,161.6,,Re-fly merged S13.2+S13.5
+a8efc32ad7aa827f1,2026-12-05,S13,code,standard,standard,140336,83,54.9,,S13.11 OEM and readers
+a95268436e1388ae6,2026-12-05,S13,unclassified,deep,,292933,91,50.4,,S13.13 credibility T3/A13
+a9cf02de993c17061,2026-12-05,S13,unclassified,deep,,362521,142,110.2,,S13.12 referents
+ae5289686631d7a50,2026-12-05,S13,unclassified,deep,,365201,197,290.2,,S13.9 sensitivity and search
