@@ -13,7 +13,7 @@
 >   A requirement judged on a single scenario run passes or fails without confidence, and 34 requirement lines are
 >   still not stated in the cases (`results/TRACEABILITY.md`: 7 met, 8 not met, 5 owed, 34 not stated).
 >
-> The gates on the re-flown code: GATES_REPORT. The parity gate reads equal in every part (inputs 244, layout 161,
+> The gates on the re-flown code: `tools/check_all.py` 25 of 27, failing only on trace (5 requirements nothing checks) and the design loop (ais_img_3u). The parity gate reads equal in every part (inputs 244, layout 161,
 > blobs 124, runs 124, campaign runs 5,629 bit-exact, evaluation 2,712, soft OILS 2, twin 1); the golden table is 124
 > of 124 bit-exact.
 >
