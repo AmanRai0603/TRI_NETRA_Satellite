@@ -1,0 +1,8 @@
+{
+ "scale": {
+  "mtqp": 1.0
+ },
+ "fmr_lambda": 3.0,
+ "gyro_grade": 0.3,
+ "fmr_flow_sigma": 5e-05
+}
