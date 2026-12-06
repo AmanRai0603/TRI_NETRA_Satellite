@@ -697,7 +697,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 10 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_redundancy",
@@ -706,7 +706,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 10 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_robustness",
@@ -715,7 +715,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 10 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_power_system",
@@ -865,6 +865,15 @@
     "id": "dr_design_005",
     "group": "design",
     "label": "The slew profile the sizing assumes",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_design_006",
+    "group": "design",
+    "label": "May the robustness move break the mass budget",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -1060,6 +1069,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_kpi_003",
+    "group": "kpi",
+    "label": "The eclipse window",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_nav_001",
     "group": "nav",
     "label": "Aberration of starlight, onboard",
@@ -1081,6 +1099,24 @@
     "id": "dr_oils_001",
     "group": "oils",
     "label": "Which is the truth: the device map or the HAL header",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_pnt_001",
+    "group": "pnt",
+    "label": "The pointing budget's combination rule",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_pnt_002",
+    "group": "pnt",
+    "label": "Pointing allocations",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -1150,9 +1186,45 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_vv_006",
+    "group": "vv",
+    "label": "Sensitivity sample sizes and the adverse corner",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_007",
+    "group": "vv",
+    "label": "Credibility levels",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_008",
+    "group": "vv",
+    "label": "Dispersion pedigree",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_vv_010",
     "group": "vv",
     "label": "The validation readers and the campaign's scope",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_011",
+    "group": "vv",
+    "label": "The tip-off envelope and LEOP",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -11820,6 +11892,78 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "vv_credibility",
+    "group": "vv",
+    "label": "Credibility of the models",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
+    "id": "vv_param_morris_levels",
+    "group": "vv",
+    "label": "Morris grid levels",
+    "state": "stated",
+    "si": 4.0,
+    "value": "4",
+    "why": "the design, S13.9, the developer's proposal, unsigned (DR-vv-006 states r, not p): p = 4, the usual choice of Saltelli et al. (2008), Global Sensitivity Analysis: The Primer, chapter 3; the step is then 2/3 of the range"
+   },
+   {
+    "id": "vv_param_morris_r",
+    "group": "vv",
+    "label": "Morris trajectories",
+    "state": "stated",
+    "si": 20.0,
+    "value": "20",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: r = 20 trajectories; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_reduced_runs",
+    "group": "vv",
+    "label": "Reduced Monte Carlo runs",
+    "state": "stated",
+    "si": 100.0,
+    "value": "100",
+    "why": "the design, docs/TEST_STRATEGY.md TS10 ('nightly reduced MC (100 runs)'); the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_regression_alpha",
+    "group": "vv",
+    "label": "Statistical regression level",
+    "state": "stated",
+    "si": 0.01,
+    "value": "0.01",
+    "why": "the design, docs/TEST_STRATEGY.md TS10 ('fail at p < 0.01 unless declared') and docs/S13_INVENTORY.md TS10; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_search_budget",
+    "group": "vv",
+    "label": "Worst-case search budget",
+    "state": "stated",
+    "si": 200.0,
+    "value": "200",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner questions 2 and 5, the developer's proposed default: the search is seeded and budgeted at 200 runs; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_sobol_factors",
+    "group": "vv",
+    "label": "Factors Morris may rank before Sobol",
+    "state": "stated",
+    "si": 5.0,
+    "value": "5",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: Sobol only if Morris ranks more than 5 factors; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_sobol_n",
+    "group": "vv",
+    "label": "Sobol base sample",
+    "state": "stated",
+    "si": 1024.0,
+    "value": "1024",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: n = 1,024; the developer's, unsigned"
+   },
+   {
     "id": "vv_record_step_default",
     "group": "vv",
     "label": "Run's record step when its scenario states none",
@@ -11836,6 +11980,24 @@
     "si": 600.0,
     "value": "600",
     "why": "the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0))"
+   },
+   {
+    "id": "vv_sensitivity_search",
+    "group": "vv",
+    "label": "Sensitivity and the worst-case search",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
+    "id": "vv_statistical_regression",
+    "group": "vv",
+    "label": "Statistical regression of the campaigns",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "x_closure",
@@ -12796,7 +12958,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 10 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_redundancy",
@@ -12805,7 +12967,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 10 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_robustness",
@@ -12814,7 +12976,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 10 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_power_system",
@@ -12964,6 +13126,15 @@
     "id": "dr_design_005",
     "group": "design",
     "label": "The slew profile the sizing assumes",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_design_006",
+    "group": "design",
+    "label": "May the robustness move break the mass budget",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -13159,6 +13330,15 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_kpi_003",
+    "group": "kpi",
+    "label": "The eclipse window",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_nav_001",
     "group": "nav",
     "label": "Aberration of starlight, onboard",
@@ -13180,6 +13360,24 @@
     "id": "dr_oils_001",
     "group": "oils",
     "label": "Which is the truth: the device map or the HAL header",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_pnt_001",
+    "group": "pnt",
+    "label": "The pointing budget's combination rule",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_pnt_002",
+    "group": "pnt",
+    "label": "Pointing allocations",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -13249,9 +13447,45 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "dr_vv_006",
+    "group": "vv",
+    "label": "Sensitivity sample sizes and the adverse corner",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_007",
+    "group": "vv",
+    "label": "Credibility levels",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_008",
+    "group": "vv",
+    "label": "Dispersion pedigree",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
     "id": "dr_vv_010",
     "group": "vv",
     "label": "The validation readers and the campaign's scope",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_vv_011",
+    "group": "vv",
+    "label": "The tip-off envelope and LEOP",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -23919,6 +24153,78 @@
     "why": "no value, relation or pseudocode yet"
    },
    {
+    "id": "vv_credibility",
+    "group": "vv",
+    "label": "Credibility of the models",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
+    "id": "vv_param_morris_levels",
+    "group": "vv",
+    "label": "Morris grid levels",
+    "state": "stated",
+    "si": 4.0,
+    "value": "4",
+    "why": "the design, S13.9, the developer's proposal, unsigned (DR-vv-006 states r, not p): p = 4, the usual choice of Saltelli et al. (2008), Global Sensitivity Analysis: The Primer, chapter 3; the step is then 2/3 of the range"
+   },
+   {
+    "id": "vv_param_morris_r",
+    "group": "vv",
+    "label": "Morris trajectories",
+    "state": "stated",
+    "si": 20.0,
+    "value": "20",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: r = 20 trajectories; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_reduced_runs",
+    "group": "vv",
+    "label": "Reduced Monte Carlo runs",
+    "state": "stated",
+    "si": 100.0,
+    "value": "100",
+    "why": "the design, docs/TEST_STRATEGY.md TS10 ('nightly reduced MC (100 runs)'); the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_regression_alpha",
+    "group": "vv",
+    "label": "Statistical regression level",
+    "state": "stated",
+    "si": 0.01,
+    "value": "0.01",
+    "why": "the design, docs/TEST_STRATEGY.md TS10 ('fail at p < 0.01 unless declared') and docs/S13_INVENTORY.md TS10; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_search_budget",
+    "group": "vv",
+    "label": "Worst-case search budget",
+    "state": "stated",
+    "si": 200.0,
+    "value": "200",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner questions 2 and 5, the developer's proposed default: the search is seeded and budgeted at 200 runs; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_sobol_factors",
+    "group": "vv",
+    "label": "Factors Morris may rank before Sobol",
+    "state": "stated",
+    "si": 5.0,
+    "value": "5",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: Sobol only if Morris ranks more than 5 factors; the developer's, unsigned"
+   },
+   {
+    "id": "vv_param_sobol_n",
+    "group": "vv",
+    "label": "Sobol base sample",
+    "state": "stated",
+    "si": 1024.0,
+    "value": "1024",
+    "why": "the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: n = 1,024; the developer's, unsigned"
+   },
+   {
     "id": "vv_record_step_default",
     "group": "vv",
     "label": "Run's record step when its scenario states none",
@@ -23935,6 +24241,24 @@
     "si": 600.0,
     "value": "600",
     "why": "the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0))"
+   },
+   {
+    "id": "vv_sensitivity_search",
+    "group": "vv",
+    "label": "Sensitivity and the worst-case search",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 6 functions and names none for this node (by its id or its output's symbol)"
+   },
+   {
+    "id": "vv_statistical_regression",
+    "group": "vv",
+    "label": "Statistical regression of the campaigns",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "its module has 9 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "x_closure",

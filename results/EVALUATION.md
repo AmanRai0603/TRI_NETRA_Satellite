@@ -4,7 +4,7 @@
 
 ## ais_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1041 not computed, 195 stated. Closures: 34 blocked, 2 fail, 2 not demonstrated.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1052 not computed, 202 stated. Closures: 34 blocked, 2 fail, 2 not demonstrated.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -306,12 +306,19 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1041 not 
 | `s2_4` | dyn | stated | 0.6 One | the case, surface.refl |
 | `s2_5` | dyn | stated | 2.2 One | the case, surface.cd |
 | `s3_0` | dyn | stated | 0.01 AmpereSquareMetre | the case, magnetic.dres |
+| `vv_param_morris_levels` | vv | stated | 4 | the design, S13.9, the developer's proposal, unsigned (DR-vv-006 states r, not p): p = 4, the usual choice of Saltelli et al. (2008), Global Sensitivity Analysis: The Primer, chapter 3; the step is then 2/3 of the range |
+| `vv_param_morris_r` | vv | stated | 20 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: r = 20 trajectories; the developer's, unsigned |
+| `vv_param_reduced_runs` | vv | stated | 100 | the design, docs/TEST_STRATEGY.md TS10 ('nightly reduced MC (100 runs)'); the developer's, unsigned |
+| `vv_param_regression_alpha` | vv | stated | 0.01 | the design, docs/TEST_STRATEGY.md TS10 ('fail at p < 0.01 unless declared') and docs/S13_INVENTORY.md TS10; the developer's, unsigned |
+| `vv_param_search_budget` | vv | stated | 200 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner questions 2 and 5, the developer's proposed default: the search is seeded and budgeted at 200 runs; the developer's, unsigned |
+| `vv_param_sobol_factors` | vv | stated | 5 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: Sobol only if Morris ranks more than 5 factors; the developer's, unsigned |
+| `vv_param_sobol_n` | vv | stated | 1024 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: n = 1,024; the developer's, unsigned |
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1041), by why:**
+**Not computed (1052), by why:**
 
-- no value, relation or pseudocode yet: 760 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
+- no value, relation or pseudocode yet: 768 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
 - computed during a run (generated into adcs-sim): 47 (env_orbit_start, fsw_param_alloc, fsw_param_bdot_law, fsw_param_es_noise, fsw_param_gim_axis, fsw_param_gim_rate_max, fsw_param_gps_latency, fsw_param_gyro_arw, fsw_param_gyro_rrw, fsw_param_has_es, fsw_param_has_gps, fsw_param_has_gyro, …)
 - computed during a run (generated into adcs-pop): 23 (env_de440, env_density_model, env_drag_force, env_dtm2020_operational, env_dtm2020_research, env_earth_frames, env_eop, env_erp_force, env_exponential_atmosphere, env_force_model, env_gas_surface, env_geodetic, …)
@@ -320,15 +327,16 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1041 not 
 - needs an input that has no value: 12 (env_activity_table, fsw_param_mtq_k1, fsw_param_mtq_k16, fsw_param_mtq_k2, fsw_param_mtq_lam16, fsw_param_sb_kd, fsw_param_sb_kp, gp_5, l3_pnt_row_09, rk4_0, rk4_1, rk4_2)
 - its module has 7 functions and names none for this node (by its id or its output's symbol): 9 (catalogue_datasheet_derive, design_sizing_sensors, gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08)
 - its module has 8 functions and names none for this node (by its id or its output's symbol): 9 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gw_5, gw_6, l3_budget_row_03, l3_budget_row_04)
+- its module has 6 functions and names none for this node (by its id or its output's symbol): 5 (design_power_system, design_sizing_rcs, l3_budget_row_05, vv_credibility, vv_sensitivity_search)
+- its module has 9 functions and names none for this node (by its id or its output's symbol): 5 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02, vv_statistical_regression)
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
-- its module has 10 functions and names none for this node (by its id or its output's symbol): 4 (design_loop_converge, design_loop_redundancy, design_loop_robustness, fsw_param_mtq_Klqr)
-- its module has 9 functions and names none for this node (by its id or its output's symbol): 4 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
-- its module has 6 functions and names none for this node (by its id or its output's symbol): 3 (design_power_system, design_sizing_rcs, l3_budget_row_05)
+- its module has 13 functions and names none for this node (by its id or its output's symbol): 3 (design_loop_converge, design_loop_redundancy, design_loop_robustness)
 - its module has 2 functions and names none for this node (by its id or its output's symbol): 3 (l3_fmr_row_14, l3_fmr_row_15, sens_power)
 - its module has 5 functions and names none for this node (by its id or its output's symbol): 2 (ctl_margin_loops, gp_4)
 - its module has 20 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 3 functions and names none for this node (by its id or its output's symbol): 1 (env_wind_model)
+- its module has 10 functions and names none for this node (by its id or its output's symbol): 1 (fsw_param_mtq_Klqr)
 - the case does not state pointing.et: 1 (gp_3)
 - computed during a run (generated into adcs-sim, adcs-sim-core): 1 (kpi_metric_channels)
 - the case does not state mission.duty: 1 (m1_2)
@@ -376,7 +384,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1041 not 
 
 ## ais_img_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1039 not computed, 197 stated. Closures: 33 blocked, 4 fail, 1 pass.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1050 not computed, 204 stated. Closures: 33 blocked, 4 fail, 1 pass.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
@@ -680,12 +688,19 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1039 not 
 | `s2_4` | dyn | stated | 0.6 One | the case, surface.refl |
 | `s2_5` | dyn | stated | 2.2 One | the case, surface.cd |
 | `s3_0` | dyn | stated | 0.01 AmpereSquareMetre | the case, magnetic.dres |
+| `vv_param_morris_levels` | vv | stated | 4 | the design, S13.9, the developer's proposal, unsigned (DR-vv-006 states r, not p): p = 4, the usual choice of Saltelli et al. (2008), Global Sensitivity Analysis: The Primer, chapter 3; the step is then 2/3 of the range |
+| `vv_param_morris_r` | vv | stated | 20 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: r = 20 trajectories; the developer's, unsigned |
+| `vv_param_reduced_runs` | vv | stated | 100 | the design, docs/TEST_STRATEGY.md TS10 ('nightly reduced MC (100 runs)'); the developer's, unsigned |
+| `vv_param_regression_alpha` | vv | stated | 0.01 | the design, docs/TEST_STRATEGY.md TS10 ('fail at p < 0.01 unless declared') and docs/S13_INVENTORY.md TS10; the developer's, unsigned |
+| `vv_param_search_budget` | vv | stated | 200 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner questions 2 and 5, the developer's proposed default: the search is seeded and budgeted at 200 runs; the developer's, unsigned |
+| `vv_param_sobol_factors` | vv | stated | 5 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: Sobol only if Morris ranks more than 5 factors; the developer's, unsigned |
+| `vv_param_sobol_n` | vv | stated | 1024 | the design, DR-vv-006 (design/decisions/DR-vv-006.toml), owner question 2, the developer's proposed default: n = 1,024; the developer's, unsigned |
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1039), by why:**
+**Not computed (1050), by why:**
 
-- no value, relation or pseudocode yet: 760 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
+- no value, relation or pseudocode yet: 768 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
 - computed during a run (generated into adcs-sim): 47 (env_orbit_start, fsw_param_alloc, fsw_param_bdot_law, fsw_param_es_noise, fsw_param_gim_axis, fsw_param_gim_rate_max, fsw_param_gps_latency, fsw_param_gyro_arw, fsw_param_gyro_rrw, fsw_param_has_es, fsw_param_has_gps, fsw_param_has_gyro, …)
 - computed during a run (generated into adcs-pop): 23 (env_de440, env_density_model, env_drag_force, env_dtm2020_operational, env_dtm2020_research, env_earth_frames, env_eop, env_erp_force, env_exponential_atmosphere, env_force_model, env_gas_surface, env_geodetic, …)
@@ -694,15 +709,16 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1039 not 
 - needs an input that has no value: 12 (env_activity_table, fsw_param_mtq_k1, fsw_param_mtq_k16, fsw_param_mtq_k2, fsw_param_mtq_lam16, fsw_param_sb_kd, fsw_param_sb_kp, gp_5, l3_pnt_row_09, rk4_0, rk4_1, rk4_2)
 - its module has 7 functions and names none for this node (by its id or its output's symbol): 9 (catalogue_datasheet_derive, design_sizing_sensors, gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08)
 - its module has 8 functions and names none for this node (by its id or its output's symbol): 9 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gw_5, gw_6, l3_budget_row_03, l3_budget_row_04)
+- its module has 6 functions and names none for this node (by its id or its output's symbol): 5 (design_power_system, design_sizing_rcs, l3_budget_row_05, vv_credibility, vv_sensitivity_search)
+- its module has 9 functions and names none for this node (by its id or its output's symbol): 5 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02, vv_statistical_regression)
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
-- its module has 10 functions and names none for this node (by its id or its output's symbol): 4 (design_loop_converge, design_loop_redundancy, design_loop_robustness, fsw_param_mtq_Klqr)
-- its module has 9 functions and names none for this node (by its id or its output's symbol): 4 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
-- its module has 6 functions and names none for this node (by its id or its output's symbol): 3 (design_power_system, design_sizing_rcs, l3_budget_row_05)
+- its module has 13 functions and names none for this node (by its id or its output's symbol): 3 (design_loop_converge, design_loop_redundancy, design_loop_robustness)
 - its module has 2 functions and names none for this node (by its id or its output's symbol): 3 (l3_fmr_row_14, l3_fmr_row_15, sens_power)
 - its module has 5 functions and names none for this node (by its id or its output's symbol): 2 (ctl_margin_loops, gp_4)
 - its module has 20 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 3 functions and names none for this node (by its id or its output's symbol): 1 (env_wind_model)
+- its module has 10 functions and names none for this node (by its id or its output's symbol): 1 (fsw_param_mtq_Klqr)
 - the case does not state pointing.et: 1 (gp_3)
 - computed during a run (generated into adcs-sim, adcs-sim-core): 1 (kpi_metric_channels)
 - the case does not state mission.duty: 1 (m1_2)
