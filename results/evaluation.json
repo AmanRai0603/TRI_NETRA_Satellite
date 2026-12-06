@@ -10227,7 +10227,7 @@
     "group": "kpi",
     "label": "Absolute pointing error (APE)",
     "state": "evidence",
-    "si": 0.00973503302226184,
+    "si": 0.009734654730959911,
     "value": "0.5578 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ape_los_p9973, 99.73 % of 12 runs"
    },
@@ -10236,7 +10236,7 @@
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
     "state": "evidence",
-    "si": 0.0096316472769659,
+    "si": 0.009631609168690505,
     "value": "0.5519 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ake_los_p9973, 99.73 % of 12 runs"
    },
@@ -10623,7 +10623,7 @@
     "group": "kpi",
     "label": "ADCS orbit-average power",
     "state": "evidence",
-    "si": 1.9552311712127466,
+    "si": 1.9554924856299023,
     "value": "1.955 W",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): power_mean, the worst of 12 runs"
    },

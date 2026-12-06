@@ -204,7 +204,7 @@
     {
      "mode": "nadir_pointing",
      "metric": "ape_los_p9973",
-     "value": 0.1500306570583329,
+     "value": 0.14993722932669837,
      "pass": 1
     }
    ],
@@ -455,7 +455,7 @@
     {
      "mode": "nadir_pointing",
      "metric": "ake_los_p9973",
-     "value": 0.14787441462809084,
+     "value": 0.14778512387895856,
      "pass": 1
     }
    ],
@@ -1008,19 +1008,19 @@
     {
      "mode": "nadir_pointing",
      "metric": "power_mean",
-     "value": 1.917748807408507,
+     "value": 1.9178547376617439,
      "pass": 1
     },
     {
      "mode": "sun_acquisition",
      "metric": "power_mean",
-     "value": 1.710190879046975,
+     "value": 1.7101908982539258,
      "pass": 1
     },
     {
      "mode": "sun_referencing",
      "metric": "power_mean",
-     "value": 1.9940293267475888,
+     "value": 1.9936568250557194,
      "pass": 1
     }
    ],

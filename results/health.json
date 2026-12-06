@@ -1200,7 +1200,7 @@
     "achieved": "p4a_1",
     "by": "evidence",
     "verdict": "whole",
-    "range": "closes for the whole range: all 42 runs hold (least margin 0.04477)",
+    "range": "closes for the whole range: all 42 runs hold (least margin 0.04451)",
     "tornado": [
      {
       "dispersion": "residual_dipole",
