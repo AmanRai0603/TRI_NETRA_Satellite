@@ -1,0 +1,78 @@
+# S8 inventory: the application
+
+Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
+
+> **Kind:** inventory · **For:** the owner and the developer · **Status:** step 1 of S8 (6 Dec 2026), traced by two
+> read-only agents at fe0582df and written by the main session. Nothing here is signed; each decision carries the
+> developer's proposed default, and the steps proceed on the defaults until the owner says otherwise.
+
+S8 in `docs/PLAN_2_0.md` (§S8) and `docs/OPERATING_2_0.md` (§4 the application, §7 bringing data in, §8 ease of use,
+§11 W1-W16): **one application, installed and as a page, the same screens; done when CI drives, on the converted
+design and on the example group, installed and as a page, the listed workflows.**
+
+It fails today on every line of its done-when. What exists is spread over five offline pages, a three-tab desktop
+app and the command line, and the pages work on the 1.0 folder layout, not on the 2.0 drive.
+
+## 1 · What exists
+
+| area | exists | partial | absent |
+|---|---|---|---|
+| open and build today's design | `tools/design_build.py` (drive -> design.tndb, refused releases kept out), `tools/convert_2_0.py`, `tools/drive.py`, Rust `trinetra-design` (open, check, compare, health summary), engine reads `$TRINETRA_DESIGN` | | any screen that does it |
+| see: tree, values, owners | node page (one node, 1.0 layout), group page (structure, owners, 1.0 layout), desktop Design tab (groups and case values) | | a whole-design tree over the 2.0 database; closures, wires, mounts, loops on a screen |
+| health map, trace to cause, range verdict, tornado | `tools/health.py` (Python, through the JS interpreter) | `tndb health` (summary) | any screen |
+| run a case | desktop app `POST /v1/run` (one scenario, C or Rust FSW, seed, duration) | | |
+| campaigns, sweeps | `tools/engine_campaigns.py` (Python; reads the data folder, not the design) | soft-OILS CPI sweep | in the app; a general sweep; campaigns from the design |
+| soft OILS | `tools/engine_oils.py`, `tools/oils_gate.py`, `adcs run --fsw qemu` | | in the app (`oils: None`) |
+| variation and impact | `adcs run --set k=v` (kept in the run's manifest), `.tncase` tables in the schema | | a variation file, its runner, the diff of closures, KPIs and budgets |
+| system budgets | `tools/pointing_budget.py`, `tools/margins.py`, `tools/floquet.py`, soft-OILS CPU and deadline, `tools/fsw_stack.py` (stack) | mass and power only inside the design loop | one budget view; flash and RAM |
+| flight build and seal | `tools/flight_build.py` gen, seal, verify, which | | in the app; signed images |
+| keys and signing | `keys.rs`, `chain.rs`, `content.rs`, `tnkeys.js`, `tncontent.js` (cross-tested) | | any CLI or screen that uses them; pages sign by name |
+| ownership-stage workflows W1-W13 on 2.0 | W6 health map (CLI); second writer stopped (`tnfile.js`) | W3, W5 (1.0 pages) | W1, W2, W4, W7-W13 on 2.0; My work; previews; issues; answers; programme decisions |
+| bringing data in (§7) | spreadsheet paste of results, node-form import | | formula, units, ranges, CSV/file drop, sheets, templates, customer case CSV |
+| ease of use (§8) | 8.3 checked as you type (nodes), 8.5 nothing lost | 8.2, 8.7, 8.8 | 8.1 My work, 8.4 live closures, 8.6 one app |
+| installed | zipped kits (`tools/kit.py`, `release.yml`), macOS app, wheel (`tools/build_wheel.py`) | | an OS installer |
+| as a page | five self-contained pages (`tools/pages.py`, sql.js inlined) | WASM for `adcs-relations` only | `apps/TRI-NETRA.html`; the engine in WASM |
+| example group | | | `tests/fixtures/` does not exist |
+| CI | `ci.yml` -> `check_all` with Playwright: the 1.0 pages | `app.test.mjs` only when the app is built | every S8 done-when workflow |
+
+**To remove at the release** (PLAN: "It replaces"): `tools/delivery.py` and its test, `tools/group.py merge` (and
+evaluate.py's message naming it), the test apps (`groupcode.py deliver`, `testapp_*`, its browser test, kit entry),
+node-form intake in `release.js`, the three pages, the desktop app's tabs; `tests/js/waves.test.mjs` and the wave
+logic of `tools/groups.py` serve delivery and are checked then.
+
+## 2 · Owner decisions, each with the developer's default
+
+| # | question | developer's default |
+|---|---|---|
+| D1 | Where do closures, health and trace run, for both the installed app and the page? | **In the page, in JavaScript**, with the existing pseudocode interpreter (`pcode.js`, which `tools/evaluate.py` already uses through node); held equal to `evaluate.py` and `health.py` on the regression design by test. The installed app serves the database and runs the engine. One code path for both ways of opening it. |
+| D2 | What runs from the page (no install)? | Nodes, closures, the health map, sweeps of methods; a case run with the **Rust** flight software when the engine builds for WebAssembly. The C flight software, campaigns, soft OILS and the flight build need the installed app; the page says so by name. |
+| D3 | Campaigns and soft OILS in the installed app: Python is not in the kit. | Move the campaign draw and summary into the engine (`adcs campaign`), held bit-exact against `engine_campaigns.py` on the stored campaigns; soft OILS through `adcs run --fsw qemu` with the QEMU the kit carries. Until it is moved, the app refuses a campaign by name when no Python is found. |
+| D4 | What is a variation? | A case file (`.tncase`) naming its base case and the design it was made on, holding value and range changes as `--set` lines; kept in the person's workspace folder, never in the design; its runs are tagged with it. |
+| D5 | The example group | A small group cut from the converted design (one branch, a few nodes with methods, a case), with **test keys** whose passphrases are in the fixture; never a real key. Used by CI for W1-W13. |
+| D6 | Installers | Keep the zipped kits and the wheel for 2.0; no MSI, dmg or deb. |
+| D7 | Removals | The old pages, tabs, test apps, `delivery.py` and `group.py merge` stay until the new application passes the done-when in CI; removed in the S8 step before the release, not earlier. |
+| D8 | The 1.0 folder layout in the pages | Not carried. The application reads only the 2.0 drive and database (`convert_2_0.py` is the way in). |
+
+## 3 · The steps, in order
+
+| step | what | after |
+|---|---|---|
+| S8.1 | the decisions as records (proposed, unsigned); the example group and its test keys | — |
+| S8.2 | one shell, `apps/TRI-NETRA.html` and the installed app serving it: open a drive or a database, build today's design, the workspaces' frame | S8.1 |
+| S8.3 | **See**: the tree, every value with state, maturity, range and source; methods, wires, mounts, closures, loops, cases, owners | S8.2 |
+| S8.4 | the health map, trace to cause, range verdict and tornado, in JS, held equal to `health.py` | S8.3 |
+| S8.5 | **Run**: a case (C or Rust), its results, figures and report, the design and flight image that made it | S8.2 |
+| S8.6 | campaigns and sweeps in the engine (`adcs campaign`, bit-exact against the Python), from the design; soft OILS in the app | S8.5 |
+| S8.7 | **Variations and impact**: the `.tncase` variation, its run, the diff of closures, KPIs and budgets against the design; a flight parameter changed and flown in soft OILS | S8.4, S8.6 |
+| S8.8 | **System**: every ADCS budget in one view, the FSW CPU, memory and deadline budget from soft OILS, the declared loop | S8.4, S8.6 |
+| S8.9 | **Flight build** in the app: build the design to try, seal the images, signed with a key | S8.5 |
+| S8.10 | keys, who you are, roles, **My work** | S8.1, S8.2 |
+| S8.11 | W1-W5 on the 2.0 drive: frame and mounts, breakdown, write and sign, contracts, seal into today's design (a second writer stopped, a seal seen by a second person) | S8.10 |
+| S8.12 | W6-W13: previews and answers, design release with flight images, review, programme decisions (and taking one back), issues, base update, breakdowns that reproduce or do not, a new group mounted, a refused release replaced and marked | S8.11, S8.9 |
+| S8.13 | bringing data in (§7) and the eight ease-of-use points (§8); the manual and tours | S8.11 |
+| S8.14 | the page with the engine in WebAssembly (D2) | S8.5 |
+| S8.15 | CI drives every done-when line, installed and as a page | S8.3 to S8.14 |
+| S8.16 | removals (D7); the gates; `docs/S8_REPORT.md` with the token ledger | S8.15 |
+
+This is the largest phase of 2.0: the plan's whole user-facing half. Each step is tests first, built on the design
+and the example group, and committed on `claude/brave-dijkstra-rshrb7`.
