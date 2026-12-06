@@ -1,8 +1,8 @@
 {
- "_key": "9f0379a310bf4eab",
+ "_key": "75205c4c866687df",
  "sils": {
   "rc": 0,
-  "wall_s": 5.4030091762542725,
+  "wall_s": 5.805433511734009,
   "metrics": [
    {
     "id": "detumble_time",
@@ -16,7 +16,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.16573787855605632,
+    "value": 0.16572180166773054,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -25,7 +25,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.16834356714757998,
+    "value": 0.16830230529596327,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -34,7 +34,7 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 1.795483884582282,
+    "value": 1.795484018235978,
     "unit": "W",
     "req": 2.0,
     "req_key": "req.pavg",
@@ -43,7 +43,7 @@
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 3.800332726716571,
+    "value": 3.8003086983894407,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -62,12 +62,12 @@
   "oils": null,
   "fsw": {
    "impl": "c (in-process)",
-   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa"
+   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e"
   }
  },
  "oils": {
   "rc": 0,
-  "wall_s": 1456.1107800006866,
+  "wall_s": 1419.4473373889923,
   "metrics": [
    {
     "id": "detumble_time",
@@ -81,7 +81,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.14779530186175643,
+    "value": 0.1475463134733346,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -90,7 +90,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.14548015657311922,
+    "value": 0.14571806695923692,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -99,7 +99,7 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 1.7460555797260544,
+    "value": 1.7458689044261786,
     "unit": "W",
     "req": 2.0,
     "req_key": "req.pavg",
@@ -108,7 +108,7 @@
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 3.7099427774592213,
+    "value": 3.7100039566977925,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -135,7 +135,7 @@
    {
     "id": "oils_worst_case_margin",
     "kind": "oils_deadline",
-    "value": 26.92134523809524,
+    "value": 26.959666666666667,
     "unit": "ms",
     "req": 0.0,
     "req_key": "oils",
@@ -159,9 +159,9 @@
    "overruns": 0,
    "control_period_s": 0.1,
    "exec_s": {
-    "mean": 0.0032577625365655676,
-    "p99": 0.013466071428571428,
-    "max": 0.013581034226190477
+    "mean": 0.0032575862431618616,
+    "p99": 0.013466309523809524,
+    "max": 0.013557083333333334
    },
    "bus_s": {
     "mean": 0.001298999999996486,
@@ -169,34 +169,34 @@
     "max": 0.001299
    },
    "latency_s": {
-    "mean": 0.004556762536565606,
-    "p99": 0.014765071428571428,
-    "max": 0.014880034226190476
+    "mean": 0.0045565862431619164,
+    "p99": 0.014765309523809524,
+    "max": 0.014856083333333334
    },
    "worst_latency_s": {
-    "mean": 0.006561420058505069,
-    "p99": 0.02289471428571429,
-    "max": 0.023078654761904766
+    "mean": 0.006561137989058991,
+    "p99": 0.022895095238095242,
+    "max": 0.023040333333333336
    },
    "instructions": {
-    "mean": 437843.2849144165,
-    "p99": 1809840.0,
-    "max": 1825291.0
+    "mean": 437819.59108096024,
+    "p99": 1809872.0,
+    "max": 1822072.0
    },
-   "cpu_load_mean": 0.03257762536565567,
-   "cpu_load_max": 0.13581034226190475,
-   "deadline_margin_min_s": 0.08511996577380954,
+   "cpu_load_mean": 0.03257586243161861,
+   "cpu_load_max": 0.13557083333333333,
+   "deadline_margin_min_s": 0.08514391666666667,
    "deadline_s": 0.05,
-   "worst_case_margin_s": 0.026921345238095237
+   "worst_case_margin_s": 0.026959666666666667
   },
   "fsw": {
    "impl": "virtual OBC: QEMU mps2-an386 Cortex-M4F, obc_qemu.elf",
-   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa via adcs-link/1"
+   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e via adcs-link/1"
   }
  },
  "oils_rs": {
   "rc": 0,
-  "wall_s": 1530.523989200592,
+  "wall_s": 1499.2742238044739,
   "metrics": [
    {
     "id": "detumble_time",
@@ -210,7 +210,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.14443390625618555,
+    "value": 0.1534629229572731,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -219,7 +219,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.1429500715167818,
+    "value": 0.14809591009054396,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -228,7 +228,7 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 1.8410131851865588,
+    "value": 1.8402459097041544,
     "unit": "W",
     "req": 2.0,
     "req_key": "req.pavg",
@@ -237,7 +237,7 @@
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 5.351358225818669,
+    "value": 5.343834146012962,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -264,7 +264,7 @@
    {
     "id": "oils_worst_case_margin",
     "kind": "oils_deadline",
-    "value": 19.548142857142857,
+    "value": 19.550154761904764,
     "unit": "ms",
     "req": 0.0,
     "req_key": "oils",
@@ -288,9 +288,9 @@
    "overruns": 0,
    "control_period_s": 0.1,
    "exec_s": {
-    "mean": 0.003977236428161048,
-    "p99": 0.018123973214285716,
-    "max": 0.018189285714285713
+    "mean": 0.003977537564311739,
+    "p99": 0.018124590773809523,
+    "max": 0.018188028273809522
    },
    "bus_s": {
     "mean": 0.001298999999996486,
@@ -298,29 +298,29 @@
     "max": 0.001299
    },
    "latency_s": {
-    "mean": 0.005276236428160972,
-    "p99": 0.019422973214285717,
-    "max": 0.019488285714285715
+    "mean": 0.005276537564311647,
+    "p99": 0.019423590773809524,
+    "max": 0.019487028273809524
    },
    "worst_latency_s": {
-    "mean": 0.007712578285057813,
-    "p99": 0.030347357142857148,
-    "max": 0.030451857142857145
+    "mean": 0.007713060102898736,
+    "p99": 0.03034834523809524,
+    "max": 0.030449845238095238
    },
    "instructions": {
-    "mean": 534540.5759448456,
-    "p99": 2435862.0,
-    "max": 2444640.0
+    "mean": 534581.0486434997,
+    "p99": 2435945.0,
+    "max": 2444471.0
    },
-   "cpu_load_mean": 0.039772364281610476,
-   "cpu_load_max": 0.18189285714285713,
-   "deadline_margin_min_s": 0.0805117142857143,
+   "cpu_load_mean": 0.03977537564311738,
+   "cpu_load_max": 0.1818802827380952,
+   "deadline_margin_min_s": 0.08051297172619049,
    "deadline_s": 0.05,
-   "worst_case_margin_s": 0.019548142857142858
+   "worst_case_margin_s": 0.019550154761904765
   },
   "fsw": {
    "impl": "virtual OBC: QEMU mps2-an386 Cortex-M4F, obc_qemu_rs.elf",
-   "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa via adcs-link/1"
+   "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e via adcs-link/1"
   }
  }
 }

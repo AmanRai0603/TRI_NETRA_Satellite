@@ -6,9 +6,14 @@
    "detumble: power_peak (power)",
    "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance)",
    "sun_referencing: sun_ape_p9973 (performance)",
-   "budget: mass_kg not closed: electronics, harness and brackets not stated"
+   "budget: mass_kg not closed: electronics, harness and brackets not stated",
+   "fault: coil_fail: ape_los_p9973",
+   "fault: gyro_bias_step: ape_los_p9973"
   ],
-  "fault_gaps": [],
+  "fault_gaps": [
+   "fault: coil_fail: ape_los_p9973",
+   "fault: gyro_bias_step: ape_los_p9973"
+  ],
   "budget": {
    "mass_kg": 0.42438321236963794,
    "power_W": 1.850244880740746,
@@ -24,7 +29,7 @@
   "algorithms": {
    "detumble": "bdot_gyro",
    "sun_acquisition": "sunspin_l1l2",
-   "mtq_pointing": "mtq_pd"
+   "mtq_pointing": "mtq_celani2026"
   },
   "package": "matlab_sils/store/pipeline/ais_3u/families/mtq/package",
   "check_dir": "matlab_sils/store/pipeline/ais_3u/families/mtq/dispatch",
@@ -43,16 +48,16 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 14.096934071690098,
+     "value": 7.26628045112484,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.26328126975265387,
+     "value": 0.1745679495618804,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -61,7 +66,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.6469149446565254,
+     "value": 1.6479909748837613,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -99,16 +104,16 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 14.096934071690098,
+     "value": 7.26628045112484,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
-     "pass": 0
+     "pass": 1
     },
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.26328126975265387,
+     "value": 0.1745679495618804,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -117,7 +122,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.6469149446565254,
+     "value": 1.6479909748837613,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -493,30 +498,30 @@
     {
      "id": "ape_los_p9973",
      "req": 10.0,
-     "mean": 81.03854706125117,
-     "std": 52.29564909934268,
-     "min": 8.026800844395982,
-     "max": 172.48331100752685,
-     "pass_rate": 0.08333333333333333,
+     "mean": 18.40761246387383,
+     "std": 11.01716603678988,
+     "min": 8.202729607707667,
+     "max": 44.31023844717324,
+     "pass_rate": 0.3333333333333333,
      "pass": false
     },
     {
      "id": "ake_los_p9973",
      "req": 5.0,
-     "mean": 0.8718844344710813,
-     "std": 0.5448451004846433,
-     "min": 0.24599197674134177,
-     "max": 2.0056961163661176,
+     "mean": 0.3384173280826252,
+     "std": 0.09540637398872066,
+     "min": 0.19804677425254602,
+     "max": 0.4748517864726559,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_mean",
      "req": 2.0,
-     "mean": 1.6448175590708456,
-     "std": 0.00961660121980717,
-     "min": 1.6263461578287086,
-     "max": 1.6539581234864091,
+     "mean": 1.6472088066727564,
+     "std": 0.010549520003921982,
+     "min": 1.6285174826556368,
+     "max": 1.6603928868545668,
      "pass_rate": 1.0,
      "pass": true
     },
@@ -585,7 +590,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.16573787855605632,
+     "value": 0.16572180166773054,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -594,7 +599,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.16834356714757998,
+     "value": 0.16830230529596327,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -603,7 +608,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.795483884582282,
+     "value": 1.795484018235978,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -612,7 +617,7 @@
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.800332726716571,
+     "value": 3.8003086983894407,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -641,7 +646,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.16573787855605632,
+     "value": 0.16572180166773054,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -650,7 +655,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.16834356714757998,
+     "value": 0.16830230529596327,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -659,7 +664,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.795483884582282,
+     "value": 1.795484018235978,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -668,7 +673,7 @@
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.800332726716571,
+     "value": 3.8003086983894407,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -715,40 +720,40 @@
     {
      "id": "ape_los_p9973",
      "req": 10.0,
-     "mean": 0.31968768795549257,
-     "std": 0.11708270229990153,
-     "min": 0.15185518141594812,
-     "max": 0.5577763055960898,
+     "mean": 0.32029616646636105,
+     "std": 0.11740503181777434,
+     "min": 0.15179530870755406,
+     "max": 0.5577546311010628,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ake_los_p9973",
      "req": 5.0,
-     "mean": 0.3161191523438598,
-     "std": 0.11665206797618816,
+     "mean": 0.3168034553782055,
+     "std": 0.11697637737213389,
      "min": 0.14857102403924183,
-     "max": 0.5518527387288179,
+     "max": 0.5518505552854733,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_mean",
      "req": 2.0,
-     "mean": 1.7682592199919325,
-     "std": 0.06436946544355417,
-     "min": 1.7238798919429632,
-     "max": 1.9552311712127466,
+     "mean": 1.7682654388755237,
+     "std": 0.06444215877721939,
+     "min": 1.7238145302648826,
+     "max": 1.9554924856299023,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 4.967946557588362,
-     "std": 0.5829805577778259,
-     "min": 4.202169147391316,
-     "max": 5.961834093347832,
+     "mean": 4.967960154006877,
+     "std": 0.5829783362018649,
+     "min": 4.20232551218259,
+     "max": 5.961834102258857,
      "pass_rate": null,
      "pass": null
     },
@@ -807,7 +812,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.15213832823380657,
+     "value": 0.1453104108592803,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -816,7 +821,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.15097630006887428,
+     "value": 0.14469703426429242,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -825,7 +830,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.7305656736777735,
+     "value": 1.7306531898119806,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -863,7 +868,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.15213832823380657,
+     "value": 0.1453104108592803,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -872,7 +877,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.15097630006887428,
+     "value": 0.14469703426429242,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -881,7 +886,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.7305656736777735,
+     "value": 1.7306531898119806,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -937,40 +942,40 @@
     {
      "id": "ape_los_p9973",
      "req": 10.0,
-     "mean": 0.3197605344115175,
-     "std": 0.1150986211141674,
-     "min": 0.14246255531606566,
-     "max": 0.5463003734846732,
+     "mean": 0.3206827547836447,
+     "std": 0.1154067157120567,
+     "min": 0.14246369079975285,
+     "max": 0.5463276349971598,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ake_los_p9973",
      "req": 5.0,
-     "mean": 0.3165625538702392,
-     "std": 0.11418209524489718,
-     "min": 0.14004316571501874,
-     "max": 0.5398637237448239,
+     "mean": 0.31754400982567726,
+     "std": 0.11442674055652385,
+     "min": 0.1400438834854801,
+     "max": 0.5398888913660782,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_mean",
      "req": 2.0,
-     "mean": 1.7501223454436958,
-     "std": 0.03614730328104705,
-     "min": 1.709848557263762,
-     "max": 1.8046639833880838,
+     "mean": 1.7497498092149337,
+     "std": 0.03595255161232665,
+     "min": 1.7098563963035536,
+     "max": 1.8046501029039088,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 5.229794831793221,
-     "std": 0.6064385683887857,
-     "min": 3.954121828184636,
-     "max": 6.012654703479704,
+     "mean": 5.229795089952778,
+     "std": 0.6064376436587929,
+     "min": 3.9541177732508497,
+     "max": 6.012644544026257,
      "pass_rate": null,
      "pass": null
     },

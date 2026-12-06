@@ -5,7 +5,7 @@
   "fmr_lambda": 0.30000000000000004
  },
  "class": "fine",
- "selected": "mtq_fmr_rcs",
+ "selected": "mtq",
  "status": "closest (not feasible)",
  "feasible_options": 9,
  "options": 25,
@@ -304,7 +304,7 @@
    "failing": {
     "sun_ape_p9973": "performance"
    },
-   "objective": 73.27686645071583,
+   "objective": 73.29971777449269,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0,
    "variants": [
@@ -314,8 +314,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.09461685824442,
-     "violation": 34.61892337164888
+     "objective": 178.0360005446259,
+     "violation": 34.60720010892518
     },
     {
      "alg": "mtq_lqr",
@@ -323,8 +323,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.79486308200669,
-     "violation": 34.35897261640134
+     "objective": 176.77976967036747,
+     "violation": 34.3559539340735
     },
     {
      "alg": "mtq_smc",
@@ -332,8 +332,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 159.23498486948503,
-     "violation": 30.846996973897006
+     "objective": 158.7712960845219,
+     "violation": 30.75425921690438
     },
     {
      "alg": "mtq_rate_damp",
@@ -341,8 +341,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9470002689498,
-     "violation": 29.98940005378996
+     "objective": 154.94945518230796,
+     "violation": 29.989891036461593
     },
     {
      "alg": "mtq_lovera2004",
@@ -350,8 +350,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 147.5072252213664,
-     "violation": 28.501445044273282
+     "objective": 147.04800222815868,
+     "violation": 28.409600445631735
     },
     {
      "alg": "mtq_celani2015",
@@ -359,8 +359,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 74.40444582079624,
-     "violation": 13.880889164159248
+     "objective": 74.40269049145387,
+     "violation": 13.880538098290774
     },
     {
      "alg": "mtq_avanzini2021",
@@ -368,8 +368,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 74.40444582079624,
-     "violation": 13.880889164159248
+     "objective": 74.40269049145387,
+     "violation": 13.880538098290774
     },
     {
      "alg": "mtq_celani2026",
@@ -377,8 +377,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 73.27686645071583,
-     "violation": 13.655373290143165
+     "objective": 73.29971777449269,
+     "violation": 13.659943554898538
     },
     {
      "alg": "mtq_tango2013",
@@ -386,8 +386,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 161.30944535167527,
-     "violation": 31.26188907033505
+     "objective": 161.62126518471297,
+     "violation": 31.324253036942594
     }
    ]
   },
@@ -397,7 +397,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.008766433851855257,
+   "objective": 0.008765634618685209,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -407,7 +407,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.00878606588113203,
+   "objective": 0.008794701908087326,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -419,7 +419,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.008265142485812985,
+   "objective": 0.008266664516368386,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -431,7 +431,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.00826216004711199,
+   "objective": 0.00824808184877765,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -443,7 +443,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.008293668124690378,
+   "objective": 0.008296860769012437,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -455,19 +455,19 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.008296887213642324,
+   "objective": 0.008293021229993636,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
   {
    "mode": "sun_referencing",
    "option": "fmr+mtq",
-   "alg": "pid@bw2.5",
+   "alg": "smc",
    "feasible": false,
    "failing": {
     "sun_ape_p9973": "performance"
    },
-   "objective": 167.84051788834802,
+   "objective": 106.81361216439922,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -479,7 +479,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 1.1793803230136624,
+   "objective": 1.2047367102666993,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -493,7 +493,7 @@
     "ake_los_p9973": "knowledge",
     "rate_stability_p9973": "performance"
    },
-   "objective": 53.90689471827042,
+   "objective": 53.761500055212444,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01,
    "variants": [
@@ -505,8 +505,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 160.03093260083259,
-     "violation": 16036.97057743663
+     "objective": 130.12061559959628,
+     "violation": 13040.036392123098
     },
     {
      "alg": "mtq_lqr",
@@ -516,8 +516,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.42050846701696,
-     "violation": 17783.718286677096
+     "objective": 166.7314223481049,
+     "violation": 16935.733705570536
     },
     {
      "alg": "mtq_smc",
@@ -527,8 +527,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 171.8946162761849,
-     "violation": 17333.57777533342
+     "objective": 150.2597384647974,
+     "violation": 15241.039231737059
     },
     {
      "alg": "mtq_rate_damp",
@@ -538,8 +538,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 134.6930362446122,
-     "violation": 13585.610824849091
+     "objective": 132.4256948197561,
+     "violation": 13357.718673088735
     },
     {
      "alg": "mtq_lovera2004",
@@ -549,8 +549,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 117.44711422631946,
-     "violation": 11872.29079056753
+     "objective": 118.09821238716876,
+     "violation": 11935.93523874373
     },
     {
      "alg": "mtq_celani2015",
@@ -560,8 +560,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.0057245153492,
-     "violation": 12442.021015688559
+     "objective": 124.57161192260492,
+     "violation": 12499.535805086545
     },
     {
      "alg": "mtq_avanzini2021",
@@ -571,8 +571,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 157.8572582586649,
-     "violation": 15849.13484478314
+     "objective": 163.82025124413553,
+     "violation": 16479.932145155704
     },
     {
      "alg": "mtq_celani2026",
@@ -582,8 +582,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 53.90689471827042,
-     "violation": 5419.2955653166
+     "objective": 53.761500055212444,
+     "violation": 5404.440930604413
     },
     {
      "alg": "mtq_tango2013",
@@ -593,8 +593,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.96407692588609,
-     "violation": 11187.512154487978
+     "objective": 111.10257472934661,
+     "violation": 11201.61974079274
     }
    ]
   },
@@ -604,7 +604,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.0051908182310392605,
+   "objective": 0.005200208215717384,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -614,7 +614,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.005261016598413086,
+   "objective": 0.005169058936747865,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -626,7 +626,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004123217421648237,
+   "objective": 0.004246272649514661,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -638,7 +638,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004126190606839357,
+   "objective": 0.004246411265417115,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -650,7 +650,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004283278660634319,
+   "objective": 0.004431529033618071,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -662,27 +662,13 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.004301732226814477,
+   "objective": 0.004439874817700991,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
   {
    "mode": "nadir_pointing",
    "option": "fmr+mtq",
-   "alg": "pid",
-   "feasible": false,
-   "failing": {
-    "ape_los_p9973": "performance",
-    "ake_los_p9973": "knowledge",
-    "rate_stability_p9973": "performance"
-   },
-   "objective": 115.84687795519775,
-   "objective_id": "ape_los_p9973",
-   "objective_req": 0.01
-  },
-  {
-   "mode": "nadir_pointing",
-   "option": "fmr+rcs",
    "alg": "smc",
    "feasible": false,
    "failing": {
@@ -690,7 +676,21 @@
     "ake_los_p9973": "knowledge",
     "rate_stability_p9973": "performance"
    },
-   "objective": 117.18427127281903,
+   "objective": 47.91391259786225,
+   "objective_id": "ape_los_p9973",
+   "objective_req": 0.01
+  },
+  {
+   "mode": "nadir_pointing",
+   "option": "fmr+rcs",
+   "alg": "pid",
+   "feasible": false,
+   "failing": {
+    "ape_los_p9973": "performance",
+    "ake_los_p9973": "knowledge",
+    "rate_stability_p9973": "performance"
+   },
+   "objective": 163.74465136930613,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   }

@@ -17,7 +17,7 @@ Open requirement gaps of the selected family (what the case must relax, or the n
 | iteration | knobs | options feasible | selected | changes | blocked |
 |---:|---|---:|---|---|---|
 | 1 | laws as written | 5/25 | mtq (closest (not feasible)) | nadir_pointing/fmr+mtq: fly every pointing algorithm<br>nadir_pointing/fmr+mtq: power -> electromagnetic pump with more copper (lambda 0.1 -> 0.3 kg/W)<br>nadir_pointing/fmr+rcs: fly every pointing algorithm<br>nadir_pointing/mtq: fly every mtq_pointing algorithm<br>sun_acquisition/mtq: fly every sun_acquisition algorithm<br>sun_referencing/fmr+mtq: fly every pointing algorithm<br>sun_referencing/fmr+rcs: fly every pointing algorithm<br>sun_referencing/mtq: fly every mtq_pointing algorithm<br>mtqp: authority x1 -> x0.75 (power) | 12 |
-| 2 | mtqp x0.75, pump lambda 0.3 kg/W | 7/25 | mtq_fmr_rcs (closest (not feasible)) | nadir_pointing/fmr+mtq: power -> electromagnetic pump with more copper (lambda 0.3 -> 0.9 kg/W)<br>nadir_pointing/mtq: thin margin (8.7 of 10): tune every mtq_pointing law's gains (Bruni & Celani 2017)<br>sun_acquisition/mtq: thin margin (91.4 of 95): tune every sun_acquisition law's gains (Bruni & Celani 2017)<br>sun_referencing/fmr+mtq: fluid-loop flow sensor 2 -> 0.5 mm/s (1 sigma)<br>sun_referencing/mtq: tune every mtq_pointing law's gains, min over the gains of the worst seed (Bruni & Celani 2017)<br>mtqp: authority x0.75 -> x0.5625 (power) | 13 |
+| 2 | mtqp x0.75, pump lambda 0.3 kg/W | 7/25 | mtq_fmr_rcs (closest (not feasible)) | nadir_pointing/fmr+mtq: power -> electromagnetic pump with more copper (lambda 0.3 -> 0.9 kg/W)<br>nadir_pointing/mtq: thin margin (8.18 of 10): tune every mtq_pointing law's gains (Bruni & Celani 2017)<br>sun_acquisition/mtq: thin margin (91.4 of 95): tune every sun_acquisition law's gains (Bruni & Celani 2017)<br>sun_referencing/fmr+mtq: fluid-loop flow sensor 2 -> 0.5 mm/s (1 sigma)<br>sun_referencing/mtq: tune every mtq_pointing law's gains, min over the gains of the worst seed (Bruni & Celani 2017)<br>mtqp: authority x0.75 -> x0.5625 (power) | 13 |
 | 3 | mtqp x0.562, pump lambda 0.9 kg/W, flow sensor 0.5 mm/s | 9/25 | mtq_fmr (closest (not feasible)) | mtqp: authority x0.5625 -> x0.5 (power) | 14 |
 | 4 | mtqp x0.5, pump lambda 0.9 kg/W, flow sensor 0.5 mm/s | 9/25 | mtq_fmr (closest (not feasible)) | — | 15 |
 | 5 | mtqp x0.5, pump lambda 0.9 kg/W, flow sensor 0.5 mm/s | 9/25 | mtq_fmr (closest (not feasible)) | — | 15 |
@@ -48,7 +48,7 @@ Selection rule (node `select`, docs/NODES.md): least mass_kg, then power_W, then
 
 | family | role | rank | feasible | mass [kg] | power [W] | volume [L] | momentum actuator | gaps |
 |---|---|---:|---|---:|---:|---:|---|---|
-| mtq | solution | — | no | 0.424 | 1.85 | 0.010 | coils only | detumble: power_peak (power); sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance); sun_referencing: sun_ape_p9973 (performance); budget: mass_kg not closed: electronics, harness and brackets not stated |
+| mtq | solution | — | no | 0.424 | 1.85 | 0.010 | coils only | detumble: power_peak (power); sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance); sun_referencing: sun_ape_p9973 (performance); budget: mass_kg not closed: electronics, harness and brackets not stated; fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973 |
 | mtq_fmr | solution | — | no | 14.765 | 6.54 | 0.672 | fluid loop (3 rings) | detumble: power_peak (power); budget: mass_kg 14.8 > 1.6; budget: mass_kg not closed: electronics, harness and brackets not stated |
 | mtq_fmr_rcs | solution | — | no | 15.360 | 6.59 | 1.674 | fluid loop (3 rings) | detumble: power_peak (power); budget: mass_kg 15.4 > 1.6; budget: volume_L 1.67 > 1; budget: mass_kg not closed: electronics, harness and brackets not stated |
 | mtq_rw | benchmark | — | no | 1.020 | 2.43 | 0.245 | CAT-ROCKET-LAB-RW-0-01 x3 | detumble: power_peak (power); budget: mass_kg not closed: electronics, harness and brackets not stated |
@@ -64,8 +64,8 @@ Selection rule (node `select`, docs/NODES.md): least mass_kg, then power_W, then
 |---|---|---|---:|---|---|
 | detumble | mtq | no | 50.67 detumble_time | attitude=mekf, detumble=bdot_gyro, mtq_pointing=mtq_pd, sun_acquisition=sunspin_l1l2 | power_peak |
 | sun_acquisition | fmr | yes | 2.275 sun_acquisition_time | allocation=idmas_split, attitude=mekf, detumble=bdot_gyro, mtq_pointing=mtq_pd, pointing=pid, sun_acquisition=sunspin_l1l2 | — |
-| sun_referencing | fmr+mtq | yes | 0.4078 sun_ape_p9973 | allocation=idmas_split, attitude=mekf, detumble=bdot_gyro, mtq_pointing=mtq_pd, pointing=pid, sun_acquisition=sunspin_l1l2 | — |
-| nadir_pointing | fmr+mtq | yes | 0.15 ape_los_p9973 | allocation=idmas_split, attitude=mekf, detumble=bdot_gyro, mtq_pointing=mtq_pd, pointing=pid, sun_acquisition=sunspin_l1l2 | — |
+| sun_referencing | fmr+mtq | yes | 0.4067 sun_ape_p9973 | allocation=idmas_split, attitude=mekf, detumble=bdot_gyro, mtq_pointing=mtq_pd, pointing=pid, sun_acquisition=sunspin_l1l2 | — |
+| nadir_pointing | fmr+mtq | yes | 0.1499 ape_los_p9973 | allocation=idmas_split, attitude=mekf, detumble=bdot_gyro, mtq_pointing=mtq_pd, pointing=pid, sun_acquisition=sunspin_l1l2 | — |
 
 ## Every solution family flown as the mission (node `family_missions`)
 
@@ -73,9 +73,9 @@ Detumble -> Sun acquisition -> nadir with each family's best methods from the lo
 
 | family | selected | feasible | mass [kg] | methods | detumble_time | ape_los_p9973 | ake_los_p9973 | power_mean | C = Rust | MC pass rates |
 |---|---|---|---:|---|---:|---:|---:|---:|---|---|
-| mtq | no | no | 0.424 | detumble=mtq, sun_acquisition=mtq, sun_referencing=mtq, nadir_pointing=mtq | 51.81 ✓ | 14.1 ✗ | 0.2633 ✓ | 1.647 ✓ | True | detumble_time 100 %; ape_los_p9973 8 %; ake_los_p9973 100 %; power_mean 100 % |
+| mtq | no | no | 0.424 | detumble=mtq, sun_acquisition=mtq, sun_referencing=mtq, nadir_pointing=mtq | 51.81 ✓ | 7.266 ✓ | 0.1746 ✓ | 1.648 ✓ | True | detumble_time 100 %; ape_los_p9973 33 %; ake_los_p9973 100 %; power_mean 100 % |
 | mtq_fmr | yes | no | 14.765 | detumble=mtq, sun_acquisition=fmr, sun_referencing=fmr+mtq, nadir_pointing=fmr+mtq | 50.83 ✓ | 0.1657 ✓ | 0.1683 ✓ | 1.795 ✓ | True | detumble_time 100 %; ape_los_p9973 100 %; ake_los_p9973 100 %; power_mean 100 % |
-| mtq_fmr_rcs | no | no | 15.360 | detumble=rcs, sun_acquisition=fmr, sun_referencing=fmr+mtq, nadir_pointing=fmr+mtq | 1.392 ✓ | 0.1521 ✓ | 0.151 ✓ | 1.731 ✓ | True | detumble_time 100 %; ape_los_p9973 100 %; ake_los_p9973 100 %; power_mean 100 % |
+| mtq_fmr_rcs | no | no | 15.360 | detumble=rcs, sun_acquisition=fmr, sun_referencing=fmr+mtq, nadir_pointing=fmr+mtq | 1.392 ✓ | 0.1453 ✓ | 0.1447 ✓ | 1.731 ✓ | True | detumble_time 100 %; ape_los_p9973 100 %; ake_los_p9973 100 %; power_mean 100 % |
 
 ## Coils only: every law of the literature, each at its best gains (nodes `matrix` + `tune`)
 
@@ -88,23 +88,23 @@ Each law's result is its worst seed at the gains that make that worst seed best 
 | sun_acquisition | sunspin_damped | P11 -> P5, R_z floor | spin_rate_dps 4, ss_gain 1 | no | 63.36 sun_acquisition_time | sun_acquisition_time, sun_angle_p95 |
 | sun_acquisition | sunspin_deruiter2011 | P11 -> P2 de Ruiter 2011 | spin_rate_dps 2, ss_gain 0.3 | no | 75.39 sun_acquisition_time | sun_acquisition_time, sun_angle_p95 |
 | sun_acquisition | sun_boresight_celani2026 | P8 Celani 2026 | nominal | no | 81.19 sun_acquisition_time | sun_angle_p95, sun_acquisition_time |
-| sun_referencing | mtq_celani2015 | P4 Celani 2015 | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 85.57 sun_ape_p9973 | sun_ape_p9973 |
-| sun_referencing | mtq_avanzini2021 | P16 Avanzini et al. 2021 | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 85.57 sun_ape_p9973 | sun_ape_p9973 |
-| sun_referencing | mtq_celani2026 | P8 Celani 2026 | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 86.22 sun_ape_p9973 | sun_ape_p9973 |
+| sun_referencing | mtq_celani2015 | P4 Celani 2015 | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 85.56 sun_ape_p9973 | sun_ape_p9973 |
+| sun_referencing | mtq_avanzini2021 | P16 Avanzini et al. 2021 | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 85.56 sun_ape_p9973 | sun_ape_p9973 |
+| sun_referencing | mtq_celani2026 | P8 Celani 2026 | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 86.21 sun_ape_p9973 | sun_ape_p9973 |
 | sun_referencing | mtq_tango2013 | P3 TANGO 2013 (flown) | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 133.4 sun_ape_p9973 | sun_ape_p9973 |
 | sun_referencing | mtq_lovera2004 | P1 Lovera & Astolfi 2004 | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 0.25 | no | 140.4 sun_ape_p9973 | sun_ape_p9973 |
 | sun_referencing | mtq_pd | baseline PD | nominal | no | 161.4 sun_ape_p9973 | sun_ape_p9973 |
 | sun_referencing | mtq_rate_damp | baseline rate damping | nominal | no | 163.9 sun_ape_p9973 | sun_ape_p9973 |
-| sun_referencing | mtq_lqr | baseline LQR | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 0.25 | no | 173.1 sun_ape_p9973 | sun_ape_p9973 |
+| sun_referencing | mtq_lqr | baseline LQR | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 0.25 | no | 173 sun_ape_p9973 | sun_ape_p9973 |
 | sun_referencing | mtq_smc | baseline SMC | nominal | no | 177.8 sun_ape_p9973 | sun_ape_p9973 |
-| nadir_pointing | mtq_pd | baseline PD | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 1 | yes | 9.797 ape_los_p9973 | — |
-| nadir_pointing | mtq_celani2026 | P8 Celani 2026 | mtq_gain_p 4, mtq_gain_d 0.25, handover_out_dps 1 | no | 10.04 ape_los_p9973 | ape_los_p9973 |
-| nadir_pointing | mtq_smc | baseline SMC | nominal | no | 14.33 ape_los_p9973 | ape_los_p9973 |
-| nadir_pointing | mtq_tango2013 | P3 TANGO 2013 (flown) | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 18.73 ape_los_p9973 | ape_los_p9973 |
-| nadir_pointing | mtq_celani2015 | P4 Celani 2015 | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 1 | no | 24.56 ape_los_p9973 | ape_los_p9973 |
-| nadir_pointing | mtq_lqr | baseline LQR | nominal | no | 29.62 ape_los_p9973 | ape_los_p9973 |
+| nadir_pointing | mtq_celani2026 | P8 Celani 2026 | mtq_gain_p 4, mtq_gain_d 0.25, handover_out_dps 0.25 | yes | 8.257 ape_los_p9973 | — |
+| nadir_pointing | mtq_smc | baseline SMC | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 1 | yes | 8.918 ape_los_p9973 | — |
+| nadir_pointing | mtq_pd | baseline PD | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 1 | yes | 9.788 ape_los_p9973 | — |
+| nadir_pointing | mtq_tango2013 | P3 TANGO 2013 (flown) | mtq_gain_p 0.25, mtq_gain_d 1, handover_out_dps 0.25 | no | 20.91 ape_los_p9973 | ape_los_p9973 |
+| nadir_pointing | mtq_lqr | baseline LQR | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 0.25 | no | 21.84 ape_los_p9973 | ape_los_p9973 |
+| nadir_pointing | mtq_celani2015 | P4 Celani 2015 | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 0.5 | no | 24.71 ape_los_p9973 | ape_los_p9973 |
 | nadir_pointing | mtq_lovera2004 | P1 Lovera & Astolfi 2004 | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 0.5 | no | 32.62 ape_los_p9973 | ape_los_p9973 |
-| nadir_pointing | mtq_avanzini2021 | P16 Avanzini et al. 2021 | mtq_gain_p 4, mtq_gain_d 1, handover_out_dps 0.25 | no | 72.57 ape_los_p9973 | ape_los_p9973 |
+| nadir_pointing | mtq_avanzini2021 | P16 Avanzini et al. 2021 | mtq_gain_p 4, mtq_gain_d 1, handover_out_dps 0.5 | no | 74.58 ape_los_p9973 | ape_los_p9973 |
 | nadir_pointing | mtq_rate_damp | baseline rate damping | mtq_gain_p 0.25, mtq_gain_d 0.25, handover_out_dps 1 | no | 178 ape_los_p9973 | ape_los_p9973 |
 
 ## Coils-only nadir loop certificate (node `certify`, Floquet multipliers, Celani 2026's method)
@@ -113,12 +113,12 @@ The loop linearised about nadir with the gyroscopic and gravity-gradient terms, 
 
 | law | gains | max abs(mu) | certified |
 |---|---|---:|---|
-| mtq_pd (dispatched) | {'mtq_gain_p': 0.25, 'mtq_gain_d': 0.25} | 0.5435 | yes |
+| mtq_pd | nominal | 0.5435 | yes |
 | mtq_rate_damp | nominal | 1.0000 | yes |
 | mtq_lovera2004 | nominal | 1.1470 | no |
 | mtq_celani2015 | nominal | 0.7831 | yes |
 | mtq_avanzini2021 | nominal | 2.5192 | no |
-| mtq_celani2026 | nominal | 0.6206 | yes |
+| mtq_celani2026 (dispatched) | {'mtq_gain_p': 4.0, 'mtq_gain_d': 0.25} | 0.9128 | yes |
 | mtq_tango2013 | nominal | 0.0702 | yes |
 
 ## Mode matrix (last iteration, best algorithm per option)
@@ -127,12 +127,12 @@ The loop linearised about nadir with the gyroscopic and gravity-gradient terms, 
 |---|---|---|---|---:|---|
 | detumble | mtq | default | no | 50.67 | power_peak (power) |
 | detumble | rcs | default | no | 27.07 | power_peak (power) |
-| nadir_pointing | cmg+mtq | default | no | 0.1481 | power_mean (power) |
-| nadir_pointing | cmg+rcs | default | no | 0.1481 | power_mean (power) |
-| nadir_pointing | fmr+mtq | pid | yes | 0.15 | — |
+| nadir_pointing | cmg+mtq | default | no | 0.148 | power_mean (power) |
+| nadir_pointing | cmg+rcs | default | no | 0.148 | power_mean (power) |
+| nadir_pointing | fmr+mtq | pid | yes | 0.1499 | — |
 | nadir_pointing | fmr+rcs | pid@bw4 | no | 0.1485 | power_mean (power) |
-| nadir_pointing | mtq | mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1 | yes | 9.797 | — |
-| nadir_pointing | rw+mtq | default | yes | 0.1485 | — |
+| nadir_pointing | mtq | mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25 | yes | 8.257 | — |
+| nadir_pointing | rw+mtq | default | yes | 0.1484 | — |
 | nadir_pointing | rw+rcs | default | yes | 0.1485 | — |
 | nadir_pointing | vscmg+mtq | default | no | 0.148 | power_mean (power) |
 | nadir_pointing | vscmg+rcs | default | no | 0.148 | power_mean (power) |
@@ -141,23 +141,23 @@ The loop linearised about nadir with the gyroscopic and gravity-gradient terms, 
 | sun_acquisition | mtq | sunspin_l1l2@spin_rate_dps=2,ss_gain=0.3 | no | 53.26 | sun_acquisition_time (performance), sun_angle_p95 (performance) |
 | sun_acquisition | rw | default | yes | 2.275 | — |
 | sun_acquisition | vscmg | default | no | 2.392 | power_mean (power) |
-| sun_referencing | cmg+mtq | default | no | 0.3663 | power_mean (power) |
-| sun_referencing | cmg+rcs | default | no | 0.3663 | power_mean (power) |
-| sun_referencing | fmr+mtq | pid | yes | 0.4078 | — |
-| sun_referencing | fmr+rcs | pid@bw4 | no | 0.374 | power_mean (power) |
-| sun_referencing | mtq | mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25 | no | 85.57 | sun_ape_p9973 (performance) |
-| sun_referencing | rw+mtq | default | yes | 0.3657 | — |
-| sun_referencing | rw+rcs | default | yes | 0.3658 | — |
-| sun_referencing | vscmg+mtq | default | no | 0.3663 | power_mean (power) |
-| sun_referencing | vscmg+rcs | default | no | 0.3664 | power_mean (power) |
+| sun_referencing | cmg+mtq | default | no | 0.3653 | power_mean (power) |
+| sun_referencing | cmg+rcs | default | no | 0.3653 | power_mean (power) |
+| sun_referencing | fmr+mtq | pid | yes | 0.4067 | — |
+| sun_referencing | fmr+rcs | pid@bw4 | no | 0.3728 | power_mean (power) |
+| sun_referencing | mtq | mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25 | no | 85.56 | sun_ape_p9973 (performance) |
+| sun_referencing | rw+mtq | default | yes | 0.3644 | — |
+| sun_referencing | rw+rcs | default | yes | 0.3645 | — |
+| sun_referencing | vscmg+mtq | default | no | 0.3653 | power_mean (power) |
+| sun_referencing | vscmg+rcs | default | no | 0.3653 | power_mean (power) |
 
 ## Monte Carlo of the dispatched mission (12 runs; dispersions: inertia, residual_dipole, ltan_h, alt_km, cm_offset, solar_flux, kp, accommodation, reflectivity, arg_lat_deg, inertia_products, epoch_days)
 
 | metric | req | mean ± std | [min, max] | pass rate |
 |---|---:|---|---|---:|
 | detumble_time (min) | 284 | 60.55 ± 13 | [31.71, 75.11] | 100 % |
-| ape_los_p9973 (deg) | 10 | 0.3197 ± 0.117 | [0.1519, 0.5578] | 100 % |
-| ake_los_p9973 (deg) | 5 | 0.3161 ± 0.117 | [0.1486, 0.5519] | 100 % |
+| ape_los_p9973 (deg) | 10 | 0.3203 ± 0.117 | [0.1518, 0.5578] | 100 % |
+| ake_los_p9973 (deg) | 5 | 0.3168 ± 0.117 | [0.1486, 0.5519] | 100 % |
 | power_mean (W) | 2 | 1.768 ± 0.0644 | [1.724, 1.955] | 100 % |
 | power_peak (W) | — | 4.968 ± 0.583 | [4.202, 5.962] | — |
 | propellant (g) | — | 0 ± 0 | [0, 0] | — |
@@ -170,16 +170,16 @@ C and Rust builds, with exact per-step instruction counts and the command latenc
 | metric | req | SILS | soft OILS (C on M4F) | soft OILS (Rust on M4F) |
 |---|---:|---:|---:|---:|
 | detumble_time | 284 | 50.83 ✓ | 53.26 ✓ | 53.36 ✓ |
-| ape_los_p9973 | 10 | 0.1657 ✓ | 0.1478 ✓ | 0.1444 ✓ |
-| ake_los_p9973 | 5 | 0.1683 ✓ | 0.1455 ✓ | 0.143 ✓ |
-| power_mean | 2 | 1.795 ✓ | 1.746 ✓ | 1.841 ✓ |
-| power_peak | — | 3.8  | 3.71  | 5.351  |
+| ape_los_p9973 | 10 | 0.1657 ✓ | 0.1475 ✓ | 0.1535 ✓ |
+| ake_los_p9973 | 5 | 0.1683 ✓ | 0.1457 ✓ | 0.1481 ✓ |
+| power_mean | 2 | 1.795 ✓ | 1.746 ✓ | 1.84 ✓ |
+| power_peak | — | 3.8  | 3.71  | 5.344  |
 | propellant | — | 0  | 0  | 0  |
 
 | OBC build | instructions/step mean / max | exec max [ms] | latency mean / max [ms] | CPU load max | overruns |
 |---|---:|---:|---:|---:|---:|
-| C (arm-none-eabi-gcc -O2) | 4.378e+05 / 1.825e+06 | 13.581 | 4.557 / 14.880 | 13.6 % | 0 |
-| Rust (thumbv7em-none-eabihf) | 5.345e+05 / 2.445e+06 | 18.189 | 5.276 / 19.488 | 18.2 % | 0 |
+| C (arm-none-eabi-gcc -O2) | 4.378e+05 / 1.822e+06 | 13.557 | 4.557 / 14.856 | 13.6 % | 0 |
+| Rust (thumbv7em-none-eabihf) | 5.346e+05 / 2.444e+06 | 18.188 | 5.277 / 19.487 | 18.2 % | 0 |
 
 Dispatch: `dist/dispatch/ais_3u/mtq_fmr/converged` (blob, sized products, BUILD.md). C = Rust flight software bitwise on the engine: True.
 
