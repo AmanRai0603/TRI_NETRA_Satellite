@@ -1,6 +1,6 @@
 {
- "passed": 337,
- "checks": 338,
+ "passed": 325,
+ "checks": 335,
  "nodes": [
   "case",
   "catalogue",
@@ -471,7 +471,7 @@
    "case": "ais_img_3u",
    "check": "SZ-ais_img_3u-MTQP: designed part with positive mass",
    "ok": true,
-   "detail": "0.1614 kg"
+   "detail": "0.1076 kg"
   },
   {
    "node": "size_fmr",
@@ -821,7 +821,7 @@
    "case": "ais_img_3u",
    "check": "mtq: mass, power and volume are the sums of the fitted units",
    "ok": true,
-   "detail": "1.624 kg, 5.02 W, 0.029 L"
+   "detail": "1.414 kg, 4.78 W, 0.019 L"
   },
   {
    "node": "budget",
@@ -933,7 +933,7 @@
    "case": "ais_3u",
    "check": "nadir_pointing/mtq: the kept variant is the best worst seed",
    "ok": true,
-   "detail": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1 (ape_los_p9973 9.79740204317277)"
+   "detail": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25 (ape_los_p9973 8.2565051953149)"
   },
   {
    "node": "tune",
@@ -961,7 +961,7 @@
    "case": "ais_3u",
    "check": "sun_referencing/mtq: the kept variant is the best worst seed",
    "ok": true,
-   "detail": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25 (sun_ape_p9973 85.56937986766627)"
+   "detail": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25 (sun_ape_p9973 85.55855285962144)"
   },
   {
    "node": "tune",
@@ -1108,14 +1108,14 @@
    "case": "ais_3u",
    "check": "mtq / coil_fail: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "survived"
+   "detail": "breaks ape_los_p9973"
   },
   {
    "node": "faults",
    "case": "ais_3u",
    "check": "mtq / gyro_bias_step: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "survived"
+   "detail": "breaks ape_los_p9973"
   },
   {
    "node": "faults",
@@ -1129,7 +1129,7 @@
    "case": "ais_3u",
    "check": "mtq: one gap per fault not survived",
    "ok": true,
-   "detail": "none"
+   "detail": "fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
   },
   {
    "node": "faults",
@@ -1254,8 +1254,8 @@
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq: the set's faults its product carries are flown, the rest skipped",
-   "ok": true,
-   "detail": "flown coil_fail, st_head_fail, gyro_bias_step, gps_outage; skipped rotor_fail (0 rotors, needs 1), gimbal_stuck (0 gimbals, needs 1), rcs_valve_fail (0 rcs_couples, needs 1)"
+   "ok": false,
+   "detail": "flown coil_fail, gyro_bias_step, gps_outage; skipped rotor_fail (0 rotors, needs 1), gimbal_stuck (0 gimbals, needs 1), st_head_fail (1 st_heads, needs 2), rcs_valve_fail (0 rcs_couples, needs 1)"
   },
   {
    "node": "faults",
@@ -1270,13 +1270,6 @@
    "check": "mtq / coil_fail: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
    "detail": "survived"
-  },
-  {
-   "node": "faults",
-   "case": "ais_img_3u",
-   "check": "mtq / st_head_fail: passes exactly when every requirement met fault-free still holds, every seed",
-   "ok": true,
-   "detail": "breaks ake_los_p9973"
   },
   {
    "node": "faults",
@@ -1297,21 +1290,21 @@
    "case": "ais_img_3u",
    "check": "mtq: one gap per fault not survived",
    "ok": true,
-   "detail": "fault: st_head_fail: ake_los_p9973"
+   "detail": "none"
   },
   {
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq_fmr: the set's faults its product carries are flown, the rest skipped",
-   "ok": true,
-   "detail": "flown coil_fail, rotor_fail, st_head_fail, gyro_bias_step, gps_outage; skipped gimbal_stuck (0 gimbals, needs 1), rcs_valve_fail (0 rcs_couples, needs 1)"
+   "ok": false,
+   "detail": "flown coil_fail, rotor_fail, gyro_bias_step, gps_outage; skipped gimbal_stuck (0 gimbals, needs 1), st_head_fail (1 st_heads, needs 2), rcs_valve_fail (0 rcs_couples, needs 1)"
   },
   {
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq_fmr: injected 0.25 orbit before the requirement window (the last half orbit)",
    "ok": true,
-   "detail": "t = 24391 s of 28695 s"
+   "detail": "t = 12913 s of 17217 s"
   },
   {
    "node": "faults",
@@ -1325,21 +1318,14 @@
    "case": "ais_img_3u",
    "check": "mtq_fmr / rotor_fail: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "survived"
-  },
-  {
-   "node": "faults",
-   "case": "ais_img_3u",
-   "check": "mtq_fmr / st_head_fail: passes exactly when every requirement met fault-free still holds, every seed",
-   "ok": true,
-   "detail": "survived"
+   "detail": "breaks ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq_fmr / gyro_bias_step: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "survived"
+   "detail": "breaks ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "faults",
@@ -1353,21 +1339,21 @@
    "case": "ais_img_3u",
    "check": "mtq_fmr: one gap per fault not survived",
    "ok": true,
-   "detail": "none"
+   "detail": "fault: rotor_fail: ape_los_p9973, ake_los_p9973; fault: gyro_bias_step: ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: the set's faults its product carries are flown, the rest skipped",
-   "ok": true,
-   "detail": "flown coil_fail, rotor_fail, st_head_fail, gyro_bias_step, gps_outage, rcs_valve_fail; skipped gimbal_stuck (0 gimbals, needs 1)"
+   "ok": false,
+   "detail": "flown coil_fail, rotor_fail, gyro_bias_step, gps_outage, rcs_valve_fail; skipped gimbal_stuck (0 gimbals, needs 1), st_head_fail (1 st_heads, needs 2)"
   },
   {
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: injected 0.25 orbit before the requirement window (the last half orbit)",
    "ok": true,
-   "detail": "t = 24391 s of 28695 s"
+   "detail": "t = 12913 s of 17217 s"
   },
   {
    "node": "faults",
@@ -1381,21 +1367,14 @@
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs / rotor_fail: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "survived"
-  },
-  {
-   "node": "faults",
-   "case": "ais_img_3u",
-   "check": "mtq_fmr_rcs / st_head_fail: passes exactly when every requirement met fault-free still holds, every seed",
-   "ok": true,
-   "detail": "survived"
+   "detail": "breaks ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "faults",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs / gyro_bias_step: passes exactly when every requirement met fault-free still holds, every seed",
    "ok": true,
-   "detail": "survived"
+   "detail": "breaks ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "faults",
@@ -1416,7 +1395,7 @@
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: one gap per fault not survived",
    "ok": true,
-   "detail": "none"
+   "detail": "fault: rotor_fail: ape_los_p9973, ake_los_p9973; fault: gyro_bias_step: ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "select",
@@ -1430,7 +1409,7 @@
    "case": "ais_3u",
    "check": "mtq: feasible exactly when no mode and no budget gap",
    "ok": true,
-   "detail": "detumble: power_peak (power); sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance); sun_referencing: sun_ape_p9973 (performance); budget: mass_kg not closed: electronics, harness and brackets not stated"
+   "detail": "detumble: power_peak (power); sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance); sun_referencing: sun_ape_p9973 (performance); budget: mass_kg not closed: electronics, harness and brackets not stated; fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
   },
   {
    "node": "select",
@@ -1500,14 +1479,14 @@
    "case": "ais_3u",
    "check": "mtq: its fault gaps are the campaign's",
    "ok": true,
-   "detail": "none"
+   "detail": "fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq: fault gaps are feasibility gaps (fault_policy gap)",
    "ok": true,
-   "detail": "none in gaps"
+   "detail": "fault: coil_fail: ape_los_p9973; fault: gyro_bias_step: ape_los_p9973"
   },
   {
    "node": "select",
@@ -1626,7 +1605,7 @@
    "case": "ais_3u",
    "check": "mtq: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "30.101893"
+   "detail": "46.291851"
   },
   {
    "node": "select",
@@ -1668,21 +1647,21 @@
    "case": "ais_3u",
    "check": "mtq_cmg_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "7.057868"
+   "detail": "7.058216"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_vscmg: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "3.992611"
+   "detail": "3.99261"
   },
   {
    "node": "select",
    "case": "ais_3u",
    "check": "mtq_vscmg_rcs: its shortfall is the sum of its relative overshoots",
    "ok": true,
-   "detail": "7.062285"
+   "detail": "7.062284"
   },
   {
    "node": "select",
@@ -1779,42 +1758,42 @@
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq: its fault gaps are the campaign's",
-   "ok": true,
-   "detail": "fault: st_head_fail: ake_los_p9973"
+   "ok": false,
+   "detail": "none"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq: fault gaps are feasibility gaps (fault_policy gap)",
-   "ok": true,
+   "ok": false,
    "detail": "fault: st_head_fail: ake_los_p9973"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr: its fault gaps are the campaign's",
-   "ok": true,
-   "detail": "none"
+   "ok": false,
+   "detail": "fault: rotor_fail: ape_los_p9973, ake_los_p9973; fault: gyro_bias_step: ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr: fault gaps are feasibility gaps (fault_policy gap)",
-   "ok": true,
+   "ok": false,
    "detail": "none in gaps"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: its fault gaps are the campaign's",
-   "ok": true,
-   "detail": "none"
+   "ok": false,
+   "detail": "fault: rotor_fail: ape_los_p9973, ake_los_p9973; fault: gyro_bias_step: ape_los_p9973, ake_los_p9973"
   },
   {
    "node": "select",
    "case": "ais_img_3u",
    "check": "mtq_fmr_rcs: fault gaps are feasibility gaps (fault_policy gap)",
-   "ok": true,
+   "ok": false,
    "detail": "none in gaps"
   },
   {
@@ -2011,7 +1990,7 @@
    "case": "ais_3u",
    "check": "Floquet multipliers for every magnetic law of the coils-only family",
    "ok": true,
-   "detail": "7 laws; dispatched mtq_pd"
+   "detail": "7 laws; dispatched mtq_celani2026"
   },
   {
    "node": "certify",
@@ -2053,7 +2032,7 @@
    "case": "ais_3u",
    "check": "mtq_celani2026: certified exactly when every multiplier outside the free directions is inside the unit circle",
    "ok": true,
-   "detail": "max |mu| 0.6206"
+   "detail": "max |mu| 0.9128"
   },
   {
    "node": "certify",
@@ -2200,7 +2179,7 @@
    "case": "ais_3u",
    "check": "mtq: mission verdict matches the loop's feasibility (informational for families that are not feasible)",
    "ok": true,
-   "detail": "fails ape_los_p9973"
+   "detail": "mission passes"
   },
   {
    "node": "family_missions",
