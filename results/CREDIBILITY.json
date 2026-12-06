@@ -140,7 +140,7 @@
      },
      "evidence": [
       "dispersed in the Monte Carlo campaigns: alt_km, arg_lat_deg, ltan_h (mc_agile_rw_rcs, mc_detumble_ais, mc_fine_img, mc_nadir_ais, mc_slew_cmg, mc_slew_img)",
-      "results/stat_regression.json: 8 of 8 claimed percentiles of those campaigns settle inside their bootstrap interval",
+      "results/stat_regression.json: 9 of 9 claimed percentiles of those campaigns settle inside their bootstrap interval",
       "a referent measured the model's error (results/referents.json)"
      ]
     },
@@ -246,7 +246,7 @@
      },
      "evidence": [
       "dispersed in the Monte Carlo campaigns: epoch_days (mc_agile_rw_rcs, mc_detumble_ais, mc_fine_img, mc_nadir_ais, mc_slew_cmg, mc_slew_img)",
-      "results/stat_regression.json: 8 of 8 claimed percentiles of those campaigns settle inside their bootstrap interval",
+      "results/stat_regression.json: 9 of 9 claimed percentiles of those campaigns settle inside their bootstrap interval",
       "a referent measured the model's error (results/referents.json)"
      ]
     },
@@ -357,7 +357,7 @@
      },
      "evidence": [
       "dispersed in the Monte Carlo campaigns: accommodation, kp, solar_flux (mc_detumble_ais, mc_fine_img, mc_nadir_ais)",
-      "results/stat_regression.json: 5 of 5 claimed percentiles of those campaigns settle inside their bootstrap interval",
+      "results/stat_regression.json: 6 of 6 claimed percentiles of those campaigns settle inside their bootstrap interval",
       "a referent measured the model's error (results/referents.json)"
      ]
     },
@@ -463,7 +463,7 @@
      },
      "evidence": [
       "dispersed in the Monte Carlo campaigns: reflectivity (mc_fine_img, mc_nadir_ais)",
-      "results/stat_regression.json: 5 of 5 claimed percentiles of those campaigns settle inside their bootstrap interval"
+      "results/stat_regression.json: 6 of 6 claimed percentiles of those campaigns settle inside their bootstrap interval"
      ]
     },
     "robustness": {
@@ -550,7 +550,7 @@
      },
      "evidence": [
       "matlab_sils/data/stated.json: env_field_error_on = 1, env_field_crustal_rms = 30: drawn from the seed of every run, so in every Monte Carlo campaign",
-      "results/stat_regression.json: 8 of 8 claimed percentiles of those campaigns settle inside their bootstrap interval"
+      "results/stat_regression.json: 9 of 9 claimed percentiles of those campaigns settle inside their bootstrap interval"
      ]
     },
     "robustness": {
@@ -647,7 +647,7 @@
      },
      "evidence": [
       "dispersed in the Monte Carlo campaigns: cm_offset, inertia, inertia_products, initial_error_deg, initial_rate_deg_s, mass (mc_agile_rw_rcs, mc_detumble_ais, mc_fine_img, mc_nadir_ais, mc_slew_cmg, mc_slew_img)",
-      "results/stat_regression.json: 8 of 8 claimed percentiles of those campaigns settle inside their bootstrap interval",
+      "results/stat_regression.json: 9 of 9 claimed percentiles of those campaigns settle inside their bootstrap interval",
       "a referent measured the model's error (results/referents.json)"
      ]
     },
@@ -745,7 +745,7 @@
      "evidence": [
       "dispersed in the Monte Carlo campaigns: residual_dipole (mc_agile_rw_rcs, mc_detumble_ais, mc_fine_img, mc_nadir_ais, mc_slew_cmg, mc_slew_img)",
       "part SYN-CT-1 drawn in every run of mc_agile_rw_rcs, mc_detumble_ais, mc_fine_img, mc_nadir_ais, mc_slew_cmg, mc_slew_img: axis_misalignment_rad, dipole_scale",
-      "results/stat_regression.json: 8 of 8 claimed percentiles of those campaigns settle inside their bootstrap interval",
+      "results/stat_regression.json: 9 of 9 claimed percentiles of those campaigns settle inside their bootstrap interval",
       "a referent measured the model's error (results/referents.json)"
      ]
     },
@@ -834,7 +834,7 @@
      },
      "evidence": [
       "part SYN-RW-10 drawn in every run of mc_agile_rw_rcs, mc_fine_img, mc_slew_img: axis_misalignment_rad, friction_scale, torque_scale",
-      "results/stat_regression.json: 5 of 5 claimed percentiles of those campaigns settle inside their bootstrap interval",
+      "results/stat_regression.json: 6 of 6 claimed percentiles of those campaigns settle inside their bootstrap interval",
       "results/pointing_budget.json: gp_4 quantified in 5 of 7 scenarios",
       "a referent measured the model's error (results/referents.json)"
      ]
@@ -1005,7 +1005,7 @@
       "part SYN-ST-1 drawn in every run of mc_agile_rw_rcs, mc_fine_img, mc_slew_cmg, mc_slew_img: axis_misalignment_rad, bias_rad",
       "part SYN-SUN-1 drawn in every run of mc_agile_rw_rcs, mc_detumble_ais, mc_fine_img, mc_nadir_ais, mc_slew_cmg, mc_slew_img: axis_misalignment_rad, bias_rad",
       "part TRN-GYRO-P1 drawn in every run of mc_agile_rw_rcs, mc_fine_img, mc_slew_cmg, mc_slew_img: axis_misalignment_rad, bias_rad_s, scale_factor",
-      "results/stat_regression.json: 8 of 8 claimed percentiles of those campaigns settle inside their bootstrap interval",
+      "results/stat_regression.json: 9 of 9 claimed percentiles of those campaigns settle inside their bootstrap interval",
       "results/pointing_budget.json: gp_0 quantified in 7 of 7 scenarios"
      ]
     },
