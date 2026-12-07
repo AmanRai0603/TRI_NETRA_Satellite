@@ -7,7 +7,8 @@
 //!   POST /v1/design/build  {drive} build today's design from a drive folder (tools/design_build.py, when Python is found; else refused by name)
 //!   GET  /v1/version     who is answering
 //!   GET  /v1/catalogue     cases, scenarios  POST /v1/run         fly one scenario
-//!   GET  /v1/runs          every run         GET  /v1/run?run=R   one run's provenance and metrics
+//!   GET  /v1/runs          every run, with the design fingerprint and flight software build id its manifest records
+//!   GET  /v1/run?run=R     one run: provenance, metrics, design, fsw, and the sealed flight image it names (flight_build.py which)
 //!   GET  /v1/export?run=R  a run as .trinetra                     POST /v1/ping, /v1/quit
 //!   GET  /v1/design        the design database's groups          GET  /v1/design/case?case=C  its rows
 //!   GET  /v1/figures?run=R its figures' names    GET  /v1/figure?run=R&name=N  one, SVG
@@ -245,13 +246,63 @@ fn run_dir(r: &Request) -> Result<PathBuf, Response> {
     Ok(d)
 }
 
+/// Where the sealed flight images are listed: $TRINETRA_IMAGES, else results/flight_images beside the data folder (a checkout),
+/// else flight_images in a kit.
+fn images_dir() -> PathBuf {
+    if let Some(d) = std::env::var_os("TRINETRA_IMAGES").filter(|d| !d.is_empty()) { return d.into(); }
+    let root = data_root();
+    [root.join("../results/flight_images"), root.join("results/flight_images"), root.join("flight_images")].into_iter()
+        .find(|d| d.join("index.json").is_file()).unwrap_or_else(|| root.join("../results/flight_images"))
+}
+
+/// A build id names algorithms as tools/flight_build.py ID_RE says: trinetra-fsw-(c|rs)/N.N.N (adcs-fswcfg/1) alg <16 hex>.
+fn names_algorithms(id: &str) -> bool {
+    let Some(rest) = id.strip_prefix("trinetra-fsw-") else { return false };
+    let Some(rest) = rest.strip_prefix("c/").or_else(|| rest.strip_prefix("rs/")) else { return false };
+    let Some((ver, tail)) = rest.split_once(' ') else { return false };
+    let v: Vec<&str> = ver.split('.').collect();
+    let hex = tail.strip_prefix("(adcs-fswcfg/1) alg ").unwrap_or("");
+    v.len() == 3 && v.iter().all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
+        && hex.len() == 16 && hex.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
+/// Which sealed image a run flew, by the rule of tools/flight_build.py `which`: the manifest's fsw.build_id is the image's
+/// runtime_version (less the link suffix); an image of the run's target is preferred. State: named, not_recorded,
+/// names_no_algorithms, no_images (no index in `dir`) or no_match.
+fn image_named(m: &Value, dir: &Path) -> Value {
+    let imp = m["fsw"]["impl"].as_str().unwrap_or("");
+    let bid = m["fsw"]["build_id"].as_str().unwrap_or("");
+    if bid.is_empty() { return json!({"state": "not_recorded", "build_id": null, "images": []}); }
+    let rv = bid.strip_suffix(" via adcs-link/1").unwrap_or(bid);
+    if !names_algorithms(rv) { return json!({"state": "names_no_algorithms", "build_id": bid, "images": []}); }
+    let Some(index) = read_json(&dir.join("index.json")) else { return json!({"state": "no_images", "build_id": bid, "images": [], "dir": dir.display().to_string()}) };
+    const IMPL_TARGET: [(&str, &str); 6] = [("c (in-process)", "posix"), ("rust (in-process)", "posix-rs"), ("obc_qemu_rs.elf", "qemu-rs"),
+        ("obc_qemu.elf", "qemu"), ("obc_posix_rs", "posix-rs"), ("obc_posix", "posix")];
+    let target = IMPL_TARGET.iter().find(|(k, _)| imp.contains(k)).map(|(_, t)| *t);
+    let found: Vec<&Value> = index["images"].as_array().map(|a| a.iter().filter(|i| i["runtime_version"].as_str() == Some(rv)).collect()).unwrap_or_default();
+    let exact: Vec<&Value> = found.iter().copied().filter(|i| i["target"].as_str() == target).collect();
+    let chosen = if exact.is_empty() { &found } else { &exact };
+    let images: Vec<Value> = chosen.iter().map(|i| {
+        let t = i["target"].as_str().unwrap_or("");
+        let how = if Some(t) != target { format!("the same algorithms and runtime version, sealed for {t}") }
+            else if t.starts_with("qemu") { "the same runtime version (the run records its build id, not the firmware's hash)".to_string() }
+            else { "the same sources and runtime version (the engine compiles them into itself, in-process)".to_string() };
+        json!({"file": i["file"], "target": t, "design_version": i["design_version"], "design_fingerprint": i["design_fingerprint"],
+               "image_sha256": i["image_sha256"], "signed": i["signed"], "how": how})
+    }).collect();
+    json!({"state": if images.is_empty() { "no_match" } else { "named" }, "build_id": bid, "images": images, "runtime_version": rv})
+}
+
 fn runs() -> Response {
     let root = store_root();
     let found = if root.is_dir() { store::list(&root).unwrap_or_default() } else { vec![] };
     let mut out: Vec<Value> = found.iter().map(|f| {
         let (p, x) = f.verdicts();
         json!({"run": f.dir.strip_prefix(&root).unwrap_or(&f.dir).display().to_string().replace('\\', "/"),
-               "scenario": f.m["scenario"], "case": f.m["case"], "created": f.m["created_utc"], "pass": p, "fail": x, "fsw": f.m["fsw"]["impl"]})
+               "scenario": f.m["scenario"], "case": f.m["case"], "created": f.m["created_utc"], "pass": p, "fail": x, "fsw": f.m["fsw"]["impl"],
+               "design": f.m["inputs"]["design"]["fingerprint"],
+               // the index keeps a summary of the manifest; the build id is read from the manifest itself
+               "build_id": read_json(&f.dir.join("manifest.json")).map(|m| m["fsw"]["build_id"].clone()).unwrap_or(Value::Null)})
     }).collect();
     out.sort_by(|a, b| b["created"].as_str().unwrap_or("").cmp(a["created"].as_str().unwrap_or("")));
     Response::json(200, &json!({"store": root.display().to_string(), "runs": out}))
@@ -266,7 +317,8 @@ fn failed(e: &adcs_sim::Error) -> Response {
 fn one_run(r: &Request) -> Response {
     let d = match run_dir(r) { Ok(d) => d, Err(e) => return e };
     let m: Value = std::fs::read_to_string(d.join("manifest.json")).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(Value::Null);
-    Response::json(200, &json!({"text": store::show(&d).unwrap_or_else(String::from), "metrics": m["metrics"], "inputs": m["inputs"]}))
+    Response::json(200, &json!({"text": store::show(&d).unwrap_or_else(String::from), "metrics": m["metrics"], "inputs": m["inputs"],
+        "design": m["inputs"]["design"], "fsw": m["fsw"], "flight_image": image_named(&m, &images_dir())}))
 }
 
 /// A run's figures, drawn by adcs-plot from its manifest and time series (refused, with how to fly
@@ -439,9 +491,16 @@ mod t {
         assert_eq!(runs["runs"].as_array().unwrap().len(), 1);
         assert_eq!(runs["runs"][0]["run"], run.as_str());
         assert_eq!(runs["runs"][0]["scenario"], "nadir_hold_ais");
+        // which design and which flight software built each run, as its manifest records them (null: the data folder's files)
+        assert!(runs["runs"][0].get("design").is_some(), "{:?}", runs["runs"][0]);
+        let built = runs["runs"][0]["build_id"].as_str().unwrap_or("");
+        assert!(built.starts_with("trinetra-fsw-rs/"), "the run records the flight software build: {built:?}");
         let q = format!("run={}", run.replace('/', "%2F"));
         let one = body(&route(&req("GET", "/v1/run", &q, ""), 7788));
         assert!(one["text"].as_str().unwrap().contains("nadir_hold_ais") && one["metrics"] == f["metrics"]);
+        assert_eq!(one["fsw"]["build_id"].as_str().unwrap(), built);
+        assert!(["named", "no_match", "no_images"].contains(&one["flight_image"]["state"].as_str().unwrap()), "{:?}", one["flight_image"]);
+        assert!(one.get("design").is_some());
         let z = route(&req("GET", "/v1/export", &q, ""), 7788);
         assert!(z.status == 200 && z.kind == "application/zip" && z.body.starts_with(b"PK"), "a share file is a zip");
         assert!(z.extra.iter().any(|(k, v)| k == "Content-Disposition" && v.ends_with(".trinetra\"")));
@@ -460,5 +519,41 @@ mod t {
         assert_eq!(route(&req("GET", "/v1/report", &format!("{q}&format=docx"), ""), 7788).status, 400);
 
         let _ = std::fs::remove_dir_all(&store);
+    }
+
+    /// The sealed image a run names, by the rule of tools/flight_build.py `which`.
+    #[test]
+    fn a_run_names_the_sealed_image_it_flew_by_flight_builds_rule() {
+        let dir = std::env::temp_dir().join(format!("trinetra-images-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let alg = "(adcs-fswcfg/1) alg 44124c720e6d1b6e";
+        let img = |f: &str, t: &str, lang: &str| json!({"file": f, "target": t, "design_version": "today 2026-10-06", "image_sha256": "ab".repeat(32),
+            "runtime_version": format!("trinetra-fsw-{lang}/1.0.0 {alg}")});
+        std::fs::write(dir.join("index.json"), json!({"schema": "trinetra-flight-images/1", "images": [
+            img("a.posix.tnfsw", "posix", "c"), img("a.qemu-rs.tnfsw", "qemu-rs", "rs"), img("a.posix-rs.tnfsw", "posix-rs", "rs")]}).to_string()).unwrap();
+        let run = |imp: &str, id: Value| json!({"fsw": {"impl": imp, "build_id": id}});
+        let rs = format!("trinetra-fsw-rs/1.0.0 {alg}");
+        // the image of the same target is the one named, with how it matches
+        let r = image_named(&run("rust (in-process)", json!(rs)), &dir);
+        assert_eq!(r["state"], "named", "{r:?}");
+        assert_eq!(r["images"].as_array().unwrap().len(), 1);
+        assert_eq!(r["images"][0]["file"], "a.posix-rs.tnfsw");
+        assert!(r["images"][0]["how"].as_str().unwrap().contains("in-process"));
+        // the firmware's link suffix is not part of the identity
+        let r = image_named(&run("obc_qemu_rs.elf", json!(format!("{rs} via adcs-link/1"))), &dir);
+        assert_eq!(r["images"][0]["file"], "a.qemu-rs.tnfsw", "{r:?}");
+        // no image of that target: the same algorithms sealed for another target are named as such
+        let r = image_named(&run("c (in-process)", json!(format!("trinetra-fsw-c/1.0.0 {alg}"))), &dir);
+        assert_eq!(r["images"][0]["file"], "a.posix.tnfsw");
+        let r = image_named(&run("obc_qemu.elf", json!(format!("trinetra-fsw-c/1.0.0 {alg}"))), &dir);
+        assert!(r["images"][0]["how"].as_str().unwrap().contains("sealed for posix"), "{r:?}");
+        // refuse, never guess
+        assert_eq!(image_named(&run("rust (in-process)", Value::Null), &dir)["state"], "not_recorded");
+        assert_eq!(image_named(&run("rust (in-process)", json!("")), &dir)["state"], "not_recorded");
+        assert_eq!(image_named(&run("rust (in-process)", json!("trinetra-fsw-rs/1.0.0")), &dir)["state"], "names_no_algorithms");
+        assert_eq!(image_named(&run("rust (in-process)", json!("trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 0000000000000000")), &dir)["state"], "no_match");
+        assert_eq!(image_named(&run("rust (in-process)", json!(rs)), &dir.join("nowhere"))["state"], "no_images");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

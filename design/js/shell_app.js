@@ -178,7 +178,7 @@ const WORKSPACES = [
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
     "Programme decisions, and taking one back, are S8.12; the health it shows is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
-    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is S8.5, campaigns and sweeps S8.6, variations and impact S8.7."],
+    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; flying needs the installed app), campaigns and sweeps S8.6, variations and impact S8.7."],
 ];
 
 function placeholder([name, what, fills]) {
@@ -206,7 +206,7 @@ window.addEventListener("hashchange", applyHash);
 function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
-  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen })));
+  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, fingerprint: app.design ? app.design.fingerprint : "" })));
 }
 
 function nodeWorkspace(w) {
@@ -253,7 +253,7 @@ function render() {
   const views = { Node: nodeWorkspace, Explore: exploreWorkspace };
   app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
   parts.push(app.tabs.el);
-  if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "Running a scenario and the run list are still on the earlier screens: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));
+  if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "The earlier screens (Fly, Runs, Design) are kept until the new ones replace them: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));
   parts.push(h("p", {}, badge(app.mode === "app" ? "installed" : "page", app.mode === "app" ? "ok" : "")));
   fill(main, ...parts);
   screen(app.design ? "shell-open" : "shell-start");
