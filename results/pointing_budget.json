@@ -3,10 +3,10 @@
   "scenario": "fine_hold_img",
   "case": "ais_img_3u",
   "product": "TRN-P-3U-IMG",
-  "flown_ape_deg": 0.0706346731,
+  "flown_ape_deg": 0.0705680412,
   "flown_from": "campaign mc_fine_img (1109 runs, temporal)",
   "terms_deg": {
-   "gp_0": 0.0707002273,
+   "gp_0": 0.0706424297,
    "gp_1": 0.0,
    "gp_2": null,
    "gp_3": null,
@@ -53,11 +53,11 @@
   "scenario": "fine_hold_rw_rcs",
   "case": "ais_img_3u",
   "product": "TRN-P-3U-RW-RCS",
-  "flown_ape_deg": 0.005195003365754314,
+  "flown_ape_deg": 0.0052014133546945535,
   "flown_from": "one run",
   "terms_deg": {
-   "gp_0": 0.002492801500912625,
-   "gp_1": 0.004557850441518065,
+   "gp_0": 0.002493178393746957,
+   "gp_1": 0.0045649493297678775,
    "gp_2": null,
    "gp_3": null,
    "gp_4": 8.887092642619934e-05
@@ -70,7 +70,7 @@
   },
   "total_deg": null,
   "req_ape_deg": 0.01,
-  "room_gp2_gp3_deg": 0.004716125707819487,
+  "room_gp2_gp3_deg": 0.0047097157188792475,
   "verdict": "incomplete: gp_2, gp_3 not stated (the product TRN-P-3U-RW-RCS states no payload_alignment_rad; the case ais_img_3u states no pointing.et)",
   "unstated": [
    {
@@ -103,11 +103,11 @@
   "scenario": "fine_hold_cmg",
   "case": "ais_img_3u",
   "product": "TRN-P-3U-CMG",
-  "flown_ape_deg": 0.00399091356382837,
+  "flown_ape_deg": 0.003988739469216589,
   "flown_from": "one run",
   "terms_deg": {
-   "gp_0": 0.0024907432280110524,
-   "gp_1": 0.00311826702610061,
+   "gp_0": 0.0024916189916410476,
+   "gp_1": 0.0031147836768834983,
    "gp_2": null,
    "gp_3": null,
    "gp_4": null
@@ -157,11 +157,11 @@
   "scenario": "fine_hold_fmr",
   "case": "ais_img_3u",
   "product": "TRN-P-3U-FMR",
-  "flown_ape_deg": 0.004869580678793701,
+  "flown_ape_deg": 0.004891575684554543,
   "flown_from": "one run",
   "terms_deg": {
-   "gp_0": 0.0024941856957215645,
-   "gp_1": 0.004182326350554062,
+   "gp_0": 0.0024972629588984495,
+   "gp_1": 0.004206089679481288,
    "gp_2": null,
    "gp_3": null,
    "gp_4": 0.0
@@ -174,7 +174,7 @@
   },
   "total_deg": null,
   "req_ape_deg": 0.01,
-  "room_gp2_gp3_deg": 0.005130419321206299,
+  "room_gp2_gp3_deg": 0.005108424315445457,
   "verdict": "incomplete: gp_2, gp_3 not stated (the product TRN-P-3U-FMR states no payload_alignment_rad; the case ais_img_3u states no pointing.et)",
   "unstated": [
    {
@@ -207,11 +207,11 @@
   "scenario": "fine_hold_fmr_rcs",
   "case": "ais_img_3u",
   "product": "TRN-P-3U-FMR-RCS",
-  "flown_ape_deg": 0.004869580678793701,
+  "flown_ape_deg": 0.004891575684554543,
   "flown_from": "one run",
   "terms_deg": {
-   "gp_0": 0.0024941856957215645,
-   "gp_1": 0.004182326350554062,
+   "gp_0": 0.0024972629588984495,
+   "gp_1": 0.004206089679481288,
    "gp_2": null,
    "gp_3": null,
    "gp_4": 0.0
@@ -224,7 +224,7 @@
   },
   "total_deg": null,
   "req_ape_deg": 0.01,
-  "room_gp2_gp3_deg": 0.005130419321206299,
+  "room_gp2_gp3_deg": 0.005108424315445457,
   "verdict": "incomplete: gp_2, gp_3 not stated (the product TRN-P-3U-FMR-RCS states no payload_alignment_rad; the case ais_img_3u states no pointing.et)",
   "unstated": [
    {
@@ -257,11 +257,11 @@
   "scenario": "fine_hold_vscmg",
   "case": "ais_img_3u",
   "product": "TRN-P-3U-VSCMG",
-  "flown_ape_deg": 0.006314981145720698,
+  "flown_ape_deg": 0.00634006469483034,
   "flown_from": "one run",
   "terms_deg": {
-   "gp_0": 0.0025029402138223313,
-   "gp_1": 0.00579778208945791,
+   "gp_0": 0.0025016216172225785,
+   "gp_1": 0.005825659586594365,
    "gp_2": null,
    "gp_3": null,
    "gp_4": null
@@ -311,11 +311,11 @@
   "scenario": "target_img",
   "case": "ais_img_3u",
   "product": "TRN-P-3U-IMG",
-  "flown_ape_deg": 0.017195255268267706,
+  "flown_ape_deg": 0.017164978447583117,
   "flown_from": "one run",
   "terms_deg": {
-   "gp_0": 0.016994722746110514,
-   "gp_1": 0.0026184351287977816,
+   "gp_0": 0.016953380238246153,
+   "gp_1": 0.0026868910665372708,
    "gp_2": null,
    "gp_3": null,
    "gp_4": 8.887092642619934e-05

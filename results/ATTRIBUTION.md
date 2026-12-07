@@ -15,28 +15,28 @@ mc_slew_cmg run 1, which passes as drawn, with residual_dipole forced (engine.m_
 
 | metric | value forced | verdict | drivers | value with the residual dipole at nominal |
 |---|---:|---|---|---:|
-| settle_time_after_slew | — | driver | residual_dipole | 6.6 |
-| ape_los_on_target_p9973 | 156.9 | driver | residual_dipole | 0.002989 |
+| settle_time_after_slew | — | driver | residual_dipole | 6.5 |
+| ape_los_on_target_p9973 | 156.9 | driver | residual_dipole | 0.003004 |
 
 ## mc_agile_rw_rcs — agile_slew_rw_rcs on ais_img_3u (1109 runs, seed 20260930)
 
-- ape_los_on_target_p9973 (req 0.01): 98.29 % of runs pass; shown at the campaign's confidence: R >= 0.975 against 0.9973: claim not met.
+- ape_los_on_target_p9973 (req 0.01): 98.47 % of runs pass; shown at the campaign's confidence: R >= 0.9771 against 0.9973: claim not met.
 
-Nominal run (every dispersion at nominal, run 1's stream): ape_los_on_target_p9973 0.005477 (pass).
+Nominal run (every dispersion at nominal, run 1's stream): ape_los_on_target_p9973 0.005472 (pass).
 
-Failing runs in the store: 19; attributed: 19 (34 s wall).
+Failing runs in the store: 17; attributed: 17 (23 s wall).
 
 | metric | outcome | runs |
 |---|---|---:|
-| ape_los_on_target_p9973 | driver | 18 |
-| ape_los_on_target_p9973 | driver: epoch_days | 18 |
-| ape_los_on_target_p9973 | several drivers | 18 |
-| ape_los_on_target_p9973 | driver: arg_lat_deg | 17 |
+| ape_los_on_target_p9973 | driver | 17 |
+| ape_los_on_target_p9973 | driver: epoch_days | 17 |
+| ape_los_on_target_p9973 | several drivers | 17 |
+| ape_los_on_target_p9973 | driver: arg_lat_deg | 16 |
 | ape_los_on_target_p9973 | driver: ltan_h | 2 |
 | ape_los_on_target_p9973 | driver: alt_km | 1 |
 | ape_los_on_target_p9973 | driver: cm_offset | 1 |
 | ape_los_on_target_p9973 | driver: inertia | 1 |
-| ape_los_on_target_p9973 | fails at nominal | 1 |
+| ape_los_on_target_p9973 | driver: inertia_products | 1 |
 
 ## mc_detumble_ais — detumble_ais on ais_3u (24 runs, seed 20260927)
 
@@ -45,7 +45,7 @@ Nominal run (every dispersion at nominal, run 1's stream): detumble_time 43.87 (
 
 Fails at nominal, so not attributed run by run: power_peak.
 
-Failing runs in the store: 24; attributed: 0; failing only requirements the nominal run fails: 24 (4 s wall).
+Failing runs in the store: 24; attributed: 0; failing only requirements the nominal run fails: 24 (3 s wall).
 
 ## mc_fine_img — fine_hold_img on ais_img_3u (1109 runs, seed 20260929)
 
@@ -54,11 +54,11 @@ Failing runs in the store: 24; attributed: 0; failing only requirements the nomi
 - ake_los_p9973 (req 0.005): 90.98 % of runs pass; shown at the campaign's confidence: R >= 0.8944 against 0.9973: claim not met.
 - rate_stability_p9973 (req 0.005): 100.00 % of runs pass; shown at the campaign's confidence: R >= 0.9973 against 0.9973: claim met.
 
-Nominal run (every dispersion at nominal, run 1's stream): ape_los_p9973 0.004814 (pass), ape_los_eclipse_60s_p9973 0.004435 (pass), ake_los_p9973 0.002678 (pass), rate_stability_p9973 0.003682 (pass), power_mean 5.065 (pass), power_margin_last_orbit -1.811 (fail).
+Nominal run (every dispersion at nominal, run 1's stream): ape_los_p9973 0.004807 (pass), ape_los_eclipse_60s_p9973 0.004441 (pass), ake_los_p9973 0.002675 (pass), rate_stability_p9973 0.003682 (pass), power_mean 5.065 (pass), power_margin_last_orbit -1.811 (fail).
 
 Fails at nominal, so not attributed run by run: power_margin_last_orbit.
 
-Failing runs in the store: 1109; attributed: 129; failing only requirements the nominal run fails: 980 (5216 s wall).
+Failing runs in the store: 1109; attributed: 129; failing only requirements the nominal run fails: 980 (3728 s wall).
 
 | metric | outcome | runs |
 |---|---|---:|
@@ -93,15 +93,15 @@ Nominal run (every dispersion at nominal, run 1's stream): ape_los_last_orbit 11
 
 Fails at nominal, so not attributed run by run: ape_los_last_orbit.
 
-Failing runs in the store: 1103; attributed: 0; failing only requirements the nominal run fails: 1103 (3 s wall).
+Failing runs in the store: 1103; attributed: 0; failing only requirements the nominal run fails: 1103 (2 s wall).
 
 ## mc_slew_cmg — slew_cmg on ais_img_3u (1109 runs, seed 20260931)
 
-- ape_los_on_target_p9973 (req 0.01): 91.97 % of runs pass; shown at the campaign's confidence: R >= 0.905 against 0.9973: claim not met.
+- ape_los_on_target_p9973 (req 0.01): 91.88 % of runs pass; shown at the campaign's confidence: R >= 0.9041 against 0.9973: claim not met.
 
-Nominal run (every dispersion at nominal, run 1's stream): settle_time_after_slew 6.5 (pass), ape_los_on_target_p9973 0.003268 (pass).
+Nominal run (every dispersion at nominal, run 1's stream): settle_time_after_slew 6.5 (pass), ape_los_on_target_p9973 0.003265 (pass).
 
-Failing runs in the store: 91; attributed: 91 (165 s wall).
+Failing runs in the store: 92; attributed: 92 (123 s wall).
 
 | metric | outcome | runs |
 |---|---|---:|
@@ -113,19 +113,23 @@ Failing runs in the store: 91; attributed: 91 (165 s wall).
 | settle_time_after_slew | driver: alt_km | 1 |
 | settle_time_after_slew | driver: inertia | 1 |
 | settle_time_after_slew | driver: inertia_products | 1 |
-| ape_los_on_target_p9973 | driver | 89 |
-| ape_los_on_target_p9973 | driver: epoch_days | 67 |
-| ape_los_on_target_p9973 | driver: arg_lat_deg | 55 |
-| ape_los_on_target_p9973 | several drivers | 45 |
+| ape_los_on_target_p9973 | driver | 90 |
+| ape_los_on_target_p9973 | driver: epoch_days | 68 |
+| ape_los_on_target_p9973 | driver: arg_lat_deg | 56 |
+| ape_los_on_target_p9973 | several drivers | 46 |
 | ape_los_on_target_p9973 | driver: ltan_h | 20 |
+| ape_los_on_target_p9973 | driver: cm_offset | 1 |
+| ape_los_on_target_p9973 | driver: inertia | 1 |
+| ape_los_on_target_p9973 | driver: initial_error_deg | 1 |
+| ape_los_on_target_p9973 | driver: residual_dipole | 1 |
 
 ## mc_slew_img — slew_img on ais_img_3u (1109 runs, seed 20260932)
 
 - ape_los_on_target_p9973 (req 0.01): 93.06 % of runs pass; shown at the campaign's confidence: R >= 0.9167 against 0.9973: claim not met.
 
-Nominal run (every dispersion at nominal, run 1's stream): settle_time_after_slew 7.5 (pass), ape_los_on_target_p9973 0.006163 (pass).
+Nominal run (every dispersion at nominal, run 1's stream): settle_time_after_slew 7.5 (pass), ape_los_on_target_p9973 0.006159 (pass).
 
-Failing runs in the store: 78; attributed: 78 (133 s wall).
+Failing runs in the store: 78; attributed: 78 (104 s wall).
 
 | metric | outcome | runs |
 |---|---|---:|
