@@ -40,8 +40,8 @@
     "group": "design",
     "health": "open",
     "count": {
-     "unproven": 45,
-     "open": 17
+     "unproven": 47,
+     "open": 16
     }
    },
    {
@@ -184,7 +184,7 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
     "answer": "not demonstrated",
-    "why": "p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "why": "p1a_0 = 0.5554 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
     "requirement": "p1k_0",
     "achieved": "p1a_0",
     "by": "evidence",
@@ -194,9 +194,9 @@
      {
       "dispersion": "residual_dipole",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.6597713586775662,
-      "margin_high": -1.0651344027935612,
-      "width": 0.405363044115995,
+      "margin_low": -0.6597713586623258,
+      "margin_high": -1.0651344028509828,
+      "width": 0.405363044188657,
       "range": [
        0.5,
        2.0
@@ -205,9 +205,9 @@
      {
       "dispersion": "solar_flux",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.05746589520829998,
-      "margin_high": -0.16311580406787282,
-      "width": 0.2205816992761728,
+      "margin_low": 0.05746589520830568,
+      "margin_high": -0.16311580406726953,
+      "width": 0.2205816992755752,
       "range": [
        70.0,
        220.0
@@ -216,9 +216,9 @@
      {
       "dispersion": "initial_error_deg",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.09630943993849175,
-      "margin_high": 0.06198185703640935,
-      "width": 0.1582912969749011,
+      "margin_low": -0.09630943995358462,
+      "margin_high": 0.06198190410466259,
+      "width": 0.1582913440582472,
       "range": [
        5.0,
        40.0
@@ -227,9 +227,9 @@
      {
       "dispersion": "reflectivity",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.14561868125010644,
-      "margin_high": -0.02108390397131324,
-      "width": 0.1245347772787932,
+      "margin_low": -0.1456840499491364,
+      "margin_high": -0.021083903970822604,
+      "width": 0.12460014597831379,
       "range": [
        0.3,
        0.9
@@ -238,9 +238,9 @@
      {
       "dispersion": "kp",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.06852076626547478,
-      "margin_high": -0.053891852166347315,
-      "width": 0.12241261843182209,
+      "margin_low": 0.0685207662651296,
+      "margin_high": -0.0538918521730353,
+      "width": 0.1224126184381649,
       "range": [
        0.0,
        6.0
@@ -249,9 +249,9 @@
      {
       "dispersion": "inertia",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.1131902312033459,
-      "margin_high": 0.008689818594165427,
-      "width": 0.12188004979751133,
+      "margin_low": -0.11319754102970817,
+      "margin_high": 0.008689818593792836,
+      "width": 0.121887359623501,
       "range": [
        "-0.1",
        "+0.1"
@@ -260,9 +260,9 @@
      {
       "dispersion": "alt_km",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.036976936881920774,
-      "margin_high": 0.011805878876478326,
-      "width": 0.0487828157583991,
+      "margin_low": -0.036976936881031264,
+      "margin_high": 0.011805878876842202,
+      "width": 0.048782815757873466,
       "range": [
        540,
        560
@@ -271,9 +271,9 @@
      {
       "dispersion": "epoch_days",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.02970004316183361,
-      "margin_high": 0.01531693890956548,
-      "width": 0.04501698207139909,
+      "margin_low": -0.02970004316196989,
+      "margin_high": 0.015316938909262251,
+      "width": 0.04501698207123214,
       "range": [
        0.0,
        365.0
@@ -282,9 +282,9 @@
      {
       "dispersion": "accommodation",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.01847009014176526,
-      "margin_high": -0.022321281343255284,
-      "width": 0.040791371485020544,
+      "margin_low": 0.018470090143778845,
+      "margin_high": -0.022321281399508563,
+      "width": 0.04079137154328741,
       "range": [
        0.7,
        1.0
@@ -293,9 +293,9 @@
      {
       "dispersion": "ltan_h",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.049658744421868406,
-      "margin_high": -0.013375552790868106,
-      "width": 0.0362831916310003,
+      "margin_low": -0.04965874442178153,
+      "margin_high": -0.013375552793449264,
+      "width": 0.03628319162833227,
       "range": [
        5.5,
        6.5
@@ -304,9 +304,9 @@
      {
       "dispersion": "inertia_products",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.0012597134917336494,
-      "margin_high": -0.03250835985095896,
-      "width": 0.031248646359225307,
+      "margin_low": -0.0012597134917806119,
+      "margin_high": -0.03250835985133757,
+      "width": 0.03124864635955696,
       "range": [
        -0.05,
        0.05
@@ -315,9 +315,9 @@
      {
       "dispersion": "cm_offset",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.022775833346514646,
-      "margin_high": -0.0037382480808149654,
-      "width": 0.02651408142732961,
+      "margin_low": 0.022775356040930617,
+      "margin_high": -0.003738248080863177,
+      "width": 0.026513604121793793,
       "range": [
        0.5,
        1.5
@@ -326,9 +326,9 @@
      {
       "dispersion": "arg_lat_deg",
       "campaign": "edge_nadir_ais",
-      "margin_low": -0.02493724736582642,
-      "margin_high": -0.007253225827214244,
-      "width": 0.017684021538612177,
+      "margin_low": -0.02493724736491873,
+      "margin_high": -0.007253225827049042,
+      "width": 0.017684021537869687,
       "range": [
        "-None",
        "+None"
@@ -518,7 +518,7 @@
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "not demonstrated",
-    "why": "p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "why": "p1a_1 = 0.5506 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
     "requirement": "p1k_1",
     "achieved": "p1a_1",
     "by": "evidence",
@@ -528,9 +528,9 @@
      {
       "dispersion": "ltan_h",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.06697342798934286,
-      "margin_high": 0.043028801199057935,
-      "width": 0.023944626790284924,
+      "margin_low": 0.06697342798960002,
+      "margin_high": 0.04302880091042859,
+      "width": 0.023944627079171422,
       "range": [
        5.5,
        6.5
@@ -539,9 +539,9 @@
      {
       "dispersion": "solar_flux",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.05045303949502964,
-      "margin_high": 0.07311922801359777,
-      "width": 0.02266618851856813,
+      "margin_low": 0.050453039494884847,
+      "margin_high": 0.07311922801324461,
+      "width": 0.02266618851835976,
       "range": [
        70.0,
        220.0
@@ -550,9 +550,9 @@
      {
       "dispersion": "epoch_days",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.05489642457173579,
-      "margin_high": 0.03779210953293983,
-      "width": 0.01710431503879596,
+      "margin_low": 0.05489642457807514,
+      "margin_high": 0.03779210953325188,
+      "width": 0.017104315044823265,
       "range": [
        0.0,
        365.0
@@ -561,9 +561,9 @@
      {
       "dispersion": "initial_error_deg",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.04811132890815654,
-      "margin_high": 0.03104291478298645,
-      "width": 0.017068414125170087,
+      "margin_low": 0.04811132891060131,
+      "margin_high": 0.031044183997946763,
+      "width": 0.01706714491265455,
       "range": [
        5.0,
        40.0
@@ -572,9 +572,9 @@
      {
       "dispersion": "arg_lat_deg",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.03831334100640154,
-      "margin_high": 0.05516867642132608,
-      "width": 0.016855335414924538,
+      "margin_low": 0.03831334119318582,
+      "margin_high": 0.055168676421018185,
+      "width": 0.016855335227832363,
       "range": [
        "-None",
        "+None"
@@ -583,9 +583,9 @@
      {
       "dispersion": "residual_dipole",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.056664877511014046,
-      "margin_high": 0.07041366798227337,
-      "width": 0.013748790471259327,
+      "margin_low": 0.0566648775074,
+      "margin_high": 0.07041366797586317,
+      "width": 0.013748790468463168,
       "range": [
        0.5,
        2.0
@@ -594,9 +594,9 @@
      {
       "dispersion": "reflectivity",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.076030486888268,
-      "margin_high": 0.06229602373282394,
-      "width": 0.013734463155444056,
+      "margin_low": 0.07603141942744923,
+      "margin_high": 0.06229602373317967,
+      "width": 0.013735395694269563,
       "range": [
        0.3,
        0.9
@@ -605,9 +605,9 @@
      {
       "dispersion": "kp",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.07005169957037105,
-      "margin_high": 0.057479981767625074,
-      "width": 0.012571717802745977,
+      "margin_low": 0.07005169957003568,
+      "margin_high": 0.05747998096509194,
+      "width": 0.012571718604943743,
       "range": [
        0.0,
        6.0
@@ -616,9 +616,9 @@
      {
       "dispersion": "inertia_products",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.0425809490616047,
-      "margin_high": 0.054410623534146906,
-      "width": 0.011829674472542205,
+      "margin_low": 0.042580949061723994,
+      "margin_high": 0.05441062353431927,
+      "width": 0.011829674472595274,
       "range": [
        -0.05,
        0.05
@@ -627,9 +627,9 @@
      {
       "dispersion": "alt_km",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.04817240714250194,
-      "margin_high": 0.05857295497648657,
-      "width": 0.010400547833984627,
+      "margin_low": 0.04817239023328377,
+      "margin_high": 0.05857295497645174,
+      "width": 0.010400564743167973,
       "range": [
        540,
        560
@@ -638,9 +638,9 @@
      {
       "dispersion": "cm_offset",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.03345598730725206,
-      "margin_high": 0.02946068419885351,
-      "width": 0.003995303108398546,
+      "margin_low": 0.033455710173798184,
+      "margin_high": 0.02946068419935699,
+      "width": 0.003995025974441194,
       "range": [
        0.5,
        1.5
@@ -649,9 +649,9 @@
      {
       "dispersion": "inertia",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.056943628740732166,
-      "margin_high": 0.05397724988054239,
-      "width": 0.002966378860189779,
+      "margin_low": 0.05694254753578615,
+      "margin_high": 0.053977249880812574,
+      "width": 0.002965297654973574,
       "range": [
        "-0.1",
        "+0.1"
@@ -660,9 +660,9 @@
      {
       "dispersion": "accommodation",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.04857497110842997,
-      "margin_high": 0.048355126213049396,
-      "width": 0.00021984489538057206,
+      "margin_low": 0.0485749711183176,
+      "margin_high": 0.04835512621291526,
+      "width": 0.0002198449054023402,
       "range": [
        0.7,
        1.0
@@ -944,12 +944,12 @@
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
     "answer": "fail",
-    "why": "p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p3a_0 = 70.58 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p3k_0",
     "achieved": "p3a_0",
     "by": "evidence",
     "verdict": "whole",
-    "range": "closes for the whole range: all 12 runs hold (least margin 1.253e+04)",
+    "range": "closes for the whole range: all 12 runs hold (least margin 1.281e+04)",
     "tornado": [],
     "range_from": [
      "the design loop's Monte Carlo mc_dispatch_ais_3u (12 runs)"
@@ -1176,18 +1176,18 @@
     "id": "kpi_adcs_mass_analysis",
     "kpi": "ADCS mass",
     "answer": "blocked",
-    "why": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "why": "gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_0",
     "achieved": "gb_0",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "range": "gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
       "node": "gb_0",
       "group": "design",
       "label": "ADCS mass total",
-      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+      "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -1195,12 +1195,12 @@
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
     "answer": "fail",
-    "why": "p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p4a_1 = 1.93 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p4k_1",
     "achieved": "p4a_1",
     "by": "evidence",
     "verdict": "whole",
-    "range": "closes for the whole range: all 42 runs hold (least margin 0.04451)",
+    "range": "closes for the whole range: all 42 runs hold (least margin 0.06954)",
     "tornado": [
      {
       "dispersion": "residual_dipole",
@@ -1217,8 +1217,8 @@
       "dispersion": "arg_lat_deg",
       "campaign": "edge_nadir_ais",
       "margin_low": 0.48907331333460347,
-      "margin_high": 0.48945740106510094,
-      "width": 0.00038408773049747325,
+      "margin_high": 0.48945740170306284,
+      "width": 0.00038408836845937877,
       "range": [
        "-None",
        "+None"
@@ -1249,9 +1249,9 @@
      {
       "dispersion": "cm_offset",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.48916491222053504,
+      "margin_low": 0.4891649090307244,
       "margin_high": 0.4893244439249642,
-      "width": 0.0001595317044291722,
+      "width": 0.00015953489423981004,
       "range": [
        0.5,
        1.5
@@ -1271,9 +1271,9 @@
      {
       "dispersion": "reflectivity",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.4893863630022093,
-      "margin_high": 0.4895070675987556,
-      "width": 0.00012070459654633936,
+      "margin_low": 0.489386412125288,
+      "margin_high": 0.48950707015060324,
+      "width": 0.00012065802531524561,
       "range": [
        0.3,
        0.9
@@ -1304,9 +1304,9 @@
      {
       "dispersion": "inertia",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.48912411109458254,
+      "margin_low": 0.48912410024922526,
       "margin_high": 0.48915618383910164,
-      "width": 3.207274451910713e-05,
+      "width": 3.208358987638604e-05,
       "range": [
        "-0.1",
        "+0.1"
@@ -1315,9 +1315,9 @@
      {
       "dispersion": "solar_flux",
       "campaign": "edge_nadir_ais",
-      "margin_low": 0.4894639493468067,
+      "margin_low": 0.4894639467949593,
       "margin_high": 0.48944001651157576,
-      "width": 2.393283523094425e-05,
+      "width": 2.3930283383544193e-05,
       "range": [
        70.0,
        220.0
@@ -1327,8 +1327,8 @@
       "dispersion": "initial_error_deg",
       "campaign": "edge_nadir_ais",
       "margin_low": 0.4894771923583747,
-      "margin_high": 0.4894682155824306,
-      "width": 8.97677594413615e-06,
+      "margin_high": 0.48946821685835307,
+      "width": 8.975500021657368e-06,
       "range": [
        5.0,
        40.0
@@ -1338,8 +1338,8 @@
       "dispersion": "inertia_products",
       "campaign": "edge_nadir_ais",
       "margin_low": 0.4893298018572103,
-      "margin_high": 0.4893378885764037,
-      "width": 8.086719193389769e-06,
+      "margin_high": 0.48933788730048255,
+      "width": 8.085443272243253e-06,
       "range": [
        -0.05,
        0.05
@@ -1481,18 +1481,18 @@
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "why": "gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_1",
     "achieved": "gb_1",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "range": "gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
       "node": "gb_1",
       "group": "design",
       "label": "ADCS orbit-average power total",
-      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+      "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -1557,18 +1557,18 @@
     "id": "kpi_adcs_volume_analysis",
     "kpi": "ADCS volume",
     "answer": "blocked",
-    "why": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "why": "gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_3",
     "achieved": "gb_3",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "range": "gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
       "node": "gb_3",
       "group": "design",
       "label": "ADCS volume total",
-      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+      "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -2487,7 +2487,7 @@
     "label": "Design loop: which knob each failure moves",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's convergence rules, until now tools/pipeline_design.py (node_converge) with tools/pipeline_base.py (auth_part, rate_violation, fam_violation), which had no node; the owner's word: the design-loop rules are design (docs/S7_INVENTORY.md \u00a71.3 and the tools' table, S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's convergence rules, until now tools/pipeline_design.py (node_converge) with tools/pipeline_base.py (auth_part, rate_violation, fam_violation), which had no node; the owner's word: the design-loop rules are design (docs/S7_INVENTORY.md \u00a71.3 and the tools' table, S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the mass budget was a limit only of the robustness node: the converge loop raised the pump's copper, the authority and the spare ring with no mass check (ais_3u's mtq_fmr reached 14.8 kg against req.mass 1.6 kg)"
     ],
     "value": "",
     "cause": []
@@ -2498,7 +2498,7 @@
     "label": "Design loop: the spare ring",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's redundancy rule, until now tools/pipeline_design.py (node_redundancy), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's redundancy rule, until now tools/pipeline_design.py (node_redundancy), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the mass budget was a limit only of the robustness node: the converge loop raised the pump's copper, the authority and the spare ring with no mass check (ais_3u's mtq_fmr reached 14.8 kg against req.mass 1.6 kg)"
     ],
     "value": "",
     "cause": []
@@ -2509,7 +2509,7 @@
     "label": "Design loop: the Monte Carlo's feedback",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's robustness rule, until now tools/pipeline_verify.py (node_robust), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's robustness rule, until now tools/pipeline_verify.py (node_robust), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the mass budget was a limit only of the robustness node: the converge loop raised the pump's copper, the authority and the spare ring with no mass check (ais_3u's mtq_fmr reached 14.8 kg against req.mass 1.6 kg)"
     ],
     "value": "",
     "cause": []
@@ -2651,10 +2651,9 @@
     "id": "dr_design_001",
     "group": "design",
     "label": "Solution versus benchmark family policy",
-    "health": "open",
+    "health": "unproven",
     "why": [
-     "open: an open block: not decided yet",
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S11.2 (2026-11-06), not yet signed by a person: added, open: the decision record DR-design-001 (DD12), proposed, from design/decisions/DR-design-001.toml"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S11.2 (2026-11-06), not yet signed by a person: added, stated: the decision record DR-design-001 (DD12), owner-stated, from design/decisions/DR-design-001.toml"
     ],
     "value": "",
     "cause": []
@@ -2710,7 +2709,18 @@
     "label": "May the robustness move break the mass budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S13.10 (2026-12-05), not yet signed by a person: added, stated: the decision record DR-design-006 (), proposed, from design/decisions/DR-design-006.toml"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S13.10 (2026-12-05), not yet signed by a person: added, stated: the decision record DR-design-006 (), owner-stated, from design/decisions/DR-design-006.toml"
+    ],
+    "value": "",
+    "cause": []
+   },
+   {
+    "id": "dr_design_007",
+    "group": "design",
+    "label": "Owner asks found by S12.19's design loop: case mass and ADCS peak power",
+    "health": "unproven",
+    "why": [
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S13.16 (2026-12-07), not yet signed by a person: added, stated: the decision record DR-design-007 (), proposed, from design/decisions/DR-design-007.toml"
     ],
     "value": "",
     "cause": []
@@ -3542,7 +3552,7 @@
     "label": "Earth frames (GMST build) and the Earth's rate",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.3 (2026-10-07), not yet signed by a person: added, method: the precision orbit's GMST frame build and Earth rate, until now adcs-pop frames/mod.rs and la.rs; the developer's revision S7.3 (2026-10-07), not yet signed by a person: method pseudocode: the GMST frame build and the Earth's rate as methods of env, generated into adcs-pop; which build a run takes and the EOP files stay code; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.3 (2026-10-07), not yet signed by a person: added, method: the precision orbit's GMST frame build and Earth rate, until now adcs-pop frames/mod.rs and la.rs; the developer's revision S7.3 (2026-10-07), not yet signed by a person: method pseudocode: the GMST frame build and the Earth's rate as methods of env, generated into adcs-pop; which build a run takes and the EOP files stay code; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value; the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the Earth's rate is the frame's exact rotation rate, so the drag on a shared density agrees with Orekit's to the bound (1e-12) instead of 2.1e-8"
     ],
     "value": "",
     "cause": []
@@ -7028,7 +7038,7 @@
     "label": "ADCS mass total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -7039,7 +7049,7 @@
     "label": "ADCS orbit-average power total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -7050,7 +7060,7 @@
     "label": "ADCS peak power total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -7061,7 +7071,7 @@
     "label": "ADCS volume total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -8194,7 +8204,7 @@
     "health": "open",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "open: p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)"
+     "open: p1a_1 = 0.5506 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)"
     ],
     "value": "",
     "cause": []
@@ -8224,7 +8234,7 @@
     "health": "open",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "open: p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)"
+     "open: p1a_0 = 0.5554 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)"
     ],
     "value": "",
     "cause": []
@@ -8236,7 +8246,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+     "blocked: gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -8264,7 +8274,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+     "blocked: gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -8278,7 +8288,7 @@
     "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
+     "fails: p4a_1 = 1.93 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
     "cause": []
@@ -8318,7 +8328,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+     "blocked: gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -8360,7 +8370,7 @@
     "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
+     "fails: p3a_0 = 70.58 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
     "cause": []
@@ -8931,7 +8941,7 @@
     "label": "Mass budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -8942,7 +8952,7 @@
     "label": "Power budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -8953,7 +8963,7 @@
     "label": "Volume budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -15004,7 +15014,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
     ],
-    "value": "0.5578 deg",
+    "value": "0.5554 deg",
     "cause": []
    },
    {
@@ -15015,7 +15025,7 @@
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
     ],
-    "value": "0.5519 deg",
+    "value": "0.5506 deg",
     "cause": []
    },
    {
@@ -15331,7 +15341,7 @@
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
      "fails: decides kpi_detumble_time_verified, which fails"
     ],
-    "value": "75.11 min",
+    "value": "70.58 min",
     "cause": []
    },
    {
@@ -15520,7 +15530,7 @@
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
      "fails: decides kpi_adcs_orbit_average_power_verified, which fails"
     ],
-    "value": "1.955 W",
+    "value": "1.93 W",
     "cause": []
    },
    {
@@ -17348,8 +17358,8 @@
     "group": "design",
     "health": "open",
     "count": {
-     "unproven": 45,
-     "open": 17
+     "unproven": 47,
+     "open": 16
     }
    },
    {
@@ -17406,10 +17416,10 @@
     "group": "kpi",
     "health": "fails",
     "count": {
-     "unproven": 26,
+     "unproven": 28,
      "blocked": 33,
-     "fails": 8,
-     "open": 38
+     "open": 40,
+     "fails": 4
     }
    },
    {
@@ -17491,20 +17501,20 @@
    {
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
-    "answer": "fail",
-    "why": "p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
+    "answer": "not demonstrated",
+    "why": "p1a_0 = 0.003998 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
     "requirement": "p1k_0",
     "achieved": "p1a_0",
     "by": "evidence",
-    "verdict": "part",
-    "range": "closes for part of it: 30 of 42 runs hold; it fails at mc_dispatch_ais_img_3u run 1, mc_dispatch_ais_img_3u run 2, mc_dispatch_ais_img_3u run 3, mc_dispatch_ais_img_3u run 4, mc_dispatch_ais_img_3u run 5, mc_dispatch_ais_img_3u run 6, \u2026",
+    "verdict": "whole",
+    "range": "closes for the whole range: all 42 runs hold (least margin 7.568e-05)",
     "tornado": [
      {
       "dispersion": "solar_flux",
       "campaign": "edge_fine_img",
-      "margin_low": 7.861184492198002e-05,
-      "margin_high": 0.00010356333573578527,
-      "width": 2.4951490813805247e-05,
+      "margin_low": 7.841945129744342e-05,
+      "margin_high": 0.00010340873841665409,
+      "width": 2.4989287119210664e-05,
       "range": [
        70.0,
        220.0
@@ -17513,9 +17523,9 @@
      {
       "dispersion": "alt_km",
       "campaign": "edge_fine_img",
-      "margin_low": 7.807313354099159e-05,
-      "margin_high": 9.315919421952957e-05,
-      "width": 1.5086060678537984e-05,
+      "margin_low": 7.79866838090593e-05,
+      "margin_high": 9.31425181059475e-05,
+      "width": 1.5155834296888207e-05,
       "range": [
        540,
        560
@@ -17524,9 +17534,9 @@
      {
       "dispersion": "accommodation",
       "campaign": "edge_fine_img",
-      "margin_low": 9.291568362221007e-05,
-      "margin_high": 0.00010564065719837643,
-      "width": 1.2724973576166363e-05,
+      "margin_low": 9.325738164879244e-05,
+      "margin_high": 0.00010536574442181287,
+      "width": 1.2108362773020432e-05,
       "range": [
        0.7,
        1.0
@@ -17535,9 +17545,9 @@
      {
       "dispersion": "residual_dipole",
       "campaign": "edge_fine_img",
-      "margin_low": 9.02835954356933e-05,
-      "margin_high": 9.987851359174504e-05,
-      "width": 9.594918156051747e-06,
+      "margin_low": 9.027224877362551e-05,
+      "margin_high": 0.00010016796400377807,
+      "width": 9.895715230152555e-06,
       "range": [
        0.5,
        2.0
@@ -17546,9 +17556,9 @@
      {
       "dispersion": "arg_lat_deg",
       "campaign": "edge_fine_img",
-      "margin_low": 8.959603971703011e-05,
-      "margin_high": 8.222213662992288e-05,
-      "width": 7.373903087107224e-06,
+      "margin_low": 8.952605945021883e-05,
+      "margin_high": 8.225843768380134e-05,
+      "width": 7.267621766417497e-06,
       "range": [
        "-None",
        "+None"
@@ -17557,9 +17567,9 @@
      {
       "dispersion": "reflectivity",
       "campaign": "edge_fine_img",
-      "margin_low": 8.825900701619966e-05,
-      "margin_high": 9.386047295429178e-05,
-      "width": 5.601465938092121e-06,
+      "margin_low": 8.826055512055326e-05,
+      "margin_high": 9.408181671119663e-05,
+      "width": 5.821261590643377e-06,
       "range": [
        0.3,
        0.9
@@ -17568,20 +17578,31 @@
      {
       "dispersion": "epoch_days",
       "campaign": "edge_fine_img",
-      "margin_low": 7.876074397876129e-05,
-      "margin_high": 7.557782081236191e-05,
-      "width": 3.1829231663993744e-06,
+      "margin_low": 7.920703722981616e-05,
+      "margin_high": 7.56815598469072e-05,
+      "width": 3.525477382908951e-06,
       "range": [
        0.0,
        365.0
       ]
      },
      {
+      "dispersion": "inertia_products",
+      "campaign": "edge_fine_img",
+      "margin_low": 8.483112546983442e-05,
+      "margin_high": 8.789349126160516e-05,
+      "width": 3.0623657917707396e-06,
+      "range": [
+       -0.05,
+       0.05
+      ]
+     },
+     {
       "dispersion": "ltan_h",
       "campaign": "edge_fine_img",
-      "margin_low": 9.377035258179233e-05,
-      "margin_high": 9.066833742621641e-05,
-      "width": 3.1020151555759165e-06,
+      "margin_low": 9.371333880824044e-05,
+      "margin_high": 9.066915820368963e-05,
+      "width": 3.044180604550812e-06,
       "range": [
        9.5,
        10.5
@@ -17590,31 +17611,20 @@
      {
       "dispersion": "inertia",
       "campaign": "edge_fine_img",
-      "margin_low": 7.918322638900297e-05,
-      "margin_high": 8.196745035570613e-05,
-      "width": 2.7842239667031672e-06,
+      "margin_low": 7.934205178215573e-05,
+      "margin_high": 8.204214505200906e-05,
+      "width": 2.700093269853332e-06,
       "range": [
        "-0.1",
        "+0.1"
       ]
      },
      {
-      "dispersion": "inertia_products",
-      "campaign": "edge_fine_img",
-      "margin_low": 8.505521665299056e-05,
-      "margin_high": 8.775241824269453e-05,
-      "width": 2.6972015897039732e-06,
-      "range": [
-       -0.05,
-       0.05
-      ]
-     },
-     {
       "dispersion": "cm_offset",
       "campaign": "edge_fine_img",
-      "margin_low": 9.329485007302131e-05,
-      "margin_high": 9.165998758306037e-05,
-      "width": 1.6348624899609394e-06,
+      "margin_low": 9.343694522211754e-05,
+      "margin_high": 9.164028875245445e-05,
+      "width": 1.7966564696630884e-06,
       "range": [
        0.5,
        1.5
@@ -17623,9 +17633,9 @@
      {
       "dispersion": "initial_error_deg",
       "campaign": "edge_fine_img",
-      "margin_low": 9.450725762977889e-05,
-      "margin_high": 9.578609528435698e-05,
-      "width": 1.2788376545780898e-06,
+      "margin_low": 9.416668714391781e-05,
+      "margin_high": 9.576602279235148e-05,
+      "width": 1.5993356484336714e-06,
       "range": [
        0.5,
        3.0
@@ -17635,236 +17645,6 @@
     "range_from": [
      "edge_fine_img (30 runs)",
      "the design loop's Monte Carlo mc_dispatch_ais_img_3u (12 runs)"
-    ],
-    "drivers": [
-     {
-      "factor": "epoch_days",
-      "mu_star": 0.37979333312117947,
-      "mu": 0.27758815520211144,
-      "sigma": 0.9524979951945854,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "initial_error_deg",
-      "mu_star": 0.17422904924022098,
-      "mu": 0.17421554652401766,
-      "sigma": 0.518112680951485,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "arg_lat_deg",
-      "mu_star": 0.10407137112312159,
-      "mu": -0.10397989014179246,
-      "sigma": 0.31574814514067195,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "ltan_h",
-      "mu_star": 0.01915835290063212,
-      "mu": -0.01876690609624711,
-      "sigma": 0.04919580748423285,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "residual_dipole",
-      "mu_star": 0.012424984385364594,
-      "mu": -0.010191969005584695,
-      "sigma": 0.050988015622886455,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "epoch_days",
-      "mu_star": 0.009903279276889637,
-      "mu": -0.009858567521912432,
-      "sigma": 0.023048385357864354,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "ltan_h",
-      "mu_star": 0.007450278531225962,
-      "mu": 0.0070997532930085015,
-      "sigma": 0.018824060555980574,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "alt_km",
-      "mu_star": 0.005187088336152437,
-      "mu": 0.003778520181446799,
-      "sigma": 0.011967549072748654,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "alt_km",
-      "mu_star": 0.002838304691107369,
-      "mu": -0.002550477876767792,
-      "sigma": 0.005954900795231428,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "arg_lat_deg",
-      "mu_star": 0.002490440250214367,
-      "mu": -0.0005485861907791848,
-      "sigma": 0.008078239177023298,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "inertia",
-      "mu_star": 0.0011915742750709492,
-      "mu": 0.0011427266343141764,
-      "sigma": 0.005164269334860631,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "inertia_products",
-      "mu_star": 0.0011650148471380574,
-      "mu": 0.001138900757962759,
-      "sigma": 0.00413838996496585,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "solar_flux",
-      "mu_star": 0.00021376329920710837,
-      "mu": -0.00019786352210387188,
-      "sigma": 0.0008892570408952457,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "reflectivity",
-      "mu_star": 0.00017940018181609286,
-      "mu": -0.00017317752842027206,
-      "sigma": 0.0007580136140785491,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "cm_offset",
-      "mu_star": 3.7594197887363e-05,
-      "mu": 3.1093471358833437e-05,
-      "sigma": 0.000114084061012208,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "inertia_products",
-      "mu_star": 1.8868696853858762e-05,
-      "mu": -1.6117503578654207e-06,
-      "sigma": 2.3258976974503447e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "accommodation",
-      "mu_star": 1.4871985630040174e-05,
-      "mu": -9.12367353432949e-06,
-      "sigma": 4.294706347764875e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "inertia",
-      "mu_star": 1.4054545647425092e-05,
-      "mu": 4.743565279184463e-06,
-      "sigma": 2.101389617582419e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "cm_offset",
-      "mu_star": 1.3289760320588963e-05,
-      "mu": 5.89521807480859e-06,
-      "sigma": 1.924072237133432e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "accommodation",
-      "mu_star": 1.1125737884053166e-05,
-      "mu": -2.822962290500955e-07,
-      "sigma": 1.5399271072634828e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_eclipse_60s_p9973"
-     },
-     {
-      "factor": "reflectivity",
-      "mu_star": 1.0208973135070055e-05,
-      "mu": 4.697209476895803e-06,
-      "sigma": 1.5763673854629338e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "residual_dipole",
-      "mu_star": 9.604432496144902e-06,
-      "mu": 3.48479643251388e-06,
-      "sigma": 1.4985450994478062e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "solar_flux",
-      "mu_star": 8.922288746487299e-06,
-      "mu": 3.469534204002734e-07,
-      "sigma": 1.1066354173548024e-05,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     },
-     {
-      "factor": "initial_error_deg",
-      "mu_star": 4.075790586004799e-06,
-      "mu": -8.279567455322455e-07,
-      "sigma": 5.998908275074608e-06,
-      "unit": "deg",
-      "campaign": "edge_fine_img",
-      "metric": "ape_los_p9973"
-     }
-    ],
-    "cause": [
-     {
-      "dispersion": "solar_flux",
-      "campaign": "edge_fine_img",
-      "why": "the widest bar: margin 7.861e-05 at its low end, 0.0001036 at its high end"
-     },
-     {
-      "dispersion": "epoch_days (mu* 0.38 deg), initial_error_deg (mu* 0.174 deg), arg_lat_deg (mu* 0.104 deg)",
-      "campaign": "edge_fine_img",
-      "why": "its drivers, by Morris's mu* (ape_los_eclipse_60s_p9973; tools/sensitivity.py)"
-     }
     ]
    },
    {
@@ -17913,20 +17693,20 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "fail",
-    "why": "p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
+    "answer": "not demonstrated",
+    "why": "p1a_1 = 0.002689 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
     "requirement": "p1k_1",
     "achieved": "p1a_1",
     "by": "evidence",
     "verdict": "part",
-    "range": "closes for part of it: 26 of 42 runs hold; it fails at edge_fine_img run 21, edge_fine_img run 25, edge_fine_img run 27, edge_fine_img run 28, mc_dispatch_ais_img_3u run 1, mc_dispatch_ais_img_3u run 2, \u2026",
+    "range": "closes for part of it: 38 of 42 runs hold; it fails at edge_fine_img run 21, edge_fine_img run 25, edge_fine_img run 27, edge_fine_img run 28",
     "tornado": [
      {
       "dispersion": "ltan_h",
       "campaign": "edge_fine_img",
-      "margin_low": -0.0002867184160539874,
-      "margin_high": 3.2375248644138896e-05,
-      "width": 0.0003190936646981263,
+      "margin_low": -0.00028667937444234114,
+      "margin_high": 3.237576642907107e-05,
+      "width": 0.0003190551408714122,
       "range": [
        9.5,
        10.5
@@ -17935,9 +17715,9 @@
      {
       "dispersion": "arg_lat_deg",
       "campaign": "edge_fine_img",
-      "margin_low": 4.6800966273542184e-05,
-      "margin_high": 3.624099614944223e-05,
-      "width": 1.0559970124099954e-05,
+      "margin_low": 4.680290332186123e-05,
+      "margin_high": 3.6310423800102646e-05,
+      "width": 1.0492479521758585e-05,
       "range": [
        "-None",
        "+None"
@@ -17946,9 +17726,9 @@
      {
       "dispersion": "inertia",
       "campaign": "edge_fine_img",
-      "margin_low": 4.6219621623602364e-05,
-      "margin_high": 3.7048497015326195e-05,
-      "width": 9.171124608276169e-06,
+      "margin_low": 4.616242581493656e-05,
+      "margin_high": 3.702702139246015e-05,
+      "width": 9.13540442247641e-06,
       "range": [
        "-0.1",
        "+0.1"
@@ -17957,9 +17737,9 @@
      {
       "dispersion": "alt_km",
       "campaign": "edge_fine_img",
-      "margin_low": 3.985755236768435e-05,
-      "margin_high": 3.2565345092904215e-05,
-      "width": 7.2922072747801345e-06,
+      "margin_low": 3.994106903533888e-05,
+      "margin_high": 3.251847493802953e-05,
+      "width": 7.42259409730935e-06,
       "range": [
        540,
        560
@@ -17968,9 +17748,9 @@
      {
       "dispersion": "cm_offset",
       "campaign": "edge_fine_img",
-      "margin_low": 3.589887463240616e-05,
-      "margin_high": 4.219694538838214e-05,
-      "width": 6.298070755975982e-06,
+      "margin_low": 3.585226508645434e-05,
+      "margin_high": 4.222849232318703e-05,
+      "width": 6.376227236732687e-06,
       "range": [
        0.5,
        1.5
@@ -17979,9 +17759,9 @@
      {
       "dispersion": "accommodation",
       "campaign": "edge_fine_img",
-      "margin_low": 4.6393218474159284e-05,
-      "margin_high": 4.01444387731483e-05,
-      "width": 6.248779701010982e-06,
+      "margin_low": 4.6400254189582804e-05,
+      "margin_high": 4.01197537329023e-05,
+      "width": 6.280500456680506e-06,
       "range": [
        0.7,
        1.0
@@ -17990,9 +17770,9 @@
      {
       "dispersion": "epoch_days",
       "campaign": "edge_fine_img",
-      "margin_low": 3.5708961669161795e-05,
-      "margin_high": 4.17587432441995e-05,
-      "width": 6.049781575037704e-06,
+      "margin_low": 3.5733701196208815e-05,
+      "margin_high": 4.180636058942482e-05,
+      "width": 6.072659393216006e-06,
       "range": [
        0.0,
        365.0
@@ -18001,9 +17781,9 @@
      {
       "dispersion": "initial_error_deg",
       "campaign": "edge_fine_img",
-      "margin_low": 3.842123354091551e-05,
-      "margin_high": 4.373039758235873e-05,
-      "width": 5.309164041443216e-06,
+      "margin_low": 3.840707971774837e-05,
+      "margin_high": 4.385861785067113e-05,
+      "width": 5.451538132922757e-06,
       "range": [
        0.5,
        3.0
@@ -18012,9 +17792,9 @@
      {
       "dispersion": "residual_dipole",
       "campaign": "edge_fine_img",
-      "margin_low": 4.444497931388569e-05,
-      "margin_high": 4.0446829164428516e-05,
-      "width": 3.998150149457176e-06,
+      "margin_low": 4.447747789689694e-05,
+      "margin_high": 4.044548466988493e-05,
+      "width": 4.0319932270120116e-06,
       "range": [
        0.5,
        2.0
@@ -18023,9 +17803,9 @@
      {
       "dispersion": "reflectivity",
       "campaign": "edge_fine_img",
-      "margin_low": 4.137745180766973e-05,
-      "margin_high": 3.877430626468338e-05,
-      "width": 2.6031455429863495e-06,
+      "margin_low": 4.136999350905758e-05,
+      "margin_high": 3.877822145047783e-05,
+      "width": 2.5917720585797496e-06,
       "range": [
        0.3,
        0.9
@@ -18034,9 +17814,9 @@
      {
       "dispersion": "solar_flux",
       "campaign": "edge_fine_img",
-      "margin_low": 4.191235073316218e-05,
-      "margin_high": 4.446609928892643e-05,
-      "width": 2.5537485557642497e-06,
+      "margin_low": 4.1901539650104724e-05,
+      "margin_high": 4.443775153859061e-05,
+      "width": 2.536211888485887e-06,
       "range": [
        70.0,
        220.0
@@ -18045,9 +17825,9 @@
      {
       "dispersion": "inertia_products",
       "campaign": "edge_fine_img",
-      "margin_low": 4.528724673334218e-05,
-      "margin_high": 4.301138357426939e-05,
-      "width": 2.2758631590727893e-06,
+      "margin_low": 4.528824644067793e-05,
+      "margin_high": 4.304038852565915e-05,
+      "width": 2.247857915018778e-06,
       "range": [
        -0.05,
        0.05
@@ -18445,12 +18225,12 @@
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
     "answer": "fail",
-    "why": "p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p3a_0 = 2.142 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p3k_0",
     "achieved": "p3a_0",
     "by": "evidence",
     "verdict": "whole",
-    "range": "closes for the whole range: all 12 runs hold (least margin 1.292e+04)",
+    "range": "closes for the whole range: all 12 runs hold (least margin 1.691e+04)",
     "tornado": [],
     "range_from": [
      "the design loop's Monte Carlo mc_dispatch_ais_img_3u (12 runs)"
@@ -18677,18 +18457,18 @@
     "id": "kpi_adcs_mass_analysis",
     "kpi": "ADCS mass",
     "answer": "blocked",
-    "why": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "why": "gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_0",
     "achieved": "gb_0",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "range": "gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
       "node": "gb_0",
       "group": "design",
       "label": "ADCS mass total",
-      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+      "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -18696,19 +18476,19 @@
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
     "answer": "fail",
-    "why": "p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p4a_1 = 5.453 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "requirement": "p4k_1",
     "achieved": "p4a_1",
     "by": "evidence",
     "verdict": "whole",
-    "range": "closes for the whole range: all 42 runs hold (least margin 0.9312)",
+    "range": "closes for the whole range: all 42 runs hold (least margin 0.5469)",
     "tornado": [
      {
       "dispersion": "residual_dipole",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9358003100965453,
-      "margin_high": 0.9311849869487352,
-      "width": 0.004615323147810102,
+      "margin_low": 0.9358002978998696,
+      "margin_high": 0.931184987585369,
+      "width": 0.004615310314500576,
       "range": [
        0.5,
        2.0
@@ -18717,9 +18497,9 @@
      {
       "dispersion": "accommodation",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9354565191442639,
-      "margin_high": 0.9336620118685817,
-      "width": 0.0017945072756822,
+      "margin_low": 0.9354565204475271,
+      "margin_high": 0.9336620014979227,
+      "width": 0.0017945189496044733,
       "range": [
        0.7,
        1.0
@@ -18728,9 +18508,9 @@
      {
       "dispersion": "alt_km",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9345457074176213,
-      "margin_high": 0.933182451837876,
-      "width": 0.0013632555797453705,
+      "margin_low": 0.9345457140640674,
+      "margin_high": 0.9331824360645724,
+      "width": 0.0013632779994949829,
       "range": [
        540,
        560
@@ -18739,9 +18519,9 @@
      {
       "dispersion": "cm_offset",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9348461803480124,
-      "margin_high": 0.9335714533870263,
-      "width": 0.0012747269609860723,
+      "margin_low": 0.9348461922524578,
+      "margin_high": 0.9335714483432183,
+      "width": 0.0012747439092395396,
       "range": [
        0.5,
        1.5
@@ -18750,9 +18530,9 @@
      {
       "dispersion": "ltan_h",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9346685287799339,
-      "margin_high": 0.9358247077146933,
-      "width": 0.0011561789347593887,
+      "margin_low": 0.934668539427939,
+      "margin_high": 0.9358247021348642,
+      "width": 0.0011561627069252012,
       "range": [
        9.5,
        10.5
@@ -18761,9 +18541,9 @@
      {
       "dispersion": "initial_error_deg",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9351417710710352,
-      "margin_high": 0.9340116312446982,
-      "width": 0.0011301398263370288,
+      "margin_low": 0.9351417890518556,
+      "margin_high": 0.9340116200949877,
+      "width": 0.0011301689568679052,
       "range": [
        0.5,
        3.0
@@ -18772,9 +18552,9 @@
      {
       "dispersion": "reflectivity",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9352091789860255,
-      "margin_high": 0.9343270000355774,
-      "width": 0.0008821789504480648,
+      "margin_low": 0.9352091783821459,
+      "margin_high": 0.9343270121194971,
+      "width": 0.0008821662626488092,
       "range": [
        0.3,
        0.9
@@ -18783,9 +18563,9 @@
      {
       "dispersion": "solar_flux",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9345765399676864,
-      "margin_high": 0.9353424233071586,
-      "width": 0.0007658833394721398,
+      "margin_low": 0.9345765617084627,
+      "margin_high": 0.9353424253216662,
+      "width": 0.0007658636132035213,
       "range": [
        70.0,
        220.0
@@ -18794,9 +18574,9 @@
      {
       "dispersion": "inertia_products",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9342637966217922,
-      "margin_high": 0.933844910643411,
-      "width": 0.00041888597838113384,
+      "margin_low": 0.9342638026798911,
+      "margin_high": 0.9338449258907353,
+      "width": 0.0004188767891557532,
       "range": [
        -0.05,
        0.05
@@ -18805,9 +18585,9 @@
      {
       "dispersion": "inertia",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9345921975105496,
-      "margin_high": 0.9348738395283664,
-      "width": 0.00028164201781688547,
+      "margin_low": 0.934592197354112,
+      "margin_high": 0.9348738218871775,
+      "width": 0.000281624533065461,
       "range": [
        "-0.1",
        "+0.1"
@@ -18816,9 +18596,9 @@
      {
       "dispersion": "epoch_days",
       "campaign": "edge_fine_img",
-      "margin_low": 0.9333494498770927,
-      "margin_high": 0.9332758193075446,
-      "width": 7.363056954812208e-05,
+      "margin_low": 0.9333494507480591,
+      "margin_high": 0.9332758081460311,
+      "width": 7.364260202802342e-05,
       "range": [
        0.0,
        365.0
@@ -18827,9 +18607,9 @@
      {
       "dispersion": "arg_lat_deg",
       "campaign": "edge_fine_img",
-      "margin_low": 0.934835383997159,
-      "margin_high": 0.9347954590916885,
-      "width": 3.992490547055638e-05,
+      "margin_low": 0.9348353946062034,
+      "margin_high": 0.9347954296965106,
+      "width": 3.996490969271349e-05,
       "range": [
        "-None",
        "+None"
@@ -18962,18 +18742,18 @@
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "why": "gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_1",
     "achieved": "gb_1",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "range": "gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
       "node": "gb_1",
       "group": "design",
       "label": "ADCS orbit-average power total",
-      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+      "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -19038,18 +18818,18 @@
     "id": "kpi_adcs_volume_analysis",
     "kpi": "ADCS volume",
     "answer": "blocked",
-    "why": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "why": "gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "requirement": "p4k_3",
     "achieved": "gb_3",
     "by": "analysis",
     "verdict": "blocked",
-    "range": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))",
+    "range": "gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))",
     "cause": [
      {
       "node": "gb_3",
       "group": "design",
       "label": "ADCS volume total",
-      "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+      "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
      }
     ]
    },
@@ -19968,7 +19748,7 @@
     "label": "Design loop: which knob each failure moves",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's convergence rules, until now tools/pipeline_design.py (node_converge) with tools/pipeline_base.py (auth_part, rate_violation, fam_violation), which had no node; the owner's word: the design-loop rules are design (docs/S7_INVENTORY.md \u00a71.3 and the tools' table, S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's convergence rules, until now tools/pipeline_design.py (node_converge) with tools/pipeline_base.py (auth_part, rate_violation, fam_violation), which had no node; the owner's word: the design-loop rules are design (docs/S7_INVENTORY.md \u00a71.3 and the tools' table, S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the mass budget was a limit only of the robustness node: the converge loop raised the pump's copper, the authority and the spare ring with no mass check (ais_3u's mtq_fmr reached 14.8 kg against req.mass 1.6 kg)"
     ],
     "value": "",
     "cause": []
@@ -19979,7 +19759,7 @@
     "label": "Design loop: the spare ring",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's redundancy rule, until now tools/pipeline_design.py (node_redundancy), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's redundancy rule, until now tools/pipeline_design.py (node_redundancy), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the mass budget was a limit only of the robustness node: the converge loop raised the pump's copper, the authority and the spare ring with no mass check (ais_3u's mtq_fmr reached 14.8 kg against req.mass 1.6 kg)"
     ],
     "value": "",
     "cause": []
@@ -19990,7 +19770,7 @@
     "label": "Design loop: the Monte Carlo's feedback",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's robustness rule, until now tools/pipeline_verify.py (node_robust), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: added, method: the design loop's robustness rule, until now tools/pipeline_verify.py (node_robust), which had no node; the owner's word: the design-loop rules are design (S7.15); the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode: the design loop's rules as methods of design, generated into the engine, which the loop's tools ask (adcs design call); the developer's revision S11.8b (2026-11-07), not yet signed by a person: method pseudocode: the loop never proposes an authority the sizing refuses by name; the developer's revision S13.10 (2026-12-05), not yet signed by a person: method pseudocode: the robustness node raised authority with no did-it-help check, ignored the budget and treated a lost attitude as an authority shortfall (92 % to 83 %, still escalated to 2.32 kg: docs/TECHNICAL_ROADMAP.md Y6); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the mass budget was a limit only of the robustness node: the converge loop raised the pump's copper, the authority and the spare ring with no mass check (ais_3u's mtq_fmr reached 14.8 kg against req.mass 1.6 kg)"
     ],
     "value": "",
     "cause": []
@@ -20132,10 +19912,9 @@
     "id": "dr_design_001",
     "group": "design",
     "label": "Solution versus benchmark family policy",
-    "health": "open",
+    "health": "unproven",
     "why": [
-     "open: an open block: not decided yet",
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S11.2 (2026-11-06), not yet signed by a person: added, open: the decision record DR-design-001 (DD12), proposed, from design/decisions/DR-design-001.toml"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S11.2 (2026-11-06), not yet signed by a person: added, stated: the decision record DR-design-001 (DD12), owner-stated, from design/decisions/DR-design-001.toml"
     ],
     "value": "",
     "cause": []
@@ -20191,7 +19970,18 @@
     "label": "May the robustness move break the mass budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S13.10 (2026-12-05), not yet signed by a person: added, stated: the decision record DR-design-006 (), proposed, from design/decisions/DR-design-006.toml"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S13.10 (2026-12-05), not yet signed by a person: added, stated: the decision record DR-design-006 (), owner-stated, from design/decisions/DR-design-006.toml"
+    ],
+    "value": "",
+    "cause": []
+   },
+   {
+    "id": "dr_design_007",
+    "group": "design",
+    "label": "Owner asks found by S12.19's design loop: case mass and ADCS peak power",
+    "health": "unproven",
+    "why": [
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S13.16 (2026-12-07), not yet signed by a person: added, stated: the decision record DR-design-007 (), proposed, from design/decisions/DR-design-007.toml"
     ],
     "value": "",
     "cause": []
@@ -21023,7 +20813,7 @@
     "label": "Earth frames (GMST build) and the Earth's rate",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.3 (2026-10-07), not yet signed by a person: added, method: the precision orbit's GMST frame build and Earth rate, until now adcs-pop frames/mod.rs and la.rs; the developer's revision S7.3 (2026-10-07), not yet signed by a person: method pseudocode: the GMST frame build and the Earth's rate as methods of env, generated into adcs-pop; which build a run takes and the EOP files stay code; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.3 (2026-10-07), not yet signed by a person: added, method: the precision orbit's GMST frame build and Earth rate, until now adcs-pop frames/mod.rs and la.rs; the developer's revision S7.3 (2026-10-07), not yet signed by a person: method pseudocode: the GMST frame build and the Earth's rate as methods of env, generated into adcs-pop; which build a run takes and the EOP files stay code; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value; the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the Earth's rate is the frame's exact rotation rate, so the drag on a shared density agrees with Orekit's to the bound (1e-12) instead of 2.1e-8"
     ],
     "value": "",
     "cause": []
@@ -24509,7 +24299,7 @@
     "label": "ADCS mass total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -24520,7 +24310,7 @@
     "label": "ADCS orbit-average power total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -24531,7 +24321,7 @@
     "label": "ADCS peak power total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -24542,7 +24332,7 @@
     "label": "ADCS volume total",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -25672,10 +25462,10 @@
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE): evidence closure",
-    "health": "fails",
+    "health": "open",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)"
+     "open: p1a_1 = 0.002689 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)"
     ],
     "value": "",
     "cause": []
@@ -25702,10 +25492,10 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "group": "kpi",
     "label": "Absolute pointing error (APE): evidence closure",
-    "health": "fails",
+    "health": "open",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)"
+     "open: p1a_0 = 0.003998 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)"
     ],
     "value": "",
     "cause": []
@@ -25717,7 +25507,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+     "blocked: gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -25745,7 +25535,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+     "blocked: gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -25759,7 +25549,7 @@
     "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
+     "fails: p4a_1 = 5.453 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
     "cause": []
@@ -25799,7 +25589,7 @@
     "health": "blocked",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "blocked: gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+     "blocked: gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
     ],
     "value": "",
     "cause": [
@@ -25841,7 +25631,7 @@
     "health": "fails",
     "why": [
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour built-in -> closure: a KPI closure: the library compares its requirement with its achieved value in the requirement's sense (its closure row); no code computes it",
-     "fails: p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
+     "fails: p3a_0 = 2.142 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)"
     ],
     "value": "",
     "cause": []
@@ -26409,7 +26199,7 @@
     "label": "Mass budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -26420,7 +26210,7 @@
     "label": "Power budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -26431,7 +26221,7 @@
     "label": "Volume budget",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3)"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.15 (2026-10-08), not yet signed by a person: method pseudocode; behaviour built-in -> method: the ADCS's mass, power and volume budget as a method of design, generated into the sizing; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: the ADCS's budget is the whole ADCS's, its sensors and its peak power computed (gb_2); the engine's run counts a sensor line's units by the same method; the developer's revision S12.13 (2026-11-30), not yet signed by a person: method pseudocode: the ADCS's mass carries a growth allowance by maturity and a line for the electronics, harness and brackets that is stated or refused (Y3); the developer's revision S13.16 (2026-12-07), not yet signed by a person: method pseudocode: the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
     ],
     "value": "",
     "cause": []
@@ -32478,24 +32268,22 @@
     "id": "p1a_0",
     "group": "kpi",
     "label": "Absolute pointing error (APE)",
-    "health": "fails",
+    "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
-     "fails: decides kpi_absolute_pointing_error_ape_verified, which fails"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
     ],
-    "value": "57.59 deg",
+    "value": "0.003998 deg",
     "cause": []
    },
    {
     "id": "p1a_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
-    "health": "fails",
+    "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
-     "fails: decides kpi_absolute_knowledge_error_ake_verified, which fails"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder"
     ],
-    "value": "0.03396 deg",
+    "value": "0.002689 deg",
     "cause": []
    },
    {
@@ -32811,7 +32599,7 @@
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
      "fails: decides kpi_detumble_time_verified, which fails"
     ],
-    "value": "68.66 min",
+    "value": "2.142 min",
     "cause": []
    },
    {
@@ -33000,7 +32788,7 @@
      "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.1b (2026-10-07), not yet signed by a person: behaviour open -> evidence: a KPI's evidence row: the campaign metric it names answers it (by result id); the same behaviour as every achieved holder",
      "fails: decides kpi_adcs_orbit_average_power_verified, which fails"
     ],
-    "value": "3.576 W",
+    "value": "5.453 W",
     "cause": []
    },
    {

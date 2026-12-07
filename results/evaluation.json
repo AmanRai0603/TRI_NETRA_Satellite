@@ -697,7 +697,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 14 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_redundancy",
@@ -706,7 +706,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 14 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_robustness",
@@ -715,7 +715,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 14 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_power_system",
@@ -874,6 +874,15 @@
     "id": "dr_design_006",
     "group": "design",
     "label": "May the robustness move break the mass budget",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_design_007",
+    "group": "design",
+    "label": "Owner asks found by S12.19's design loop: case mass and ADCS peak power",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -4478,7 +4487,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_1",
@@ -4487,7 +4496,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_2",
@@ -4496,7 +4505,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_3",
@@ -4505,7 +4514,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gc",
@@ -5558,7 +5567,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_07",
@@ -5567,7 +5576,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_08",
@@ -5576,7 +5585,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_ctl",
@@ -10227,8 +10236,8 @@
     "group": "kpi",
     "label": "Absolute pointing error (APE)",
     "state": "evidence",
-    "si": 0.009734654730959911,
-    "value": "0.5578 deg",
+    "si": 0.009693854527682795,
+    "value": "0.5554 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ape_los_p9973, 99.73 % of 12 runs"
    },
    {
@@ -10236,8 +10245,8 @@
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
     "state": "evidence",
-    "si": 0.009631609168690505,
-    "value": "0.5519 deg",
+    "si": 0.009610520965244696,
+    "value": "0.5506 deg",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ake_los_p9973, 99.73 % of 12 runs"
    },
    {
@@ -10479,8 +10488,8 @@
     "group": "kpi",
     "label": "Detumble time",
     "state": "evidence",
-    "si": 4506.5,
-    "value": "75.11 min",
+    "si": 4234.5,
+    "value": "70.58 min",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): detumble_time, the worst of 12 runs"
    },
    {
@@ -10623,8 +10632,8 @@
     "group": "kpi",
     "label": "ADCS orbit-average power",
     "state": "evidence",
-    "si": 1.9554924856299023,
-    "value": "1.955 W",
+    "si": 1.9304551037237816,
+    "value": "1.93 W",
     "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): power_mean, the worst of 12 runs"
    },
    {
@@ -12014,7 +12023,7 @@
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
     "answer": "not demonstrated",
-    "why": "p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "why": "p1a_0 = 0.5554 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
     "verdict": "not demonstrated (R >= 0.78 at 95 %)",
     "interpretation": "temporal",
     "level": 0.9973,
@@ -12031,7 +12040,7 @@
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
     "answer": "not demonstrated",
-    "why": "p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "why": "p1a_1 = 0.5506 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
     "verdict": "not demonstrated (R >= 0.78 at 95 %)",
     "interpretation": "temporal",
     "level": 0.9973,
@@ -12126,7 +12135,7 @@
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
     "answer": "fail",
-    "why": "p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p3a_0 = 70.58 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "verdict": "fail (the selected design is marked infeasible)",
     "interpretation": "each_run",
     "level": 0.0,
@@ -12203,13 +12212,13 @@
     "id": "kpi_adcs_mass_analysis",
     "kpi": "ADCS mass",
     "answer": "blocked",
-    "why": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
     "answer": "fail",
-    "why": "p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p4a_1 = 1.93 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "verdict": "fail (the selected design is marked infeasible)",
     "interpretation": "each_run",
     "level": 0.0,
@@ -12220,7 +12229,7 @@
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_peak_power_verified",
@@ -12244,7 +12253,7 @@
     "id": "kpi_adcs_volume_analysis",
     "kpi": "ADCS volume",
     "answer": "blocked",
-    "why": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_rcs_propellant_per_year_verified",
@@ -12958,7 +12967,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 14 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_redundancy",
@@ -12967,7 +12976,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 14 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_loop_robustness",
@@ -12976,7 +12985,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 13 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 14 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "design_power_system",
@@ -13135,6 +13144,15 @@
     "id": "dr_design_006",
     "group": "design",
     "label": "May the robustness move break the mass budget",
+    "state": "not computed",
+    "si": null,
+    "value": "",
+    "why": "no value, relation or pseudocode yet"
+   },
+   {
+    "id": "dr_design_007",
+    "group": "design",
+    "label": "Owner asks found by S12.19's design loop: case mass and ADCS peak power",
     "state": "not computed",
     "si": null,
     "value": "",
@@ -16739,7 +16757,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_1",
@@ -16748,7 +16766,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_2",
@@ -16757,7 +16775,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gb_3",
@@ -16766,7 +16784,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "gc",
@@ -17819,7 +17837,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_07",
@@ -17828,7 +17846,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_budget_row_08",
@@ -17837,7 +17855,7 @@
     "state": "not computed",
     "si": null,
     "value": "",
-    "why": "its module has 7 functions and names none for this node (by its id or its output's symbol)"
+    "why": "its module has 8 functions and names none for this node (by its id or its output's symbol)"
    },
    {
     "id": "l3_ctl",
@@ -22488,18 +22506,18 @@
     "group": "kpi",
     "label": "Absolute pointing error (APE)",
     "state": "evidence",
-    "si": 1.0051620629178484,
-    "value": "57.59 deg",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ape_los_p9973, 99.73 % of 12 runs"
+    "si": 6.978566023582129e-05,
+    "value": "0.003998 deg",
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): ape_los_p9973, 99.73 % of 12 runs"
    },
    {
     "id": "p1a_1",
     "group": "kpi",
     "label": "Absolute knowledge error (AKE)",
     "state": "evidence",
-    "si": 0.0005927283940898167,
-    "value": "0.03396 deg",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ake_los_p9973, 99.73 % of 12 runs"
+    "si": 4.693303519640557e-05,
+    "value": "0.002689 deg",
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): ake_los_p9973, 99.73 % of 12 runs"
    },
    {
     "id": "p1a_2",
@@ -22740,9 +22758,9 @@
     "group": "kpi",
     "label": "Detumble time",
     "state": "evidence",
-    "si": 4119.5,
-    "value": "68.66 min",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): detumble_time, the worst of 12 runs"
+    "si": 128.5,
+    "value": "2.142 min",
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): detumble_time, the worst of 12 runs"
    },
    {
     "id": "p3a_1",
@@ -22884,9 +22902,9 @@
     "group": "kpi",
     "label": "ADCS orbit-average power",
     "state": "evidence",
-    "si": 3.57623783479965,
-    "value": "3.576 W",
-    "why": "the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): power_mean, the worst of 12 runs"
+    "si": 5.4531091354368355,
+    "value": "5.453 W",
+    "why": "the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): power_mean, the worst of 12 runs"
    },
    {
     "id": "p4a_2",
@@ -24274,13 +24292,13 @@
    {
     "id": "kpi_absolute_pointing_error_ape_verified",
     "kpi": "Absolute pointing error (APE)",
-    "answer": "fail",
-    "why": "p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
-    "verdict": "fail (R <= 0.2209 at 95 %)",
+    "answer": "not demonstrated",
+    "why": "p1a_0 = 0.003998 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "verdict": "not demonstrated (R >= 0.78 at 95 %)",
     "interpretation": "temporal",
     "level": 0.9973,
-    "lower": 0.0,
-    "upper": 0.22092219194555585
+    "lower": 0.7790778080544442,
+    "upper": 1.0
    },
    {
     "id": "kpi_absolute_pointing_error_ape_analysis",
@@ -24291,13 +24309,13 @@
    {
     "id": "kpi_absolute_knowledge_error_ake_verified",
     "kpi": "Absolute knowledge error (AKE)",
-    "answer": "fail",
-    "why": "p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %)",
-    "verdict": "fail (R <= 0.2209 at 95 %)",
+    "answer": "not demonstrated",
+    "why": "p1a_1 = 0.002689 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %)",
+    "verdict": "not demonstrated (R >= 0.78 at 95 %)",
     "interpretation": "temporal",
     "level": 0.9973,
-    "lower": 0.0,
-    "upper": 0.22092219194555585
+    "lower": 0.7790778080544442,
+    "upper": 1.0
    },
    {
     "id": "kpi_absolute_knowledge_error_ake_analysis",
@@ -24387,7 +24405,7 @@
     "id": "kpi_detumble_time_verified",
     "kpi": "Detumble time",
     "answer": "fail",
-    "why": "p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p3a_0 = 2.142 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "verdict": "fail (the selected design is marked infeasible)",
     "interpretation": "each_run",
     "level": 0.0,
@@ -24464,13 +24482,13 @@
     "id": "kpi_adcs_mass_analysis",
     "kpi": "ADCS mass",
     "answer": "blocked",
-    "why": "gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_orbit_average_power_verified",
     "kpi": "ADCS orbit-average power",
     "answer": "fail",
-    "why": "p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
+    "why": "p4a_1 = 5.453 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible)",
     "verdict": "fail (the selected design is marked infeasible)",
     "interpretation": "each_run",
     "level": 0.0,
@@ -24481,7 +24499,7 @@
     "id": "kpi_adcs_orbit_average_power_analysis",
     "kpi": "ADCS orbit-average power",
     "answer": "blocked",
-    "why": "gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_adcs_peak_power_verified",
@@ -24505,7 +24523,7 @@
     "id": "kpi_adcs_volume_analysis",
     "kpi": "ADCS volume",
     "answer": "blocked",
-    "why": "gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol))"
+    "why": "gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol))"
    },
    {
     "id": "kpi_rcs_propellant_per_year_verified",

@@ -4,13 +4,13 @@
 
 ## ais_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1052 not computed, 202 stated. Closures: 34 blocked, 2 fail, 2 not demonstrated.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1053 not computed, 202 stated. Closures: 34 blocked, 2 fail, 2 not demonstrated.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
-| `kpi_absolute_pointing_error_ape_verified` | Absolute pointing error (APE) | **not demonstrated** | p1a_0 = 0.5578 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %) |
+| `kpi_absolute_pointing_error_ape_verified` | Absolute pointing error (APE) | **not demonstrated** | p1a_0 = 0.5554 deg <= 10.0 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %) |
 | `kpi_absolute_pointing_error_ape_analysis` | Absolute pointing error (APE) | blocked | gp_5 has no value (needs terms[1] from gp_0 (not computed), terms[2] from gp_1 (not computed), terms[3] from gp_2 (not computed), terms[4] from gp_3 (not computed), terms[5] from gp_4 (not computed)) |
-| `kpi_absolute_knowledge_error_ake_verified` | Absolute knowledge error (AKE) | **not demonstrated** | p1a_1 = 0.5519 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %) |
+| `kpi_absolute_knowledge_error_ake_verified` | Absolute knowledge error (AKE) | **not demonstrated** | p1a_1 = 0.5506 deg <= 5.0 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %) |
 | `kpi_absolute_knowledge_error_ake_analysis` | Absolute knowledge error (AKE) | blocked | ge_5 has no value (no value, relation or pseudocode yet) |
 | `kpi_relative_pointing_error_rpe_verified` | Relative pointing error (RPE) | blocked | not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_relative_pointing_error_rpe_analysis` | Relative pointing error (RPE) | blocked | not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004) |
@@ -25,7 +25,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1052 not 
 | `kpi_slews_per_orbit_verified` | Slews per orbit | blocked | not stated: the requirement p2k_2 has no value (the case does not state req.spo); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_target_tracking_rate_verified` | Target-tracking rate | blocked | not stated: the requirement p2k_3 has no value (the case does not state req.track); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_maximum_body_rate_verified` | Maximum body rate | blocked | p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax) |
-| `kpi_detumble_time_verified` | Detumble time | **fail** | p3a_0 = 75.11 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
+| `kpi_detumble_time_verified` | Detumble time | **fail** | p3a_0 = 70.58 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
 | `kpi_detumble_time_analysis` | Detumble time | blocked | gq_0 has no value (no value, relation or pseudocode yet) |
 | `kpi_sun_acquisition_time_in_safe_mode_verified` | Sun-acquisition time in safe mode | blocked | not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_sun_acquisition_time_in_safe_mode_analysis` | Sun-acquisition time in safe mode | blocked | not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004) |
@@ -37,13 +37,13 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1052 not 
 | `kpi_momentum_dump_interval_verified` | Momentum dump interval | blocked | p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump) |
 | `kpi_momentum_dump_interval_analysis` | Momentum dump interval | blocked | gq_4 has no value (no value, relation or pseudocode yet) |
 | `kpi_adcs_mass_verified` | ADCS mass | blocked | p4a_0 has no value (evidence: no engine campaign of this case judges a metric against req.mass) |
-| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
-| `kpi_adcs_orbit_average_power_verified` | ADCS orbit-average power | **fail** | p4a_1 = 1.955 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
-| `kpi_adcs_orbit_average_power_analysis` | ADCS orbit-average power | blocked | gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_orbit_average_power_verified` | ADCS orbit-average power | **fail** | p4a_1 = 1.93 W <= 2.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
+| `kpi_adcs_orbit_average_power_analysis` | ADCS orbit-average power | blocked | gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_adcs_peak_power_verified` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_peak_power_analysis` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_volume_verified` | ADCS volume | blocked | p4a_3 has no value (evidence: no engine campaign of this case judges a metric against req.vol) |
-| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_rcs_propellant_per_year_verified` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_rcs_propellant_per_year_analysis` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 
@@ -281,16 +281,16 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1052 not 
 | `m3_3` | env | computed | 1.90107e-12 (SI) | density_worst(h, t_epoch) |
 | `m3_4` | env | computed | 7585.09 (SI) | circular_speed(r) |
 | `m3_5` | env | computed | 4.69452e-06 (SI) | m3_5(t_epoch) |
-| `p1a_0` | kpi | evidence | 0.5578 deg | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ape_los_p9973, 99.73 % of 12 runs |
-| `p1a_1` | kpi | evidence | 0.5519 deg | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ake_los_p9973, 99.73 % of 12 runs |
+| `p1a_0` | kpi | evidence | 0.5554 deg | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ape_los_p9973, 99.73 % of 12 runs |
+| `p1a_1` | kpi | evidence | 0.5506 deg | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): ake_los_p9973, 99.73 % of 12 runs |
 | `p1k_0` | kpi | stated | 10.0 Degree | the case, req.ape |
 | `p1k_1` | kpi | stated | 5.0 Degree | the case, req.ake |
 | `p2k_0` | kpi | stated | 60.0 Second | the case, req.slew |
 | `p2k_4` | kpi | stated | 2.0 DegreePerSecond | the case, req.wmax |
-| `p3a_0` | kpi | evidence | 75.11 min | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): detumble_time, the worst of 12 runs |
+| `p3a_0` | kpi | evidence | 70.58 min | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): detumble_time, the worst of 12 runs |
 | `p3k_0` | kpi | stated | 284.0 Minute | the case, req.detumble |
 | `p3k_5` | kpi | stated | 6.0 Hour | the case, req.dump |
-| `p4a_1` | kpi | evidence | 1.955 W | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): power_mean, the worst of 12 runs |
+| `p4a_1` | kpi | evidence | 1.93 W | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_3u): power_mean, the worst of 12 runs |
 | `p4k_0` | kpi | stated | 1.6 Kilogram | the case, req.mass |
 | `p4k_1` | kpi | stated | 2.0 Watt | the case, req.pavg |
 | `p4k_3` | kpi | stated | 1.0 Litre | the case, req.vol |
@@ -316,23 +316,23 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1052 not 
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1052), by why:**
+**Not computed (1053), by why:**
 
-- no value, relation or pseudocode yet: 768 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
+- no value, relation or pseudocode yet: 769 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
 - computed during a run (generated into adcs-sim): 47 (env_orbit_start, fsw_param_alloc, fsw_param_bdot_law, fsw_param_es_noise, fsw_param_gim_axis, fsw_param_gim_rate_max, fsw_param_gps_latency, fsw_param_gyro_arw, fsw_param_gyro_rrw, fsw_param_has_es, fsw_param_has_gps, fsw_param_has_gyro, …)
 - computed during a run (generated into adcs-pop): 23 (env_de440, env_density_model, env_drag_force, env_dtm2020_operational, env_dtm2020_research, env_earth_frames, env_eop, env_erp_force, env_exponential_atmosphere, env_force_model, env_gas_surface, env_geodetic, …)
 - computed during a run (by the flight software or the engine, at each step): 19 (act_cmg_axes, act_cmg_steering, dyn_kinematics, fdir_rotor_health, fdir_safe_mode, fdir_sensor_health, fsw_allocation, fsw_control, fsw_drivers, fsw_guidance, gdn_boresight_offset, gdn_guidance, …)
 - a relation, but no pseudocode yet: its author writes it: 18 (rk1_0, rk1_1, rk1_2, rk1_3, rk1_4, rk2_0, rk2_1, rk2_2, rk2_3, rk2_4, rk2_5, rk3_0, …)
+- its module has 8 functions and names none for this node (by its id or its output's symbol): 16 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gb_0, gb_1, gb_2, gb_3, gw_5, gw_6, l3_budget_row_03, …)
 - needs an input that has no value: 12 (env_activity_table, fsw_param_mtq_k1, fsw_param_mtq_k16, fsw_param_mtq_k2, fsw_param_mtq_lam16, fsw_param_sb_kd, fsw_param_sb_kp, gp_5, l3_pnt_row_09, rk4_0, rk4_1, rk4_2)
-- its module has 7 functions and names none for this node (by its id or its output's symbol): 9 (catalogue_datasheet_derive, design_sizing_sensors, gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08)
-- its module has 8 functions and names none for this node (by its id or its output's symbol): 9 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gw_5, gw_6, l3_budget_row_03, l3_budget_row_04)
 - its module has 6 functions and names none for this node (by its id or its output's symbol): 5 (design_power_system, design_sizing_rcs, l3_budget_row_05, vv_credibility, vv_sensitivity_search)
 - its module has 9 functions and names none for this node (by its id or its output's symbol): 5 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02, vv_statistical_regression)
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
-- its module has 13 functions and names none for this node (by its id or its output's symbol): 3 (design_loop_converge, design_loop_redundancy, design_loop_robustness)
+- its module has 14 functions and names none for this node (by its id or its output's symbol): 3 (design_loop_converge, design_loop_redundancy, design_loop_robustness)
 - its module has 2 functions and names none for this node (by its id or its output's symbol): 3 (l3_fmr_row_14, l3_fmr_row_15, sens_power)
+- its module has 7 functions and names none for this node (by its id or its output's symbol): 2 (catalogue_datasheet_derive, design_sizing_sensors)
 - its module has 5 functions and names none for this node (by its id or its output's symbol): 2 (ctl_margin_loops, gp_4)
 - its module has 20 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 3 functions and names none for this node (by its id or its output's symbol): 1 (env_wind_model)
@@ -384,13 +384,13 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1052 not 
 
 ## ais_img_3u
 
-From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1050 not computed, 204 stated. Closures: 33 blocked, 4 fail, 1 pass.
+From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1051 not computed, 204 stated. Closures: 33 blocked, 2 fail, 2 not demonstrated, 1 pass.
 
 | Closure | KPI | Answer | Why |
 |---|---|---|---|
-| `kpi_absolute_pointing_error_ape_verified` | Absolute pointing error (APE) | **fail** | p1a_0 = 57.59 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %) |
+| `kpi_absolute_pointing_error_ape_verified` | Absolute pointing error (APE) | **not demonstrated** | p1a_0 = 0.003998 deg <= 0.01 Degree (p1k_0); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %) |
 | `kpi_absolute_pointing_error_ape_analysis` | Absolute pointing error (APE) | blocked | gp_5 has no value (needs terms[1] from gp_0 (not computed), terms[2] from gp_1 (not computed), terms[3] from gp_2 (not computed), terms[4] from gp_3 (not computed), terms[5] from gp_4 (not computed)) |
-| `kpi_absolute_knowledge_error_ake_verified` | Absolute knowledge error (AKE) | **fail** | p1a_1 = 0.03396 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 0 of 12 runs within it, to show 99.73 %: fail (R <= 0.2209 at 95 %) |
+| `kpi_absolute_knowledge_error_ake_verified` | Absolute knowledge error (AKE) | **not demonstrated** | p1a_1 = 0.002689 deg <= 0.005 Degree (p1k_1); read temporal at 99.73 %; 12 of 12 runs within it, to show 99.73 %: not demonstrated (R >= 0.78 at 95 %) |
 | `kpi_absolute_knowledge_error_ake_analysis` | Absolute knowledge error (AKE) | blocked | ge_5 has no value (no value, relation or pseudocode yet) |
 | `kpi_relative_pointing_error_rpe_verified` | Relative pointing error (RPE) | blocked | not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_relative_pointing_error_rpe_analysis` | Relative pointing error (RPE) | blocked | not stated: the requirement p1k_2 has no value (the case does not state req.rpe); a person states it, the developer's proposal is not one (DR-design-004) |
@@ -405,7 +405,7 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1050 not 
 | `kpi_slews_per_orbit_verified` | Slews per orbit | blocked | not stated: the requirement p2k_2 has no value (the case does not state req.spo); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_target_tracking_rate_verified` | Target-tracking rate | blocked | not stated: the requirement p2k_3 has no value (the case does not state req.track); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_maximum_body_rate_verified` | Maximum body rate | blocked | p2a_4 has no value (evidence: no engine campaign of this case judges a metric against req.wmax) |
-| `kpi_detumble_time_verified` | Detumble time | **fail** | p3a_0 = 68.66 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
+| `kpi_detumble_time_verified` | Detumble time | **fail** | p3a_0 = 2.142 min <= 284.0 Minute (p3k_0); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
 | `kpi_detumble_time_analysis` | Detumble time | blocked | gq_0 has no value (no value, relation or pseudocode yet) |
 | `kpi_sun_acquisition_time_in_safe_mode_verified` | Sun-acquisition time in safe mode | blocked | not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_sun_acquisition_time_in_safe_mode_analysis` | Sun-acquisition time in safe mode | blocked | not stated: the requirement p3k_1 has no value (the case does not state req.sunacq); a person states it, the developer's proposal is not one (DR-design-004) |
@@ -417,13 +417,13 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1050 not 
 | `kpi_momentum_dump_interval_verified` | Momentum dump interval | blocked | p3a_5 has no value (evidence: no engine campaign of this case judges a metric against req.dump) |
 | `kpi_momentum_dump_interval_analysis` | Momentum dump interval | blocked | gq_4 has no value (no value, relation or pseudocode yet) |
 | `kpi_adcs_mass_verified` | ADCS mass | blocked | p4a_0 has no value (evidence: no engine campaign of this case judges a metric against req.mass) |
-| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
-| `kpi_adcs_orbit_average_power_verified` | ADCS orbit-average power | **fail** | p4a_1 = 3.576 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
-| `kpi_adcs_orbit_average_power_analysis` | ADCS orbit-average power | blocked | gb_1 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_mass_analysis` | ADCS mass | blocked | gb_0 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_orbit_average_power_verified` | ADCS orbit-average power | **fail** | p4a_1 = 5.453 W <= 6.0 Watt (p4k_1); read each run; 12 of 12 runs within it: fail (the selected design is marked infeasible) |
+| `kpi_adcs_orbit_average_power_analysis` | ADCS orbit-average power | blocked | gb_1 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_adcs_peak_power_verified` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_peak_power_analysis` | ADCS peak power | blocked | not stated: the requirement p4k_2 has no value (the case does not state req.ppk); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_adcs_volume_verified` | ADCS volume | blocked | p4a_3 has no value (evidence: no engine campaign of this case judges a metric against req.vol) |
-| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 7 functions and names none for this node (by its id or its output's symbol)) |
+| `kpi_adcs_volume_analysis` | ADCS volume | blocked | gb_3 has no value (its module has 8 functions and names none for this node (by its id or its output's symbol)) |
 | `kpi_rcs_propellant_per_year_verified` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 | `kpi_rcs_propellant_per_year_analysis` | RCS propellant per year | blocked | not stated: the requirement p4k_4 has no value (the case does not state req.prop); a person states it, the developer's proposal is not one (DR-design-004) |
 
@@ -661,18 +661,18 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1050 not 
 | `m3_3` | env | computed | 1.90107e-12 (SI) | density_worst(h, t_epoch) |
 | `m3_4` | env | computed | 7585.09 (SI) | circular_speed(r) |
 | `m3_5` | env | computed | 4.69452e-06 (SI) | m3_5(t_epoch) |
-| `p1a_0` | kpi | evidence | 57.59 deg | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ape_los_p9973, 99.73 % of 12 runs |
-| `p1a_1` | kpi | evidence | 0.03396 deg | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): ake_los_p9973, 99.73 % of 12 runs |
+| `p1a_0` | kpi | evidence | 0.003998 deg | the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): ape_los_p9973, 99.73 % of 12 runs |
+| `p1a_1` | kpi | evidence | 0.002689 deg | the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): ake_los_p9973, 99.73 % of 12 runs |
 | `p1k_0` | kpi | stated | 0.01 Degree | the case, req.ape |
 | `p1k_1` | kpi | stated | 0.005 Degree | the case, req.ake |
 | `p1k_4` | kpi | stated | 0.005 DegreePerSecond | the case, req.rks |
 | `p2k_0` | kpi | stated | 60.0 Second | the case, req.slew |
 | `p2k_1` | kpi | stated | 20.0 Second | the case, req.settle |
 | `p2k_4` | kpi | stated | 2.0 DegreePerSecond | the case, req.wmax |
-| `p3a_0` | kpi | evidence | 68.66 min | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): detumble_time, the worst of 12 runs |
+| `p3a_0` | kpi | evidence | 2.142 min | the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): detumble_time, the worst of 12 runs |
 | `p3k_0` | kpi | stated | 284.0 Minute | the case, req.detumble |
 | `p3k_5` | kpi | stated | 6.0 Hour | the case, req.dump |
-| `p4a_1` | kpi | evidence | 3.576 W | the design loop's Monte Carlo of the selected family mtq_fmr (mc_dispatch_ais_img_3u): power_mean, the worst of 12 runs |
+| `p4a_1` | kpi | evidence | 5.453 W | the design loop's Monte Carlo of the selected family mtq_fmr_rcs (mc_dispatch_ais_img_3u): power_mean, the worst of 12 runs |
 | `p4k_0` | kpi | stated | 1.85 Kilogram | the case, req.mass |
 | `p4k_1` | kpi | stated | 6.0 Watt | the case, req.pavg |
 | `p4k_3` | kpi | stated | 1.0 Litre | the case, req.vol |
@@ -698,23 +698,23 @@ From the merged releases (design.tndb). Rows: 60 computed, 4 evidence, 1050 not 
 | `vv_record_step_default` | vv | stated | 1 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, record_dt_s, 1.0)) |
 | `vv_run_duration_default` | vv | stated | 600 | the design, 1.0.0 code: engine/crates/adcs-sim/src/config.rs build (json::f(time, duration_s, 600.0)) |
 
-**Not computed (1050), by why:**
+**Not computed (1051), by why:**
 
-- no value, relation or pseudocode yet: 768 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
+- no value, relation or pseudocode yet: 769 (act__cmg, act__vscmg, cas, cat, cf, cf_1, cf_4, cf_5, ci1, ci1_0, ci1_1, ci1_2, …)
 - computed during a run (generated into adcs-sim-core): 72 (act_cmg_model, act_rotor_set, act_rotor_telemetry, act_vscmg_gimbal_limits, act_vscmg_model, dyn_flexible_mode, dyn_initial_state, dyn_rigid_body, dyn_rotor_coupling, dyn_total_momentum, env_calendar_time, env_moon_fast, …)
 - computed during a run (generated into adcs-sim): 47 (env_orbit_start, fsw_param_alloc, fsw_param_bdot_law, fsw_param_es_noise, fsw_param_gim_axis, fsw_param_gim_rate_max, fsw_param_gps_latency, fsw_param_gyro_arw, fsw_param_gyro_rrw, fsw_param_has_es, fsw_param_has_gps, fsw_param_has_gyro, …)
 - computed during a run (generated into adcs-pop): 23 (env_de440, env_density_model, env_drag_force, env_dtm2020_operational, env_dtm2020_research, env_earth_frames, env_eop, env_erp_force, env_exponential_atmosphere, env_force_model, env_gas_surface, env_geodetic, …)
 - computed during a run (by the flight software or the engine, at each step): 19 (act_cmg_axes, act_cmg_steering, dyn_kinematics, fdir_rotor_health, fdir_safe_mode, fdir_sensor_health, fsw_allocation, fsw_control, fsw_drivers, fsw_guidance, gdn_boresight_offset, gdn_guidance, …)
 - a relation, but no pseudocode yet: its author writes it: 18 (rk1_0, rk1_1, rk1_2, rk1_3, rk1_4, rk2_0, rk2_1, rk2_2, rk2_3, rk2_4, rk2_5, rk3_0, …)
+- its module has 8 functions and names none for this node (by its id or its output's symbol): 16 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gb_0, gb_1, gb_2, gb_3, gw_5, gw_6, l3_budget_row_03, …)
 - needs an input that has no value: 12 (env_activity_table, fsw_param_mtq_k1, fsw_param_mtq_k16, fsw_param_mtq_k2, fsw_param_mtq_lam16, fsw_param_sb_kd, fsw_param_sb_kp, gp_5, l3_pnt_row_09, rk4_0, rk4_1, rk4_2)
-- its module has 7 functions and names none for this node (by its id or its output's symbol): 9 (catalogue_datasheet_derive, design_sizing_sensors, gb_0, gb_1, gb_2, gb_3, l3_budget_row_06, l3_budget_row_07, l3_budget_row_08)
-- its module has 8 functions and names none for this node (by its id or its output's symbol): 9 (ctl_floquet_certificate, design_sizing_cmg, design_sizing_fmr, design_sizing_rw, design_sizing_vscmg, gw_5, gw_6, l3_budget_row_03, l3_budget_row_04)
 - its module has 6 functions and names none for this node (by its id or its output's symbol): 5 (design_power_system, design_sizing_rcs, l3_budget_row_05, vv_credibility, vv_sensitivity_search)
 - its module has 9 functions and names none for this node (by its id or its output's symbol): 5 (design_sizing_mtq, gm_4, gm_5, l3_budget_row_02, vv_statistical_regression)
 - computed during a run (generated into flight): 5 (env_time_frames, fsw_estimation, fsw_modes, fsw_steplaws, nav_onboard_orbit)
 - its module has 4 functions and names none for this node (by its id or its output's symbol): 4 (env_field_error, fsw_clock, fsw_param_rw_Klqr, l3_fmr_row_07)
-- its module has 13 functions and names none for this node (by its id or its output's symbol): 3 (design_loop_converge, design_loop_redundancy, design_loop_robustness)
+- its module has 14 functions and names none for this node (by its id or its output's symbol): 3 (design_loop_converge, design_loop_redundancy, design_loop_robustness)
 - its module has 2 functions and names none for this node (by its id or its output's symbol): 3 (l3_fmr_row_14, l3_fmr_row_15, sens_power)
+- its module has 7 functions and names none for this node (by its id or its output's symbol): 2 (catalogue_datasheet_derive, design_sizing_sensors)
 - its module has 5 functions and names none for this node (by its id or its output's symbol): 2 (ctl_margin_loops, gp_4)
 - its module has 20 functions and names none for this node (by its id or its output's symbol): 2 (gw_2, l3_budget_row_01)
 - its module has 3 functions and names none for this node (by its id or its output's symbol): 1 (env_wind_model)
