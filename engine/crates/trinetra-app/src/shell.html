@@ -11392,7 +11392,7 @@ function summary(db, meta) {
 }
 
 /** Open a design database from its bytes; a file that is not one is refused by its name. */
-function openBytes(name, bytes) {
+function openBytes(name, bytes, quiet = false) {
   if (app.design && app.design.db) app.design.db.close();
   app.design = null;
   app.see = null;
@@ -11404,7 +11404,7 @@ function openBytes(name, bytes) {
   app.see = loadDesign(r.db, r.meta);
   setStatus(`Opened ${name}`);
   if (app.mode === "app") fetchEvidence(app.see);
-  return render();
+  return quiet ? undefined : render();
 }
 
 /** The installed app serves the runs that judge each case (GET /v1/evidence): the Health view reads them; a design the app
@@ -11536,8 +11536,9 @@ async function buildFromDrive(drive) {
     if (!r.ok || j.ok === false) return refuse(j.error || `${r.status} ${r.statusText}`);
     const f = await appDesignFile();
     if (!f) return refuse(`The app built today's design from ${path} but has no file to give back.`);
-    await openBytes(f.name, f.bytes);
-    return await groupsFromApp();
+    await openBytes(f.name, f.bytes, true);      // one render, with the drive's groups already read: a second one a moment later would wipe what a person had begun to type
+    await groupsFromApp(true);
+    return render();
   } catch (e) {
     return refuse(`The app did not answer (${e.message}).`);
   } finally { app.building = false; }
