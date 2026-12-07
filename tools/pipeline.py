@@ -105,14 +105,25 @@ def run_case(case, a, modes, families, build):
     if held.exists():
         shutil.rmtree(held)
     knobs, variants_on, history, log = {"scale": {}}, set(), {}, []
-    it, robust, first, moves = 0, [], 1, 0
+    it, robust, first, moves, refusal = 0, [], 1, 0, None
     # the robustness passes: each move of node robust is flown and checked at the next pass (Y6); a move that did not help is
     # undone and the loop flies the knobs it undid to again, which is not a move
     while True:
       for it in range(first, a.max_iter + 1):
           print(f" iteration {it}: knobs {json.dumps(knobs)}")
           S(1, f"{case}, iteration {it}")
-          sized, sizing = node_size(case, it, knobs)
+          try:
+              sized, sizing = node_size(case, it, knobs)
+          except SystemExit as e:
+              # a node that refuses by name (no feasible design for the knobs the loop proposed) ends the loop as blocked: the
+              # iterations it has are written, with the refusal's text, and the steps that can run do
+              if not log:
+                  raise
+              refusal = f"iteration {it}: {e}"
+              log[-1]["blocked"] = list(log[-1]["blocked"]) + [f"refused: {refusal}"]
+              it, knobs = log[-1]["iteration"], log[-1]["knobs"]
+              print(f"  blocked: {refusal}")
+              break
           S(2, f"{case}, iteration {it}")
           tests = node_matrix(case, it, sized, modes, variants_on, [int(s) for s in a.seeds.split(",")], a.jobs, build, history.get("_tuned", []))
           S(3, f"{case}, iteration {it}")
@@ -136,8 +147,10 @@ def run_case(case, a, modes, families, build):
           if not changes:
               break
           knobs, variants_on = knobs2, variants2
-      converged = not log[-1]["changes"]
+      converged = not log[-1]["changes"] and refusal is None
       sel["converged"], sel["iterations"], sel["knobs"] = converged, it, knobs
+      if refusal:
+          sel["refusal"] = refusal
       sel["class"] = sizing["class"]
       sel["sensors"] = [f["slot"] for f in json.loads((sized / "products" / f"SZ-{case}-{sel['selected']}.json").read_text())["fill"]
                         if f["slot"] not in ("coils", "wheels", "rings", "cmg", "vscmg", "rcs")]
@@ -148,7 +161,7 @@ def run_case(case, a, modes, families, build):
       print(f"  -> {sel['selected']} ({sel['status']}) with the fault campaign counted ({sel['fault_policy']})")
       # redundancy: a fluid-ring family that does not survive losing a ring gets the spare ring, and the
       # loop sizes, flies and converges again (its mass levers then work against the case budget)
-      knobs2, changes = node_redundancy(sel, knobs)
+      knobs2, changes = node_redundancy(sel, knobs) if refusal is None else (knobs, [])
       if changes:
           robust.append({"after_iteration": it, "family": sel["selected"], "fault_gaps": sel["families"][sel["selected"]].get("fault_gaps", []),
                          "changes": changes, "blocked": []})
