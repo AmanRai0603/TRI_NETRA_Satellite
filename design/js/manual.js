@@ -2539,6 +2539,56 @@ export const MANUAL = {
     }
    ]
   },
+  "mywork": {
+   "app": "mywork",
+   "steps": [
+    {
+     "target": "who-roles",
+     "text": "From the group files of the drive: the roles your key is registered for, and where each comes from. A key registered nowhere is told so by name.",
+     "title": "Your roles"
+    },
+    {
+     "target": "mywork-behind",
+     "text": "The nodes you own that fail, are refused, blocked, open or unproven, worst first. Each has its one next step and a link to the node.",
+     "title": "Your nodes that are behind"
+    },
+    {
+     "target": "mywork-unsigned",
+     "text": "The nodes you own whose release no person has signed yet, each with the step that signs it.",
+     "title": "Your nodes that are unsigned"
+    },
+    {
+     "target": "mywork-later-requests",
+     "text": "Requests, issues, previews, releases at your valve and decisions arrive with the later steps; each says which, and none is invented before then.",
+     "title": "What arrives later"
+    },
+    {
+     "target": "key-close",
+     "text": "Forgets the opened key from memory. Closing the page does the same.",
+     "title": "Close your key"
+    }
+   ]
+  },
+  "mywork-key": {
+   "app": "mywork",
+   "steps": [
+    {
+     "target": "open-key",
+     "text": "Who you are here is your key: choose your key file (a .tnkey). It is read on this computer and goes nowhere.",
+     "title": "Open your key file"
+    },
+    {
+     "target": "key-passphrase",
+     "text": "Type the passphrase you chose when the key was made. A wrong one is refused by name and nothing is opened. The key is held in memory for this session only.",
+     "title": "Your passphrase"
+    },
+    {
+     "target": "key-remember",
+     "text": "Optional. Only the sealed key file, still locked, is kept in this browser, so next time you skip choosing the file. The passphrase is always asked.",
+     "title": "Remember it on this computer"
+    }
+   ]
+  },
   "node-list": {
    "app": "node",
    "steps": [
@@ -2664,7 +2714,7 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-tab=\"My work\"]",
-     "text": "My work, Node, System, Programme and Explore. Each says which step of the build fills it; the earlier pages still do their work meanwhile.",
+     "text": "My work, Node, System, Programme and Explore. My work opens first: open your key there and it lists what needs you. Each of the others says which step of the build fills it; the earlier pages still do their work meanwhile.",
      "title": "The workspaces"
     },
     {

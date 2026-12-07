@@ -24,6 +24,8 @@ static PAGE: &str = include_str!("page.html");
 static SHELL: &str = include_str!("shell.html");
 /// the design database the shell built or was given: it comes before the engine's own design file
 static OPENED: Mutex<Option<PathBuf>> = Mutex::new(None);
+/// the drive folder today's design was last built from: its group files tell the page who the people are (S8.10)
+static DRIVE: Mutex<Option<PathBuf>> = Mutex::new(None);
 static ICON: &[u8] = include_bytes!("../icon/trinetra.png");
 /// one flight at a time: a second request while one flies is told so, not queued
 static FLYING: Mutex<()> = Mutex::new(());
@@ -33,6 +35,8 @@ pub fn route(r: &Request, port: u16) -> Response {
         ("GET", "/") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: SHELL.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/legacy") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: PAGE.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/v1/design/file") => design_file_bytes(),
+        ("GET", "/v1/drive") => drive_groups(),
+        ("GET", "/v1/drive/group") => drive_group_file(r),
         ("GET", "/v1/evidence") => evidence(r),
         ("POST", "/v1/design/build") => design_build(r),
         ("GET", "/icon.png") => Response { status: 200, kind: "image/png", body: ICON.to_vec(), extra: vec![] },
@@ -128,6 +132,33 @@ fn design_file_bytes() -> Response {
     }
 }
 
+/// GET /v1/drive: the drive today's design was built from and its groups (the folders of groups/ that hold their group file).
+fn drive_groups() -> Response {
+    let Some(drive) = DRIVE.lock().unwrap_or_else(|p| p.into_inner()).clone() else {
+        return Response::error(404, "no drive is known: build today's design from a drive folder first");
+    };
+    let groups = drive.join("groups");
+    let mut ids: Vec<String> = std::fs::read_dir(&groups).map(|d| d.filter_map(|e| e.ok())
+        .filter(|e| e.path().is_dir()).filter_map(|e| e.file_name().into_string().ok())
+        .filter(|n| groups.join(n).join(format!("{n}.group.tndb")).is_file()).collect()).unwrap_or_default();
+    ids.sort();
+    Response::json(200, &json!({"drive": drive.display().to_string(), "groups": ids}))
+}
+
+/// GET /v1/drive/group?id=G: that group's file (groups/G/G.group.tndb) as the drive holds it, for the page to read who the people are.
+fn drive_group_file(r: &Request) -> Response {
+    let Some(id) = r.param("id") else { return Response::error(400, "which group? (?id=fdir)") };
+    if let Err(e) = adcs_sim::config::check_id("group", &id) { return failed(&e); }
+    let Some(drive) = DRIVE.lock().unwrap_or_else(|p| p.into_inner()).clone() else {
+        return Response::error(404, "no drive is known: build today's design from a drive folder first");
+    };
+    let f = drive.join("groups").join(&id).join(format!("{id}.group.tndb"));
+    match std::fs::read(&f) {
+        Ok(b) => Response { status: 200, kind: "application/octet-stream", body: b, extra: vec![] },
+        Err(_) => Response::error(404, &format!("group {id} has no group file on the drive")),
+    }
+}
+
 fn read_json(p: &Path) -> Option<Value> { std::fs::read_to_string(p).ok().and_then(|s| serde_json::from_str(&s).ok()) }
 
 /// GET /v1/evidence?case=C&case=D: the evidence the page's closures and health map judge, which the design database does not
@@ -217,6 +248,7 @@ fn design_build(r: &Request) -> Response {
     }
     if let Err(e) = std::fs::rename(&tmp, &out) { return Response::error(500, &format!("the built design could not be put at {}: {e}", out.display())); }
     *OPENED.lock().unwrap_or_else(|p| p.into_inner()) = Some(out.clone());
+    *DRIVE.lock().unwrap_or_else(|p| p.into_inner()) = Some(dp.to_path_buf());
     let count = |sql: &str| -> i64 {
         rusqlite::Connection::open_with_flags(&out, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).and_then(|c| c.query_row(sql, [], |r| r.get(0))).unwrap_or(-1)
     };
@@ -444,6 +476,21 @@ mod t {
         let r = route(&req("POST", "/v1/design/build", "", &format!(r#"{{"drive":"{}"}}"#, std::env::temp_dir().display().to_string().replace('\\', "/"))), 7788);
         assert!(body(&r)["error"].as_str().unwrap().contains("no groups folder"));
         assert_eq!(route(&req("DELETE", "/v1/runs", "", ""), 7788).status, 404, "a method a route does not take");
+        // the drive's people (S8.10): no drive known is said; a group is named by id, inside the drive's groups folder, or refused
+        assert_eq!(route(&req("GET", "/v1/drive", "", ""), 7788).status, 404);
+        assert_eq!(route(&req("GET", "/v1/drive/group", "", ""), 7788).status, 400);
+        assert_eq!(route(&req("GET", "/v1/drive/group", "id=..%2Fx", ""), 7788).status, 400);
+        assert_eq!(route(&req("GET", "/v1/drive/group", "id=fdir", ""), 7788).status, 404);
+        let dd = store.join("a_drive");
+        std::fs::create_dir_all(dd.join("groups/fdir")).unwrap();
+        std::fs::create_dir_all(dd.join("groups/empty")).unwrap();
+        std::fs::write(dd.join("groups/fdir/fdir.group.tndb"), b"group file bytes").unwrap();
+        *DRIVE.lock().unwrap() = Some(dd.clone());
+        assert_eq!(body(&route(&req("GET", "/v1/drive", "", ""), 7788))["groups"], json!(["fdir"]), "only a folder with its group file is a group");
+        let gf = route(&req("GET", "/v1/drive/group", "id=fdir", ""), 7788);
+        assert!(gf.status == 200 && gf.body == b"group file bytes");
+        assert_eq!(route(&req("GET", "/v1/drive/group", "id=empty", ""), 7788).status, 404);
+        *DRIVE.lock().unwrap() = None;
         // the evidence: a case is named; what the store holds for it is served as the files the tools read, nothing is made up
         assert_eq!(route(&req("GET", "/v1/evidence", "", ""), 7788).status, 400);
         assert_eq!(route(&req("GET", "/v1/evidence", "case=..%2Fx", ""), 7788).status, 400);
