@@ -23,7 +23,7 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 | run a case | desktop app `POST /v1/run` (one scenario, C or Rust FSW, seed, duration) | | |
 | campaigns, sweeps | `tools/engine_campaigns.py` (Python; reads the data folder, not the design) | soft-OILS CPI sweep | in the app; a general sweep; campaigns from the design |
 | soft OILS | `tools/engine_oils.py`, `tools/oils_gate.py`, `adcs run --fsw qemu` | | in the app (`oils: None`) |
-| variation and impact | `adcs run --set k=v` (kept in the run's manifest), `.tncase` tables in the schema | | a variation file, its runner, the diff of closures, KPIs and budgets |
+| variation and impact | `adcs run --set k=v` (kept in the run's manifest), `.tncase` tables in the schema; S8.7: `design/js/variation.js` (file, impact), Explore, Variations; `POST /v1/variation/run` | | |
 | system budgets | `tools/pointing_budget.py`, `tools/margins.py`, `tools/floquet.py`, soft-OILS CPU and deadline, `tools/fsw_stack.py` (stack) | mass and power only inside the design loop | one budget view; flash and RAM |
 | flight build and seal | `tools/flight_build.py` gen, seal, verify, which | | in the app; signed images |
 | keys and signing | `keys.rs`, `chain.rs`, `content.rs`, `tnkeys.js`, `tncontent.js` (cross-tested) | | any CLI or screen that uses them; pages sign by name |
@@ -92,3 +92,19 @@ sign over an open request); the subsystem engineer seals the group (releases/<g>
 behind, waiting for its checker or for an acknowledgement); today's design is rebuilt in the installed app (the page says it needs it); every release of
 the drive is shown to anyone with it open: who sealed, when, which version, whether the signature holds. A node is sealed `unconfirmed` with its
 signatures as the reason: the legacy `confirmed` (a checked-by line and an outside test vector) is not part of signing. Left: updating the base (W12).
+
+**S8.7** is variations and impact in the page and the installed app (`design/js/variation.js` logic, `design/js/variation_view.js` screen in Explore,
+Variations, `design/js/variation_cli.mjs` for the tools; the server's `engine/crates/trinetra-app/src/variation.rs`, `POST /v1/variation/run`;
+`tests/test_variation.py`, `tests/browser/variation.test.mjs`, class `VariationBrowser` in `tests/test_pages.py`, the S8.7 block of the app's route
+test). A variation is a `.tncase` (D4): its base case and scenario, the design it was made on, and its lines, each a case row (value and range), a stated
+node, or a run setting (`engine.`, `fsw.`, `time.` ... as `adcs run --set` takes it); anything else, a value outside its range, a key given twice or a
+variation that changes nothing is refused by name. Saved, it is the person's file, never the design. Its impact against the open design: where each line
+acts (a case row: closures, budgets and the run; a node: the closures only, the engine flies the design's stated value; a setting: the run only), the
+closures and nodes that move (equal to `tools/health.py` on a copy of the design with the variation written in) and every budget line before and after
+(equal to `tests/system_expect.py` on that copy). In the installed app it flies beside its base, the same flight software, seed and duration (C, Rust,
+or soft OILS on the emulated OBC; refused by name with what is missing): the derived case is written in the store under `variations/<id>/`, the settings
+go in as `--set`, both runs carry `variation.json` (the id, the file's SHA-256, its role, the base run, what was flown, the hash of the configuration
+the flight software booted with) and are listed with it; the screen shows each KPI of the two manifests and, from two soft-OILS runs, the budget's
+flown lines (CPU load, deadline) from those runs. No engine crate other than `trinetra-app` was changed. Left: a variation's own Monte Carlo and
+campaigns (a closure judged by runs is judged on the design's runs, said on the screen); `kpi_verdict_confidence` is read by `tools/evaluate.py` from
+`data/stated.json`, not the design, so a variation of that node moves the page's closure and not the tool's (a page/tool difference older than S8.7).

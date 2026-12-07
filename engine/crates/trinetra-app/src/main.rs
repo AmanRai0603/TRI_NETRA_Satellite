@@ -21,6 +21,7 @@ mod campaign;
 mod drive_fs;
 mod http;
 mod routes;
+mod variation;
 
 use std::io::Read;
 use std::net::{SocketAddr, TcpListener, TcpStream};

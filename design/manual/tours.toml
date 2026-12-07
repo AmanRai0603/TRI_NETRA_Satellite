@@ -108,6 +108,17 @@ steps = [
 ]
 
 
+[tour.variation]
+app = "variation"
+steps = [
+  { target = "var-id", title = "A variation of a case", text = "Name it, choose the case it varies and the scenario to fly it in. It is kept as a case file of its own (.tncase), in your folder; the design is never changed." },
+  { target = "var-key", title = "What it changes", text = "A row of the case (a value, or its range), a stated node of the design, or a run setting such as a flight software parameter (fsw.<name>). Anything else is refused by name and not taken." },
+  { target = "var-add", title = "Its impact on the design", text = "Each change is checked against the open design when it is added. Below: where each change acts, the closures and nodes that move, and every budget line before and after, worked out here against the design as it is." },
+  { target = "var-save", title = "Keep it", text = "Saved as <name>.tncase: its base case, the design it was made on and its changes. Open it again to see its impact on a later design." },
+  { target = "var-lines", title = "Fly it beside its base", text = "Its changes are listed here. In the installed app (Fly it, below): the base and the variation flown the same way (C, Rust, or soft OILS on the emulated flight computer), both runs tagged with the variation, and each KPI of the two compared. What cannot fly is refused here by name." },
+]
+
+
 [tour.system]
 app = "system"
 steps = [
