@@ -87,7 +87,7 @@ class BuiltIn(unittest.TestCase):
                  "env_time_scales", "env_geodetic", "env_earth_frames", "env_iau2006", "env_tidal_eop"}
         # a later revision may replace a method (S12.4a: the leap-second status in env_time_scales): the method's origin then
         # names that revision, and the node's history still says S7.3 transcribed it, unsigned
-        replaced = {"env_time_scales": "S12.4a", "env_time_frames": "S12.6a", "l3_dist_row_08": "S12.7b"}   # S12.6a: the field is IGRF-14's; S12.7a: and interpolated between refreshes; S12.7b: and its error
+        replaced = {"env_time_scales": "S12.4a", "env_time_frames": "S12.6a", "l3_dist_row_08": "S12.7b", "env_earth_frames": "S13.16"}   # S12.6a: the field is IGRF-14's; S12.7a: and interpolated between refreshes; S12.7b: and its error
         for nid in moved:
             _k, x = self.nodes[nid]
             self.assertEqual(self.beh(nid), "method", nid)
@@ -642,7 +642,7 @@ end
                 _k, x = self.nodes[nid]
                 rows = {(s, f): (v, o) for s, f, v, o in x["body"]["content"]}
                 self.assertEqual(self.beh(nid), "method", nid)
-                self.assertTrue(any(rows[("code", "pseudocode")][1].startswith(path + f" (the developer's revision {r}") for r in ("S7.15", "S11.8", "S12.9b", "S12.12", "S12.13", "S13.10")), nid)   # S13.10 revised the loop's robustness rule (Y6); S11.8 revised the sizing (Y2, Y4, Y5, Y1), S12.9b its survey (P6), S12.12 its blanks, slew and propellant factors (Y14, Y15, Y17, Y18)
+                self.assertTrue(any(rows[("code", "pseudocode")][1].startswith(path + f" (the developer's revision {r}") for r in ("S7.15", "S11.8", "S12.9b", "S12.12", "S12.13", "S13.10", "S13.16")), nid)   # S13.10 revised the loop's robustness rule (Y6); S11.8 revised the sizing (Y2, Y4, Y5, Y1), S12.9b its survey (P6), S12.12 its blanks, slew and propellant factors (Y14, Y15, Y17, Y18)
                 self.assertTrue(rows[("code", "transcribes")][0], nid)
                 self.assertEqual(rows[("code", "generate")][0], "adcs-design, adcs-sim" if path == "design/sizebudget.pc" else "adcs-design", nid)   # S11.8: the run counts a sensor line's units by budget_line
                 self.assertEqual(x["sealed_as"], "unconfirmed", nid)
