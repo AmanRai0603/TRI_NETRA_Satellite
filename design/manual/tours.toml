@@ -58,3 +58,18 @@ steps = [
   { target = "[data-tab=\"Assemble\"]", title = "Assemble", text = "The checks across your nodes, the stage signatures, and why each node is not yet confirmed." },
   { target = "[data-tab=\"Release\"]", title = "Release", text = "Seal the group's release (only the lead), compare releases, re-issue a node, import node forms." },
 ]
+
+[tour.shell-start]
+app = "shell"
+steps = [
+  { target = "open-file", title = "Open a design database", text = "Open a design.tndb: today's design, or a released one. Its groups and nodes are counted at the top." },
+  { target = "open-folder", title = "Or a drive folder", text = "Open the shared drive's folder (the one with groups and cases in it) and the newest built design.tndb in it is read." },
+  { target = "help", title = "Help is always here", text = "Guides for every role, the glossary, the journey of a node, and this tour again." },
+]
+
+[tour.shell-open]
+app = "shell"
+steps = [
+  { target = "[data-tab=\"My work\"]", title = "The workspaces", text = "My work, Node, System, Programme and Explore. Each says which step of the build fills it; the earlier pages still do their work meanwhile." },
+  { target = "open-file", title = "Open another design", text = "Open a different design.tndb at any time; the header names the one that is open." },
+]

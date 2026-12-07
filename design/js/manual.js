@@ -2568,6 +2568,41 @@ export const MANUAL = {
      "title": "Help is always here"
     }
    ]
+  },
+  "shell-open": {
+   "app": "shell",
+   "steps": [
+    {
+     "target": "[data-tab=\"My work\"]",
+     "text": "My work, Node, System, Programme and Explore. Each says which step of the build fills it; the earlier pages still do their work meanwhile.",
+     "title": "The workspaces"
+    },
+    {
+     "target": "open-file",
+     "text": "Open a different design.tndb at any time; the header names the one that is open.",
+     "title": "Open another design"
+    }
+   ]
+  },
+  "shell-start": {
+   "app": "shell",
+   "steps": [
+    {
+     "target": "open-file",
+     "text": "Open a design.tndb: today's design, or a released one. Its groups and nodes are counted at the top.",
+     "title": "Open a design database"
+    },
+    {
+     "target": "open-folder",
+     "text": "Open the shared drive's folder (the one with groups and cases in it) and the newest built design.tndb in it is read.",
+     "title": "Or a drive folder"
+    },
+    {
+     "target": "help",
+     "text": "Guides for every role, the glossary, the journey of a node, and this tour again.",
+     "title": "Help is always here"
+    }
+   ]
   }
  }
 };

@@ -1,0 +1,233 @@
+// shell_app.js -- TRI-NETRA, the one shell (docs/S8_INVENTORY.md S8.2; docs/OPERATING_2_0.md section 4):
+// the same screens installed and as a page. It opens a design database (a .tndb, format 3) or a 2.0
+// drive folder, names the design it opened, and holds the five workspaces' frame (My work, Node,
+// System, Programme, Explore), each saying honestly which later step fills it.
+//
+// One code path for the screens, two thin adapters for where the database comes from:
+//   - the page, from file://: sql.js reads the .tndb the person opens, or the newest built design in
+//     the drive folder they open (File System Access API);
+//   - the installed app (found by POST /v1/ping): GET /v1/design/file gives the database the app has
+//     open, and POST /v1/design/build {drive} makes today's design from a drive folder on the computer.
+// Built by tools/pages.py into apps/TRI-NETRA.html and into the installed app (shell.html).
+// Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
+import { h, fill, button, fileButton, field, banner, badge, section, toolbar, spacer, kv, shell, tabs, manualDialog, tour } from "./tn_ui.js";
+import { checkBytes } from "./tnfile.js";
+import { MANUAL } from "./manual.js";
+
+const canFolders = typeof window.showDirectoryPicker === "function";
+const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
+const app = { SQL: null, mode: "page", design: null, screen: "shell-start", building: false };
+
+function remembered(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function remember(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: shown again next time */ } }
+const firstTime = !remembered("trinetra.tour.shell-start");
+function help() { return manualDialog(MANUAL, { first: "journey", onTour: () => runTour(app.screen) }); }
+function runTour(name) {
+  const t = MANUAL.tours[name];
+  if (!t) return Promise.resolve();
+  remember(`trinetra.tour.${name}`, "seen");
+  return tour(t.steps, { name });
+}
+function screen(name) {
+  app.screen = name;
+  if (firstTime && !remembered(`trinetra.tour.${name}`) && !document.querySelector(".tn-tour")) setTimeout(() => runTour(name), 0);
+}
+const setStatus = (t) => fill(status, h("span", { "data-testid": "status" }, t));
+
+// ------------------------------------------------------------------ the design, read with sql.js
+function rowsOf(db, sql) {
+  const st = db.prepare(sql);
+  try { const out = []; while (st.step()) out.push(st.get()); return out; } finally { st.free(); }
+}
+
+/** What a design database says about itself: its meta, its groups and their node counts. */
+function summary(db, meta) {
+  const groups = rowsOf(db, 'SELECT g."id", g."version", (SELECT COUNT(*) FROM design_node n WHERE n."group_id" = g."id") FROM design_group g ORDER BY g."id"')
+    .map(([id, version, nodes]) => ({ id, version, nodes }));
+  const nodes = rowsOf(db, "SELECT COUNT(*) FROM design_node")[0][0];
+  let refused = [];
+  try { refused = JSON.parse(meta.refused || "[]"); } catch (e) { refused = []; }
+  return { id: meta.id, kind: meta.design_kind, fingerprint: meta.inputs_fingerprint || "", toolbox: meta.toolbox, groups, nodes, refused };
+}
+
+/** Open a design database from its bytes; a file that is not one is refused by its name. */
+function openBytes(name, bytes) {
+  if (app.design && app.design.db) app.design.db.close();
+  app.design = null;
+  const r = checkBytes(app.SQL, bytes, { name, expectKind: "design" });
+  if (r.problems.length) { if (r.db) r.db.close(); return refuse(r.problems.join("\n")); }
+  app.design = { name, db: r.db, ...summary(r.db, r.meta) };
+  setStatus(`Opened ${name}`);
+  return render();
+}
+
+function refuse(text, ...actions) { app.refused = { text, actions }; setStatus("Not opened"); return render(); }
+
+// ------------------------------------------------------------------ the page's adapter: a file, a drive folder
+const DESIGN_FILE = "design.tndb";
+
+async function onFile(files) {
+  const f = files[0];
+  app.refused = null;
+  openBytes(f.name, new Uint8Array(await f.arrayBuffer()));
+}
+
+async function pickDrive() {
+  let dir;
+  try { dir = await window.showDirectoryPicker({ id: "trinetra-drive", mode: "read" }); } catch (e) {
+    if (e && e.name === "AbortError") return undefined;
+    return refuse(`The folder could not be opened (${e.message}).`);
+  }
+  return openDrive(dir);
+}
+
+async function child(dir, name) {
+  try { return await dir.getDirectoryHandle(name); } catch (e) { return null; }
+}
+
+/** A 2.0 drive folder: groups/ holds the groups. Opening one reads the newest built design.tndb in it:
+ *  design.tndb beside groups/, or design/ or daily/ (today's design, one snapshot a day). */
+async function openDrive(dir) {
+  app.refused = null;
+  const name = dir.name || "the folder";
+  if (!(await child(dir, "groups"))) {
+    return refuse(`${name} is not a TRI-NETRA drive: it has no groups folder. Open the shared drive's folder (the one with groups, cases and design in it), or open a design.tndb.`);
+  }
+  const found = [];
+  const scan = async (d, label) => {
+    for await (const [n, e] of d.entries()) {
+      if (e.kind === "file" && n.endsWith(".tndb") && !n.endsWith(".node.tndb") && !n.endsWith(".group.tndb")) {
+        const f = await (await d.getFileHandle(n)).getFile();
+        found.push({ label: label + n, file: f, at: f.lastModified });
+      }
+    }
+  };
+  await scan(dir, "");
+  for (const sub of ["design", "daily"]) { const d = await child(dir, sub); if (d) await scan(d, `${sub}/`); }
+  if (!found.length) {
+    return refuse(`${name} holds no built ${DESIGN_FILE}. Building today's design from the drive needs the installed app (TRI-NETRA): open this drive there, or open a ${DESIGN_FILE} that was built from it.`);
+  }
+  found.sort((a, b) => b.at - a.at || (a.label < b.label ? 1 : -1));
+  const best = found[0];
+  return openBytes(best.label, new Uint8Array(await best.file.arrayBuffer()));
+}
+
+// ------------------------------------------------------------------ the installed app's adapter
+const enc = { "Content-Type": "application/json", "X-Trinetra": "1" };
+
+async function detectApp() {
+  if (!/^https?:$/.test(location.protocol)) return false;
+  try {
+    const r = await fetch("/v1/ping", { method: "POST", headers: enc, body: "{}" });
+    return r.ok && (await r.json()).ok === true;
+  } catch (e) { return false; }
+}
+
+async function appDesignFile() {
+  const r = await fetch("/v1/design/file");
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+  const v = await (await fetch("/v1/version")).json();
+  const file = (v.design && v.design.file) || DESIGN_FILE;
+  return { name: file.split(/[\\/]/).pop(), bytes: new Uint8Array(await r.arrayBuffer()) };
+}
+
+async function buildFromDrive(drive) {
+  const path = drive.trim();
+  app.refused = null;
+  if (!path) return refuse("Which drive? Type the folder of the shared drive on this computer.");
+  app.building = true;
+  setStatus(`Building today's design from ${path}…`);
+  try {
+    const r = await fetch("/v1/design/build", { method: "POST", headers: enc, body: JSON.stringify({ drive: path }) });
+    const j = await r.json();
+    if (!r.ok || j.ok === false) return refuse(j.error || `${r.status} ${r.statusText}`);
+    const f = await appDesignFile();
+    if (!f) return refuse(`The app built today's design from ${path} but has no file to give back.`);
+    return openBytes(f.name, f.bytes);
+  } catch (e) {
+    return refuse(`The app did not answer (${e.message}).`);
+  } finally { app.building = false; }
+}
+
+// ------------------------------------------------------------------ the screens
+const WORKSPACES = [
+  ["My work", "Everything that needs you now: your nodes behind, failing or unsigned, requests and issues addressed to you, previews to answer, releases waiting at your valve, decisions due.",
+    "My work needs to know who you are: keys and roles come at S8.10, and the work itself from S8.11 (the drive's groups and mounts) and S8.12 (previews, answers, decisions)."],
+  ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
+    "The node workspace is filled at S8.11 (write, sign and seal on the 2.0 drive). Until then the earlier pages (TRI-NETRA Node, Group and Files) still work."],
+  ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
+    "The tree and every value are S8.3 (See), the health map S8.4, the budgets and the declared loop S8.8 (System), the release S8.12."],
+  ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
+    "Programme decisions, and taking one back, are S8.12; the health it shows is S8.4."],
+  ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
+    "See is S8.3, the health map and trace to cause S8.4, running a case S8.5, campaigns and sweeps S8.6, variations and impact S8.7."],
+];
+
+function placeholder([name, what, fills]) {
+  return h("div", { "data-testid": "workspace" },
+    section(name, h("p", {}, what),
+      banner("info", "Not filled yet.", fills),
+      app.design ? h("p", { class: "tn-help" }, `It will open on ${app.design.name}: ${app.design.groups.length} groups, ${app.design.nodes} nodes.`)
+        : h("p", { class: "tn-help" }, "Open a design above first.")));
+}
+
+function designHeader() {
+  const d = app.design;
+  const num = (testid, v) => h("span", { "data-testid": testid }, String(v));
+  return h("div", { "data-testid": "design-header" },
+    section("The open design",
+      kv([["Design", `${d.id || "design"} (${d.name})`], ["Kind", d.kind || "—"],
+        ["Fingerprint", h("span", { class: "tn-mono", "data-testid": "fingerprint" }, d.fingerprint)],
+        ["Groups", num("count-groups", d.groups.length)], ["Nodes", num("count-nodes", d.nodes)], ["Toolbox", d.toolbox || "—"]]),
+      d.refused.length ? banner("warn", "Left out of this design.", `${d.refused.length} release(s) failed their checks and were kept out: ${d.refused.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join("; ")}`) : null,
+      h("p", { class: "tn-help" }, d.groups.map((g) => `${g.id} ${g.version || ""} (${g.nodes})`).join(" · "))));
+}
+
+function openStrip() {
+  const items = [fileButton("Open a design database…", onFile, { accept: ".tndb", testid: "open-file" })];
+  if (canFolders) items.push(button("Open a drive folder…", pickDrive, { testid: "open-folder", title: "The shared drive's folder (with groups and cases in it); the newest built design.tndb in it is read" }));
+  const strip = [toolbar(...items, spacer(), app.mode === "app" ? button("Quit", async () => { await fetch("/v1/quit", { method: "POST", headers: enc, body: "{}" }).catch(() => {}); fill(main, banner("info", "TRI-NETRA has ended.", "You can close this tab.")); }, { kind: "quiet", testid: "quit", title: "End the application" }) : null)];
+  if (app.mode === "app") {
+    const drive = field("Build today's design from a drive folder", { testid: "drive-path", mono: true, placeholder: "/path/to/the/shared/drive",
+      value: app.drivePath || "", onInput: (v) => { app.drivePath = v; },
+      help: "The folder of the shared drive on this computer (the one with groups and cases in it). The application builds today's design from every group's latest sealed release, and opens it." });
+    strip.push(h("div", { class: "tn-stack" }, drive.el, button("Build today's design", () => buildFromDrive(drive.value), { kind: "primary", testid: "build-design", disabled: app.building, title: "Build today's design from this drive and open it" })));
+  } else if (!canFolders) {
+    strip.push(banner("warn", "This browser cannot open folders.", "Open a design.tndb instead, or use Chrome or Edge to open a drive folder."));
+  }
+  return strip;
+}
+
+function render() {
+  const parts = [...openStrip()];
+  if (app.refused) parts.push(h("div", { "data-testid": "refused" }, banner("error", "Not opened.", app.refused.text)));
+  if (app.design) parts.push(designHeader());
+  else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
+    ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
+    : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
+  parts.push(tabs(WORKSPACES.map((w) => [w[0], () => placeholder(w)]), { testid: "workspaces" }).el);
+  if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "Running a scenario and the run list are still on the earlier screens: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));
+  parts.push(h("p", {}, badge(app.mode === "app" ? "installed" : "page", app.mode === "app" ? "ok" : "")));
+  fill(main, ...parts);
+  screen(app.design ? "shell-open" : "shell-start");
+}
+
+// SQLite in WebAssembly, from the bytes inlined in this page (tools/pages.py): no outside hosts
+const wasm = Uint8Array.from(atob(document.getElementById("tn-sqlite-wasm").textContent.trim()), (c) => c.charCodeAt(0));
+app.ready = (async () => {
+  app.SQL = await window.initSqlJs({ wasmBinary: wasm });
+  if (await detectApp()) {
+    app.mode = "app";
+    setInterval(() => fetch("/v1/ping", { method: "POST", headers: enc, body: "{}" }).catch(() => {}), 20000);
+    try {
+      const f = await appDesignFile();
+      if (f) { openBytes(f.name, f.bytes); return; }
+    } catch (e) { app.refused = { text: `The app's design could not be read (${e.message}).` }; }
+  }
+  render();
+  setStatus(app.mode === "app" ? "Ready · the installed application" : "Ready · as a page");
+})();
+
+// for the browser tests (tests/browser/shell.test.mjs) and for anyone automating the page
+window.tnShell = { app, ready: app.ready, openBytes, openDrive, buildFromDrive, get mode() { return app.mode; } };

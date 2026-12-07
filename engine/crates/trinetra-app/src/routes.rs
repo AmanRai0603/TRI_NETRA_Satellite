@@ -1,7 +1,10 @@
 //! What each request does. Reading routes are GET; the three that change something (fly,
 //! quit, and the page's heartbeat) are POST and carry the page's own header.
 //!
-//!   GET  /                 the page          GET  /v1/version     who is answering
+//!   GET  /                 the shell (apps/TRI-NETRA.html, the one application's page)    GET /legacy  the earlier screens
+//!   GET  /v1/design/file   the design database the app opened, as its bytes
+//!   POST /v1/design/build  {drive} build today's design from a drive folder (tools/design_build.py, when Python is found; else refused by name)
+//!   GET  /v1/version     who is answering
 //!   GET  /v1/catalogue     cases, scenarios  POST /v1/run         fly one scenario
 //!   GET  /v1/runs          every run         GET  /v1/run?run=R   one run's provenance and metrics
 //!   GET  /v1/export?run=R  a run as .trinetra                     POST /v1/ping, /v1/quit
@@ -16,13 +19,19 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 static PAGE: &str = include_str!("page.html");
+static SHELL: &str = include_str!("shell.html");
+/// the design database the shell built or was given: it comes before the engine's own design file
+static OPENED: Mutex<Option<PathBuf>> = Mutex::new(None);
 static ICON: &[u8] = include_bytes!("../icon/trinetra.png");
 /// one flight at a time: a second request while one flies is told so, not queued
 static FLYING: Mutex<()> = Mutex::new(());
 
 pub fn route(r: &Request, port: u16) -> Response {
     match (r.method.as_str(), r.path.as_str()) {
-        ("GET", "/") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: PAGE.as_bytes().to_vec(), extra: vec![] } }
+        ("GET", "/") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: SHELL.as_bytes().to_vec(), extra: vec![] } }
+        ("GET", "/legacy") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: PAGE.as_bytes().to_vec(), extra: vec![] } }
+        ("GET", "/v1/design/file") => design_file_bytes(),
+        ("POST", "/v1/design/build") => design_build(r),
         ("GET", "/icon.png") => Response { status: 200, kind: "image/png", body: ICON.to_vec(), extra: vec![] },
         ("GET", "/v1/version") => Response::json(200, &json!({"app": "trinetra", "version": version(), "engine": adcs_sim::ENGINE, "port": port,
             "data": data_root().display().to_string(), "store": store_root().display().to_string(), "design": design()})),
@@ -99,6 +108,76 @@ fn design_case(r: &Request) -> Response {
         Ok(rows) => Response::json(200, &json!({"case": id, "rows": rows})),
         Err(e) => Response::error(500, &format!("the design database could not be read: {e}")),
     }
+}
+
+/// The design database the shell shows: the one it built, else the one the engine reads.
+fn opened_file() -> Option<PathBuf> {
+    if let Some(p) = OPENED.lock().unwrap_or_else(|p| p.into_inner()).clone() { return Some(p); }
+    adcs_sim::source::current().ok().flatten().map(|d| d.file.clone())
+}
+
+/// GET /v1/design/file: the bytes of the database the app opened.
+fn design_file_bytes() -> Response {
+    let Some(f) = opened_file() else { return Response::error(404, "the app has no design database open: build today's design from a drive folder, or start it with TRINETRA_DESIGN") };
+    match std::fs::read(&f) {
+        Ok(b) => Response { status: 200, kind: "application/octet-stream", body: b, extra: vec![] },
+        Err(e) => Response::error(500, &format!("{} could not be read: {e}", f.display())),
+    }
+}
+
+/// A program on PATH (or the one named by $TRINETRA_PYTHON), without running anything.
+fn find_python() -> Option<PathBuf> {
+    if let Some(p) = std::env::var_os("TRINETRA_PYTHON").filter(|p| !p.is_empty()) { return Some(PathBuf::from(p)).filter(|p| p.is_file()); }
+    let path = std::env::var_os("PATH")?;
+    let names: &[&str] = if cfg!(windows) { &["python.exe", "python3.exe"] } else { &["python3", "python"] };
+    std::env::split_paths(&path).flat_map(|d| names.iter().map(move |n| d.join(n))).find(|p| p.is_file())
+}
+
+/// tools/design_build.py: in the checkout beside the data folder, or in a kit beside the program.
+fn find_builder() -> Option<PathBuf> {
+    let root = data_root();
+    let mut dirs = vec![root.clone()];
+    if let Some(p) = root.parent() { dirs.push(p.to_path_buf()); }
+    if let Ok(exe) = std::env::current_exe() { dirs.extend(exe.ancestors().skip(1).take(4).map(|d| d.to_path_buf())); }
+    dirs.into_iter().map(|d| d.join("tools").join("design_build.py")).find(|p| p.is_file())
+}
+
+/// POST /v1/design/build {drive}: today's design from a drive folder, opened for the shell. Until the
+/// builder is ported to Rust (D3's interim rule) it runs tools/design_build.py, and refuses by name
+/// when Python or the tools are not found.
+fn design_build(r: &Request) -> Response {
+    crate::seen();
+    let body: Value = match serde_json::from_slice(&r.body) { Ok(v) => v, Err(_) => return Response::error(400, "the request is not JSON") };
+    let drive = body["drive"].as_str().unwrap_or("").trim().to_string();
+    if drive.is_empty() { return Response::error(400, "which drive? ({\"drive\": the shared drive's folder})"); }
+    let dp = Path::new(&drive);
+    if !dp.is_dir() { return Response::error(400, &format!("{drive} is not a folder on this computer: give the shared drive's folder")); }
+    if !dp.join("groups").is_dir() { return Response::error(400, &format!("{drive} is not a TRI-NETRA drive: it has no groups folder")); }
+    let Some(py) = find_python() else {
+        return Response::error(501, "building today's design needs Python 3 and tools/design_build.py, and no Python was found on this computer (a Rust builder comes later); install Python 3, or build design.tndb where it is installed and open that file");
+    };
+    let Some(builder) = find_builder() else {
+        return Response::error(501, &format!("building today's design needs tools/design_build.py, which was not found beside the data ({}) or the program (a Rust builder comes later); open a design.tndb built elsewhere", data_root().display()));
+    };
+    let dir = store_root().join("design");
+    if let Err(e) = std::fs::create_dir_all(&dir) { return Response::error(500, &format!("{} could not be made: {e}", dir.display())); }
+    let tmp = dir.join(format!("today.{}.building.tndb", std::process::id()));
+    let out = dir.join("today.tndb");
+    let _ = std::fs::remove_file(&tmp);
+    let run = std::process::Command::new(&py).arg(&builder).arg(&drive).arg("--out").arg(&tmp)
+        .current_dir(builder.parent().and_then(|t| t.parent()).unwrap_or(Path::new("."))).output();
+    let run = match run { Ok(o) => o, Err(e) => return Response::error(500, &format!("{} could not be started: {e}", py.display())) };
+    if !run.status.success() {
+        let _ = std::fs::remove_file(&tmp);
+        let why = String::from_utf8_lossy(&[run.stderr.as_slice(), run.stdout.as_slice()].concat()).trim().to_string();
+        return Response::error(400, &format!("today's design could not be built from {drive}: {}", why.lines().last().unwrap_or("the builder gave no reason")));
+    }
+    if let Err(e) = std::fs::rename(&tmp, &out) { return Response::error(500, &format!("the built design could not be put at {}: {e}", out.display())); }
+    *OPENED.lock().unwrap_or_else(|p| p.into_inner()) = Some(out.clone());
+    let count = |sql: &str| -> i64 {
+        rusqlite::Connection::open_with_flags(&out, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).and_then(|c| c.query_row(sql, [], |r| r.get(0))).unwrap_or(-1)
+    };
+    Response::json(200, &json!({"ok": true, "file": out.display().to_string(), "groups": count("SELECT COUNT(*) FROM design_group"), "nodes": count("SELECT COUNT(*) FROM design_node")}))
 }
 
 /// The design database the app reads, or null when it reads the data folder's files.
@@ -256,7 +335,20 @@ mod t {
 
         let page = route(&req("GET", "/", "", ""), 7788);
         assert!(page.status == 200 && page.kind.starts_with("text/html"));
+        assert!(String::from_utf8_lossy(&page.body).contains("tnShell"), "/ is the shell");
+        let legacy = route(&req("GET", "/legacy", "", ""), 7788);
+        assert!(legacy.status == 200 && String::from_utf8_lossy(&legacy.body).contains("tnApp"), "/legacy is the earlier screens");
         assert_eq!(route(&req("GET", "/nowhere", "", ""), 7788).status, 404);
+        // the design routes: no database open is said by name; a drive is named, never guessed
+        std::env::remove_var("TRINETRA_DESIGN");
+        assert_eq!(route(&req("GET", "/v1/design/file", "", ""), 7788).status, 404);
+        for (b, why) in [("not json", "not JSON"), ("{}", "which drive"), (r#"{"drive":"/no/such/drive"}"#, "/no/such/drive")] {
+            let r = route(&req("POST", "/v1/design/build", "", b), 7788);
+            assert_eq!(r.status, 400, "{b}");
+            assert!(body(&r)["error"].as_str().unwrap().contains(why), "{b}: {:?}", body(&r));
+        }
+        let r = route(&req("POST", "/v1/design/build", "", &format!(r#"{{"drive":"{}"}}"#, std::env::temp_dir().display().to_string().replace('\\', "/"))), 7788);
+        assert!(body(&r)["error"].as_str().unwrap().contains("no groups folder"));
         assert_eq!(route(&req("DELETE", "/v1/runs", "", ""), 7788).status, 404, "a method a route does not take");
         let v = body(&route(&req("GET", "/v1/version", "", ""), 7788));
         assert_eq!(v["port"], 7788);
