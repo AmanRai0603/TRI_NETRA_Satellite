@@ -108,6 +108,16 @@ pub fn verify_file(f: &DesignFile, reg: &[Registered], s: &Schema) -> Result<Vec
     }).collect())
 }
 
+/// What `tndb verify-signature FILE REGISTRY` says: the signatures on FILE, checked through the registry
+/// the group file REGISTRY keeps (its `member_key` table). One line each, "<n> <signer> (<role>): holds" or
+/// "<n> <signer> (<role>): <why not>"; a file with no signature says so, as one line that is not a "holds".
+pub fn verify_report(file: &Path, registry_file: &Path, s: &Schema) -> Result<Vec<String>, FormatError> {
+    let reg = registry(&open(registry_file, Some("group"), s)?, s)?;
+    let verdicts = verify_file(&open(file, None, s)?, &reg, s)?;
+    if verdicts.is_empty() { return Ok(vec![format!("{}: no signature", file.display())]); }
+    Ok(verdicts.iter().map(|v| format!("{} {} ({}): {}", v.n, v.signer, v.role, v.problem.as_deref().unwrap_or("holds"))).collect())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -151,6 +161,33 @@ mod tests {
         drop(c);
         let v = verify_file(&open(&n, None, &s).unwrap(), &reg, &s).unwrap();
         assert!(v[0].problem.as_ref().unwrap().contains("changed since"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn the_report_says_each_signature_holds_or_why_not() {
+        let s = Schema::embedded().unwrap();
+        let d = std::env::temp_dir().join(format!("chain-report-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let (asha, kiran) = (SigningKey::from_bytes(&[1; 32]), SigningKey::from_bytes(&[3; 32]));
+        let g = d.join("env.group.tndb");
+        write::create(&g, "group", "env", &s, |c| write::insert(c, "member_key", &[
+            vec![Cell::Text("Asha".into()), Cell::Text("node engineer".into()), Cell::Text(B64.encode(asha.verifying_key().to_bytes())),
+                 Cell::Text(fingerprint(&asha.verifying_key().to_bytes())), Cell::Null, Cell::Text("t".into()), Cell::Text("Asha".into())],
+        ], &s)).unwrap();
+        let n = d.join("gd_1.node.tndb");
+        write::create(&n, "node", "gd_1", &s, |_| Ok(())).unwrap();
+        // no signature yet: said, not passed
+        assert_eq!(verify_report(&n, &g, &s).unwrap(), vec![format!("{}: no signature", n.display())]);
+        let w = |who: &'static str| Signing { signer: who, role: "node engineer", revision: 2, at: "2026-12-07T10:00:00Z", statement: "the day's work" };
+        sign_file(&n, &asha, &w("Asha"), &s).unwrap();
+        sign_file(&n, &kiran, &w("Kiran"), &s).unwrap();
+        let r = verify_report(&n, &g, &s).unwrap();
+        assert_eq!(r[0], "1 Asha (node engineer): holds");
+        assert!(r[1].starts_with("2 Kiran (node engineer): Kiran is not registered"), "{}", r[1]);
+        // a file that is not a group file is refused by name, not read as a registry
+        assert!(verify_report(&n, &n, &s).is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 }

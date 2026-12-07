@@ -85,6 +85,8 @@ def main():
     p.add_argument("--reuse", action="store_true", help="summarise a campaign whose runs are all already flown instead of flying them again")
     p.add_argument("--keep-runs", action="store_true", help="keep every run's folder after the summary (by default only run_0001, the "
                    "campaign's provenance, stays: summary.json holds every run's metrics and draws, all its figures need)")
+    p.add_argument("--rust", action="store_true", help="fly the campaigns with the engine's own `adcs campaign` (no Python draws or summary); not the default yet")
+    p.add_argument("--runs", type=int, default=None, help="fly only the first N runs of each campaign (a reduced campaign: the draws of run k are the same)")
     p.add_argument("--jobs", type=int, default=os.cpu_count()); p.set_defaults(f=campaign)
     p = sp.add_parser("twosample", help="identical draws on the engine and the twin, a Mann-Whitney test per metric (tools/engine_twosample.py)")
     p.add_argument("id"); p.add_argument("--draws", type=int, default=100); p.add_argument("--fsw", default="c")

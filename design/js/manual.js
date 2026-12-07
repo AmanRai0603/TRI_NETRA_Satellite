@@ -2614,6 +2614,41 @@ export const MANUAL = {
     }
    ]
   },
+  "node-edit": {
+   "app": "work",
+   "steps": [
+    {
+     "target": "node-edit-open",
+     "text": "Only the node engineer the group file names writes a node. Opening it for writing takes it for you alone: a marker beside the file tells everyone else who holds it, and a second writer is stopped by your name.",
+     "title": "Write this node"
+    },
+    {
+     "target": "node-undo",
+     "text": "Every change is checked as you type and kept at once in this browser, so a closed page or a crash loses nothing. Undo takes back the last change, and the check it fixed comes back.",
+     "title": "Undo and redo"
+    },
+    {
+     "target": "node-save",
+     "text": "Writes the node's file in place as a new revision, reads it back and checks it. If the file changed on the drive meanwhile, nothing is overwritten.",
+     "title": "Save a revision"
+    },
+    {
+     "target": "node-sign-statement",
+     "text": "A sentence that goes into the signature beside your name.",
+     "title": "What you sign"
+    },
+    {
+     "target": "node-sign",
+     "text": "Signs what is saved with your key, when its checks pass. The signature is in the node's file and is checked against the group's registry; if the node changes afterwards, it says it no longer holds.",
+     "title": "Sign the day's work"
+    },
+    {
+     "target": "node-close",
+     "text": "Lets go of the node so the next person may write it.",
+     "title": "Close the node"
+    }
+   ]
+  },
   "node-list": {
    "app": "node",
    "steps": [
@@ -2691,6 +2726,21 @@ export const MANUAL = {
      "target": "runs-table",
      "text": "Choose a run to see its metrics, figures and report (open, print or keep), its export, the design it was made on (this one or another) and the flight image it flew.",
      "title": "Every run, and what made it"
+    },
+    {
+     "target": "oils-go",
+     "text": "The same flight with the flight software firmware on the emulated flight computer (QEMU). It needs QEMU and the firmware; when one is missing the refusal names it. The run shows its CPU load and its worst-case margin to the deadline.",
+     "title": "Soft OILS"
+    },
+    {
+     "target": "sweep-key",
+     "text": "Name an engine setting, a first and a last value and how many points: one flight for each, then a table and one metric plotted against the setting. A setting the engine does not read is refused by name before anything flies.",
+     "title": "Sweep one setting"
+    },
+    {
+     "target": "campaign-pick",
+     "text": "Monte Carlo and edge campaigns of the open design. Fly one (or its first few runs) as a child of the app, watch the runs done, then read each metric's verdict, the failing runs and the per-run metrics. One already in the store is shown, not flown again.",
+     "title": "Campaigns"
     }
    ]
   },
@@ -2766,6 +2816,66 @@ export const MANUAL = {
      "target": "help",
      "text": "Guides for every role, the glossary, the journey of a node, and this tour again.",
      "title": "Help is always here"
+    }
+   ]
+  },
+  "system": {
+   "app": "system",
+   "steps": [
+    {
+     "target": "system-case",
+     "text": "The budgets are read for one case at a time. Its requirements are the limits; the design loop's choice and its runs are the values.",
+     "title": "Choose a case"
+    },
+    {
+     "target": "system-scenario",
+     "text": "The pointing budget and the loop margins belong to a scenario. Mass, power, volume, the flight software and the declared loop belong to the case.",
+     "title": "Choose a scenario"
+    },
+    {
+     "target": "system-evidence-file",
+     "text": "The design does not hold them. The installed application serves them; as a page, open the evidence files. Without them every value says the evidence is not in the opened design, by name.",
+     "title": "The runs and budget files"
+    },
+    {
+     "target": "system-lines",
+     "text": "Each line gives its value, its limit (or says no limit is stated), the margin, a verdict in words, and its source: the file and the run, with a link to the design node. A number nothing measured is shown as not measured, and why.",
+     "title": "Every line says where it comes from"
+    }
+   ]
+  },
+  "system-edit": {
+   "app": "work",
+   "steps": [
+    {
+     "target": "sys-group",
+     "text": "The groups whose frame your key is registered to set: you are their subsystem engineer, or the system engineer. A key that is registered for none is told so by name.",
+     "title": "The group"
+    },
+    {
+     "target": "sys-mounts",
+     "text": "One per line: the block of today's design it mounts on, what passes through that contract, and its version. Under the form, a list shows what the change does before anything is written; a line marked Stops it must be put right first.",
+     "title": "Mounts"
+    },
+    {
+     "target": "sys-apply",
+     "text": "Writes the group file with one new revision, or nothing. Today's design is built from sealed releases, so the frame shows in it from the group's next release.",
+     "title": "Set the frame"
+    },
+    {
+     "target": "assign-node",
+     "text": "Each node has one writer. Giving it writes the group file and the node file together, or neither; a node that already carries a signature is not taken from its signer.",
+     "title": "Give a node to an engineer"
+    },
+    {
+     "target": "start-id",
+     "text": "A new group's id, name, the group it mounts under and its mount. Starting it writes groups/\u003cid>/ in the drive's layout, with you as its subsystem engineer.",
+     "title": "Start a group"
+    },
+    {
+     "target": "start-apply",
+     "text": "Writes the new folder and group file, or nothing: if any part fails, no folder is left behind.",
+     "title": "Start group"
     }
    ]
   }

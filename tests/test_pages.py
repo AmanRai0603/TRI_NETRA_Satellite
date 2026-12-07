@@ -5,6 +5,7 @@ them it is skipped, and says so. Owner: Agastya. Copyright (c) 2026 Agastya. All
 """
 import os
 import pathlib
+import re
 import json
 import shutil
 import socket
@@ -321,6 +322,198 @@ class MyWorkBrowser(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
 
 
+TNDB = ROOT / "engine" / "target" / "release" / "tndb"
+
+
+def tndb_run(*args):
+    r = subprocess.run([str(TNDB), *map(str, args)], capture_output=True, text=True, timeout=300)
+    return r.returncode, r.stdout, r.stderr
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(TNDB.is_file() and os.access(TNDB, os.X_OK), "the library's command is not built (cargo build --release -p trinetra-design)")
+class WriteBrowser(unittest.TestCase):
+    """S8.11a: W1 (a frame and mounts), W2 (a group started, a node given to an engineer) and W3 (a node written, saved, signed; a second
+    writer stopped) on a temp copy of the example group's drive, in the page. The screens are judged by tests/browser/w1w3.test.mjs; what
+    the page wrote is judged here by the repository's own checks, never by the page: tndb check, the drive check of tools/convert_2_0.py
+    (no problem the example drive did not already have), tools/design_build.py (it still builds), and the Rust side's verify-signature."""
+
+    KEYS = {"owner": ("Test Owner", "test-only owner passphrase", "test_owner"), "engineer": ("Test Engineer", "test-only engineer passphrase", "test_engineer"),
+            "second": ("Test Second", "test-only second passphrase", "test_second")}
+    NODE = "fdir_sensor_health"
+    STATEMENT = "the day's work: sensor health band, checked"
+
+    @classmethod
+    def setUpClass(cls):
+        import convert_2_0
+        cls.drive_check = staticmethod(convert_2_0.check_folder)
+
+    def drive_problems(self, d):
+        return set(self.drive_check(d))
+
+    def prepare(self, d):
+        """The drives and what the screens are held to: a plain copy of the example drive, one with the node given to its engineer, and the
+        repository's own checker's word on the node as it is (the page's checks must say the same)."""
+        base, assigned, out = d / "base", d / "assigned", d / "out"
+        shutil.copytree(EXAMPLE, base)
+        build_design(EXAMPLE, base / "design.tndb")
+        shutil.copytree(base, assigned)
+        with sqlite3.connect(assigned / "groups" / "fdir" / "fdir.group.tndb") as c:
+            c.execute("INSERT INTO member_node VALUES (?, 'Test Engineer', ?)", (self.NODE, "2026-12-07T00:00:00Z"))
+        with sqlite3.connect(assigned / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb") as c:
+            c.execute("UPDATE node SET author = 'Test Engineer'")
+        rc, listing, _ = tndb_run("check-node", EXAMPLE / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb")
+        lines = [x for x in listing.splitlines() if re.match(r"^[A-Z]\d\d [!i] ", x)]
+        baseline = {"toFix": sum(1 for x in lines if x.split()[1] == "!"), "codes": [f"{x.split()[0]} {x.split()[2]}" for x in lines]}
+        self.assertEqual(rc, 1)
+        self.assertGreater(baseline["toFix"], 0)
+        self.drive_baseline = self.drive_problems(EXAMPLE)
+        keys = {k: {"name": n, "key": str(EXAMPLE / "keys" / f"{f}.tnkey"), "passphrase": p} for k, (n, p, f) in self.KEYS.items()}
+        return {"drive": str(base), "assigned": str(assigned), "out": str(out), "keys": keys, "node": self.NODE, "statement": self.STATEMENT, "baseline": baseline,
+                "frame": {"deputy": "Test Second", "base": "0.1"},
+                "blocks": {"on": "lib_fsw_params_params", "via": "the parameter table: names, units and limits", "version": 1, "otherGroup": "fsw", "own": "fdir_safe_mode"},
+                "start": {"id": "power", "label": "Power", "team": "eps", "parent": "fdir", "via": "the power bus: its voltage and current limits"}}
+
+    def run_node(self, d, page, expect):
+        (d / "expect.json").write_text(json.dumps(expect))
+        r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "w1w3.test.mjs"), str(page), str(d / "expect.json")],
+                           capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+        sys.stdout.write(r.stdout[-6000:])
+        self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+
+    def test_w1_to_w3_on_the_example_drive(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            expect = self.prepare(d)
+            out = pathlib.Path(expect["out"])
+            self.run_node(d, page, expect)
+            for scenario in ("w1", "w2_start", "w2_assign", "w3_saved", "w3_signed"):
+                self.sound(out / scenario, scenario)
+            self.w1(out / "w1")
+            self.w2_start(out / "w2_start")
+            self.w2_assign(out / "w2_assign")
+            self.w3(out / "w3_saved", signed=False)
+            self.w3(out / "w3_signed", signed=True)
+
+    @unittest.skipUnless(APP.is_file(), "the installed app is not built (cargo build --release -p trinetra-app)")
+    def test_the_installed_app_writes_the_same_files_through_its_routes(self):
+        """The same screens, served by the installed app, write the drive through /v1/drive/fs/...: a group started, a node given and
+        written and signed, a second writer stopped; and what is on the drive is judged by the same repository checks."""
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            live = d / "live"
+            shutil.copytree(expect["drive"], live)
+            p, url = start_app(d)
+            try:
+                expect["mode"], expect["app"] = "app", {"url": url, "drive": str(live)}
+                self.run_node(d, ROOT / "build" / "unused.html", expect)
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            self.sound(live, "the installed app")
+            self.w2_start(live)
+            self.w2_assign(live)
+            self.w3(live, signed=True)
+
+    def sound(self, drive, scenario):
+        """What the page wrote is sound by the repository's own checks, and today's design still builds from the drive."""
+        files = [str(p) for p in sorted(drive.rglob("*.tndb")) + sorted(drive.rglob("*.tnrel")) + sorted(drive.rglob("*.tncase"))]
+        rc, so, se = tndb_run("check", *files)
+        self.assertEqual(rc, 0, f"{scenario}: tndb check: {so}{se}")
+        self.assertEqual([x for f in files for x in tndb.check(pathlib.Path(f))], [], f"{scenario}: tools/tndb.py check")
+        self.assertEqual(sorted(self.drive_problems(drive) - self.drive_baseline), [], f"{scenario}: a problem the example drive did not have")
+        self.assertFalse(list(drive.rglob("*.editing")), f"{scenario}: a file is still held")
+        build_design(drive, drive / "built.tndb")
+        with sqlite3.connect(drive / "built.tndb") as c:
+            self.assertGreater(c.execute("SELECT count(*) FROM design_node").fetchone()[0], 0, scenario)
+
+    def w1(self, drive):
+        with sqlite3.connect(drive / "groups" / "fdir" / "fdir.group.tndb") as c:
+            frame = c.execute("SELECT parent_group, base, subsystem_engineer, deputy, checker_required FROM group_frame").fetchall()
+            self.assertEqual(frame, [("gdn", "0.1", "Test Owner", "Test Second", 0)])
+            mounts = c.execute("SELECT on_block, contract_version FROM mount ORDER BY on_block").fetchall()
+            self.assertEqual(mounts, [("gq", 1), ("lib_fsw_params_params", 1)])
+            revs = c.execute("SELECT by, summary FROM revision ORDER BY n").fetchall()
+            self.assertEqual(len(revs), 1)
+            self.assertEqual(revs[0][0], "Test Owner")
+            self.assertIn("mount on lib_fsw_params_params", revs[0][1])
+        # nothing else of the drive moved
+        for f in (EXAMPLE / "groups" / "fdir" / "nodes").glob("*.tndb"):
+            self.assertEqual((drive / "groups" / "fdir" / "nodes" / f.name).read_bytes(), f.read_bytes(), f.name)
+        self.assertEqual((drive / "groups" / "fsw" / "fsw.group.tndb").read_bytes(), (EXAMPLE / "groups" / "fsw" / "fsw.group.tndb").read_bytes())
+
+    def w2_start(self, drive):
+        g = drive / "groups" / "power"
+        self.assertTrue((g / "nodes").is_dir() and (g / "releases").is_dir())
+        with sqlite3.connect(g / "power.group.tndb") as c:
+            self.assertEqual(dict(c.execute("SELECT key, value FROM meta")) | {"written_by": ""}, {"format": "group", "format_version": "2", "id": "power", "written_by": ""})
+            self.assertEqual(c.execute("SELECT id, label, lead_team FROM group_info").fetchall(), [("power", "Power", "eps")])
+            self.assertEqual(c.execute("SELECT id, parent_group, subsystem_engineer, checker_required FROM group_frame").fetchall(), [("power", "fdir", "Test Owner", 0)])
+            self.assertEqual(c.execute("SELECT on_block, contract_version FROM mount").fetchall(), [("lib_fsw_params_params", 1)])
+            keys = c.execute("SELECT name, role, public_key, fingerprint, registered_by FROM member_key").fetchall()
+            reg = json.loads((EXAMPLE / "keys" / "test_owner.tnkey").read_text())
+            self.assertEqual(keys, [("Test Owner", "subsystem engineer", reg["public_key"], reg["fingerprint"], "Test Owner")])
+        # a group the format and the library's own writer would make: the same tables
+        with sqlite3.connect(g / "power.group.tndb") as a, sqlite3.connect(drive / "groups" / "fsw" / "fsw.group.tndb") as b:
+            tables = lambda c: sorted(r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'"))
+            self.assertEqual(tables(a), tables(b))
+        self.assertEqual(tndb.check(g / "power.group.tndb"), [])
+
+    def w2_assign(self, drive):
+        with sqlite3.connect(drive / "groups" / "fdir" / "fdir.group.tndb") as c:
+            self.assertEqual(c.execute("SELECT node, author FROM member_node").fetchall(), [(self.NODE, "Test Engineer")])
+        nf = drive / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb"
+        with sqlite3.connect(nf) as c:
+            self.assertEqual(c.execute("SELECT author FROM node").fetchall(), [("Test Engineer",)])
+            self.assertIn(("Test Owner", "issued to Test Engineer"), c.execute("SELECT by, summary FROM revision").fetchall())
+        # the other nodes are as they were
+        for f in (EXAMPLE / "groups" / "fdir" / "nodes").glob("*.tndb"):
+            if self.NODE not in f.name:
+                self.assertEqual((drive / "groups" / "fdir" / "nodes" / f.name).read_bytes(), f.read_bytes(), f.name)
+
+    def w3(self, drive, signed):
+        nf = drive / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb"
+        gf = drive / "groups" / "fdir" / "fdir.group.tndb"
+        with sqlite3.connect(nf) as c:
+            content = {f"{s}.{f}": v for s, f, v in c.execute("SELECT section, field, value FROM content")}
+            self.assertIn("A note by the node engineer", content["code.pseudocode"])
+            self.assertEqual(content["output.quantity"], "Ratio")
+            self.assertEqual(c.execute("SELECT name, unit FROM output").fetchall(), [("mag_ok", "One")])
+            self.assertEqual(c.execute("SELECT name, from_node FROM input").fetchall(), [("stale_n", "fdir_rotor_health")])
+            revs = c.execute("SELECT by FROM revision ORDER BY n").fetchall()
+            self.assertEqual([r[0] for r in revs][-1], "Test Engineer")
+            sigs = c.execute("SELECT role, signer, key_fingerprint, content_hash, statement FROM key_signature").fetchall()
+        # its checks: the repository's checker finds nothing to fix
+        rc, so, se = tndb_run("check-node", nf)
+        self.assertEqual(rc, 0, so + se)
+        rc, so, _ = tndb_run("verify-signature", nf, gf)
+        if not signed:
+            self.assertEqual(sigs, [])
+            self.assertEqual(rc, 1)
+            self.assertIn("no signature", so)
+            return
+        reg = json.loads((EXAMPLE / "keys" / "test_engineer.tnkey").read_text())
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0][:3], ("node engineer", "Test Engineer", reg["fingerprint"]))
+        self.assertEqual(sigs[0][4], self.STATEMENT)
+        # the Rust side checks the page's signature through the group file's registry, and the content it covers is the file's
+        self.assertEqual((rc, so.strip()), (0, "1 Test Engineer (node engineer): holds"))
+        self.assertEqual(tndb_run("hash", nf)[1].strip(), sigs[0][3])
+        # and refuses it when the node changes after it was signed, and when a file is not the registry
+        tampered = drive / "tampered.node.tndb"
+        shutil.copy(nf, tampered)
+        with sqlite3.connect(tampered) as c:
+            c.execute("UPDATE content SET value = 'changed' WHERE section = 'explain' AND field = 'where_it_breaks'")
+        rc, so, _ = tndb_run("verify-signature", tampered, gf)
+        self.assertEqual(rc, 1)
+        self.assertIn("changed since", so)
+        rc, so, _ = tndb_run("verify-signature", nf, EXAMPLE / "groups" / "fsw" / "fsw.group.tndb")
+        self.assertEqual(rc, 1)
+        self.assertIn("is not registered", so)
+
+
 def js_num(x):
     """A number as the page writes it (JavaScript's String), or the dash for none."""
     if x is None or x == "":
@@ -460,6 +653,42 @@ class HealthBrowser(unittest.TestCase):
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class SystemBrowser(unittest.TestCase):
+    """S8.8: the System workspace's budgets on the regression design with its evidence, from file:// and (when the app is built) served by the
+    installed app; every expected line is worked out by tests/system_expect.py from the tools' output files, never from the page's code."""
+
+    def test_every_budget_line_equals_the_tools_output(self):
+        import evidence_files
+        import system_expect
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            cases = ["ais_3u", "ais_img_3u"]
+            (d / "evidence.json").write_text(json.dumps(evidence_files.bundle(cases)))
+            out = []
+            for case in cases:
+                scen, scenario, lines = system_expect.lines(REGRESSION, case)
+                other = next(s for s in scen if s != scenario and s.startswith(("target", "mission", "detumble_ais_mag")))
+                _, _, other_lines = system_expect.lines(REGRESSION, case, other)
+                out.append({"id": case, "scenarios": scen, "scenario": scenario, "lines": lines, "other": {"scenario": other, "lines": other_lines}})
+            app, app_url = None, None
+            if APP.is_file() and os.access(APP, os.X_OK):
+                app, app_url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(ROOT / "matlab_sils" / "store")})
+            try:
+                (d / "expect.json").write_text(json.dumps({"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "cases": out, "appUrl": app_url}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "system.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                if app:
+                    app.terminate()
+                    app.wait(timeout=10)
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            for c in out:
+                self.assertTrue(any(l["limit"] is None and (l["limitName"] or "").startswith("req.") for l in c["lines"]), "a limit the case does not state")
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class RunBrowser(unittest.TestCase):
     """S8.5: Explore -> Run: a short flight in the installed app into a temporary store (never the repository's), its metrics as the
@@ -483,6 +712,38 @@ class RunBrowser(unittest.TestCase):
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
             self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "the flight went to the temporary store")
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+@unittest.skipUnless((APP.parent / "adcs").is_file(), "the engine is not built (cargo build --release -p adcs-cli): the app runs campaigns through it")
+class CampaignBrowser(unittest.TestCase):
+    """S8.6b: Explore -> Run: a campaign flown through `adcs campaign` as the app's child (3 runs of mc_detumble_ais), its summary as the
+    summary.json on disk holds it; a 3-point sweep with the runs' own manifests' values; a soft-OILS run when QEMU and the firmware are
+    here, else the refusal naming what is missing; and the refusals from file://. Every flight goes to a temporary store."""
+
+    def test_campaign_sweep_and_soft_oils(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            repo = pathlib.Path(os.environ.get("ADCS_REPO") or ROOT)       # where the firmware is looked for, as the engine looks for it
+            ready = bool(shutil.which("qemu-system-arm")) and all((repo / "fsw" / "build" / f).is_file() for f in ("obc_qemu.elf", "insn_count.so"))
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store), "ADCS_REPO": str(repo)})
+            try:
+                with sqlite3.connect(REGRESSION) as c:       # the design's own list of campaigns, read here and not by the page's code
+                    ids = [r[0][len("data/campaigns/"):-len(".json")] for r in c.execute("SELECT path FROM engine_input WHERE path LIKE 'data/campaigns/%.json' ORDER BY path")]
+                expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "campaigns": ids, "app": {"url": url, "store": str(store)},
+                          "oils": {"ready": ready, "qemu": bool(shutil.which("qemu-system-arm")), "firmware": str(repo / "fsw" / "build" / "obc_qemu.elf")}}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "campaign.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "every flight went to the temporary store")
 
 
 TNDB_BIN = ROOT / "engine" / "target" / "release" / "tndb"

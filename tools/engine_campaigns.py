@@ -605,6 +605,14 @@ def levels_of(C):
 def campaign(a):
     ids = a.ids or sorted(p.stem for p in CAMP.glob("*.json"))
     S = Steps("engine.py", "campaign")
+    if getattr(a, "rust", False):       # --rust: the engine's own `adcs campaign` (the same draws, store and summary), then the ledger
+        S(2, "adcs campaign (draws, runs and summary in the engine)")
+        cmd = [str(BIN), "campaign", *ids, "--fsw", a.fsw, "--jobs", str(a.jobs), "--out", str(ENG / "campaigns")]
+        cmd += (["--runs", str(a.runs)] if getattr(a, "runs", None) else []) + (["--keep-runs"] if getattr(a, "keep_runs", False) else [])
+        rc = subprocess.run(cmd).returncode
+        S(4)
+        campaign_ledger()
+        return rc
     rows, failed_total = {}, 0
     # a campaign is refused before any run is flown: a stream shared with another (A16), a flight shorter than its requirement (A14)
     check_seeds([dict(json.loads(p.read_text()), runs=claim(json.loads(p.read_text()))[1]) for p in sorted(CAMP.glob("*.json"))])
@@ -617,6 +625,8 @@ def campaign(a):
         C = json.loads((CAMP / f"{cid}.json").read_text())
         base = ENG / "campaigns" / cid
         p_claim, n_runs = claim(C)
+        if getattr(a, "runs", None):         # --runs N: the first N runs (the draws of run k do not depend on how many are flown)
+            n_runs = a.runs
         # --reuse: a campaign whose every run of this count already holds its manifest, all flown by this
         # engine on today's inputs (`adcs results stale` passes on the folder), is summarised from
         # those runs (the draws come from the campaign's seed, so they are the same runs); otherwise a

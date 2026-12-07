@@ -18,6 +18,8 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 mod flight;
+mod campaign;
+mod drive_fs;
 mod http;
 mod routes;
 

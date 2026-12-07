@@ -23,6 +23,18 @@ undo = "Delete the run folder it wrote (the store's index forgets it at the next
 
 [[command]]
 tool = "adcs"
+name = "campaign"
+usage = "adcs campaign [id ...] [--fsw c|rust] [--jobs N] [--runs N] [--out DIR] [--keep-runs] [--draws-only]"
+what = "Monte Carlo and edge campaigns without Python: every run's dispersions drawn as the Python campaign draws them (the same generator, order, distributions and seeds, so run k is the same run), the runs flown on --jobs workers, the store written as `engine.py campaign` writes it, and summary.json (statistics, per-run metrics and draws, the ECSS interpretations). The definitions, cases and scenarios come from the design database when TRINETRA_DESIGN is set, else from the data folder."
+steps = ["read every campaign, its case and its scenario (the design database or the data folder); refuse a stream two campaigns share, a flight shorter than a requirement it judges, an edge campaign whose run count is not its dispersions' and corners'", "draw each run's dispersions (the realisable inertia and the Kp to ap table are the design's)", "fly each run (`adcs run`'s flight: in-process; the C flight software, which keeps its state in statics, one process a run when --jobs is above 1)", "keep each run's manifest and interp.csv, in place of channels.csv", "summarise: per-metric statistics, the reliability a claim shows (kpistats' kpi_cp_lower), the ECSS interpretations over the metric windows (kpistats' kpi_window, kpi_statistic)", "write summary.json; keep run_0001 and every failing run, remove the other runs' folders"]
+reads = ["matlab_sils/data/campaigns/<id>.json (or the design database)", "matlab_sils/cases/<case>.csv", "matlab_sils/data/scenarios/<scenario>.json", "as `adcs run`"]
+writes = ["matlab_sils/store/results_engine/campaigns/<id>/ (or --out): summary.json, run_NNNN/manifest.json, interp.csv", "matlab_sils/store/inputs/"]
+runs = ["adcs run"]
+checks = "a dispersion whose distribution is not stated sensibly, a campaign short of its requirement, a stream shared with another campaign: refused by name before any run is flown; engine/crates/adcs-campaign and tests/test_engine_campaign_rs.py (the draws and the summary equal the Python campaign's, field by field)"
+undo = "Delete the campaign folders it wrote (--out, or <store>/results_engine/campaigns/<id>); the inputs it kept by fingerprint are shared and harmless to leave."
+
+[[command]]
+tool = "adcs"
 name = "replay"
 usage = "adcs replay <recording> [--fsw qemu|qemu-rs|obc-posix|...]"
 what = "Replay a link recording (adcs run --record) on an OBC, soft OILS by default, and check that every answer equals the recorded one; the same answers to the same inputs reproduce the recorded verdict. Exit status 1 when an answer differs."
@@ -254,7 +266,7 @@ undo = "Delete dist/dispatch/<case>/."
 [[command]]
 tool = "engine.py"
 name = "campaign"
-usage = "python3 tools/engine.py campaign [campaign ...] [--fsw c|rust] [--jobs N]"
+usage = "python3 tools/engine.py campaign [campaign ...] [--fsw c|rust] [--jobs N] [--runs N] [--reuse] [--keep-runs] [--rust]"
 what = "Every Monte Carlo and edge campaign (or those named) on the engine, with the twin's draws: the same dispersions, bounds, run count and per-run seeds."
 steps = ["draw each run's dispersions (the Kp -> ap table included)", "one `adcs run` per run", "summarise the campaign", "rewrite the engine-vs-twin campaign ledger"]
 reads = ["matlab_sils/data/campaigns/", "matlab_sils/store/results/<campaign>/summary.json (the twin)"]

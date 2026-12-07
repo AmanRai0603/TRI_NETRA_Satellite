@@ -15,10 +15,16 @@ import { checkBytes } from "./tnfile.js";
 import { MANUAL } from "./manual.js";
 import { loadDesign, exploreView, nodeView } from "./see.js";
 import { createIdentity, myWorkView, readGroupFile, rolesOf } from "./mywork.js";
+import { Journal } from "./tnfile.js";
+import { Drive, AppFolder } from "./drive_edit.js";
+import { systemView as systemEditView, nodeEditView, closeEditing } from "./work.js";
+import { systemView as budgetView } from "./system.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
-const app = { see: null, groups: null, node: null, tabs: null, SQL: null, mode: "page", design: null, screen: "shell-start", building: false };
+const app = { see: null, groups: null, node: null, tabs: null, SQL: null, mode: "page", design: null, screen: "shell-start", building: false, root: null, appDrive: false, profile: null };
+const journal = new Journal();
+const sessionId = crypto.getRandomValues(new Uint32Array(2)).join("-");
 
 function remembered(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function remember(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: shown again next time */ } }
@@ -58,6 +64,7 @@ function openBytes(name, bytes) {
   app.design = null;
   app.see = null;
   app.groups = null;
+  closeEditing();
   const r = checkBytes(app.SQL, bytes, { name, expectKind: "design" });
   if (r.problems.length) { if (r.db) r.db.close(); return refuse(r.problems.join("\n")); }
   app.design = { name, db: r.db, ...summary(r.db, r.meta) };
@@ -93,7 +100,7 @@ async function onFile(files) {
 
 async function pickDrive() {
   let dir;
-  try { dir = await window.showDirectoryPicker({ id: "trinetra-drive", mode: "read" }); } catch (e) {
+  try { dir = await window.showDirectoryPicker({ id: "trinetra-drive", mode: "readwrite" }); } catch (e) {
     if (e && e.name === "AbortError") return undefined;
     return refuse(`The folder could not be opened (${e.message}).`);
   }
@@ -109,6 +116,7 @@ async function child(dir, name) {
 async function openDrive(dir) {
   app.refused = null;
   const name = dir.name || "the folder";
+  app.root = null;
   if (!(await child(dir, "groups"))) {
     return refuse(`${name} is not a TRI-NETRA drive: it has no groups folder. Open the shared drive's folder (the one with groups, cases and design in it), or open a design.tndb.`);
   }
@@ -129,8 +137,24 @@ async function openDrive(dir) {
   found.sort((a, b) => b.at - a.at || (a.label < b.label ? 1 : -1));
   const best = found[0];
   await openBytes(best.label, new Uint8Array(await best.file.arrayBuffer()));
-  if (app.design) { app.groups = await groupsOfFolder(dir); render(); }
+  if (app.design) { app.root = dir; app.groups = await groupsOfFolder(dir); render(); }
 }
+
+/** After a write: the people of the drive, read again, so My work and the roles say what the files now say. */
+async function reloadGroups() {
+  if (app.root) app.groups = await groupsOfFolder(app.root);
+  else if (app.appDrive) await groupsFromApp(true);
+}
+
+/** The drive as the editing code writes it: the folder the person picked (a page), or the installed app's routes; null when neither. */
+let driveFor = null;
+function editingDrive() {
+  const root = app.root || (app.appDrive ? appFolder : null);
+  if (!root) return null;
+  if (!driveFor || driveFor.root !== root) driveFor = new Drive({ SQL: app.SQL, root, journal, session: sessionId, profile: app.profile, locks: navigator.locks || null });
+  return driveFor;
+}
+const appFolder = new AppFolder("", "the drive");
 
 /** The people of the drive: every group's file, groups/<id>/<id>.group.tndb, read with sql.js; one that cannot be read is named. */
 async function groupsOfFolder(dir) {
@@ -187,9 +211,10 @@ async function buildFromDrive(drive) {
 }
 
 /** The same group files, from the installed app: it names the drive it built from and gives each group's file. */
-async function groupsFromApp() {
+async function groupsFromApp(quiet = false) {
   const r = await fetch("/v1/drive");
   if (!r.ok) return undefined;
+  app.appDrive = true;
   const j = await r.json();
   const files = [], unread = [];
   for (const id of j.groups || []) {
@@ -200,7 +225,7 @@ async function groupsFromApp() {
     } catch (err) { unread.push(`${id}: ${err.message || err}`); }
   }
   app.groups = { files, unread };
-  render();
+  if (!quiet) render();
   return undefined;
 }
 
@@ -210,9 +235,9 @@ const WORKSPACES = [
   ["My work", "Everything that needs you now: your nodes behind, failing or unsigned, requests and issues addressed to you, previews to answer, releases waiting at your valve, decisions due.",
     "My work needs a design open: it lists your nodes from it. Requests, issues, previews, releases at your valve and decisions arrive with S8.11 and S8.12."],
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
-    "Editing a node here is S8.11 (write, sign and seal on the 2.0 drive); until then the earlier pages (TRI-NETRA Node, Group and Files) still do that. Reading a node is here now."],
+    "Writing a node here is S8.11 (write and sign on the 2.0 drive; sealing it into today's design is S8.11c); the earlier pages (TRI-NETRA Node, Group and Files) still do the rest. Reading a node is here now."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
-    "The tree and every value are in Explore, See; the health map is in Explore (Health), the budgets and the declared loop S8.8 (System), the release S8.12."],
+    "A group's frame, mounts and nodes' engineers, and every ADCS budget with the declared loop, are here once a design is open (editing needs your key); the tree and every value are in Explore, See; the health map is in Explore (Health); the release is S8.12."],
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
     "Programme decisions, and taking one back, are S8.12; the health it shows is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
@@ -252,11 +277,23 @@ function myWorkWorkspace(w) {
   return h("div", { "data-testid": "workspace" }, section("My work", myWorkView({ model: app.see, identity, groups: app.groups, go, screen })));
 }
 
+const editCtx = () => ({ drive: editingDrive(), identity, design: app.see, mode: app.mode, screen, changed: reloadGroups });
+
 function nodeWorkspace(w) {
   if (!app.see) return placeholder(w);
   return h("div", { "data-testid": "workspace" }, section("Node",
-    app.node ? nodeView(app.see, app.node, go)
-      : banner("info", "No node chosen.", "Find one in Explore, See, or follow a link that ends in #node=<key>. Editing a node here is S8.11; reading it is here now.")));
+    app.node ? [nodeView(app.see, app.node, go), nodeEditView({ ...editCtx(), id: app.node })]
+      : banner("info", "No node chosen.", "Find one in Explore, See, or follow a link that ends in #node=<key>. Writing a node here (S8.11: yours, opened with your key, saved as revisions, signed) starts from its page; reading it is here now.")));
+}
+
+// S8.8 (budgets, system.js) and S8.11 (frame, mounts, groups, work.js): the System workspace
+function systemWorkspace(w) {
+  if (!app.see) return placeholder(w);
+  return h("div", { "data-testid": "workspace" },
+    section("System", h("p", {}, "Every ADCS budget of a case in one view: mass, power, volume, pointing, loop margins, the flight software's CPU and deadline, and the declared loop. Each line gives its value, its limit, the margin, a verdict in words and where it comes from."),
+      budgetView(app.see, { go, screen })),
+    section("Groups and frames", h("p", {}, "A group's frame and mounts, a group started, a node given to an engineer: each shows what it changes before it writes, and writes every file or none. The release arrives with S8.12."),
+      systemEditView(editCtx())));
 }
 
 function designHeader() {
@@ -293,7 +330,7 @@ function render() {
   else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
     ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
     : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
-  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, Explore: exploreWorkspace };
+  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, System: systemWorkspace, Explore: exploreWorkspace };
   app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
   parts.push(app.tabs.el);
   if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "The earlier screens (Fly, Runs, Design) are kept until the new ones replace them: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));
@@ -305,8 +342,14 @@ function render() {
 
 // SQLite in WebAssembly, from the bytes inlined in this page (tools/pages.py): no outside hosts
 const wasm = Uint8Array.from(atob(document.getElementById("tn-sqlite-wasm").textContent.trim()), (c) => c.charCodeAt(0));
+async function profileId() {
+  let p = await journal.pref("profile").catch(() => null);
+  if (!p) { p = crypto.getRandomValues(new Uint32Array(4)).join("-"); await journal.setPref("profile", p).catch(() => {}); }
+  return p;
+}
 app.ready = (async () => {
   app.SQL = await window.initSqlJs({ wasmBinary: wasm });
+  app.profile = await profileId();
   if (await detectApp()) {
     app.mode = "app";
     setInterval(() => fetch("/v1/ping", { method: "POST", headers: enc, body: "{}" }).catch(() => {}), 20000);
