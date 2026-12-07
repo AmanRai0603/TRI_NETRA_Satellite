@@ -8,9 +8,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 0.9,
   "matlab_mean": 0.005020009645256331,
-  "engine_mean": 0.006488379582598602,
+  "engine_mean": 0.006472181970296559,
   "matlab_std": 0.00021654865937407205,
-  "engine_std": 0.004078374018034068
+  "engine_std": 0.004049484118201637
  },
  {
   "campaign": "edge_fine_img",
@@ -21,9 +21,9 @@
   "matlab_pass_rate": null,
   "engine_pass_rate": 1.0,
   "matlab_mean": null,
-  "engine_mean": 0.004889876901364052,
+  "engine_mean": 0.004887856999469714,
   "matlab_std": null,
-  "engine_std": 0.00045176421608427895
+  "engine_std": 0.000448492885191776
  },
  {
   "campaign": "edge_fine_img",
@@ -34,9 +34,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 0.8666666666666667,
   "matlab_mean": 0.0026523271869086135,
-  "engine_mean": 0.004347743092184869,
+  "engine_mean": 0.004330637156755564,
   "matlab_std": 0.0004408377864162282,
-  "engine_std": 0.004841678401192534
+  "engine_std": 0.004809550112804307
  },
  {
   "campaign": "edge_fine_img",
@@ -47,9 +47,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 1.0,
   "matlab_mean": 0.003720469724493969,
-  "engine_mean": 0.003746118559721435,
+  "engine_mean": 0.0037455536623381175,
   "matlab_std": 5.974310133301973e-05,
-  "engine_std": 0.00010294409351667752
+  "engine_std": 0.00010133747404647843
  },
  {
   "campaign": "edge_fine_img",
@@ -60,9 +60,9 @@
   "matlab_pass_rate": null,
   "engine_pass_rate": null,
   "matlab_mean": 0.002746573505106108,
-  "engine_mean": 0.0027279727860196946,
+  "engine_mean": 0.0027279720781914264,
   "matlab_std": 0.0001745779487207941,
-  "engine_std": 0.00010375694232541717
+  "engine_std": 0.00010375815996382285
  },
  {
   "campaign": "edge_fine_img",
@@ -73,9 +73,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 5.0654837421614145,
-  "engine_mean": 5.065789872107328,
+  "engine_mean": 5.065789868491524,
   "matlab_std": 0.0010977147173176713,
-  "engine_std": 0.0010788919482364269
+  "engine_std": 0.001078889844305958
  },
  {
   "campaign": "edge_fine_img",
@@ -86,9 +86,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 0.0,
   "matlab_mean": -1.8662350402837935,
-  "engine_mean": -1.7456519924791023,
+  "engine_mean": -1.745652051888133,
   "matlab_std": 0.0007532701985747917,
-  "engine_std": 0.2747497126079275
+  "engine_std": 0.27474966771903975
  },
  {
   "campaign": "edge_nadir_ais",
@@ -99,9 +99,9 @@
   "matlab_pass_rate": 0.35294117647058826,
   "engine_pass_rate": 0.26666666666666666,
   "matlab_mean": 21.471230791766647,
-  "engine_mean": 26.766629870473157,
+  "engine_mean": 26.766769498058505,
   "matlab_std": 23.72266974666114,
-  "engine_std": 38.52846142118514
+  "engine_std": 38.52842894431326
  },
  {
   "campaign": "edge_nadir_ais",
@@ -112,9 +112,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 1.0,
   "matlab_mean": 1.9285525030444968,
-  "engine_mean": 2.0419723850765727,
+  "engine_mean": 2.0419708071237728,
   "matlab_std": 0.9754310791998606,
-  "engine_std": 0.7778994205236345
+  "engine_std": 0.7778988319519476
  },
  {
   "campaign": "edge_nadir_ais",
@@ -125,9 +125,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 1.510707455481975,
-  "engine_mean": 1.510902967738575,
+  "engine_mean": 1.5109029665477125,
   "matlab_std": 0.0013615680150856654,
-  "engine_std": 0.0019493109660657368
+  "engine_std": 0.0019493112174381994
  },
  {
   "campaign": "edge_nadir_ais",
@@ -138,9 +138,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 5.056200113665057,
-  "engine_mean": 4.925854031487964,
+  "engine_mean": 4.925836114865136,
   "matlab_std": 0.42737750955730053,
-  "engine_std": 0.9150384822284251
+  "engine_std": 0.9150220070375144
  },
  {
   "campaign": "mc_agile_rw_rcs",
@@ -149,11 +149,11 @@
   "matlab_runs": 20,
   "engine_runs": 1109,
   "matlab_pass_rate": 0.95,
-  "engine_pass_rate": 0.9828674481514879,
+  "engine_pass_rate": 0.9846708746618575,
   "matlab_mean": 0.011586884154197657,
-  "engine_mean": 0.007568855773168771,
+  "engine_mean": 0.007570001146820443,
   "matlab_std": 0.023513324548880842,
-  "engine_std": 0.009932293820960829
+  "engine_std": 0.009931067763813644
  },
  {
   "campaign": "mc_agile_rw_rcs",
@@ -164,9 +164,9 @@
   "matlab_pass_rate": null,
   "engine_pass_rate": null,
   "matlab_mean": 0.0035479674752569752,
-  "engine_mean": 0.0035859372602464316,
+  "engine_mean": 0.0035859514272577825,
   "matlab_std": 5.21384382397798e-05,
-  "engine_std": 9.179300449560934e-05
+  "engine_std": 9.176859365830518e-05
  },
  {
   "campaign": "mc_detumble_ais",
@@ -190,9 +190,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 1.5269692314193695,
-  "engine_mean": 1.5312719622760251,
+  "engine_mean": 1.531271961726653,
   "matlab_std": 0.007905862931555168,
-  "engine_std": 0.013996928991289834
+  "engine_std": 0.013996928253995266
  },
  {
   "campaign": "mc_detumble_ais",
@@ -216,9 +216,9 @@
   "matlab_pass_rate": 0.9583333333333334,
   "engine_pass_rate": 0.9179440937781785,
   "matlab_mean": 0.00631541616282301,
-  "engine_mean": 0.0070607743138268175,
+  "engine_mean": 0.00706058829305713,
   "matlab_std": 0.005928626903019055,
-  "engine_std": 0.007834806392006045
+  "engine_std": 0.00783300188246915
  },
  {
   "campaign": "mc_fine_img",
@@ -229,9 +229,9 @@
   "matlab_pass_rate": null,
   "engine_pass_rate": 0.9702434625788999,
   "matlab_mean": null,
-  "engine_mean": 0.018489067813534425,
+  "engine_mean": 0.01848924100190506,
   "matlab_std": null,
-  "engine_std": 0.11141626036631318
+  "engine_std": 0.11141623669275577
  },
  {
   "campaign": "mc_fine_img",
@@ -242,9 +242,9 @@
   "matlab_pass_rate": 0.9583333333333334,
   "engine_pass_rate": 0.9098286744815148,
   "matlab_mean": 0.0040106422997941175,
-  "engine_mean": 0.0048507232576456135,
+  "engine_mean": 0.004850402577938032,
   "matlab_std": 0.006417610257099994,
-  "engine_std": 0.00833731001291625
+  "engine_std": 0.00833601861812287
  },
  {
   "campaign": "mc_fine_img",
@@ -255,9 +255,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 1.0,
   "matlab_mean": 0.003774308769144649,
-  "engine_mean": 0.0037473986549970825,
+  "engine_mean": 0.0037473166570607167,
   "matlab_std": 0.00010268516620498536,
-  "engine_std": 8.75061798596473e-05
+  "engine_std": 8.75599872224095e-05
  },
  {
   "campaign": "mc_fine_img",
@@ -268,9 +268,9 @@
   "matlab_pass_rate": null,
   "engine_pass_rate": null,
   "matlab_mean": 0.002856184215887811,
-  "engine_mean": 0.002836900900067055,
+  "engine_mean": 0.002836900899579147,
   "matlab_std": 0.000266020699234386,
-  "engine_std": 0.0002428098841858233
+  "engine_std": 0.00024280987581529838
  },
  {
   "campaign": "mc_fine_img",
@@ -281,9 +281,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 5.065734020939362,
-  "engine_mean": 5.066257189988552,
+  "engine_mean": 5.066257191384578,
   "matlab_std": 0.005286456166280814,
-  "engine_std": 0.004592492390589592
+  "engine_std": 0.004592493482622685
  },
  {
   "campaign": "mc_fine_img",
@@ -294,9 +294,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 0.0,
   "matlab_mean": -1.5861452513464496,
-  "engine_mean": -1.485048268079131,
+  "engine_mean": -1.4850482738178483,
   "matlab_std": 0.4049786421711565,
-  "engine_std": 0.43623676097649994
+  "engine_std": 0.4362367693224777
  },
  {
   "campaign": "mc_nadir_ais",
@@ -307,9 +307,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 0.005410279531109108,
   "matlab_mean": 101.73172008427086,
-  "engine_mean": 76.76418706983203,
+  "engine_mean": 76.7701993607639,
   "matlab_std": 47.04043342581868,
-  "engine_std": 39.74873876029581
+  "engine_std": 39.75392307537251
  },
  {
   "campaign": "mc_nadir_ais",
@@ -320,9 +320,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 1.0,
   "matlab_mean": 1.449198841492089,
-  "engine_mean": 1.5921997676084931,
+  "engine_mean": 1.5924143385476903,
   "matlab_std": 0.6750333514046386,
-  "engine_std": 0.7075651220652114
+  "engine_std": 0.7084052349281189
  },
  {
   "campaign": "mc_nadir_ais",
@@ -333,9 +333,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 1.5117656048203367,
-  "engine_mean": 1.5105515266083203,
+  "engine_mean": 1.5105511733233785,
   "matlab_std": 0.002846336832390408,
-  "engine_std": 0.002834989372023927
+  "engine_std": 0.002834152508694281
  },
  {
   "campaign": "mc_nadir_ais",
@@ -346,9 +346,9 @@
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 6.82524473450767,
-  "engine_mean": 6.239618495017752,
+  "engine_mean": 6.2404972956368,
   "matlab_std": 1.6377078900890163,
-  "engine_std": 1.6284708802685968
+  "engine_std": 1.6289238812025455
  },
  {
   "campaign": "mc_slew_cmg",
@@ -359,9 +359,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 0.9422903516681695,
   "matlab_mean": 6.420000000000013,
-  "engine_mean": 12.01255728689277,
+  "engine_mean": 11.788899082568816,
   "matlab_std": 0.9844047092425661,
-  "engine_std": 36.99142075052481
+  "engine_std": 36.216313129742645
  },
  {
   "campaign": "mc_slew_cmg",
@@ -370,11 +370,11 @@
   "matlab_runs": 20,
   "engine_runs": 1109,
   "matlab_pass_rate": 1,
-  "engine_pass_rate": 0.9197475202885482,
+  "engine_pass_rate": 0.9188458070333634,
   "matlab_mean": 0.003430910818413553,
-  "engine_mean": 0.06635752195887085,
+  "engine_mean": 0.06623081792536617,
   "matlab_std": 0.00038576405417124136,
-  "engine_std": 0.40994300354176233
+  "engine_std": 0.4100380690818335
  },
  {
   "campaign": "mc_slew_cmg",
@@ -398,9 +398,9 @@
   "matlab_pass_rate": 1,
   "engine_pass_rate": 0.9585211902614968,
   "matlab_mean": 6.880000000000012,
-  "engine_mean": 9.962705667276062,
+  "engine_mean": 9.979067641681912,
   "matlab_std": 1.5355947649205084,
-  "engine_std": 24.473479463783846
+  "engine_std": 24.60859664743358
  },
  {
   "campaign": "mc_slew_img",
@@ -411,9 +411,9 @@
   "matlab_pass_rate": 0.975,
   "engine_pass_rate": 0.9305680793507665,
   "matlab_mean": 0.006286242407692473,
-  "engine_mean": 0.05254280911281304,
+  "engine_mean": 0.052540564572944905,
   "matlab_std": 0.0011638641162506794,
-  "engine_std": 0.33121877960795354
+  "engine_std": 0.33123814921503636
  },
  {
   "campaign": "mc_slew_img",
@@ -424,8 +424,8 @@
   "matlab_pass_rate": null,
   "engine_pass_rate": null,
   "matlab_mean": 0.0025671499148990154,
-  "engine_mean": 0.0025875322596304417,
+  "engine_mean": 0.0025875329733476226,
   "matlab_std": 0.00014203840226713875,
-  "engine_std": 0.00014260305733672339
+  "engine_std": 0.0001426045331014407
  }
 ]
