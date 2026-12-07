@@ -12,6 +12,7 @@ import { h, fill, button, field, choice, checks, banner, badge, table, section, 
 import { FileRefused } from "./tnfile.js";
 import { stepsFor, readDoc, list, setField, setInputs, check, pcodeCheck, fieldShown, KIND_LABEL, FIXED } from "./node_model.js";
 import { CATALOG } from "./node_catalog.js";
+import { releasesSection, contractSection, sealSection, contractWaiting, contractBox } from "./seal_work.js";
 import { ownerCheck, frameImpact, applyFrame, startImpact, startGroup, assignImpact, assignNode, writeCheck, openToWrite, signaturesOf, signBlockers, signNode, checkerState, entryOf, CHECKER_ROLE, WRITER_ROLE } from "./drive_edit.js";
 
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
@@ -72,6 +73,7 @@ function draw(box, ctx, groups) {
   if (!mine.length) {
     parts.push(h("div", { "data-testid": "system-notowner" }, banner("warn", `${who.name} sets no group's frame here.`,
       groups.map((g) => ownerCheck(g, who).why).join(" "))));
+    parts.push(releasesSection(ctx, groups));            // the seals are everyone's to see (W5)
     fill(box, ...parts);
     return;
   }
@@ -83,6 +85,9 @@ function draw(box, ctx, groups) {
   parts.push(section("The group", pick.el));
   parts.push(frameSection(ctx, groups, g, owner, reload, redraw));
   parts.push(assignSection(ctx, groups, g, owner, reload, redraw));
+  parts.push(contractSection(ctx, groups, g, owner, reload));      // W4 (seal_work.js)
+  parts.push(sealSection(ctx, groups, g, owner, reload));          // W5
+  parts.push(releasesSection(ctx, groups));
   parts.push(startSection(ctx, groups, owner, reload, redraw));
   fill(box, ...parts);
 }
@@ -250,6 +255,7 @@ function drawNode(box, ctx, n, g) {
   if (!can.ok) {
     parts.push(h("div", { "data-testid": "node-notyours" }, banner("warn", `${n.id} is not yours to write.`, can.why)));
   } else {
+    parts.push(contractWaiting(ctx, g, n.id));
     parts.push(h("p", { class: "tn-help" }, `${n.id} is yours: ${can.name} is its node engineer in ${g.id}. Writing it takes the file for you alone (a marker beside it says so to everyone else) until you close it.`));
     parts.push(toolbar(button("Write this node", async () => {
       const path = `groups/${g.id}/nodes`, name = `${n.id}.node.tndb`;
@@ -273,6 +279,7 @@ function editor(box, ctx, n, g) {
   const nctx = nodesCtx(ctx.design);
   const live = { problems: h("div", { "data-testid": "node-problems" }), status: h("div", { "data-testid": "node-status" }), sig: h("div", { "data-testid": "node-signatures" }), revs: h("div", { "data-testid": "node-revisions" }), msg: h("div", {}) };
   let save, sign, undo, redo;
+  const cbox = contractBox(s, ctx, g, n, e.who, () => drawNode(box, ctx, n, g));
   const doc = () => readDoc(s);
   const refreshLive = async () => {
     e.doc = doc();
@@ -329,6 +336,7 @@ function editor(box, ctx, n, g) {
     toolbar(undo, redo, spacer(), save), live.status, live.msg,
     section("Checks", live.problems),
     stepTabs.el,
+    section("Contract changes", cbox.el),
     section("Sign", statement.el, toolbar(sign), live.sig),
     section("Revisions", live.revs),
     toolbar(close),

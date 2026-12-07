@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "design" / "manual"
 OUT_JS = ROOT / "design" / "js" / "manual.js"
 OUT_SVG = SRC / "journey.svg"
-APPS = {"files": "files_app.js", "node": "node_app.js", "group": "group_app.js", "shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "mywork.js", "work": "work.js", "system": "system.js"}
+APPS = {"files": "files_app.js", "node": "node_app.js", "group": "group_app.js", "shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "mywork.js", "work": "work.js", "system": "system.js", "seal": "seal_work.js"}
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)]+\))")
 
@@ -236,6 +236,8 @@ def problems():
     tn_ui = (ROOT / "design" / "js" / "tn_ui.js").read_text(encoding="utf-8")
     for name, t in tours().items():
         src = srcs.get(t.get("app"))
+        if src is not None:                       # a tour may reach into other modules of its screen (design/js/seal_work.js is part of System and Node)
+            src += "".join(srcs.get(x, "") for x in t.get("with", []))
         if src is None:
             out.append(f"tours.toml: {name}: no app {t.get('app')!r}")
             continue

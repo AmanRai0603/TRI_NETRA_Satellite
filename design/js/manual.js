@@ -2608,6 +2608,11 @@ export const MANUAL = {
      "title": "Save a revision"
     },
     {
+     "target": "contract-ask",
+     "text": "When the owner of a node you read changes its contract, the change shows here (and on the node's page before you open it) until you acknowledge it. The group cannot be sealed while one waits; you may also ask for a change of a contract you read.",
+     "title": "Contract changes"
+    },
+    {
      "target": "node-sign-statement",
      "text": "A sentence that goes into the signature beside your name.",
      "title": "What you sign"
@@ -2622,6 +2627,9 @@ export const MANUAL = {
      "text": "Lets go of the node so the next person may write it.",
      "title": "Close the node"
     }
+   ],
+   "with": [
+    "seal"
    ]
   },
   "node-list": {
@@ -2843,6 +2851,36 @@ export const MANUAL = {
      "title": "Give a node to an engineer"
     },
     {
+     "target": "contract-node",
+     "text": "A contract is what a node answers: its unit and its range. Choose the node and its output, state the new unit or range and say what changed and why. Under the form, the version it rises to and every node that reads it are named before anything is written.",
+     "title": "Change a contract"
+    },
+    {
+     "target": "contract-apply",
+     "text": "Writes the group file, the node and each reader's request together, each with a revision, or none of them (a file someone has open stops it, by name). Each reader's page shows the change until the reader acknowledges it.",
+     "title": "Write the contract change"
+    },
+    {
+     "target": "seal-version",
+     "text": "MAJOR.MINOR: the application proposes the next after the group's newest release. A release that exists is never replaced.",
+     "title": "The version to seal"
+    },
+    {
+     "target": "seal-believed",
+     "text": "What the group believed, what it tested and what it now knows: a de-risking record that goes into the seal beside your signature.",
+     "title": "The release notes"
+    },
+    {
+     "target": "seal-apply",
+     "text": "Writes releases/\u003cgroup>-\u003cversion>.tnrel with every node as its engineer last signed it, signed with your key. It is refused by name while a node is unsigned, behind, waiting for its checker or for a reader's acknowledgement. The installed app then rebuilds today's design with it; the page says it needs the app.",
+     "title": "Seal the group"
+    },
+    {
+     "target": "release-table",
+     "text": "Every release of the drive, checked now: who sealed it, when, which version, whether its signature holds through the group's registry, and the notes it carries. Anyone with the drive open sees it.",
+     "title": "Who sealed what"
+    },
+    {
      "target": "start-id",
      "text": "A new group's id, name, the group it mounts under and its mount. Starting it writes groups/\u003cid>/ in the drive's layout, with you as its subsystem engineer.",
      "title": "Start a group"
@@ -2852,6 +2890,9 @@ export const MANUAL = {
      "text": "Writes the new folder and group file, or nothing: if any part fails, no folder is left behind.",
      "title": "Start group"
     }
+   ],
+   "with": [
+    "seal"
    ]
   }
  }
