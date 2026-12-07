@@ -17,7 +17,8 @@ import { loadDesign, exploreView, nodeView } from "./see.js";
 import { createIdentity, myWorkView, readGroupFile } from "./mywork.js";
 import { Journal } from "./tnfile.js";
 import { Drive, AppFolder } from "./drive_edit.js";
-import { systemView, nodeEditView, closeEditing } from "./work.js";
+import { systemView as systemEditView, nodeEditView, closeEditing } from "./work.js";
+import { systemView as budgetView } from "./system.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
@@ -236,7 +237,7 @@ const WORKSPACES = [
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
     "Writing a node here is S8.11 (write and sign on the 2.0 drive; sealing it into today's design is S8.11c); the earlier pages (TRI-NETRA Node, Group and Files) still do the rest. Reading a node is here now."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
-    "A group's frame, mounts and nodes' engineers are here now (open a design and your key); the tree and every value are in Explore, See; the health map is in Explore (Health), the budgets and the declared loop S8.8 (System), the release S8.12."],
+    "A group's frame, mounts and nodes' engineers, and every ADCS budget with the declared loop, are here once a design is open (editing needs your key); the tree and every value are in Explore, See; the health map is in Explore (Health); the release is S8.12."],
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
     "Programme decisions, and taking one back, are S8.12; the health it shows is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
@@ -285,11 +286,14 @@ function nodeWorkspace(w) {
       : banner("info", "No node chosen.", "Find one in Explore, See, or follow a link that ends in #node=<key>. Writing a node here (S8.11: yours, opened with your key, saved as revisions, signed) starts from its page; reading it is here now.")));
 }
 
+// S8.8 (budgets, system.js) and S8.11 (frame, mounts, groups, work.js): the System workspace
 function systemWorkspace(w) {
   if (!app.see) return placeholder(w);
-  return h("div", { "data-testid": "workspace" }, section("System",
-    h("p", {}, "A group's frame and mounts, a group started, a node given to an engineer: each shows what it changes before it writes, and writes every file or none. Every ADCS budget and the declared loop arrive with S8.8, the release with S8.12."),
-    systemView(editCtx())));
+  return h("div", { "data-testid": "workspace" },
+    section("System", h("p", {}, "Every ADCS budget of a case in one view: mass, power, volume, pointing, loop margins, the flight software's CPU and deadline, and the declared loop. Each line gives its value, its limit, the margin, a verdict in words and where it comes from."),
+      budgetView(app.see, { go, screen })),
+    section("Groups and frames", h("p", {}, "A group's frame and mounts, a group started, a node given to an engineer: each shows what it changes before it writes, and writes every file or none. The release arrives with S8.12."),
+      systemEditView(editCtx())));
 }
 
 function designHeader() {

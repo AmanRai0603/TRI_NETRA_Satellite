@@ -2,6 +2,7 @@
 //! quit, and the page's heartbeat) are POST and carry the page's own header.
 //!
 //!   GET  /                 the shell (apps/TRI-NETRA.html, the one application's page)    GET /legacy  the earlier screens
+//!   Campaigns, sweeps and soft OILS: campaign.rs (/v1/campaigns, /v1/campaign*, /v1/sweep*, /v1/oils); POST /v1/run takes "set" and fsw "qemu".
 //!   GET  /v1/design/file   the design database the app opened, as its bytes
 //!   GET  /v1/evidence?case=C...  the runs that judge each case, as the files tools/evaluate.py and health.py read (tools/evidence_files.py)
 //!   POST /v1/design/build  {drive} build today's design from a drive folder (tools/design_build.py, when Python is found; else refused by name)
@@ -29,7 +30,7 @@ static OPENED: Mutex<Option<PathBuf>> = Mutex::new(None);
 static DRIVE: Mutex<Option<PathBuf>> = Mutex::new(None);
 static ICON: &[u8] = include_bytes!("../icon/trinetra.png");
 /// one flight at a time: a second request while one flies is told so, not queued
-static FLYING: Mutex<()> = Mutex::new(());
+pub(crate) static FLYING: Mutex<()> = Mutex::new(());
 
 pub fn route(r: &Request, port: u16) -> Response {
     if r.path.starts_with("/v1/drive/fs/") { return drive_files(r); }   // S8.11a: the drive's files, in their own block below
@@ -51,6 +52,14 @@ pub fn route(r: &Request, port: u16) -> Response {
         ("GET", "/v1/design") => design_summary(),
         ("GET", "/v1/design/case") => design_case(r),
         ("GET", "/v1/runs") => runs(),
+        ("GET", "/v1/campaigns") => crate::campaign::campaigns(),
+        ("POST", "/v1/campaign/run") => crate::campaign::run(r),
+        ("GET", "/v1/campaign/status") => crate::campaign::status(),
+        ("POST", "/v1/campaign/stop") => crate::campaign::stop(r),
+        ("GET", "/v1/campaign") => crate::campaign::campaign(r),
+        ("GET", "/v1/sweep") => crate::campaign::sweep(r),
+        ("GET", "/v1/sweep/figure") => crate::campaign::sweep_figure(r),
+        ("GET", "/v1/oils") => crate::campaign::oils(),
         ("GET", "/v1/run") => one_run(r),
         ("GET", "/v1/export") => export(r),
         ("POST", "/v1/run") => fly(r),
@@ -185,6 +194,7 @@ fn evidence(r: &Request) -> Response {
     for c in &cases {
         take(format!("matlab_sils/store/pipeline/{c}/mc/summary.json"), store.join(format!("pipeline/{c}/mc/summary.json")));
         take(format!("matlab_sils/store/pipeline/{c}/selection.json"), store.join(format!("pipeline/{c}/selection.json")));
+        take(format!("matlab_sils/store/pipeline/{c}/soft_oils.json"), store.join(format!("pipeline/{c}/soft_oils.json")));
     }
     let mut dirs: Vec<PathBuf> = std::fs::read_dir(store.join("results_engine/campaigns")).map(|d| d.filter_map(|e| e.ok()).map(|e| e.path()).collect()).unwrap_or_default();
     dirs.sort();
@@ -203,6 +213,14 @@ fn evidence(r: &Request) -> Response {
             s["studies"] = Value::Array(st.into_iter().filter(|x| cases.iter().any(|c| x["case"] == json!(c))).collect());
         }
         files.insert("results/sensitivity.json".into(), s);
+    }
+    // the System workspace's budgets (S8.8): the pointing budget and the loop margins, the entries of the cases only
+    let tool_out = |name: &str| [data.join("../results").join(name), data.join("results").join(name)].into_iter().find_map(|p| read_json(&p));
+    if let Some(Value::Array(pb)) = tool_out("pointing_budget.json") {
+        files.insert("results/pointing_budget.json".into(), Value::Array(pb.into_iter().filter(|x| cases.iter().any(|c| x["case"] == json!(c))).collect()));
+    }
+    if let Some(Value::Object(mg)) = tool_out("MARGINS.json") {
+        files.insert("results/MARGINS.json".into(), Value::Object(mg.into_iter().filter(|(_, v)| cases.iter().any(|c| v["case"] == json!(c))).collect()));
     }
     Response::json(200, &json!({"files": files}))
 }
@@ -274,7 +292,12 @@ fn design() -> Value {
 /// A run folder named by the page, inside the store or not at all.
 fn run_dir(r: &Request) -> Result<PathBuf, Response> {
     let rel = r.param("run").ok_or_else(|| Response::error(400, "which run? (?run=...)"))?;
-    let rel_path = Path::new(&rel);
+    run_dir_named(&rel)
+}
+
+/// The same, for a run named by its folder inside the store.
+pub(crate) fn run_dir_named(rel: &str) -> Result<PathBuf, Response> {
+    let rel_path = Path::new(rel);
     if rel.is_empty() || rel_path.is_absolute() || rel_path.components().any(|c| !matches!(c, std::path::Component::Normal(_))) {
         return Err(Response::error(400, "a run is named by its folder inside the store"));
     }
@@ -358,7 +381,7 @@ fn one_run(r: &Request) -> Response {
     let d = match run_dir(r) { Ok(d) => d, Err(e) => return e };
     let m: Value = std::fs::read_to_string(d.join("manifest.json")).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(Value::Null);
     Response::json(200, &json!({"text": store::show(&d).unwrap_or_else(String::from), "metrics": m["metrics"], "inputs": m["inputs"],
-        "design": m["inputs"]["design"], "fsw": m["fsw"], "flight_image": image_named(&m, &images_dir())}))
+        "design": m["inputs"]["design"], "fsw": m["fsw"], "oils": m["oils"], "flight_image": image_named(&m, &images_dir())}))
 }
 
 /// A run's figures, drawn by adcs-plot from its manifest and time series (refused, with how to fly
@@ -417,7 +440,7 @@ fn export(r: &Request) -> Response {
     }
 }
 
-/// Fly one scenario: {"scenario", "case"?, "fsw": "c" | "rust", "seed"?, "duration_s"?}
+/// Fly one scenario: {"scenario", "case"?, "fsw": "c" | "rust" | "qemu", "seed"?, "duration_s"?, "set"?: {key: value}}
 fn fly(r: &Request) -> Response {
     // one flight at a time; a flight that panicked leaves the lock poisoned, which is not a flight running
     let _guard = match FLYING.try_lock() {
@@ -426,6 +449,7 @@ fn fly(r: &Request) -> Response {
         Err(std::sync::TryLockError::WouldBlock) => return Response::error(409, "a flight is already running: wait for it to finish"),
     };
     crate::seen();
+    if crate::campaign::running() { return Response::error(409, "a campaign is running: wait for it to finish, or stop it"); }
     let body: Value = match serde_json::from_slice(&r.body) { Ok(v) => v, Err(_) => return Response::error(400, "the request is not JSON") };
     let root = data_root();
     let scenario = body["scenario"].as_str().unwrap_or("").to_string();
@@ -433,21 +457,44 @@ fn fly(r: &Request) -> Response {
     // the case given, else the one the scenario names: the same rule as `adcs run` (adcs_sim::flight)
     let case_file = match adcs_sim::flight::case_file(&root, &scenario, body["case"].as_str()) { Ok(f) => f, Err(e) => return failed(&e) };
     let case = case_file.file_stem().and_then(|x| x.to_str()).unwrap_or("").to_string();
-    let fsw = match body["fsw"].as_str().unwrap_or("c") { "c" => adcs_fsw_abi::Impl::C, "rust" => adcs_fsw_abi::Impl::Rust, x => return Response::error(400, &format!("fsw {x:?}: c or rust")) };
+    // soft OILS: the same firmware as `adcs run --fsw qemu --oils`, refused by name when QEMU or the firmware is not here
+    let (fsw, oils) = match body["fsw"].as_str().unwrap_or("c") {
+        "c" => (adcs_fsw_abi::Impl::C, None),
+        "rust" => (adcs_fsw_abi::Impl::Rust, None),
+        "qemu" => {
+            let missing = crate::campaign::oils_missing();
+            if !missing.is_empty() { return Response::error(501, &format!("soft OILS needs the emulated OBC and it is not complete here: {}", missing.join("; "))); }
+            match "qemu".parse::<adcs_fsw_abi::Impl>() { Ok(f) => (f, Some(run::OilsModel::default())), Err(e) => return Response::error(400, &e.to_string()) }
+        }
+        x => return Response::error(400, &format!("fsw {x:?}: c, rust or qemu (soft OILS)")),
+    };
     let seed = match &body["seed"] { Value::Null => 1, v => match v.as_u64() { Some(s) => s, None => return Response::error(400, "seed: a whole number") } };
     let mut sets = vec![];
     match &body["duration_s"] {
         Value::Null => {}
         v => match v.as_f64() { Some(d) => sets.push(("engine.duration_s".to_string(), d.to_string())), None => return Response::error(400, "duration_s: a number of seconds") },
     }
+    // settings of the run, `adcs run --set key=value` for each: {"set": {"engine.density_scale": 1.5}}
+    match &body["set"] {
+        Value::Null => {}
+        Value::Object(o) => for (k, v) in o {
+            let v = match v { Value::Number(n) => n.to_string(), Value::String(s) => s.clone(), Value::Bool(b) => b.to_string(), _ => return Response::error(400, &format!("set {k}: a number, text or true/false")) };
+            sets.push((k.clone(), v));
+        },
+        _ => return Response::error(400, "set: an object of key: value settings"),
+    }
     let c = match Config::build(&root, &scenario, &case_file, seed, &sets) { Ok(c) => c, Err(e) => return failed(&e) };
     let (_, when) = adcs_sim::fsio::utc_now();
-    let rel = format!("app/{scenario}-{case}-{}", when.replace([':', '-'], "").trim_end_matches('Z'));
+    let stamp = format!("app/{scenario}-{case}-{}", when.replace([':', '-'], "").trim_end_matches('Z'));
+    // two flights that end in the same second (a sweep's points) are two runs, never one written over the other
+    let (mut rel, mut n) = (stamp.clone(), 1);
+    while store_root().join(&rel).exists() { n += 1; rel = format!("{stamp}-{n}"); }
     let out = store_root().join(&rel);
-    let fl = match adcs_sim::flight::fly(&c, &run::Opts { fsw, quiet: true, realtime: false, oils: None }, &out) { Ok(x) => x, Err(e) => return failed(&e) };
+    let fl = match adcs_sim::flight::fly(&c, &run::Opts { fsw, quiet: true, realtime: false, oils }, &out) { Ok(x) => x, Err(e) => return failed(&e) };
     let (rec_, ms) = (&fl.record, &fl.metrics);
     Response::json(200, &json!({"ok": true, "run": rel, "scenario": scenario, "case": case, "metrics": ms,
-        "wall_s": rec_.wall_s, "duration_s": c.duration_s, "fsw": rec_.fsw_build}))
+        "wall_s": rec_.wall_s, "duration_s": c.duration_s, "fsw": rec_.fsw_build,
+        "oils": read_json(&out.join("manifest.json")).map(|m| m["oils"].clone()).unwrap_or(Value::Null)}))
 }
 
 #[cfg(test)]
@@ -509,6 +556,12 @@ mod t {
         let some = body(&route(&req("GET", "/v1/evidence", "case=ais_3u&case=ais_img_3u", ""), 7788));
         assert_eq!(some["files"]["matlab_sils/store/pipeline/ais_3u/mc/summary.json"]["id"], "mc_x");
         assert!(some["files"].get("matlab_sils/store/pipeline/ais_img_3u/mc/summary.json").is_none());
+        // S8.8: the case's soft-OILS run, and the tools' budgets filtered to the cases asked for
+        std::fs::write(store.join("pipeline/ais_3u/soft_oils.json"), r#"{"oils":{"oils":{"cpu_load_mean":0.5}}}"#).unwrap();
+        let sys = body(&route(&req("GET", "/v1/evidence", "case=ais_3u", ""), 7788));
+        assert_eq!(sys["files"]["matlab_sils/store/pipeline/ais_3u/soft_oils.json"]["oils"]["oils"]["cpu_load_mean"], 0.5);
+        if let Some(pb) = sys["files"].get("results/pointing_budget.json") { assert!(pb.as_array().unwrap().iter().all(|x| x["case"] == "ais_3u"), "only the asked case's pointing budget"); }
+        if let Some(mg) = sys["files"].get("results/MARGINS.json") { assert!(mg.as_object().unwrap().values().all(|x| x["case"] == "ais_3u"), "only the asked case's loop margins"); }
         std::fs::remove_dir_all(store.join("pipeline")).unwrap();
         let v = body(&route(&req("GET", "/v1/version", "", ""), 7788));
         assert_eq!(v["port"], 7788);
@@ -528,7 +581,7 @@ mod t {
 
         // a flight: what is refused is the page's to fix (400)
         for (b, why) in [("not json", "not JSON"), (r#"{"scenario":"no_such_scenario"}"#, "no scenario"), (r#"{"scenario":"../x"}"#, "scenario"),
-                         (r#"{"scenario":"nadir_hold_ais","case":"no_such_case"}"#, "no case"), (r#"{"scenario":"nadir_hold_ais","fsw":"ada"}"#, "c or rust"),
+                         (r#"{"scenario":"nadir_hold_ais","case":"no_such_case"}"#, "no case"), (r#"{"scenario":"nadir_hold_ais","fsw":"ada"}"#, "c, rust or qemu"),
                          (r#"{"scenario":"nadir_hold_ais","seed":-1}"#, "seed"), (r#"{"scenario":"nadir_hold_ais","duration_s":"long"}"#, "duration_s")] {
             let r = route(&req("POST", "/v1/run", "", b), 7788);
             assert_eq!(r.status, 400, "{b}: {:?}", body(&r));
@@ -572,6 +625,79 @@ mod t {
         let html = route(&req("GET", "/v1/report", &format!("{q}&format=html"), ""), 7788);
         assert!(html.status == 200 && String::from_utf8_lossy(&html.body).contains("nadir_hold_ais"));
         assert_eq!(route(&req("GET", "/v1/report", &format!("{q}&format=docx"), ""), 7788).status, 400);
+
+        // S8.6b: campaigns, sweeps and soft OILS. Every refusal names what is wrong; nothing is guessed.
+        let cl = body(&route(&req("GET", "/v1/campaigns", "", ""), 7788));
+        let ids: Vec<&str> = cl["campaigns"].as_array().unwrap().iter().map(|c| c["id"].as_str().unwrap()).collect();
+        assert!(ids.contains(&"mc_detumble_ais") && ids.contains(&"edge_nadir_ais"), "{ids:?}");
+        let mc = cl["campaigns"].as_array().unwrap().iter().find(|c| c["id"] == "mc_detumble_ais").unwrap();
+        assert!(mc["runs"].as_u64().unwrap() >= 1 && mc["scenario"] == "detumble_ais" && mc["stored"] == json!([]), "{mc:?}");
+        assert_eq!(body(&route(&req("GET", "/v1/campaign/status", "", ""), 7788))["state"], "idle");
+        for (b, code, why) in [("not json", 400, "not JSON"), ("{}", 400, "campaign"), (r#"{"id":"no_such_campaign"}"#, 400, "no_such_campaign"),
+            (r#"{"id":"../x"}"#, 400, "campaign"), (r#"{"id":"mc_detumble_ais","runs":0}"#, 400, "runs"), (r#"{"id":"mc_detumble_ais","runs":"two"}"#, 400, "runs"),
+            (r#"{"id":"mc_detumble_ais","runs":2,"fsw":"fortran"}"#, 400, "fortran"), (r#"{"id":"mc_detumble_ais","runs":2,"jobs":0}"#, 400, "jobs")] {
+            let r = route(&req("POST", "/v1/campaign/run", "", b), 7788);
+            assert_eq!(r.status, code, "{b}: {:?}", body(&r));
+            assert!(body(&r)["error"].as_str().unwrap().contains(why), "{b}: {:?}", body(&r));
+        }
+        assert_eq!(route(&req("POST", "/v1/campaign/stop", "", "{}"), 7788).status, 409, "nothing to stop");
+        assert_eq!(route(&req("GET", "/v1/campaign", "", ""), 7788).status, 400);
+        assert_eq!(route(&req("GET", "/v1/campaign", "id=mc_detumble_ais&runs=0", ""), 7788).status, 400);
+        let none = route(&req("GET", "/v1/campaign", "id=mc_detumble_ais&runs=3", ""), 7788);
+        assert!(none.status == 404 && body(&none)["error"].as_str().unwrap().contains("its first 3 runs"), "{:?}", body(&none));
+        // a summary in the store is served (without its value lists) and listed against its campaign
+        let kept = store.join("results_engine/campaigns_runs/3/mc_detumble_ais");
+        std::fs::create_dir_all(kept.join("run_0001")).unwrap();
+        std::fs::write(kept.join("run_0001/manifest.json"), "{}").unwrap();
+        std::fs::write(kept.join("summary.json"), json!({"id": "mc_detumble_ais", "runs": 3, "failed_runs": 0, "fsw": "rust", "type": "montecarlo",
+            "stats": [{"id": "m", "values": [1.0, 2.0], "mean": 1.5}], "per_run": []}).to_string()).unwrap();
+        let got = body(&route(&req("GET", "/v1/campaign", "id=mc_detumble_ais&runs=3", ""), 7788));
+        assert!(got["summary"]["stats"][0].get("values").is_none() && got["summary"]["stats"][0]["mean"] == 1.5, "{got:?}");
+        assert_eq!(got["kept"][0]["run"], "results_engine/campaigns_runs/3/mc_detumble_ais/run_0001");
+        let cl = body(&route(&req("GET", "/v1/campaigns", "", ""), 7788));
+        let mc = cl["campaigns"].as_array().unwrap().iter().find(|c| c["id"] == "mc_detumble_ais").unwrap();
+        assert_eq!(mc["stored"][0]["requested"], 3);
+        // what is in the store is shown, not flown again, unless it is asked for
+        let r = route(&req("POST", "/v1/campaign/run", "", r#"{"id":"mc_detumble_ais","runs":3}"#), 7788);
+        assert!(r.status == 409 && body(&r)["error"].as_str().unwrap().contains("already in the store"), "{:?}", body(&r));
+        // sweeps: two points of one setting, as the runs' manifests hold them
+        let mut names = vec![];
+        for v in [0.5, 1.5] {
+            let r = route(&req("POST", "/v1/run", "", &format!(r#"{{"scenario":"nadir_hold_ais","fsw":"rust","duration_s":20,"set":{{"engine.density_scale":{v}}}}}"#)), 7788);
+            assert_eq!(r.status, 200, "{:?}", body(&r));
+            names.push(body(&r)["run"].as_str().unwrap().to_string());
+        }
+        assert_ne!(names[0], names[1], "two flights in one second are two runs");
+        let sq = format!("key=engine.density_scale&runs={}", names.join(","));
+        let sw = body(&route(&req("GET", "/v1/sweep", &sq, ""), 7788));
+        let xs: Vec<f64> = sw["points"].as_array().unwrap().iter().map(|p| p["x"].as_f64().unwrap()).collect();
+        assert_eq!(xs, vec![0.5, 1.5], "{sw:?}");
+        assert_eq!(sw["metric"], sw["metrics"][0]);
+        let fig = route(&req("GET", "/v1/sweep/figure", &sq, ""), 7788);
+        assert!(fig.status == 200 && fig.kind == "image/svg+xml" && String::from_utf8_lossy(&fig.body).contains("engine.density_scale"));
+        assert_eq!(route(&req("GET", "/v1/sweep", &format!("{sq}&metric=nope"), ""), 7788).status, 400);
+        let other = route(&req("GET", "/v1/sweep", &format!("key=engine.kp&runs={}", names[0]), ""), 7788);
+        assert!(other.status == 400 && body(&other)["error"].as_str().unwrap().contains("not a point of this sweep"));
+        assert_eq!(route(&req("GET", "/v1/sweep", "key=engine.density_scale", ""), 7788).status, 400);
+        assert_eq!(route(&req("GET", "/v1/sweep", "runs=a", ""), 7788).status, 400);
+        // a setting the engine does not read, and one given the wrong kind of value, are refused by name; nothing flies
+        let before = body(&route(&req("GET", "/v1/runs", "", ""), 7788))["runs"].as_array().unwrap().len();
+        for (set, why) in [(r#"{"engine.no_such":1}"#, "engine.no_such"), (r#"{"fsw.nothing_here":1}"#, "fsw.nothing_here"), (r#"{"nothing.x":1}"#, "nothing"), (r#"{"engine.kp":[1]}"#, "engine.kp")] {
+            let r = route(&req("POST", "/v1/run", "", &format!(r#"{{"scenario":"nadir_hold_ais","fsw":"rust","duration_s":20,"set":{set}}}"#)), 7788);
+            assert_eq!(r.status, 400, "{set}: {:?}", body(&r));
+            assert!(body(&r)["error"].as_str().unwrap().contains(why), "{set}: {:?}", body(&r));
+        }
+        assert_eq!(route(&req("POST", "/v1/run", "", r#"{"scenario":"nadir_hold_ais","set":"x"}"#), 7788).status, 400);
+        assert_eq!(body(&route(&req("GET", "/v1/runs", "", ""), 7788))["runs"].as_array().unwrap().len(), before, "nothing flew");
+        // soft OILS: ready, or refused by name with what is missing
+        let o = body(&route(&req("GET", "/v1/oils", "", ""), 7788));
+        let r = route(&req("POST", "/v1/run", "", r#"{"scenario":"nadir_hold_ais","fsw":"qemu","duration_s":5}"#), 7788);
+        if o["ready"] == true { assert_eq!(r.status, 200, "{:?}", body(&r)); assert!(body(&r)["oils"]["cpu_load_max"].is_number()); }
+        else {
+            assert_eq!(r.status, 501);
+            let why = body(&r)["error"].as_str().unwrap().to_string();
+            assert!(o["missing"].as_array().unwrap().iter().all(|m| why.contains(m.as_str().unwrap())) && !o["missing"].as_array().unwrap().is_empty(), "{why}");
+        }
 
         let _ = std::fs::remove_dir_all(&store);
     }

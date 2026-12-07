@@ -2701,6 +2701,21 @@ export const MANUAL = {
      "target": "runs-table",
      "text": "Choose a run to see its metrics, figures and report (open, print or keep), its export, the design it was made on (this one or another) and the flight image it flew.",
      "title": "Every run, and what made it"
+    },
+    {
+     "target": "oils-go",
+     "text": "The same flight with the flight software firmware on the emulated flight computer (QEMU). It needs QEMU and the firmware; when one is missing the refusal names it. The run shows its CPU load and its worst-case margin to the deadline.",
+     "title": "Soft OILS"
+    },
+    {
+     "target": "sweep-key",
+     "text": "Name an engine setting, a first and a last value and how many points: one flight for each, then a table and one metric plotted against the setting. A setting the engine does not read is refused by name before anything flies.",
+     "title": "Sweep one setting"
+    },
+    {
+     "target": "campaign-pick",
+     "text": "Monte Carlo and edge campaigns of the open design. Fly one (or its first few runs) as a child of the app, watch the runs done, then read each metric's verdict, the failing runs and the per-run metrics. One already in the store is shown, not flown again.",
+     "title": "Campaigns"
     }
    ]
   },
@@ -2780,6 +2795,31 @@ export const MANUAL = {
    ]
   },
   "system": {
+   "app": "system",
+   "steps": [
+    {
+     "target": "system-case",
+     "text": "The budgets are read for one case at a time. Its requirements are the limits; the design loop's choice and its runs are the values.",
+     "title": "Choose a case"
+    },
+    {
+     "target": "system-scenario",
+     "text": "The pointing budget and the loop margins belong to a scenario. Mass, power, volume, the flight software and the declared loop belong to the case.",
+     "title": "Choose a scenario"
+    },
+    {
+     "target": "system-evidence-file",
+     "text": "The design does not hold them. The installed application serves them; as a page, open the evidence files. Without them every value says the evidence is not in the opened design, by name.",
+     "title": "The runs and budget files"
+    },
+    {
+     "target": "system-lines",
+     "text": "Each line gives its value, its limit (or says no limit is stated), the margin, a verdict in words, and its source: the file and the run, with a link to the design node. A number nothing measured is shown as not measured, and why.",
+     "title": "Every line says where it comes from"
+    }
+   ]
+  },
+  "system-edit": {
    "app": "work",
    "steps": [
     {

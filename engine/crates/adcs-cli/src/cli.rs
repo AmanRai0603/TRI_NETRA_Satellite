@@ -22,6 +22,12 @@ pub struct Cli {
 pub enum Cmd {
     /// fly one scenario on one case and judge it against the case's requirements
     Run(RunArgs),
+    /// fly Monte Carlo and edge campaigns: the dispersed runs, their store and summary.json (no Python)
+    #[command(after_help = "Each campaign (matlab_sils/data/campaigns/<id>.json, or the design database's when $TRINETRA_DESIGN is set) is drawn\n\
+                            as the Python campaign draws it (same generator, order and seeds), flown on --jobs workers into DIR/<id>/run_NNNN,\n\
+                            and summarised into DIR/<id>/summary.json (statistics, per-run metrics and draws, ECSS interpretations).\n\
+                            Exit status 1 when a run failed to fly.")]
+    Campaign(CampaignArgs),
     /// replay a recorded link stream on an OBC and check that it answers as recorded
     #[command(after_help = "Exit status 0 when every answer matches the recording (the recorded verdict is reproduced), 1 when not.")]
     Replay(ReplayArgs),
@@ -198,6 +204,37 @@ pub struct RunArgs {
     /// print only the verdicts
     #[arg(long, short)]
     pub quiet: bool,
+}
+
+#[derive(clap::Args, Debug)]
+pub struct CampaignArgs {
+    /// campaign ids (default: every campaign)
+    pub ids: Vec<String>,
+    /// the flight software: c | rust (in-process)
+    #[arg(long, value_name = "T", default_value = "c", value_parser = campaign_fsw)]
+    pub fsw: String,
+    /// runs flown at once (default: the processors); the C flight software keeps its state in statics, so with more than one
+    /// worker each of its runs is flown by a process of this program, the Rust one on threads
+    #[arg(long, value_name = "N", default_value_t = default_jobs())]
+    pub jobs: usize,
+    /// fly only the first N runs of each campaign (the draws of run k are the same however many are flown)
+    #[arg(long, value_name = "N")]
+    pub runs: Option<usize>,
+    /// where the campaigns' folders go (default: <store>/results_engine/campaigns)
+    #[arg(long, value_name = "DIR")]
+    pub out: Option<PathBuf>,
+    /// keep every run's folder after the summary (by default run_0001 and the failing runs stay)
+    #[arg(long)]
+    pub keep_runs: bool,
+    /// print every run's seed, settings and draws as JSON, fly nothing
+    #[arg(long)]
+    pub draws_only: bool,
+}
+
+fn default_jobs() -> usize { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1) }
+
+fn campaign_fsw(s: &str) -> Result<String, String> {
+    match s { "c" | "rust" => Ok(s.to_string()), _ => Err(format!("{s:?}: a campaign flies the flight software in-process: c or rust")) }
 }
 
 /// Fly a recorded link stream (adcs run --record) through another flight-software target.
@@ -406,7 +443,7 @@ pub fn args(cmd: &Cmd) -> Option<Args> {
             cmd: "size".into(), scenario: z.case.clone(), case: None, fsw: Impl::C, fsw_b: None, seed: 1, out: z.out.clone(),
             set: z.knobs.iter().map(|f| ("knobs".to_string(), f.clone())).collect(), quiet: false, realtime: false, oils: None,
         },
-        Cmd::Results(_) | Cmd::Replay(_) | Cmd::Design(_) | Cmd::Figures(_) | Cmd::Report(_) | Cmd::Plot(_) | Cmd::Oem(_) => return None,
+        Cmd::Results(_) | Cmd::Replay(_) | Cmd::Campaign(_) | Cmd::Design(_) | Cmd::Figures(_) | Cmd::Report(_) | Cmd::Plot(_) | Cmd::Oem(_) => return None,
     })
 }
 
