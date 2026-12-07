@@ -928,6 +928,66 @@ class CampaignBrowser(unittest.TestCase):
             self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "every flight went to the temporary store")
 
 
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class VariationBrowser(unittest.TestCase):
+    """S8.7: Explore -> Variations: a variation of ais_3u made from file:// (refused by name where it cannot be), its impact on the
+    closures as tools/health.py gives it on a copy of the design with the variation written in, and on the budgets as
+    tests/system_expect.py gives it on that copy; saved as a .tncase the schema knows; then, in the installed app with a temporary
+    store, flown beside its base (KPIs from the manifests, both runs tagged with it), and a flight parameter flown in soft OILS when
+    QEMU and the firmware are here (else refused by name)."""
+
+    def test_a_variation_its_run_and_its_impact(self):
+        import evidence_files
+        import system_expect
+        from test_variation import applied_copy, health_py
+        case, scenario, vid = "ais_3u", "detumble_ais", "pavg_tight"
+        lines = [{"key": "req.pavg", "value": "1.5"}, {"key": "req.ake", "value": "0.1"}, {"key": "fsw.bdot_gain_scale", "value": "2"}]
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            (d / "evidence.json").write_text(json.dumps(evidence_files.bundle([case])))
+            (d / "base").mkdir()
+            shutil.copy(REGRESSION, d / "base" / "design.tndb")
+            (d / "var").mkdir()
+            applied = applied_copy(REGRESSION, d / "var" / "design.tndb", case, lines)
+            hb, ha = health_py(d / "base", d / "ob"), health_py(d / "var", d / "oa")
+            cb, ca = {c["id"]: c for c in hb["closures"]}, {c["id"]: c for c in ha["closures"]}
+            key = lambda c: (c["answer"], c["verdict"], c["why"])  # noqa: E731
+            moved = [{"id": i, "before": {"answer": cb[i]["answer"], "verdict": cb[i]["verdict"]}, "after": {"answer": ca[i]["answer"], "verdict": ca[i]["verdict"]}}
+                     for i in ca if key(ca[i]) != key(cb[i])]
+            _, scen, wb = system_expect.lines(REGRESSION, case, scenario)
+            _, _, wa = system_expect.lines(applied, case, scen)
+            bb, ba = {x["id"]: x for x in wb}, {x["id"]: x for x in wa}
+            bkey = lambda x: (x["limit"], x["verdict"], x["margin"])  # noqa: E731
+            bmoved = [{"id": i, "before": bb[i], "after": ba[i]} for i in ba if bkey(ba[i]) != bkey(bb[i])]
+            self.assertTrue(moved and bmoved, "the variation moves something to check")
+            store = d / "store"
+            repo = pathlib.Path(os.environ.get("ADCS_REPO") or ROOT)       # where the firmware is looked for, as the engine looks for it
+            ready = bool(shutil.which("qemu-system-arm")) and all((repo / "fsw" / "build" / f).is_file() for f in ("obc_qemu.elf", "insn_count.so"))
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store), "ADCS_REPO": str(repo)})
+            try:
+                expect = {"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "fingerprint": design_facts(REGRESSION)["fingerprint"], "id": vid,
+                          "base": case, "scenario": scenario, "lines": lines, "closures": {"moved": moved, "all": len(ca)},
+                          "budgets": {"moved": [{"id": x["id"], "before": {"verdict": x["before"]["verdict"]}, "after": {"verdict": x["after"]["verdict"]}} for x in bmoved]},
+                          "save": str(d / f"{vid}.tncase"), "app": {"url": url, "store": str(store)}, "oils": {"ready": ready}}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "variation.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=2400, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            saved = d / f"{vid}.tncase"
+            self.assertEqual(tndb.check(saved), [], "the saved variation is a case file the schema knows")
+            with sqlite3.connect(saved) as c:
+                self.assertEqual(c.execute("SELECT id, base, scenario FROM case_info").fetchall(), [(vid, case, scenario)])
+                self.assertEqual([r[0] for r in c.execute('SELECT line FROM case_line ORDER BY ord')], ["req.pavg=1.5", "req.ake=0.1", "fsw.bdot_gain_scale=2"])
+                self.assertEqual(dict(c.execute("SELECT key, value FROM meta"))["made_on_design"], expect["fingerprint"])
+            self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "every flight went to the temporary store")
+
+
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class AppDesignRoutes(unittest.TestCase):
     """The installed app's design routes: the file it opened, and building today's design from a drive."""

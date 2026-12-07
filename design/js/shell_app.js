@@ -242,7 +242,7 @@ const WORKSPACES = [
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
     "Programme decisions, and taking one back, are S8.12; the health it shows is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
-    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; flying needs the installed app), campaigns and sweeps S8.6, variations and impact S8.7."],
+    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; flying needs the installed app), campaigns and sweeps S8.6. Variations of a case and their impact on the closures, budgets and KPIs are here too (Explore, Variations; flying them needs the installed app)."],
 ];
 
 function placeholder([name, what, fills]) {
@@ -270,7 +270,7 @@ window.addEventListener("hashchange", applyHash);
 function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
-  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, fingerprint: app.design ? app.design.fingerprint : "" })));
+  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, SQL: app.SQL, fingerprint: app.design ? app.design.fingerprint : "" })));
 }
 
 function myWorkWorkspace(w) {

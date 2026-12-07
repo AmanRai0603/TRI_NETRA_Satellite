@@ -2894,6 +2894,36 @@ export const MANUAL = {
    "with": [
     "seal"
    ]
+  },
+  "variation": {
+   "app": "variation",
+   "steps": [
+    {
+     "target": "var-id",
+     "text": "Name it, choose the case it varies and the scenario to fly it in. It is kept as a case file of its own (.tncase), in your folder; the design is never changed.",
+     "title": "A variation of a case"
+    },
+    {
+     "target": "var-key",
+     "text": "A row of the case (a value, or its range), a stated node of the design, or a run setting such as a flight software parameter (fsw.\u003cname>). Anything else is refused by name and not taken.",
+     "title": "What it changes"
+    },
+    {
+     "target": "var-add",
+     "text": "Each change is checked against the open design when it is added. Below: where each change acts, the closures and nodes that move, and every budget line before and after, worked out here against the design as it is.",
+     "title": "Its impact on the design"
+    },
+    {
+     "target": "var-save",
+     "text": "Saved as \u003cname>.tncase: its base case, the design it was made on and its changes. Open it again to see its impact on a later design.",
+     "title": "Keep it"
+    },
+    {
+     "target": "var-lines",
+     "text": "Its changes are listed here. In the installed app (Fly it, below): the base and the variation flown the same way (C, Rust, or soft OILS on the emulated flight computer), both runs tagged with the variation, and each KPI of the two compared. What cannot fly is refused here by name.",
+     "title": "Fly it beside its base"
+    }
+   ]
   }
  }
 };
