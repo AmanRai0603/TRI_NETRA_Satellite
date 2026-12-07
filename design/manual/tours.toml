@@ -108,6 +108,15 @@ steps = [
 ]
 
 
+[tour.system]
+app = "system"
+steps = [
+  { target = "system-case", title = "Choose a case", text = "The budgets are read for one case at a time. Its requirements are the limits; the design loop's choice and its runs are the values." },
+  { target = "system-scenario", title = "Choose a scenario", text = "The pointing budget and the loop margins belong to a scenario. Mass, power, volume, the flight software and the declared loop belong to the case." },
+  { target = "system-evidence-file", title = "The runs and budget files", text = "The design does not hold them. The installed application serves them; as a page, open the evidence files. Without them every value says the evidence is not in the opened design, by name." },
+  { target = "system-lines", title = "Every line says where it comes from", text = "Each line gives its value, its limit (or says no limit is stated), the margin, a verdict in words, and its source: the file and the run, with a link to the design node. A number nothing measured is shown as not measured, and why." },
+]
+
 [tour.mywork-key]
 app = "mywork"
 steps = [

@@ -8,7 +8,9 @@ tools/health.py read outside the design, and the toolbox's pseudocode.
 The evidence the closures and the health map judge are the runs of a case: the design loop's Monte Carlo and its
 selection (matlab_sils/store/pipeline/<case>/), the campaigns' summaries (matlab_sils/store/results_engine/campaigns/),
 the definition of each edge campaign (matlab_sils/data/campaigns/<id>.json), the metric kinds (matlab_sils/data/
-scenario_schema.json) and the sensitivity studies (results/sensitivity.json). The bundle is {"files": {path: JSON}}, one
+scenario_schema.json) and the sensitivity studies (results/sensitivity.json). For the System workspace's budgets
+(S8.8) it also holds each case's soft-OILS run (pipeline/<case>/soft_oils.json), the pointing budget (results/
+pointing_budget.json) and the loop margins (results/MARGINS.json), the entries of the cases only. The bundle is {"files": {path: JSON}}, one
 entry for every such file that exists and, for a campaign or a study, that is of one of the cases: exactly what the tools
 read, so the page computes from the same evidence. The installed app serves it at /v1/evidence?case=C. A file that does
 not exist is not in it, and the page says which row has no evidence.
@@ -45,6 +47,7 @@ def bundle(cases, root=ROOT):
     for case in cases:
         take(f"matlab_sils/store/pipeline/{case}/mc/summary.json")
         take(f"matlab_sils/store/pipeline/{case}/selection.json")
+        take(f"matlab_sils/store/pipeline/{case}/soft_oils.json")
     for f in sorted((root / "matlab_sils" / "store" / "results_engine" / "campaigns").glob("*/summary.json")):
         p = f.relative_to(root).as_posix()
         s = json.loads(f.read_text(encoding="utf-8"))
@@ -57,6 +60,13 @@ def bundle(cases, root=ROOT):
     if sens.is_file():
         s = json.loads(sens.read_text(encoding="utf-8"))
         files["results/sensitivity.json"] = {**s, "studies": [x for x in s.get("studies", []) if x.get("case") in cases]}
+    # the System workspace's budgets (S8.8): the tools' outputs, the entries of the cases only
+    pb = root / "results" / "pointing_budget.json"
+    if pb.is_file():
+        files["results/pointing_budget.json"] = [x for x in json.loads(pb.read_text(encoding="utf-8")) if x.get("case") in cases]
+    mg = root / "results" / "MARGINS.json"
+    if mg.is_file():
+        files["results/MARGINS.json"] = {k: v for k, v in json.loads(mg.read_text(encoding="utf-8")).items() if isinstance(v, dict) and v.get("case") in cases}
     return {"files": files}
 
 

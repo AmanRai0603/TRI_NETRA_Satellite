@@ -460,6 +460,42 @@ class HealthBrowser(unittest.TestCase):
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class SystemBrowser(unittest.TestCase):
+    """S8.8: the System workspace's budgets on the regression design with its evidence, from file:// and (when the app is built) served by the
+    installed app; every expected line is worked out by tests/system_expect.py from the tools' output files, never from the page's code."""
+
+    def test_every_budget_line_equals_the_tools_output(self):
+        import evidence_files
+        import system_expect
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            cases = ["ais_3u", "ais_img_3u"]
+            (d / "evidence.json").write_text(json.dumps(evidence_files.bundle(cases)))
+            out = []
+            for case in cases:
+                scen, scenario, lines = system_expect.lines(REGRESSION, case)
+                other = next(s for s in scen if s != scenario and s.startswith(("target", "mission", "detumble_ais_mag")))
+                _, _, other_lines = system_expect.lines(REGRESSION, case, other)
+                out.append({"id": case, "scenarios": scen, "scenario": scenario, "lines": lines, "other": {"scenario": other, "lines": other_lines}})
+            app, app_url = None, None
+            if APP.is_file() and os.access(APP, os.X_OK):
+                app, app_url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(ROOT / "matlab_sils" / "store")})
+            try:
+                (d / "expect.json").write_text(json.dumps({"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "cases": out, "appUrl": app_url}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "system.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                if app:
+                    app.terminate()
+                    app.wait(timeout=10)
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            for c in out:
+                self.assertTrue(any(l["limit"] is None and (l["limitName"] or "").startswith("req.") for l in c["lines"]), "a limit the case does not state")
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class RunBrowser(unittest.TestCase):
     """S8.5: Explore -> Run: a short flight in the installed app into a temporary store (never the repository's), its metrics as the

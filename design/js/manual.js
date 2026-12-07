@@ -2758,6 +2758,31 @@ export const MANUAL = {
      "title": "Help is always here"
     }
    ]
+  },
+  "system": {
+   "app": "system",
+   "steps": [
+    {
+     "target": "system-case",
+     "text": "The budgets are read for one case at a time. Its requirements are the limits; the design loop's choice and its runs are the values.",
+     "title": "Choose a case"
+    },
+    {
+     "target": "system-scenario",
+     "text": "The pointing budget and the loop margins belong to a scenario. Mass, power, volume, the flight software and the declared loop belong to the case.",
+     "title": "Choose a scenario"
+    },
+    {
+     "target": "system-evidence-file",
+     "text": "The design does not hold them. The installed application serves them; as a page, open the evidence files. Without them every value says the evidence is not in the opened design, by name.",
+     "title": "The runs and budget files"
+    },
+    {
+     "target": "system-lines",
+     "text": "Each line gives its value, its limit (or says no limit is stated), the margin, a verdict in words, and its source: the file and the run, with a link to the design node. A number nothing measured is shown as not measured, and why.",
+     "title": "Every line says where it comes from"
+    }
+   ]
   }
  }
 };

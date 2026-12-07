@@ -186,6 +186,7 @@ fn evidence(r: &Request) -> Response {
     for c in &cases {
         take(format!("matlab_sils/store/pipeline/{c}/mc/summary.json"), store.join(format!("pipeline/{c}/mc/summary.json")));
         take(format!("matlab_sils/store/pipeline/{c}/selection.json"), store.join(format!("pipeline/{c}/selection.json")));
+        take(format!("matlab_sils/store/pipeline/{c}/soft_oils.json"), store.join(format!("pipeline/{c}/soft_oils.json")));
     }
     let mut dirs: Vec<PathBuf> = std::fs::read_dir(store.join("results_engine/campaigns")).map(|d| d.filter_map(|e| e.ok()).map(|e| e.path()).collect()).unwrap_or_default();
     dirs.sort();
@@ -204,6 +205,14 @@ fn evidence(r: &Request) -> Response {
             s["studies"] = Value::Array(st.into_iter().filter(|x| cases.iter().any(|c| x["case"] == json!(c))).collect());
         }
         files.insert("results/sensitivity.json".into(), s);
+    }
+    // the System workspace's budgets (S8.8): the pointing budget and the loop margins, the entries of the cases only
+    let tool_out = |name: &str| [data.join("../results").join(name), data.join("results").join(name)].into_iter().find_map(|p| read_json(&p));
+    if let Some(Value::Array(pb)) = tool_out("pointing_budget.json") {
+        files.insert("results/pointing_budget.json".into(), Value::Array(pb.into_iter().filter(|x| cases.iter().any(|c| x["case"] == json!(c))).collect()));
+    }
+    if let Some(Value::Object(mg)) = tool_out("MARGINS.json") {
+        files.insert("results/MARGINS.json".into(), Value::Object(mg.into_iter().filter(|(_, v)| cases.iter().any(|c| v["case"] == json!(c))).collect()));
     }
     Response::json(200, &json!({"files": files}))
 }
@@ -539,6 +548,12 @@ mod t {
         let some = body(&route(&req("GET", "/v1/evidence", "case=ais_3u&case=ais_img_3u", ""), 7788));
         assert_eq!(some["files"]["matlab_sils/store/pipeline/ais_3u/mc/summary.json"]["id"], "mc_x");
         assert!(some["files"].get("matlab_sils/store/pipeline/ais_img_3u/mc/summary.json").is_none());
+        // S8.8: the case's soft-OILS run, and the tools' budgets filtered to the cases asked for
+        std::fs::write(store.join("pipeline/ais_3u/soft_oils.json"), r#"{"oils":{"oils":{"cpu_load_mean":0.5}}}"#).unwrap();
+        let sys = body(&route(&req("GET", "/v1/evidence", "case=ais_3u", ""), 7788));
+        assert_eq!(sys["files"]["matlab_sils/store/pipeline/ais_3u/soft_oils.json"]["oils"]["oils"]["cpu_load_mean"], 0.5);
+        if let Some(pb) = sys["files"].get("results/pointing_budget.json") { assert!(pb.as_array().unwrap().iter().all(|x| x["case"] == "ais_3u"), "only the asked case's pointing budget"); }
+        if let Some(mg) = sys["files"].get("results/MARGINS.json") { assert!(mg.as_object().unwrap().values().all(|x| x["case"] == "ais_3u"), "only the asked case's loop margins"); }
         std::fs::remove_dir_all(store.join("pipeline")).unwrap();
         let v = body(&route(&req("GET", "/v1/version", "", ""), 7788));
         assert_eq!(v["port"], 7788);

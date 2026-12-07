@@ -15,6 +15,7 @@ import { checkBytes } from "./tnfile.js";
 import { MANUAL } from "./manual.js";
 import { loadDesign, exploreView, nodeView } from "./see.js";
 import { createIdentity, myWorkView, readGroupFile } from "./mywork.js";
+import { systemView } from "./system.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
@@ -212,7 +213,7 @@ const WORKSPACES = [
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
     "Editing a node here is S8.11 (write, sign and seal on the 2.0 drive); until then the earlier pages (TRI-NETRA Node, Group and Files) still do that. Reading a node is here now."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
-    "The tree and every value are in Explore, See; the health map is in Explore (Health), the budgets and the declared loop S8.8 (System), the release S8.12."],
+    "The tree and every value are in Explore, See; the health map is in Explore (Health); every ADCS budget and the declared loop are here once a design is open; the release is S8.12."],
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
     "Programme decisions, and taking one back, are S8.12; the health it shows is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
@@ -245,6 +246,13 @@ function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
   return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, fingerprint: app.design ? app.design.fingerprint : "" })));
+}
+
+// S8.8: the System workspace's budgets (system.js)
+function systemWorkspace(w) {
+  if (!app.see) return placeholder(w);
+  return h("div", { "data-testid": "workspace" }, section("System", h("p", {}, "Every ADCS budget of a case in one view: mass, power, volume, pointing, loop margins, the flight software's CPU and deadline, and the declared loop. Each line gives its value, its limit, the margin, a verdict in words and where it comes from."),
+    systemView(app.see, { go, screen })));
 }
 
 function myWorkWorkspace(w) {
@@ -293,7 +301,7 @@ function render() {
   else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
     ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
     : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
-  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, Explore: exploreWorkspace };
+  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, System: systemWorkspace, Explore: exploreWorkspace };
   app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
   parts.push(app.tabs.el);
   if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "The earlier screens (Fly, Runs, Design) are kept until the new ones replace them: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));
