@@ -259,6 +259,11 @@ class = "core"
 why = "the figures and the run report, drawn as SVG and PDF"
 
 [[part]]
+glob = "engine/crates/adcs-campaign/*"
+class = "core"
+why = "the campaigns: the run's dispersions drawn as the Python campaign draws them (CPython's generator ported), the runs flown on workers, the store and the summary; every statistic, window, claim level, realisable inertia and Kp to ap is the design's generated relation, called"
+
+[[part]]
 glob = "engine/crates/adcs-cli/src/*"
 class = "cli"
 why = "the engine's command line (run, params, size, results, design derive and call, figures)"
