@@ -3,7 +3,7 @@
  "id": "dispatch_ais_img_3u_mtq_fmr_rcs",
  "case": "ais_img_3u",
  "product": "SZ-ais_img_3u-mtq_fmr_rcs",
- "label": "ais_img_3u \u2014 dispatched mtq_fmr_rcs: detumble -> sun_acq_rotor (auto) -> nadir_fine (schedule)",
+ "label": "ais_img_3u \u2014 dispatched mtq_fmr_rcs: detumble_rcs -> sun_acq_rotor (auto) -> nadir_fine (schedule)",
  "time": {
   "duration_s": 17217,
   "dt_s": 0.1,
@@ -19,13 +19,12 @@
   }
  },
  "fsw": {
-  "start_mode": "detumble",
+  "start_mode": "detumble_rcs",
   "auto_next": "sun_acq_rotor",
   "guidance": {
    "kind": "nadir"
   },
   "algorithms": {
-   "detumble": "bdot_gyro",
    "pointing": "pid"
   },
   "schedule": [

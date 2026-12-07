@@ -3,9 +3,9 @@
  "id": "dispatch_ais_img_3u_mtq_fmr_rcs__fault_st_head_fail",
  "case": "ais_img_3u",
  "product": "SZ-ais_img_3u-mtq_fmr_rcs",
- "label": "ais_img_3u \u2014 dispatched mtq_fmr_rcs: detumble -> sun_acq_rotor (auto) -> nadir_mtq (schedule)",
+ "label": "ais_img_3u \u2014 dispatched mtq_fmr_rcs: detumble_rcs -> sun_acq_rotor (auto) -> nadir_fine (schedule)",
  "time": {
-  "duration_s": 28695,
+  "duration_s": 17217,
   "dt_s": 0.1,
   "record_dt_s": 1.0
  },
@@ -19,26 +19,23 @@
   }
  },
  "fsw": {
-  "start_mode": "detumble",
+  "start_mode": "detumble_rcs",
   "auto_next": "sun_acq_rotor",
   "guidance": {
    "kind": "nadir"
   },
   "algorithms": {
-   "detumble": "bdot_gyro",
-   "pointing": "pid",
-   "mtq_pointing": "mtq_celani2026"
+   "pointing": "pid"
   },
   "schedule": [
    {
     "t_s": 11478,
-    "mode": "nadir_mtq"
+    "mode": "nadir_fine"
    }
   ],
   "rcs_dump": 0.0,
-  "mtq_gain_p": 4.0,
-  "mtq_gain_d": 0.25,
-  "handover_out_dps": 0.25
+  "dump_gain": 0.03,
+  "rw_bandwidth": 2.5
  },
  "metrics": [
   {
@@ -84,7 +81,7 @@
   {
    "kind": "st_head_fail",
    "index": 2,
-   "t_s": 24391.0
+   "t_s": 12913.0
   }
  ]
 }

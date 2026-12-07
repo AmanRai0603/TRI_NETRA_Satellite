@@ -1,12 +1,12 @@
 {
  "c": {
   "rc": 0,
-  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
+  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 55.35666666666667,
+    "value": 56.32333333333334,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -15,7 +15,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 27.743670287330833,
+    "value": 24.36344609720524,
     "unit": "deg",
     "req": 0.01,
     "req_key": "req.ape",
@@ -24,16 +24,16 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.003438590717104918,
+    "value": 0.00613563716871868,
     "unit": "deg",
     "req": 0.005,
     "req_key": "req.ake",
-    "pass": 1
+    "pass": 0
    },
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 3.6079577978348802,
+    "value": 5.550719715010751,
     "unit": "W",
     "req": 6.0,
     "req_key": "req.pavg",
@@ -42,7 +42,7 @@
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 4.717912308422013,
+    "value": 6.500052164098919,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -64,32 +64,12 @@
     "mode": "detumble"
    },
    {
-    "t": 3321.2000000000003,
+    "t": 3378.8,
     "mode": "spinup"
    },
    {
-    "t": 6231.8,
+    "t": 6618.400000000001,
     "mode": "sun_spin"
-   },
-   {
-    "t": 6276.200000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 7061.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 7332.200000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 9715.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 11169.6,
-    "mode": "spinup"
    },
    {
     "t": 11478.0,
@@ -99,12 +79,12 @@
  },
  "rust": {
   "rc": 0,
-  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 5c93e3a477e117fa",
+  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 55.35666666666667,
+    "value": 56.32333333333334,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -113,7 +93,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 27.743670287330833,
+    "value": 24.36344609720524,
     "unit": "deg",
     "req": 0.01,
     "req_key": "req.ape",
@@ -122,16 +102,16 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.003438590717104918,
+    "value": 0.00613563716871868,
     "unit": "deg",
     "req": 0.005,
     "req_key": "req.ake",
-    "pass": 1
+    "pass": 0
    },
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 3.6079577978348802,
+    "value": 5.550719715010751,
     "unit": "W",
     "req": 6.0,
     "req_key": "req.pavg",
@@ -140,7 +120,7 @@
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 4.717912308422013,
+    "value": 6.500052164098919,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -162,32 +142,12 @@
     "mode": "detumble"
    },
    {
-    "t": 3321.2000000000003,
+    "t": 3378.8,
     "mode": "spinup"
    },
    {
-    "t": 6231.8,
+    "t": 6618.400000000001,
     "mode": "sun_spin"
-   },
-   {
-    "t": 6276.200000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 7061.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 7332.200000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 9715.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 11169.6,
-    "mode": "spinup"
    },
    {
     "t": 11478.0,

@@ -39,8 +39,8 @@
   "spin_rate_dps": 4.0,
   "ss_gain": 0.3,
   "mtq_gain_p": 1.0,
-  "mtq_gain_d": 1.0,
-  "handover_out_dps": 1.0
+  "mtq_gain_d": 0.25,
+  "handover_out_dps": 0.25
  },
  "metrics": [
   {

@@ -33,8 +33,8 @@
  "rw_law": 0,
  "mtq_law": 7,
  "alloc": 0,
- "ss_eclipse": 1,
- "ss_rz_floor": 0.0,
+ "ss_eclipse": 2,
+ "ss_rz_floor": 0.5,
  "ss_law": 0,
  "gd_kind": 0,
  "gd_q_off": [
@@ -91,7 +91,7 @@
  ],
  "mtq_period": 1.0,
  "mtq_meas": 0.2,
- "m_max": 0.36235033819577395,
+ "m_max": 0.24156689213051616,
  "bdot_k": 8.763791486082992e-05,
  "detumble_exit": 0.008726646259971648,
  "detumble_hold_s": 60.0,
@@ -181,7 +181,7 @@
  "capture_deg": 3.0,
  "capture_rate_deg_s": 1.0,
  "ss_k_l1": 1000000.0,
- "ss_spin_dps": 6.0,
+ "ss_spin_dps": 4.0,
  "ss_sigma0": 1.0,
  "ss_z_in_dps": 0.5,
  "ss_perp_in_dps": 0.5,
@@ -189,8 +189,8 @@
  "ss_t_check_s": 60.0,
  "ss_omega_max_dps": 100.0,
  "ss_dwell_in_s": 60.0,
- "ss_k1": 0.01,
- "ss_k2": 0.05,
+ "ss_k1": 0.003,
+ "ss_k2": 0.015,
  "ss_perp_out_dps": 1.0,
  "ss_omega_exit_dps": 2.0,
  "ss_dwell_out_s": 30.0,
@@ -199,25 +199,25 @@
  "sa_done_deg": 10.0,
  "sa_done_hold_s": 60.0,
  "mtq_eps": 0.001,
- "mtq_k1": 3.0233333333333334,
+ "mtq_k1": 0.7558333333333334,
  "mtq_k2": 0.15116666666666667,
  "mtq_k16": 0.00022991297550601844,
- "mtq_lam16": 0.32,
+ "mtq_lam16": 0.08,
  "mtq_Pth": [
   [
-   1.9942661181048506e-06,
+   4.985665295262127e-07,
    0.0,
    0.0
   ],
   [
    0.0,
-   5.104155074117692e-06,
+   1.276038768529423e-06,
    0.0
   ],
   [
    0.0,
    0.0,
-   5.104155074117692e-06
+   1.276038768529423e-06
   ]
  ],
  "mtq_Pw": [
@@ -237,10 +237,10 @@
    0.00025527754155703396
   ]
  ],
- "ss_dr_k": 0.01,
+ "ss_dr_k": 0.003,
  "ss_dr_k1": 1.5,
  "ss_dr_k2": 0.021,
- "sb_kp": 3.0233333333333333e-06,
+ "sb_kp": 7.558333333333333e-07,
  "sb_kd": 0.00015116666666666666,
  "sb_kroll": 4.530855111945517e-07,
  "sb_kdroll": 0.00027589557060722213,
@@ -249,7 +249,8 @@
  "ho_out_dps": 0.25,
  "ho_hold_s": 60.0,
  "mtq_gg_ff": 3,
- "mekf_gate": 16.27,
+ "mekf_gate": 13.8155,
+ "mekf_gate_st": 16.27,
  "mekf_rej_max": 30.0,
  "mekf_mag_err_T": 1.0148891565092219e-06,
  "gnss_ecef": 1,
@@ -446,8 +447,8 @@
  "st_noise_roll": 0.00019,
  "st_latency": 0.1,
  "st_coast_s": 900.0,
- "gyro_arw": 3e-06,
- "gyro_rrw": 1.5e-08,
+ "gyro_arw": 1.0000000000000002e-06,
+ "gyro_rrw": 5e-09,
  "es_noise": 0.0044,
  "mekf_sig_mag": 0.01,
  "mekf_sig_sun": 0.00920271699010678,
