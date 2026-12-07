@@ -7,10 +7,14 @@
 //   nodeEditView(ctx)    ctx: { drive, identity, design, id, screen(name) }  "Write this node", under the node's page
 //   closeEditing()       lets go of the node being written (its marker goes), as the page does on leaving it
 // Every change shows its impact first and is made whole or not at all; a refusal says by name what stops it.
+// S8.13 (docs/OPERATING_2_0.md sections 7 and 8): the node being written also brings data in (data_in_view.js), names its one next step,
+// says each check and each test vector in plain words, shows each field's example, and is worked out live inside today's design.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, field, choice, checks, banner, badge, table, section, toolbar, spacer, kv, impactList, tabs } from "./tn_ui.js";
 import { FileRefused } from "./tnfile.js";
-import { stepsFor, readDoc, list, setField, setInputs, check, pcodeCheck, fieldShown, KIND_LABEL, FIXED } from "./node_model.js";
+import { stepsFor, readDoc, list, setField, setInputs, check, pcodeCheck, fieldShown, tryIt, KIND_LABEL, FIXED, STEPS } from "./node_model.js";
+import { plainProblem, vectorWords, nodeNextStep } from "./ease.js";
+import { nodeDataIn, liveView } from "./data_in_view.js";
 import { CATALOG } from "./node_catalog.js";
 import { releasesSection, contractSection, sealSection, contractWaiting, contractBox } from "./seal_work.js";
 import { ownerCheck, frameImpact, applyFrame, startImpact, startGroup, assignImpact, assignNode, writeCheck, openToWrite, signaturesOf, signBlockers, signNode, checkerState, entryOf, CHECKER_ROLE, WRITER_ROLE } from "./drive_edit.js";
@@ -208,6 +212,7 @@ function startSection(ctx, groups, owner, reload) {
 
 // ------------------------------------------------------------------ Node: W3
 
+const LIVE_KEYS = ["value.number", "code.pseudocode", "code.function", "output.symbol", "output.unit"];   // what the health map reads of a node
 let ed = null;       // the node being written: { id, gid, session, g, doc, tab, ... }
 
 /** Lets go of the node being written: its marker goes and the next writer may have it. */
@@ -276,8 +281,9 @@ function drawNode(box, ctx, n, g) {
 
 function editor(box, ctx, n, g) {
   const e = ed, s = e.session, who = ctx.identity.who;
+  ctx.screen("data-in");                                   // its guide and its tour: writing the node, bringing its data in
   const nctx = nodesCtx(ctx.design);
-  const live = { problems: h("div", { "data-testid": "node-problems" }), status: h("div", { "data-testid": "node-status" }), sig: h("div", { "data-testid": "node-signatures" }), revs: h("div", { "data-testid": "node-revisions" }), msg: h("div", {}) };
+  const live = { next: h("div", { "data-testid": "node-next" }), tried: h("div", { "data-testid": "node-tryit" }), problems: h("div", { "data-testid": "node-problems" }), status: h("div", { "data-testid": "node-status" }), sig: h("div", { "data-testid": "node-signatures" }), revs: h("div", { "data-testid": "node-revisions" }), msg: h("div", {}) };
   let save, sign, undo, redo;
   const cbox = contractBox(s, ctx, g, n, e.who, () => drawNode(box, ctx, n, g));
   const doc = () => readDoc(s);
@@ -286,9 +292,17 @@ function editor(box, ctx, n, g) {
     const problems = check(e.doc, nctx);
     const bad = problems.filter((p) => p.level === "!");
     fill(live.problems, bad.length ? h("p", { "data-testid": "node-bad-count" }, `${bad.length} check(s) to fix before it can be signed:`) : badge("every check passes", "ok"),
-      h("ul", { class: "tn-problems" }, problems.map((p) => h("li", {}, badge(p.level === "!" ? "fix" : "note", p.level === "!" ? "error" : "warn"), ` ${p.code} ${p.step}: ${p.text}`))));
+      h("ul", { class: "tn-problems" }, problems.map((p) => h("li", { "data-check": `${p.code} ${p.step}` }, badge(p.level === "!" ? "fix" : "note", p.level === "!" ? "error" : "warn"), ` ${plainProblem(p, STEPS)}`))));
+    const unit = ((CATALOG.units.find((u) => u[0] === e.doc.content["output.unit"]) || [])[1] || "").replace(/\./g, " ");
+    const t = e.doc.kind === "computed" && e.doc.fixtures.length && e.doc.content["code.pseudocode"] ? tryIt(e.doc) : null;
+    fill(live.tried, t && t.runs.length ? h("ul", { class: "tn-problems" }, t.runs.map((r) => h("li", {}, badge(r.pass ? "agrees" : "differs", r.pass ? "ok" : "error"), " ", vectorWords(r, unit)))) : null);
+    if (dataIn && dataIn.refresh) dataIn.refresh();
+    liveBox.update(Object.fromEntries(LIVE_KEYS.filter((k) => e.doc.content[k] !== undefined).map((k) => [k, e.doc.content[k]])));
     fill(live.status, s.dirty ? `${s.pending.length} change(s) not saved yet, kept in this browser until they are` : s.lastSaved ? `Saved at ${stamp(s.lastSaved.at)} as revision ${s.lastSaved.n}, read back and checked` : "Nothing changed yet");
     const sigs = await signaturesOf(s, g);
+    const savedRev = e.doc.revisions.length ? e.doc.revisions[e.doc.revisions.length - 1].n : 0;
+    const held = sigs.filter((x) => x.ok && x.signer === e.who);
+    fill(live.next, h("p", {}, h("b", {}, "Next step: "), h("span", { "data-testid": "node-next-step" }, nodeNextStep({ bad: bad.length, dirty: s.dirty, saved: savedRev, signedAt: held.length ? held[held.length - 1].revision : null }))));
     fill(live.sig, table([{ key: "n", label: "#" }, { key: "signer", label: "Signed by" }, { key: "role", label: "As" }, { label: "When", render: (r) => stamp(r.at) }, { key: "statement", label: "What" },
       { label: "Holds", render: (r) => (r.ok ? badge("holds", "ok") : badge(r.problem, "error")) }], sigs, { testid: "node-signature-table", empty: "Nobody has signed this node yet." }),
     (() => { const c = checkerState(g, sigs); return c.asked ? banner(c.done ? "ok" : "info", c.done ? "Checked." : "Waiting for a checker.", c.done ? `A checker has signed ${n.id}.` : `${g.id} asks for a checker: ${n.id} waits for the checker's signature too.`) : null; })());
@@ -303,6 +317,8 @@ function editor(box, ctx, n, g) {
     } catch (err) { fill(live.msg, refusal(err, "node-edit-refused")); }
   };
   e.doc = doc();
+  const liveBox = liveView({ design: ctx.design, nodeId: n.id });
+  let dataIn = null;                                       // "Bring data in", made below; told when a field of the node changes
   const kind = e.doc.kind;
   const steps = stepsFor(kind).filter((st) => st.fields.some((f) => fieldShown(f, kind, e.doc.node)));
   const stepTabs = tabs(steps.map((st) => [st.title, () => h("div", { class: "tn-stack" }, st.fields.filter((f) => fieldShown(f, kind, e.doc.node)).map((f) => fieldEditor(e, f, s.readOnly || (FIXED.has(kind) && st.id === "identity"), onSet)))]), { testid: "node-steps" });
@@ -321,6 +337,14 @@ function editor(box, ctx, n, g) {
   const close = button("Close the node", async () => { await closeEditing(); drawNode(box, ctx, n, g); }, { testid: "node-close", title: "Let go of the node: the next person may write it" });
   refreshLive();
   const again = () => drawNode(box, ctx, n, g);
+  dataIn = nodeDataIn({ doc, who: e.who, readOnly: s.readOnly, design: ctx.design, nodeId: n.id,
+    change: async (summary, fn) => {
+      try { await s.change(summary, fn); e.taken = summary; } catch (err) { e.taken = null; e.takeRefused = err.message || String(err); }
+      again();
+    } });
+  const taken = e.taken ? h("div", { "data-testid": "di-done" }, banner("ok", "Taken.", `${e.taken}: one change, kept in this browser until you save a revision; Undo takes it back.`))
+    : e.takeRefused ? refusal(new Error(e.takeRefused), "di-refused") : null;
+  e.taken = null; e.takeRefused = null;
   const recovery = !s.recovery ? null : h("div", { "data-testid": "node-recovery" }, s.recovery.stale
     ? banner("warn", "Unsaved work from before, made on an older version.", `Changes from ${stamp(s.recovery.at)} were made before ${n.id} changed on the drive, so they are not put back over it.`,
       button("Keep them as a copy", async () => { await act(async () => { await s.restoreAsCopy(); }, "Kept as a copy beside the node's file; the node itself is untouched."); again(); }, { testid: "node-recovery-copy", title: "Write the unsaved work as a copy beside the node's file" }),
@@ -333,9 +357,11 @@ function editor(box, ctx, n, g) {
     kv([["Node", n.id], ["Kind", KIND_LABEL[kind] || "not chosen yet"], ["Group", g.id]]),
     s.notes.length ? banner("info", "", s.notes.join(" ")) : null,
     recovery,
-    toolbar(undo, redo, spacer(), save), live.status, live.msg,
-    section("Checks", live.problems),
+    toolbar(undo, redo, spacer(), save), live.next, live.status, live.msg, taken,
+    section("Checks", live.problems, live.tried),
     stepTabs.el,
+    section("Bring data in", dataIn),
+    section("Live in today's design", liveBox.el),
     section("Contract changes", cbox.el),
     section("Sign", statement.el, toolbar(sign), live.sig),
     section("Revisions", live.revs),
@@ -349,31 +375,31 @@ function fieldEditor(e, fd, ro, onSet) {
   const more = `${fd.ask}${fd.why ? ` ${fd.why}` : ""}`;
   const set = (val) => onSet(fd, val);
   switch (fd.type) {
-    case "choice": return choice(fd.label, [["", "—"], ...fd.choices.map((x) => [x, x])], { value: v, testid: tid, help: more, onChange: set, disabled: ro }).el;
+    case "choice": return choice(fd.label, [["", "—"], ...fd.choices.map((x) => [x, x])], { value: v, testid: tid, help: `${more}${fd.example ? ` For example: ${fd.example}.` : ""}`, onChange: set, disabled: ro }).el;
     case "multi": return checks(fd.label, fd.choices.map((x) => [x, x]), { values: list(d, fd.key), testid: tid, help: more, onChange: (vals) => set(JSON.stringify(vals)), disabled: ro }).el;
-    case "list": return field(fd.label, { value: list(d, fd.key).join("\n"), multiline: true, readOnly: ro, testid: tid, help: `${more} One per line.`, onChange: (val) => set(JSON.stringify(val.split("\n").map((l) => l.trim()).filter(Boolean))) }).el;
+    case "list": return field(fd.label, { value: list(d, fd.key).join("\n"), multiline: true, readOnly: ro, testid: tid, placeholder: fd.example || "", help: `${more} One per line.`, onChange: (val) => set(JSON.stringify(val.split("\n").map((l) => l.trim()).filter(Boolean))) }).el;
     case "pairs": {
       const keys = fd.pair;
       return field(fd.label, { value: list(d, fd.key).map((o) => keys.map((kk) => o[kk] ?? "").join(" | ")).join("\n"), multiline: true, readOnly: ro, testid: tid,
-        help: `${more} One per line: ${keys.join(" | ")}.`, onChange: (val) => set(JSON.stringify(val.split("\n").filter((l) => l.trim()).map((l) => Object.fromEntries(keys.map((kk, i) => [kk, (l.split("|")[i] || "").trim()]))))) }).el;
+        placeholder: fd.example || "", help: `${more} One per line: ${keys.join(" | ")}.`, onChange: (val) => set(JSON.stringify(val.split("\n").filter((l) => l.trim()).map((l) => Object.fromEntries(keys.map((kk, i) => [kk, (l.split("|")[i] || "").trim()]))))) }).el;
     }
-    case "inputs": return field(fd.label, { value: d.inputs.map((i) => [i.name, i.from_node, i.quantity || ""].join(" | ")).join("\n"), multiline: true, readOnly: ro, testid: "f-inputs", mono: true,
+    case "inputs": return field(fd.label, { value: d.inputs.map((i) => [i.name, i.from_node, i.quantity || ""].join(" | ")).join("\n"), multiline: true, readOnly: ro, testid: "f-inputs", mono: true, placeholder: "n_turns | gm_0 | Ratio",
       help: `${more} One per line: binding | node id | quantity.`,
       onChange: (val) => set(val.split("\n").filter((l) => l.trim()).map((l) => { const [name, from_node, quantity] = l.split("|").map((p) => (p || "").trim()); return { name, from_node, quantity: quantity || (CATALOG.rows[from_node] || [])[2] || null, unit: null }; })) }).el;
     case "fixtures": case "results": case "pictures":
-      return banner("info", fd.label, "This part is written in the earlier Node page for now (TRI-NETRA Node); what it holds is kept as it is.");
+      return banner("info", fd.label, `Brought in under Bring data in, below: ${fd.type === "fixtures" ? "a worked example's numbers or your own results, pasted or dropped as a CSV" : fd.type === "results" ? "your own results, pasted or dropped as a CSV" : "a PDF, a picture or a datasheet dropped beside the node"}. ${fd.type === "fixtures" ? `It holds ${d.fixtures.length} test vector(s).` : fd.type === "pictures" ? `It keeps ${d.attachments.length} file(s).` : ""}`);
     case "code": {
       const liveBox = h("div", { "data-testid": "pcode-problems" });
       const show = (text) => {
         const p = pcodeCheck(text, d.content["output.symbol"], d.inputs);
         fill(liveBox, p.problems.length ? h("ul", { class: "tn-problems" }, p.problems.map((x) => h("li", {}, badge("fix", "error"), " ", x))) : badge("the language's checker finds nothing", "ok"));
       };
-      const x = field(fd.label, { value: v, multiline: true, mono: true, readOnly: ro, testid: tid, rows: 10, help: more, onInput: show, onChange: set });
+      const x = field(fd.label, { value: v, multiline: true, mono: true, readOnly: ro, testid: tid, rows: 10, placeholder: fd.example || "", help: more, onInput: show, onChange: set });
       show(v);
       return h("div", { class: "tn-stack" }, x.el, liveBox);
     }
     default: {
-      const x = field(fd.label, { value: v, multiline: fd.type === "long", readOnly: ro, testid: tid, mono: fd.type === "number", help: more, onChange: set });
+      const x = field(fd.label, { value: v, multiline: fd.type === "long", readOnly: ro, testid: tid, mono: fd.type === "number", placeholder: fd.example || "", help: `${more}${fd.example ? ` For example: ${fd.example}.` : ""}`, onChange: set });
       if (fd.type === "number") x.input.setAttribute("inputmode", "decimal");
       return x.el;
     }

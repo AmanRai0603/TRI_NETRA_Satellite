@@ -460,7 +460,7 @@ function typeEq(a, b) {
   if (a.k === "rec" || a.k === "choice") return a.name === b.name;
   return true;
 }
-function unitOf(text, pos) {
+function unitOf(text, pos = {}) {
   // "kg m^2/s", "1/s", "m/s^2"
   let dim = DIMLESS, scale = 1;
   if (/\(/.test(text) && !/^[^/]*\/\s*\([^()]*\)\s*$/.test(text)) throw new PcodeError(`parentheses in a unit group its denominator only: [kg/(m s)], not [${text}]`, pos.line, pos.col, pos.file);

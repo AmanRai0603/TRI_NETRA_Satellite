@@ -25,7 +25,7 @@ async function test(name, fn) {
 }
 function ok(c, msg) { if (!c) throw new Error(msg); }
 const WORKSPACES = ["My work", "Node", "System", "Programme", "Explore"];
-const FILL = { "My work": "Open your key", Node: "S8.11", System: "ADCS budget", Programme: "S8.12", Explore: "See" };
+const FILL = { "My work": "Open your key", Node: "No node chosen", System: "ADCS budget", Programme: "not in the application yet", Explore: "See" };
 
 const errors = [], outside = [];
 async function openPage(url, ctx) {

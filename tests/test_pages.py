@@ -364,7 +364,7 @@ class WriteBrowser(unittest.TestCase):
             c.execute("UPDATE node SET author = 'Test Engineer'")
         rc, listing, _ = tndb_run("check-node", EXAMPLE / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb")
         lines = [x for x in listing.splitlines() if re.match(r"^[A-Z]\d\d [!i] ", x)]
-        baseline = {"toFix": sum(1 for x in lines if x.split()[1] == "!"), "codes": [f"{x.split()[0]} {x.split()[2]}" for x in lines]}
+        baseline = {"toFix": sum(1 for x in lines if x.split()[1] == "!"), "codes": [f"{x.split()[0]} {x.split()[2].rstrip(':')}" for x in lines]}
         self.assertEqual(rc, 1)
         self.assertGreater(baseline["toFix"], 0)
         self.drive_baseline = self.drive_problems(EXAMPLE)
@@ -1062,6 +1062,159 @@ class NodeModel(unittest.TestCase):
         r = subprocess.run([NODE, str(ROOT / "tests" / "js" / "node_model.test.mjs")], capture_output=True, text=True, timeout=300)
         self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
         self.assertIn("0 failed", r.stdout)
+
+
+def customer_csv(path):
+    """A customer's case CSV in the fixed format (adcs-case/1): the example drive's own case, given a new id and title and nothing else."""
+    with sqlite3.connect(EXAMPLE / "cases" / "ais_3u.tncase") as c:
+        text = c.execute('SELECT "text" FROM case_source').fetchone()[0]
+    lines = text.split("\n")
+    lines[2] = "meta,meta.case_id,Case id,,ais_customer,,,,"
+    lines[3] = "meta,meta.title,Title,,A customer's 3U AIS satellite,,,,"
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return "\n".join(lines)
+
+
+@unittest.skipUnless(NODE, "Node.js is needed for the data-in tests")
+class DataIn(unittest.TestCase):
+    """S8.13: bringing data in (docs/OPERATING_2_0.md section 7) and the logic of the eight ease-of-use points (section 8), in
+    tests/js/data_in.test.mjs; the customer's case file it writes is judged here by the repository's own tools: tndb's check, and
+    tools/design_build.py taking it from cases/ into today's design with every line as the CSV gave it."""
+
+    def test_data_in(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            build_design(EXAMPLE, d / "design.tndb")
+            csv_text = customer_csv(d / "customer.csv")
+            out = d / "ais_customer.tncase"
+            args = [NODE, str(ROOT / "tests" / "js" / "data_in.test.mjs"), str(d / "design.tndb"), str(d / "customer.csv"), str(out)]
+            if REGRESSION.is_file():
+                args.append(str(REGRESSION))
+            r = subprocess.run(args, capture_output=True, text=True, timeout=900)
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            self.assertIn(" 0 failed", r.stdout)
+            self.assertEqual(tndb.check(out), [], "a case file the schema knows")
+            drive = d / "drive"
+            shutil.copytree(EXAMPLE, drive)
+            shutil.copy(out, drive / "cases" / "ais_customer.tncase")
+            build_design(drive, d / "today.tndb")
+            with sqlite3.connect(d / "today.tndb") as c:
+                got = [x for (x,) in c.execute('SELECT "line" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', ("ais_customer",))]
+                base = [x for (x,) in c.execute('SELECT "node" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', ("ais_3u",))]
+                nodes = [x for (x,) in c.execute('SELECT "node" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', ("ais_customer",))]
+            self.assertEqual(got, csv_text.strip("\n").split("\n")[1:], "today's design holds the customer's case, every line as the CSV gave it")
+            self.assertEqual([n or None for n in nodes], [n or None for n in base], "each row states the node the format's row states")
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(TNDB.is_file() and os.access(TNDB, os.X_OK), "the library's command is not built (cargo build --release -p trinetra-design)")
+class DataInBrowser(unittest.TestCase):
+    """S8.13: bringing data in (section 7) and the eight ease-of-use points (section 8) on a temp copy of the example group's drive, in the
+    page. The screens are judged by tests/browser/datain.test.mjs; what the page wrote is judged here by the repository's own tools, never by
+    the page: tndb check, the drive check, the interpreter (tools/pcode.py run) on the method and the test vectors the page made, and
+    tools/design_build.py taking the customer's case into today's design."""
+
+    NODE, DECLARED = "fdir_sensor_health", "fdir_rotor_health"
+    RESULTS = "rho,v,Cd,A,d,T\n1e-12,7600,2.2,0.03,0.05,9.5304e-8\n2e-12,7600,2.2,0.03,0.05,1.90608e-7\n"   # worked by hand: 0.5 rho v^2 Cd A d
+
+    def prepare(self, d):
+        base, assigned, out = d / "base", d / "assigned", d / "out"
+        shutil.copytree(EXAMPLE, base)
+        build_design(EXAMPLE, base / "design.tndb")
+        shutil.copytree(base, assigned)
+        with sqlite3.connect(assigned / "groups" / "fdir" / "fdir.group.tndb") as c:
+            for n in (self.NODE, self.DECLARED):
+                c.execute("INSERT INTO member_node VALUES (?, 'Test Engineer', ?)", (n, "2026-12-07T00:00:00Z"))
+        for n in (self.NODE, self.DECLARED):
+            with sqlite3.connect(assigned / "groups" / "fdir" / "nodes" / f"{n}.node.tndb") as c:
+                c.execute("UPDATE node SET author = 'Test Engineer'")
+        with sqlite3.connect(assigned / "groups" / "fdir" / "nodes" / f"{self.DECLARED}.node.tndb") as c:   # a stated value to type into
+            c.execute("INSERT INTO content (section, field, value, origin) VALUES ('identity', 'form_kind', 'declared', 'the test')")
+        files = d / "files"
+        files.mkdir()
+        self.csv_text = customer_csv(files / "customer.csv")
+        bad = self.csv_text.split("\n")
+        bad[6] = bad[6].replace(",Degree,", ",Radian,")
+        (files / "bad.csv").write_text("\n".join(bad), encoding="utf-8")
+        (files / "results.csv").write_text(self.RESULTS, encoding="utf-8")
+        (files / "datasheet.pdf").write_bytes(b"%PDF-1.4\n% a datasheet, for the test\n%%EOF\n")
+        (files / "drag_check.m").write_text("% the script that made results.csv\nT = 0.5 .* rho .* v.^2 .* Cd .* A .* d;\n", encoding="utf-8")
+        (files / "run.exe").write_bytes(b"MZ")
+        self.drive_baseline = set(convert_2_0_check(EXAMPLE))
+        keys = {k: {"name": n, "key": str(EXAMPLE / "keys" / f"{f}.tnkey"), "passphrase": p}
+                for k, (n, p, f) in {"owner": ("Test Owner", "test-only owner passphrase", "test_owner"),
+                                     "engineer": ("Test Engineer", "test-only engineer passphrase", "test_engineer")}.items()}
+        return {"drive": str(base), "assigned": str(assigned), "out": str(out), "design": str(base / "design.tndb"), "keys": keys,
+                "node": self.NODE, "declared": self.DECLARED, "csv": str(files / "customer.csv"), "badCsv": str(files / "bad.csv"),
+                "results": str(files / "results.csv"), "pdf": str(files / "datasheet.pdf"), "script": str(files / "drag_check.m"), "exe": str(files / "run.exe")}
+
+    def test_data_in_on_the_example_drive(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            expect = self.prepare(d)
+            (d / "expect.json").write_text(json.dumps(expect))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "datain.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            out = pathlib.Path(expect["out"])
+            for scenario in ("datain_node", "datain_value", "datain_case"):
+                self.sound(out / scenario, scenario)
+            self.node(out / "datain_node", d)
+            self.value(out / "datain_value")
+            self.case(out / "datain_case")
+
+    def sound(self, drive, scenario):
+        files = [str(p) for p in sorted(drive.rglob("*.tndb")) + sorted(drive.rglob("*.tncase"))]
+        rc, so, se = tndb_run("check", *files)
+        self.assertEqual(rc, 0, f"{scenario}: tndb check: {so}{se}")
+        self.assertEqual([x for f in files for x in tndb.check(pathlib.Path(f))], [], f"{scenario}: tools/tndb.py check")
+        self.assertEqual(sorted(set(convert_2_0_check(drive)) - self.drive_baseline), [], f"{scenario}: a problem the example drive did not have")
+        self.assertFalse(list(drive.rglob("*.editing")), f"{scenario}: a file is still held")
+
+    def node(self, drive, d):
+        with sqlite3.connect(drive / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb") as c:
+            content = {f"{s}.{f}": v for s, f, v in c.execute("SELECT section, field, value FROM content")}
+            fixtures = c.execute("SELECT name, inputs, expected, tolerance, source, outside FROM fixture ORDER BY rowid").fetchall()
+            files = [x for (x,) in c.execute("SELECT name FROM attachment ORDER BY name")]
+            inputs = [x for (x,) in c.execute("SELECT name FROM input ORDER BY rowid")]
+        self.assertEqual(content["relation.expression"], "T = 0.5 * rho * v^2 * Cd * A * d")
+        self.assertEqual(inputs, ["rho", "v", "Cd", "A", "d"])
+        self.assertEqual(files, ["datasheet.pdf", "drag_check.m"])
+        self.assertIn("results.table", content, "the results of one's own tool are kept as the node's results")
+        self.assertEqual(len(fixtures), 3)
+        self.assertEqual([json.loads(f[4])["provenance"] for f in fixtures], ["published-source", "independent-tool", "independent-tool"])
+        self.assertTrue(all(f[5] == 1 for f in fixtures), "each from outside the code")
+        pc = d / "method.pc"
+        pc.write_text(content["code.pseudocode"], encoding="utf-8")
+        fn = re.search(r"^fn (\w+)\(", content["code.pseudocode"], re.M).group(1)
+        for name, ins, expected, tol, _src, _o in fixtures:
+            ins = json.loads(ins)
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "pcode.py"), "run", str(pc), "--fn", fn, "--args", json.dumps([ins[k] for k in inputs])],
+                               capture_output=True, text=True, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            got = json.loads(r.stdout)[0]
+            self.assertLessEqual(abs(got - float(expected)), float(tol) * abs(float(expected)), f"{name}: the interpreter gives {got}, the vector expects {expected}")
+
+    def value(self, drive):
+        with sqlite3.connect(drive / "groups" / "fdir" / "nodes" / f"{self.DECLARED}.node.tndb") as c:
+            content = {f"{s}.{f}": v for s, f, v in c.execute("SELECT section, field, value FROM content")}
+            out = c.execute("SELECT unit, lower, upper FROM output").fetchall()
+        self.assertEqual(float(content["value.number"]), 550000.0)
+        self.assertEqual(content["value.source"], "Wertz 1978, p. 41")
+        self.assertEqual([(u, float(lo), float(hi)) for u, lo, hi in out], [("Metre", 500000.0, 600000.0)])
+
+    def case(self, drive):
+        build_design(drive, drive / "today.tndb")
+        with sqlite3.connect(drive / "today.tndb") as c:
+            got = [x for (x,) in c.execute('SELECT "line" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', ("ais_customer",))]
+        self.assertEqual(got, self.csv_text.strip("\n").split("\n")[1:], "today's design holds the customer's case as the CSV gave it")
+
+
+def convert_2_0_check(drive):
+    import convert_2_0
+    return convert_2_0.check_folder(drive)
 
 
 if __name__ == "__main__":

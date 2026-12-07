@@ -289,9 +289,9 @@ await test("W3: the node engineer writes the node: checks as they type, undo and
   await page.waitForSelector('[data-testid="node-save"]');
   ok(await page.evaluate((id) => window.__has(`groups/fdir/nodes/${id}.node.tndb.editing`), E.node), "it is held for this person: a marker beside it");
   // the checks the page makes are the ones the repository's checker makes
-  const codes = await page.$$eval('[data-testid="node-problems"] li', (li) => li.map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+  const codes = await page.$$eval('[data-testid="node-problems"] li', (li) => li.map((x) => x.getAttribute("data-check")));
   ok(await badCount(page) === E.baseline.toFix, `${await badCount(page)} to fix, the checker says ${E.baseline.toFix}`);
-  ok(JSON.stringify(codes.map((c) => c.split(" ").slice(1, 3).join(" "))) === JSON.stringify(E.baseline.codes), `${JSON.stringify(codes)} vs ${JSON.stringify(E.baseline.codes)}`);
+  ok(JSON.stringify(codes) === JSON.stringify(E.baseline.codes), `${JSON.stringify(codes)} vs ${JSON.stringify(E.baseline.codes)}`);
   ok(await page.isDisabled('[data-testid="node-save"]') && await page.isDisabled('[data-testid="node-sign"]'), "nothing to save, and nothing to sign yet");
   // the method: its own checker runs as it is typed
   await page.click('[data-testid="node-steps"] [data-tab="Pseudocode"]');

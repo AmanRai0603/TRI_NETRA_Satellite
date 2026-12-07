@@ -2431,9 +2431,1128 @@ export const MANUAL = {
    "id": "files",
    "role": "everyone",
    "title": "Guide to TRI-NETRA Files"
+  },
+  {
+   "app": "shell",
+   "blocks": [
+    [
+     "p",
+     [
+      [
+       "b",
+       "In one line:"
+      ],
+      [
+       "t",
+       " one application, installed or opened from the drive as a page, with the same screens for everyone: it opens on My work, names your one next step, checks what you type in plain words, works the design out live as you edit, and never loses a change."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "Say it simply"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "It is one building with five rooms. "
+      ],
+      [
+       "i",
+       "My work"
+      ],
+      [
+       "t",
+       " is the hall where your post waits; "
+      ],
+      [
+       "i",
+       "Node"
+      ],
+      [
+       "t",
+       " is your desk; "
+      ],
+      [
+       "i",
+       "System"
+      ],
+      [
+       "t",
+       " is the drawing office for a branch; "
+      ],
+      [
+       "i",
+       "Programme"
+      ],
+      [
+       "t",
+       " is the board room; "
+      ],
+      [
+       "i",
+       "Explore"
+      ],
+      [
+       "t",
+       " is the library, where anyone can read and try anything without changing it."
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "b",
+       "Where the story lies:"
+      ],
+      [
+       "t",
+       " a building has one door. This application has two (installed, or a page from the drive), but behind both are the same rooms: what differs is only what each door can run, and the page says so by name."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "The workspaces"
+      ]
+     ]
+    ],
+    [
+     "table",
+     [
+      [
+       [
+        "t",
+        "workspace"
+       ]
+      ],
+      [
+       [
+        "t",
+        "what it is for"
+       ]
+      ],
+      [
+       [
+        "t",
+        "what you do there"
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        [
+         "b",
+         "My work"
+        ]
+       ],
+       [
+        [
+         "t",
+         "what needs you now"
+        ]
+       ],
+       [
+        [
+         "t",
+         "open your key; see your one next step first, then your nodes behind and unsigned"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "Node"
+        ]
+       ],
+       [
+        [
+         "t",
+         "one node"
+        ]
+       ],
+       [
+        [
+         "t",
+         "read it; when it is yours, write it, bring its data in, save revisions and sign the day's work"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "System"
+        ]
+       ],
+       [
+        [
+         "t",
+         "a branch"
+        ]
+       ],
+       [
+        [
+         "t",
+         "every ADCS budget; a group's frame, mounts and people; contracts; sealing; a customer's case brought in"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "Programme"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the programme"
+        ]
+       ],
+       [
+        [
+         "t",
+         "not in the application yet"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "Explore"
+        ]
+       ],
+       [
+        [
+         "t",
+         "today's design"
+        ]
+       ],
+       [
+        [
+         "t",
+         "see the tree, the health map with trace to cause, runs, campaigns and variations; it changes nothing"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "Eight things it does for you"
+      ]
+     ]
+    ],
+    [
+     "ol",
+     [
+      [
+       [
+        "b",
+        "It opens on My work."
+       ],
+       [
+        "t",
+        " Once your key is open, the first line is "
+       ],
+       [
+        "i",
+        "Your next step"
+       ],
+       [
+        "t",
+        ", with a button that opens the node."
+       ]
+      ],
+      [
+       [
+        "b",
+        "One next step, named."
+       ],
+       [
+        "t",
+        " On the node you write, the line under the toolbar says it: "
+       ],
+       [
+        "i",
+        "Fix 3 checks"
+       ],
+       [
+        "t",
+        ", "
+       ],
+       [
+        "i",
+        "Save revision 5"
+       ],
+       [
+        "t",
+        ", "
+       ],
+       [
+        "i",
+        "Sign revision 4"
+       ],
+       [
+        "t",
+        "."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Checked as you type, in plain words, with the fix."
+       ],
+       [
+        "t",
+        " "
+       ],
+       [
+        "i",
+        "Inputs and output: Give the answer's unit."
+       ],
+       [
+        "t",
+        " A test vector that disagrees says both numbers and their unit, and by how much."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Live."
+       ],
+       [
+        "t",
+        " As you edit a node, "
+       ],
+       [
+        "i",
+        "Live in today's design"
+       ],
+       [
+        "t",
+        " shows its answer and every node and closure it moves, worked out by the health map's own code. Nothing is written to the design."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Nothing is lost."
+       ],
+       [
+        "t",
+        " Every change is kept in this browser at once, every save is a revision, Undo takes back any change (one brought in from a table too), and a refusal changes nothing."
+       ]
+      ],
+      [
+       [
+        "b",
+        "One application, one vocabulary."
+       ],
+       [
+        "t",
+        " The same node page in every workspace; the words of the glossary; people and dates on signatures, not fingerprints."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Examples always."
+       ],
+       [
+        "t",
+        " Every field shows an example of what goes in it, and Help opens on the guide for the screen you are on."
+       ]
+      ],
+      [
+       [
+        "b",
+        "It works where you are."
+       ],
+       [
+        "t",
+        " Installed, or as a page from the drive, offline. A browser that cannot open folders is told so, with what to do: open a design.tndb instead, or use Chrome or Edge."
+       ]
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "When something is refused"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "A refusal says by name what stopped it and what to do, and changes nothing. Put the named thing right and try again."
+      ]
+     ]
+    ]
+   ],
+   "file": "07_application.md",
+   "id": "application",
+   "role": "everyone",
+   "title": "The application"
+  },
+  {
+   "app": "shell",
+   "blocks": [
+    [
+     "p",
+     [
+      [
+       "b",
+       "In one line:"
+      ],
+      [
+       "t",
+       " whatever you already have (a formula, a number with its unit, a range, a table from a spreadsheet, a CSV from your own tool, a datasheet, a customer's case) is taken as it is, checked before it is taken, and taken as one change you can undo."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "Say it simply"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "You hand the application what you have, the way you would hand it to a colleague: a page of a book, a number with its unit, a spreadsheet. It reads it, says what it understood, and asks only for what it cannot know, such as the unit of each input."
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "b",
+       "Where the story lies:"
+      ],
+      [
+       "t",
+       " a colleague would guess a missing unit from context. The application never guesses: a number in a unit of another kind, or a table with a column it does not know, is refused by name."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "Where it is"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Open a node that is yours (Node, "
+      ],
+      [
+       "i",
+       "Write this node"
+      ],
+      [
+       "t",
+       "). Under the steps is "
+      ],
+      [
+       "b",
+       "Bring data in"
+      ],
+      [
+       "t",
+       ". A customer's case is brought in under "
+      ],
+      [
+       "b",
+       "System"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "i",
+       "A customer's case"
+      ],
+      [
+       "t",
+       "."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "What you have, and what it becomes"
+      ]
+     ]
+    ],
+    [
+     "table",
+     [
+      [
+       [
+        "t",
+        "you have"
+       ]
+      ],
+      [
+       [
+        "t",
+        "you do"
+       ]
+      ],
+      [
+       [
+        "t",
+        "it becomes"
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        [
+         "t",
+         "a formula in a paper, a book or your notes"
+        ]
+       ],
+       [
+        [
+         "t",
+         "type it as written: "
+        ],
+        [
+         "code",
+         "y = a * x^2 + b"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the method: its inputs found, each unit asked, the equation drawn, the pseudocode written and checked"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "a single number with a source"
+        ]
+       ],
+       [
+        [
+         "t",
+         "type it with its unit: "
+        ],
+        [
+         "code",
+         "550 km; Wertz 1978, p. 41"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the stated value, converted to the node's unit, with its source"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "a number you are unsure of"
+        ]
+       ],
+       [
+        [
+         "t",
+         "type a range or a spread: "
+        ],
+        [
+         "code",
+         "2e-13 to 9e-12"
+        ],
+        [
+         "t",
+         ", "
+        ],
+        [
+         "code",
+         "0.8 ± 10%"
+        ]
+       ],
+       [
+        [
+         "t",
+         "an open value with its range, as the node's bounds"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "a worked example in the source"
+        ]
+       ],
+       [
+        [
+         "t",
+         "paste its numbers under headings named as the method's inputs and answer"
+        ]
+       ],
+       [
+        [
+         "t",
+         "test vectors marked as from that source, in SI"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "results from your own MATLAB, Python or spreadsheet"
+        ]
+       ],
+       [
+        [
+         "t",
+         "drop the CSV, choose "
+        ],
+        [
+         "i",
+         "results from my own tool"
+        ]
+       ],
+       [
+        [
+         "t",
+         "test vectors marked as from your tool, and the node's results table"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "the script that made them"
+        ]
+       ],
+       [
+        [
+         "t",
+         "drop the file beside the node"
+        ]
+       ],
+       [
+        [
+         "t",
+         "kept in the node's file as the record"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "a PDF, a picture, a datasheet"
+        ]
+       ],
+       [
+        [
+         "t",
+         "drop it beside the node"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the node's source, listed on its page"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "something close to what you need"
+        ]
+       ],
+       [
+        [
+         "i",
+         "Start from it"
+        ],
+        [
+         "t",
+         " (a similar node), or "
+        ],
+        [
+         "i",
+         "Start the method from its ports"
+        ]
+       ],
+       [
+        [
+         "t",
+         "a copy of its method, ports and explanation in the fields still empty, ready to change"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "a customer's requirements"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the case CSV in the fixed format"
+        ]
+       ],
+       [
+        [
+         "t",
+         "a case in the drive's "
+        ],
+        [
+         "code",
+         "cases/"
+        ],
+        [
+         "t",
+         " folder, joining today's design when it is next built"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "A worked example"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "A fit from your notes: type "
+      ],
+      [
+       "code",
+       "y = a * x^2 + b"
+      ],
+      [
+       "t",
+       ". The application draws it, says it reads a, x and b, and asks each unit: say "
+      ],
+      [
+       "code",
+       "N/m^2"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "m"
+      ],
+      [
+       "t",
+       " and "
+      ],
+      [
+       "code",
+       "N"
+      ],
+      [
+       "t",
+       ". With the answer in newtons the units agree, and "
+      ],
+      [
+       "i",
+       "Make it the method"
+      ],
+      [
+       "t",
+       " writes it. Had the answer been in newton metres, it would say the units do not agree, by a length."
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Then paste the book's example, with a units row:"
+      ]
+     ]
+    ],
+    [
+     "table",
+     [
+      [
+       [
+        "t",
+        "rho"
+       ]
+      ],
+      [
+       [
+        "t",
+        "v"
+       ]
+      ],
+      [
+       [
+        "t",
+        "Cd"
+       ]
+      ],
+      [
+       [
+        "t",
+        "A"
+       ]
+      ],
+      [
+       [
+        "t",
+        "d"
+       ]
+      ],
+      [
+       [
+        "t",
+        "T"
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        [
+         "t",
+         "kg/m^3"
+        ]
+       ],
+       [
+        [
+         "t",
+         "km/s"
+        ]
+       ],
+       [
+        [
+         "t",
+         "1"
+        ]
+       ],
+       [
+        [
+         "t",
+         "cm^2"
+        ]
+       ],
+       [
+        [
+         "t",
+         "mm"
+        ]
+       ],
+       [
+        [
+         "t",
+         "uN m"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "1e-12"
+        ]
+       ],
+       [
+        [
+         "t",
+         "7.6"
+        ]
+       ],
+       [
+        [
+         "t",
+         "2.2"
+        ]
+       ],
+       [
+        [
+         "t",
+         "300"
+        ]
+       ],
+       [
+        [
+         "t",
+         "50"
+        ]
+       ],
+       [
+        [
+         "t",
+         "0.095304"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Give its source and page and a tolerance; each number is converted to SI and the method is tried on it at once: "
+      ],
+      [
+       "i",
+       "Test vector v1 expects 9.5304e-8 N m and the method gives 9.5304e-8 N m: it agrees."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "Units, as people write them"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "code",
+       "km"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "mN m s"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "mN·m·s"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "A m²"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "deg"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "arcsec"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "kW"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "%"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "code",
+       "d"
+      ],
+      [
+       "t",
+       " (days) are all read. A unit of another kind is refused: "
+      ],
+      [
+       "code",
+       "550 km"
+      ],
+      [
+       "t",
+       " for a node in seconds is "
+      ],
+      [
+       "i",
+       "a length, and this node answers in Second (s), a time"
+      ],
+      [
+       "t",
+       ". Money, decibels and information are not converted: type them in the node's own unit."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "A customer's case CSV"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "The fixed format is "
+      ],
+      [
+       "code",
+       "section,key,label,unit,value,lo,hi,level,note"
+      ],
+      [
+       "t",
+       ", every key of the design's case format once and in its order. The application names each problem by line and key: a key missing, unknown or given twice; a label or a unit that differs (a value in another unit is refused, never converted); lo without hi; a low end above the high end; a case id that is already taken (a case once written is never rewritten). A blank value is never guessed. An Excel file is read once a reader for it is vetted into the application; until then, save it as CSV."
+      ]
+     ]
+    ]
+   ],
+   "file": "08_data_in.md",
+   "id": "data-in",
+   "role": "node engineer",
+   "title": "Bringing data in"
   }
  ],
  "tours": {
+  "data-in": {
+   "app": "datain",
+   "steps": [
+    {
+     "target": "node-save",
+     "text": "Under the toolbar, the next step for this node: Fix 3 checks, Save revision 5, Sign revision 4. Each check below it says in plain words where it is and what to do.",
+     "title": "One next step, named"
+    },
+    {
+     "target": "di-formula",
+     "text": "Type it as it is in the paper or your notes: y = a * x^2 + b. Its inputs are found and drawn, each unit is asked, and the method is written and checked; units that do not agree are named.",
+     "title": "A formula, as written"
+    },
+    {
+     "target": "di-value",
+     "text": "550 km, 30 mN m s, 0.01 deg: converted to the node's unit. Unsure? A range, 2e-13 to 9e-12, or a spread, 0.8 ± 10%. Its source after a ;.",
+     "title": "A number with its unit"
+    },
+    {
+     "target": "di-table",
+     "text": "Paste the cells of a worked example, or open a CSV of your own results: each row becomes a test vector in SI, marked with where it comes from, and is tried on the method at once.",
+     "title": "A table, or a CSV"
+    },
+    {
+     "target": "di-source-file",
+     "text": "A PDF, a picture, a datasheet, or the script that made your results: kept in the node's file and listed on its page.",
+     "title": "A source beside the node"
+    },
+    {
+     "target": "di-similar",
+     "text": "A similar node of today's design: its method, ports and explanation are copied into the fields still empty. Never its value, its belief record or its signatures.",
+     "title": "Start from something close"
+    },
+    {
+     "target": "node-live-case",
+     "text": "As you edit, the node's answer and every node and closure it moves are worked out in today's design. Nothing is written to the design.",
+     "title": "Live in today's design"
+    },
+    {
+     "target": "node-undo",
+     "text": "Each thing brought in is one change: Undo takes it back. It is kept in this browser until you save a revision.",
+     "title": "Nothing is lost"
+    }
+   ],
+   "with": [
+    "work"
+   ]
+  },
   "files-start": {
    "app": "files",
    "steps": [
@@ -2543,6 +3662,11 @@ export const MANUAL = {
    "app": "mywork",
    "steps": [
     {
+     "target": "mywork-next-open",
+     "text": "My work opens on the one thing that needs you first, named, with a button that opens the node.",
+     "title": "Your next step"
+    },
+    {
      "target": "who-roles",
      "text": "From the group files of the drive: the roles your key is registered for, and where each comes from. A key registered nowhere is told so by name.",
      "title": "Your roles"
@@ -2559,8 +3683,8 @@ export const MANUAL = {
     },
     {
      "target": "mywork-later-requests",
-     "text": "Requests, issues, previews, releases at your valve and decisions arrive with the later steps; each says which, and none is invented before then.",
-     "title": "What arrives later"
+     "text": "Requests, issues, previews, releases at your valve and decisions due are not gathered here yet; each says so, and none is invented. Contract changes waiting for you show on each node's page.",
+     "title": "What is not read here yet"
     },
     {
      "target": "key-close",

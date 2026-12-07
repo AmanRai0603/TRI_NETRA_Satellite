@@ -268,12 +268,12 @@ export function runTab(m, ctx) {
   if (!ctx || ctx.mode !== "app") {
     return h("div", { "data-testid": "run" },
       banner("info", "Flying a case needs the installed app.", "This page cannot run the engine. Open TRI-NETRA, the installed application, to fly a case with the C or the Rust flight software and to keep its results, figures and report. "
-        + "A page will be able to fly the Rust flight software when the engine is built for WebAssembly (S8.14); the C flight software, campaigns and soft OILS will always need the installed app."),
+        + "A page will be able to fly the Rust flight software when the engine is built for WebAssembly; the C flight software, campaigns and soft OILS will always need the installed app."),
       h("p", { class: "tn-help", "data-testid": "campaign-needs-app" }, "Campaigns (Monte Carlo and edge runs of a case) need the installed app (TRI-NETRA): it flies them and keeps their summaries."),
       h("p", { class: "tn-help", "data-testid": "sweep-needs-app" }, "A sweep of one parameter over a case needs the installed app (TRI-NETRA): it flies one run for each value."),
       h("p", { class: "tn-help", "data-testid": "oils-needs-app" }, "Soft OILS, the flight software on the emulated flight computer, needs the installed app (TRI-NETRA) with QEMU and the flight software firmware."),
       h("p", { class: "tn-help", "data-testid": "run-needs-app" }, "Flying a case needs the installed app (TRI-NETRA). From a page, Explore still shows the design, its closures and its health map. "
-        + "Rust flight software from a page: when the engine builds for WebAssembly (S8.14)."));
+        + "Rust flight software from a page: when the engine builds for WebAssembly."));
   }
   const open = ctx.fingerprint || "";
   const out = h("div", { "data-testid": "run-out" });

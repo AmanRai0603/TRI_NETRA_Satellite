@@ -142,14 +142,14 @@ for (const P of E.people) {
   });
 }
 
-await test("sections that need later data say by name which step brings them, and list nothing", async () => {
+await test("sections that need later data say by name what they hold and that it is not read here yet, and list nothing", async () => {
   const page = await openPage();
   const P = E.people[0];
   await unlock(page, P.key, P.passphrase);
   await page.waitForSelector('[data-testid="mywork-behind"]');
   for (const [id, label] of E.later) {
     const t = await page.textContent(`[data-testid="mywork-later-${id}"]`);
-    ok(t.includes(label) && /S8\.1[12]/.test(t) && /arrive/.test(t), `${id}: ${t}`);
+    ok(t.includes(label) && /not read here yet/.test(t) && !/\bS8\.\d/.test(t), `${id}: ${t}`);
     ok(!(await page.$(`[data-testid="mywork-later-${id}"] table`)), `${id} lists nothing`);
   }
   await page.close();
