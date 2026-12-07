@@ -59,7 +59,7 @@ function summary(db, meta) {
 }
 
 /** Open a design database from its bytes; a file that is not one is refused by its name. */
-function openBytes(name, bytes) {
+function openBytes(name, bytes, quiet = false) {
   if (app.design && app.design.db) app.design.db.close();
   app.design = null;
   app.see = null;
@@ -71,7 +71,7 @@ function openBytes(name, bytes) {
   app.see = loadDesign(r.db, r.meta);
   setStatus(`Opened ${name}`);
   if (app.mode === "app") fetchEvidence(app.see);
-  return render();
+  return quiet ? undefined : render();
 }
 
 /** The installed app serves the runs that judge each case (GET /v1/evidence): the Health view reads them; a design the app
@@ -136,7 +136,7 @@ async function openDrive(dir) {
   }
   found.sort((a, b) => b.at - a.at || (a.label < b.label ? 1 : -1));
   const best = found[0];
-  await openBytes(best.label, new Uint8Array(await best.file.arrayBuffer()));
+  await openBytes(best.label, new Uint8Array(await best.file.arrayBuffer()), true);      // one render, with the people already read (a second one later wipes what a person has begun to type)
   if (app.design) { app.root = dir; app.groups = await groupsOfFolder(dir); render(); }
 }
 
@@ -191,7 +191,7 @@ async function appDesignFile() {
   return { name: file.split(/[\\/]/).pop(), bytes: new Uint8Array(await r.arrayBuffer()) };
 }
 
-async function buildFromDrive(drive) {
+async function buildFromDrive(drive, quiet = false) {
   const path = drive.trim();
   app.refused = null;
   if (!path) return refuse("Which drive? Type the folder of the shared drive on this computer.");
@@ -203,8 +203,9 @@ async function buildFromDrive(drive) {
     if (!r.ok || j.ok === false) return refuse(j.error || `${r.status} ${r.statusText}`);
     const f = await appDesignFile();
     if (!f) return refuse(`The app built today's design from ${path} but has no file to give back.`);
-    await openBytes(f.name, f.bytes);
-    return await groupsFromApp();
+    await openBytes(f.name, f.bytes, true);      // one render, with the drive's groups already read: a second one a moment later would wipe what a person had begun to type
+    await groupsFromApp(true);
+    return quiet ? undefined : render();
   } catch (e) {
     return refuse(`The app did not answer (${e.message}).`);
   } finally { app.building = false; }
@@ -253,7 +254,7 @@ function placeholder([name, what, fills]) {
 }
 
 // ------------------------------------------------------------------ See: Explore, and the Node workspace's read-only view
-const NODE_TAB = 1;
+const NODE_TAB = 1, SYSTEM_TAB = 2;
 function nodeHash() { const m = /(?:^#|&)node=([^&]*)/.exec(window.location.hash); try { return m ? decodeURIComponent(m[1]) : null; } catch (e) { return m ? m[1] : null; } }
 function applyHash() {
   const id = nodeHash();
@@ -277,7 +278,18 @@ function myWorkWorkspace(w) {
   return h("div", { "data-testid": "workspace" }, section("My work", myWorkView({ model: app.see, identity, groups: app.groups, go, screen })));
 }
 
-const editCtx = () => ({ drive: editingDrive(), identity, design: app.see, mode: app.mode, screen, changed: reloadGroups });
+const editCtx = () => ({ drive: editingDrive(), identity, design: app.see, mode: app.mode, screen, changed: reloadGroups, rebuild: rebuildToday, rerender: app.mode === "app" ? () => { render(); if (app.tabs) app.tabs.show(SYSTEM_TAB); } : null });
+
+/** After a seal (S8.11b): today's design is rebuilt from the drive when the installed app is here; the page says by name that it needs it. */
+async function rebuildToday() {
+  if (app.mode !== "app") return { ok: false, text: "building today's design needs the installed app (it runs tools/design_build.py): open this drive there and build it, and the release joins today's design for everyone." };
+  const path = (app.drivePath || "").trim();
+  if (!path) return { ok: false, text: "the drive's folder on this computer is not known: type it above and build today's design." };
+  app.refused = null;
+  await buildFromDrive(path, true);
+  if (app.refused) return { ok: false, text: app.refused.text };
+  return { ok: true, text: "The installed app rebuilt today's design from the drive: the release is in it." };
+}
 
 function nodeWorkspace(w) {
   if (!app.see) return placeholder(w);

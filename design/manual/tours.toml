@@ -137,21 +137,30 @@ steps = [
 
 [tour.system-edit]
 app = "work"
+with = ["seal"]
 steps = [
   { target = "sys-group", title = "The group", text = "The groups whose frame your key is registered to set: you are their subsystem engineer, or the system engineer. A key that is registered for none is told so by name." },
   { target = "sys-mounts", title = "Mounts", text = "One per line: the block of today's design it mounts on, what passes through that contract, and its version. Under the form, a list shows what the change does before anything is written; a line marked Stops it must be put right first." },
   { target = "sys-apply", title = "Set the frame", text = "Writes the group file with one new revision, or nothing. Today's design is built from sealed releases, so the frame shows in it from the group's next release." },
   { target = "assign-node", title = "Give a node to an engineer", text = "Each node has one writer. Giving it writes the group file and the node file together, or neither; a node that already carries a signature is not taken from its signer." },
+  { target = "contract-node", title = "Change a contract", text = "A contract is what a node answers: its unit and its range. Choose the node and its output, state the new unit or range and say what changed and why. Under the form, the version it rises to and every node that reads it are named before anything is written." },
+  { target = "contract-apply", title = "Write the contract change", text = "Writes the group file, the node and each reader's request together, each with a revision, or none of them (a file someone has open stops it, by name). Each reader's page shows the change until the reader acknowledges it." },
+  { target = "seal-version", title = "The version to seal", text = "MAJOR.MINOR: the application proposes the next after the group's newest release. A release that exists is never replaced." },
+  { target = "seal-believed", title = "The release notes", text = "What the group believed, what it tested and what it now knows: a de-risking record that goes into the seal beside your signature." },
+  { target = "seal-apply", title = "Seal the group", text = "Writes releases/<group>-<version>.tnrel with every node as its engineer last signed it, signed with your key. It is refused by name while a node is unsigned, behind, waiting for its checker or for a reader's acknowledgement. The installed app then rebuilds today's design with it; the page says it needs the app." },
+  { target = "release-table", title = "Who sealed what", text = "Every release of the drive, checked now: who sealed it, when, which version, whether its signature holds through the group's registry, and the notes it carries. Anyone with the drive open sees it." },
   { target = "start-id", title = "Start a group", text = "A new group's id, name, the group it mounts under and its mount. Starting it writes groups/<id>/ in the drive's layout, with you as its subsystem engineer." },
   { target = "start-apply", title = "Start group", text = "Writes the new folder and group file, or nothing: if any part fails, no folder is left behind." },
 ]
 
 [tour.node-edit]
 app = "work"
+with = ["seal"]
 steps = [
   { target = "node-edit-open", title = "Write this node", text = "Only the node engineer the group file names writes a node. Opening it for writing takes it for you alone: a marker beside the file tells everyone else who holds it, and a second writer is stopped by your name." },
   { target = "node-undo", title = "Undo and redo", text = "Every change is checked as you type and kept at once in this browser, so a closed page or a crash loses nothing. Undo takes back the last change, and the check it fixed comes back." },
   { target = "node-save", title = "Save a revision", text = "Writes the node's file in place as a new revision, reads it back and checks it. If the file changed on the drive meanwhile, nothing is overwritten." },
+  { target = "contract-ask", title = "Contract changes", text = "When the owner of a node you read changes its contract, the change shows here (and on the node's page before you open it) until you acknowledge it. The group cannot be sealed while one waits; you may also ask for a change of a contract you read." },
   { target = "node-sign-statement", title = "What you sign", text = "A sentence that goes into the signature beside your name." },
   { target = "node-sign", title = "Sign the day's work", text = "Signs what is saved with your key, when its checks pass. The signature is in the node's file and is checked against the group's registry; if the node changes afterwards, it says it no longer holds." },
   { target = "node-close", title = "Close the node", text = "Lets go of the node so the next person may write it." },

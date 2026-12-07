@@ -28,6 +28,8 @@ async function test(name, fn) {
   try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 600 s")), 600000))]); passed++; console.log(`PASS ${name}`); }
   catch (e) {
     failed++; console.log(`FAIL ${name}: ${e.stack || e}`);
+    if (process.env.W1W3_DEBUG) console.log("page errors:", JSON.stringify(errors.slice(0, 5)));
+    if (process.env.W1W3_DEBUG && lastPage) console.log("refused:", await lastPage.evaluate(() => document.querySelector('[data-testid="refused"]')?.innerText || "-").catch(() => "?"), "| status:", await lastPage.evaluate(() => document.querySelector('[data-testid="status"]')?.innerText || "-").catch(() => "?"));
     if (process.env.W1W3_DEBUG && lastPage) console.log((await lastPage.evaluate(() => document.querySelector('[data-testid="workspace"]')?.innerText || document.body.innerText).catch(() => "")).slice(0, 2500));
   }
   finally { for (const p of opened.splice(0)) await p.close().catch(() => {}); }

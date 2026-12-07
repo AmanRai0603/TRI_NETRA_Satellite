@@ -441,6 +441,8 @@ export function signBlockers(session, g, who, ctx = {}) {
   if (!entry) out.push(`${who.name}'s key is not registered in ${g.id}.`);
   if (session.readOnly) out.push(`${session.name} is read-only here: ${session.readOnlyWhy}.`);
   if (session.dirty) out.push("There are changes not saved yet: save first, a signature stands behind a saved revision.");
+  const open = session.query("SELECT about FROM change_request WHERE state = 'open' AND about LIKE 'contract:%'");
+  if (open.length) out.push(`The contract of ${open.map((r) => r[0].replace(/^contract:/, "")).join(", ")} changed and is not acknowledged: acknowledge it first (Contract changes, above).`);
   const bad = check(readDoc(session), ctx).filter((p) => p.level === "!");
   if (bad.length) out.push(`${bad.length} check(s) still fail (${bad.slice(0, 3).map((p) => p.code).join(", ")}${bad.length > 3 ? ", …" : ""}): a node is signed when its checks pass.`);
   return out;

@@ -514,6 +514,188 @@ class WriteBrowser(unittest.TestCase):
         self.assertIn("is not registered", so)
 
 
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(TNDB.is_file() and os.access(TNDB, os.X_OK), "the library's command is not built (cargo build --release -p trinetra-design)")
+class SealBrowser(unittest.TestCase):
+    """S8.11b: W4 (a contract changes: the readers named first, the files written together, each reader's acknowledgement) and W5 (the
+    subsystem engineer seals the group: releases/<g>/<g>-<version>.tnrel signed with their key; refused by name; a second person sees
+    the seal) on a temp copy of the example group's drive, in the page and in the installed app. The screens are judged by
+    tests/browser/w4w5.test.mjs; what was written is judged here by the repository's own tools, never by the page: tndb check, the drive
+    check, tools/release.py, tndb check-release, tndb verify-signature, a release made by tools/convert_2_0.py's own seal rules (the nodes'
+    sealed bodies must be the same text), and tools/design_build.py (today's design must hold the release and its change)."""
+
+    NODES = ["fdir__carried", "fdir_rotor_health", "fdir_safe_mode", "fdir_sensor_health", "gq_2", "gq_3"]
+    NODE = "fdir_sensor_health"
+    READER = "gq_2"
+    NOTES = {"believed": "The band separates a healthy sensor from a failed one.", "tested": "A campaign in which one magnetometer stops answering.",
+             "known": "The band holds for the example's sensors."}
+    sound = WriteBrowser.sound
+    drive_problems = WriteBrowser.drive_problems
+
+    @classmethod
+    def setUpClass(cls):
+        import convert_2_0
+        import release
+        cls.convert = convert_2_0
+        cls.release = release
+        cls.drive_check = staticmethod(convert_2_0.check_folder)
+
+    def sign(self, path, who):
+        name, passphrase, file = WriteBrowser.KEYS[who]
+        key = (EXAMPLE / "keys" / f"{file}.tnkey").read_text()
+        h = tndb_run("hash", path)[1].strip()
+        st = {"role": "node engineer", "signer": name, "revision": 0, "content_hash": h, "at": "2026-12-07T09:00:00Z", "statement": "signed for the test drive"}
+        sig = subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "sign", key, passphrase, json.dumps(st)], capture_output=True, text=True, check=True).stdout.strip()
+        with sqlite3.connect(path) as c:
+            c.execute("INSERT INTO key_signature VALUES (1, ?, ?, ?, 0, ?, ?, ?, ?)", (st["role"], name, json.loads(key)["fingerprint"], h, st["at"], st["statement"], sig))
+
+    def prepare(self, d):
+        """The drives: `ready` (every node but fdir_sensor_health signed by its engineer, the group asking for a checker) and `allsigned`
+        (every node signed, no checker asked). gq_2 reads fdir_sensor_health.mag_ok, which is what makes it a reader of its contract."""
+        ready, allsigned, out = d / "ready", d / "allsigned", d / "out"
+        shutil.copytree(EXAMPLE, ready)
+        fd = ready / "groups" / "fdir"
+        with sqlite3.connect(fd / "fdir.group.tndb") as c:
+            c.executemany("INSERT INTO member_node VALUES (?, 'Test Engineer', '2026-12-07T00:00:00Z')", [(n,) for n in self.NODES])
+        for n in self.NODES:
+            with sqlite3.connect(fd / "nodes" / f"{n}.node.tndb") as c:
+                c.execute("UPDATE node SET author = 'Test Engineer'")
+                if n == self.READER:
+                    c.execute("INSERT INTO input VALUES ('mag', ?, 'mag_ok', 'One')", (self.NODE,))
+        shutil.copytree(ready, allsigned)
+        with sqlite3.connect(allsigned / "groups" / "fdir" / "fdir.group.tndb") as c:
+            c.execute("UPDATE group_frame SET checker_required = 0")
+        for n in self.NODES:
+            if n != self.NODE:
+                self.sign(fd / "nodes" / f"{n}.node.tndb", "engineer")
+            self.sign(allsigned / "groups" / "fdir" / "nodes" / f"{n}.node.tndb", "engineer")
+        for dr in (ready, allsigned):
+            build_design(dr, dr / "design.tndb")
+        self.drive_baseline = self.drive_problems(EXAMPLE)
+        keys = {k: {"name": n, "key": str(EXAMPLE / "keys" / f"{f}.tnkey"), "passphrase": p} for k, (n, p, f) in WriteBrowser.KEYS.items()}
+        return {"drive": str(ready), "allsigned": str(allsigned), "out": str(out), "keys": keys, "node": self.NODE, "reader": self.READER,
+                "statement": WriteBrowser.STATEMENT, "notes": self.NOTES,
+                "contract": {"output": "mag_ok", "lower": "0", "upper": "1", "why": "The band is a ratio between 0 and 1: readers may now rely on that range."}}
+
+    def run_js(self, d, expect):
+        (d / "expect.json").write_text(json.dumps(expect, default=str))
+        r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "w4w5.test.mjs"), str(expect["page"]), str(d / "expect.json")],
+                           capture_output=True, text=True, timeout=2400, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+        said = "\n".join(x[:400] for x in r.stdout.splitlines() if x.startswith(("PASS", "FAIL")))
+        sys.stdout.write(said + "\n")
+        self.assertEqual(r.returncode, 0, said + "\n" + (r.stdout if os.environ.get("W4W5_DEBUG") else r.stdout[-3000:]) + r.stderr[-2000:])
+
+    def test_w4_and_w5_on_the_example_drive(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            expect["page"] = pages.build(d / "pages")["shell"][0]
+            out = pathlib.Path(expect["out"])
+            self.run_js(d, expect)
+            for scenario in ("w4", "w5_sealed"):
+                self.sound(out / scenario, scenario)
+            self.w4(out / "w4")
+            self.sealed(out / "w5_sealed")
+
+    @unittest.skipUnless(APP.is_file(), "the installed app is not built (cargo build --release -p trinetra-app)")
+    def test_the_installed_app_seals_and_rebuilds_todays_design(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            live = pathlib.Path(expect["allsigned"])
+            p, url = start_app(d)
+            try:
+                expect["mode"], expect["app"], expect["page"] = "app", {"url": url, "drive": str(live)}, ROOT / "build" / "unused.html"
+                self.run_js(d, expect)
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            self.sealed(live, stage="the installed app", changed=True)
+            # today's design the app rebuilt holds the release, and the group's work
+            with sqlite3.connect(d / "store" / "design" / "today.tndb") as c:
+                self.assertIn(("fdir", "0.2"), c.execute("SELECT id, version FROM design_group").fetchall())
+            self.w4(live, sealed=True)
+
+    def w4(self, drive, sealed=False):
+        gf, nf, rf = (drive / "groups" / "fdir" / "fdir.group.tndb", drive / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb",
+                      drive / "groups" / "fdir" / "nodes" / f"{self.READER}.node.tndb")
+        with sqlite3.connect(gf) as c:
+            self.assertEqual(c.execute("SELECT node, output, version, readers FROM contract").fetchall(), [(self.NODE, "mag_ok", 2, "")])
+            self.assertIn(("Test Owner", f"contract of {self.NODE}.mag_ok to version 2"), c.execute("SELECT by, summary FROM revision").fetchall())
+        with sqlite3.connect(nf) as c:
+            self.assertEqual(c.execute("SELECT name, lower, upper FROM output").fetchall(), [("mag_ok", 0.0, 1.0)])
+            self.assertEqual(c.execute("SELECT contract_version FROM node").fetchall(), [(2,)])
+            self.assertEqual({r[0]: r[1] for r in c.execute("SELECT field, value FROM content WHERE section = 'output'")}["lower"], "0")
+        with sqlite3.connect(rf) as c:
+            reqs = c.execute("SELECT by, about, body, state FROM change_request").fetchall()
+            self.assertEqual(len(reqs), 1)
+            self.assertEqual(reqs[0][:2], ("Test Owner", f"contract:{self.NODE}.mag_ok@2"))
+            self.assertIn("The band is a ratio", reqs[0][2])
+            self.assertIn("Test Owner", [r[0] for r in c.execute("SELECT by FROM revision")])
+        # the owner's signature stopped holding with the content; the reader's did not (a request is not signed content)
+        rc, so, _ = tndb_run("verify-signature", nf, gf)
+        self.assertEqual(rc, 1)
+        self.assertIn("changed since", so)
+        rc, so, _ = tndb_run("verify-signature", rf, gf)
+        self.assertEqual((rc, so.strip()), (0, "1 Test Engineer (node engineer): holds"))
+
+    def sealed(self, drive, stage="the page", changed=False):
+        rel = drive / "groups" / "fdir" / "releases" / "fdir-0.2.tnrel"
+        gf = drive / "groups" / "fdir" / "fdir.group.tndb"
+        self.assertTrue(rel.is_file(), f"{stage}: the release is written")
+        self.sound(drive, stage)
+        # the repository's own judges
+        self.assertEqual(self.release.check(rel, rows={}), [])
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "release.py"), "check", str(drive / "groups" / "fdir")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        rc, so, se = tndb_run("check-release", rel)
+        self.assertEqual(rc, 0, so + se)
+        # signed with the owner's key, and the Rust side's check of the signature holds through the group's registry
+        rc, so, _ = tndb_run("verify-signature", rel, gf)
+        self.assertEqual((rc, so.strip()), (0, "1 Test Owner (subsystem engineer): holds"), so)
+        with sqlite3.connect(rel) as c:
+            info = c.execute("SELECT group_id, version, sealed_by FROM release").fetchone()
+            self.assertEqual(info, ("fdir", "0.2", "Test Owner"))
+            sig = c.execute("SELECT role, signer, key_fingerprint FROM key_signature").fetchall()
+            self.assertEqual(sig, [("subsystem engineer", "Test Owner", json.loads((EXAMPLE / "keys" / "test_owner.tnkey").read_text())["fingerprint"])])
+            st = json.loads(c.execute("SELECT statement FROM signature WHERE role = 'sealed'").fetchone()[0])
+            self.assertEqual((st["version"], st["notes"]["known"]), ("0.2", self.NOTES["known"]))
+            mine = {i: json.loads(x) for i, x in c.execute("SELECT id, content FROM release_node")}
+        self.assertEqual(sorted(mine), sorted(self.NODES))
+        # what a person tampers with is refused
+        bad = drive / "tampered-0.2.tnrel"
+        shutil.copy(rel, bad)
+        with sqlite3.connect(bad) as c:
+            c.execute("UPDATE release SET sealed_by = 'Test Second'")
+        rc, so, _ = tndb_run("verify-signature", bad, gf)
+        self.assertEqual(rc, 1, so)
+        bad.unlink()
+        # the nodes' sealed bodies are what tools/convert_2_0.py's own sealing rules make of the same node files (as they were sealed:
+        # in the app run a contract change was made after the seal, so that run compares the first seal's nodes by their release)
+        if not changed:
+            with tempfile.TemporaryDirectory() as t:
+                gd = pathlib.Path(t) / "fdir"
+                shutil.copytree(drive / "groups" / "fdir", gd, ignore=shutil.ignore_patterns("*.tnrel", "*.editing"))
+                (gd / "releases").mkdir(exist_ok=True)
+                self.convert.seal_baseline(gd, "fdir")
+                with sqlite3.connect(gd / "releases" / "fdir-0.1.tnrel") as c:
+                    oracle = {i: json.loads(x) for i, x in c.execute("SELECT id, content FROM release_node")}
+            for n in self.NODES:
+                self.assertEqual(mine[n]["body"], oracle[n]["body"], f"{n}: the sealed body is the repository's")
+                self.assertEqual(mine[n]["body_fingerprint"], oracle[n]["body_fingerprint"], n)
+        for n in self.NODES:
+            self.assertEqual(mine[n]["sealed_as"], "unconfirmed")
+            self.assertTrue(mine[n]["why"])
+        # today's design builds from it and holds the group's work (the page run: the change; the app run sealed before any change)
+        build_design(drive, drive / "built.tndb")
+        with sqlite3.connect(drive / "built.tndb") as c:
+            self.assertIn(("fdir", "0.2"), c.execute("SELECT id, version FROM design_group").fetchall())
+            if not changed:
+                self.assertEqual(c.execute("SELECT version FROM catalogue_output WHERE node = ? AND output = 'mag_ok'", (self.NODE,)).fetchone(), (2,))
+                body = json.loads(c.execute("SELECT content FROM design_node WHERE id = ?", (self.NODE,)).fetchone()[0])["body"]
+                self.assertEqual([o[:4] for o in body["output"]], [["mag_ok", "One", 0.0, 1.0]])
+
+
 def js_num(x):
     """A number as the page writes it (JavaScript's String), or the dash for none."""
     if x is None or x == "":

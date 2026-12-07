@@ -83,3 +83,12 @@ today's design (S8.11b, S8.11c). A signed node is seen in today's design after i
 
 This is the largest phase of 2.0: the plan's whole user-facing half. Each step is tests first, built on the design
 and the example group, and committed on `claude/brave-dijkstra-rshrb7`.
+
+**S8.11b** is W4 and W5 in the page and the installed app (`design/js/seal_edit.js` logic, `design/js/seal_work.js` screens, shown in System and the node's
+page; `tests/browser/w4w5.test.mjs`, class `SealBrowser` in `tests/test_pages.py`): a contract changes (the owner proposes it, the readers are named first,
+the group file, the node and each reader's request are written together or not at all, each reader acknowledges on the node's page, and a node does not
+sign over an open request); the subsystem engineer seals the group (releases/<g>/<g>-<version>.tnrel, the nodes' sealed bodies the same text as
+`tools/convert_2_0.py seal_baseline` makes, held by test; signed with their key, `tndb verify-signature` holds; refused by name while a node is unsigned,
+behind, waiting for its checker or for an acknowledgement); today's design is rebuilt in the installed app (the page says it needs it); every release of
+the drive is shown to anyone with it open: who sealed, when, which version, whether the signature holds. A node is sealed `unconfirmed` with its
+signatures as the reason: the legacy `confirmed` (a checked-by line and an outside test vector) is not part of signing. Left: updating the base (W12).
