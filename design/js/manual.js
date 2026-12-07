@@ -2454,6 +2454,31 @@ export const MANUAL = {
     }
    ]
   },
+  "flight": {
+   "app": "flight",
+   "steps": [
+    {
+     "target": "flight-target",
+     "text": "The C or the Rust flight software, as a host library or as Cortex-M firmware. A target whose compiler is not on this computer is refused by name.",
+     "title": "Choose a target"
+    },
+    {
+     "target": "flight-build",
+     "text": "Writes the open design's flight software into a scratch folder of the app's store (never the repository's), compiles the target there and makes its checks. Nothing is sealed.",
+     "title": "Build to try"
+    },
+    {
+     "target": "flight-seal",
+     "text": "The same build, kept: the image, its generated sources and the configuration blob of every scenario, each with its hash, and the checks made on it.",
+     "title": "Seal the image"
+    },
+    {
+     "target": "flight-images",
+     "text": "Its build id, algorithms hash, files and checks, and who signed it. Choose one to read it, and to sign it with the key you opened in My work; a key the drive does not register is refused by name.",
+     "title": "Every sealed image"
+    }
+   ]
+  },
   "group-list": {
    "app": "group",
    "steps": [

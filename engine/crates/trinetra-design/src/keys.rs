@@ -55,6 +55,15 @@ pub struct SealedKey {
     pub sealed_private: String, // base64 of AES-GCM(seed) with its tag
 }
 
+/// A key file (`.tnkey`, JSON: the public half and the private half sealed) as the page and the tools write it.
+pub fn read_key(text: &str) -> Result<SealedKey, KeyError> {
+    let v: serde_json::Value = serde_json::from_str(text).map_err(|_| KeyError("not a TRI-NETRA key file (it cannot be read as one)".into()))?;
+    let f = |k: &str| v[k].as_str().filter(|x| !x.is_empty()).map(String::from).ok_or_else(|| KeyError(format!("not a TRI-NETRA key file: it has no {k}")));
+    Ok(SealedKey { name: f("name")?, public_key: f("public_key")?, fingerprint: f("fingerprint")?,
+        kdf_iterations: v["kdf_iterations"].as_u64().ok_or_else(|| KeyError("not a TRI-NETRA key file: it has no kdf_iterations".into()))? as u32,
+        salt: f("salt")?, nonce: f("nonce")?, sealed_private: f("sealed_private")? })
+}
+
 fn derive(passphrase: &str, salt: &[u8], iterations: u32) -> [u8; 32] {
     let mut k = [0u8; 32];
     pbkdf2::pbkdf2_hmac::<Sha256>(passphrase.as_bytes(), salt, iterations, &mut k);

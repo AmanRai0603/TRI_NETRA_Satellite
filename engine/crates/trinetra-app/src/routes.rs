@@ -5,6 +5,7 @@
 //!   GET  /v1/design/file   the design database the app opened, as its bytes
 //!   GET  /v1/evidence?case=C...  the runs that judge each case, as the files tools/evaluate.py and health.py read (tools/evidence_files.py)
 //!   POST /v1/design/build  {drive} build today's design from a drive folder (tools/design_build.py, when Python is found; else refused by name)
+//!   GET|POST /v1/flight...  the flight build: build to try, seal, sign a sealed image (flight.rs, S8.9)
 //!   GET  /v1/version     who is answering
 //!   GET  /v1/catalogue     cases, scenarios  POST /v1/run         fly one scenario
 //!   GET  /v1/runs          every run, with the design fingerprint and flight software build id its manifest records
@@ -35,6 +36,7 @@ pub fn route(r: &Request, port: u16) -> Response {
         ("GET", "/") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: SHELL.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/legacy") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: PAGE.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/v1/design/file") => design_file_bytes(),
+        (_, p) if p.starts_with("/v1/flight") => crate::flight::route(r),
         ("GET", "/v1/drive") => drive_groups(),
         ("GET", "/v1/drive/group") => drive_group_file(r),
         ("GET", "/v1/evidence") => evidence(r),
@@ -118,7 +120,7 @@ fn design_case(r: &Request) -> Response {
 }
 
 /// The design database the shell shows: the one it built, else the one the engine reads.
-fn opened_file() -> Option<PathBuf> {
+pub(crate) fn opened_file() -> Option<PathBuf> {
     if let Some(p) = OPENED.lock().unwrap_or_else(|p| p.into_inner()).clone() { return Some(p); }
     adcs_sim::source::current().ok().flatten().map(|d| d.file.clone())
 }
@@ -134,7 +136,7 @@ fn design_file_bytes() -> Response {
 
 /// GET /v1/drive: the drive today's design was built from and its groups (the folders of groups/ that hold their group file).
 fn drive_groups() -> Response {
-    let Some(drive) = DRIVE.lock().unwrap_or_else(|p| p.into_inner()).clone() else {
+    let Some(drive) = drive_dir() else {
         return Response::error(404, "no drive is known: build today's design from a drive folder first");
     };
     let groups = drive.join("groups");
@@ -149,7 +151,7 @@ fn drive_groups() -> Response {
 fn drive_group_file(r: &Request) -> Response {
     let Some(id) = r.param("id") else { return Response::error(400, "which group? (?id=fdir)") };
     if let Err(e) = adcs_sim::config::check_id("group", &id) { return failed(&e); }
-    let Some(drive) = DRIVE.lock().unwrap_or_else(|p| p.into_inner()).clone() else {
+    let Some(drive) = drive_dir() else {
         return Response::error(404, "no drive is known: build today's design from a drive folder first");
     };
     let f = drive.join("groups").join(&id).join(format!("{id}.group.tndb"));
@@ -199,8 +201,14 @@ fn evidence(r: &Request) -> Response {
     Response::json(200, &json!({"files": files}))
 }
 
+/// The drive the design was built from, or the one the app was started with (TRINETRA_DRIVE) beside a design it opened from a file.
+pub(crate) fn drive_dir() -> Option<PathBuf> {
+    DRIVE.lock().unwrap_or_else(|p| p.into_inner()).clone()
+        .or_else(|| std::env::var_os("TRINETRA_DRIVE").filter(|d| !d.is_empty()).map(PathBuf::from).filter(|d| d.join("groups").is_dir()))
+}
+
 /// A program on PATH (or the one named by $TRINETRA_PYTHON), without running anything.
-fn find_python() -> Option<PathBuf> {
+pub(crate) fn find_python() -> Option<PathBuf> {
     if let Some(p) = std::env::var_os("TRINETRA_PYTHON").filter(|p| !p.is_empty()) { return Some(PathBuf::from(p)).filter(|p| p.is_file()); }
     let path = std::env::var_os("PATH")?;
     let names: &[&str] = if cfg!(windows) { &["python.exe", "python3.exe"] } else { &["python3", "python"] };

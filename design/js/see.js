@@ -10,6 +10,7 @@
 import { h, fill, button, fileButton, field, choice, banner, badge, section, table, kv, tabs } from "./tn_ui.js";
 import { readDesign, health, walk, rootOf, ORDER } from "./health.js";
 import { runTab } from "./run.js";
+import { flightTab } from "./flight.js";
 
 const DASH = "—";
 const show = (v) => (v === null || v === undefined || v === "" ? DASH : String(v));
@@ -372,7 +373,7 @@ export function exploreView(m, go, ctx = null) {
     help: "Part of a node's name or key; every node of the design that has it is listed, and one opens on its own page.", onInput: (v) => { st.query = v; find(); } });
   find();
   const views = tabs([["Tree", () => treeTab(m, go)], ["Wires", () => wiresTab(m, go)], ["Closures and loops", () => closuresTab(m, go)],
-    ["Cases", () => casesTab(m, go)], ["Health", () => healthTab(m, go, ctx)], ["Run", () => runTab(m, ctx)], ["Groups and releases", () => groupsTab(m, go)]], { testid: "see-views" });
+    ["Cases", () => casesTab(m, go)], ["Health", () => healthTab(m, go, ctx)], ["Run", () => runTab(m, ctx)], ["Flight build", () => flightTab(m, ctx)], ["Groups and releases", () => groupsTab(m, go)]], { testid: "see-views" });
   return h("div", { "data-testid": "see" },
     h("p", {}, `${m.groups.length} groups, ${m.nodes.size} nodes, ${m.edges.length} wires, ${m.cases.size} case(s). Everything here is read-only.`),
     search.el, count, hits, views.el);

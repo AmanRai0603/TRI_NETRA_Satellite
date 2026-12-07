@@ -14,7 +14,7 @@ import { h, fill, button, fileButton, field, banner, badge, section, toolbar, sp
 import { checkBytes } from "./tnfile.js";
 import { MANUAL } from "./manual.js";
 import { loadDesign, exploreView, nodeView } from "./see.js";
-import { createIdentity, myWorkView, readGroupFile } from "./mywork.js";
+import { createIdentity, myWorkView, readGroupFile, rolesOf } from "./mywork.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
@@ -244,7 +244,7 @@ window.addEventListener("hashchange", applyHash);
 function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
-  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, fingerprint: app.design ? app.design.fingerprint : "" })));
+  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, fingerprint: app.design ? app.design.fingerprint : "", identity, groups: app.groups, rolesOf })));
 }
 
 function myWorkWorkspace(w) {

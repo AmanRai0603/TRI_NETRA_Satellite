@@ -104,6 +104,14 @@ steps = [
   { target = "runs-table", title = "Every run, and what made it", text = "Choose a run to see its metrics, figures and report (open, print or keep), its export, the design it was made on (this one or another) and the flight image it flew." },
 ]
 
+[tour.flight]
+app = "flight"
+steps = [
+  { target = "flight-target", title = "Choose a target", text = "The C or the Rust flight software, as a host library or as Cortex-M firmware. A target whose compiler is not on this computer is refused by name." },
+  { target = "flight-build", title = "Build to try", text = "Writes the open design's flight software into a scratch folder of the app's store (never the repository's), compiles the target there and makes its checks. Nothing is sealed." },
+  { target = "flight-seal", title = "Seal the image", text = "The same build, kept: the image, its generated sources and the configuration blob of every scenario, each with its hash, and the checks made on it." },
+  { target = "flight-images", title = "Every sealed image", text = "Its build id, algorithms hash, files and checks, and who signed it. Choose one to read it, and to sign it with the key you opened in My work; a key the drive does not register is refused by name." },
+]
 
 [tour.mywork-key]
 app = "mywork"
