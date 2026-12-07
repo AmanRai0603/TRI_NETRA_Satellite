@@ -7,7 +7,10 @@ rate over a known time), and the file system.
 Copyright (c) 2026 Agastya. All rights reserved.
 """
 import json
+import shutil
+import subprocess
 import sys
+import tomllib
 import tempfile
 import types
 import unittest
@@ -77,6 +80,47 @@ class RefusalEndsTheLoop(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.fly(tmp, refuse_at=1)
             self.assertFalse((Path(tmp) / "c" / "selection.json").exists())
+
+
+class DecisionRecords(unittest.TestCase):
+    """Items 1-3: the owner's statements of 7 Dec 2026 are in the records and the docs, stated as the owner's in session."""
+
+    WHEN = "stated by the owner in session, 7 Dec 2026"
+
+    def rec(self, n):
+        return tomllib.loads((ROOT / "design" / "decisions" / f"{n}.toml").read_text(encoding="utf-8"))
+
+    def test_the_gross_boundary_is_the_owners(self):
+        d = self.rec("DR-design-006")
+        self.assertEqual(d["status"], "owner-stated")
+        self.assertIn(self.WHEN, d["owner_statement"])
+        self.assertIn("3 deg", d["owner_statement"])
+        self.assertEqual(d["signature"], {}, "a statement in session is not a signature")
+
+    def test_the_electronics_allowance_is_the_owners_and_the_peak_power_is_still_a_proposal(self):
+        d = self.rec("DR-design-007")
+        self.assertIn(self.WHEN, d["owner_statement"])
+        self.assertIn("20 %", d["choice"])
+        self.assertEqual(d["status"], "proposed", "(b) req.ppk was not answered")
+        self.assertIn("req.ppk", d["owner_statement"])
+
+    def test_the_five_percent_rule_is_recorded_as_confirmed(self):
+        text = (ROOT / "docs" / "TEST_BENCH_PLAN.md").read_text(encoding="utf-8")
+        self.assertRegex(text, r"5 % SILS-vs-soft-OILS rule[^\n]*" + self.WHEN)
+
+
+class MatlabTwinEarthRate(unittest.TestCase):
+    """Item 4: the twin's generated earth_rate_from is the exact rotation too (Octave, against Rodrigues' formula)."""
+
+    @unittest.skipUnless(shutil.which("octave"), "octave is not installed")
+    def test_the_twin_reads_the_rate_of_a_uniform_turn_exactly(self):
+        code = ("addpath('%s'); w0 = 7.292115e-5; d = 15; n = [1;2;2]/3; K = [0 -n(3) n(2); n(3) 0 -n(1); -n(2) n(1) 0];"
+                "R = @(t) eye(3) + sin(w0*t)*K + (1-cos(w0*t))*K*K; w = asils.models.earthframes.earth_rate_from(R(1234.5+d), R(1234.5-d), d);"
+                "printf('%%.17g\\n', (w(:) - w0*n)/w0);") % (ROOT / "matlab_sils")
+        r = subprocess.run(["octave", "--no-gui", "--quiet", "--eval", code], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for x in r.stdout.split():
+            self.assertLess(abs(float(x)), 1e-12, r.stdout)
 
 
 if __name__ == "__main__":

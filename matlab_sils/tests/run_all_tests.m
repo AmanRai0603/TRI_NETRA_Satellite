@@ -505,7 +505,8 @@ end
 function m = t_mass()
 %T_MASS  S12.13 (Y3): the coil weighs at least its copper (rho_cu rho_e (4a)^2 (m/A)^2 / P, CRC values 8960 kg/m^3 and 1.678e-8 ohm m,
 %   side 0.9 of the box's shortest), the budget's growth is by maturity (0.30 a new design, 0.05 existing; a propellant not grown), and
-%   the electronics line is nan (not stated) unless every part states it. Expected values are written here, not read from the code.
+%   the electronics line is a datasheet's value where a part states it, else the owner's 20 % of the line's mass (S13.16, stated by the
+%   owner in session, 7 Dec 2026). Expected values are written here, not read from the code.
     b_min = 3e-5; m0 = 0.08;
     Dm = struct('case', 't', 'tau_dist', m0*0.5*b_min/2, 'B_min', b_min, 'B_mean', 4e-5, 'orbit_period_s', 5740, 'h_secular', 0, ...
                 'h_detumble', 0, 'box_m', [0.34 0.10 0.10], 'req', struct('detumble', 284));
@@ -519,11 +520,12 @@ function m = t_mass()
     assert(abs(asils.models.sizemtq.mtq_coil_side([0.30 0.20 0.25]) - 0.18) < 1e-15, 'the coil side');
     assert(asils.models.sizebudget.budget_growth_allowance(0) == 0.30 && asils.models.sizebudget.budget_growth_allowance(1) == 0.05, 'the table');
     assert(abs(asils.models.sizebudget.budget_growth(1.0, 0.4, 0) - 0.18) < 1e-15, 'a propellant is not grown');
-    assert(isnan(asils.models.sizebudget.budget_electronics(3, NaN)) && abs(asils.models.sizebudget.budget_electronics(3, 0.01) - 0.03) < 1e-15, 'electronics');
-    assert(abs(asils.models.sizebudget.budget_mass(1.0, 0.2, NaN) - 1.2) < 1e-15 && abs(asils.models.sizebudget.budget_mass(1.0, 0.2, 0.05) - 1.25) < 1e-15, 'gb_0');
-    [~, el] = asils.models.sizebudget.budget_growth_total([0.1; 0.2], [0.01; NaN], 2);
-    assert(isnan(el), 'one unstated line leaves the electronics not stated');
-    m = sprintf('coil %.1f g = its copper bound, growth 30 / 5 %%, electronics not stated unless every part states it', 1e3*p.nominal.mass_kg);
+    assert(asils.models.sizebudget.budget_electronics_fraction() == 0.20, 'the owner''s fraction');
+    assert(abs(asils.models.sizebudget.budget_electronics(3, NaN, 0.9) - 0.18) < 1e-15 && abs(asils.models.sizebudget.budget_electronics(3, 0.01, 0.9) - 0.03) < 1e-15, 'electronics');
+    assert(abs(asils.models.sizebudget.budget_mass(1.0, 0.2, 0.2) - 1.4) < 1e-15 && abs(asils.models.sizebudget.budget_mass(1.0, 0.2, 0.05) - 1.25) < 1e-15, 'gb_0');
+    [~, el] = asils.models.sizebudget.budget_growth_total([0.1; 0.2], [0.01; 0.18], 2);
+    assert(abs(el - 0.19) < 1e-15, 'the lines'' electronics are summed');
+    m = sprintf('coil %.1f g = its copper bound, growth 30 / 5 %%, electronics a datasheet''s else the owner''s 20 %% of the line''s mass', 1e3*p.nominal.mass_kg);
 end
 
 function m = t_sizing()

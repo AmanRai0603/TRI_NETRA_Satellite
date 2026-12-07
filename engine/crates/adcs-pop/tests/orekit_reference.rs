@@ -13,8 +13,8 @@
 //!    its own simple EOP) is printed;
 //!  * the forces one at a time at stated states, to 1e-12 relative: EGM2008 20x20 (Holmes-Featherstone, Earth-fixed), the
 //!    Schwarzschild term of relativity, and the cannonball drag on a shared density (Orekit's exponential atmosphere's value at the
-//!    point, handed to the engine's `drag::cannonball` with its own Earth rate: it fails the bound, kept as an expected failure
-//!    with its cause printed);
+//!    point, handed to the engine's `drag::cannonball` with its own Earth rate: within the bound since S13.16, which made the
+//!    Earth's rate the frame's exact rotation; S13.12 had it failing, an expected failure);
 //!  * a 7-day orbit with matched forces (the 20x20 field alone, on the frames above), along-track within 100 m.
 //! The measured worst values are printed (`cargo test -p adcs-pop --test orekit_reference -- --nocapture`); they are reported, not
 //! tuned. The Sun and Moon are not compared: Orekit reads JPL ephemerides only in their binary DE form, no registry ships one, and
@@ -109,13 +109,12 @@ fn the_forces_one_at_a_time_are_orekits_to_1e_12() {
     assert!(wr < 1e-12, "the Schwarzschild term is {wr:e} from Orekit's");
 }
 
-/// The cannonball drag on a shared density, held to the inventory's 1e-12 and failing it: a finding (S13.12), kept as an
-/// expected failure (`should_panic`: once the disagreement is gone the test stops panicking and fails, so it is revisited then).
-/// The drag is one formula on both sides; what differs is the Earth's rate the atmosphere turns with. The engine's
-/// `frames::earth_rate_eci` is a +-15 s central difference of the frame, and the magnitude printed below is short of the rate
-/// of Orekit's transform; both numbers are printed, neither is adjusted.
+/// The cannonball drag on a shared density, held to the inventory's 1e-12. It failed it at S13.12 (2.1e-8, a finding kept as an
+/// expected failure): the drag is one formula on both sides, and what differed was the Earth's rate the atmosphere turns with,
+/// `frames::earth_rate_eci` being a +-15 s central difference of the frame, (omega d)^2 / 6 short of the rate of Orekit's
+/// transform. S13.16 (the owner's approval, 7 Dec 2026) extracts the rotation exactly (design/revisions/S13.16/earthframes.pc):
+/// the bound is unchanged and the test passes. Both numbers are printed, neither is adjusted.
 #[test]
-#[should_panic(expected = "the cannonball drag is")]
 fn the_cannonball_drag_on_a_shared_density_is_orekits_to_1e_12() {
     let (mut wd, mut wo) = (0.0f64, 0.0f64);
     let rates = lines("W");

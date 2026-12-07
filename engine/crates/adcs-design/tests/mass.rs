@@ -1,6 +1,6 @@
 //! S12.13 (Y3; DR-design-003, owner question 22, the default, the developer's proposal, unsigned). The coil's mass comes from the
 //! copper bound, not from an invented anchor; the budget carries a growth allowance by maturity (AIAA S-120A, a sized in-house
-//! part counted as new design); the electronics, harness and brackets line is refused as "not stated" unless a datasheet gives it.
+//! part counted as new design); the electronics, harness and brackets line was refused as "not stated" unless a datasheet gave it; S13.16 replaces that by the owner's 20 % allowance.
 //! Expected values are written by hand here (the bound's algebra, the table's percentages), never read from the code under test.
 use adcs_design::{mtq, size_all, sizebudget as gb, sizemtq as gm, Demand, Knobs};
 use std::collections::BTreeMap;
@@ -68,18 +68,19 @@ fn the_growth_allowance_is_the_tables_by_maturity() {
 }
 
 #[test]
-fn the_electronics_line_is_not_stated_unless_every_part_states_it() {
-    assert!((gb::budget_electronics(3.0, 0.01) - 0.03).abs() < 1e-15);
-    assert!(gb::budget_electronics(3.0, f64::NAN).is_nan());
-    let (mut g, mut e) = (vec![0.1, 0.2], vec![0.01, f64::NAN]);
+fn the_electronics_line_is_a_datasheets_else_the_owners_20_percent_of_the_lines_mass() {
+    // S13.16 (stated by the owner in session, 7 Dec 2026): the electronics, harness and brackets of a family are 20 % of the summed
+    // parts' mass (cbe) of the family; a part's datasheet value, where it states one, still wins
+    assert_eq!(gb::budget_electronics_fraction(), 0.20);
+    assert!((gb::budget_electronics(3.0, 0.01, 0.9) - 0.03).abs() < 1e-15, "a stated datasheet value wins");
+    assert!((gb::budget_electronics(3.0, f64::NAN, 0.9) - 0.18).abs() < 1e-15, "else 20 % of the line's mass");
+    assert_eq!(gb::budget_electronics(1.0, f64::NAN, 0.0), 0.0);
+    let (mut g, mut e) = (vec![0.1, 0.2], vec![0.01, 0.18]);
     let (growth, elec) = gb::budget_growth_total(&mut g, &mut e, 2);
     assert!((growth - 0.3).abs() < 1e-15);
-    assert!(elec.is_nan(), "one unstated line leaves the whole line not stated");
-    let (mut g, mut e) = (vec![0.1, 0.2], vec![0.01, 0.02]);
-    let (_, elec) = gb::budget_growth_total(&mut g, &mut e, 2);
-    assert!((elec - 0.03).abs() < 1e-15);
-    // gb_0: the parts, their growth, and the electronics only where stated
-    assert!((gb::budget_mass(1.0, 0.2, f64::NAN) - 1.2).abs() < 1e-15);
+    assert!((elec - 0.19).abs() < 1e-15);
+    // gb_0: the parts, their growth, and the electronics
+    assert!((gb::budget_mass(1.0, 0.2, 0.2) - 1.4).abs() < 1e-15);
     assert!((gb::budget_mass(1.0, 0.2, 0.05) - 1.25).abs() < 1e-15);
 }
 
@@ -90,7 +91,7 @@ fn part(root: &PathBuf, sizing: &serde_json::Value, pn: &str) -> serde_json::Val
 }
 
 #[test]
-fn every_family_budget_carries_its_growth_and_refuses_the_unstated_electronics() {
+fn every_family_budget_carries_its_growth_and_the_owners_electronics_allowance() {
     let out = std::env::temp_dir().join(format!("adcs-s1213-{}", std::process::id()));
     let z = size_all(&root(), &stated_case(), &Knobs::default(), &out).unwrap();
     let _ = std::fs::remove_dir_all(&out);
@@ -110,18 +111,20 @@ fn every_family_budget_carries_its_growth_and_refuses_the_unstated_electronics()
         assert!(grow > 0.0, "{id}: a growth allowance above 0");
         assert!((f["mass_cbe_kg"].as_f64().unwrap() - cbe).abs() < 1e-12, "{id}");
         assert!((f["growth_kg"].as_f64().unwrap() - grow).abs() < 1e-12, "{id}");
-        // no datasheet of the catalogue states the electronics, harness and brackets: not stated, never invented
-        assert!(f["electronics_harness_kg"].is_null(), "{id}");
-        assert!(f["electronics_harness"].as_str().unwrap().starts_with("not stated:"), "{id}: {}", f["electronics_harness"]);
-        assert!((f["mass_kg"].as_f64().unwrap() - (cbe + grow)).abs() < 1e-12, "{id}: gb_0 is the parts and their growth");
+        // no datasheet of the catalogue states the electronics, harness and brackets: the owner's 20 % of the family's summed parts' mass
+        // (stated in session, 7 Dec 2026), and the budget says it is the owner's allowance
+        let elec = f["electronics_harness_kg"].as_f64().unwrap();
+        assert!((elec - 0.20 * cbe).abs() < 1e-12, "{id}: {elec} against 20 % of {cbe}");
+        assert!(f["electronics_harness"].as_str().unwrap().starts_with("the owner's allowance"), "{id}: {}", f["electronics_harness"]);
+        assert!((f["mass_kg"].as_f64().unwrap() - (cbe + grow + elec)).abs() < 1e-12, "{id}: gb_0 is the parts, their growth and the allowance");
     }
 }
 
 #[test]
-fn the_imaging_case_no_longer_closes_inside_its_mass_ceiling() {
+fn the_imaging_case_budget_closes_with_the_owners_allowance_and_is_held_to_its_mass_ceiling() {
     // ais_img_3u with the lines the sizing needs stated (tests/data/ais_img_3u_stated.csv): the 1.85 kg ceiling is req.mass. It read
     // "feasible" at 1.794 kg on a coil of 5.3 g, no growth and no electronics: now the coil is its copper, the parts carry their growth,
-    // and the electronics line is not stated, so no family's budget closes
+    // and the electronics line is the owner's 20 % allowance (S13.16), so the budget closes: stated, and held to the ceiling
     let case = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data/ais_img_3u_stated.csv");
     let out = std::env::temp_dir().join(format!("adcs-s1213-img-{}", std::process::id()));
     let z = size_all(&root(), &case, &Knobs::default(), &out).unwrap();
@@ -133,6 +136,8 @@ fn the_imaging_case_no_longer_closes_inside_its_mass_ceiling() {
         let (cbe, grow, mass) = (f["mass_cbe_kg"].as_f64().unwrap(), f["growth_kg"].as_f64().unwrap(), f["mass_kg"].as_f64().unwrap());
         eprintln!("{id}: parts {cbe:.4} kg, growth {grow:.4} kg, gb_0 {mass:.4} kg of 1.85 (electronics {})", f["electronics_harness_kg"]);
         assert!(grow > 0.05 * cbe * 0.99 && mass > cbe, "{id}");
-        assert!(f["electronics_harness_kg"].is_null(), "{id}: not stated, so the budget cannot close");
+        let elec = f["electronics_harness_kg"].as_f64().expect("stated by the owner's allowance, so the budget closes");
+        assert!((elec - 0.20 * cbe).abs() < 1e-12, "{id}");
+        assert!((mass - (cbe + grow + elec)).abs() < 1e-12, "{id}");
     }
 }
