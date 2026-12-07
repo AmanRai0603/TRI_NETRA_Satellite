@@ -38,7 +38,7 @@ const url = pathToFileURL(pagePath).href;
 const newContext = async () => {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 1100 } });
   ctx.setDefaultTimeout(Number(process.env.W1W3_TIMEOUT || 90000));
-  await ctx.addInitScript(() => { try { for (const k of ["shell-start", "shell-open", "see", "health", "mywork-key", "mywork", "system", "node-edit"]) localStorage.setItem(`trinetra.tour.${k}`, "seen"); } catch (e) { /* none */ } });
+  await ctx.addInitScript(() => { try { for (const k of ["shell-start", "shell-open", "see", "health", "mywork-key", "mywork", "system", "system-edit", "node-edit"]) localStorage.setItem(`trinetra.tour.${k}`, "seen"); } catch (e) { /* none */ } });
   return ctx;
 };
 const ctxA = await newContext();

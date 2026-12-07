@@ -55,7 +55,7 @@ export function systemView(ctx) {
   const box = h("div", { "data-testid": "system-edit" });
   const gone = gate(ctx);
   if (gone) { box.append(gone); return box; }
-  ctx.screen("system");
+  ctx.screen("system-edit");
   box.append(h("p", { class: "tn-help" }, "Reading the drive's groups…"));
   ctx.drive.groups().then((groups) => draw(box, ctx, groups), (e) => fill(box, refusal(e, "system-refused")));
   return box;

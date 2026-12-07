@@ -12,7 +12,11 @@ use std::path::Path;
 #[derive(Clone, Debug, Default)]
 pub struct Case { pub id: String, pub title: String, pub class: String, pub file: String, pub v: BTreeMap<String, f64>,
                   pub span: BTreeMap<String, (f64, f64)>, pub proposals: BTreeMap<String, (f64, f64, f64)>,
-                  pub meta: BTreeMap<String, String> }
+                  pub meta: BTreeMap<String, String>,
+                  /// the text of a row's level column (a percentage, trimmed) where it states one, by key: what a campaign reads a requirement's claim from
+                  pub levels: BTreeMap<String, String>,
+                  /// a row's unit column, by key, as written
+                  pub units: BTreeMap<String, String> }
 
 fn split(line: &str) -> Vec<String> {
     let (mut f, mut cur, mut inq) = (vec![], String::new(), false);
@@ -63,6 +67,8 @@ impl Case {
             let key = f[1].trim();
             if key.is_empty() { return Err(Error::refused(format!("case {} line {line}: the key is empty", p.display()))); }
             if !seen.insert(key.to_string()) { return Err(Error::refused(format!("case {} line {line}: {key} is given twice", p.display()))); }
+            if let Some(l) = f.get(7).map(|x| x.trim()).filter(|x| !x.is_empty()) { c.levels.insert(key.to_string(), l.to_string()); }
+            c.units.insert(key.to_string(), f.get(3).cloned().unwrap_or_default());
             match key {
                 "meta.schema" => if f[4] != "adcs-case/1" { return Err(Error::refused(format!("case {}: meta.schema must be adcs-case/1", p.display()))); },
                 "meta.case_id" => c.id = f[4].clone(),

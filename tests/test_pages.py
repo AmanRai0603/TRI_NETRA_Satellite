@@ -653,6 +653,42 @@ class HealthBrowser(unittest.TestCase):
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class SystemBrowser(unittest.TestCase):
+    """S8.8: the System workspace's budgets on the regression design with its evidence, from file:// and (when the app is built) served by the
+    installed app; every expected line is worked out by tests/system_expect.py from the tools' output files, never from the page's code."""
+
+    def test_every_budget_line_equals_the_tools_output(self):
+        import evidence_files
+        import system_expect
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            cases = ["ais_3u", "ais_img_3u"]
+            (d / "evidence.json").write_text(json.dumps(evidence_files.bundle(cases)))
+            out = []
+            for case in cases:
+                scen, scenario, lines = system_expect.lines(REGRESSION, case)
+                other = next(s for s in scen if s != scenario and s.startswith(("target", "mission", "detumble_ais_mag")))
+                _, _, other_lines = system_expect.lines(REGRESSION, case, other)
+                out.append({"id": case, "scenarios": scen, "scenario": scenario, "lines": lines, "other": {"scenario": other, "lines": other_lines}})
+            app, app_url = None, None
+            if APP.is_file() and os.access(APP, os.X_OK):
+                app, app_url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(ROOT / "matlab_sils" / "store")})
+            try:
+                (d / "expect.json").write_text(json.dumps({"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "cases": out, "appUrl": app_url}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "system.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                if app:
+                    app.terminate()
+                    app.wait(timeout=10)
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            for c in out:
+                self.assertTrue(any(l["limit"] is None and (l["limitName"] or "").startswith("req.") for l in c["lines"]), "a limit the case does not state")
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class RunBrowser(unittest.TestCase):
     """S8.5: Explore -> Run: a short flight in the installed app into a temporary store (never the repository's), its metrics as the
@@ -676,6 +712,38 @@ class RunBrowser(unittest.TestCase):
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
             self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "the flight went to the temporary store")
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+@unittest.skipUnless((APP.parent / "adcs").is_file(), "the engine is not built (cargo build --release -p adcs-cli): the app runs campaigns through it")
+class CampaignBrowser(unittest.TestCase):
+    """S8.6b: Explore -> Run: a campaign flown through `adcs campaign` as the app's child (3 runs of mc_detumble_ais), its summary as the
+    summary.json on disk holds it; a 3-point sweep with the runs' own manifests' values; a soft-OILS run when QEMU and the firmware are
+    here, else the refusal naming what is missing; and the refusals from file://. Every flight goes to a temporary store."""
+
+    def test_campaign_sweep_and_soft_oils(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            repo = pathlib.Path(os.environ.get("ADCS_REPO") or ROOT)       # where the firmware is looked for, as the engine looks for it
+            ready = bool(shutil.which("qemu-system-arm")) and all((repo / "fsw" / "build" / f).is_file() for f in ("obc_qemu.elf", "insn_count.so"))
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store), "ADCS_REPO": str(repo)})
+            try:
+                with sqlite3.connect(REGRESSION) as c:       # the design's own list of campaigns, read here and not by the page's code
+                    ids = [r[0][len("data/campaigns/"):-len(".json")] for r in c.execute("SELECT path FROM engine_input WHERE path LIKE 'data/campaigns/%.json' ORDER BY path")]
+                expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "campaigns": ids, "app": {"url": url, "store": str(store)},
+                          "oils": {"ready": ready, "qemu": bool(shutil.which("qemu-system-arm")), "firmware": str(repo / "fsw" / "build" / "obc_qemu.elf")}}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "campaign.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "every flight went to the temporary store")
 
 
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
