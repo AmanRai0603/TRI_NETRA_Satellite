@@ -2,12 +2,14 @@
 // The design database (format 3), read with sql.js whether it came from a file, a drive folder or the
 // installed app's /v1/design/file: one code path. Nothing here changes the design.
 //   loadDesign(db, meta)            what the screens need, read once from the open database
-//   exploreView(model, go, ctx)     the search and the six views: Tree, Wires, Closures and loops, Cases, Health, Groups and releases
+//   exploreView(model, go, ctx)     the search and the seven views: Tree, Wires, Closures and loops, Cases, Health, Run, Groups and releases
+//                                   (Run is S8.5: run.js; ctx.mode is "app" or "page", ctx.fingerprint the open design's)
 //                                   (Health is S8.4: health.js, run here on the open database; ctx.screen(name) says which tour applies)
 //   nodeView(model, id, go)         one node, whole: values, method, wires, closures, loops, cases it feeds, release
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, fileButton, field, choice, banner, badge, section, table, kv, tabs } from "./tn_ui.js";
 import { readDesign, health, walk, rootOf, ORDER } from "./health.js";
+import { runTab } from "./run.js";
 
 const DASH = "—";
 const show = (v) => (v === null || v === undefined || v === "" ? DASH : String(v));
@@ -370,7 +372,7 @@ export function exploreView(m, go, ctx = null) {
     help: "Part of a node's name or key; every node of the design that has it is listed, and one opens on its own page.", onInput: (v) => { st.query = v; find(); } });
   find();
   const views = tabs([["Tree", () => treeTab(m, go)], ["Wires", () => wiresTab(m, go)], ["Closures and loops", () => closuresTab(m, go)],
-    ["Cases", () => casesTab(m, go)], ["Health", () => healthTab(m, go, ctx)], ["Groups and releases", () => groupsTab(m, go)]], { testid: "see-views" });
+    ["Cases", () => casesTab(m, go)], ["Health", () => healthTab(m, go, ctx)], ["Run", () => runTab(m, ctx)], ["Groups and releases", () => groupsTab(m, go)]], { testid: "see-views" });
   return h("div", { "data-testid": "see" },
     h("p", {}, `${m.groups.length} groups, ${m.nodes.size} nodes, ${m.edges.length} wires, ${m.cases.size} case(s). Everything here is read-only.`),
     search.el, count, hits, views.el);

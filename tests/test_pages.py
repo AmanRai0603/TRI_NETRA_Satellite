@@ -383,6 +383,32 @@ class HealthBrowser(unittest.TestCase):
             self.assertTrue(all(len(c["blocked"]["causes"]) >= 1 for c in out))
 
 
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class RunBrowser(unittest.TestCase):
+    """S8.5: Explore -> Run: a short flight in the installed app into a temporary store (never the repository's), its metrics as the
+    run's manifest holds them, its figure and report, the design and flight image that made it; and the page's refusal from file://."""
+
+    def test_fly_list_open_and_name_the_design_and_flight_image(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
+            try:
+                expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "app": {"url": url, "store": str(store)},
+                          "images": str(ROOT / "results" / "flight_images" / "index.json")}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "run.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "the flight went to the temporary store")
+
+
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class AppDesignRoutes(unittest.TestCase):
     """The installed app's design routes: the file it opened, and building today's design from a drive."""

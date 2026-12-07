@@ -2594,6 +2594,31 @@ export const MANUAL = {
     }
    ]
   },
+  "run": {
+   "app": "run",
+   "steps": [
+    {
+     "target": "run-case",
+     "text": "Any case of the open design, and any scenario of it. A scenario is what happens in the flight: the mode it starts in, the faults, how long.",
+     "title": "Choose a case and a scenario"
+    },
+    {
+     "target": "run-fsw",
+     "text": "Both are built from the same pseudocode. The run keeps which one flew and its build, so a result can be traced to the sealed flight image.",
+     "title": "C or Rust flight software"
+    },
+    {
+     "target": "run-go",
+     "text": "Flying needs the installed app. A bad seed or duration is refused by name before anything flies; a flight the engine refuses says why.",
+     "title": "Fly it"
+    },
+    {
+     "target": "runs-table",
+     "text": "Choose a run to see its metrics, figures and report (open, print or keep), its export, the design it was made on (this one or another) and the flight image it flew.",
+     "title": "Every run, and what made it"
+    }
+   ]
+  },
   "see": {
    "app": "see",
    "steps": [

@@ -94,3 +94,13 @@ steps = [
   { target = "health-closures", title = "Walk a closure to its cause", text = "Choose a closure. A blocked one shows the rows it waits for, step by step, down to the cause, each a link to its node page. One that answers shows its range verdict and its tornado." },
   { target = "health-filter", title = "Every node", text = "The nodes that fail, refuse, are blocked or are tight, worst first, or every node of one health. Each carries the word for its health as well as its colour." },
 ]
+
+[tour.run]
+app = "run"
+steps = [
+  { target = "run-case", title = "Choose a case and a scenario", text = "Any case of the open design, and any scenario of it. A scenario is what happens in the flight: the mode it starts in, the faults, how long." },
+  { target = "run-fsw", title = "C or Rust flight software", text = "Both are built from the same pseudocode. The run keeps which one flew and its build, so a result can be traced to the sealed flight image." },
+  { target = "run-go", title = "Fly it", text = "Flying needs the installed app. A bad seed or duration is refused by name before anything flies; a flight the engine refuses says why." },
+  { target = "runs-table", title = "Every run, and what made it", text = "Choose a run to see its metrics, figures and report (open, print or keep), its export, the design it was made on (this one or another) and the flight image it flew." },
+]
+
