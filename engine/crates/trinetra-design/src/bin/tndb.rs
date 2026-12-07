@@ -29,6 +29,10 @@
 //!                               its fingerprint says, 2 if the file is not a design database
 //!     tndb health DESIGN        what a design is and how it stands (its meta, nodes by behaviour, the
 //!                               built-in count, its groups' releases, inputs, signatures), as JSON
+//!     tndb sign-image FILE --key KEY.tnkey --role ROLE --group G.group.tndb... [--at T] [--statement S]
+//!                               sign a sealed flight image (.tnfsw) with a person's key (passphrase in $TNDB_PASSPHRASE),
+//!                               checked through the groups' registry first; tndb verify-image FILE --group G...
+//!                               checks every signature on one (exit 1 if unsigned or one does not hold)
 //!     tndb build-matlab DESIGN OUTDIR [--groups DIR]  every MATLAB function the twin flies, from the design
 //!                               (the engine's models +asils/+models, the relations +asils/+relations with the
 //!                               groups' wiring DIR, the flight algorithms +asils/+alg, the runtime +asils/+pc),
@@ -48,7 +52,7 @@ fn main() -> ExitCode {
         Ok(s) => s,
         Err(e) => { eprintln!("tndb: {e}"); return ExitCode::from(2); }
     };
-    let usage = || { eprintln!("usage: tndb check FILE... | upgrade FILE... | hash FILE | compare A B | check-folder DIR | check-release FILE [--catalogue JSON] | check-node FILE [--folder DIR] | verify-signature FILE REGISTRY | translate rust|c|matlab|matlab-rt FILE... [--title T] [--lib L] [--pkg P] | read DESIGN [--engine-inputs|--cases] | health DESIGN | build-matlab DESIGN OUTDIR [--groups DIR]"); ExitCode::from(2) };
+    let usage = || { eprintln!("usage: tndb check FILE... | upgrade FILE... | hash FILE | compare A B | check-folder DIR | check-release FILE [--catalogue JSON] | check-node FILE [--folder DIR] | verify-signature FILE REGISTRY | sign-image FILE --key KEY --role ROLE --group G... | verify-image FILE --group G... | translate rust|c|matlab|matlab-rt FILE... [--title T] [--lib L] [--pkg P] | read DESIGN [--engine-inputs|--cases] | health DESIGN | build-matlab DESIGN OUTDIR [--groups DIR]"); ExitCode::from(2) };
     match a.first().map(String::as_str) {
         Some("check") if a.len() > 1 => {
             let errs: Vec<String> = a[1..].iter().flat_map(|f| check(Path::new(f), &s)).collect();
@@ -117,7 +121,74 @@ fn main() -> ExitCode {
         Some("build-matlab") if a.len() == 3 || (a.len() == 5 && a[3] == "--groups") => {
             build_matlab(Path::new(&a[1]), Path::new(&a[2]), a.get(4).map(Path::new))
         }
+        Some("sign-image") if a.len() >= 2 => sign_image(&a[1..], &s),
+        Some("verify-image") if a.len() >= 2 => verify_image(&a[1..], &s),
         _ => usage(),
+    }
+}
+
+/// The values of `--name V` in a list of arguments (every one of them), and the arguments that are not options.
+fn options(args: &[String]) -> (std::collections::HashMap<String, Vec<String>>, Vec<String>) {
+    let (mut opt, mut rest) = (std::collections::HashMap::<String, Vec<String>>::new(), Vec::new());
+    let mut i = 0;
+    while i < args.len() {
+        if let Some(n) = args[i].strip_prefix("--") { opt.entry(n.to_string()).or_default().push(args.get(i + 1).cloned().unwrap_or_default()); i += 2; }
+        else { rest.push(args[i].clone()); i += 1; }
+    }
+    (opt, rest)
+}
+
+/// `sign-image FILE --key KEY.tnkey --role ROLE --group G.group.tndb... [--at T] [--statement S]`: sign a sealed flight
+/// image (.tnfsw) with a person's key (the passphrase is in $TNDB_PASSPHRASE, never an argument). The signature is checked
+/// through the registry of the groups given before it is written: a key they do not register is refused by name.
+fn sign_image(args: &[String], s: &Schema) -> ExitCode {
+    use trinetra_design::{chain, keys};
+    let (opt, files) = options(args);
+    let one = |n: &str| opt.get(n).and_then(|v| v.last()).cloned();
+    let (Some(file), Some(keyf), Some(role)) = (files.first(), one("key"), one("role")) else {
+        eprintln!("tndb: sign-image FILE --key KEY.tnkey --role ROLE --group G.group.tndb... [--at T] [--statement S] (the passphrase in TNDB_PASSPHRASE)");
+        return ExitCode::from(2);
+    };
+    let groups: Vec<std::path::PathBuf> = opt.get("group").map(|g| g.iter().map(Into::into).collect()).unwrap_or_default();
+    if groups.is_empty() { eprintln!("tndb: sign-image: which group files register the keys? (--group G.group.tndb)"); return ExitCode::from(2); }
+    let Some(pass) = std::env::var("TNDB_PASSPHRASE").ok().filter(|p| !p.is_empty()) else { eprintln!("tndb: sign-image: the passphrase is not in TNDB_PASSPHRASE"); return ExitCode::from(2); };
+    let run = || -> Result<String, String> {
+        let k = keys::read_key(&std::fs::read_to_string(&keyf).map_err(|e| format!("{keyf}: {e}"))?).map_err(|e| format!("{keyf}: {e}"))?;
+        let sk = keys::unlock(&k, &pass).map_err(|e| e.0)?;
+        let reg = chain::registry_of(&groups, s).map_err(|e| e.0)?;
+        let f = open(Path::new(file), Some("flight_image"), s).map_err(|e| e.0)?;
+        let st = keys::Statement { role: role.clone(), signer: k.name.clone(), revision: 0, content_hash: content::content_hash(&f, s).map_err(|e| e.0)?,
+            at: one("at").unwrap_or_else(|| "unspecified".into()), statement: one("statement").unwrap_or_else(|| "the flight image".into()) };
+        drop(f);
+        let fp = keys::fingerprint(&sk.verifying_key().to_bytes());
+        chain::accept_signature(Path::new(file), &reg, &st, &fp, &keys::sign(&sk, &st), s).map_err(|e| e.0)?;
+        Ok(format!("{file}: signed by {} as {role} (key {})", k.name, keys::readable(&fp)))
+    };
+    match run() {
+        Ok(m) => { println!("{m}"); ExitCode::SUCCESS }
+        Err(e) => { eprintln!("tndb: {e}"); ExitCode::from(1) }
+    }
+}
+
+/// `verify-image FILE --group G.group.tndb...`: every signature on a flight image, through the groups' registry, one line each.
+/// Exit 1 if the image is not signed or any signature does not hold.
+fn verify_image(args: &[String], s: &Schema) -> ExitCode {
+    use trinetra_design::chain;
+    let (opt, files) = options(args);
+    let Some(file) = files.first() else { eprintln!("tndb: verify-image FILE --group G.group.tndb..."); return ExitCode::from(2) };
+    let groups: Vec<std::path::PathBuf> = opt.get("group").map(|g| g.iter().map(Into::into).collect()).unwrap_or_default();
+    if groups.is_empty() { eprintln!("tndb: verify-image: which group files register the keys? (--group G.group.tndb)"); return ExitCode::from(2); }
+    let run = || -> Result<Vec<chain::Verdict>, String> {
+        let reg = chain::registry_of(&groups, s).map_err(|e| e.0)?;
+        chain::verify_file(&open(Path::new(file), Some("flight_image"), s).map_err(|e| e.0)?, &reg, s).map_err(|e| e.0)
+    };
+    match run() {
+        Err(e) => { eprintln!("tndb: {e}"); ExitCode::from(2) }
+        Ok(v) if v.is_empty() => { eprintln!("tndb: {file} is not signed"); ExitCode::from(1) }
+        Ok(v) => {
+            for x in &v { println!("{}: {} as {}: {}", x.n, x.signer, x.role, x.problem.as_deref().unwrap_or("holds")); }
+            if v.iter().any(|x| x.problem.is_some()) { ExitCode::from(1) } else { ExitCode::SUCCESS }
+        }
     }
 }
 

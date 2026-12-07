@@ -6,6 +6,12 @@ target and sealed as a flight image.
                                                 write (or check) the generated algorithm sources
     python3 tools/flight_build.py seal --target posix|posix-rs|qemu|qemu-rs [--out DIR]
                                                 build the target, check it, seal it as design-<version>.<target>.tnfsw
+    python3 tools/flight_build.py build --design FILE --work DIR --target T [--json]
+                                                the installed application's build to try: write the design's flight
+                                                software into DIR (a scratch copy of fsw/ and fsw-rs/, never the
+                                                repository's), compile the target there and make its checks; seals nothing
+    python3 tools/flight_build.py seal --design FILE --work DIR --target T --out DIR [--json]
+                                                the same, then seal the image into --out (the application's store)
     python3 tools/flight_build.py verify FILE.tnfsw
                                                 recheck a sealed image's hashes; say whether today's build is it
     python3 tools/flight_build.py which RUN [--dir DIR]
@@ -177,6 +183,24 @@ def current_id(root=ROOT):
     return m.group(1) if m else None
 
 
+def generate(design, root):
+    """Write the design's flight algorithms under `root` (its fsw/ and fsw-rs/), as gen --design --out does: ({path: text}
+    of every generated file, the algorithms' identity). The application's flight build calls it."""
+    tmp = sources_from(pathlib.Path(design))
+    try:
+        outs, aid = outputs(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    root = pathlib.Path(root)
+    have = {p for d in GEN_DIRS if (root / d).is_dir() for p in (root / d).rglob("*") if p.is_file()}
+    for p in have - {root / rel for rel in outs}:
+        p.unlink()
+    for rel, t in outs.items():
+        if not (root / rel).is_file() or (root / rel).read_text() != t:
+            write_text(root / rel, t)
+    return outs, aid
+
+
 def gen(a):
     root = pathlib.Path(a.out).resolve() if a.out else ROOT
     tmp = sources_from(pathlib.Path(a.design)) if a.design else None
@@ -237,8 +261,8 @@ def sha256(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def run(cmd, cwd="."):
-    return subprocess.run(cmd, cwd=ROOT / cwd, capture_output=True, text=True)
+def run(cmd, cwd=".", root=ROOT):
+    return subprocess.run(cmd, cwd=root / cwd, capture_output=True, text=True)
 
 
 def toolchain(target):
@@ -270,10 +294,12 @@ def expected_id(lang, aid):
 
 def blobs(design):
     """{scenario: the adcs-fswcfg/1 blob the engine boots it with}, read from the design itself."""
-    if not ADCS.is_file():
+    adcs = pathlib.Path(os.environ.get("TRINETRA_ADCS") or ADCS)    # the installed application sets it: the engine beside it
+    if not adcs.is_file():
         raise SystemExit("flight_build: the engine is not built (python3 tools/engine.py build): it makes the configuration blobs")
-    import engine_fresh
-    engine_fresh.exit_if_stale(ADCS)
+    if adcs == ADCS:
+        import engine_fresh
+        engine_fresh.exit_if_stale(ADCS)
     with sqlite3.connect(f"file:{design}?mode=ro", uri=True) as c:
         scen = [pathlib.PurePosixPath(p).stem for (p,) in c.execute(
             "SELECT \"path\" FROM engine_input WHERE \"path\" LIKE 'data/scenarios/%.json' ORDER BY \"path\"")]
@@ -282,43 +308,48 @@ def blobs(design):
     with tempfile.TemporaryDirectory() as tmp:
         for s in scen:
             f = pathlib.Path(tmp) / f"{s}.fswcfg"
-            r = subprocess.run([str(ADCS), "params", s, "--out", str(f)], capture_output=True, text=True, env=env, cwd=tmp)
+            r = subprocess.run([str(adcs), "params", s, "--out", str(f)], capture_output=True, text=True, env=env, cwd=tmp)
             if r.returncode:
                 raise SystemExit(f"flight_build: adcs params {s} failed: {(r.stderr or r.stdout).strip()[-500:]}")
             out[s] = f.read_bytes()
     return out
 
 
-def checks_for(target, aid, outs):
+def checks_for(target, aid, outs, root=ROOT, design=None):
     """[(name, passed, note)]: the checks made on the target before its image is built."""
     import from_design
     t = TARGETS[target]
     rows = []
-    stale = [rel for rel, text in outs.items() if not (ROOT / rel).is_file() or (ROOT / rel).read_text() != text]
+    stale = [rel for rel, text in outs.items() if not (root / rel).is_file() or (root / rel).read_text() != text]
     rows.append(("flight_build gen --check", int(not stale),
                  f"every generated source is what the design gives (algorithms {aid})" if not stale else f"{len(stale)} stale: {', '.join(stale[:5])}"))
-    bad = [x for x in from_design.stale() if x.startswith(("fsw/pseudocode/", "fsw/params/"))]
-    rows.append(("from_design: the flight algorithm blocks", int(not bad),
-                 "fsw/pseudocode/03-09 and fsw/params/params.toml are what the design gives" if not bad else "; ".join(bad[:3])))
+    if design is None:
+        bad = [x for x in from_design.stale() if x.startswith(("fsw/pseudocode/", "fsw/params/"))]
+        rows.append(("from_design: the flight algorithm blocks", int(not bad),
+                     "fsw/pseudocode/03-09 and fsw/params/params.toml are what the design gives" if not bad else "; ".join(bad[:3])))
+    else:
+        rows.append(("from_design: the flight algorithm blocks", 1, f"the flight algorithm blocks were written from {pathlib.Path(design).name} by this build"))
     if t["lang"] == "c":
-        r = run(["make", "-s", "check"], "fsw")
+        r = run(["make", "-s", "check"], "fsw", root)
         rows.append(("C flight flags", int(r.returncode == 0),
                      "every warning an error, no malloc/time/rand (make check)" if r.returncode == 0 else (r.stdout + r.stderr).strip()[-300:]))
-        r = run(["make", "-s", "build/test_pcode"], "fsw")
+        r = run(["make", "-s", "build/test_pcode"], "fsw", root)
         if r.returncode == 0:
-            r = run(["./build/test_pcode"], "fsw")
+            r = run(["./build/test_pcode"], "fsw", root)
         last = ((r.stdout or r.stderr).strip().splitlines() or ["no output"])[-1]
         where = "on the host build of these sources (fsw/build/test_pcode, the library posix seals)"
         rows.append(("vectors", int(r.returncode == 0), (f"{last}; " if r.returncode == 0 else f"FAILED: {last}; ") +
                      (where if target == "posix" else where + "; the Cortex-M image is not run on its vectors here")))
     else:
-        r = run(["cargo", "test", "--locked", "--release", "-q", "--test", "pcode", "--", "--nocapture"], "fsw-rs")
+        r = run(["cargo", "test", "--locked", "--release", "-q", "--test", "pcode", "--", "--nocapture"], "fsw-rs", root)
         last = [x for x in (r.stdout + r.stderr).splitlines() if "functions" in x and "values" in x]
         note = (last[-1].strip() if last else (r.stdout + r.stderr).strip()[-200:])
         where = "on the host build of these sources (cargo test --test pcode, std)"
         rows.append(("vectors", int(r.returncode == 0), (note if r.returncode == 0 else "FAILED: " + note) + "; " +
                      (where if target == "posix-rs" else where + "; the Cortex-M image is not run on its vectors here")))
-    if target == "qemu":
+    if design is not None and target in ("qemu", "qemu-rs"):
+        rows.append(("stack", 0, "NOT RUN: tools/fsw_stack.py reads the repository's firmware, not this scratch build"))
+    elif target == "qemu":
         r = run([sys.executable, "tools/fsw_stack.py"])
         last = ((r.stdout or r.stderr).strip().splitlines() or ["no output"])[-1]
         rows.append(("stack", int(r.returncode == 0), last + " (tools/fsw_stack.py)"))
@@ -327,22 +358,86 @@ def checks_for(target, aid, outs):
     return rows
 
 
+def prepare_work(work, design):
+    """A scratch tree to build in, never the repository's: the flight software's fixed sources (fsw/ and fsw-rs/ without their
+    builds and without the generated algorithms) copied under `work`, the design's algorithms written over them, and the
+    VERSION the build id carries. ({path: text} of the generated files, the algorithms' identity)."""
+    work = pathlib.Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    skip = shutil.ignore_patterns("build", "target", "__pycache__", "alg")
+    for d in ("fsw", "fsw-rs"):
+        shutil.copytree(ROOT / d, work / d, ignore=skip, dirs_exist_ok=True)
+    shutil.copy2(ROOT / "VERSION", work / "VERSION")
+    return generate(design, work)
+
+
+def _need_tools(target):
+    missing = [cmd[0] for cmd in TARGETS[target]["tools"] if not shutil.which(cmd[0])]
+    if TARGETS[target]["build"][0][0][0] == "make" and not shutil.which("make"):
+        missing.append("make")
+    if missing:
+        raise SystemExit(f"flight_build: target {target} needs {', '.join(sorted(set(missing)))}, which was not found on this computer")
+
+
+def _build(a):
+    """Build one target (in the repository's tree, or in a scratch tree given --design and --work) and check it:
+    (rows, binary, runtime version, outs, aid, root, design)."""
+    import from_design
+    target = a.target
+    t = TARGETS[target]
+    scratch = bool(getattr(a, "design", None))
+    if scratch and not getattr(a, "work", None):
+        raise SystemExit("flight_build: --design builds in a scratch folder: say which (--work DIR)")
+    if getattr(a, "work", None) and not scratch:
+        raise SystemExit("flight_build: --work builds a design in a scratch folder: say which design (--design FILE)")
+    _need_tools(target)
+    if scratch:
+        design = pathlib.Path(a.design).resolve()
+        root = pathlib.Path(a.work).resolve()
+        outs, aid = prepare_work(root, design)
+    else:
+        design = from_design.design()
+        root = ROOT
+        outs, aid = outputs()
+    rows = checks_for(target, aid, outs, root, design if scratch else None)
+    for cmd, cwd in t["build"]:          # the image last: a test build (std) can overwrite the host static library
+        r = run(cmd, cwd, root)
+        if r.returncode:
+            raise SystemExit(f"flight_build: {' '.join(cmd)} failed:\n{(r.stdout + r.stderr)[-2000:]}")
+    binary = (root / t["image"]).read_bytes()
+    rv = runtime_version(binary)
+    want = expected_id(t["lang"], aid)
+    rows.append(("build id", int(rv == want), f"the image carries {rv!r}" + ("" if rv == want else f"; the sources give {want!r}")))
+    return rows, binary, rv, outs, aid, root, design
+
+
+def _result(a, rows, binary, rv, outs, aid, design, path=None):
+    """What a build or a seal says, as the application reads it."""
+    files = {rel: sha256(text.encode()) for rel, text in sorted(outs.items())}
+    return {"target": a.target, "algorithms": aid, "build_id": rv, "image_sha256": sha256(binary), "design": str(design),
+            "generated": files, "file": path.name if path else None,
+            "checks": [{"name": n, "passed": bool(ok), "note": note} for n, ok, note in rows],
+            "ok": all(ok or note.startswith("NOT RUN") for _n, ok, note in rows)}
+
+
+def build(a):
+    rows, binary, rv, outs, aid, _root, design = _build(a)
+    if a.json:
+        print(json.dumps(_result(a, rows, binary, rv, outs, aid, design)))
+    else:
+        print(f"flight_build: built {a.target} from {design.name}: algorithms {aid}, {rv}, image {sha256(binary)[:16]}")
+        for name, ok, note in rows:
+            print(f"  [{'ok' if ok else 'NOT PASSED'}] {name}: {note}")
+    return 0 if all(ok or note.startswith("NOT RUN") for _name, ok, note in rows) else 1
+
+
 def seal(a):
     import from_design
     import tndb
     target = a.target
     t = TARGETS[target]
-    design = from_design.design()
-    outs, aid = outputs()
-    rows = checks_for(target, aid, outs)
-    for cmd, cwd in t["build"]:          # the image last: a test build (std) can overwrite the host static library
-        r = run(cmd, cwd)
-        if r.returncode:
-            raise SystemExit(f"flight_build: {' '.join(cmd)} failed:\n{(r.stdout + r.stderr)[-2000:]}")
-    binary = (ROOT / t["image"]).read_bytes()
-    rv = runtime_version(binary)
-    want = expected_id(t["lang"], aid)
-    rows.append(("build id", int(rv == want), f"the image carries {rv!r}" + ("" if rv == want else f"; the sources give {want!r}")))
+    rows, binary, rv, outs, aid, root, design = _build(a)
+    scratch = root != ROOT
     cfg = blobs(design)
     version = from_design.version(design)
     out = pathlib.Path(a.out).resolve() if a.out else IMAGES
@@ -364,11 +459,14 @@ def seal(a):
         c.execute('INSERT INTO meta VALUES (?, ?)', ("signed", "no: the developer's build, not signed (key_signature empty)"))
 
     tndb.create(path, "flight_image", f"{slug(version)}.{target}", written_by="tools/flight_build.py", fill=fill, sync=False)
-    print(f"flight_build: sealed {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}: {target}, design {version}, "
-          f"{rv}, image {sha256(binary)[:16]}, {len(files)} file(s), {path.stat().st_size} bytes")
-    for name, ok, note in rows:
-        print(f"  [{'ok' if ok else 'NOT PASSED'}] {name}: {note}")
-    if out == IMAGES:
+    if a.json:
+        print(json.dumps(_result(a, rows, binary, rv, outs, aid, design, path)))
+    else:
+        print(f"flight_build: sealed {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}: {target}, design {version}, "
+              f"{rv}, image {sha256(binary)[:16]}, {len(files)} file(s), {path.stat().st_size} bytes")
+        for name, ok, note in rows:
+            print(f"  [{'ok' if ok else 'NOT PASSED'}] {name}: {note}")
+    if out == IMAGES and not scratch:
         write_index()
     # a check that could not run on this target is recorded as not passed with its reason; it does not fail the seal
     return 0 if all(ok or note.startswith("NOT RUN") for _name, ok, note in rows) else 1
@@ -515,6 +613,14 @@ def main(argv=None):
     s = sp.add_parser("seal")
     s.add_argument("--target", required=True, choices=sorted(TARGETS))
     s.add_argument("--out", help=f"where the .tnfsw goes (default {IMAGES.relative_to(ROOT)})")
+    s.add_argument("--design", help="seal the build of this design (default: the repository's tree)")
+    s.add_argument("--work", help="the scratch folder --design is built in")
+    s.add_argument("--json", action="store_true", help="say what was sealed as one JSON line")
+    b = sp.add_parser("build")
+    b.add_argument("--target", required=True, choices=sorted(TARGETS))
+    b.add_argument("--design", required=True)
+    b.add_argument("--work", required=True)
+    b.add_argument("--json", action="store_true")
     v = sp.add_parser("verify")
     v.add_argument("file")
     v.add_argument("--no-blobs", action="store_true", help="do not make the blobs again to compare them")
@@ -522,7 +628,7 @@ def main(argv=None):
     w.add_argument("run", help="a result's manifest.json, or its folder")
     w.add_argument("--dir", default=str(IMAGES), help="where the sealed images are")
     a = ap.parse_args(argv)
-    return {"gen": gen, "seal": seal, "verify": verify, "which": which}[a.cmd](a)
+    return {"gen": gen, "build": build, "seal": seal, "verify": verify, "which": which}[a.cmd](a)
 
 
 if __name__ == "__main__":

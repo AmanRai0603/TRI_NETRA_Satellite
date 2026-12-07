@@ -14,7 +14,7 @@ import { h, fill, button, fileButton, field, banner, badge, section, toolbar, sp
 import { checkBytes } from "./tnfile.js";
 import { MANUAL } from "./manual.js";
 import { loadDesign, exploreView, nodeView } from "./see.js";
-import { createIdentity, myWorkView, readGroupFile } from "./mywork.js";
+import { createIdentity, myWorkView, readGroupFile, rolesOf } from "./mywork.js";
 import { Journal } from "./tnfile.js";
 import { Drive, AppFolder } from "./drive_edit.js";
 import { systemView as systemEditView, nodeEditView, closeEditing } from "./work.js";
@@ -272,7 +272,7 @@ window.addEventListener("hashchange", applyHash);
 function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
-  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, SQL: app.SQL, fingerprint: app.design ? app.design.fingerprint : "" })));
+  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, SQL: app.SQL, fingerprint: app.design ? app.design.fingerprint : "", identity, groups: app.groups, rolesOf })));
 }
 
 function myWorkWorkspace(w) {

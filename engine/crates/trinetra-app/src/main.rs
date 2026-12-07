@@ -17,6 +17,7 @@
 //! Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
+mod flight;
 mod campaign;
 mod drive_fs;
 mod http;

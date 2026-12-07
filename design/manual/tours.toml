@@ -107,6 +107,14 @@ steps = [
   { target = "campaign-pick", title = "Campaigns", text = "Monte Carlo and edge campaigns of the open design. Fly one (or its first few runs) as a child of the app, watch the runs done, then read each metric's verdict, the failing runs and the per-run metrics. One already in the store is shown, not flown again." },
 ]
 
+[tour.flight]
+app = "flight"
+steps = [
+  { target = "flight-target", title = "Choose a target", text = "The C or the Rust flight software, as a host library or as Cortex-M firmware. A target whose compiler is not on this computer is refused by name." },
+  { target = "flight-build", title = "Build to try", text = "Writes the open design's flight software into a scratch folder of the app's store (never the repository's), compiles the target there and makes its checks. Nothing is sealed." },
+  { target = "flight-seal", title = "Seal the image", text = "The same build, kept: the image, its generated sources and the configuration blob of every scenario, each with its hash, and the checks made on it." },
+  { target = "flight-images", title = "Every sealed image", text = "Its build id, algorithms hash, files and checks, and who signed it. Choose one to read it, and to sign it with the key you opened in My work; a key the drive does not register is refused by name." },
+]
 
 [tour.variation]
 app = "variation"

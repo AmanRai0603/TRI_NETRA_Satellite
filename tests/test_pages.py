@@ -986,6 +986,47 @@ class VariationBrowser(unittest.TestCase):
                 self.assertEqual([r[0] for r in c.execute('SELECT line FROM case_line ORDER BY ord')], ["req.pavg=1.5", "req.ake=0.1", "fsw.bdot_gain_scale=2"])
                 self.assertEqual(dict(c.execute("SELECT key, value FROM meta"))["made_on_design"], expect["fingerprint"])
             self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "every flight went to the temporary store")
+TNDB_BIN = ROOT / "engine" / "target" / "release" / "tndb"
+ADCS_BIN = ROOT / "engine" / "target" / "release" / "adcs"
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK) and TNDB_BIN.is_file() and ADCS_BIN.is_file() and shutil.which("make") and shutil.which("gcc"),
+                     "the app, tndb, the engine, make and gcc are needed (cargo build --release -p trinetra-app -p adcs-cli -p trinetra-design)")
+class FlightBrowser(unittest.TestCase):
+    """S8.9: Explore -> Flight build: build the open design's flight software to try and seal the image in the installed app's store
+    (never the repository's), its identity and checks as `flight_build.py gen` and the file say them, signed in the page with the
+    example group's Test Owner key and checked by the app against the drive's registry; a key the drive does not register is refused
+    by name; and the page's refusal from file://."""
+
+    def test_build_seal_and_sign_through_the_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            gen = subprocess.run([sys.executable, str(ROOT / "tools" / "flight_build.py"), "gen", "--design", str(REGRESSION), "--out", str(d / "gen")],
+                                 capture_output=True, text=True)
+            self.assertEqual(gen.returncode, 0, gen.stderr)
+            algorithms = gen.stdout.split("algorithms ")[1].split(",")[0]
+            stranger = subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "make-key", "Test Stranger", "test-only stranger passphrase", "1000"],
+                                      capture_output=True, text=True, check=True).stdout
+            (d / "stranger.tnkey").write_text(stranger)
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store), "TRINETRA_DRIVE": str(EXAMPLE), "TRINETRA_ADCS": str(ADCS_BIN)})
+            try:
+                expect = {"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}, "algorithms": algorithms,
+                          "generatedCount": sum(1 for f in (d / "gen").rglob("*") if f.is_file()),
+                          "owner": {"key": str(EXAMPLE / "keys" / "test_owner.tnkey"), "passphrase": "test-only owner passphrase", "name": "Test Owner"},
+                          "stranger": {"key": str(d / "stranger.tnkey"), "passphrase": "test-only stranger passphrase", "name": "Test Stranger"},
+                          "tndb": str(TNDB_BIN), "groups": [str(g / f"{g.name}.group.tndb") for g in sorted((EXAMPLE / "groups").iterdir()) if g.is_dir()]}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "flight.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store))
 
 
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")

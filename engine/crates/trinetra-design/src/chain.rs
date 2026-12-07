@@ -44,13 +44,41 @@ pub fn sign_file(path: &Path, key: &SigningKey, w: &Signing, s: &Schema) -> Resu
     let f = open(path, None, s)?;
     let revision = w.revision;
     let st = Statement { role: w.role.into(), signer: w.signer.into(), revision, content_hash: content::content_hash(&f, s)?, at: w.at.into(), statement: w.statement.into() };
+    drop(f);
+    record(path, &st, &fingerprint(&key.verifying_key().to_bytes()), &sign(key, &st), s)?;
+    Ok(st)
+}
+
+/// Add a signature row to a file's `key_signature` table, as it is: nothing is checked here.
+fn record(path: &Path, st: &Statement, key_fingerprint: &str, signature: &str, s: &Schema) -> Result<(), FormatError> {
+    let f = open(path, None, s)?;
     let n = f.rows("key_signature", s)?.len() as i64 + 1;
     drop(f);
     let c = Connection::open(path).map_err(|e| FormatError(format!("{}: {e}", path.display())))?;
     write::insert(&c, "key_signature", &[vec![Cell::Integer(n), Cell::Text(st.role.clone()), Cell::Text(st.signer.clone()),
-        Cell::Text(fingerprint(&key.verifying_key().to_bytes())), Cell::Integer(revision), Cell::Text(st.content_hash.clone()),
-        Cell::Text(st.at.clone()), Cell::Text(st.statement.clone()), Cell::Text(sign(key, &st))]], s)?;
-    Ok(st)
+        Cell::Text(key_fingerprint.into()), Cell::Integer(st.revision), Cell::Text(st.content_hash.clone()),
+        Cell::Text(st.at.clone()), Cell::Text(st.statement.clone()), Cell::Text(signature.into())]], s)
+}
+
+/// A signature made elsewhere (the page signs with the person's key in the browser) on a file: recorded only when it holds.
+/// The statement's content hash is what the file holds now, the signer is registered in `reg` in the role they say (or as
+/// that role's deputy), and the signature is theirs; otherwise it is refused by name and nothing is written.
+pub fn accept_signature(path: &Path, reg: &[Registered], st: &Statement, key_fingerprint: &str, signature: &str, s: &Schema) -> Result<(), FormatError> {
+    let now = content::content_hash(&open(path, None, s)?, s)?;
+    if st.content_hash != now {
+        return Err(FormatError(format!("{} signed content that is not what the image holds now (the image changed, or the signature is of another file)", st.signer)));
+    }
+    check_chain(reg, st, signature, key_fingerprint).map_err(|e| FormatError(e.0))?;
+    record(path, st, key_fingerprint, signature, s)
+}
+
+/// Who a drive registers: the `member_key` rows of every group file given, together.
+pub fn registry_of(groups: &[std::path::PathBuf], s: &Schema) -> Result<Vec<Registered>, FormatError> {
+    let mut all: Vec<Registered> = Vec::new();
+    for g in groups {
+        all.extend(registry(&open(g, Some("group"), s)?, s)?);
+    }
+    Ok(all)
 }
 
 /// One signature's verdict.

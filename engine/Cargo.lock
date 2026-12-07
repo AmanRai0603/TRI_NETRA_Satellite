@@ -983,6 +983,7 @@ dependencies = [
  "embed-resource",
  "rusqlite",
  "serde_json",
+ "trinetra-design",
 ]
 
 [[package]]
