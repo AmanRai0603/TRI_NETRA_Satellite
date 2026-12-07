@@ -1305,3 +1305,15 @@ writes = []
 runs = ["adcs run", "rustc"]
 checks = "no scenario differs from the table (DR-vv-003)"
 undo = "It writes nothing."
+
+[[command]]
+tool = "example_group.py"
+name = "example-group"
+usage = "python3 tools/example_group.py gen | check | keys"
+what = "The example group (docs/S8_INVENTORY.md D5): the small drive in tests/fixtures/example_group/ that CI drives the editing workflows on, cut from the converted design: one branch (the group fdir with its frame, mount and three nodes with methods), the flight software's parameter-table block, the case ais_3u, a baseline release sealed by tools/convert_2_0.py, and three TEST keys (an owner, a node engineer, a second person) registered as member keys, their passphrases in the fixture's README. gen writes it, check says whether the committed folder is what gen would make, keys makes the keys that are missing."
+steps = ["convert the design into a temporary folder", "cut the groups fdir and fsw to the nodes kept and reseal their baseline releases", "register the three test keys in fdir's group file and set its subsystem engineer", "copy the case, the empty folders with their notes and the keys; write the README", "check every file against the schema"]
+reads = ["design/tree_2_0.toml", "design/revisions_2_0.toml", "tests/fixtures/example_group/keys/"]
+writes = ["tests/fixtures/example_group/"]
+runs = ["tools/convert_2_0.py", "node design/js/tnkeys_cli.mjs make-key"]
+checks = "tests/test_example_group.py: every file and release sound, design_build builds it, the keys open with the README's passphrases, the committed folder equals gen's"
+undo = "git checkout tests/fixtures/example_group. gen replaces the folder; the keys are kept once made."

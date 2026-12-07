@@ -113,6 +113,7 @@
 | [`drive_pack.py drive-pack`](#drive_packpy-drive-pack) | The Drive pack: the two offline apps (TRI-NETRA Files, TRI-NETRA Group) and the design seeded from the spec (20 group files, 734 node files), in the layout the shared Drive folder of the design takes, with a README. CI builds it on every push as the trinetra-drive-pack artifact. |
 | [`golden.py golden write`](#goldenpy-golden-write) | Re-fly the scenarios on the engine (C flight software, the stored seed) and write the golden table: every metric's value and verdict, the algorithms each run names, the toolchain fingerprint and a relative tolerance per metric. A tolerance already in the table is kept. |
 | [`golden.py golden check`](#goldenpy-golden-check) | Re-fly the scenarios and compare with results/golden.json: bit for bit when the toolchain fingerprint is the table's, otherwise each metric within its relative tolerance; a verdict or the algorithms named never has a tolerance. A difference names the scenario, the metric, the stored value and the new one; exit 1 on any. |
+| [`example_group.py example-group`](#example_grouppy-example-group) | The example group (docs/S8_INVENTORY.md D5): the small drive in tests/fixtures/example_group/ that CI drives the editing workflows on, cut from the converted design: one branch (the group fdir with its frame, mount and three nodes with methods), the flight software's parameter-table block, the case ais_3u, a baseline release sealed by tools/convert_2_0.py, and three TEST keys (an owner, a node engineer, a second person) registered as member keys, their passphrases in the fixture's README. gen writes it, check says whether the committed folder is what gen would make, keys makes the keys that are missing. |
 
 ## adcs run
 
@@ -2225,3 +2226,24 @@ Re-fly the scenarios and compare with results/golden.json: bit for bit when the 
 - **Checks:** no scenario differs from the table (DR-vv-003)
 - **Undo:** It writes nothing.
 - **Code:** `tools/golden.py`
+
+## example_group.py example-group
+
+The example group (docs/S8_INVENTORY.md D5): the small drive in tests/fixtures/example_group/ that CI drives the editing workflows on, cut from the converted design: one branch (the group fdir with its frame, mount and three nodes with methods), the flight software's parameter-table block, the case ais_3u, a baseline release sealed by tools/convert_2_0.py, and three TEST keys (an owner, a node engineer, a second person) registered as member keys, their passphrases in the fixture's README. gen writes it, check says whether the committed folder is what gen would make, keys makes the keys that are missing.
+
+    python3 tools/example_group.py gen | check | keys
+
+**Steps**
+
+1. convert the design into a temporary folder
+2. cut the groups fdir and fsw to the nodes kept and reseal their baseline releases
+3. register the three test keys in fdir's group file and set its subsystem engineer
+4. copy the case, the empty folders with their notes and the keys; write the README
+5. check every file against the schema
+
+- **Reads:** `design/tree_2_0.toml`; `design/revisions_2_0.toml`; `tests/fixtures/example_group/keys/`
+- **Writes:** `tests/fixtures/example_group/`
+- **Starts:** `tools/convert_2_0.py`; `node design/js/tnkeys_cli.mjs make-key`
+- **Checks:** tests/test_example_group.py: every file and release sound, design_build builds it, the keys open with the README's passphrases, the committed folder equals gen's
+- **Undo:** git checkout tests/fixtures/example_group. gen replaces the folder; the keys are kept once made.
+- **Code:** `tools/example_group.py`
