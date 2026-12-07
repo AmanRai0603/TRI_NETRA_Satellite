@@ -5,12 +5,17 @@ them it is skipped, and says so. Owner: Agastya. Copyright (c) 2026 Agastya. All
 """
 import os
 import pathlib
+import json
 import shutil
+import socket
 import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+import urllib.error
+import urllib.request
 
 import _path  # puts tools/ on the import path
 import group
@@ -137,6 +142,158 @@ class Browser(unittest.TestCase):
                                capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             sys.stdout.write(r.stdout[-3000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+
+
+APP = ROOT / "engine" / "target" / "release" / "trinetra-app"
+REGRESSION = ROOT / "tests" / "regression" / "design.tndb"
+EXAMPLE = ROOT / "tests" / "fixtures" / "example_group"
+
+
+def design_facts(path):
+    """What a design database says about itself, counted with sqlite here and never by the page's code."""
+    with sqlite3.connect(path) as c:
+        meta = dict(c.execute("SELECT key, value FROM meta"))
+        return {"groups": c.execute("SELECT count(*) FROM design_group").fetchone()[0],
+                "nodes": c.execute("SELECT count(*) FROM design_node").fetchone()[0], "fingerprint": meta["inputs_fingerprint"]}
+
+
+def build_design(drive, out):
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "design_build.py"), str(drive), "--out", str(out)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def start_app(tmp, env=None):
+    """The installed app with no design opened, on a free port; returns (process, base url)."""
+    port = free_port()
+    p = subprocess.Popen([str(APP)], cwd=tmp, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         env={**os.environ, "ADCS_ROOT": str(ROOT / "matlab_sils"), "TRINETRA_DESIGN": "", "TRINETRA_PORT": str(port), "TRINETRA_NO_BROWSER": "1",
+                              "TRINETRA_STORE": str(pathlib.Path(tmp) / "store"), **(env or {})})
+    url = f"http://127.0.0.1:{port}"
+    for _ in range(100):
+        try:
+            urllib.request.urlopen(f"{url}/v1/version", timeout=2).read()
+            return p, url
+        except OSError:
+            time.sleep(0.1)
+    p.kill()
+    raise AssertionError("the app did not start")
+
+
+def post(url, path, body):
+    req = urllib.request.Request(url + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "X-Trinetra": "1"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class ShellBrowser(unittest.TestCase):
+    """S8.2: the one shell, apps/TRI-NETRA.html, from file:// and served by the installed app."""
+
+    @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+    def test_the_shell_opens_a_database_a_drive_and_builds_through_the_app(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            drive = d / "drive"
+            shutil.copytree(EXAMPLE, drive)
+            bare = d / "bare"
+            shutil.copytree(EXAMPLE, bare)
+            build_design(EXAMPLE, drive / "design.tndb")
+            app_drive = d / "app_drive"
+            shutil.copytree(EXAMPLE, app_drive)
+            built = d / "built.tndb"
+            build_design(EXAMPLE, built)
+            p, url = start_app(d)
+            try:
+                expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)},
+                          "drive": {"dir": str(drive), "bare": str(bare), **design_facts(drive / "design.tndb")},
+                          "app": {"url": url, "drive": str(app_drive), **design_facts(built)}}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "shell.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-4000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+            self.assertEqual(expect["drive"]["groups"], 2)
+
+    def test_the_shell_without_the_app_still_opens_a_database_and_a_drive(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            drive = d / "drive"
+            shutil.copytree(EXAMPLE, drive)
+            build_design(EXAMPLE, drive / "design.tndb")
+            bare = d / "bare"
+            shutil.copytree(EXAMPLE, bare)
+            expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)},
+                      "drive": {"dir": str(drive), "bare": str(bare), **design_facts(drive / "design.tndb")}, "app": None}
+            (d / "expect.json").write_text(json.dumps(expect))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "shell.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-4000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+
+
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class AppDesignRoutes(unittest.TestCase):
+    """The installed app's design routes: the file it opened, and building today's design from a drive."""
+
+    def test_build_serves_the_file_and_refuses_by_name(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            p, url = start_app(d)
+            try:
+                try:
+                    urllib.request.urlopen(url + "/v1/design/file", timeout=5)
+                    self.fail("no design is open yet")
+                except urllib.error.HTTPError as e:
+                    self.assertEqual(e.code, 404)
+                code, j = post(url, "/v1/design/build", {"drive": str(d / "nowhere")})
+                self.assertEqual(code, 400)
+                self.assertIn("nowhere", j["error"])
+                code, j = post(url, "/v1/design/build", {"drive": str(d)})
+                self.assertEqual(code, 400)
+                self.assertIn("groups", j["error"])
+                code, j = post(url, "/v1/design/build", {"drive": str(EXAMPLE)})
+                self.assertEqual(code, 200, j)
+                got = urllib.request.urlopen(url + "/v1/design/file", timeout=5).read()
+                out = d / "got.tndb"
+                out.write_bytes(got)
+                want = d / "want.tndb"
+                build_design(EXAMPLE, want)
+                self.assertEqual(design_facts(out), design_facts(want))
+                self.assertEqual(j["groups"], 2)
+                req = urllib.request.Request(url + "/v1/design/build", data=b"{}", headers={"Content-Type": "application/json"})
+                with self.assertRaises(urllib.error.HTTPError) as e:
+                    urllib.request.urlopen(req, timeout=5)
+                self.assertEqual(e.exception.code, 403)
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+
+    def test_without_python_the_app_refuses_by_name(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            p, url = start_app(d, env={"PATH": str(d / "empty"), "TRINETRA_PYTHON": ""})
+            try:
+                code, j = post(url, "/v1/design/build", {"drive": str(EXAMPLE)})
+                self.assertEqual(code, 501)
+                self.assertIn("Python", j["error"])
+                self.assertIn("design_build.py", j["error"])
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
 
 
 @unittest.skipUnless(NODE, "Node.js is needed for the node model's rule tests")

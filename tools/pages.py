@@ -5,8 +5,11 @@ fetched from anywhere, built from a template in design/pages/.
     python3 tools/pages.py build [--out DIR]   write every page (default build/pages/)
     python3 tools/pages.py check               build into a scratch folder and hold every page to
                                                the rules below; changes nothing
-    python3 tools/pages.py app [--check]       write (or check) the desktop app's page into its crate
-                                               (engine/crates/trinetra-app/src/page.html, compiled in)
+    python3 tools/pages.py app [--check]       write (or check) the desktop app's pages into its crate
+                                               (engine/crates/trinetra-app/src/page.html and shell.html, compiled in)
+
+The shell (S8.2) is written under the output folder as apps/TRI-NETRA.html: the same file the installed
+app serves at /.
 
 A template's directives:
     <!-- tn:generated -->          the "generated, do not edit" note, with what went in
@@ -43,9 +46,13 @@ from common import write_text  # noqa: E402
 
 PAGES = {"files": "design/pages/files.template.html", "group": "design/pages/group.template.html",
          "node": "design/pages/node.template.html", "testapp": "design/pages/testapp.template.html",
-         "app": "design/pages/app.template.html"}
+         "app": "design/pages/app.template.html", "shell": "design/pages/shell.template.html"}
+# where a built page is written under the output folder: the shell is apps/TRI-NETRA.html (S8.2), the rest by name
+OUT_NAMES = {"shell": "apps/TRI-NETRA.html"}
 # the desktop app serves its page from inside the program: built into the crate, and checked to be current
 APP_PAGE = ROOT / "engine" / "crates" / "trinetra-app" / "src" / "page.html"
+# ... and so does the shell, the one application's page (served at /; the earlier screens stay at /legacy until S8.16)
+SHELL_PAGE = ROOT / "engine" / "crates" / "trinetra-app" / "src" / "shell.html"
 VENDOR = ROOT / "design" / "vendor"
 OUT = ROOT / "build" / "pages"
 UI_FILES = {"design/js/tn_ui.js", "design/css/tn.css"}
@@ -236,7 +243,7 @@ def build(out=OUT):
     written = {}
     for name, template in PAGES.items():
         page = build_page(template, files)
-        p = out / f"{name}.html"
+        p = out / OUT_NAMES.get(name, f"{name}.html")
         write_text(p, page)
         written[name] = (p, len(page.encode()))
     return written
@@ -254,24 +261,28 @@ def main(argv=None):
     try:
         if a.cmd == "app":
             with tempfile.TemporaryDirectory() as d:
-                page = build(d)["app"][0].read_text()
+                w = build(d)
+                made = {APP_PAGE: w["app"][0].read_text(), SHELL_PAGE: w["shell"][0].read_text()}
             if a.check:
-                if not APP_PAGE.is_file() or APP_PAGE.read_text() != page:
-                    raise PageError(f"{APP_PAGE.relative_to(ROOT)} is stale: python3 tools/pages.py app")
-                print("pages: the app's page is current")
+                for target, page in made.items():
+                    if not target.is_file() or target.read_text() != page:
+                        raise PageError(f"{target.relative_to(ROOT)} is stale: python3 tools/pages.py app")
+                print("pages: the app's pages (the shell and the earlier screens) are current")
             else:
-                write_text(APP_PAGE, page)
-                print(f"pages: app -> {APP_PAGE.relative_to(ROOT)} ({len(page.encode())} bytes)")
+                for target, page in made.items():
+                    write_text(target, page)
+                    print(f"pages: app -> {target.relative_to(ROOT)} ({len(page.encode())} bytes)")
         elif a.cmd == "build":
             for name, (p, n) in build(a.out).items():
                 print(f"pages: {name} -> {p} ({n} bytes)")
         else:
             with tempfile.TemporaryDirectory() as d:
                 w = build(d)
-                app = w["app"][0].read_text()
-            if not APP_PAGE.is_file() or APP_PAGE.read_text() != app:
-                raise PageError(f"{APP_PAGE.relative_to(ROOT)} is not the app page a fresh build makes: python3 tools/pages.py app")
-            print(f"pages: {len(w)} page(s) built and checked: vendored files pinned, one component set, no outside hosts; the app's page is current")
+                made = {APP_PAGE: w["app"][0].read_text(), SHELL_PAGE: w["shell"][0].read_text()}
+            for target, page in made.items():
+                if not target.is_file() or target.read_text() != page:
+                    raise PageError(f"{target.relative_to(ROOT)} is not the app page a fresh build makes: python3 tools/pages.py app")
+            print(f"pages: {len(w)} page(s) built and checked: vendored files pinned, one component set, no outside hosts; the app's pages are current")
     except PageError as e:
         for line in str(e).splitlines():
             print("pages: " + line, file=sys.stderr)

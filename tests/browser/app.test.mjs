@@ -21,7 +21,7 @@ function ok(c, msg) { if (!c) throw new Error(msg); }
 const done = () => page.evaluate(() => window.tnApp.done);
 async function waitDone(n) { await page.waitForFunction((k) => window.tnApp.done > k, n, { timeout: 120000 }); }
 
-await page.goto(base);
+await page.goto(`${base}/legacy`);
 await page.evaluate(() => window.tnApp.ready);
 
 await test("it opens on the design database's cases and scenarios", async () => {
