@@ -61,7 +61,21 @@ function openBytes(name, bytes) {
   app.design = { name, db: r.db, ...summary(r.db, r.meta) };
   app.see = loadDesign(r.db, r.meta);
   setStatus(`Opened ${name}`);
+  if (app.mode === "app") fetchEvidence(app.see);
   return render();
+}
+
+/** The installed app serves the runs that judge each case (GET /v1/evidence): the Health view reads them; a design the app
+ *  has none for is shown as "evidence not in the opened design", by name. */
+async function fetchEvidence(see) {
+  const cases = [...see.cases.keys()].filter((c) => c !== "case_template");
+  if (!cases.length) return;
+  try {
+    const r = await fetch(`/v1/evidence?${cases.map((c) => `case=${encodeURIComponent(c)}`).join("&")}`);
+    if (!r.ok) return;
+    const j = await r.json();
+    if (app.see === see && j && j.files && Object.keys(j.files).length) { see.evidence = { bundle: j, from: "the installed application" }; see.healthCache.clear(); }
+  } catch (e) { /* the app has none: the Health view says so */ }
 }
 
 function refuse(text, ...actions) { app.refused = { text, actions }; setStatus("Not opened"); return render(); }
@@ -160,11 +174,11 @@ const WORKSPACES = [
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
     "Editing a node here is S8.11 (write, sign and seal on the 2.0 drive); until then the earlier pages (TRI-NETRA Node, Group and Files) still do that. Reading a node is here now."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
-    "The tree and every value are in Explore, See; the health map is S8.4, the budgets and the declared loop S8.8 (System), the release S8.12."],
+    "The tree and every value are in Explore, See; the health map is in Explore (Health), the budgets and the declared loop S8.8 (System), the release S8.12."],
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
-    "Programme decisions, and taking one back, are S8.12; the health it shows is S8.4."],
+    "Programme decisions, and taking one back, are S8.12; the health it shows is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
-    "See is here now (Explore, See). The health map and trace to cause are S8.4, running a case S8.5, campaigns and sweeps S8.6, variations and impact S8.7."],
+    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is S8.5, campaigns and sweeps S8.6, variations and impact S8.7."],
 ];
 
 function placeholder([name, what, fills]) {
@@ -192,7 +206,7 @@ window.addEventListener("hashchange", applyHash);
 function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
-  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go)));
+  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen })));
 }
 
 function nodeWorkspace(w) {

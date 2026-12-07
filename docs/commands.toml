@@ -1259,6 +1259,30 @@ checks = "--check: the committed catalogue is current"
 undo = "It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
 
 [[command]]
+tool = "evidence_files.py"
+name = "evidence"
+usage = "python3 tools/evidence_files.py bundle CASE... [--out FILE]"
+what = "The evidence files the closures and the health map read outside the design database, for the cases, as one JSON ({files: {path: JSON}}): the design loop's Monte Carlo and its selection, the campaigns' summaries and the definition of each edge campaign, the metric kinds, and the sensitivity studies. The page computes from this as tools/evaluate.py and tools/health.py do from the same files; the installed app serves the same at /v1/evidence. A file that is not there is not in it."
+steps = ["find the evidence files of each case in the results store, the campaigns' data and results/sensitivity.json", "write them as one JSON, to FILE or to standard output"]
+reads = ["matlab_sils/store/", "matlab_sils/data/campaigns/", "matlab_sils/data/scenario_schema.json", "results/sensitivity.json"]
+writes = ["FILE"]
+runs = []
+checks = ""
+undo = "It writes only the file you name: delete it."
+
+[[command]]
+tool = "evidence_files.py"
+name = "toolbox"
+usage = "python3 tools/evidence_files.py toolbox [--check]"
+what = "The toolbox's pseudocode (fsw/pseudocode/01_*.pc) as design/js/toolbox.js, which the page carries so that it runs the methods that use it as the tools do. --check says whether the committed file is current."
+steps = ["read the toolbox's pseudocode", "write design/js/toolbox.js (or, with --check, compare)"]
+reads = ["fsw/pseudocode/"]
+writes = ["design/js/toolbox.js"]
+runs = []
+checks = "--check: the committed toolbox is current"
+undo = "It writes a generated file only: `git checkout -- <file>` puts back the committed one, or run it again."
+
+[[command]]
 tool = "release.py"
 name = "release"
 usage = "python3 tools/release.py check PATH... | list DIR"

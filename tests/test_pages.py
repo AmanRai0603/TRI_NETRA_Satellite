@@ -331,6 +331,58 @@ class SeeBrowser(unittest.TestCase):
             self.assertEqual(len(expect["designs"][0]["groups"]), 21)
 
 
+RANGE_WORDS = {"whole": "closes for the whole range", "part": "closes for part of the range", "fails": "fails for all of it", "blocked": "blocked"}
+ENGINE_BIN = ROOT / "engine" / "target" / "release" / "adcs"
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(ENGINE_BIN.is_file() and os.access(ENGINE_BIN, os.X_OK), "the engine judges the runs tools/health.py reads (tools/engine_fresh.py REBUILD)")
+class HealthBrowser(unittest.TestCase):
+    """S8.4: Explore -> Health: the map's counts, a blocked closure walked to its cause, a tornado; the expected values are
+    what tools/health.py writes for the same design and evidence."""
+
+    def test_the_map_the_trace_to_cause_and_the_tornado(self):
+        import evidence_files
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            cases = ["ais_3u", "ais_img_3u"]
+            for tool in ("health.py", "evaluate.py"):
+                subprocess.run([sys.executable, str(ROOT / "tools" / tool), str(REGRESSION.parent), *cases, "--out", str(d / "py")],
+                               check=True, capture_output=True, cwd=ROOT)
+            made = {h["case"]: h for h in json.loads((d / "py" / "health.json").read_text())}
+            (d / "evidence.json").write_text(json.dumps(evidence_files.bundle(cases)))
+            out = []
+            for case in cases:
+                h = made[case]
+                counts = {}
+                for n in h["nodes"]:
+                    counts[n["health"]] = counts.get(n["health"], 0) + 1
+                blocked = max((c for c in h["closures"] if c["verdict"] == "blocked"), key=lambda c: len(c["cause"]))
+                torn = next(c for c in h["closures"] if c["verdict"] in ("part", "fails") and c.get("tornado"))
+                out.append({"id": case, "adcs": h["adcs"], "counts": counts, "groups": [{"group": g["group"], "health": g["health"]} for g in h["groups"]],
+                            "closures": [{"id": c["id"], "answer": c["answer"], "words": RANGE_WORDS[c["verdict"]]} for c in h["closures"]],
+                            "blocked": {"id": blocked["id"], "causes": [x["node"] for x in blocked["cause"]], "range": blocked["range"]},
+                            "tornado": {"id": torn["id"], "answer": torn["answer"], "words": RANGE_WORDS[torn["verdict"]], "range": torn["range"],
+                                        "rows": [[t["dispersion"], t["campaign"], t["width"]] for t in torn["tornado"]]}})
+            ev_rows = sorted(r["id"] for r in json.loads((d / "py" / "evaluation.json").read_text())[0]["rows"] if r["state"] == "evidence")
+            app, app_url = None, None
+            if APP.is_file() and os.access(APP, os.X_OK):          # the installed application, when it is built: it serves the runs itself
+                app, app_url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(ROOT / "matlab_sils" / "store")})
+            try:
+                (d / "expect.json").write_text(json.dumps({"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "cases": out, "evidenceRows": ev_rows, "appUrl": app_url}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "health.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1200, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                if app:
+                    app.terminate()
+                    app.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertEqual(len(ev_rows), 4)
+            self.assertTrue(all(len(c["blocked"]["causes"]) >= 1 for c in out))
+
+
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class AppDesignRoutes(unittest.TestCase):
     """The installed app's design routes: the file it opened, and building today's design from a drive."""
@@ -364,6 +416,23 @@ class AppDesignRoutes(unittest.TestCase):
                 with self.assertRaises(urllib.error.HTTPError) as e:
                     urllib.request.urlopen(req, timeout=5)
                 self.assertEqual(e.exception.code, 403)
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+
+    def test_the_app_serves_the_evidence_files_the_tools_read(self):
+        import evidence_files
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            p, url = start_app(d, env={"TRINETRA_STORE": str(ROOT / "matlab_sils" / "store")})
+            try:
+                got = json.loads(urllib.request.urlopen(url + "/v1/evidence?case=ais_3u&case=ais_img_3u", timeout=60).read())
+                self.assertEqual(got, evidence_files.bundle(["ais_3u", "ais_img_3u"]))
+                self.assertIn("matlab_sils/store/pipeline/ais_3u/mc/summary.json", got["files"])
+                for q in ("", "?case=..%2Fx"):
+                    with self.assertRaises(urllib.error.HTTPError) as e:
+                        urllib.request.urlopen(url + "/v1/evidence" + q, timeout=5)
+                    self.assertEqual(e.exception.code, 400)
             finally:
                 p.terminate()
                 p.wait(timeout=10)

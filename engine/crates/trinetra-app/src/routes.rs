@@ -3,6 +3,7 @@
 //!
 //!   GET  /                 the shell (apps/TRI-NETRA.html, the one application's page)    GET /legacy  the earlier screens
 //!   GET  /v1/design/file   the design database the app opened, as its bytes
+//!   GET  /v1/evidence?case=C...  the runs that judge each case, as the files tools/evaluate.py and health.py read (tools/evidence_files.py)
 //!   POST /v1/design/build  {drive} build today's design from a drive folder (tools/design_build.py, when Python is found; else refused by name)
 //!   GET  /v1/version     who is answering
 //!   GET  /v1/catalogue     cases, scenarios  POST /v1/run         fly one scenario
@@ -31,6 +32,7 @@ pub fn route(r: &Request, port: u16) -> Response {
         ("GET", "/") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: SHELL.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/legacy") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: PAGE.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/v1/design/file") => design_file_bytes(),
+        ("GET", "/v1/evidence") => evidence(r),
         ("POST", "/v1/design/build") => design_build(r),
         ("GET", "/icon.png") => Response { status: 200, kind: "image/png", body: ICON.to_vec(), extra: vec![] },
         ("GET", "/v1/version") => Response::json(200, &json!({"app": "trinetra", "version": version(), "engine": adcs_sim::ENGINE, "port": port,
@@ -123,6 +125,46 @@ fn design_file_bytes() -> Response {
         Ok(b) => Response { status: 200, kind: "application/octet-stream", body: b, extra: vec![] },
         Err(e) => Response::error(500, &format!("{} could not be read: {e}", f.display())),
     }
+}
+
+fn read_json(p: &Path) -> Option<Value> { std::fs::read_to_string(p).ok().and_then(|s| serde_json::from_str(&s).ok()) }
+
+/// GET /v1/evidence?case=C&case=D: the evidence the page's closures and health map judge, which the design database does not
+/// hold: the same files tools/evidence_files.py bundles, as {"files": {path: JSON}}, the path as the repository names it. The
+/// design loop's Monte Carlo and selection of each case, the campaigns' summaries of the cases and the definition of each edge
+/// campaign, the metric kinds, and the sensitivity studies of the cases. A file that is not there is not in the answer; the
+/// page says which row has no evidence.
+fn evidence(r: &Request) -> Response {
+    let cases: Vec<String> = r.query.split('&').filter_map(|p| p.split_once('=')).filter(|(n, _)| *n == "case").map(|(_, v)| crate::http::decode(v)).collect();
+    if cases.is_empty() { return Response::error(400, "which case? (?case=ais_3u)"); }
+    for c in &cases { if let Err(e) = adcs_sim::config::check_id("case", c) { return failed(&e); } }
+    let (data, store) = (data_root(), store_root());
+    let mut files = serde_json::Map::new();
+    let mut take = |key: String, path: PathBuf| { if let Some(v) = read_json(&path) { files.insert(key, v); } };
+    take("matlab_sils/data/scenario_schema.json".into(), data.join("data/scenario_schema.json"));
+    for c in &cases {
+        take(format!("matlab_sils/store/pipeline/{c}/mc/summary.json"), store.join(format!("pipeline/{c}/mc/summary.json")));
+        take(format!("matlab_sils/store/pipeline/{c}/selection.json"), store.join(format!("pipeline/{c}/selection.json")));
+    }
+    let mut dirs: Vec<PathBuf> = std::fs::read_dir(store.join("results_engine/campaigns")).map(|d| d.filter_map(|e| e.ok()).map(|e| e.path()).collect()).unwrap_or_default();
+    dirs.sort();
+    for d in dirs {
+        let Some(name) = d.file_name().and_then(|n| n.to_str()).map(|n| n.to_string()) else { continue };
+        let Some(s) = read_json(&d.join("summary.json")) else { continue };
+        if !cases.iter().any(|c| s["case"] == json!(c)) { continue; }
+        let id = s["id"].as_str().unwrap_or("").to_string();
+        let edge = s["type"] == json!("edge") && adcs_sim::config::check_id("campaign", &id).is_ok();
+        take(format!("matlab_sils/store/results_engine/campaigns/{name}/summary.json"), d.join("summary.json"));
+        if edge { take(format!("matlab_sils/data/campaigns/{id}.json"), data.join(format!("data/campaigns/{id}.json"))); }
+    }
+    let sens = [data.join("../results/sensitivity.json"), data.join("results/sensitivity.json")].into_iter().find_map(|p| read_json(&p));
+    if let Some(mut s) = sens {
+        if let Some(st) = s["studies"].as_array().cloned() {
+            s["studies"] = Value::Array(st.into_iter().filter(|x| cases.iter().any(|c| x["case"] == json!(c))).collect());
+        }
+        files.insert("results/sensitivity.json".into(), s);
+    }
+    Response::json(200, &json!({"files": files}))
 }
 
 /// A program on PATH (or the one named by $TRINETRA_PYTHON), without running anything.
@@ -350,6 +392,17 @@ mod t {
         let r = route(&req("POST", "/v1/design/build", "", &format!(r#"{{"drive":"{}"}}"#, std::env::temp_dir().display().to_string().replace('\\', "/"))), 7788);
         assert!(body(&r)["error"].as_str().unwrap().contains("no groups folder"));
         assert_eq!(route(&req("DELETE", "/v1/runs", "", ""), 7788).status, 404, "a method a route does not take");
+        // the evidence: a case is named; what the store holds for it is served as the files the tools read, nothing is made up
+        assert_eq!(route(&req("GET", "/v1/evidence", "", ""), 7788).status, 400);
+        assert_eq!(route(&req("GET", "/v1/evidence", "case=..%2Fx", ""), 7788).status, 400);
+        let none = body(&route(&req("GET", "/v1/evidence", "case=ais_3u", ""), 7788));
+        assert!(none["files"].get("matlab_sils/store/pipeline/ais_3u/mc/summary.json").is_none(), "an empty store has no runs to serve");
+        std::fs::create_dir_all(store.join("pipeline/ais_3u/mc")).unwrap();
+        std::fs::write(store.join("pipeline/ais_3u/mc/summary.json"), r#"{"id":"mc_x","case":"ais_3u"}"#).unwrap();
+        let some = body(&route(&req("GET", "/v1/evidence", "case=ais_3u&case=ais_img_3u", ""), 7788));
+        assert_eq!(some["files"]["matlab_sils/store/pipeline/ais_3u/mc/summary.json"]["id"], "mc_x");
+        assert!(some["files"].get("matlab_sils/store/pipeline/ais_img_3u/mc/summary.json").is_none());
+        std::fs::remove_dir_all(store.join("pipeline")).unwrap();
         let v = body(&route(&req("GET", "/v1/version", "", ""), 7788));
         assert_eq!(v["port"], 7788);
         assert_eq!(v["store"], store.display().to_string());

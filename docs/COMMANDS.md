@@ -109,6 +109,8 @@
 | [`release_notes.py release-notes`](#release_notespy-release-notes) | The release notes' generated part (docs/RELEASE_PLAN.md P14): what ships, group by group, from the shipping record (tools/delivery.py ship), and every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. |
 | [`manual.py manual`](#manualpy-manual) | The apps' manual (design/manual/: a guide per role, the journey of a node, the glossary, the guide to TRI-NETRA Files, and the tours in tours.toml) written as design/js/manual.js, which every app opens in place with Help, and the journey diagram as design/manual/journey.svg. --check says whether both are current and holds the rules: every page starts with its one line (the explanation standard), every tour target is in its app, every field, choice and set of checks in the apps has help beside it. |
 | [`node_catalog.py node_catalog`](#node_catalogpy-node_catalog) | The node app's catalogue (design/js/node_catalog.js), written from the spec: the units and the quantities each measures, the physics relations, the sources, the evidence metrics and rungs, the provenance and belief words, the tags and every row of the tree with its label, kind, quantity, unit and layer. The node app offers these as its choices, so they are never typed by hand. --check says whether the committed file is current. |
+| [`evidence_files.py evidence`](#evidence_filespy-evidence) | The evidence files the closures and the health map read outside the design database, for the cases, as one JSON ({files: {path: JSON}}): the design loop's Monte Carlo and its selection, the campaigns' summaries and the definition of each edge campaign, the metric kinds, and the sensitivity studies. The page computes from this as tools/evaluate.py and tools/health.py do from the same files; the installed app serves the same at /v1/evidence. A file that is not there is not in it. |
+| [`evidence_files.py toolbox`](#evidence_filespy-toolbox) | The toolbox's pseudocode (fsw/pseudocode/01_*.pc) as design/js/toolbox.js, which the page carries so that it runs the methods that use it as the tools do. --check says whether the committed file is current. |
 | [`release.py release`](#releasepy-release) | Sealed group releases (releases/<group>-<version>.tnrel, as the group app seals them), checked from Python: each file passes tools/tndb.py check and is named for its group and version; every node's fingerprint, body fingerprint and the release's fingerprint are the SHA-256 of what they cover; its nodes are the group's as sealed, each confirmed or unconfirmed with why; a confirmed node was checked by someone other than its author and, when it computes, has a test vector from outside the code; the lead's seal names the version and the fingerprint. The same rules as design/js/release.js, written a second time. |
 | [`drive_pack.py drive-pack`](#drive_packpy-drive-pack) | The Drive pack: the two offline apps (TRI-NETRA Files, TRI-NETRA Group) and the design seeded from the spec (20 group files, 734 node files), in the layout the shared Drive folder of the design takes, with a README. CI builds it on every push as the trinetra-drive-pack artifact. |
 | [`golden.py golden write`](#goldenpy-golden-write) | Re-fly the scenarios on the engine (C flight software, the stored seed) and write the golden table: every metric's value and verdict, the algorithms each run names, the toolchain fingerprint and a relative tolerance per metric. A tolerance already in the table is kept. |
@@ -2149,6 +2151,42 @@ The node app's catalogue (design/js/node_catalog.js), written from the spec: the
 - **Checks:** --check: the committed catalogue is current
 - **Undo:** It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it.
 - **Code:** `tools/node_catalog.py`
+
+## evidence_files.py evidence
+
+The evidence files the closures and the health map read outside the design database, for the cases, as one JSON ({files: {path: JSON}}): the design loop's Monte Carlo and its selection, the campaigns' summaries and the definition of each edge campaign, the metric kinds, and the sensitivity studies. The page computes from this as tools/evaluate.py and tools/health.py do from the same files; the installed app serves the same at /v1/evidence. A file that is not there is not in it.
+
+    python3 tools/evidence_files.py bundle CASE... [--out FILE]
+
+**Steps**
+
+1. find the evidence files of each case in the results store, the campaigns' data and results/sensitivity.json
+2. write them as one JSON, to FILE or to standard output
+
+- **Reads:** `matlab_sils/store/`; `matlab_sils/data/campaigns/`; `matlab_sils/data/scenario_schema.json`; `results/sensitivity.json`
+- **Writes:** FILE
+- **Starts:** nothing
+- **Checks:** 
+- **Undo:** It writes only the file you name: delete it.
+- **Code:** `tools/evidence_files.py`
+
+## evidence_files.py toolbox
+
+The toolbox's pseudocode (fsw/pseudocode/01_*.pc) as design/js/toolbox.js, which the page carries so that it runs the methods that use it as the tools do. --check says whether the committed file is current.
+
+    python3 tools/evidence_files.py toolbox [--check]
+
+**Steps**
+
+1. read the toolbox's pseudocode
+2. write design/js/toolbox.js (or, with --check, compare)
+
+- **Reads:** `fsw/pseudocode/`
+- **Writes:** `design/js/toolbox.js`
+- **Starts:** nothing
+- **Checks:** --check: the committed toolbox is current
+- **Undo:** It writes a generated file only: `git checkout -- <file>` puts back the committed one, or run it again.
+- **Code:** `tools/evidence_files.py`
 
 ## release.py release
 

@@ -8,7 +8,9 @@ KPI closure answered or blocked by name (docs/RELEASE_PLAN.md P13, docs/END_TO_E
 
 DIR is a design folder (or the Drive pack's root, whose Design/ is used): its merged releases
 (DIR/design.tndb) when there are, else its node files. Anything else is refused by name.
-The case is read from DIR/design.tndb (its `design_case` rows), never from the data folder.
+The case is read from DIR/design.tndb (its `design_case` rows), never from the data folder. So are the KPIs and the case's
+inputs (spec/plan/kpis.toml and case_inputs.toml, as that database holds them): a design that holds none has no closures.
+design/js/health.js does the same in the page, on the database it opened, and is held equal to this by test (S8.4).
 
 How a row gets its value, in order:
   stated     a value the case states, on the row that declares it (spec/plan/case_inputs.toml,
@@ -90,9 +92,15 @@ SELECT = re.compile(r"^(?:(?P<fn>[A-Za-z_]\w*)\.)?(?P<out>[A-Za-z_]\w*)?(?P<idx>
 ELEMENT = re.compile(r"^(?P<name>[A-Za-z_]\w*)(?P<idx>(?:\[\d+\])+)$")
 
 
-def _toml(p):
+def _toml(p, d, merged=True):
+    """A plan file (spec/plan/...) as the OPENED design holds it, whole: a design that holds none has none of what it says
+    (no KPIs, no case inputs), never another design's (S8.4: the page reads the same, from the database it opened). A folder of
+    node files, which has no merged design to hold it, reads the repository's regression copy as it always did."""
     import from_design
-    return tomllib.loads(from_design.text(p) if isinstance(p, str) else p.read_text(encoding="utf-8"))
+    if not merged:
+        return tomllib.loads(from_design.text(p))
+    held = from_design._held(str(pathlib.Path(d) / "design.tndb"))
+    return tomllib.loads(held[p]) if p in held else {}
 
 
 def load_design(d):
@@ -331,8 +339,9 @@ def evidence(case, rows=None, senses=None):
 def evaluate(d, case):
     nodes, source = load_design(d)
     stated, case_rows = case_values(d, case)
-    kpis = _toml(f"{PLAN}/kpis.toml")["kpi"]
-    ci = {x["tree_id"]: x for x in _toml(f"{PLAN}/case_inputs.toml").get("input", []) if x.get("tree_id")}
+    merged = source.startswith("the merged")
+    kpis = _toml(f"{PLAN}/kpis.toml", d, merged).get("kpi", [])
+    ci = {x["tree_id"]: x for x in _toml(f"{PLAN}/case_inputs.toml", d, merged).get("input", []) if x.get("tree_id")}
     ev = evidence(case, case_rows.values(), {(ci.get(k["requirement"]) or {}).get("key"): k["sense"] for k in kpis})
     evid_runs = {}    # an evidence row's runs in SI, the claim and whether the selection is feasible: the verdict's input
     out = {}
