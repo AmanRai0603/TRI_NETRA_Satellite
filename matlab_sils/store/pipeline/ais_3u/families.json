@@ -6,7 +6,6 @@
    "detumble: power_peak (power)",
    "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance)",
    "sun_referencing: sun_ape_p9973 (performance)",
-   "budget: mass_kg not closed: electronics, harness and brackets not stated",
    "fault: coil_fail: ape_los_p9973",
    "fault: gyro_bias_step: ape_los_p9973"
   ],
@@ -15,10 +14,10 @@
    "fault: gyro_bias_step: ape_los_p9973"
   ],
   "budget": {
-   "mass_kg": 0.42438321236963794,
+   "mass_kg": 0.4958267835034284,
    "power_W": 1.850244880740746,
    "volume_L": 0.010009795229629834,
-   "electronics_harness_kg": null
+   "electronics_harness_kg": 0.07144357113379045
   },
   "methods": {
    "detumble": "mtq",
@@ -28,7 +27,7 @@
   },
   "algorithms": {
    "detumble": "bdot_gyro",
-   "sun_acquisition": "sunspin_l1l2",
+   "sun_acquisition": "sunspin_damped",
    "mtq_pointing": "mtq_celani2026"
   },
   "package": "matlab_sils/store/pipeline/ais_3u/families/mtq/package",
@@ -48,7 +47,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 7.26628045112484,
+     "value": 5.999572537711819,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -57,7 +56,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.1745679495618804,
+     "value": 0.1439826934483724,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -66,7 +65,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.6479909748837613,
+     "value": 1.6488910479590262,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -75,7 +74,7 @@
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.7881265996713822,
+     "value": 1.791581013089048,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -104,7 +103,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 7.26628045112484,
+     "value": 5.999572537711819,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -113,7 +112,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.1745679495618804,
+     "value": 0.1439826934483724,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -122,7 +121,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.6479909748837613,
+     "value": 1.6488910479590262,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -131,7 +130,7 @@
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 1.7881265996713822,
+     "value": 1.791581013089048,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -198,284 +197,192 @@
     "mode": "spinup"
    },
    {
-    "t": 4828.8,
+    "t": 6288.0,
     "mode": "sun_spin"
    },
    {
-    "t": 4859.0,
+    "t": 6318.200000000001,
     "mode": "spinup"
    },
    {
-    "t": 4919.0,
+    "t": 6378.200000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 4949.200000000001,
+    "t": 6408.400000000001,
     "mode": "spinup"
    },
    {
-    "t": 5634.8,
+    "t": 6468.400000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 5665.0,
+    "t": 6498.6,
     "mode": "spinup"
    },
    {
-    "t": 5725.0,
+    "t": 7858.200000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 5755.200000000001,
+    "t": 7888.400000000001,
     "mode": "spinup"
    },
    {
-    "t": 5815.200000000001,
+    "t": 8247.6,
     "mode": "sun_spin"
    },
    {
-    "t": 5845.400000000001,
+    "t": 8277.800000000001,
     "mode": "spinup"
    },
    {
-    "t": 5905.400000000001,
+    "t": 8337.800000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 5935.6,
+    "t": 8368.0,
     "mode": "spinup"
    },
    {
-    "t": 5995.6,
+    "t": 8428.0,
     "mode": "sun_spin"
    },
    {
-    "t": 6025.8,
+    "t": 8458.2,
     "mode": "spinup"
    },
    {
-    "t": 6085.8,
+    "t": 8518.2,
     "mode": "sun_spin"
    },
    {
-    "t": 6116.0,
+    "t": 8548.4,
     "mode": "spinup"
    },
    {
-    "t": 6176.0,
+    "t": 8608.4,
     "mode": "sun_spin"
    },
    {
-    "t": 6206.200000000001,
+    "t": 8638.6,
     "mode": "spinup"
    },
    {
-    "t": 6266.200000000001,
+    "t": 8698.6,
     "mode": "sun_spin"
    },
    {
-    "t": 6296.400000000001,
+    "t": 8728.800000000001,
     "mode": "spinup"
    },
    {
-    "t": 6356.400000000001,
+    "t": 8788.800000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 6386.6,
+    "t": 8819.0,
     "mode": "spinup"
    },
    {
-    "t": 6446.6,
+    "t": 8879.0,
     "mode": "sun_spin"
    },
    {
-    "t": 6476.8,
+    "t": 8909.2,
     "mode": "spinup"
    },
    {
-    "t": 7985.400000000001,
+    "t": 8969.2,
     "mode": "sun_spin"
    },
    {
-    "t": 8015.6,
+    "t": 8999.4,
     "mode": "spinup"
    },
    {
-    "t": 8075.6,
+    "t": 9059.4,
     "mode": "sun_spin"
    },
    {
-    "t": 8105.8,
+    "t": 9089.6,
     "mode": "spinup"
    },
    {
-    "t": 8165.8,
+    "t": 9149.6,
     "mode": "sun_spin"
    },
    {
-    "t": 8196.0,
+    "t": 9179.800000000001,
     "mode": "spinup"
    },
    {
-    "t": 8256.0,
+    "t": 9239.800000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 8286.2,
+    "t": 9270.0,
     "mode": "spinup"
    },
    {
-    "t": 8346.2,
+    "t": 9330.0,
     "mode": "sun_spin"
    },
    {
-    "t": 8376.4,
+    "t": 9360.2,
     "mode": "spinup"
    },
    {
-    "t": 8436.4,
+    "t": 9420.2,
     "mode": "sun_spin"
    },
    {
-    "t": 8466.6,
+    "t": 9450.4,
     "mode": "spinup"
    },
    {
-    "t": 8526.6,
+    "t": 9510.4,
     "mode": "sun_spin"
    },
    {
-    "t": 8556.800000000001,
+    "t": 11033.800000000001,
     "mode": "spinup"
    },
    {
-    "t": 8616.800000000001,
+    "t": 11093.800000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 8647.0,
+    "t": 11124.0,
     "mode": "spinup"
    },
    {
-    "t": 8707.0,
+    "t": 11184.0,
     "mode": "sun_spin"
    },
    {
-    "t": 8737.2,
+    "t": 11214.2,
     "mode": "spinup"
    },
    {
-    "t": 8797.2,
+    "t": 11274.2,
     "mode": "sun_spin"
    },
    {
-    "t": 8827.4,
+    "t": 11304.400000000001,
     "mode": "spinup"
    },
    {
-    "t": 8887.4,
+    "t": 11364.400000000001,
     "mode": "sun_spin"
    },
    {
-    "t": 8917.6,
+    "t": 11394.6,
     "mode": "spinup"
    },
    {
-    "t": 8977.6,
+    "t": 11454.6,
     "mode": "sun_spin"
-   },
-   {
-    "t": 9007.800000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 9067.800000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9098.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 9158.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9188.2,
-    "mode": "spinup"
-   },
-   {
-    "t": 9248.2,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9278.4,
-    "mode": "spinup"
-   },
-   {
-    "t": 9338.4,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9368.6,
-    "mode": "spinup"
-   },
-   {
-    "t": 9428.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9458.800000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 9518.800000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9549.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 9609.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9639.2,
-    "mode": "spinup"
-   },
-   {
-    "t": 9699.2,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9729.4,
-    "mode": "spinup"
-   },
-   {
-    "t": 9799.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9829.2,
-    "mode": "spinup"
-   },
-   {
-    "t": 11320.800000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 11351.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 11411.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 11441.2,
-    "mode": "spinup"
    },
    {
     "t": 11478.0,
@@ -498,40 +405,40 @@
     {
      "id": "ape_los_p9973",
      "req": 10.0,
-     "mean": 18.40761246387383,
-     "std": 11.01716603678988,
-     "min": 8.202729607707667,
-     "max": 44.31023844717324,
-     "pass_rate": 0.3333333333333333,
+     "mean": 18.85643937067916,
+     "std": 12.94790181934955,
+     "min": 9.178075782684601,
+     "max": 48.821229013847926,
+     "pass_rate": 0.25,
      "pass": false
     },
     {
      "id": "ake_los_p9973",
      "req": 5.0,
-     "mean": 0.3384173280826252,
-     "std": 0.09540637398872066,
-     "min": 0.19804677425254602,
-     "max": 0.4748517864726559,
+     "mean": 0.40681895887755254,
+     "std": 0.1995107828870438,
+     "min": 0.19999044391723314,
+     "max": 0.9484691153321754,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_mean",
      "req": 2.0,
-     "mean": 1.6472088066727564,
-     "std": 0.010549520003921982,
-     "min": 1.6285174826556368,
-     "max": 1.6603928868545668,
+     "mean": 1.6491104886112637,
+     "std": 0.006719134136128934,
+     "min": 1.6342610716720951,
+     "max": 1.6576289344141444,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 1.790796079297462,
-     "std": 0.0017254959851794132,
-     "min": 1.788198401147067,
-     "max": 1.7935754928676255,
+     "mean": 1.7912547762978612,
+     "std": 0.0020079843152590884,
+     "min": 1.78801665087738,
+     "max": 1.7937661403597025,
      "pass_rate": null,
      "pass": null
     },
@@ -553,15 +460,18 @@
   "feasible": false,
   "gaps": [
    "detumble: power_peak (power)",
-   "budget: mass_kg 14.8 > 1.6",
-   "budget: mass_kg not closed: electronics, harness and brackets not stated"
+   "budget: mass_kg 10.7 > 1.6",
+   "fault: rotor_fail: power_mean",
+   "blocked by mass: redundancy (mtq_fmr): fault: rotor_fail: power_mean -> a spare fluid ring, skewed, that stands in for any one ring (mtq_fmr 10.7 -> 17 kg > 1.6 (req.mass); mtq_fmr_rcs 11.4 -> 17.7 kg > 1.6 (req.mass))"
   ],
-  "fault_gaps": [],
+  "fault_gaps": [
+   "fault: rotor_fail: power_mean"
+  ],
   "budget": {
-   "mass_kg": 14.765239242265787,
-   "power_W": 6.542158698158715,
-   "volume_L": 0.6719414686219362,
-   "electronics_harness_kg": null
+   "mass_kg": 10.696173550983577,
+   "power_W": 4.731146540697776,
+   "volume_L": 0.5480184201678037,
+   "electronics_harness_kg": 1.4314898067978106
   },
   "methods": {
    "detumble": "mtq",
@@ -581,7 +491,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 50.825,
+     "value": 50.94166666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -590,7 +500,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.16572180166773054,
+     "value": 0.1575691726230569,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -599,7 +509,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.16830230529596327,
+     "value": 0.15820904115670245,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -608,7 +518,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.795484018235978,
+     "value": 1.7379008513347458,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -617,7 +527,7 @@
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.8003086983894407,
+     "value": 3.788582382218059,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -637,7 +547,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 50.825,
+     "value": 50.94166666666667,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -646,7 +556,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.16572180166773054,
+     "value": 0.1575691726230569,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -655,7 +565,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.16830230529596327,
+     "value": 0.15820904115670245,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -664,7 +574,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.795484018235978,
+     "value": 1.7379008513347458,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -673,7 +583,7 @@
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 3.8003086983894407,
+     "value": 3.788582382218059,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -696,7 +606,7 @@
     "mode": "detumble"
    },
    {
-    "t": 3049.3,
+    "t": 3055.7000000000003,
     "mode": "sun_acq_rotor"
    },
    {
@@ -710,50 +620,50 @@
     {
      "id": "detumble_time",
      "req": 284.0,
-     "mean": 60.548611111111114,
-     "std": 12.991843708501422,
-     "min": 31.708333333333332,
-     "max": 75.10833333333333,
+     "mean": 56.50833333333333,
+     "std": 16.9094050693092,
+     "min": 10.175,
+     "max": 70.575,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ape_los_p9973",
      "req": 10.0,
-     "mean": 0.32029616646636105,
-     "std": 0.11740503181777434,
-     "min": 0.15179530870755406,
-     "max": 0.5577546311010628,
+     "mean": 0.3261873856642029,
+     "std": 0.10716467275961028,
+     "min": 0.17741359482197755,
+     "max": 0.5554169516500082,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ake_los_p9973",
      "req": 5.0,
-     "mean": 0.3168034553782055,
-     "std": 0.11697637737213389,
-     "min": 0.14857102403924183,
-     "max": 0.5518505552854733,
+     "mean": 0.3207919367995835,
+     "std": 0.11039075749555871,
+     "min": 0.17633154698291276,
+     "max": 0.5506422902305151,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_mean",
      "req": 2.0,
-     "mean": 1.7682654388755237,
-     "std": 0.06444215877721939,
-     "min": 1.7238145302648826,
-     "max": 1.9554924856299023,
+     "mean": 1.7659350153184858,
+     "std": 0.06746725469574684,
+     "min": 1.7138167760296206,
+     "max": 1.9304551037237816,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 4.967960154006877,
-     "std": 0.5829783362018649,
-     "min": 4.20232551218259,
-     "max": 5.961834102258857,
+     "mean": 3.8299930538347944,
+     "std": 0.6434408550422367,
+     "min": 2.7805872239651563,
+     "max": 4.561385021456973,
      "pass_rate": null,
      "pass": null
     },
@@ -775,16 +685,15 @@
   "feasible": false,
   "gaps": [
    "detumble: power_peak (power)",
-   "budget: mass_kg 15.4 > 1.6",
-   "budget: volume_L 1.67 > 1",
-   "budget: mass_kg not closed: electronics, harness and brackets not stated"
+   "budget: mass_kg 11.4 > 1.6",
+   "budget: volume_L 1.55 > 1"
   ],
   "fault_gaps": [],
   "budget": {
-   "mass_kg": 15.359638972041017,
-   "power_W": 6.592158698158715,
-   "volume_L": 1.6735243506074422,
-   "electronics_harness_kg": null
+   "mass_kg": 11.39572503558293,
+   "power_W": 4.781146540697776,
+   "volume_L": 1.54960130215331,
+   "electronics_harness_kg": 1.5366415616219318
   },
   "methods": {
    "detumble": "rcs",
@@ -803,7 +712,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 1.3916666666666666,
+     "value": 2.625,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -812,7 +721,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.1453104108592803,
+     "value": 0.14382466728054666,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -821,7 +730,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.14469703426429242,
+     "value": 0.14067657350710752,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -830,7 +739,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.7306531898119806,
+     "value": 1.7235631694244302,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -848,7 +757,7 @@
     {
      "id": "propellant",
      "kind": "propellant",
-     "value": 0.08997208579325108,
+     "value": 0.10650801463879674,
      "unit": "g",
      "req": null,
      "req_key": "",
@@ -859,7 +768,7 @@
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 1.3916666666666666,
+     "value": 2.625,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -868,7 +777,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.1453104108592803,
+     "value": 0.14382466728054666,
      "unit": "deg",
      "req": 10.0,
      "req_key": "req.ape",
@@ -877,7 +786,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.14469703426429242,
+     "value": 0.14067657350710752,
      "unit": "deg",
      "req": 5.0,
      "req_key": "req.ake",
@@ -886,7 +795,7 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 1.7306531898119806,
+     "value": 1.7235631694244302,
      "unit": "W",
      "req": 2.0,
      "req_key": "req.pavg",
@@ -904,7 +813,7 @@
     {
      "id": "propellant",
      "kind": "propellant",
-     "value": 0.08997208579325108,
+     "value": 0.10650801463879674,
      "unit": "g",
      "req": null,
      "req_key": "",
@@ -918,7 +827,7 @@
     "mode": "detumble_rcs"
    },
    {
-    "t": 142.6,
+    "t": 157.20000000000002,
     "mode": "sun_acq_rotor"
    },
    {
@@ -932,60 +841,60 @@
     {
      "id": "detumble_time",
      "req": 284.0,
-     "mean": 4.291666666666667,
-     "std": 2.603853011414144,
-     "min": 1.4083333333333334,
-     "max": 9.658333333333333,
+     "mean": 3.0500000000000003,
+     "std": 1.192728389073141,
+     "min": 1.125,
+     "max": 4.908333333333333,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ape_los_p9973",
      "req": 10.0,
-     "mean": 0.3206827547836447,
-     "std": 0.1154067157120567,
-     "min": 0.14246369079975285,
-     "max": 0.5463276349971598,
+     "mean": 0.3154423752061602,
+     "std": 0.1113161286535564,
+     "min": 0.15996255379613125,
+     "max": 0.5288494826151787,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "ake_los_p9973",
      "req": 5.0,
-     "mean": 0.31754400982567726,
-     "std": 0.11442674055652385,
-     "min": 0.1400438834854801,
-     "max": 0.5398888913660782,
+     "mean": 0.3095328323439988,
+     "std": 0.10853369904126496,
+     "min": 0.15750936203589813,
+     "max": 0.5267295519094707,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_mean",
      "req": 2.0,
-     "mean": 1.7497498092149337,
-     "std": 0.03595255161232665,
-     "min": 1.7098563963035536,
-     "max": 1.8046501029039088,
+     "mean": 1.759262889141822,
+     "std": 0.061278696786061966,
+     "min": 1.7043468798350692,
+     "max": 1.8800770087446586,
      "pass_rate": 1.0,
      "pass": true
     },
     {
      "id": "power_peak",
      "req": null,
-     "mean": 5.229795089952778,
-     "std": 0.6064376436587929,
-     "min": 3.9541177732508497,
-     "max": 6.012644544026257,
+     "mean": 4.444548610466997,
+     "std": 0.28783138506100076,
+     "min": 3.7038654515026983,
+     "max": 4.6,
      "pass_rate": null,
      "pass": null
     },
     {
      "id": "propellant",
      "req": null,
-     "mean": 0.08398783501197264,
-     "std": 0.01710559520629875,
-     "min": 0.052166366711147084,
-     "max": 0.1140903551310042,
+     "mean": 0.08702852096643804,
+     "std": 0.013085972497330518,
+     "min": 0.05953587376322017,
+     "max": 0.10360595143890508,
      "pass_rate": null,
      "pass": null
     }

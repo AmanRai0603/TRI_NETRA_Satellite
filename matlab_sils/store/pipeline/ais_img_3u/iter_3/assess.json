@@ -39,69 +39,65 @@
    "gaps": [
     "sun_acquisition: sun_acquisition_time (performance), sun_angle_p95 (performance)",
     "sun_referencing: sun_ape_p9973 (performance)",
-    "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance)",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance)"
    ],
    "budget": {
-    "mass_kg": 1.4141896005068293,
+    "mass_kg": 1.666757231354034,
     "power_W": 4.7831337842610315,
-    "volume_L": 0.01932535137044128,
-    "electronics_harness_kg": null
+    "volume_L": 0.019325351370441293,
+    "electronics_harness_kg": 0.2525676308472045
    }
   },
   "mtq_fmr": {
    "feasible": false,
    "gaps": [
     "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance)",
-    "budget: mass_kg 8.46 > 1.85",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 9.8 > 1.85"
    ],
    "budget": {
-    "mass_kg": 8.463820590166106,
+    "mass_kg": 9.800946834807046,
     "power_W": 9.096807990556224,
-    "volume_L": 0.5473253513704412,
-    "electronics_harness_kg": null
+    "volume_L": 0.5473253513704414,
+    "electronics_harness_kg": 1.33712624464094
    }
   },
   "mtq_fmr_rcs": {
    "feasible": false,
    "gaps": [
     "nadir_pointing: ape_los_p9973 (performance), rate_stability_p9973 (performance)",
-    "budget: mass_kg 9 > 1.85",
-    "budget: volume_L 1.39 > 1",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 10.4 > 1.85",
+    "budget: volume_L 1.39 > 1"
    ],
    "budget": {
-    "mass_kg": 8.99762607726042,
-    "power_W": 9.146807990556223,
+    "mass_kg": 10.428357772978607,
+    "power_W": 9.146807990556225,
     "volume_L": 1.3944880785348834,
-    "electronics_harness_kg": null
+    "electronics_harness_kg": 1.4307316957181864
    }
   },
   "mtq_rw": {
    "feasible": false,
    "gaps": [
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 2.12 > 1.85"
    ],
    "budget": {
-    "mass_kg": 1.7921896005068294,
+    "mass_kg": 2.116757231354034,
     "power_W": 5.113133784261032,
     "volume_L": 0.24432535137044126,
-    "electronics_harness_kg": null
+    "electronics_harness_kg": 0.3245676308472045
    }
   },
   "mtq_rw_rcs": {
    "feasible": false,
    "gaps": [
-    "budget: mass_kg 2.33 > 1.85",
-    "budget: volume_L 1.09 > 1",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 2.74 > 1.85",
+    "budget: volume_L 1.09 > 1"
    ],
    "budget": {
-    "mass_kg": 2.325995087601144,
-    "power_W": 5.163133784261031,
+    "mass_kg": 2.744168169525595,
+    "power_W": 5.163133784261032,
     "volume_L": 1.0914880785348835,
-    "electronics_harness_kg": null
+    "electronics_harness_kg": 0.418173081924451
    }
   },
   "mtq_cmg": {
@@ -110,14 +106,13 @@
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 2.67 > 1.85",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 3.17 > 1.85"
    ],
    "budget": {
-    "mass_kg": 2.674189600506829,
-    "power_W": 8.78313378426103,
-    "volume_L": 0.8193253513704413,
-    "electronics_harness_kg": null
+    "mass_kg": 3.1667572313540333,
+    "power_W": 8.783133784261032,
+    "volume_L": 0.8193253513704414,
+    "electronics_harness_kg": 0.49256763084720456
    }
   },
   "mtq_cmg_rcs": {
@@ -126,15 +121,14 @@
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 3.21 > 1.85",
-    "budget: volume_L 1.67 > 1",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 3.79 > 1.85",
+    "budget: volume_L 1.67 > 1"
    ],
    "budget": {
-    "mass_kg": 3.2079950876011436,
+    "mass_kg": 3.7941681695255944,
     "power_W": 8.833133784261031,
-    "volume_L": 1.6664880785348835,
-    "electronics_harness_kg": null
+    "volume_L": 1.6664880785348837,
+    "electronics_harness_kg": 0.5861730819244511
    }
   },
   "mtq_vscmg": {
@@ -143,14 +137,13 @@
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 2.67 > 1.85",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 3.17 > 1.85"
    ],
    "budget": {
-    "mass_kg": 2.674189600506829,
-    "power_W": 8.78313378426103,
-    "volume_L": 0.8193253513704413,
-    "electronics_harness_kg": null
+    "mass_kg": 3.1667572313540333,
+    "power_W": 8.783133784261032,
+    "volume_L": 0.8193253513704414,
+    "electronics_harness_kg": 0.49256763084720456
    }
   },
   "mtq_vscmg_rcs": {
@@ -159,15 +152,14 @@
     "sun_acquisition: power_mean (power)",
     "sun_referencing: power_mean (power)",
     "nadir_pointing: power_mean (power)",
-    "budget: mass_kg 3.21 > 1.85",
-    "budget: volume_L 1.67 > 1",
-    "budget: mass_kg not closed: electronics, harness and brackets not stated"
+    "budget: mass_kg 3.79 > 1.85",
+    "budget: volume_L 1.67 > 1"
    ],
    "budget": {
-    "mass_kg": 3.2079950876011436,
+    "mass_kg": 3.7941681695255944,
     "power_W": 8.833133784261031,
-    "volume_L": 1.6664880785348835,
-    "electronics_harness_kg": null
+    "volume_L": 1.6664880785348837,
+    "electronics_harness_kg": 0.5861730819244511
    }
   }
  },
@@ -197,13 +189,13 @@
   {
    "mode": "sun_acquisition",
    "option": "mtq",
-   "alg": "sunspin_deruiter2011@spin_rate_dps=4,ss_gain=0.3",
+   "alg": "sunspin_damped@spin_rate_dps=2,ss_gain=3",
    "feasible": false,
    "failing": {
     "sun_acquisition_time": "performance",
     "sun_angle_p95": "performance"
    },
-   "objective": 89.02333333333334,
+   "objective": 72.04,
    "objective_id": "sun_acquisition_time",
    "objective_req": 95.0,
    "variants": [
@@ -214,8 +206,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 118.07333333333334,
-     "violation": 16.85425927303262
+     "objective": 78.62333333333335,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2",
@@ -224,8 +216,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 93.45666666666668,
-     "violation": 16.85425927303262
+     "objective": 95.15666666666668,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2_e2",
@@ -234,8 +226,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 93.45666666666668,
-     "violation": 16.85425927303262
+     "objective": 125.02333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_deruiter2011",
@@ -244,8 +236,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 107.75666666666667,
-     "violation": 16.85425927303262
+     "objective": 81.97333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sun_boresight_celani2026",
@@ -255,7 +247,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=2,ss_gain=0.3",
@@ -265,27 +257,27 @@
       "sun_angle_p95": "performance"
      },
      "objective": null,
-     "violation": 13.276420846262493
+     "violation": 13.397717073675135
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=2,ss_gain=1",
      "feasible": false,
      "failing": {
-      "sun_acquisition_time": "performance",
-      "sun_angle_p95": "performance"
+      "sun_angle_p95": "performance",
+      "sun_acquisition_time": "performance"
      },
-     "objective": 118.02333333333334,
-     "violation": 12.010680172694745
+     "objective": 107.99000000000001,
+     "violation": 11.837397314876842
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=2,ss_gain=3",
      "feasible": false,
      "failing": {
-      "sun_angle_p95": "performance",
-      "sun_acquisition_time": "performance"
+      "sun_acquisition_time": "performance",
+      "sun_angle_p95": "performance"
      },
-     "objective": 100.60666666666667,
-     "violation": 1.0018182989421165
+     "objective": 72.04,
+     "violation": 13.658940287356328
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=4,ss_gain=0.3",
@@ -294,8 +286,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 115.84,
-     "violation": 0.7870492065355561
+     "objective": 117.70666666666668,
+     "violation": 1.3355652324296041
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=4,ss_gain=1",
@@ -304,8 +296,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 122.57333333333334,
-     "violation": 12.538341379995435
+     "objective": 123.22333333333334,
+     "violation": 13.055342208083674
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=4,ss_gain=3",
@@ -314,8 +306,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 124.14000000000001,
-     "violation": 12.77836811813234
+     "objective": 122.75666666666667,
+     "violation": 2.7518935755570464
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=6,ss_gain=0.3",
@@ -324,8 +316,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 105.07333333333334,
-     "violation": 16.85425927303262
+     "objective": 126.54,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=6,ss_gain=1",
@@ -334,8 +326,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 118.07333333333334,
-     "violation": 16.85425927303262
+     "objective": 78.62333333333335,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_damped@spin_rate_dps=6,ss_gain=3",
@@ -344,8 +336,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": null,
-     "violation": 16.85425927303262
+     "objective": 98.95666666666668,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=2,ss_gain=0.3",
@@ -355,7 +347,7 @@
       "sun_angle_p95": "performance"
      },
      "objective": null,
-     "violation": 12.91015240917568
+     "violation": 13.403166083913991
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=2,ss_gain=1",
@@ -364,8 +356,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 107.67333333333335,
-     "violation": 13.329566212662307
+     "objective": 102.54,
+     "violation": 13.135259230669819
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=2,ss_gain=3",
@@ -374,8 +366,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 102.90666666666668,
-     "violation": 12.612793827116517
+     "objective": 102.40666666666668,
+     "violation": 13.024286133861585
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=4,ss_gain=0.3",
@@ -384,8 +376,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 99.07333333333334,
-     "violation": 0.2996207885813531
+     "objective": 107.64000000000001,
+     "violation": 0.3927862391724184
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=4,ss_gain=1",
@@ -394,8 +386,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 102.05666666666667,
-     "violation": 0.6548428810708358
+     "objective": 113.87333333333335,
+     "violation": 11.729106711361325
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=4,ss_gain=3",
@@ -404,8 +396,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 100.59,
-     "violation": 11.326130804266084
+     "objective": 100.22333333333334,
+     "violation": 11.486731488621903
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=6,ss_gain=0.3",
@@ -414,8 +406,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 91.12333333333335,
-     "violation": 16.85425927303262
+     "objective": 95.02333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=6,ss_gain=1",
@@ -424,8 +416,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 93.45666666666668,
-     "violation": 16.85425927303262
+     "objective": 95.15666666666668,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2@spin_rate_dps=6,ss_gain=3",
@@ -434,8 +426,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 96.37333333333335,
-     "violation": 16.85425927303262
+     "objective": 113.27333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=2,ss_gain=0.3",
@@ -445,7 +437,7 @@
       "sun_angle_p95": "performance"
      },
      "objective": null,
-     "violation": 12.968079471436923
+     "violation": 13.403166083913991
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=2,ss_gain=1",
@@ -454,8 +446,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 95.69000000000001,
-     "violation": 13.329566212662307
+     "objective": 105.50666666666667,
+     "violation": 12.081856147341533
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=2,ss_gain=3",
@@ -464,8 +456,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 110.74000000000001,
-     "violation": 12.236517086706973
+     "objective": 109.12333333333335,
+     "violation": 12.02150178065319
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=4,ss_gain=0.3",
@@ -474,8 +466,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 99.07333333333334,
-     "violation": 0.2996207885813531
+     "objective": 107.64000000000001,
+     "violation": 0.3927862391724184
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=4,ss_gain=1",
@@ -484,8 +476,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 102.05666666666667,
-     "violation": 0.6548428810708358
+     "objective": 123.97333333333334,
+     "violation": 2.0340891675016755
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=4,ss_gain=3",
@@ -494,8 +486,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 120.27333333333334,
-     "violation": 1.5921658919853827
+     "objective": 120.95666666666668,
+     "violation": 1.759959558797342
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=6,ss_gain=0.3",
@@ -504,8 +496,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 91.12333333333335,
-     "violation": 16.85425927303262
+     "objective": 125.97333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=6,ss_gain=1",
@@ -514,8 +506,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 93.45666666666668,
-     "violation": 16.85425927303262
+     "objective": 125.02333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_l1l2_e2@spin_rate_dps=6,ss_gain=3",
@@ -524,8 +516,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 96.37333333333335,
-     "violation": 16.85425927303262
+     "objective": 123.97333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=2,ss_gain=0.3",
@@ -535,7 +527,7 @@
       "sun_angle_p95": "performance"
      },
      "objective": null,
-     "violation": 13.46893777515141
+     "violation": 13.045604302931753
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=2,ss_gain=1",
@@ -545,7 +537,7 @@
       "sun_angle_p95": "performance"
      },
      "objective": null,
-     "violation": 16.382122637656003
+     "violation": 15.23320815642662
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=2,ss_gain=3",
@@ -555,7 +547,7 @@
       "sun_angle_p95": "performance"
      },
      "objective": null,
-     "violation": 16.294109653566252
+     "violation": 17.216177900621588
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=4,ss_gain=0.3",
@@ -564,8 +556,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 89.02333333333334,
-     "violation": 13.923872321048622
+     "objective": 118.22333333333334,
+     "violation": 13.545176737830353
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=4,ss_gain=1",
@@ -574,8 +566,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 122.82333333333334,
-     "violation": 16.092795458806776
+     "objective": null,
+     "violation": 17.05177244579984
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=4,ss_gain=3",
@@ -585,7 +577,7 @@
       "sun_angle_p95": "performance"
      },
      "objective": null,
-     "violation": 15.215595157902952
+     "violation": 16.33252850372695
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=6,ss_gain=0.3",
@@ -594,8 +586,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 98.50666666666667,
-     "violation": 16.85425927303262
+     "objective": 120.42333333333335,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=6,ss_gain=1",
@@ -604,8 +596,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 107.75666666666667,
-     "violation": 16.85425927303262
+     "objective": 81.97333333333334,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sunspin_deruiter2011@spin_rate_dps=6,ss_gain=3",
@@ -614,8 +606,8 @@
       "sun_acquisition_time": "performance",
       "sun_angle_p95": "performance"
      },
-     "objective": 117.52333333333334,
-     "violation": 16.85425927303262
+     "objective": 112.20666666666668,
+     "violation": 13.701650404995513
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=2,ss_gain=0.3",
@@ -625,7 +617,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=2,ss_gain=1",
@@ -635,7 +627,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=2,ss_gain=3",
@@ -645,7 +637,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=4,ss_gain=0.3",
@@ -655,7 +647,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=4,ss_gain=1",
@@ -665,7 +657,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=4,ss_gain=3",
@@ -675,7 +667,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=6,ss_gain=0.3",
@@ -685,7 +677,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=6,ss_gain=1",
@@ -695,7 +687,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     },
     {
      "alg": "sun_boresight_celani2026@spin_rate_dps=6,ss_gain=3",
@@ -705,7 +697,7 @@
       "sun_acquisition_time": "performance"
      },
      "objective": 103.47333333333334,
-     "violation": 3.687575807134623
+     "violation": 3.6875758071281846
     }
    ]
   },
@@ -761,7 +753,7 @@
    "failing": {
     "sun_ape_p9973": "performance"
    },
-   "objective": 19.643268112265588,
+   "objective": 19.64326811475375,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0,
    "variants": [
@@ -771,8 +763,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_lqr",
@@ -780,8 +772,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_smc",
@@ -789,8 +781,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_rate_damp",
@@ -798,8 +790,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_lovera2004",
@@ -807,8 +799,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 165.53784238110052,
-     "violation": 32.1075684762201
+     "objective": 165.5378575317673,
+     "violation": 32.10757150635346
     },
     {
      "alg": "mtq_celani2015",
@@ -816,8 +808,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_avanzini2021",
@@ -825,8 +817,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_celani2026",
@@ -834,8 +826,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 89.11237248957026,
-     "violation": 16.82247449791405
+     "objective": 89.11237252382436,
+     "violation": 16.822474504764873
     },
     {
      "alg": "mtq_tango2013",
@@ -843,8 +835,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 162.4580739516099,
-     "violation": 31.491614790321975
+     "objective": 162.45807411616315,
+     "violation": 31.49161482323263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -852,8 +844,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -861,8 +853,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -870,8 +862,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -879,8 +871,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -888,8 +880,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -897,8 +889,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -906,8 +898,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -915,8 +907,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -924,8 +916,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -933,8 +925,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -942,8 +934,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -951,8 +943,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -960,8 +952,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -969,8 +961,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -978,8 +970,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -987,8 +979,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -996,8 +988,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -1005,8 +997,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1014,8 +1006,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1023,8 +1015,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1032,8 +1024,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1041,8 +1033,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1050,8 +1042,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -1059,8 +1051,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1068,8 +1060,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1077,8 +1069,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -1086,8 +1078,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.5377873482796,
-     "violation": 34.707557469655924
+     "objective": 178.5377873491987,
+     "violation": 34.70755746983974
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1095,8 +1087,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1104,8 +1096,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1113,8 +1105,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1122,8 +1114,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1131,8 +1123,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -1140,8 +1132,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1149,8 +1141,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1158,8 +1150,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -1167,8 +1159,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1176,8 +1168,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1185,8 +1177,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1194,8 +1186,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1203,8 +1195,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1212,8 +1204,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -1221,8 +1213,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1230,8 +1222,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1239,8 +1231,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -1248,8 +1240,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1257,8 +1249,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1266,8 +1258,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1275,8 +1267,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1284,8 +1276,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1293,8 +1285,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -1302,8 +1294,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1311,8 +1303,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1320,8 +1312,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -1329,8 +1321,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.49517295575143,
-     "violation": 34.499034591150284
+     "objective": 177.49517295596348,
+     "violation": 34.4990345911927
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1338,8 +1330,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1347,8 +1339,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1356,8 +1348,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1365,8 +1357,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1374,8 +1366,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -1383,8 +1375,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1392,8 +1384,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1401,8 +1393,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -1410,8 +1402,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1419,8 +1411,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1428,8 +1420,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1437,8 +1429,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1446,8 +1438,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1455,8 +1447,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -1464,8 +1456,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1473,8 +1465,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1482,8 +1474,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -1491,8 +1483,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1500,8 +1492,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1509,8 +1501,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1518,8 +1510,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1527,8 +1519,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1536,8 +1528,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -1545,8 +1537,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1554,8 +1546,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1563,8 +1555,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -1572,8 +1564,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 171.17889028443298,
-     "violation": 33.235778056886595
+     "objective": 171.17889028444418,
+     "violation": 33.23577805688883
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1581,8 +1573,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1590,8 +1582,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1599,8 +1591,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1608,8 +1600,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1617,8 +1609,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -1626,8 +1618,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1635,8 +1627,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1644,8 +1636,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -1653,8 +1645,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1662,8 +1654,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1671,8 +1663,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1680,8 +1672,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1689,8 +1681,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1698,8 +1690,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -1707,8 +1699,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1716,8 +1708,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1725,8 +1717,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -1734,8 +1726,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1743,8 +1735,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1752,8 +1744,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1761,8 +1753,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1770,8 +1762,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1779,8 +1771,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -1788,8 +1780,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1797,8 +1789,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1806,8 +1798,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -1815,8 +1807,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 154.9114603418207,
-     "violation": 29.982292068364142
+     "objective": 154.9114603420482,
+     "violation": 29.98229206840964
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1824,8 +1816,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 136.49078106757267,
-     "violation": 26.298156213514535
+     "objective": 136.49078106729368,
+     "violation": 26.298156213458736
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1833,8 +1825,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 136.49078106757267,
-     "violation": 26.298156213514535
+     "objective": 136.49078106729368,
+     "violation": 26.298156213458736
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1842,8 +1834,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 136.49078106757267,
-     "violation": 26.298156213514535
+     "objective": 136.49078106729368,
+     "violation": 26.298156213458736
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1851,8 +1843,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 143.44005437246594,
-     "violation": 27.688010874493187
+     "objective": 143.4400543723519,
+     "violation": 27.688010874470383
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1860,8 +1852,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 143.44005437246594,
-     "violation": 27.688010874493187
+     "objective": 143.4400543723519,
+     "violation": 27.688010874470383
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -1869,8 +1861,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 143.44005437246594,
-     "violation": 27.688010874493187
+     "objective": 143.4400543723519,
+     "violation": 27.688010874470383
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1878,8 +1870,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 164.14440287347742,
-     "violation": 31.828880574695482
+     "objective": 164.14440287406725,
+     "violation": 31.828880574813454
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1887,8 +1879,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 164.14440287347742,
-     "violation": 31.828880574695482
+     "objective": 164.14440287406725,
+     "violation": 31.828880574813454
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -1896,8 +1888,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 164.14440287347742,
-     "violation": 31.828880574695482
+     "objective": 164.14440287406725,
+     "violation": 31.828880574813454
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1905,8 +1897,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 175.56480918660247,
-     "violation": 34.1129618373205
+     "objective": 175.56480918660068,
+     "violation": 34.112961837320135
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1914,8 +1906,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 175.56480918660247,
-     "violation": 34.1129618373205
+     "objective": 175.56480918660068,
+     "violation": 34.112961837320135
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -1923,8 +1915,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 175.56480918660247,
-     "violation": 34.1129618373205
+     "objective": 175.56480918660068,
+     "violation": 34.112961837320135
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -1932,8 +1924,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 165.53784238110052,
-     "violation": 32.1075684762201
+     "objective": 165.5378575317673,
+     "violation": 32.10757150635346
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -1941,8 +1933,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 165.53784238110052,
-     "violation": 32.1075684762201
+     "objective": 165.5378575317673,
+     "violation": 32.10757150635346
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -1950,8 +1942,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 165.53784238110052,
-     "violation": 32.1075684762201
+     "objective": 165.5378575317673,
+     "violation": 32.10757150635346
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -1959,8 +1951,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.30137552826295,
-     "violation": 34.26027510565259
+     "objective": 176.30137558479456,
+     "violation": 34.26027511695891
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -1968,8 +1960,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.30137552826295,
-     "violation": 34.26027510565259
+     "objective": 176.30137558479456,
+     "violation": 34.26027511695891
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -1977,8 +1969,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.30137552826295,
-     "violation": 34.26027510565259
+     "objective": 176.30137558479456,
+     "violation": 34.26027511695891
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -1986,8 +1978,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 168.55459280633872,
-     "violation": 32.710918561267746
+     "objective": 169.76450389111403,
+     "violation": 32.952900778222805
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -1995,8 +1987,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 175.43874036308299,
-     "violation": 34.0877480726166
+     "objective": 175.43874024478444,
+     "violation": 34.08774804895689
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2004,8 +1996,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 155.96810325798705,
-     "violation": 30.19362065159741
+     "objective": 155.9681006812967,
+     "violation": 30.19362013625934
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2013,8 +2005,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 155.65466932358794,
-     "violation": 30.130933864717587
+     "objective": 155.65467691778662,
+     "violation": 30.130935383557322
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2022,8 +2014,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 155.65466932358794,
-     "violation": 30.130933864717587
+     "objective": 155.65467691778662,
+     "violation": 30.130935383557322
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -2031,8 +2023,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 164.3663024826839,
-     "violation": 31.87326049653678
+     "objective": 164.366302456568,
+     "violation": 31.8732604913136
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2040,8 +2032,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 173.83821880133124,
-     "violation": 33.767643760266246
+     "objective": 173.8382186738421,
+     "violation": 33.76764373476842
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2049,8 +2041,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 173.83821880133124,
-     "violation": 33.767643760266246
+     "objective": 173.8382186738421,
+     "violation": 33.76764373476842
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -2058,8 +2050,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 173.83821880133124,
-     "violation": 33.767643760266246
+     "objective": 173.8382186738421,
+     "violation": 33.76764373476842
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2067,8 +2059,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 71.39681634785418,
-     "violation": 13.279363269570837
+     "objective": 71.39681634764396,
+     "violation": 13.279363269528792
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2076,8 +2068,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 71.39681634785418,
-     "violation": 13.279363269570837
+     "objective": 71.39681634764396,
+     "violation": 13.279363269528792
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2085,8 +2077,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 71.39681634785418,
-     "violation": 13.279363269570837
+     "objective": 71.39681634764396,
+     "violation": 13.279363269528792
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2094,8 +2086,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 100.29406735118741,
-     "violation": 19.05881347023748
+     "objective": 100.2938597242002,
+     "violation": 19.05877194484004
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2103,8 +2095,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 100.29406735118741,
-     "violation": 19.05881347023748
+     "objective": 100.2938597242002,
+     "violation": 19.05877194484004
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -2112,8 +2104,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 100.29406735118741,
-     "violation": 19.05881347023748
+     "objective": 100.2938597242002,
+     "violation": 19.05877194484004
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2121,8 +2113,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 68.29988354412234,
-     "violation": 12.659976708824468
+     "objective": 68.29988353352567,
+     "violation": 12.659976706705134
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2130,8 +2122,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 68.29988354412234,
-     "violation": 12.659976708824468
+     "objective": 68.29988353352567,
+     "violation": 12.659976706705134
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -2139,8 +2131,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 68.29988354412234,
-     "violation": 12.659976708824468
+     "objective": 68.29988353352567,
+     "violation": 12.659976706705134
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2148,8 +2140,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 70.2956819268707,
-     "violation": 13.05913638537414
+     "objective": 70.29568192489508,
+     "violation": 13.059136384979016
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2157,8 +2149,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 70.2956819268707,
-     "violation": 13.05913638537414
+     "objective": 70.29568192489508,
+     "violation": 13.059136384979016
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2166,8 +2158,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 70.2956819268707,
-     "violation": 13.05913638537414
+     "objective": 70.29568192489508,
+     "violation": 13.059136384979016
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2175,8 +2167,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2184,8 +2176,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -2193,8 +2185,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2202,8 +2194,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 145.9740133439417,
-     "violation": 28.194802668788338
+     "objective": 145.97400690812526,
+     "violation": 28.19480138162505
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2211,8 +2203,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 145.9740133439417,
-     "violation": 28.194802668788338
+     "objective": 145.97400690812526,
+     "violation": 28.19480138162505
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -2220,8 +2212,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 145.9740133439417,
-     "violation": 28.194802668788338
+     "objective": 145.97400690812526,
+     "violation": 28.19480138162505
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2229,8 +2221,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 152.97161030725434,
-     "violation": 29.594322061450868
+     "objective": 153.00859698445126,
+     "violation": 29.601719396890253
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2238,8 +2230,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 152.97161030725434,
-     "violation": 29.594322061450868
+     "objective": 153.00859698445126,
+     "violation": 29.601719396890253
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2247,8 +2239,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 152.97161030725434,
-     "violation": 29.594322061450868
+     "objective": 153.00859698445126,
+     "violation": 29.601719396890253
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2256,8 +2248,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.45546180333235,
-     "violation": 34.691092360666474
+     "objective": 178.45546179997078,
+     "violation": 34.69109235999416
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2265,8 +2257,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.45546180333235,
-     "violation": 34.691092360666474
+     "objective": 178.45546179997078,
+     "violation": 34.69109235999416
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -2274,8 +2266,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.45546180333235,
-     "violation": 34.691092360666474
+     "objective": 178.45546179997078,
+     "violation": 34.69109235999416
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2283,8 +2275,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.9550276747928,
-     "violation": 33.99100553495856
+     "objective": 174.95463204413986,
+     "violation": 33.990926408827974
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2292,8 +2284,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.9550276747928,
-     "violation": 33.99100553495856
+     "objective": 174.95463204413986,
+     "violation": 33.990926408827974
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -2301,8 +2293,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.9550276747928,
-     "violation": 33.99100553495856
+     "objective": 174.95463204413986,
+     "violation": 33.990926408827974
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2310,8 +2302,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 71.39681634785418,
-     "violation": 13.279363269570837
+     "objective": 71.39681634764396,
+     "violation": 13.279363269528792
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2319,8 +2311,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 71.39681634785418,
-     "violation": 13.279363269570837
+     "objective": 71.39681634764396,
+     "violation": 13.279363269528792
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2328,8 +2320,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 71.39681634785418,
-     "violation": 13.279363269570837
+     "objective": 71.39681634764396,
+     "violation": 13.279363269528792
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2337,8 +2329,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 100.29406735118741,
-     "violation": 19.05881347023748
+     "objective": 100.2938597242002,
+     "violation": 19.05877194484004
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2346,8 +2338,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 100.29406735118741,
-     "violation": 19.05881347023748
+     "objective": 100.2938597242002,
+     "violation": 19.05877194484004
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -2355,8 +2347,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 100.29406735118741,
-     "violation": 19.05881347023748
+     "objective": 100.2938597242002,
+     "violation": 19.05877194484004
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2364,8 +2356,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 68.29988354412234,
-     "violation": 12.659976708824468
+     "objective": 68.29988353352567,
+     "violation": 12.659976706705134
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2373,8 +2365,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 68.29988354412234,
-     "violation": 12.659976708824468
+     "objective": 68.29988353352567,
+     "violation": 12.659976706705134
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -2382,8 +2374,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 68.29988354412234,
-     "violation": 12.659976708824468
+     "objective": 68.29988353352567,
+     "violation": 12.659976706705134
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2391,8 +2383,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 70.2956819268707,
-     "violation": 13.05913638537414
+     "objective": 70.29568192489508,
+     "violation": 13.059136384979016
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2400,8 +2392,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 70.2956819268707,
-     "violation": 13.05913638537414
+     "objective": 70.29568192489508,
+     "violation": 13.059136384979016
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2409,8 +2401,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 70.2956819268707,
-     "violation": 13.05913638537414
+     "objective": 70.29568192489508,
+     "violation": 13.059136384979016
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2418,8 +2410,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2427,8 +2419,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -2436,8 +2428,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 93.22018058566343,
-     "violation": 17.644036117132686
+     "objective": 93.22020921094432,
+     "violation": 17.644041842188862
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2445,8 +2437,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 145.9740133439417,
-     "violation": 28.194802668788338
+     "objective": 145.97400690812526,
+     "violation": 28.19480138162505
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2454,8 +2446,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 145.9740133439417,
-     "violation": 28.194802668788338
+     "objective": 145.97400690812526,
+     "violation": 28.19480138162505
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -2463,8 +2455,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 145.9740133439417,
-     "violation": 28.194802668788338
+     "objective": 145.97400690812526,
+     "violation": 28.19480138162505
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2472,8 +2464,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 152.97161030725434,
-     "violation": 29.594322061450868
+     "objective": 153.00859698445126,
+     "violation": 29.601719396890253
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2481,8 +2473,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 152.97161030725434,
-     "violation": 29.594322061450868
+     "objective": 153.00859698445126,
+     "violation": 29.601719396890253
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2490,8 +2482,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 152.97161030725434,
-     "violation": 29.594322061450868
+     "objective": 153.00859698445126,
+     "violation": 29.601719396890253
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2499,8 +2491,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.45546180333235,
-     "violation": 34.691092360666474
+     "objective": 178.45546179997078,
+     "violation": 34.69109235999416
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2508,8 +2500,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.45546180333235,
-     "violation": 34.691092360666474
+     "objective": 178.45546179997078,
+     "violation": 34.69109235999416
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -2517,8 +2509,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 178.45546180333235,
-     "violation": 34.691092360666474
+     "objective": 178.45546179997078,
+     "violation": 34.69109235999416
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2526,8 +2518,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.9550276747928,
-     "violation": 33.99100553495856
+     "objective": 174.95463204413986,
+     "violation": 33.990926408827974
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2535,8 +2527,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.9550276747928,
-     "violation": 33.99100553495856
+     "objective": 174.95463204413986,
+     "violation": 33.990926408827974
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -2544,8 +2536,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.9550276747928,
-     "violation": 33.99100553495856
+     "objective": 174.95463204413986,
+     "violation": 33.990926408827974
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2553,8 +2545,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 63.83166826589915,
-     "violation": 11.76633365317983
+     "objective": 63.83166826561747,
+     "violation": 11.766333653123494
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2562,8 +2554,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 63.83166826589915,
-     "violation": 11.76633365317983
+     "objective": 63.83166826561747,
+     "violation": 11.766333653123494
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2571,8 +2563,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 63.83166826589915,
-     "violation": 11.76633365317983
+     "objective": 63.83166826561747,
+     "violation": 11.766333653123494
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2580,8 +2572,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 109.51264006362241,
-     "violation": 20.90252801272448
+     "objective": 109.51263861624042,
+     "violation": 20.902527723248085
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2589,8 +2581,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 109.51264006362241,
-     "violation": 20.90252801272448
+     "objective": 109.51263861624042,
+     "violation": 20.902527723248085
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -2598,8 +2590,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 109.51264006362241,
-     "violation": 20.90252801272448
+     "objective": 109.51263861624042,
+     "violation": 20.902527723248085
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2607,8 +2599,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 84.40777331292877,
-     "violation": 15.881554662585753
+     "objective": 84.40777333447711,
+     "violation": 15.881554666895422
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2616,8 +2608,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 84.40777331292877,
-     "violation": 15.881554662585753
+     "objective": 84.40777333447711,
+     "violation": 15.881554666895422
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -2625,8 +2617,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 84.40777331292877,
-     "violation": 15.881554662585753
+     "objective": 84.40777333447711,
+     "violation": 15.881554666895422
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2634,8 +2626,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 99.74802663182992,
-     "violation": 18.949605326365983
+     "objective": 99.74802663182216,
+     "violation": 18.94960532636443
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2643,8 +2635,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 99.74802663182992,
-     "violation": 18.949605326365983
+     "objective": 99.74802663182216,
+     "violation": 18.94960532636443
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2652,8 +2644,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 99.74802663182992,
-     "violation": 18.949605326365983
+     "objective": 99.74802663182216,
+     "violation": 18.94960532636443
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2661,8 +2653,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 89.11237248957026,
-     "violation": 16.82247449791405
+     "objective": 89.11237252382436,
+     "violation": 16.822474504764873
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2670,8 +2662,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 89.11237248957026,
-     "violation": 16.82247449791405
+     "objective": 89.11237252382436,
+     "violation": 16.822474504764873
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -2679,8 +2671,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 89.11237248957026,
-     "violation": 16.82247449791405
+     "objective": 89.11237252382436,
+     "violation": 16.822474504764873
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2688,8 +2680,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 166.67399237292716,
-     "violation": 32.33479847458543
+     "objective": 166.67408121092407,
+     "violation": 32.334816242184814
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2697,8 +2689,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 166.67399237292716,
-     "violation": 32.33479847458543
+     "objective": 166.67408121092407,
+     "violation": 32.334816242184814
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -2706,8 +2698,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 166.67399237292716,
-     "violation": 32.33479847458543
+     "objective": 166.67408121092407,
+     "violation": 32.334816242184814
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2715,8 +2707,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 19.643268112265588,
-     "violation": 2.9286536224531177
+     "objective": 19.64326811475375,
+     "violation": 2.92865362295075
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2724,8 +2716,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 19.643268112265588,
-     "violation": 2.9286536224531177
+     "objective": 19.64326811475375,
+     "violation": 2.92865362295075
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2733,8 +2725,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 19.643268112265588,
-     "violation": 2.9286536224531177
+     "objective": 19.64326811475375,
+     "violation": 2.92865362295075
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2742,8 +2734,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 123.87133890535875,
-     "violation": 23.77426778107175
+     "objective": 123.87133890493587,
+     "violation": 23.774267780987174
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2751,8 +2743,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 123.87133890535875,
-     "violation": 23.77426778107175
+     "objective": 123.87133890493587,
+     "violation": 23.774267780987174
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -2760,8 +2752,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 123.87133890535875,
-     "violation": 23.77426778107175
+     "objective": 123.87133890493587,
+     "violation": 23.774267780987174
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2769,8 +2761,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 117.92171993570565,
-     "violation": 22.584343987141132
+     "objective": 117.9217199425775,
+     "violation": 22.5843439885155
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2778,8 +2770,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 117.92171993570565,
-     "violation": 22.584343987141132
+     "objective": 117.9217199425775,
+     "violation": 22.5843439885155
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -2787,8 +2779,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 117.92171993570565,
-     "violation": 22.584343987141132
+     "objective": 117.9217199425775,
+     "violation": 22.5843439885155
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2796,8 +2788,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 163.38595312432528,
-     "violation": 31.677190624865055
+     "objective": 163.38595312423905,
+     "violation": 31.67719062484781
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2805,8 +2797,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 163.38595312432528,
-     "violation": 31.677190624865055
+     "objective": 163.38595312423905,
+     "violation": 31.67719062484781
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2814,8 +2806,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 163.38595312432528,
-     "violation": 31.677190624865055
+     "objective": 163.38595312423905,
+     "violation": 31.67719062484781
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2823,8 +2815,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 140.14946138429772,
-     "violation": 27.029892276859545
+     "objective": 140.14946138397704,
+     "violation": 27.029892276795408
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2832,8 +2824,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 140.14946138429772,
-     "violation": 27.029892276859545
+     "objective": 140.14946138397704,
+     "violation": 27.029892276795408
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -2841,8 +2833,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 140.14946138429772,
-     "violation": 27.029892276859545
+     "objective": 140.14946138397704,
+     "violation": 27.029892276795408
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2850,8 +2842,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 55.06207445497709,
-     "violation": 10.01241489099542
+     "objective": 55.06207445507909,
+     "violation": 10.012414891015819
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2859,8 +2851,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 55.06207445497709,
-     "violation": 10.01241489099542
+     "objective": 55.06207445507909,
+     "violation": 10.012414891015819
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -2868,8 +2860,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 55.06207445497709,
-     "violation": 10.01241489099542
+     "objective": 55.06207445507909,
+     "violation": 10.012414891015819
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2877,8 +2869,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.7130722802999,
-     "violation": 33.942614456059985
+     "objective": 174.71307228034922,
+     "violation": 33.94261445606985
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2886,8 +2878,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.7130722802999,
-     "violation": 33.942614456059985
+     "objective": 174.71307228034922,
+     "violation": 33.94261445606985
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2895,8 +2887,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 174.7130722802999,
-     "violation": 33.942614456059985
+     "objective": 174.71307228034922,
+     "violation": 33.94261445606985
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2904,8 +2896,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 162.4580739516099,
-     "violation": 31.491614790321975
+     "objective": 162.45807411616315,
+     "violation": 31.49161482323263
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2913,8 +2905,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 162.4580739516099,
-     "violation": 31.491614790321975
+     "objective": 162.45807411616315,
+     "violation": 31.49161482323263
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -2922,8 +2914,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 162.4580739516099,
-     "violation": 31.491614790321975
+     "objective": 162.45807411616315,
+     "violation": 31.49161482323263
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -2931,8 +2923,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 165.28203925903597,
-     "violation": 32.056407851807194
+     "objective": 165.2819286378659,
+     "violation": 32.05638572757318
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -2940,8 +2932,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 165.28203925903597,
-     "violation": 32.056407851807194
+     "objective": 165.2819286378659,
+     "violation": 32.05638572757318
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -2949,8 +2941,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 165.28203925903597,
-     "violation": 32.056407851807194
+     "objective": 165.2819286378659,
+     "violation": 32.05638572757318
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -2958,8 +2950,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 169.86564222582496,
-     "violation": 32.97312844516499
+     "objective": 172.67626342698526,
+     "violation": 33.535252685397055
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -2967,8 +2959,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 175.22124815887463,
-     "violation": 34.044249631774925
+     "objective": 175.22124813496833,
+     "violation": 34.04424962699367
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -2976,8 +2968,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 177.68946559436066,
-     "violation": 34.537893118872134
+     "objective": 177.61294647857318,
+     "violation": 34.52258929571464
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -2985,8 +2977,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.27046656264403,
-     "violation": 34.25409331252881
+     "objective": 176.27046655977028,
+     "violation": 34.25409331195406
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -2994,8 +2986,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.27046656264403,
-     "violation": 34.25409331252881
+     "objective": 176.27046655977028,
+     "violation": 34.25409331195406
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -3003,8 +2995,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.27046656264403,
-     "violation": 34.25409331252881
+     "objective": 176.27046655977028,
+     "violation": 34.25409331195406
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3012,8 +3004,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.6389756621143,
-     "violation": 34.32779513242286
+     "objective": 176.63897577895642,
+     "violation": 34.327795155791286
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3021,8 +3013,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.6389756621143,
-     "violation": 34.32779513242286
+     "objective": 176.63897577895642,
+     "violation": 34.327795155791286
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -3030,8 +3022,8 @@
      "failing": {
       "sun_ape_p9973": "performance"
      },
-     "objective": 176.6389756621143,
-     "violation": 34.32779513242286
+     "objective": 176.63897577895642,
+     "violation": 34.327795155791286
     }
    ]
   },
@@ -3041,7 +3033,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.007278160947616638,
+   "objective": 0.007297400692664886,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3051,7 +3043,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.007293677132518327,
+   "objective": 0.007265433898017459,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3063,7 +3055,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.0054898595505706,
+   "objective": 0.00549164053728937,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3075,7 +3067,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.0054986389441875816,
+   "objective": 0.0054881364266105796,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3087,7 +3079,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.005709539113351349,
+   "objective": 0.005714352683806913,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3099,7 +3091,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.00570652259027717,
+   "objective": 0.00571181888503336,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3109,7 +3101,7 @@
    "alg": "pid@bw2.5",
    "feasible": true,
    "failing": {},
-   "objective": 0.033913373273895174,
+   "objective": 0.033927927011143465,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3121,7 +3113,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.02263030724116178,
+   "objective": 0.022640180723356277,
    "objective_id": "sun_ape_p9973",
    "objective_req": 5.0
   },
@@ -3134,7 +3126,7 @@
     "ape_los_p9973": "performance",
     "rate_stability_p9973": "performance"
    },
-   "objective": 19.396237688832237,
+   "objective": 19.39623782967386,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01,
    "variants": [
@@ -3146,8 +3138,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_lqr",
@@ -3157,8 +3149,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_smc",
@@ -3168,8 +3160,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_rate_damp",
@@ -3179,8 +3171,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_lovera2004",
@@ -3190,8 +3182,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.12860328440783,
-     "violation": 12546.732479168459
+     "objective": 124.12078426303003,
+     "violation": 12545.767465468847
     },
     {
      "alg": "mtq_celani2015",
@@ -3201,8 +3193,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 136.50002375990292,
-     "violation": 13721.444670661214
+     "objective": 136.49924325693954,
+     "violation": 13721.380934701274
     },
     {
      "alg": "mtq_avanzini2021",
@@ -3212,8 +3204,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 155.98683143371076,
-     "violation": 15670.987781454834
+     "objective": 155.98683143420254,
+     "violation": 15670.98776647431
     },
     {
      "alg": "mtq_celani2026",
@@ -3223,8 +3215,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 53.872751284118124,
-     "violation": 5414.979574550418
+     "objective": 53.87160930869684,
+     "violation": 5414.8679713289885
     },
     {
      "alg": "mtq_tango2013",
@@ -3234,8 +3226,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 140.13883234990803,
-     "violation": 14106.742146989818
+     "objective": 140.13942232340736,
+     "violation": 14106.801190128474
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3245,8 +3237,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3256,8 +3248,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3267,8 +3259,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3278,8 +3270,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3289,8 +3281,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -3300,8 +3292,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3311,8 +3303,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3322,8 +3314,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -3333,8 +3325,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3344,8 +3336,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3355,8 +3347,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3366,8 +3358,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3377,8 +3369,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3388,8 +3380,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -3399,8 +3391,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3410,8 +3402,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3421,8 +3413,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -3432,8 +3424,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3443,8 +3435,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3454,8 +3446,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3465,8 +3457,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3476,8 +3468,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3487,8 +3479,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -3498,8 +3490,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3509,8 +3501,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 142.1986533797881,
-     "violation": 14257.696578971822
+     "objective": 142.19856812952742,
+     "violation": 14257.687525004794
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3520,8 +3512,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 141.77628170068346,
-     "violation": 14212.593026923885
+     "objective": 141.70943637460488,
+     "violation": 14205.846295331692
     },
     {
      "alg": "mtq_pd@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -3531,8 +3523,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 153.02953559903582,
-     "violation": 15562.346767411085
+     "objective": 153.02997366815578,
+     "violation": 15561.712783864263
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3542,8 +3534,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3553,8 +3545,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3564,8 +3556,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3575,8 +3567,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3586,8 +3578,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -3597,8 +3589,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3608,8 +3600,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3619,8 +3611,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -3630,8 +3622,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3641,8 +3633,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3652,8 +3644,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3663,8 +3655,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3674,8 +3666,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3685,8 +3677,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -3696,8 +3688,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3707,8 +3699,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3718,8 +3710,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -3729,8 +3721,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3740,8 +3732,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3751,8 +3743,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3762,8 +3754,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3773,8 +3765,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3784,8 +3776,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -3795,8 +3787,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3806,8 +3798,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.1770080845644,
-     "violation": 17134.319216808388
+     "objective": 166.1719505355566,
+     "violation": 17133.75028508059
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3817,8 +3809,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.96734942098763,
-     "violation": 17961.886536334016
+     "objective": 176.6382925100305,
+     "violation": 17910.57449357925
     },
     {
      "alg": "mtq_lqr@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -3828,8 +3820,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.1218426927661,
-     "violation": 17412.45155357827
+     "objective": 173.2303394670547,
+     "violation": 17423.201488166796
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3839,8 +3831,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3850,8 +3842,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3861,8 +3853,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3872,8 +3864,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3883,8 +3875,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -3894,8 +3886,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -3905,8 +3897,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -3916,8 +3908,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -3927,8 +3919,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -3938,8 +3930,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -3949,8 +3941,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -3960,8 +3952,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -3971,8 +3963,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -3982,8 +3974,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -3993,8 +3985,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4004,8 +3996,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4015,8 +4007,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -4026,8 +4018,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4037,8 +4029,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4048,8 +4040,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4059,8 +4051,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4070,8 +4062,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4081,8 +4073,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -4092,8 +4084,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4103,8 +4095,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.85164803708636,
-     "violation": 17793.87672783442
+     "objective": 175.84616587532167,
+     "violation": 17793.334405854974
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4114,8 +4106,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.38149640444087,
-     "violation": 18052.956176221694
+     "objective": 178.38235720226263,
+     "violation": 18246.202469662287
     },
     {
      "alg": "mtq_smc@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -4125,8 +4117,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.12137339799563,
-     "violation": 17967.133688388916
+     "objective": 177.42665115035234,
+     "violation": 18051.899504973942
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4136,8 +4128,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4147,8 +4139,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4158,8 +4150,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4169,8 +4161,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4180,8 +4172,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -4191,8 +4183,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4202,8 +4194,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4213,8 +4205,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -4224,8 +4216,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4235,8 +4227,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4246,8 +4238,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4257,8 +4249,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4268,8 +4260,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4279,8 +4271,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -4290,8 +4282,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4301,8 +4293,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4312,8 +4304,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -4323,8 +4315,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4334,8 +4326,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4345,8 +4337,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4356,8 +4348,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4367,8 +4359,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4378,8 +4370,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -4389,8 +4381,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4400,8 +4392,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.84310424550783,
-     "violation": 12700.272640316745
+     "objective": 124.84311160682455,
+     "violation": 12700.288874095948
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4411,8 +4403,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 131.9361696520582,
-     "violation": 13270.9436014532
+     "objective": 131.93577008412603,
+     "violation": 13270.974487847141
     },
     {
      "alg": "mtq_rate_damp@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -4422,8 +4414,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 110.0416702679801,
-     "violation": 11063.004292880001
+     "objective": 110.041367870142,
+     "violation": 11062.941953366286
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4433,8 +4425,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 107.5630875835515,
-     "violation": 10783.311592918766
+     "objective": 107.55953007506051,
+     "violation": 10782.947258897353
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4444,8 +4436,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 76.02335541452196,
-     "violation": 7623.981329911734
+     "objective": 76.02321020626347,
+     "violation": 7623.9629631463495
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4455,8 +4447,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 71.69342500715119,
-     "violation": 7192.684334198346
+     "objective": 71.69391274200105,
+     "violation": 7192.760888484413
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4466,8 +4458,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 136.71312535128263,
-     "violation": 13832.22127116705
+     "objective": 136.7132493917902,
+     "violation": 13832.25786130731
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4477,8 +4469,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 162.1052858414674,
-     "violation": 16373.352639323803
+     "objective": 162.1048109469824,
+     "violation": 16373.27608394663
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -4488,8 +4480,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 129.96467286084825,
-     "violation": 13074.492018872921
+     "objective": 129.96449245393777,
+     "violation": 13074.061057148881
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4499,8 +4491,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 160.47685853810327,
-     "violation": 16153.50691586365
+     "objective": 160.47584017455563,
+     "violation": 16152.718529016469
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4510,8 +4502,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 152.72189058829014,
-     "violation": 15489.939261602185
+     "objective": 152.64597663952034,
+     "violation": 15482.315807119085
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -4521,8 +4513,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.2372203608977,
-     "violation": 17920.07154413083
+     "objective": 177.80893259282928,
+     "violation": 17976.323077600835
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4532,8 +4524,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 98.50318422055892,
-     "violation": 9952.748353047517
+     "objective": 98.50318424331817,
+     "violation": 9952.730390612309
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4543,8 +4535,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 102.93758121870478,
-     "violation": 10407.886070064074
+     "objective": 102.93758156677053,
+     "violation": 10407.885979934972
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4554,8 +4546,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 99.13745266122034,
-     "violation": 9997.653206681536
+     "objective": 99.1374529231922,
+     "violation": 9997.653232343886
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4565,8 +4557,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 140.95827695994998,
-     "violation": 14273.44937454197
+     "objective": 140.95763449430305,
+     "violation": 14273.345498204011
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4576,8 +4568,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.12860328440783,
-     "violation": 12546.732479168459
+     "objective": 124.12078426303003,
+     "violation": 12545.767465468847
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -4587,8 +4579,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 135.113174718366,
-     "violation": 13704.494564519884
+     "objective": 135.1126764050326,
+     "violation": 13704.3755009644
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4598,8 +4590,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 154.67350800243307,
-     "violation": 15755.338274431066
+     "objective": 154.67500984279707,
+     "violation": 15754.063950039204
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4609,8 +4601,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 154.95838270810157,
-     "violation": 15684.702709068233
+     "objective": 155.01172194828803,
+     "violation": 15689.824069091372
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -4620,8 +4612,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 163.54057309029133,
-     "violation": 16673.546070768014
+     "objective": 164.86781920002494,
+     "violation": 16807.314216348474
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4631,8 +4623,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 164.2418143935238,
-     "violation": 17244.163681787293
+     "objective": 168.5551270147588,
+     "violation": 17121.202237013596
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4642,19 +4634,19 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 128.66262487769254,
-     "violation": 13054.473623861912
+     "objective": 128.62463518477688,
+     "violation": 13050.283231289075
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
      "feasible": false,
      "failing": {
       "ape_los_p9973": "performance",
-      "rate_stability_p9973": "performance",
-      "ake_los_p9973": "knowledge"
+      "ake_los_p9973": "knowledge",
+      "rate_stability_p9973": "performance"
      },
-     "objective": 141.9227445095878,
-     "violation": 14397.384359342459
+     "objective": 145.93786157116853,
+     "violation": 14879.442342857179
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4664,8 +4656,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 131.80399084627243,
-     "violation": 13321.245963981419
+     "objective": 131.80462788634154,
+     "violation": 13321.294004057574
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4675,8 +4667,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 152.25314253041893,
-     "violation": 15491.338037362917
+     "objective": 154.72931737124745,
+     "violation": 15717.689350683282
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -4686,19 +4678,19 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 130.37146901872555,
-     "violation": 13179.030572686816
+     "objective": 130.99688506400935,
+     "violation": 13242.275553088466
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
      "feasible": false,
      "failing": {
       "ape_los_p9973": "performance",
-      "rate_stability_p9973": "performance",
-      "ake_los_p9973": "knowledge"
+      "ake_los_p9973": "knowledge",
+      "rate_stability_p9973": "performance"
      },
-     "objective": 150.25769184986734,
-     "violation": 15225.366647142817
+     "objective": 150.25736996353191,
+     "violation": 15225.330873473693
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4708,8 +4700,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 145.6223400855832,
-     "violation": 14871.237113506715
+     "objective": 146.3132532597077,
+     "violation": 14933.585312569057
     },
     {
      "alg": "mtq_lovera2004@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -4719,8 +4711,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 161.57056945773724,
-     "violation": 16457.234494789755
+     "objective": 160.51619250514392,
+     "violation": 16356.668210719288
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4730,8 +4722,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 45.98488465660634,
-     "violation": 4609.35460436792
+     "objective": 45.98519142660072,
+     "violation": 4609.387458019536
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4741,8 +4733,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 88.54574028680335,
-     "violation": 8892.872294308916
+     "objective": 88.5481453010872,
+     "violation": 8893.112610665064
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4751,8 +4743,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 55.720573674676906,
-     "violation": 5583.883009304233
+     "objective": 55.7219308370811,
+     "violation": 5584.018724619982
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4762,8 +4754,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 110.45346311246769,
-     "violation": 11172.13027495984
+     "objective": 110.4535711237005,
+     "violation": 11172.142279415624
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4773,8 +4765,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 125.54784396698892,
-     "violation": 12627.111853553308
+     "objective": 125.54741724522046,
+     "violation": 12627.050343585637
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -4784,8 +4776,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 127.35341992580891,
-     "violation": 12797.403927070212
+     "objective": 127.35315886708182,
+     "violation": 12797.377999977802
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4795,8 +4787,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 124.04495457643237,
-     "violation": 12464.35846654467
+     "objective": 124.04664545107877,
+     "violation": 12464.520687058384
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4806,8 +4798,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 152.44694305959504,
-     "violation": 15463.218130070474
+     "objective": 152.4332128018742,
+     "violation": 15461.792244916094
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -4817,8 +4809,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 145.77308705436877,
-     "violation": 14703.286223230987
+     "objective": 145.77322146455245,
+     "violation": 14703.336253537904
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4828,8 +4820,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 91.81791025450863,
-     "violation": 9235.277431240294
+     "objective": 91.81691683948871,
+     "violation": 9235.063980296678
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4838,8 +4830,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 100.13709013532713,
-     "violation": 10068.108876384375
+     "objective": 100.13708997626279,
+     "violation": 10068.108860622013
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4849,8 +4841,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 93.6452639082998,
-     "violation": 9417.858801068229
+     "objective": 93.64540759033628,
+     "violation": 9417.864399168282
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4860,8 +4852,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 114.37535233555157,
-     "violation": 11464.641130887821
+     "objective": 114.37544735087494,
+     "violation": 11464.669979715984
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4871,8 +4863,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 136.50002375990292,
-     "violation": 13721.444670661214
+     "objective": 136.49924325693954,
+     "violation": 13721.380934701274
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -4882,8 +4874,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 133.63118204223557,
-     "violation": 13423.598058106925
+     "objective": 133.63143054206174,
+     "violation": 13423.59659076296
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4892,8 +4884,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 94.33709563882137,
-     "violation": 9453.168825816074
+     "objective": 94.33690274261545,
+     "violation": 9453.14951151113
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -4903,8 +4895,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 169.70240964620044,
-     "violation": 17098.748818259897
+     "objective": 169.65705364911835,
+     "violation": 17094.306718113625
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -4914,8 +4906,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 106.65317507568223,
-     "violation": 10732.023650147092
+     "objective": 106.65316524075418,
+     "violation": 10732.023759286514
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -4925,8 +4917,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 154.15134321155705,
-     "violation": 15582.626431420584
+     "objective": 154.1536411126626,
+     "violation": 15584.9809165722
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -4936,8 +4928,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 125.38867281822581,
-     "violation": 12700.57127595618
+     "objective": 125.39093912343985,
+     "violation": 12700.87668422889
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -4947,8 +4939,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 107.80341652782691,
-     "violation": 10948.46684159533
+     "objective": 107.7714704567568,
+     "violation": 10943.850323848977
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -4958,8 +4950,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 78.95491883673226,
-     "violation": 7936.2218067156555
+     "objective": 78.95413402411116,
+     "violation": 7936.139458612954
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -4969,8 +4961,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 101.67707556254742,
-     "violation": 10217.70128015789
+     "objective": 101.67790348344433,
+     "violation": 10217.780646149731
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -4980,8 +4972,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 87.18906510470329,
-     "violation": 8767.0930649
+     "objective": 87.17825544197567,
+     "violation": 8766.210905670527
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -4991,8 +4983,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 160.24861870344435,
-     "violation": 16126.253813085521
+     "objective": 160.24705158315007,
+     "violation": 16126.100199676319
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5002,8 +4994,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 122.01302739453944,
-     "violation": 12279.61651117534
+     "objective": 122.01341119352637,
+     "violation": 12279.641885452591
     },
     {
      "alg": "mtq_celani2015@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -5013,8 +5005,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 158.93320390029092,
-     "violation": 15976.094329840422
+     "objective": 158.93116194004378,
+     "violation": 15975.947226920931
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5024,8 +5016,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.19562801640484,
-     "violation": 17956.15115806069
+     "objective": 178.19562806462292,
+     "violation": 17956.151237455386
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5035,8 +5027,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 159.19505282901545,
-     "violation": 16010.818344778616
+     "objective": 159.1950528311761,
+     "violation": 16010.81835121906
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5046,8 +5038,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.43846292225095,
-     "violation": 17940.362220662355
+     "objective": 177.43846292272346,
+     "violation": 17940.36221820754
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5057,8 +5049,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 174.6688107692744,
-     "violation": 17643.354751532184
+     "objective": 174.66881078649553,
+     "violation": 17643.246972124827
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5068,8 +5060,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 170.87493744548232,
-     "violation": 17166.09918473003
+     "objective": 170.8749380599654,
+     "violation": 17166.099233533165
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -5079,8 +5071,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.43757942369737,
-     "violation": 17728.85061165051
+     "objective": 175.43757932380984,
+     "violation": 17728.850533549048
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5090,8 +5082,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.53673692598124,
-     "violation": 17559.621713231725
+     "objective": 173.53673692262657,
+     "violation": 17559.621726002126
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5101,8 +5093,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 171.32102015383902,
-     "violation": 17301.34884775984
+     "objective": 171.3210201277164,
+     "violation": 17301.34695779445
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -5112,8 +5104,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 177.98184020603045,
-     "violation": 17907.530784607843
+     "objective": 177.9818830301561,
+     "violation": 17907.571070671216
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5123,8 +5115,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 178.97009948842492,
-     "violation": 18045.931737274637
+     "objective": 178.97009941937253,
+     "violation": 18045.93188784935
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5134,8 +5126,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 172.9200600106388,
-     "violation": 17465.622783892824
+     "objective": 172.92005997702455,
+     "violation": 17465.622780714748
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5145,8 +5137,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 167.43237791435064,
-     "violation": 17003.669831042553
+     "objective": 167.4323779513988,
+     "violation": 17003.669835059616
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5156,8 +5148,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 175.6450295766027,
-     "violation": 17634.926688704516
+     "objective": 175.64502970326345,
+     "violation": 17634.929103169845
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5167,8 +5159,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 155.98683143371076,
-     "violation": 15670.987781454834
+     "objective": 155.98683143420254,
+     "violation": 15670.98776647431
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -5178,8 +5170,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 174.2642859033628,
-     "violation": 17513.399715784166
+     "objective": 174.26428590919906,
+     "violation": 17513.57164193055
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5189,8 +5181,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 174.7711906616375,
-     "violation": 17580.68545594315
+     "objective": 174.7711998592102,
+     "violation": 17580.68638417058
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5200,8 +5192,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 177.98408520433688,
-     "violation": 17976.807352563395
+     "objective": 178.00084536052154,
+     "violation": 17978.066949120737
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -5211,8 +5203,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 164.45569522480955,
-     "violation": 16520.37628798947
+     "objective": 164.4557617795907,
+     "violation": 16520.382883850987
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5222,8 +5214,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 174.73462931598385,
-     "violation": 17581.255675909408
+     "objective": 174.7346292876187,
+     "violation": 17581.256495163896
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5233,8 +5225,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 164.49892820114133,
-     "violation": 16607.801968666467
+     "objective": 164.4989282042921,
+     "violation": 16607.801991334
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5244,8 +5236,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 171.41977816871312,
-     "violation": 17304.034609494145
+     "objective": 171.41977816920235,
+     "violation": 17304.03433591796
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5255,8 +5247,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 171.2964287767689,
-     "violation": 17196.24037527327
+     "objective": 171.2964801764301,
+     "violation": 17196.245514569204
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5266,8 +5258,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 126.44604491132598,
-     "violation": 12697.3830543238
+     "objective": 126.44604490602772,
+     "violation": 12697.383037254183
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -5277,8 +5269,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 150.01500939152044,
-     "violation": 15091.841465191294
+     "objective": 150.00674806789095,
+     "violation": 15091.247746916448
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5288,8 +5280,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.99356307925498,
-     "violation": 17650.815652961024
+     "objective": 173.99356572345607,
+     "violation": 17650.815015057466
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5299,8 +5291,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 156.26541838898,
-     "violation": 15755.067058939783
+     "objective": 156.26526434366528,
+     "violation": 15755.07021987308
     },
     {
      "alg": "mtq_avanzini2021@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -5310,8 +5302,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 167.30912038639158,
-     "violation": 16895.40675917207
+     "objective": 167.30911714122894,
+     "violation": 16895.4063935501
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5320,8 +5312,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 81.01052452110541,
-     "violation": 8123.796664922106
+     "objective": 81.01052455040829,
+     "violation": 8123.796667713874
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5331,8 +5323,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 40.14050630861655,
-     "violation": 4028.701141384695
+     "objective": 40.14050527865414,
+     "violation": 4028.701029876039
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5342,8 +5334,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 83.28490992441071,
-     "violation": 8351.6336725922
+     "objective": 83.28531493507063,
+     "violation": 8351.677902896692
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5353,8 +5345,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 133.77863507962414,
-     "violation": 13457.73756585852
+     "objective": 133.7785538645869,
+     "violation": 13457.749779397176
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5364,8 +5356,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 91.49844727920681,
-     "violation": 9175.808391662853
+     "objective": 91.49854343500564,
+     "violation": 9175.815277275178
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -5375,8 +5367,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 133.77190221732397,
-     "violation": 13431.50661691297
+     "objective": 133.77200057645993,
+     "violation": 13431.506361993963
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5386,8 +5378,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 110.11243202433408,
-     "violation": 11044.287914851167
+     "objective": 110.11134297706252,
+     "violation": 11044.072915716508
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5397,8 +5389,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 143.68787526468142,
-     "violation": 14474.431758566918
+     "objective": 143.6875482113583,
+     "violation": 14474.491982607484
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -5408,8 +5400,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 165.18694760789413,
-     "violation": 16663.176451693063
+     "objective": 165.18741935989584,
+     "violation": 16663.229780714417
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5419,8 +5411,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 103.89377857254802,
-     "violation": 10451.948147586369
+     "objective": 103.8925096018601,
+     "violation": 10451.793511765536
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5430,8 +5422,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 46.00316469069678,
-     "violation": 4626.784518402473
+     "objective": 46.00316482437055,
+     "violation": 4626.785734180691
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5441,8 +5433,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 85.80652099306289,
-     "violation": 8627.021228365067
+     "objective": 85.80657548914586,
+     "violation": 8627.038451660781
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5451,8 +5443,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 61.62024877955312,
-     "violation": 6190.995940504584
+     "objective": 61.6201057537699,
+     "violation": 6190.981420112121
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5462,8 +5454,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 53.872751284118124,
-     "violation": 5414.979574550418
+     "objective": 53.87160930869684,
+     "violation": 5414.8679713289885
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -5473,8 +5465,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 63.37322851686463,
-     "violation": 6367.381810728531
+     "objective": 63.37319454328963,
+     "violation": 6367.389155001142
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5484,8 +5476,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 135.06934577807766,
-     "violation": 13616.859992168205
+     "objective": 135.0692493630132,
+     "violation": 13616.867092834891
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5494,8 +5486,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 104.15526022546608,
-     "violation": 10437.416140948899
+     "objective": 104.16754019165597,
+     "violation": 10438.642855993474
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -5505,8 +5497,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 154.74248910026205,
-     "violation": 15604.694246402309
+     "objective": 154.74141133937363,
+     "violation": 15604.53474914354
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5515,8 +5507,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 19.396237688832237,
-     "violation": 1964.7345365213255
+     "objective": 19.39623782967386,
+     "violation": 1964.7346658264482
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5525,8 +5517,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 27.949924539869546,
-     "violation": 2850.7308126437197
+     "objective": 27.949934418824515,
+     "violation": 2850.7318875525384
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5535,8 +5527,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 37.15402859864672,
-     "violation": 3774.24130454669
+     "objective": 37.150066798059356,
+     "violation": 3773.8388092559776
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5546,8 +5538,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 37.20561179059938,
-     "violation": 3757.750304942402
+     "objective": 37.2056206485439,
+     "violation": 3757.7570531627935
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5557,8 +5549,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 36.18006843261484,
-     "violation": 3660.398196646465
+     "objective": 36.18025701805487,
+     "violation": 3660.4191158277767
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -5567,8 +5559,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 61.15230830467471,
-     "violation": 6148.2742886461465
+     "objective": 61.15332223738784,
+     "violation": 6148.37581299678
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5578,8 +5570,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 102.02637305784356,
-     "violation": 10253.81285017511
+     "objective": 102.02613419283585,
+     "violation": 10253.8220044534
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5589,8 +5581,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 108.30020478035436,
-     "violation": 10898.862040091173
+     "objective": 108.30036617037544,
+     "violation": 10898.892925899898
     },
     {
      "alg": "mtq_celani2026@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -5599,8 +5591,8 @@
       "ape_los_p9973": "performance",
       "rate_stability_p9973": "performance"
      },
-     "objective": 91.94895539518866,
-     "violation": 9237.9452120816
+     "objective": 91.94783978310438,
+     "violation": 9237.83262109644
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5610,8 +5602,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 113.94340532835974,
-     "violation": 11479.447285315959
+     "objective": 113.94339284054824,
+     "violation": 11479.368522300381
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5621,8 +5613,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 101.59315540836826,
-     "violation": 10228.704497062503
+     "objective": 101.59352737333491,
+     "violation": 10228.756675490215
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5632,8 +5624,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 105.7624377374949,
-     "violation": 10625.27002430959
+     "objective": 105.76301218418494,
+     "violation": 10625.309437035978
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5643,8 +5635,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 121.93949988405602,
-     "violation": 12291.801672852405
+     "objective": 121.94028372344734,
+     "violation": 12291.743414722823
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5654,8 +5646,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 119.15625288043296,
-     "violation": 12006.417300640242
+     "objective": 119.1563342090914,
+     "violation": 12006.402521571837
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=1,handover_out_dps=1",
@@ -5665,8 +5657,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 122.78904780985313,
-     "violation": 12356.32834226219
+     "objective": 122.7891715195261,
+     "violation": 12356.201765988686
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5676,8 +5668,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 145.32914664047786,
-     "violation": 14773.600790702749
+     "objective": 145.32910280636244,
+     "violation": 14773.570680588562
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5687,8 +5679,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 156.2326318849892,
-     "violation": 15890.59067357425
+     "objective": 156.225048027102,
+     "violation": 15890.132607075608
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=0.25,mtq_gain_d=4,handover_out_dps=1",
@@ -5698,8 +5690,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 165.244607420132,
-     "violation": 16656.379270176058
+     "objective": 165.24533598626292,
+     "violation": 16655.929178640334
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5709,8 +5701,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 157.80417593611298,
-     "violation": 16328.091739879024
+     "objective": 162.01504936021513,
+     "violation": 16748.079570434118
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5720,8 +5712,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 168.941676363729,
-     "violation": 17087.88967281704
+     "objective": 168.94566533130737,
+     "violation": 17084.741817534563
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5731,8 +5723,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 166.77737282767683,
-     "violation": 16894.640619095833
+     "objective": 167.64029348067155,
+     "violation": 16980.48792028812
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5742,8 +5734,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 155.49748140777078,
-     "violation": 15616.831031910055
+     "objective": 155.4974846688915,
+     "violation": 15616.830401877654
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5753,8 +5745,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 140.13883234990803,
-     "violation": 14106.742146989818
+     "objective": 140.13942232340736,
+     "violation": 14106.801190128474
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=1,handover_out_dps=1",
@@ -5764,8 +5756,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 139.37406725509447,
-     "violation": 14056.229655910427
+     "objective": 139.3783473884291,
+     "violation": 14056.682988971612
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5775,8 +5767,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 148.5178644677737,
-     "violation": 14966.896631210013
+     "objective": 148.5182730737314,
+     "violation": 14966.936191101271
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5786,8 +5778,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 151.44127888701695,
-     "violation": 15323.964345073025
+     "objective": 152.23434125830113,
+     "violation": 15400.119625180248
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=1,mtq_gain_d=4,handover_out_dps=1",
@@ -5797,8 +5789,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 171.12816308346507,
-     "violation": 17331.795593559844
+     "objective": 171.48766827404225,
+     "violation": 17367.361566578846
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.25",
@@ -5808,8 +5800,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 174.193751228437,
-     "violation": 17725.84066692818
+     "objective": 173.7567774850641,
+     "violation": 17681.86652337515
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=0.5",
@@ -5819,8 +5811,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 173.21074267451752,
-     "violation": 17611.94582727048
+     "objective": 174.95868080168492,
+     "violation": 17776.101179431236
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=0.25,handover_out_dps=1",
@@ -5830,8 +5822,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 147.63732258045832,
-     "violation": 15348.565541231437
+     "objective": 165.2640566594754,
+     "violation": 16747.631449555993
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.25",
@@ -5841,8 +5833,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 145.53821300237766,
-     "violation": 14783.621249210531
+     "objective": 145.53817529462762,
+     "violation": 14783.646316955424
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=0.5",
@@ -5852,8 +5844,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 170.3408082594894,
-     "violation": 17127.7605688556
+     "objective": 170.3330105748934,
+     "violation": 17126.98411066398
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=1,handover_out_dps=1",
@@ -5863,8 +5855,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 136.0414313375306,
-     "violation": 13729.732424914251
+     "objective": 136.05367866408372,
+     "violation": 13730.777318086517
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.25",
@@ -5874,8 +5866,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 61.91649754171363,
-     "violation": 6232.6799600061195
+     "objective": 61.91295273484745,
+     "violation": 6232.320593873874
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=0.5",
@@ -5885,8 +5877,8 @@
       "rate_stability_p9973": "performance",
       "ake_los_p9973": "knowledge"
      },
-     "objective": 113.33717653360131,
-     "violation": 11424.220752070562
+     "objective": 113.32694370935948,
+     "violation": 11423.152975200292
     },
     {
      "alg": "mtq_tango2013@mtq_gain_p=4,mtq_gain_d=4,handover_out_dps=1",
@@ -5896,8 +5888,8 @@
       "ake_los_p9973": "knowledge",
       "rate_stability_p9973": "performance"
      },
-     "objective": 176.7877443434001,
-     "violation": 18266.523711664053
+     "objective": 165.58590602785543,
+     "violation": 16807.264269558797
     }
    ]
   },
@@ -5907,7 +5899,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.003967817378656939,
+   "objective": 0.003975488049699082,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -5917,7 +5909,7 @@
    "alg": null,
    "feasible": true,
    "failing": {},
-   "objective": 0.0040317690268383355,
+   "objective": 0.004067271914191268,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -5929,7 +5921,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.001949469435392072,
+   "objective": 0.001942800905923656,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -5941,7 +5933,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.0019488417235374899,
+   "objective": 0.0019433604288898222,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -5953,7 +5945,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.0021325848947482476,
+   "objective": 0.0021327002510150963,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -5965,7 +5957,7 @@
    "failing": {
     "power_mean": "power"
    },
-   "objective": 0.0021458767954770147,
+   "objective": 0.0021374538261149235,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -5979,7 +5971,7 @@
     "ake_los_p9973": "knowledge",
     "rate_stability_p9973": "performance"
    },
-   "objective": 0.12444837353771207,
+   "objective": 0.1853120281866666,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   },
@@ -5994,7 +5986,7 @@
     "rate_stability_p9973": "performance",
     "power_mean": "power"
    },
-   "objective": 0.02167746841135152,
+   "objective": 0.021666864321527257,
    "objective_id": "ape_los_p9973",
    "objective_req": 0.01
   }

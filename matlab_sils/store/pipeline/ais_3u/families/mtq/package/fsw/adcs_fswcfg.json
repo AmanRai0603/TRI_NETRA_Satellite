@@ -33,8 +33,8 @@
  "rw_law": 0,
  "mtq_law": 7,
  "alloc": 0,
- "ss_eclipse": 1,
- "ss_rz_floor": 0.0,
+ "ss_eclipse": 2,
+ "ss_rz_floor": 0.5,
  "ss_law": 0,
  "gd_kind": 0,
  "gd_q_off": [
@@ -189,8 +189,8 @@
  "ss_t_check_s": 60.0,
  "ss_omega_max_dps": 100.0,
  "ss_dwell_in_s": 60.0,
- "ss_k1": 0.003,
- "ss_k2": 0.015,
+ "ss_k1": 0.01,
+ "ss_k2": 0.05,
  "ss_perp_out_dps": 1.0,
  "ss_omega_exit_dps": 2.0,
  "ss_dwell_out_s": 30.0,
@@ -237,7 +237,7 @@
    0.00025527754155703396
   ]
  ],
- "ss_dr_k": 0.003,
+ "ss_dr_k": 0.01,
  "ss_dr_k1": 1.5,
  "ss_dr_k2": 0.021,
  "sb_kp": 3.0233333333333333e-06,

@@ -13,49 +13,49 @@
       "sun"
     ],
     "tau_peak": [
-      4.5160222882282303e-7,
-      4.280634824582423e-7,
-      4.5418327559235976e-7,
+      4.5160222882283753e-7,
+      4.2806348245824235e-7,
+      4.5418327559236707e-7,
       5.625208428381983e-7
     ],
     "h_cyclic": [
-      0.0005363418359256889,
+      0.0005363418359257057,
       0.0005404392211002992,
-      0.00054546231046465,
-      0.0003734571270503997
+      0.0005454623104646554,
+      0.0003734571270503996
     ],
     "h_secular_orbit": [
       0.00048021354597959937,
-      0.00046695379121128734,
-      0.0004887241270755715,
+      0.00046695379121129216,
+      0.0004887241270755719,
       0.0007475934382158667
     ],
     "tau_axis_peak": [
       [
-        2.495241076568097e-7,
+        2.4952410765681475e-7,
         3.060489293431381e-7,
-        3.1419729659411466e-7,
-        3.0990434921746585e-7
+        3.141972965941192e-7,
+        3.099043492174687e-7
       ],
       [
         3.0384230700024575e-7,
         1.9517152117951027e-7,
-        3.4951297821701393e-7,
+        3.495129782170185e-7,
         4.3006482371072004e-7
       ],
       [
-        3.465914061788699e-7,
+        3.4659140617888325e-7,
         3.346583331520507e-7,
         1.93713046098216e-7,
-        4.507337355898362e-7
+        4.5073373558984453e-7
       ]
     ],
     "tau_dist": 5.625208428381983e-7,
     "worst_attitude": "sun",
-    "h_dist": 0.0031871944475110603,
+    "h_dist": 0.00318719444751106,
     "h_secular": 0.0007475934382158667,
     "B_min": 0.000017983052158288773,
-    "B_mean": 0.000034383275711658995,
+    "B_mean": 0.00003438327571165898,
     "eclipse_frac": 0.2229965156794425,
     "w0_deg_s": 30.0,
     "J": [
@@ -74,7 +74,7 @@
     "slews_per_day": 10.0,
     "k_h": 2.0,
     "k_tau": 1.5,
-    "h_req": 0.007840465466697357,
+    "h_req": 0.007840465466697356,
     "tau_req": 0.000057572692339687917,
     "req": {
       "ake": 5.0,
@@ -106,16 +106,16 @@
         "kp": 0.0,
         "ap": 0.0,
         "tau_peak": [
-          4.0854120892789163e-7,
-          4.280634824582423e-7,
+          4.085412089278916e-7,
+          4.2806348245824235e-7,
           4.447268576905245e-7,
           5.625208428381983e-7
         ],
         "h_secular_orbit": [
-          0.0003125675954057349,
+          0.00031256759540573484,
           0.0003107754564749146,
-          0.0003970912421836753,
-          0.0007370894916043729
+          0.0003970912421836755,
+          0.0007370894916043728
         ],
         "eclipse_frac": 0.2229965156794425
       },
@@ -126,16 +126,16 @@
         "kp": 5.0,
         "ap": 45.0,
         "tau_peak": [
-          4.2425913651882335e-7,
-          4.2001446888695543e-7,
-          4.5418327559235976e-7,
-          5.538585633422642e-7
+          4.24259136518834e-7,
+          4.200144688869575e-7,
+          4.5418327559236707e-7,
+          5.53858563342269e-7
         ],
         "h_secular_orbit": [
-          0.00030699430264107794,
-          0.00030518739219717464,
-          0.00041273631587450285,
-          0.0007252394032073443
+          0.00030699430264115806,
+          0.0003051873921972078,
+          0.00041273631587452703,
+          0.0007252394032073012
         ],
         "eclipse_frac": 0.2229965156794425
       },
@@ -146,10 +146,10 @@
         "kp": 0.0,
         "ap": 0.0,
         "tau_peak": [
-          4.1190208595314836e-7,
+          4.119020859531483e-7,
           3.702002802681749e-7,
           4.002243500139856e-7,
-          4.5428729363912156e-7
+          4.542872936391215e-7
         ],
         "h_secular_orbit": [
           0.00048021354597959937,
@@ -166,16 +166,16 @@
         "kp": 5.0,
         "ap": 45.0,
         "tau_peak": [
-          4.081193214049613e-7,
-          3.776422434853128e-7,
-          3.932446339821237e-7,
-          4.6002671837101915e-7
+          4.0811932140496227e-7,
+          3.7764224348531306e-7,
+          3.9324463398212387e-7,
+          4.600267183710182e-7
         ],
         "h_secular_orbit": [
-          0.00041888632354616923,
-          0.00046695379121128734,
-          0.0003202009221198894,
-          0.0007297877760179544
+          0.0004188863235461717,
+          0.00046695379121129216,
+          0.0003202009221198835,
+          0.0007297877760179373
         ],
         "eclipse_frac": 0.0
       },
@@ -195,7 +195,7 @@
           0.0003244377842056693,
           0.00039192523902838573,
           0.00036903385424206316,
-          0.00045046848056955934
+          0.0004504684805695593
         ],
         "eclipse_frac": 0.0
       },
@@ -206,16 +206,16 @@
         "kp": 5.0,
         "ap": 45.0,
         "tau_peak": [
-          4.5160222882282303e-7,
-          4.1853318630094783e-7,
-          4.183767216073812e-7,
-          4.194737901553933e-7
+          4.5160222882283753e-7,
+          4.185331863009488e-7,
+          4.183767216073935e-7,
+          4.1947379015539504e-7
         ],
         "h_secular_orbit": [
-          0.0003052418810029348,
-          0.00038637617792544756,
-          0.0003775442775020359,
-          0.00045926656706287496
+          0.0003052418810029255,
+          0.00038637617792544105,
+          0.0003775442775020397,
+          0.00045926656706286314
         ],
         "eclipse_frac": 0.0
       },
@@ -227,15 +227,15 @@
         "ap": 0.0,
         "tau_peak": [
           3.909052670037864e-7,
-          3.935290878807026e-7,
-          4.3029683678870387e-7,
-          5.274426742635322e-7
+          3.9352908788070253e-7,
+          4.3029683678870355e-7,
+          5.27442674263532e-7
         ],
         "h_secular_orbit": [
-          0.00032544291136125134,
-          0.0002509888643315591,
-          0.000473330652333807,
-          0.0006379748197365161
+          0.0003254429113612511,
+          0.0002509888643315592,
+          0.00047333065233380703,
+          0.0006379748197365164
         ],
         "eclipse_frac": 0.0
       },
@@ -246,16 +246,16 @@
         "kp": 5.0,
         "ap": 45.0,
         "tau_peak": [
-          3.851932872852768e-7,
-          3.8317597955231667e-7,
-          4.4384720883442754e-7,
-          5.377891502432732e-7
+          3.8519328728527803e-7,
+          3.8317597955231767e-7,
+          4.4384720883443786e-7,
+          5.377891502432854e-7
         ],
         "h_secular_orbit": [
-          0.00029321527928476674,
-          0.0002590950538235297,
-          0.0004887241270755715,
-          0.0006400965282139007
+          0.00029321527928477184,
+          0.0002590950538235383,
+          0.0004887241270755719,
+          0.0006400965282138853
         ],
         "eclipse_frac": 0.0
       }
@@ -279,11 +279,11 @@
       "product": "SZ-ais_3u-mtq",
       "role": "solution",
       "label": "Magnetorquers only",
-      "mass_kg": 0.4515561139158426,
+      "mass_kg": 0.5271801314413569,
       "mass_cbe_kg": 0.3781200876275712,
       "growth_kg": 0.07343602628827138,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "electronics_harness_kg": 0.07562401752551426,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 1.8815254908333392,
       "power_peak_W": 1.8815254908333392,
       "volume_L": 0.011261019633333565,
@@ -360,25 +360,25 @@
       "product": "SZ-ais_3u-mtq_fmr",
       "role": "solution",
       "label": "Magnetorquers + fluid momentum loop",
-      "mass_kg": 9.264683744185767,
+      "mass_kg": 10.696173550983577,
       "mass_cbe_kg": 7.157449033989051,
       "growth_kg": 2.1072347101967153,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "electronics_harness_kg": 1.4314898067978106,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 4.731146540697776,
       "power_peak_W": 4.781920887117498,
-      "volume_L": 0.5480184201678036,
+      "volume_L": 0.5480184201678037,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "rings",
@@ -474,25 +474,25 @@
       "product": "SZ-ais_3u-mtq_fmr_rcs",
       "role": "solution",
       "label": "Magnetorquers + fluid loop + N2O cold-gas RCS",
-      "mass_kg": 9.859083473960997,
+      "mass_kg": 11.39572503558293,
       "mass_cbe_kg": 7.683207808109658,
       "growth_kg": 2.1758756658513385,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "electronics_harness_kg": 1.5366415616219318,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 4.781146540697776,
       "power_peak_W": 4.831920887117498,
-      "volume_L": 1.5496013021533097,
+      "volume_L": 1.54960130215331,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "rings",
@@ -599,11 +599,11 @@
       "product": "SZ-ais_3u-mtq_rw",
       "role": "benchmark",
       "label": "Magnetorquers + reaction wheels",
-      "mass_kg": 1.01974100946251,
-      "mass_cbe_kg": 0.8844161611250076,
-      "growth_kg": 0.13532484833750227,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "mass_kg": 1.1966242416875117,
+      "mass_cbe_kg": 0.8844161611250079,
+      "growth_kg": 0.1353248483375023,
+      "electronics_harness_kg": 0.17688323222500157,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 2.43046050419509,
       "power_peak_W": 5.25046050419509,
       "volume_L": 0.24501842016780356,
@@ -612,12 +612,12 @@
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "wheels",
@@ -691,11 +691,11 @@
       "product": "SZ-ais_3u-mtq_rw_rcs",
       "role": "benchmark",
       "label": "Magnetorquers + reaction wheels + N2O cold-gas RCS",
-      "mass_kg": 1.6141407392377398,
+      "mass_kg": 1.8961757262868626,
       "mass_cbe_kg": 1.410174935245614,
-      "growth_kg": 0.20396580399212566,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "growth_kg": 0.20396580399212572,
+      "electronics_harness_kg": 0.28203498704912283,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 2.48046050419509,
       "power_peak_W": 5.300460504195089,
       "volume_L": 1.2466013021533098,
@@ -704,12 +704,12 @@
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "wheels",
@@ -794,11 +794,11 @@
       "product": "SZ-ais_3u-mtq_cmg",
       "role": "benchmark",
       "label": "Magnetorquers + 4 single-gimbal CMG (pyramid)",
-      "mass_kg": 1.90174100946251,
+      "mass_kg": 2.2466242416875115,
       "mass_cbe_kg": 1.7244161611250077,
-      "growth_kg": 0.17732484833750228,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "growth_kg": 0.1773248483375023,
+      "electronics_harness_kg": 0.34488323222500156,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 6.100460504195088,
       "power_peak_W": 6.100460504195088,
       "volume_L": 0.8200184201678037,
@@ -807,12 +807,12 @@
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "cmg",
@@ -886,11 +886,11 @@
       "product": "SZ-ais_3u-mtq_cmg_rcs",
       "role": "benchmark",
       "label": "Magnetorquers + 4 CMG + N2O cold-gas RCS",
-      "mass_kg": 2.496140739237739,
+      "mass_kg": 2.946175726286862,
       "mass_cbe_kg": 2.2501749352456133,
-      "growth_kg": 0.24596580399212567,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "growth_kg": 0.2459658039921257,
+      "electronics_harness_kg": 0.4500349870491228,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 6.150460504195088,
       "power_peak_W": 6.150460504195088,
       "volume_L": 1.8216013021533097,
@@ -899,12 +899,12 @@
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "cmg",
@@ -989,11 +989,11 @@
       "product": "SZ-ais_3u-mtq_vscmg",
       "role": "benchmark",
       "label": "Magnetorquers + 4 variable-speed CMG (pyramid)",
-      "mass_kg": 1.90174100946251,
+      "mass_kg": 2.2466242416875115,
       "mass_cbe_kg": 1.7244161611250077,
-      "growth_kg": 0.17732484833750228,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "growth_kg": 0.1773248483375023,
+      "electronics_harness_kg": 0.34488323222500156,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 6.100460504195088,
       "power_peak_W": 6.100460504195088,
       "volume_L": 0.8200184201678037,
@@ -1002,12 +1002,12 @@
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "vscmg",
@@ -1081,11 +1081,11 @@
       "product": "SZ-ais_3u-mtq_vscmg_rcs",
       "role": "benchmark",
       "label": "Magnetorquers + 4 VSCMG + N2O cold-gas RCS",
-      "mass_kg": 2.496140739237739,
+      "mass_kg": 2.946175726286862,
       "mass_cbe_kg": 2.2501749352456133,
-      "growth_kg": 0.24596580399212567,
-      "electronics_harness_kg": null,
-      "electronics_harness": "not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close",
+      "growth_kg": 0.2459658039921257,
+      "electronics_harness_kg": 0.4500349870491228,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
       "power_W": 6.150460504195088,
       "power_peak_W": 6.150460504195088,
       "volume_L": 1.8216013021533097,
@@ -1094,12 +1094,12 @@
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.33441616112500755,
-          "growth_kg": 0.10032484833750226,
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
           "maturity": "new_design",
-          "power_W": 0.5004605041950898,
-          "power_peak_W": 0.5004605041950898,
-          "volume_L": 0.020018420167803593
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "vscmg",
@@ -1191,14 +1191,14 @@
       "made": "in-house",
       "descriptor_version": 1,
       "nominal": {
-        "dipole_max_Am2": 0.2502302520975449,
+        "dipole_max_Am2": 0.25023025209754496,
         "dipole_per_amp_Am2_per_A": 4.5,
-        "current_max_A": 0.05560672268834331,
+        "current_max_A": 0.055606722688343324,
         "resistance_ohm": 30,
         "time_constant_s": 0.005,
-        "mass_kg": 0.11147205370833585,
-        "power_at_max_W": 0.16682016806502994,
-        "volume_L": 0.0066728067226011975
+        "mass_kg": 0.11147205370833589,
+        "power_at_max_W": 0.16682016806502997,
+        "volume_L": 0.006672806722601199
       },
       "dispersion": {
         "dipole_scale": {
@@ -1214,8 +1214,8 @@
       },
       "sizing": {
         "m_dump_Am2": 0.12512244037037293,
-        "m_momentum_Am2": 0.0252575540466072,
-        "m_detumble_Am2": 0.2502302520975449,
+        "m_momentum_Am2": 0.025257554046607206,
+        "m_detumble_Am2": 0.25023025209754496,
         "scale": 1.0,
         "law": "max(dumping, momentum, detumble) dipole; power and volume linear in the dipole (SYN-CT-1 anchor); mass the copper bound of an air-core coil of side 0.9 of the box's shortest (S12.13)",
         "coil_side_m": 0.09000000000000001
@@ -1253,8 +1253,8 @@
       },
       "sizing": {
         "m_dump_Am2": 0.12512244037037293,
-        "m_momentum_Am2": 0.0252575540466072,
-        "m_detumble_Am2": 0.2502302520975449,
+        "m_momentum_Am2": 0.025257554046607206,
+        "m_detumble_Am2": 0.25023025209754496,
         "scale": 0.5625,
         "law": "max(dumping, momentum, detumble) dipole; power and volume linear in the dipole (SYN-CT-1 anchor); mass the copper bound of an air-core coil of side 0.9 of the box's shortest (S12.13)",
         "coil_side_m": 0.09000000000000001
@@ -1318,17 +1318,17 @@
       },
       "sizing": {
         "node": "select_rotor",
-        "h_req_Nms": 0.007840465466697357,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
         "scale": 1.0,
         "units": 3,
         "need_per_unit": {
-          "h_Nms": 0.007840465466697357,
+          "h_Nms": 0.007840465466697356,
           "tau_Nm": 0.000057572692339687917
         },
         "gap": null,
         "margin_stated": 2.0,
-        "margin_achieved": 2.5508689611542423,
+        "margin_achieved": 2.5508689611542428,
         "rule": "lightest selectable catalogue model meeting the per-unit need (then steady power, volume)",
         "candidates": [
           {
@@ -1522,17 +1522,17 @@
       },
       "sizing": {
         "node": "select_rotor",
-        "h_req_Nms": 0.007840465466697357,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
         "scale": 1.0,
         "units": 1,
         "need_per_unit": {
-          "h_Nms": 0.007840465466697357,
+          "h_Nms": 0.007840465466697356,
           "tau_Nm": 0.000057572692339687917
         },
         "gap": null,
         "margin_stated": 2.0,
-        "margin_achieved": 5.101737922308485,
+        "margin_achieved": 5.1017379223084856,
         "rule": "lightest selectable catalogue model meeting the per-unit need (then steady power, volume)",
         "candidates": [
           {
@@ -1616,17 +1616,17 @@
       },
       "sizing": {
         "node": "select_rotor",
-        "h_req_Nms": 0.007840465466697357,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
         "scale": 1.0,
         "units": 1,
         "need_per_unit": {
-          "h_Nms": 0.007840465466697357,
+          "h_Nms": 0.007840465466697356,
           "tau_Nm": 0.000057572692339687917
         },
         "gap": null,
         "margin_stated": 2.0,
-        "margin_achieved": 5.101737922308485,
+        "margin_achieved": 5.1017379223084856,
         "rule": "lightest selectable catalogue model meeting the per-unit need (then steady power, volume)",
         "candidates": [
           {
@@ -1717,16 +1717,16 @@
         }
       },
       "sizing": {
-        "h_req_Nms": 0.007840465466697357,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
-        "h_ring_Nms": 0.007840465466697357,
+        "h_ring_Nms": 0.007840465466697356,
         "tau_ring_Nm": 0.000057572692339687917,
         "flow_sensor_sigma_m_s": 0.0005,
         "face_m2": 0.010000000000000002,
         "perimeter_m": 0.4,
         "scale": 1.0,
         "margin_stated": 2.0,
-        "margin_achieved": 2.0065507371063376,
+        "margin_achieved": 2.006550737106338,
         "lambda_kg_per_W": 0.9000000000000001,
         "pareto": [
           {
@@ -1877,16 +1877,16 @@
         }
       },
       "sizing": {
-        "h_req_Nms": 0.007840465466697357,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
-        "h_ring_Nms": 0.007840465466697357,
+        "h_ring_Nms": 0.007840465466697356,
         "tau_ring_Nm": 0.000057572692339687917,
         "flow_sensor_sigma_m_s": 0.0005,
         "face_m2": 0.034,
         "perimeter_m": 0.8800000000000001,
         "scale": 1.0,
         "margin_stated": 2.0,
-        "margin_achieved": 2.0214140758997177,
+        "margin_achieved": 2.021414075899718,
         "lambda_kg_per_W": 0.9000000000000001,
         "pareto": [
           {
@@ -2037,16 +2037,16 @@
         }
       },
       "sizing": {
-        "h_req_Nms": 0.007840465466697357,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
-        "h_ring_Nms": 0.007840465466697357,
+        "h_ring_Nms": 0.007840465466697356,
         "tau_ring_Nm": 0.000057572692339687917,
         "flow_sensor_sigma_m_s": 0.0005,
         "face_m2": 0.034,
         "perimeter_m": 0.8800000000000001,
         "scale": 1.0,
         "margin_stated": 2.0,
-        "margin_achieved": 2.0214140758997177,
+        "margin_achieved": 2.021414075899718,
         "lambda_kg_per_W": 0.9000000000000001,
         "pareto": [
           {
