@@ -21,6 +21,7 @@
 //! `--set engine.duration_s=600` (also density_scale, orbit_step_s, zonal_max, igrf_nmax, dst_nt; sw_source = manual|dated|jb2008) the engine.
 //! Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 mod args;
+mod campaign;
 mod cli;
 mod design;
 mod fly;
@@ -48,6 +49,7 @@ fn main() -> ExitCode {
         cli::Cmd::Plot(a) => plots::plot(a),
         cli::Cmd::Oem(a) => oem::main(a),
         cli::Cmd::Replay(a) => fly::replay(a),
+        cli::Cmd::Campaign(a) => campaign::main(a),
         other => fly::main(&cli::args(other).expect("a flying command")),
     };
     // a refused input exits 2 (as a malformed command line does), a failure 1

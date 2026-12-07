@@ -7,6 +7,7 @@
 | command | what it does |
 |---|---|
 | [`adcs run`](#adcs-run) | Fly one scenario on one case: the plant, the environment and the POP orbit in Rust, the flight software (C or Rust, or a virtual OBC) behind the byte HAL, then the metrics and their verdicts. |
+| [`adcs campaign`](#adcs-campaign) | Monte Carlo and edge campaigns without Python: every run's dispersions drawn as the Python campaign draws them (the same generator, order, distributions and seeds, so run k is the same run), the runs flown on --jobs workers, the store written as `engine.py campaign` writes it, and summary.json (statistics, per-run metrics and draws, the ECSS interpretations). The definitions, cases and scenarios come from the design database when TRINETRA_DESIGN is set, else from the data folder. |
 | [`adcs replay`](#adcs-replay) | Replay a link recording (adcs run --record) on an OBC, soft OILS by default, and check that every answer equals the recorded one; the same answers to the same inputs reproduce the recorded verdict. Exit status 1 when an answer differs. |
 | [`adcs params`](#adcs-params) | The flight software's parameter blob (adcs-fswcfg/1) for a scenario, as an OBC boots from it. |
 | [`adcs size`](#adcs-size) | The demand survey on the case's orbit, then every actuator option sized to it (magnetorquers, fluid loop, RCS, wheels, CMG, VSCMG). |
@@ -136,6 +137,28 @@ Fly one scenario on one case: the plant, the environment and the POP orbit in Ru
 - **Starts:** nothing
 - **Checks:** the scenario id, the case keys and every --set exist and are in range (refused by name, never guessed); the metrics against the case's requirements
 - **Undo:** Delete the run folder it wrote (the store's index forgets it at the next `adcs results list`); the inputs it kept by fingerprint are shared and harmless to leave.
+- **Code:** `engine/crates/adcs-cli/`
+
+## adcs campaign
+
+Monte Carlo and edge campaigns without Python: every run's dispersions drawn as the Python campaign draws them (the same generator, order, distributions and seeds, so run k is the same run), the runs flown on --jobs workers, the store written as `engine.py campaign` writes it, and summary.json (statistics, per-run metrics and draws, the ECSS interpretations). The definitions, cases and scenarios come from the design database when TRINETRA_DESIGN is set, else from the data folder.
+
+    adcs campaign [id ...] [--fsw c|rust] [--jobs N] [--runs N] [--out DIR] [--keep-runs] [--draws-only]
+
+**Steps**
+
+1. read every campaign, its case and its scenario (the design database or the data folder); refuse a stream two campaigns share, a flight shorter than a requirement it judges, an edge campaign whose run count is not its dispersions' and corners'
+2. draw each run's dispersions (the realisable inertia and the Kp to ap table are the design's)
+3. fly each run (`adcs run`'s flight: in-process; the C flight software, which keeps its state in statics, one process a run when --jobs is above 1)
+4. keep each run's manifest and interp.csv, in place of channels.csv
+5. summarise: per-metric statistics, the reliability a claim shows (kpistats' kpi_cp_lower), the ECSS interpretations over the metric windows (kpistats' kpi_window, kpi_statistic)
+6. write summary.json; keep run_0001 and every failing run, remove the other runs' folders
+
+- **Reads:** `matlab_sils/data/campaigns/<id>.json (or the design database)`; `matlab_sils/cases/<case>.csv`; `matlab_sils/data/scenarios/<scenario>.json`; as `adcs run`
+- **Writes:** `matlab_sils/store/results_engine/campaigns/<id>/ (or --out): summary.json, run_NNNN/manifest.json, interp.csv`; `matlab_sils/store/inputs/`
+- **Starts:** adcs run
+- **Checks:** a dispersion whose distribution is not stated sensibly, a campaign short of its requirement, a stream shared with another campaign: refused by name before any run is flown; engine/crates/adcs-campaign and tests/test_engine_campaign_rs.py (the draws and the summary equal the Python campaign's, field by field)
+- **Undo:** Delete the campaign folders it wrote (--out, or <store>/results_engine/campaigns/<id>); the inputs it kept by fingerprint are shared and harmless to leave.
 - **Code:** `engine/crates/adcs-cli/`
 
 ## adcs replay
@@ -507,7 +530,7 @@ The recommended solution's flight configuration for each case, and a mission che
 
 Every Monte Carlo and edge campaign (or those named) on the engine, with the twin's draws: the same dispersions, bounds, run count and per-run seeds.
 
-    python3 tools/engine.py campaign [campaign ...] [--fsw c|rust] [--jobs N]
+    python3 tools/engine.py campaign [campaign ...] [--fsw c|rust] [--jobs N] [--runs N] [--reuse] [--keep-runs] [--rust]
 
 **Steps**
 
