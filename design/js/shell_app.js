@@ -13,10 +13,11 @@
 import { h, fill, button, fileButton, field, banner, badge, section, toolbar, spacer, kv, shell, tabs, manualDialog, tour } from "./tn_ui.js";
 import { checkBytes } from "./tnfile.js";
 import { MANUAL } from "./manual.js";
+import { loadDesign, exploreView, nodeView } from "./see.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
-const app = { SQL: null, mode: "page", design: null, screen: "shell-start", building: false };
+const app = { see: null, node: null, tabs: null, SQL: null, mode: "page", design: null, screen: "shell-start", building: false };
 
 function remembered(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function remember(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: shown again next time */ } }
@@ -54,9 +55,11 @@ function summary(db, meta) {
 function openBytes(name, bytes) {
   if (app.design && app.design.db) app.design.db.close();
   app.design = null;
+  app.see = null;
   const r = checkBytes(app.SQL, bytes, { name, expectKind: "design" });
   if (r.problems.length) { if (r.db) r.db.close(); return refuse(r.problems.join("\n")); }
   app.design = { name, db: r.db, ...summary(r.db, r.meta) };
+  app.see = loadDesign(r.db, r.meta);
   setStatus(`Opened ${name}`);
   return render();
 }
@@ -155,13 +158,13 @@ const WORKSPACES = [
   ["My work", "Everything that needs you now: your nodes behind, failing or unsigned, requests and issues addressed to you, previews to answer, releases waiting at your valve, decisions due.",
     "My work needs to know who you are: keys and roles come at S8.10, and the work itself from S8.11 (the drive's groups and mounts) and S8.12 (previews, answers, decisions)."],
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
-    "The node workspace is filled at S8.11 (write, sign and seal on the 2.0 drive). Until then the earlier pages (TRI-NETRA Node, Group and Files) still work."],
+    "Editing a node here is S8.11 (write, sign and seal on the 2.0 drive); until then the earlier pages (TRI-NETRA Node, Group and Files) still do that. Reading a node is here now."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
-    "The tree and every value are S8.3 (See), the health map S8.4, the budgets and the declared loop S8.8 (System), the release S8.12."],
+    "The tree and every value are in Explore, See; the health map is S8.4, the budgets and the declared loop S8.8 (System), the release S8.12."],
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
     "Programme decisions, and taking one back, are S8.12; the health it shows is S8.4."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
-    "See is S8.3, the health map and trace to cause S8.4, running a case S8.5, campaigns and sweeps S8.6, variations and impact S8.7."],
+    "See is here now (Explore, See). The health map and trace to cause are S8.4, running a case S8.5, campaigns and sweeps S8.6, variations and impact S8.7."],
 ];
 
 function placeholder([name, what, fills]) {
@@ -170,6 +173,33 @@ function placeholder([name, what, fills]) {
       banner("info", "Not filled yet.", fills),
       app.design ? h("p", { class: "tn-help" }, `It will open on ${app.design.name}: ${app.design.groups.length} groups, ${app.design.nodes} nodes.`)
         : h("p", { class: "tn-help" }, "Open a design above first.")));
+}
+
+// ------------------------------------------------------------------ See: Explore, and the Node workspace's read-only view
+const NODE_TAB = 1;
+function nodeHash() { const m = /(?:^#|&)node=([^&]*)/.exec(window.location.hash); try { return m ? decodeURIComponent(m[1]) : null; } catch (e) { return m ? m[1] : null; } }
+function applyHash() {
+  const id = nodeHash();
+  if (id && app.see && app.tabs) { app.node = id; app.tabs.show(NODE_TAB); }
+}
+/** Open a node's page: its link is #node=<key>, so a later screen, or a person, can link to it. */
+function go(id) {
+  const want = `#node=${encodeURIComponent(id)}`;
+  if (window.location.hash === want) applyHash(); else window.location.hash = want;
+}
+window.addEventListener("hashchange", applyHash);
+
+function exploreWorkspace(w) {
+  if (!app.see) return placeholder(w);
+  screen("see");
+  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go)));
+}
+
+function nodeWorkspace(w) {
+  if (!app.see) return placeholder(w);
+  return h("div", { "data-testid": "workspace" }, section("Node",
+    app.node ? nodeView(app.see, app.node, go)
+      : banner("info", "No node chosen.", "Find one in Explore, See, or follow a link that ends in #node=<key>. Editing a node here is S8.11; reading it is here now.")));
 }
 
 function designHeader() {
@@ -206,11 +236,14 @@ function render() {
   else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
     ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
     : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
-  parts.push(tabs(WORKSPACES.map((w) => [w[0], () => placeholder(w)]), { testid: "workspaces" }).el);
+  const views = { Node: nodeWorkspace, Explore: exploreWorkspace };
+  app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
+  parts.push(app.tabs.el);
   if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "Running a scenario and the run list are still on the earlier screens: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));
   parts.push(h("p", {}, badge(app.mode === "app" ? "installed" : "page", app.mode === "app" ? "ok" : "")));
   fill(main, ...parts);
   screen(app.design ? "shell-open" : "shell-start");
+  applyHash();
 }
 
 // SQLite in WebAssembly, from the bytes inlined in this page (tools/pages.py): no outside hosts

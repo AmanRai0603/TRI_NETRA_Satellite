@@ -2569,6 +2569,41 @@ export const MANUAL = {
     }
    ]
   },
+  "see": {
+   "app": "see",
+   "steps": [
+    {
+     "target": "see-search",
+     "text": "Type part of a node's name or key. Every node of the design that has it is listed; choose one to open its page.",
+     "title": "Search by name or key"
+    },
+    {
+     "target": "see-group",
+     "text": "Choose a group to see its nodes, each under the block it sits under, with its behaviour, owner and the release it comes from.",
+     "title": "The tree, group by group"
+    },
+    {
+     "target": "[data-tab=\"Wires\"]",
+     "text": "What reads what: every wire from the node that gives a value to the node that reads it.",
+     "title": "Wires"
+    },
+    {
+     "target": "[data-tab=\"Closures and loops\"]",
+     "text": "Each requirement against the value achieved, and each loop with what it must settle.",
+     "title": "Closures and loops"
+    },
+    {
+     "target": "[data-tab=\"Cases\"]",
+     "text": "A case the engine flies, line by line, with the node that declares each value.",
+     "title": "Cases"
+    },
+    {
+     "target": "[data-tab=\"Groups and releases\"]",
+     "text": "Who owns what, the release each group's nodes come from, any release that was refused, and where groups mount on one another.",
+     "title": "Groups and releases"
+    }
+   ]
+  },
   "shell-open": {
    "app": "shell",
    "steps": [

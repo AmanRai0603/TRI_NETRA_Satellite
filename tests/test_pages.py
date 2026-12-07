@@ -245,6 +245,92 @@ class ShellBrowser(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
 
 
+def js_num(x):
+    """A number as the page writes it (JavaScript's String), or the dash for none."""
+    if x is None or x == "":
+        return "—"
+    if isinstance(x, float) and x == int(x) and abs(x) < 1e15:
+        return str(int(x))
+    return str(x)
+
+
+def range_text(lo, hi):
+    if lo is None and hi is None:
+        return "none stated"
+    if hi is None:
+        return f"at least {js_num(lo)}"
+    if lo is None:
+        return f"at most {js_num(hi)}"
+    return f"{js_num(lo)} to {js_num(hi)}"
+
+
+def see_facts(path, node, method, term):
+    """What the See screen must show on a design, read with sqlite and json here and never by the page's code."""
+    with sqlite3.connect(path) as c:
+        meta = dict(c.execute("SELECT key, value FROM meta"))
+
+        def body(i):
+            return json.loads(c.execute("SELECT content FROM design_node WHERE id = ?", (i,)).fetchone()[0])["body"]
+
+        groups = [{"id": g, "version": v, "nodes": c.execute("SELECT count(*) FROM design_node WHERE group_id = ?", (g,)).fetchone()[0]}
+                  for g, v in c.execute("SELECT id, version FROM design_group ORDER BY id")]
+        n = c.execute("SELECT id, group_id, label, release FROM design_node WHERE id = ?", (node,)).fetchone()
+        b = body(node)
+        content = {(s, f): (v, o) for s, f, v, o in b["content"]}
+        ports = {(p[0], p[1]): p for p in b["port"]}
+        values = []
+        for name, unit, lo, hi, *_ in b["output"]:
+            p = ports.get((name, "out"))
+            val = content.get(("value", "number"))
+            src = content.get(("value", "source"))
+            one = len(b["output"]) == 1
+            values.append({"name": name, "unit": unit or "—", "state": p[3] if p else "—", "maturity": p[4] if p else "—",
+                           "range": range_text(lo, hi), "value": js_num(val[0]) if val and one else "—",
+                           "source": [src[0], src[1]] if src and one else []})
+        text = next(v for s, f, v, o in body(method)["content"] if (s, f) == ("code", "pseudocode"))
+        e = c.execute("SELECT from_node, to_node, kind, label FROM edge ORDER BY from_node, to_node, kind LIMIT 1").fetchone()
+        cl = next((r for (i,) in c.execute("SELECT id FROM design_node ORDER BY id") for r in body(i)["closure"]), None)
+        cases = c.execute("SELECT case_id, count(*) FROM design_case GROUP BY case_id ORDER BY case_id").fetchall()
+        line = c.execute("SELECT ord, key, value, node FROM design_case WHERE case_id = ? AND node IS NOT NULL ORDER BY ord LIMIT 1", (cases[0][0],)).fetchone()
+        low = term.lower()
+        hits = [i for (i, lab) in c.execute("SELECT id, label FROM design_node ORDER BY id") if low in i.lower() or low in lab.lower()]
+        ids = {i: g for i, g in c.execute("SELECT id, group_id FROM design_node")}
+        mounts = 0
+        for _i, g, cont in c.execute("SELECT id, group_id, content FROM design_node"):
+            blk = json.loads(cont)["body"]["block"]
+            par = blk[0][1] if blk else None
+            if par in ids and ids[par] != g:
+                mounts += 1
+        return {"path": str(path), "groups": groups, "nodes": sum(g["nodes"] for g in groups), "refused": len(json.loads(meta.get("refused") or "[]")),
+                "node": {"id": n[0], "group": n[1], "label": n[2], "release": n[3], "values": values},
+                "method": {"id": method, "text": text},
+                "wire": {"from": e[0], "to": e[1], "kind": e[2], "label": e[3]} if e else None,
+                "closure": {"requirement": cl[1], "achieved": cl[2], "sense": cl[3], "by": cl[4]} if cl else None,
+                "loops": [{"id": lp["id"], "settles": lp["settles"]} for lp in json.loads(meta.get("loops") or "[]")],
+                "cases": [{"id": i, "lines": k} for i, k in cases],
+                "line": {"ord": line[0], "key": line[1], "value": line[2], "node": line[3]} if line else None,
+                "search": {"term": term, "ids": hits}, "mounts": mounts}
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class SeeBrowser(unittest.TestCase):
+    """S8.3: Explore -> See and the Node workspace's read-only view, on the converted design and the example group's."""
+
+    def test_the_tree_values_methods_wires_closures_cases_search_and_link(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            built = d / "design.tndb"
+            build_design(EXAMPLE, built)
+            expect = {"designs": [see_facts(REGRESSION, "gf_0", "act_cmg_axes", "ring"), see_facts(built, "fdir_rotor_health", "fdir_rotor_health", "rotor")]}
+            (d / "expect.json").write_text(json.dumps(expect))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "see.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertEqual(len(expect["designs"][0]["groups"]), 21)
+
+
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class AppDesignRoutes(unittest.TestCase):
     """The installed app's design routes: the file it opened, and building today's design from a drive."""
