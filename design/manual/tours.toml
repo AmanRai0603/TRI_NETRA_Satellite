@@ -139,10 +139,11 @@ steps = [
 [tour.mywork]
 app = "mywork"
 steps = [
+  { target = "mywork-next-open", title = "Your next step", text = "My work opens on the one thing that needs you first, named, with a button that opens the node." },
   { target = "who-roles", title = "Your roles", text = "From the group files of the drive: the roles your key is registered for, and where each comes from. A key registered nowhere is told so by name." },
   { target = "mywork-behind", title = "Your nodes that are behind", text = "The nodes you own that fail, are refused, blocked, open or unproven, worst first. Each has its one next step and a link to the node." },
   { target = "mywork-unsigned", title = "Your nodes that are unsigned", text = "The nodes you own whose release no person has signed yet, each with the step that signs it." },
-  { target = "mywork-later-requests", title = "What arrives later", text = "Requests, issues, previews, releases at your valve and decisions arrive with the later steps; each says which, and none is invented before then." },
+  { target = "mywork-later-requests", title = "What is not read here yet", text = "Requests, issues, previews, releases at your valve and decisions due are not gathered here yet; each says so, and none is invented. Contract changes waiting for you show on each node's page." },
   { target = "key-close", title = "Close your key", text = "Forgets the opened key from memory. Closing the page does the same." },
 ]
 
@@ -175,4 +176,18 @@ steps = [
   { target = "node-sign-statement", title = "What you sign", text = "A sentence that goes into the signature beside your name." },
   { target = "node-sign", title = "Sign the day's work", text = "Signs what is saved with your key, when its checks pass. The signature is in the node's file and is checked against the group's registry; if the node changes afterwards, it says it no longer holds." },
   { target = "node-close", title = "Close the node", text = "Lets go of the node so the next person may write it." },
+]
+
+[tour.data-in]
+app = "datain"
+with = ["work"]
+steps = [
+  { target = "node-save", title = "One next step, named", text = "Under the toolbar, the next step for this node: Fix 3 checks, Save revision 5, Sign revision 4. Each check below it says in plain words where it is and what to do." },
+  { target = "di-formula", title = "A formula, as written", text = "Type it as it is in the paper or your notes: y = a * x^2 + b. Its inputs are found and drawn, each unit is asked, and the method is written and checked; units that do not agree are named." },
+  { target = "di-value", title = "A number with its unit", text = "550 km, 30 mN m s, 0.01 deg: converted to the node's unit. Unsure? A range, 2e-13 to 9e-12, or a spread, 0.8 ± 10%. Its source after a ;." },
+  { target = "di-table", title = "A table, or a CSV", text = "Paste the cells of a worked example, or open a CSV of your own results: each row becomes a test vector in SI, marked with where it comes from, and is tried on the method at once." },
+  { target = "di-source-file", title = "A source beside the node", text = "A PDF, a picture, a datasheet, or the script that made your results: kept in the node's file and listed on its page." },
+  { target = "di-similar", title = "Start from something close", text = "A similar node of today's design: its method, ports and explanation are copied into the fields still empty. Never its value, its belief record or its signatures." },
+  { target = "node-live-case", title = "Live in today's design", text = "As you edit, the node's answer and every node and closure it moves are worked out in today's design. Nothing is written to the design." },
+  { target = "node-undo", title = "Nothing is lost", text = "Each thing brought in is one change: Undo takes it back. It is kept in this browser until you save a revision." },
 ]

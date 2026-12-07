@@ -28,8 +28,8 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 | flight build and seal | `tools/flight_build.py` gen, seal, verify, which | | in the app; signed images |
 | keys and signing | `keys.rs`, `chain.rs`, `content.rs`, `tnkeys.js`, `tncontent.js` (cross-tested) | | any CLI or screen that uses them; pages sign by name |
 | ownership-stage workflows W1-W13 on 2.0 | W6 health map (CLI); second writer stopped (`tnfile.js`) | W3, W5 (1.0 pages) | W1, W2, W4, W7-W13 on 2.0; My work; previews; issues; answers; programme decisions |
-| bringing data in (§7) | spreadsheet paste of results, node-form import | | formula, units, ranges, CSV/file drop, sheets, templates, customer case CSV |
-| ease of use (§8) | 8.3 checked as you type (nodes), 8.5 nothing lost | 8.2, 8.7, 8.8 | 8.1 My work, 8.4 live closures, 8.6 one app |
+| bringing data in (§7) | spreadsheet paste of results, node-form import; S8.13: formula, units, ranges, a worked example, results CSV, source files and scripts, a similar node or method template, a customer's case CSV (`design/js/data_in.js`, `design/js/data_in_view.js`) | | a whole system on one sheet (the node breakdown, W2); Excel files (refused: save as CSV) |
+| ease of use (§8) | 8.3 checked as you type (nodes), 8.5 nothing lost; S8.13: 8.1 the next step first, 8.2 plain words, 8.4 live in today's design, 8.6 no step numbers, 8.7 Help on the screen's page, 8.8 said with what to do (`design/js/ease.js`) | 8.4 overlays the node's content, not changed inputs | |
 | installed | zipped kits (`tools/kit.py`, `release.yml`), macOS app, wheel (`tools/build_wheel.py`) | | an OS installer |
 | as a page | five self-contained pages (`tools/pages.py`, sql.js inlined) | WASM for `adcs-relations` only | `apps/TRI-NETRA.html`; the engine in WASM |
 | example group | | | `tests/fixtures/` does not exist |
@@ -92,6 +92,27 @@ sign over an open request); the subsystem engineer seals the group (releases/<g>
 behind, waiting for its checker or for an acknowledgement); today's design is rebuilt in the installed app (the page says it needs it); every release of
 the drive is shown to anyone with it open: who sealed, when, which version, whether the signature holds. A node is sealed `unconfirmed` with its
 signatures as the reason: the legacy `confirmed` (a checked-by line and an outside test vector) is not part of signing. Left: updating the base (W12).
+
+**S8.13** is bringing data in (§7) and the eight ease-of-use points (§8), in the page and the installed app (`design/js/data_in.js` logic,
+`design/js/ease.js` §8 logic, `design/js/data_in_view.js` screens in the node's page, *Bring data in* and *Live in today's design*, and in System,
+*A customer's case*; manual pages `application` and `data-in`, tour `data-in`; `tests/js/data_in.test.mjs` (class `DataIn`), `tests/browser/datain.test.mjs`
+(class `DataInBrowser`), judged by `tndb check`, `tools/convert_2_0.py check`, `tools/design_build.py` and `tools/pcode.py run`, never by the page). §7:
+a number with its unit and source (`550 km; Wertz 1978, p. 41`), converted to SI and said so, a unit of another kind refused by name and never converted
+(money, dB, bits are not converted at all); a range (`500 to 600 km`, `± 5%`) kept as the output's range, an open value; a formula as written, its inputs
+found and drawn, each unit asked, the units checked by the pseudocode checker and a mismatch named, then written as the method; a worked example or one's
+own tool's results pasted or as a CSV (a units row read), each number to SI, tried on the method at once, kept as test vectors with their provenance
+(published source or independent tool, where in it); a PDF, picture, CSV or script kept beside the node (a script as code; an executable or Excel file
+refused by name); a similar node's method or a method template copied in; a customer's case CSV in the case format checked line by line and key by key
+(header, keys, order, units, ranges, levels; refused with the line) and written to `cases/<id>.tncase`, never over one. Each is one change in the node's
+journal (Undo and Redo). §8: 8.1 My work opens on the one next step, a click from it; 8.2 checks in plain words with the step's name, a test vector
+compared in words; 8.3 checked as you type (already met, unchanged); 8.4 the node worked out in today's design as it is typed, with the nodes and
+closures it moves (the health map's own code; nothing written); 8.5 nothing lost (already met, shown again by Undo/Redo of what was brought in); 8.6 no
+workspace shows a developer's step number; 8.7 Help opens on the guide for the screen, and fields show their example; 8.8 a browser that cannot open
+folders and a design opened alone say so with what to do (already met: shown by test, not rebuilt). The application's example formula is neutral
+(`y = a * x^2 + b`): a relation is never in application code (`tools/boundary.py`). No engine crate other than `trinetra-app` (its generated page) was
+changed. Left: a whole system on one sheet (W2's breakdown); live impact overlays the node's content, not changed inputs or bindings; a range without a
+nominal leaves the value to give; My work does not yet gather contract requests; Excel files until a reader is vetted. On the example design the edited
+nodes are run models (no one value), so the live view says so and nothing moves there; a node that moves another is shown on `tests/regression/design.tndb`.
 
 **S8.7** is variations and impact in the page and the installed app (`design/js/variation.js` logic, `design/js/variation_view.js` screen in Explore,
 Variations, `design/js/variation_cli.mjs` for the tools; the server's `engine/crates/trinetra-app/src/variation.rs`, `POST /v1/variation/run`;

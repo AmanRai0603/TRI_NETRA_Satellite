@@ -15,6 +15,7 @@ import { h, fill, button, fileButton, field, checks, banner, table, section, kv 
 import { unlock, fingerprint, readable, KeyError } from "./tnkeys.js";
 import { ORDER } from "./health.js";
 import { healthOf, healthBadge } from "./see.js";
+import { firstWork } from "./ease.js";
 
 const STORED = "trinetra.key.sealed";
 const BEHIND = ["fails", "refused", "blocked", "open", "unproven"];
@@ -162,11 +163,11 @@ export function workOf(model, who, groups) {
 
 // ------------------------------------------------------------------ the screens
 const LATER = [
-  { testid: "mywork-later-requests", title: "Requests", step: "S8.11", text: "Requests addressed to you (a change another group asks of your contracts) arrive with S8.11; none is invented before it." },
-  { testid: "mywork-later-issues", title: "Issues", step: "S8.12", text: "Issues addressed to you arrive with S8.12 (the drive's issues folder is empty until then)." },
-  { testid: "mywork-later-previews", title: "Previews to answer", step: "S8.12", text: "Previews you are asked to answer arrive with S8.12." },
-  { testid: "mywork-later-releases", title: "Releases waiting at your valve", step: "S8.12", text: "Design releases waiting for you to review and pass arrive with S8.12." },
-  { testid: "mywork-later-decisions", title: "Decisions due", step: "S8.12", text: "Programme decisions due from you arrive with S8.12." },
+  { testid: "mywork-later-requests", title: "Requests", text: "Contract changes waiting for you show on each node's page (Node) until you acknowledge them. They are not read here, in My work, yet; none is invented." },
+  { testid: "mywork-later-issues", title: "Issues", text: "Issues addressed to you are not read here yet (the drive's issues folder holds none)." },
+  { testid: "mywork-later-previews", title: "Previews to answer", text: "Previews you are asked to answer are not read here yet." },
+  { testid: "mywork-later-releases", title: "Releases waiting at your valve", text: "Design releases waiting for you to review and pass are not read here yet." },
+  { testid: "mywork-later-decisions", title: "Decisions due", text: "Programme decisions due from you are not read here yet." },
 ];
 
 function keyPanel(ctx) {
@@ -214,7 +215,7 @@ function whoPanel(ctx) {
     parts.push(table([{ label: "Group", key: "group" }, { label: "Role", key: "role" }, { label: "Where it comes from", render: (r) => r.from.join("; ") }], g.files.length && registered(who, g.files) ? roles : [],
       { testid: "who-roles", empty: g.files.length ? "No role is registered for this key." : "No group file was read." }));
     if (g.unread.length) parts.push(banner("warn", "Some group files could not be read.", g.unread.join("; ")));
-    parts.push(h("p", { class: "tn-help" }, "The programme file, which names the programme manager, the system engineer and their deputies, is not on the drive yet: it arrives with S8.11 and S8.12. Roles here are the groups' own."));
+    parts.push(h("p", { class: "tn-help" }, "The programme file, which names the programme manager, the system engineer and their deputies, is not on the drive yet. Roles here are the groups' own."));
   }
   parts.push(button("Close my key", ctx.identity.close, { kind: "quiet", testid: "key-close", title: "Forget the opened key from memory" }));
   return h("div", { "data-testid": "who" }, section("Who you are", parts));
@@ -246,9 +247,13 @@ export function myWorkView(ctx) {
   const files = ctx.groups ? ctx.groups.files : [];
   const w = workOf(ctx.model, ctx.identity.who, files);
   const unknownOwners = !ctx.groups ? banner("info", "Only the design's own owners are used.", "Which nodes you write comes from the drive's group files too; open the drive folder to include them.") : null;
-  return h("div", { "data-testid": "mywork" }, whoPanel(ctx), unknownOwners,
+  const first = firstWork(w);                         // 8.1 and 8.2: it opens on what needs you now, one step, named
+  const next = h("div", { "data-testid": "mywork-next" }, first
+    ? banner("warn", "Your next step:", first.text, button(`Open ${first.id}`, () => ctx.go(first.id), { kind: "primary", testid: "mywork-next-open", title: `Open ${first.id}'s page` }))
+    : banner("ok", "Nothing needs you now.", "None of your nodes is behind or unsigned."));
+  return h("div", { "data-testid": "mywork" }, next, whoPanel(ctx), unknownOwners,
     h("p", { "data-testid": "mywork-count" }, `${w.mine.length} node(s) are yours: ${w.behind.length} behind, ${w.unsigned.length} unsigned.`),
     behindTable(ctx, w), unsignedTable(ctx, w),
-    LATER.map((x) => h("div", { "data-testid": x.testid }, section(x.title, banner("info", `${x.title} arrive with ${x.step}.`, x.text)))));
+    LATER.map((x) => h("div", { "data-testid": x.testid }, section(x.title, banner("info", `${x.title}: not read here yet.`, x.text)))));
 }
 

@@ -403,7 +403,7 @@ function typeEq(a, b) {
   if (a.k === "rec" || a.k === "choice") return a.name === b.name;
   return true;
 }
-function unitOf(text, pos) {
+export function unitOf(text, pos = {}) {
   // "kg m^2/s", "1/s", "m/s^2"
   let dim = DIMLESS, scale = 1;
   if (/\(/.test(text) && !/^[^/]*\/\s*\([^()]*\)\s*$/.test(text)) throw new PcodeError(`parentheses in a unit group its denominator only: [kg/(m s)], not [${text}]`, pos.line, pos.col, pos.file);
@@ -423,11 +423,11 @@ function unitOf(text, pos) {
 }
 
 // ------------------------------------------------------------------ checker
-const BUILTINS = new Set(["sqrt", "abs", "sin", "cos", "tan", "asin", "acos", "atan", "atan2", "exp", "log", "log10", "log2", "erf", "min", "max", "clamp",
+export const BUILTINS = new Set(["sqrt", "abs", "sin", "cos", "tan", "asin", "acos", "atan", "atan2", "exp", "log", "log10", "log2", "erf", "min", "max", "clamp",
   "floor", "ceil", "round", "trunc", "sign", "fmod", "pow", "dot", "cross", "norm", "unit", "transpose", "real", "len", "hypot", "int", "div", "rem", "band", "bor", "bxor", "shl", "shr",
   "isnan", "isfinite", "sort", "argsort", "eig", "stream", "uniform", "normal", "normal3"]);
 // the language's constants: pi, and the two values that are not finite (they fit any unit, as a bare 0 does)
-const CONSTS = { pi: Math.PI, inf: Infinity, nan: NaN };
+export const CONSTS = { pi: Math.PI, inf: Infinity, nan: NaN };
 
 // Check a set of parsed files together (they may call one another). Returns { program, errors }.
 // program.fns / tables / records / consts by name; every expression node gets .ty

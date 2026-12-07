@@ -19,6 +19,8 @@ import { Journal } from "./tnfile.js";
 import { Drive, AppFolder } from "./drive_edit.js";
 import { systemView as systemEditView, nodeEditView, closeEditing } from "./work.js";
 import { systemView as budgetView } from "./system.js";
+import { caseIn } from "./data_in_view.js";
+import { pageFor } from "./ease.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
@@ -29,7 +31,7 @@ const sessionId = crypto.getRandomValues(new Uint32Array(2)).join("-");
 function remembered(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function remember(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: shown again next time */ } }
 const firstTime = !remembered("trinetra.tour.shell-start");
-function help() { return manualDialog(MANUAL, { first: "journey", onTour: () => runTour(app.screen) }); }
+function help() { return manualDialog(MANUAL, { first: pageFor(app.screen), onTour: () => runTour(app.screen) }); }      // the guide for this screen (8.7)
 function runTour(name) {
   const t = MANUAL.tours[name];
   if (!t) return Promise.resolve();
@@ -234,15 +236,15 @@ async function groupsFromApp(quiet = false) {
 const identity = createIdentity(() => render());
 const WORKSPACES = [
   ["My work", "Everything that needs you now: your nodes behind, failing or unsigned, requests and issues addressed to you, previews to answer, releases waiting at your valve, decisions due.",
-    "My work needs a design open: it lists your nodes from it. Requests, issues, previews, releases at your valve and decisions arrive with S8.11 and S8.12."],
+    "My work needs a design open: it lists your nodes from it, and opens on the one thing that needs you first."],
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
-    "Writing a node here is S8.11 (write and sign on the 2.0 drive; sealing it into today's design is S8.11c); the earlier pages (TRI-NETRA Node, Group and Files) still do the rest. Reading a node is here now."],
+    "Open a design first: a node is read here, and written here when it is yours (open the drive's folder and your key), bringing its data in as you have it."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
-    "A group's frame, mounts and nodes' engineers, and every ADCS budget with the declared loop, are here once a design is open (editing needs your key); the tree and every value are in Explore, See; the health map is in Explore (Health); the release is S8.12."],
+    "A group's frame, mounts and nodes' engineers, and every ADCS budget with the declared loop, are here once a design is open (editing needs your key); the tree and every value are in Explore, See; the health map is in Explore (Health); releasing the design is not in the application yet."],
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
-    "Programme decisions, and taking one back, are S8.12; the health it shows is in Explore (Health)."],
+    "Programme decisions, and taking one back, are not in the application yet; the health it would show is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
-    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; flying needs the installed app), campaigns and sweeps S8.6. Variations of a case and their impact on the closures, budgets and KPIs are here too (Explore, Variations; flying them needs the installed app)."],
+    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; flying needs the installed app), with campaigns, sweeps and soft OILS (installed). Variations of a case and their impact on the closures, budgets and KPIs are here too (Explore, Variations; flying them needs the installed app)."],
 ];
 
 function placeholder([name, what, fills]) {
@@ -295,7 +297,7 @@ function nodeWorkspace(w) {
   if (!app.see) return placeholder(w);
   return h("div", { "data-testid": "workspace" }, section("Node",
     app.node ? [nodeView(app.see, app.node, go), nodeEditView({ ...editCtx(), id: app.node })]
-      : banner("info", "No node chosen.", "Find one in Explore, See, or follow a link that ends in #node=<key>. Writing a node here (S8.11: yours, opened with your key, saved as revisions, signed) starts from its page; reading it is here now.")));
+      : banner("info", "No node chosen.", "Find one in Explore, See, or follow a link that ends in #node=<key>. A node that is yours is written from its page: opened with your key, its data brought in, saved as revisions, signed.")));
 }
 
 // S8.8 (budgets, system.js) and S8.11 (frame, mounts, groups, work.js): the System workspace
@@ -304,8 +306,9 @@ function systemWorkspace(w) {
   return h("div", { "data-testid": "workspace" },
     section("System", h("p", {}, "Every ADCS budget of a case in one view: mass, power, volume, pointing, loop margins, the flight software's CPU and deadline, and the declared loop. Each line gives its value, its limit, the margin, a verdict in words and where it comes from."),
       budgetView(app.see, { go, screen })),
-    section("Groups and frames", h("p", {}, "A group's frame and mounts, a group started, a node given to an engineer: each shows what it changes before it writes, and writes every file or none. The release arrives with S8.12."),
-      systemEditView(editCtx())));
+    section("Groups and frames", h("p", {}, "A group's frame and mounts, a group started, a node given to an engineer, a contract changed, a group sealed: each shows what it changes before it writes, and writes every file or none."),
+      systemEditView(editCtx())),
+    section("A customer's case", caseIn({ design: app.see, drive: editingDrive(), identity, SQL: app.SQL, changed: reloadGroups })));
 }
 
 function designHeader() {
