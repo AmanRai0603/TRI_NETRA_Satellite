@@ -16,7 +16,7 @@ import example_group as EG
 import release
 import tndb
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = _path.ROOT
 FIX = ROOT / "tests" / "fixtures" / "example_group"
 KEYS_CLI = ROOT / "design" / "js" / "tnkeys_cli.mjs"
 NODE = shutil.which("node")
