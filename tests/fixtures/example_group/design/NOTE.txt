@@ -1,0 +1,1 @@
+The released design will be here: design.tnrel, the same under its version, NOTES.md, its flight images and every earlier release (docs/OPERATING_2_0.md §15). The first one is released at the switch-over (S10).
