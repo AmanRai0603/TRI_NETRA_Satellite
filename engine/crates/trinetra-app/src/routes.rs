@@ -5,6 +5,7 @@
 //!   GET  /v1/design/file   the design database the app opened, as its bytes
 //!   GET  /v1/evidence?case=C...  the runs that judge each case, as the files tools/evaluate.py and health.py read (tools/evidence_files.py)
 //!   POST /v1/design/build  {drive} build today's design from a drive folder (tools/design_build.py, when Python is found; else refused by name)
+//!   GET/POST /v1/drive/fs/...  the drive's files for the page's writes (drive_fs.rs: stat, ls, file, put, mkdir, remove)
 //!   GET  /v1/version     who is answering
 //!   GET  /v1/catalogue     cases, scenarios  POST /v1/run         fly one scenario
 //!   GET  /v1/runs          every run, with the design fingerprint and flight software build id its manifest records
@@ -31,6 +32,7 @@ static ICON: &[u8] = include_bytes!("../icon/trinetra.png");
 static FLYING: Mutex<()> = Mutex::new(());
 
 pub fn route(r: &Request, port: u16) -> Response {
+    if r.path.starts_with("/v1/drive/fs/") { return drive_files(r); }   // S8.11a: the drive's files, in their own block below
     match (r.method.as_str(), r.path.as_str()) {
         ("GET", "/") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: SHELL.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/legacy") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: PAGE.as_bytes().to_vec(), extra: vec![] } }
@@ -157,6 +159,12 @@ fn drive_group_file(r: &Request) -> Response {
         Ok(b) => Response { status: 200, kind: "application/octet-stream", body: b, extra: vec![] },
         Err(_) => Response::error(404, &format!("group {id} has no group file on the drive")),
     }
+}
+
+// ---- S8.11a: the drive's files, for the page's writes (crate::drive_fs): the drive today's design was built from, and nothing else ----
+fn drive_files(r: &Request) -> Response {
+    let drive = DRIVE.lock().unwrap_or_else(|p| p.into_inner()).clone();
+    crate::drive_fs::route(r, drive)
 }
 
 fn read_json(p: &Path) -> Option<Value> { std::fs::read_to_string(p).ok().and_then(|s| serde_json::from_str(&s).ok()) }

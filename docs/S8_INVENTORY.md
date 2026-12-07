@@ -74,5 +74,12 @@ logic of `tools/groups.py` serve delivery and are checked then.
 | S8.15 | CI drives every done-when line, installed and as a page | S8.3 to S8.14 |
 | S8.16 | removals (D7); the gates; `docs/S8_REPORT.md` with the token ledger | S8.15 |
 
+**S8.11 is cut in parts.** S8.11a is W1 to W3 in the page and the installed app (`design/js/drive_edit.js`, `design/js/work.js`; the app's routes
+`/v1/drive/fs/...`, `engine/crates/trinetra-app/src/drive_fs.rs`; `tndb verify-signature`; `tests/browser/w1w3.test.mjs`): a group's frame and mounts, a
+group started, a node given to an engineer, a node written, saved as a revision, signed with the person's key, a second writer stopped by name; each
+change shows its impact first and writes every file or none. Left for the later parts: W1's allocations, budgets, shared cases and declared loop (S8.8),
+the breakdown of a branch into nodes and issuing their files, registering a person's key in a group (W1 step 3), W4 contracts and W5 the seal into
+today's design (S8.11b, S8.11c). A signed node is seen in today's design after its group's release; until then the editor shows it.
+
 This is the largest phase of 2.0: the plan's whole user-facing half. Each step is tests first, built on the design
 and the example group, and committed on `claude/brave-dijkstra-rshrb7`.

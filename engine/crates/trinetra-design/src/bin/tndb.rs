@@ -14,8 +14,12 @@
 //!                               line each, "CODE level step: text" (level ! to fix, i to know); with
 //!                               the design folder, its inputs are checked against the design's nodes.
 //!                               Exit 1 if any is to fix, 2 if the file cannot be read or checked
+//!     tndb verify-signature FILE REGISTRY   the signatures on a node or group file, checked through the registry
+//!                               the group file REGISTRY keeps (who may sign as what, the key, the signature, and
+//!                               the content still what was signed): one line each, "<n> <signer> (<role>): holds"
+//!                               or why not. Exit 1 if one does not hold or there is none, 2 if a file cannot be read
 //!     tndb translate rust|c|matlab FILE... [--title T] [--lib L] [--pkg P]
-//!     tndb translate matlab-rt      the pseudocode files translated (trinetra-pcode's translators), as
+//!     tndb translate matlab-rt     the pseudocode files translated (trinetra-pcode's translators), as
 //!                               design/js/pcode_cli.mjs prints them: a JSON object of path to text.
 //!                               Exit 1 if the files have problems or cannot be translated
 //!     tndb read DESIGN [--engine-inputs | --cases]   the MATLAB twin's inputs from a design database
@@ -36,7 +40,7 @@
 //! Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 use std::path::Path;
 use std::process::ExitCode;
-use trinetra_design::{check, checks, compare, content, node_rules, open, twin, write, Schema};
+use trinetra_design::{chain, check, checks, compare, content, node_rules, open, twin, write, Schema};
 
 fn main() -> ExitCode {
     let a: Vec<String> = std::env::args().skip(1).collect();
@@ -44,7 +48,7 @@ fn main() -> ExitCode {
         Ok(s) => s,
         Err(e) => { eprintln!("tndb: {e}"); return ExitCode::from(2); }
     };
-    let usage = || { eprintln!("usage: tndb check FILE... | upgrade FILE... | hash FILE | compare A B | check-folder DIR | check-release FILE [--catalogue JSON] | check-node FILE [--folder DIR] | translate rust|c|matlab|matlab-rt FILE... [--title T] [--lib L] [--pkg P] | read DESIGN [--engine-inputs|--cases] | health DESIGN | build-matlab DESIGN OUTDIR [--groups DIR]"); ExitCode::from(2) };
+    let usage = || { eprintln!("usage: tndb check FILE... | upgrade FILE... | hash FILE | compare A B | check-folder DIR | check-release FILE [--catalogue JSON] | check-node FILE [--folder DIR] | verify-signature FILE REGISTRY | translate rust|c|matlab|matlab-rt FILE... [--title T] [--lib L] [--pkg P] | read DESIGN [--engine-inputs|--cases] | health DESIGN | build-matlab DESIGN OUTDIR [--groups DIR]"); ExitCode::from(2) };
     match a.first().map(String::as_str) {
         Some("check") if a.len() > 1 => {
             let errs: Vec<String> = a[1..].iter().flat_map(|f| check(Path::new(f), &s)).collect();
@@ -90,6 +94,13 @@ fn main() -> ExitCode {
             report(checks::check_release(Path::new(&a[1]), &cat, &s))
         }
         Some("check-node") if a.len() == 2 || (a.len() == 4 && a[2] == "--folder") => check_node(Path::new(&a[1]), a.get(3).map(Path::new)),
+        Some("verify-signature") if a.len() == 3 => match chain::verify_report(Path::new(&a[1]), Path::new(&a[2]), &s) {
+            Ok(lines) => {
+                for l in &lines { println!("{l}"); }
+                if lines.iter().all(|l| l.contains("): holds")) { ExitCode::SUCCESS } else { ExitCode::from(1) }
+            }
+            Err(e) => { eprintln!("tndb: {e}"); ExitCode::from(2) }
+        },
         Some("translate") if a.len() > 1 && ["rust", "c", "matlab", "matlab-rt"].contains(&a[1].as_str()) => translate(&a[1], &a[2..]),
         Some("read") if a.len() == 2 || (a.len() == 3 && ["--engine-inputs", "--cases"].contains(&a[2].as_str())) => {
             let which = match a.get(2).map(String::as_str) {
