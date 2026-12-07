@@ -37,7 +37,7 @@
   {
    "check": "evaluate",
    "what": "every row and closure of results/evaluation.json (a node of the dissolved group `case` names its new group)",
-   "total": 2712,
+   "total": 2714,
    "differ": []
   },
   {
