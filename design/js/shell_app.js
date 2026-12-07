@@ -14,10 +14,11 @@ import { h, fill, button, fileButton, field, banner, badge, section, toolbar, sp
 import { checkBytes } from "./tnfile.js";
 import { MANUAL } from "./manual.js";
 import { loadDesign, exploreView, nodeView } from "./see.js";
+import { createIdentity, myWorkView, readGroupFile } from "./mywork.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
-const app = { see: null, node: null, tabs: null, SQL: null, mode: "page", design: null, screen: "shell-start", building: false };
+const app = { see: null, groups: null, node: null, tabs: null, SQL: null, mode: "page", design: null, screen: "shell-start", building: false };
 
 function remembered(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function remember(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: shown again next time */ } }
@@ -56,6 +57,7 @@ function openBytes(name, bytes) {
   if (app.design && app.design.db) app.design.db.close();
   app.design = null;
   app.see = null;
+  app.groups = null;
   const r = checkBytes(app.SQL, bytes, { name, expectKind: "design" });
   if (r.problems.length) { if (r.db) r.db.close(); return refuse(r.problems.join("\n")); }
   app.design = { name, db: r.db, ...summary(r.db, r.meta) };
@@ -126,7 +128,23 @@ async function openDrive(dir) {
   }
   found.sort((a, b) => b.at - a.at || (a.label < b.label ? 1 : -1));
   const best = found[0];
-  return openBytes(best.label, new Uint8Array(await best.file.arrayBuffer()));
+  await openBytes(best.label, new Uint8Array(await best.file.arrayBuffer()));
+  if (app.design) { app.groups = await groupsOfFolder(dir); render(); }
+}
+
+/** The people of the drive: every group's file, groups/<id>/<id>.group.tndb, read with sql.js; one that cannot be read is named. */
+async function groupsOfFolder(dir) {
+  const g = await child(dir, "groups");
+  const files = [], unread = [];
+  for await (const [n, e] of g.entries()) {
+    if (e.kind !== "directory") continue;
+    try {
+      const f = await (await (await g.getDirectoryHandle(n)).getFileHandle(`${n}.group.tndb`)).getFile();
+      files.push(readGroupFile(app.SQL, n, new Uint8Array(await f.arrayBuffer())));
+    } catch (err) { unread.push(`${n}: ${err.message || err}`); }
+  }
+  files.sort((a, b) => (a.id < b.id ? -1 : 1));
+  return { files, unread };
 }
 
 // ------------------------------------------------------------------ the installed app's adapter
@@ -161,16 +179,36 @@ async function buildFromDrive(drive) {
     if (!r.ok || j.ok === false) return refuse(j.error || `${r.status} ${r.statusText}`);
     const f = await appDesignFile();
     if (!f) return refuse(`The app built today's design from ${path} but has no file to give back.`);
-    return openBytes(f.name, f.bytes);
+    await openBytes(f.name, f.bytes);
+    return await groupsFromApp();
   } catch (e) {
     return refuse(`The app did not answer (${e.message}).`);
   } finally { app.building = false; }
 }
 
+/** The same group files, from the installed app: it names the drive it built from and gives each group's file. */
+async function groupsFromApp() {
+  const r = await fetch("/v1/drive");
+  if (!r.ok) return undefined;
+  const j = await r.json();
+  const files = [], unread = [];
+  for (const id of j.groups || []) {
+    try {
+      const g = await fetch(`/v1/drive/group?id=${encodeURIComponent(id)}`);
+      if (!g.ok) throw new Error(`${g.status} ${g.statusText}`);
+      files.push(readGroupFile(app.SQL, id, new Uint8Array(await g.arrayBuffer())));
+    } catch (err) { unread.push(`${id}: ${err.message || err}`); }
+  }
+  app.groups = { files, unread };
+  render();
+  return undefined;
+}
+
 // ------------------------------------------------------------------ the screens
+const identity = createIdentity(() => render());
 const WORKSPACES = [
   ["My work", "Everything that needs you now: your nodes behind, failing or unsigned, requests and issues addressed to you, previews to answer, releases waiting at your valve, decisions due.",
-    "My work needs to know who you are: keys and roles come at S8.10, and the work itself from S8.11 (the drive's groups and mounts) and S8.12 (previews, answers, decisions)."],
+    "My work needs a design open: it lists your nodes from it. Requests, issues, previews, releases at your valve and decisions arrive with S8.11 and S8.12."],
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
     "Editing a node here is S8.11 (write, sign and seal on the 2.0 drive); until then the earlier pages (TRI-NETRA Node, Group and Files) still do that. Reading a node is here now."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
@@ -207,6 +245,11 @@ function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
   return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, fingerprint: app.design ? app.design.fingerprint : "" })));
+}
+
+function myWorkWorkspace(w) {
+  if (!app.see) return placeholder(w);
+  return h("div", { "data-testid": "workspace" }, section("My work", myWorkView({ model: app.see, identity, groups: app.groups, go, screen })));
 }
 
 function nodeWorkspace(w) {
@@ -250,7 +293,7 @@ function render() {
   else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
     ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
     : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
-  const views = { Node: nodeWorkspace, Explore: exploreWorkspace };
+  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, Explore: exploreWorkspace };
   app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
   parts.push(app.tabs.el);
   if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "The earlier screens (Fly, Runs, Design) are kept until the new ones replace them: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));
@@ -269,7 +312,7 @@ app.ready = (async () => {
     setInterval(() => fetch("/v1/ping", { method: "POST", headers: enc, body: "{}" }).catch(() => {}), 20000);
     try {
       const f = await appDesignFile();
-      if (f) { openBytes(f.name, f.bytes); return; }
+      if (f) { await openBytes(f.name, f.bytes); await groupsFromApp(); return; }
     } catch (e) { app.refused = { text: `The app's design could not be read (${e.message}).` }; }
   }
   render();
@@ -277,4 +320,4 @@ app.ready = (async () => {
 })();
 
 // for the browser tests (tests/browser/shell.test.mjs) and for anyone automating the page
-window.tnShell = { app, ready: app.ready, openBytes, openDrive, buildFromDrive, get mode() { return app.mode; } };
+window.tnShell = { app, identity, ready: app.ready, openBytes, openDrive, buildFromDrive, get mode() { return app.mode; } };

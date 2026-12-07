@@ -245,6 +245,82 @@ class ShellBrowser(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
 
 
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class MyWorkBrowser(unittest.TestCase):
+    """S8.10: who you are (a key opened with its passphrase), roles from the drive's group files, and My work, on the example
+    group's drive; the expected values are read here with sqlite and from tools/health.py, never from the page's code."""
+
+    BEHIND = ("fails", "refused", "blocked", "open", "unproven")
+    PEOPLE = [("Test Owner", "test-only owner passphrase"), ("Test Engineer", "test-only engineer passphrase"),
+              ("Test Second", "test-only second passphrase")]
+
+    def test_keys_roles_and_my_work(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            drive = d / "drive"
+            shutil.copytree(EXAMPLE, drive)
+            build_design(EXAMPLE, drive / "design.tndb")
+            # the example group names nobody as the author of a node, so this drive's group file does
+            assigned = {"fdir_rotor_health": "Test Engineer", "fdir_safe_mode": "Test Engineer", "fdir_sensor_health": "Test Second", "gq_2": "Test Owner"}
+            gf = drive / "groups" / "fdir" / "fdir.group.tndb"
+            with sqlite3.connect(gf) as c:
+                c.executemany("INSERT INTO member_node VALUES (?, ?, ?)", [(n, a, "2026-12-07T00:00:00Z") for n, a in assigned.items()])
+                c.execute("INSERT INTO member VALUES ('Test Engineer', 'author')")
+                c.execute("INSERT INTO stage VALUES ('s1', 'Stage one', 'Test Owner')")
+            (d / "hd").mkdir()
+            shutil.copy(drive / "design.tndb", d / "hd" / "design.tndb")
+            with sqlite3.connect(drive / "design.tndb") as c:
+                cases = [r[0] for r in c.execute("SELECT DISTINCT case_id FROM design_case WHERE case_id != 'case_template' ORDER BY 1")]
+                owned = {}
+                for nid, gid, content in c.execute("SELECT id, group_id, content FROM design_node"):
+                    doc = json.loads(content)
+                    blk = (doc["body"]["block"] or [[]])[0]
+                    owner = (blk[4] if len(blk) > 4 else None) or doc["body"]["node"].get("author")
+                    owned[nid] = {"group": gid, "owner": assigned.get(nid) or owner, "sealed": doc.get("sealed_as") or ""}
+            subprocess.run([sys.executable, str(ROOT / "tools" / "health.py"), str(d / "hd"), *cases, "--out", str(d / "py")],
+                           check=True, capture_output=True, cwd=ROOT)
+            order = ["fails", "refused", "blocked", "open", "unproven", "tight", "closes"]
+            worst = {}
+            for h in json.loads((d / "py" / "health.json").read_text()):
+                for n in h["nodes"]:
+                    worst[n["id"]] = min(worst.get(n["id"], "closes"), n["health"], key=order.index)
+            with sqlite3.connect(gf) as c:
+                reg = {r[0]: r[1:] for r in c.execute("SELECT name, role, fingerprint FROM member_key")}
+                frame = c.execute("SELECT subsystem_engineer, deputy FROM group_frame").fetchone()
+                members = {r[0]: r[1] for r in c.execute("SELECT name, role FROM member")}
+                stage_owners = {r[0] for r in c.execute("SELECT owner FROM stage")}
+            people = []
+            for name, passphrase in self.PEOPLE:
+                roles = {reg[name][0]}
+                if name in frame:
+                    roles.add("subsystem engineer" if name == frame[0] else "deputy")
+                if name in members:
+                    roles.add(members[name])
+                if name in stage_owners:
+                    roles.add("stage owner")
+                mine = {n: o for n, o in owned.items() if o["owner"] == name}
+                people.append({"name": name, "key": str(EXAMPLE / "keys" / f"{name.lower().replace(' ', '_')}.tnkey"), "passphrase": passphrase,
+                               "fingerprint": reg[name][1], "roles": {"fdir": sorted(roles)},
+                               "behind": [{"id": n, "group": o["group"], "health": worst[n]} for n, o in mine.items() if worst[n] in self.BEHIND],
+                               "unsigned": [{"id": n, "group": o["group"]} for n, o in mine.items() if o["sealed"] not in ("", "sealed", "confirmed", "signed")],
+                               "notMine": [n for n, o in owned.items() if o["owner"] != name]})
+            made = subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "make-key", "Test Stranger", "test-only stranger passphrase", "1000"],
+                                  capture_output=True, text=True, check=True).stdout
+            (d / "stranger.tnkey").write_text(made)
+            expect = {"drive": str(drive), "designOnly": str(d / "hd" / "design.tndb"), "people": people,
+                      "stranger": {"name": "Test Stranger", "key": str(d / "stranger.tnkey"), "passphrase": "test-only stranger passphrase",
+                                   "fingerprint": json.loads(made)["fingerprint"]},
+                      "later": [["requests", "Requests"], ["issues", "Issues"], ["previews", "Previews to answer"],
+                                ["releases", "Releases waiting at your valve"], ["decisions", "Decisions due"]]}
+            (d / "expect.json").write_text(json.dumps(expect))
+            self.assertTrue(any(p["behind"] for p in people), "the test must have work to list")
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "mywork.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=1200, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+
+
 def js_num(x):
     """A number as the page writes it (JavaScript's String), or the dash for none."""
     if x is None or x == "":

@@ -70,7 +70,7 @@ steps = [
 [tour.shell-open]
 app = "shell"
 steps = [
-  { target = "[data-tab=\"My work\"]", title = "The workspaces", text = "My work, Node, System, Programme and Explore. Each says which step of the build fills it; the earlier pages still do their work meanwhile." },
+  { target = "[data-tab=\"My work\"]", title = "The workspaces", text = "My work, Node, System, Programme and Explore. My work opens first: open your key there and it lists what needs you. Each of the others says which step of the build fills it; the earlier pages still do their work meanwhile." },
   { target = "open-file", title = "Open another design", text = "Open a different design.tndb at any time; the header names the one that is open." },
 ]
 
@@ -104,3 +104,21 @@ steps = [
   { target = "runs-table", title = "Every run, and what made it", text = "Choose a run to see its metrics, figures and report (open, print or keep), its export, the design it was made on (this one or another) and the flight image it flew." },
 ]
 
+
+[tour.mywork-key]
+app = "mywork"
+steps = [
+  { target = "open-key", title = "Open your key file", text = "Who you are here is your key: choose your key file (a .tnkey). It is read on this computer and goes nowhere." },
+  { target = "key-passphrase", title = "Your passphrase", text = "Type the passphrase you chose when the key was made. A wrong one is refused by name and nothing is opened. The key is held in memory for this session only." },
+  { target = "key-remember", title = "Remember it on this computer", text = "Optional. Only the sealed key file, still locked, is kept in this browser, so next time you skip choosing the file. The passphrase is always asked." },
+]
+
+[tour.mywork]
+app = "mywork"
+steps = [
+  { target = "who-roles", title = "Your roles", text = "From the group files of the drive: the roles your key is registered for, and where each comes from. A key registered nowhere is told so by name." },
+  { target = "mywork-behind", title = "Your nodes that are behind", text = "The nodes you own that fail, are refused, blocked, open or unproven, worst first. Each has its one next step and a link to the node." },
+  { target = "mywork-unsigned", title = "Your nodes that are unsigned", text = "The nodes you own whose release no person has signed yet, each with the step that signs it." },
+  { target = "mywork-later-requests", title = "What arrives later", text = "Requests, issues, previews, releases at your valve and decisions arrive with the later steps; each says which, and none is invented before then." },
+  { target = "key-close", title = "Close your key", text = "Forgets the opened key from memory. Closing the page does the same." },
+]

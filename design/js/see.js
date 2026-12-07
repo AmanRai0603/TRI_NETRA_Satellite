@@ -240,12 +240,12 @@ const HEALTH = {
   tight: ["warn", "▲", "it closes, but only for part of the range its inputs may still take"],
   closes: ["ok", "✓", "answered, and every closure it feeds holds"],
 };
-const healthBadge = (c) => badge(`${HEALTH[c][1]} ${c}`, HEALTH[c][0]);
+export const healthBadge = (c) => badge(`${HEALTH[c][1]} ${c}`, HEALTH[c][0]);
 const RANGE_WORDS = { whole: "closes for the whole range", part: "closes for part of the range", fails: "fails for all of it", blocked: "blocked" };
 const NO_EVIDENCE = "The closures and the health map judge the runs of a case (the design loop's Monte Carlo, the edge campaigns, the sensitivity studies). The design database does not hold them: the installed application serves them, or you can open the evidence files (python3 tools/evidence_files.py bundle CASE --out FILE makes them). Until then every row that needs a run says 'evidence not in the opened design', by name.";
 const fmt4 = (v) => (v === null || v === undefined ? DASH : String(Number(Number(v).toPrecision(4))));
 
-function healthOf(m, caseId) {
+export function healthOf(m, caseId) {
   const hit = m.healthCache.get(caseId);
   if (hit && hit.bundle === m.evidence.bundle) return hit;
   if (!m.hd) m.hd = readDesign(m.db);
