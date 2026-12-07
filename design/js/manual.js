@@ -2514,6 +2514,31 @@ export const MANUAL = {
     }
    ]
   },
+  "health": {
+   "app": "see",
+   "steps": [
+    {
+     "target": "health-case",
+     "text": "The health map is worked out for one case at a time: its stated values and the runs that judge it.",
+     "title": "Choose a case"
+    },
+    {
+     "target": "health-evidence-file",
+     "text": "The design does not hold the runs. The installed application serves them; as a page, open the evidence files. Without them each row that needs a run says so, by name.",
+     "title": "The runs that judge it"
+    },
+    {
+     "target": "health-closures",
+     "text": "Choose a closure. A blocked one shows the rows it waits for, step by step, down to the cause, each a link to its node page. One that answers shows its range verdict and its tornado.",
+     "title": "Walk a closure to its cause"
+    },
+    {
+     "target": "health-filter",
+     "text": "The nodes that fail, refuse, are blocked or are tight, worst first, or every node of one health. Each carries the word for its health as well as its colour.",
+     "title": "Every node"
+    }
+   ]
+  },
   "node-list": {
    "app": "node",
    "steps": [
@@ -2601,6 +2626,11 @@ export const MANUAL = {
      "target": "[data-tab=\"Groups and releases\"]",
      "text": "Who owns what, the release each group's nodes come from, any release that was refused, and where groups mount on one another.",
      "title": "Groups and releases"
+    },
+    {
+     "target": "[data-tab=\"Health\"]",
+     "text": "The health map for a case: every node's health, each closure's range verdict and tornado, and the trace from a closure that does not close to its cause.",
+     "title": "Health"
     }
    ]
   },

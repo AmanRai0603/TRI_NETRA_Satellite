@@ -69,8 +69,8 @@ CHECKS = [
     ("engine", "the engine's tests: inputs refused by name, results store, determinism, C = Rust",
      ["cargo", "test", "--locked", "--release", "-q"], "engine", ["cargo"]),
     ("design-files", "every row of the tree in exactly one group; the seeded group, node and design files check against design/schema.toml; the generated SQL and browser schema are the schema; the apps' manual is current, every page in the explanation standard's shape, every tour target in its app, every field with help",
-     [PY, "-c", "import sys; sys.path.insert(0, 'tools'); import groups, manual, node_catalog, seed_design, tndb; "
-      "sys.exit(groups.main(['--check']) or seed_design.main(['--check']) or node_catalog.main(['--check']) or manual.main(['--check']) or tndb.main(['gen', '--check']))"], ".", []),
+     [PY, "-c", "import sys; sys.path.insert(0, 'tools'); import evidence_files, groups, manual, node_catalog, seed_design, tndb; "
+      "sys.exit(groups.main(['--check']) or seed_design.main(['--check']) or node_catalog.main(['--check']) or evidence_files.main(['toolbox', '--check']) or manual.main(['--check']) or tndb.main(['gen', '--check']))"], ".", []),
     ("pseudocode", "everything the language makes of itself is current (its self-test in Rust and MATLAB and its vectors, the flight algorithms' vectors, the MATLAB runtime, the checker page), the physics is its registry, and every sourced fixture of a physics row holds",
      ["bash", "-c", "python3 tools/pcode.py gen --check && python3 tools/pcode.py fixtures"], ".", ["node", "bash"]),
     ("offline-pages", "the offline pages build with their vendored files pinned, one component set and no outside hosts; TRI-NETRA Files passes its browser tests (save, reopen, crash, second editor, conflict copies, caps), and TRI-NETRA Group and TRI-NETRA Node theirs (the node app: every node kind filled and previewed), when a browser is here; the node app's checks rule by rule; a newcomer's first open (tours, Help, printing, help on every field) and a walkthrough from a node to a sealed release by what the screens say",

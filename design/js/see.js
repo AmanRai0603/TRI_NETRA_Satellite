@@ -2,10 +2,12 @@
 // The design database (format 3), read with sql.js whether it came from a file, a drive folder or the
 // installed app's /v1/design/file: one code path. Nothing here changes the design.
 //   loadDesign(db, meta)            what the screens need, read once from the open database
-//   exploreView(model, go)          the search and the five views: Tree, Wires, Closures and loops, Cases, Groups and releases
+//   exploreView(model, go, ctx)     the search and the six views: Tree, Wires, Closures and loops, Cases, Health, Groups and releases
+//                                   (Health is S8.4: health.js, run here on the open database; ctx.screen(name) says which tour applies)
 //   nodeView(model, id, go)         one node, whole: values, method, wires, closures, loops, cases it feeds, release
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
-import { h, fill, button, field, choice, banner, badge, section, table, kv, tabs } from "./tn_ui.js";
+import { h, fill, button, fileButton, field, choice, banner, badge, section, table, kv, tabs } from "./tn_ui.js";
+import { readDesign, health, walk, rootOf, ORDER } from "./health.js";
 
 const DASH = "—";
 const show = (v) => (v === null || v === undefined || v === "" ? DASH : String(v));
@@ -68,6 +70,7 @@ export function loadDesign(db, meta) {
     if (n.owner) p.owners.set(n.owner, (p.owners.get(n.owner) || 0) + 1);
   }
   return {
+    db, evidence: { bundle: null, from: "" }, healthCache: new Map(),
     meta, groups, nodes, children, edges, cases, offered, closures, loops, mounts, perGroup,
     refused: json(meta.refused, []), releasesUsed: json(meta.releases_used, {}),
     designRelease: tryRows(db, 'SELECT "version", "kind", "built_at", "built_by", "needs_application", "toolbox" FROM design_release'),
@@ -225,8 +228,130 @@ function groupsTab(m, go) {
     ], m.signatures, { testid: "signatures" })) : null);
 }
 
-/** Explore -> See: the search, then the five views. */
-export function exploreView(m, go) {
+// ------------------------------------------------------------------ Health: the map, the trace to cause, the range verdict and tornado
+const HEALTH = {
+  fails: ["error", "✕", "a closure it decides does not hold"],
+  refused: ["error", "✕", "it refused: its value is outside its own range, or its method stopped"],
+  blocked: ["warn", "■", "it cannot run: a node it reads has no value; it names that node"],
+  open: ["warn", "○", "not decided yet: an open block, a value nobody states yet, or evidence no run gives yet"],
+  unproven: ["", "?", "its release is not signed by a person (a converted baseline), or its cases are not reproduced"],
+  tight: ["warn", "▲", "it closes, but only for part of the range its inputs may still take"],
+  closes: ["ok", "✓", "answered, and every closure it feeds holds"],
+};
+const healthBadge = (c) => badge(`${HEALTH[c][1]} ${c}`, HEALTH[c][0]);
+const RANGE_WORDS = { whole: "closes for the whole range", part: "closes for part of the range", fails: "fails for all of it", blocked: "blocked" };
+const NO_EVIDENCE = "The closures and the health map judge the runs of a case (the design loop's Monte Carlo, the edge campaigns, the sensitivity studies). The design database does not hold them: the installed application serves them, or you can open the evidence files (python3 tools/evidence_files.py bundle CASE --out FILE makes them). Until then every row that needs a run says 'evidence not in the opened design', by name.";
+const fmt4 = (v) => (v === null || v === undefined ? DASH : String(Number(Number(v).toPrecision(4))));
+
+function healthOf(m, caseId) {
+  const hit = m.healthCache.get(caseId);
+  if (hit && hit.bundle === m.evidence.bundle) return hit;
+  if (!m.hd) m.hd = readDesign(m.db);
+  const r = { bundle: m.evidence.bundle };
+  try { r.result = health(m.hd, caseId, m.evidence.bundle); } catch (e) { if (e && e.constructor && e.constructor.name === "Refused") r.error = e.message; else throw e; }
+  m.healthCache.set(caseId, r);
+  return r;
+}
+
+function healthTab(m, go, ctx) {
+  const ids = [...m.cases.keys()].filter((c) => c !== "case_template");
+  if (!ids.length) return banner("info", "No case in this design.", "The health map is worked out for a case: this design holds none.");
+  const st = m.state;
+  if (!ids.includes(st.healthCase)) st.healthCase = ids[0];
+  const holder = h("div", {});
+  const pick = choice("Case", ids.map((id) => [id, id]), { value: st.healthCase, testid: "health-case",
+    help: "The case the health map is worked out for: its stated values, and the runs that judge it.", onChange: (v) => { st.healthCase = v; st.healthClosure = null; draw(); } });
+  const loadFile = async (files) => {
+    const f = files[0];                       // the list is emptied once the picker is reset: keep the file
+    try {
+      const j = JSON.parse(await f.text());
+      if (!j || typeof j !== "object" || !j.files || typeof j.files !== "object") throw new Error("it is not an evidence file: it has no files");
+      m.evidence = { bundle: j, from: f.name };
+      draw();
+    } catch (e) { fill(holder, banner("error", "Not opened.", `${f.name}: ${e.message}`)); }
+  };
+  const open = h("div", { class: "tn-stack" }, fileButton("Open evidence files…", loadFile, { accept: ".json", testid: "health-evidence-file" }),
+    h("p", { class: "tn-help" }, "The runs that judge a case, as python3 tools/evidence_files.py bundle CASE writes them; the installed application serves them itself."));
+  function draw() {
+    const caseId = st.healthCase;
+    const got = healthOf(m, caseId);
+    const evBanner = m.evidence.bundle
+      ? banner("ok", "Run evidence loaded.", `From ${m.evidence.from || "the evidence files"}: ${Object.keys(m.evidence.bundle.files).length} files.`)
+      : banner("info", "No run evidence.", NO_EVIDENCE);
+    if (got.error) { fill(holder, evBanner, banner("error", "The health map cannot be worked out.", got.error)); return; }
+    const r = got.result;
+    const count = {};
+    for (const n of r.nodes) count[n.health] = (count[n.health] || 0) + 1;
+    const rows = ORDER.map((c) => ({ c, n: count[c] || 0 }));
+    const detail = h("div", { "data-testid": "health-trace" });
+    const showClosure = (c) => { st.healthClosure = c.id; fill(detail, traceView(m, go, r, c)); };
+    const filter = choice("Show nodes that", [["bad", "fail, refuse, are blocked or tight"], ...ORDER.map((c) => [c, c]), ["all", "(every node)"]],
+      { value: st.healthFilter || "bad", testid: "health-filter", help: "Which nodes are listed below: the worst first, or every node of one health.", onChange: (v) => { st.healthFilter = v; list(); } });
+    const find = field("Narrow the list by name or key", { testid: "health-find", value: st.healthFind || "", placeholder: "for example: p1a_0",
+      help: "Part of a node's name or key; only the nodes of the health chosen above that have it are listed.", onInput: (v) => { st.healthFind = v; list(); } });
+    const nodes = h("div", {});
+    function list() {
+      const f = st.healthFilter || "bad";
+      const q = (st.healthFind || "").trim().toLowerCase();
+      const found = r.nodes.filter((n) => (f === "all" ? true : f === "bad" ? ["fails", "refused", "blocked", "tight"].includes(n.health) : n.health === f)
+        && (!q || n.id.toLowerCase().includes(q) || (n.label || "").toLowerCase().includes(q)))
+        .sort((a, b) => ORDER.indexOf(a.health) - ORDER.indexOf(b.health));
+      fill(nodes, h("p", { "data-testid": "health-nodes-count", "aria-live": "polite" }, `${found.length} node(s)${found.length > SHOWN ? ` (the first ${SHOWN} are shown)` : ""}`),
+        table([{ label: "Node", render: (n) => nodeLink(m, go, n.id) }, { label: "Name", key: "label" }, { label: "Group", key: "group" },
+          { label: "Health", render: (n) => healthBadge(n.health) }, { label: "Why", render: (n) => clip(n.why[0], 160) },
+          { label: "Caused by", render: (n) => (n.cause.length ? n.cause.map((x) => nodeLink(m, go, x)) : DASH) }],
+        found.slice(0, SHOWN), { testid: "health-nodes", empty: "No node has that health." }));
+    }
+    fill(holder, evBanner,
+      section(`The ADCS for ${caseId}`,
+        h("p", {}, "The ADCS is ", h("span", { "data-testid": "health-adcs" }, healthBadge(r.adcs)), `: the worst of its groups. ${r.nodes.length} nodes in all.`),
+        table([{ label: "Health", render: (x) => healthBadge(x.c) }, { label: "Nodes", render: (x) => h("span", { "data-testid": `health-count-${x.c}` }, String(x.n)) },
+          { label: "What it says", render: (x) => HEALTH[x.c][2] }], rows, { testid: "health-counts" })),
+      section("Group by group", table([{ label: "Group", key: "group" }, { label: "Health", render: (g) => healthBadge(g.health) },
+        { label: "Nodes by health", render: (g) => ORDER.filter((c) => g.count[c]).map((c) => `${g.count[c]} ${c}`).join(", ") }], r.groups, { testid: "health-groups" })),
+      section("Each closure: its answer, its range and what causes it",
+        h("p", { class: "tn-help" }, "Choose a closure to walk its trace to the cause, and to see its range verdict and tornado."),
+        table([{ label: "Closure", mono: true, key: "id" }, { label: "KPI", key: "kpi" }, { label: "Answer", key: "answer" },
+          { label: "Range", render: (c) => RANGE_WORDS[c.verdict] || c.verdict }], r.closures, { testid: "health-closures", onRow: showClosure, empty: "This design holds no KPI plan, so it has no closure to answer." }),
+        detail),
+      section("Nodes", filter.el, find.el, nodes));
+    list();
+    const again = st.healthClosure && r.closures.find((c) => c.id === st.healthClosure);
+    if (again) showClosure(again);
+  }
+  draw();
+  if (ctx && ctx.screen) ctx.screen("health");
+  return h("div", { "data-testid": "health" }, pick.el, open, holder);
+}
+
+/** One closure: what it says, its range verdict, its tornado, and the walk from it to the cause. */
+function traceView(m, go, r, c) {
+  const parts = [kv([["Closure", h("span", { class: "tn-mono", "data-testid": "trace-id" }, c.id)], ["KPI", c.kpi], ["Answer", h("span", { "data-testid": "trace-answer" }, c.answer)],
+    ["Range verdict", h("span", { "data-testid": "trace-verdict" }, RANGE_WORDS[c.verdict] || c.verdict)], ["What the range says", h("span", { "data-testid": "trace-range" }, c.range)],
+    ["Why", c.why], ["Requirement", c.requirement ? nodeLink(m, go, c.requirement) : DASH], ["Achieved by", c.achieved ? nodeLink(m, go, c.achieved) : DASH]])];
+  if (c.verdict === "blocked") {
+    const root = rootOf(c);
+    const steps = root ? walk(r, root) : [];
+    parts.push(section("Trace to the cause", h("p", { class: "tn-help" }, "Each step is a row that has no value because of the row beneath it; the last of each branch is the cause."),
+      table([{ label: "Step", render: (s) => h("span", {}, "  ".repeat(s.depth), nodeLink(m, go, s.node)) }, { label: "Name", render: (s) => show(s.label) },
+        { label: "Group", render: (s) => show(s.group) }, { label: "Is it", render: (s) => (s.cause ? badge("cause", "error") : badge("waits", "warn")) },
+        { label: "Why", render: (s) => clip(s.why, 300) }], steps, { testid: "trace-steps", empty: "This closure names no row it waits for." }),
+      h("p", { "data-testid": "trace-causes" }, "Cause: ", (c.cause || []).length ? (c.cause || []).map((x) => nodeLink(m, go, x.node)) : DASH)));
+  } else {
+    parts.push(section("Tornado: how far each dispersion moves the margin", (c.tornado || []).length
+      ? table([{ label: "Dispersion", key: "dispersion" }, { label: "Campaign", key: "campaign" }, { label: "Range", render: (t) => t.range.map(String).join(" to ") },
+        { label: "Margin at its low end", render: (t) => fmt4(t.margin_low) }, { label: "Margin at its high end", render: (t) => fmt4(t.margin_high) },
+        { label: "Width", render: (t) => fmt4(t.width) }], c.tornado, { testid: "trace-tornado" })
+      : h("p", { "data-testid": "trace-tornado", class: "tn-help" }, "No edge campaign judges it, so there is no tornado: the answer is by analysis or by the design loop's runs alone."),
+    h("p", { class: "tn-help" }, `Range from: ${(c.range_from || []).join("; ") || "the design graph"}.`)));
+    if ((c.cause || []).length) parts.push(section("What causes it", table([{ label: "Cause", key: "dispersion" }, { label: "Campaign or study", key: "campaign" }, { label: "Why", key: "why" }], c.cause, { testid: "trace-cause" })));
+    if (c.drivers && c.drivers.length) parts.push(section("Drivers, by Morris's mu*", table([{ label: "Factor", key: "factor" }, { label: "mu*", render: (d) => fmt4(d.mu_star) }, { label: "Unit", key: "unit" }, { label: "Study", key: "campaign" }], c.drivers.slice(0, 10), { testid: "trace-drivers" })));
+  }
+  return h("div", {}, parts);
+}
+
+/** Explore -> See: the search, then the six views. */
+export function exploreView(m, go, ctx = null) {
   const st = m.state;
   const hits = h("div", {});
   const count = h("p", { "data-testid": "see-count", "aria-live": "polite" }, "");
@@ -245,7 +370,7 @@ export function exploreView(m, go) {
     help: "Part of a node's name or key; every node of the design that has it is listed, and one opens on its own page.", onInput: (v) => { st.query = v; find(); } });
   find();
   const views = tabs([["Tree", () => treeTab(m, go)], ["Wires", () => wiresTab(m, go)], ["Closures and loops", () => closuresTab(m, go)],
-    ["Cases", () => casesTab(m, go)], ["Groups and releases", () => groupsTab(m, go)]], { testid: "see-views" });
+    ["Cases", () => casesTab(m, go)], ["Health", () => healthTab(m, go, ctx)], ["Groups and releases", () => groupsTab(m, go)]], { testid: "see-views" });
   return h("div", { "data-testid": "see" },
     h("p", {}, `${m.groups.length} groups, ${m.nodes.size} nodes, ${m.edges.length} wires, ${m.cases.size} case(s). Everything here is read-only.`),
     search.el, count, hits, views.el);

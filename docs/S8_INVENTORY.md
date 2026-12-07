@@ -19,7 +19,7 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 |---|---|---|---|
 | open and build today's design | `tools/design_build.py` (drive -> design.tndb, refused releases kept out), `tools/convert_2_0.py`, `tools/drive.py`, Rust `trinetra-design` (open, check, compare, health summary), engine reads `$TRINETRA_DESIGN` | | any screen that does it |
 | see: tree, values, owners | node page (one node, 1.0 layout), group page (structure, owners, 1.0 layout), desktop Design tab (groups and case values) | | a whole-design tree over the 2.0 database; closures, wires, mounts, loops on a screen |
-| health map, trace to cause, range verdict, tornado | `tools/health.py` (Python, through the JS interpreter) | `tndb health` (summary) | any screen |
+| health map, trace to cause, range verdict, tornado | `tools/health.py` (Python, through the JS interpreter); S8.4: `design/js/health.js` in Explore, Health (page and installed app; the app serves the runs at `/v1/evidence`), held equal by `tests/test_health_js.py` | `tndb health` (summary) | recomputing as a node is edited (S8.11) |
 | run a case | desktop app `POST /v1/run` (one scenario, C or Rust FSW, seed, duration) | | |
 | campaigns, sweeps | `tools/engine_campaigns.py` (Python; reads the data folder, not the design) | soft-OILS CPI sweep | in the app; a general sweep; campaigns from the design |
 | soft OILS | `tools/engine_oils.py`, `tools/oils_gate.py`, `adcs run --fsw qemu` | | in the app (`oils: None`) |
