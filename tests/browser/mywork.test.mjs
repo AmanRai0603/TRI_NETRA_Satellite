@@ -29,7 +29,15 @@ const errors = [], outside = [];
 const url = pathToFileURL(pagePath).href;
 const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
 ctx.setDefaultTimeout(30000);
-await ctx.addInitScript(() => { try { for (const k of ["shell-start", "shell-open", "see", "health", "mywork-key", "mywork"]) localStorage.setItem(`trinetra.tour.${k}`, "seen"); } catch (e) { /* none */ } });
+// The first-time tours are marked seen once, from a page of their own, before any page of a test opens. Not from an init script:
+// Chromium's localStorage, written or read at document start of each new page, at times leaves that page or the next a view that never
+// sees another page's later write (a key remembered in one window not offered in the next), which these tests rely on.
+{
+  const warm = await ctx.newPage();
+  await warm.goto(url);
+  await warm.evaluate(() => { for (const k of ["shell-start", "shell-open", "see", "health", "mywork-key", "mywork"]) localStorage.setItem(`trinetra.tour.${k}`, "seen"); });
+  await warm.close();
+}
 
 function walk(dir, base = dir, out = {}) {
   for (const n of readdirSync(dir)) {
@@ -230,6 +238,25 @@ await test("the key is kept in memory only; remembered, only its sealed file is 
   ok((await page2.evaluate(() => localStorage.getItem("trinetra.key.sealed"))) === null, "forgetting removes the sealed file");
   await page2.close();
   await page.close();
+});
+
+await test("a key remembered or forgotten in another window of this browser is seen here without reloading", async () => {
+  const P = E.people[1];
+  const here = await openPage();                          // open before the key is remembered elsewhere
+  await here.click('[data-tab="My work"]');
+  await here.waitForSelector('[data-testid="key-passphrase"]');
+  ok(!(await here.$('[data-testid="key-remembered"]')), "nothing is remembered yet");
+  const there = await openPage();
+  await unlock(there, P.key, P.passphrase, true);
+  await there.waitForSelector('[data-testid="who"]');
+  await here.waitForSelector('[data-testid="key-remembered"]');
+  ok((await here.textContent('[data-testid="key-remembered"]')).includes(P.name), "offered by name");
+  await there.click('[data-testid="key-close"]');
+  await there.click('[data-testid="key-forget"]');
+  await here.waitForSelector('[data-testid="key-remembered"]', { state: "detached" });
+  ok(!(await here.$('[data-testid="who"]')), "and no key is opened here by it");
+  await there.close();
+  await here.close();
 });
 
 await test("nothing failed and nothing was fetched from outside", async () => {
