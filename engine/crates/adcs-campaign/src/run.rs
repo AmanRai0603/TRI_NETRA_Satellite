@@ -134,6 +134,32 @@ fn prune_runs(base: &Path, runs: &[Value]) {
     }
 }
 
+/// The campaigns the data folder (or the open design) holds, as the app lists them: id, scenario, case, type, the runs it flies
+/// (with its claim, the most of what it names and what the claim needs), the probability and confidence it shows. A campaign that
+/// cannot be loaded or flown is listed with the reason, never left out.
+pub fn list() -> Result<Vec<Value>, Error> {
+    adcs_sim::source::current()?;
+    let root = data_root();
+    let mut out = vec![];
+    for f in campaign_files(&root) {
+        let stem = f.file_stem().and_then(|s| s.to_str()).unwrap_or("").to_string();
+        let c = match json::read(&f) { Ok(c) => c, Err(e) => { out.push(json!({"id": stem, "error": e.to_string()})); continue } };
+        let id = c["id"].as_str().unwrap_or(&stem).to_string();
+        let one = load(&root, c.clone()).and_then(|l| {
+            let (p, n) = claim(&l.c, &l.case, &l.scen)?;
+            check_duration(&l.c, &l.case, &l.scen)?;
+            check_edge_runs(&l.c)?;
+            Ok((p, n))
+        });
+        out.push(match one {
+            Ok((p, n)) => json!({"id": id, "scenario": c["scenario"], "case": c["case"], "type": c.get("type").cloned().unwrap_or_else(|| "montecarlo".into()),
+                "runs": n, "probability": p.filter(|p| *p != 0.0), "confidence": c.get("confidence").cloned().unwrap_or(Value::Null), "seed": c["seed"]}),
+            Err(e) => json!({"id": id, "scenario": c["scenario"], "case": c["case"], "error": e.to_string()}),
+        });
+    }
+    Ok(out)
+}
+
 /// Fly (or, with `draws_only`, draw) the campaigns named. The number of runs that failed to fly.
 pub fn campaign(o: &Options) -> Result<usize, Error> {
     let root = data_root();

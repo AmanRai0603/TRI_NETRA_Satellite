@@ -14,4 +14,4 @@ pub mod pynum;
 pub mod run;
 pub mod stats;
 
-pub use run::{campaign, Options};
+pub use run::{campaign, list, Options};
