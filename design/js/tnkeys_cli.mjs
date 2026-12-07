@@ -5,6 +5,7 @@
 //   node tnkeys_cli.mjs check KEYJSON PASSPHRASE STATEMENTJSON SIGNATURE   -> "ok" or the refusal
 //   node tnkeys_cli.mjs unlock KEYJSON PASSPHRASE             -> the key's fingerprint, or "refused: ..."
 //   node tnkeys_cli.mjs make-key NAME PASSPHRASE ITERATIONS   -> the sealed key alone (tools/example_group.py)
+//   node tnkeys_cli.mjs sign KEYJSON PASSPHRASE STATEMENTJSON -> the signature of the statement (a test drive's prepared signatures)
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import * as K from "./tnkeys.js";
 
@@ -31,6 +32,9 @@ try {
   } else if (cmd === "make-key") {                  // only the key: a person's key for the example group
     const [name, pass, it] = a;
     console.log(JSON.stringify(await K.seal(name, crypto.getRandomValues(new Uint8Array(32)), pass, Number(it))));
+  } else if (cmd === "sign") {                      // a statement signed with a person's key: the signature alone
+    const [keyJson, pass, stJson] = a;
+    console.log(await K.sign(await K.unlock(JSON.parse(keyJson), pass), JSON.parse(stJson)));
   } else {
     throw new Error(`no command ${cmd}`);
   }
