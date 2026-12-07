@@ -51,6 +51,11 @@ export function createIdentity(onChange) {
     try { return { name: parseKey("the remembered key", t).name, text: t }; } catch (e) { return null; }
   };
   id.remembered = remembered();
+  id.refresh = () => { id.remembered = remembered(); return id.remembered; };     // read again where it is shown: another window may have changed it
+  // a key remembered or forgotten in another window of this browser is seen here at once, without reloading the page
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("storage", (e) => { if (e.key === STORED || e.key === null) { id.refresh(); if (!id.who) onChange(); } });    // with a key open, it is not shown
+  }
   id.read = async (file) => {                              // a key file chosen: held until its passphrase comes
     const text = await file.text();
     id.pending = { file: file.name, text, key: parseKey(file.name, text) };
@@ -185,6 +190,7 @@ function keyPanel(ctx) {
   };
   const open = async () => { try { await id.unlock(pass.value, keep.values.includes("remember")); } catch (e) { refuse(e); } };
   const useRemembered = async () => { try { await id.useRemembered(pass.value); } catch (e) { refuse(e); } };
+  if (id.refresh) id.refresh();
   const mem = id.remembered ? h("div", { "data-testid": "key-remembered" },
     banner("info", `${id.remembered.name}'s key is remembered on this computer.`, "Only its sealed file is kept; type your passphrase to open it.",
       button("Use the remembered key", useRemembered, { kind: "primary", testid: "key-use-remembered", title: "Open the remembered key with the passphrase typed below" }),
