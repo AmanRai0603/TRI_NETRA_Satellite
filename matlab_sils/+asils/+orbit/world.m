@@ -3,7 +3,7 @@ function W = world(W, env)
 %   holds the force set (W.fs), the epoch (W.epoch, UTC [Y Mo D H Mi S]) and the spacecraft (W.sc); env the run's
 %   space weather (F10.7, its mean, Kp, ap) and the source of the density's indices (env.sw_source: manual, dated or JB2008). Added: the indices as the density takes them (swindex.from_manual), the
 %   default field and its spherical-harmonic workspace (gravity.default_field, sph_setup), the Earth's rate in the
-%   inertial frame (earthframes.earth_rate_from over the frames of the build 15 s either side of the epoch, op.buildWorld's
+%   inertial frame (earthframes.earth_rate_from over the frames of the build 15 s either side of the epoch, the frame's exact rotation, S13.16; op.buildWorld's
 %   earthRateECI), the Earth frame build (env_earth_frame_build) and its EOP and whether a force needs the ephemeris.
 %   Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
     fs = W.fs;
@@ -46,8 +46,8 @@ function W = world(W, env)
     end
     d = 15;
     up = asils.models.timescales.addsec(W.epoch, d); um = asils.models.timescales.addsec(W.epoch, -d);
-    ctp = asils.orbit.eci2ecef(W, up)'; ctm = asils.orbit.eci2ecef(W, um)'; c0 = asils.orbit.eci2ecef(W, W.epoch);
-    W.omega_eci = asils.models.earthframes.earth_rate_from(ctp, ctm, c0, d);
+    ctp = asils.orbit.eci2ecef(W, up)'; ctm = asils.orbit.eci2ecef(W, um)';
+    W.omega_eci = asils.models.earthframes.earth_rate_from(ctp, ctm, d);
 
     % the thermospheric wind (env_wind_model, E15; the engine's World::set_wind): its scale (0 none) and the Kp it is taken at
     W.wind_scale = 0; W.wind_kp = env.Kp;

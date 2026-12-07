@@ -168,7 +168,7 @@ def _matches(m, nid, kind, content):
 
 DECISION_REQUIRED = ["schema", "id", "decisions", "title", "group", "parent", "owner_team", "status", "context", "current", "choice",
                      "rationale", "consequences", "signature", "option"]
-DECISION_SCALARS = ["status", "owner_team", "owner_question", "owner_question_stage", "owner_question_s12", "context", "current", "choice", "rationale", "consequences", "method", "revisit_when"]
+DECISION_SCALARS = ["status", "owner_statement", "owner_team", "owner_question", "owner_question_stage", "owner_question_s12", "context", "current", "choice", "rationale", "consequences", "method", "revisit_when"]
 DECISION_LISTS = ["decisions", "items", "drivers", "standard", "sets"]
 
 
@@ -176,7 +176,8 @@ def decision_node(rel):
     """The node a decision record (`[[revision.decision]]`, design/decisions/DR-*.toml) becomes: a node of kind decision in
     the group and under the block the record names, behaviour stated when it makes a choice and open when it makes none,
     its fields as content rows of section decision, unsigned, its source the file with its sha256. A record that misses a
-    required field, carries a signature, or has a status other than proposed is refused by name."""
+    required field, carries a signature, or has a status other than proposed or owner-stated (S13.16: the owner stated it in
+    session, which the record's owner_statement says; it is not a signature) is refused by name."""
     raw = (ROOT / rel).read_bytes()
     d = tomllib.loads(raw.decode("utf-8"))
     miss = [k for k in DECISION_REQUIRED if k not in d]
@@ -184,8 +185,10 @@ def decision_node(rel):
         raise SystemExit(f"convert: decision {rel} misses {', '.join(miss)}")
     if d["signature"]:
         raise SystemExit(f"convert: decision {rel} is signed; S11 signs nothing")
-    if d["status"] != "proposed":
-        raise SystemExit(f"convert: decision {rel} has status {d['status']!r}, not proposed")
+    if d["status"] not in ("proposed", "owner-stated"):
+        raise SystemExit(f"convert: decision {rel} has status {d['status']!r}, not proposed or owner-stated")
+    if d["status"] == "owner-stated" and not d.get("owner_statement"):
+        raise SystemExit(f"convert: decision {rel} is owner-stated and has no owner_statement")
     src = f"{rel} (sha256 {sha(raw)})"
     content = []
     for k in DECISION_SCALARS:
@@ -200,7 +203,7 @@ def decision_node(rel):
     content.append(("decision", "signature", "", src))
     return {"id": d["id"].lower().replace("-", "_"), "kind": "decision", "group": d["group"], "parent": d["parent"], "label": d["title"],
             "behaviour": "stated" if d["choice"] else "open", "question": d["title"], "content": content,
-            "why": f"the decision record {d['id']} ({', '.join(d['decisions'])}), proposed, from {rel}"}
+            "why": f"the decision record {d['id']} ({', '.join(d['decisions'])}), {d['status']}, from {rel}"}
 
 
 def add_nodes(gdir, groups, revs, report):

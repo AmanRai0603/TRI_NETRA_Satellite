@@ -78,12 +78,12 @@ function dev = load(productId)
             count_(f, 'boresights_body'), count_(f, 'normals_body'), stated_(nm, 'mass_kg'), stated_(nm, 'power_steady_W'), ...
             stated_(nm, 'power_W'), stated_(nm, 'power_at_max_W'), stated_(nm, 'power_peak_W'), stated_(nm, 'volume_L'));
         % S12.13 (Y3): the growth by maturity (AIAA S-120A; the part's `made`; a propellant is not grown) and the electronics line
-        % (stated by a datasheet, else nan: not stated)
+        % (a datasheet's, else the owner's 20 % of the line's mass: S13.16)
         made = asils.util.getf(pj, 'made', '');
         if strcmp(made, 'in-house'), mat = 0; elseif strcmp(made, 'bought'), mat = 1;
         else, error('asils:product:refused', 'part %s (%s of product %s) states no maturity (made: in-house or bought)', part, slot, dev.id); end
         g = asils.models.sizebudget.budget_growth(m, nu*stated_(nm, 'propellant_kg'), mat);
-        e = asils.models.sizebudget.budget_electronics(nu, stated_(nm, 'electronics_harness_mass_kg'));
+        e = asils.models.sizebudget.budget_electronics(nu, stated_(nm, 'electronics_harness_mass_kg'), m);
         items{end+1} = struct('slot', slot, 'part', part, 'n', nu, 'mass_kg', m, 'growth_kg', g, 'power_W', p, 'power_peak_W', pk, 'volume_L', v); %#ok<AGROW>
         ms(end+1, 1) = m; gs(end+1, 1) = g; es(end+1, 1) = e; ps(end+1, 1) = p; pks(end+1, 1) = pk; vs(end+1, 1) = v; %#ok<AGROW>
         % a sensor line's whole steady power, in the order of sensorpower's Sensor (sens_power)

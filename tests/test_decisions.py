@@ -11,7 +11,7 @@ FILES = sorted((ROOT / "design" / "decisions").glob("DR-*.toml"))
 # S13.1: the records of stage S13 are the developer's proposals; a revision carries them into the design in the S13 step that
 # lands each (docs/S13_INVENTORY.md section 5), so until then the regression copy does not hold them.
 NOT_YET_IN_DESIGN = "S13"
-CARRIED_BY_A_REVISION = {"DR-design-006", "DR-kpi-002", "DR-nav-002", "DR-ctl-002", "DR-env-012", "DR-vv-010", "DR-vv-008", "DR-kpi-003", "DR-vv-011", "DR-pnt-001", "DR-pnt-002", "DR-vv-006", "DR-vv-007"}          # S13.13 (T3) carries DR-vv-007; S13.10 (Y6) carries DR-design-006; S13.9 (T2, A9) carries DR-vv-006; S13.6 (A4, D2) carries DR-pnt-001 and DR-pnt-002; S13.8 (S3, TS9) carries DR-kpi-003 and DR-vv-011; S13.4 (A15) carries DR-vv-008; S13.2 (A6) carries DR-kpi-002, S13.5 DR-nav-002, S13.7 (T1) DR-ctl-002, S13.11 DR-env-012 and DR-vv-010 as nodes of kind decision; each S13 step adds the records it lands
+CARRIED_BY_A_REVISION = {"DR-design-006", "DR-kpi-002", "DR-nav-002", "DR-ctl-002", "DR-env-012", "DR-vv-010", "DR-vv-008", "DR-kpi-003", "DR-vv-011", "DR-pnt-001", "DR-pnt-002", "DR-vv-006", "DR-vv-007", "DR-design-007"}          # S13.16 carries DR-design-007 ((a), the owner's 20 % allowance); S13.13 (T3) carries DR-vv-007; S13.10 (Y6) carries DR-design-006; S13.9 (T2, A9) carries DR-vv-006; S13.6 (A4, D2) carries DR-pnt-001 and DR-pnt-002; S13.8 (S3, TS9) carries DR-kpi-003 and DR-vv-011; S13.4 (A15) carries DR-vv-008; S13.2 (A6) carries DR-kpi-002, S13.5 DR-nav-002, S13.7 (T1) DR-ctl-002, S13.11 DR-env-012 and DR-vv-010 as nodes of kind decision; each S13 step adds the records it lands
 REQUIRED = ["schema", "id", "decisions", "title", "group", "parent", "owner_team", "status", "context", "current", "choice",
             "rationale", "consequences", "signature", "option"]
 COVER = ["DD8", "DD2", "DD39", "DD15", "DD40", "DD50", "DD12", "DD59", "DD60", "DD9", "DD61", "DD14", "DD19", "DD46", "DD47",
@@ -27,7 +27,9 @@ def test_records_complete_and_unsigned():
     assert len(recs) == 36 + 15
     for f, d in recs.items():
         assert not [k for k in REQUIRED if k not in d], f.name
-        assert d["status"] == "proposed", f.name
+        # S13.16: a record the owner stated in session is "owner-stated" with its owner_statement; it is not a signature
+        assert d["status"] in ("proposed", "owner-stated"), f.name
+        assert (d["status"] != "owner-stated") or d.get("owner_statement"), f.name
         assert not d["signature"], f.name
         assert len(d["option"]) >= 2, f.name
 
@@ -67,7 +69,9 @@ def test_s13_questions_carried_once():
             carried += n if isinstance(n, list) else [n]
     assert sorted(carried) == list(range(1, 19)), sorted(carried)
     ask = recs[ROOT / "design" / "decisions" / "DR-design-007.toml"]
-    assert ask["choice"] == "" and ask["owner_ask"] == ["S12.19-mass", "S12.19-power"]
+    # S13.16: (a) is the owner's 20 % allowance, stated in session; (b) req.ppk stays a proposal
+    assert ask["owner_ask"] == ["S12.19-mass", "S12.19-power"] and ask["choice"].startswith("(a) The electronics, harness and brackets")
+    assert ask["choice"].endswith("(b) none: req.ppk stays a proposal.")
     pnt = recs[ROOT / "design" / "decisions" / "DR-pnt-002.toml"]
     assert pnt["choice"].startswith("Refused by name until the owner states the values; the developer proposes none")
 

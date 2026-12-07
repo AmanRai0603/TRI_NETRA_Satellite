@@ -5918,3 +5918,30 @@ transcribes = "no earlier source: new in S13.13. The five factors and the minimu
 source = "DR-vv-007 (design/decisions/DR-vv-007.toml); NASA-STD-7009B, Standard for Models and Simulations (2024), the credibility factors; NASA-STD-7009A (2016), appendix, the credibility assessment scale; docs/S13_INVENTORY.md T3/A13 and section 3 decision 6; docs/TEST_STRATEGY.md TS12"
 generate = ["adcs-design"]
 why = "the credibility rule as a method of vv, generated into the engine, which tools/credibility.py asks (adcs design call) for each model's factors and overall; held to the rule's statement read from the evidence files themselves (tests/test_s13_13_credibility.py)"
+
+[[revision]]
+id = "S13.16"
+at = "2026-12-07T12:00:00Z"
+by = "the developer"
+about = "the owner's answers to S13's questions, stated by the owner in session, 7 Dec 2026. (1) DR-design-006: the robustness rule's 3 deg gross boundary is confirmed (the record's status is the owner's; its other choices stay proposed). (2) DR-design-007 (a): the electronics, harness and brackets of each solution family are 20 % of the summed parts' mass (cbe) of that family, in both cases: sizebudget's budget_electronics_fraction states 0.20 with the owner's statement as its source, budget_electronics takes a part's datasheet value where it states one (still wins) and else that fraction of the line's mass, so the line is always stated and the family's budget closes with it, saying the line is the owner's allowance; (b) req.ppk was not answered and stays a proposal. (3) The 5 % SILS-vs-soft-OILS rule is confirmed as it is (docs/TEST_BENCH_PLAN.md; no change in code). (4) The Earth's rate (env_earth_frames, earth_rate_from): the rotation is extracted exactly, Q = Ct(+d) Ct(-d)', angle = atan2 of the norm of the skew part and (trace - 1)/2, axis the skew part's, omega = angle/(2 d) times the axis in the inertial frame, where S7.3's central difference of Ct under-read |omega| by (omega d)^2/6, about 2e-7 of itself (S13.12's finding, ledger row orbit_drag_earth_rate): it takes no c0 now. Every drag and every in-loop orbit moves by that order; stored results are flown again by the session that merges this. (5) The design loop's end on a refusal is the pipeline tool's (tools/pipeline.py), not the design's."
+
+[[revision.decision]]
+file = "design/decisions/DR-design-007.toml"
+
+[[revision.method]]
+nodes = ["l3_budget_row_06", "l3_budget_row_07", "l3_budget_row_08", "gb_0", "gb_1", "gb_2", "gb_3"]
+pseudocode = "design/revisions/S13.16/sizebudget.pc"
+path = "design/sizebudget.pc"
+transcribes = "design/revisions/S12.13/sizebudget.pc as S12.13 left it, with budget_electronics_fraction (0.20) and budget_electronics taking the line's mass m: n times the datasheet's elec where stated, else the fraction of m; the family's electronics line is then always stated"
+source = "DR-design-007 (a) (design/decisions/DR-design-007.toml): the electronics, harness and brackets of each solution family are 20 % of the summed parts' mass (cbe) of that family, in both cases, stated by the owner in session, 7 Dec 2026"
+generate = ["adcs-design", "adcs-sim"]
+why = "the owner's allowance closes the mass budget's electronics, harness and brackets line (DR-design-007 (a)); a datasheet's value still wins where a part states one"
+
+[[revision.method]]
+node = "env_earth_frames"
+pseudocode = "design/revisions/S13.16/earthframes.pc"
+path = "env/earthframes.pc"
+transcribes = "design/revisions/S7.3/earthframes.pc as S7.3 left it, with earth_rate_from extracting the frame's rotation exactly (Q = Ct(+d) Ct(-d)', angle by atan2 of the skew part's norm and (trace - 1)/2, axis the skew part's, omega = angle/(2 d) times the axis) in place of the central difference of Ct, which read (omega d)^2/6 short; it takes no c0"
+source = "the approval of the owner, stated in session, 7 Dec 2026 (docs/S13_PROGRESS.md S13.12's finding; ledger row orbit_drag_earth_rate); a rotation's angle and axis from its matrix (the angle of a rotation matrix by its trace and skew part, Rodrigues 1840)"
+generate = ["adcs-pop"]
+why = "the Earth's rate is the frame's exact rotation rate, so the drag on a shared density agrees with Orekit's to the bound (1e-12) instead of 2.1e-8"

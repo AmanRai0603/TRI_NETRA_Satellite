@@ -217,11 +217,9 @@ pub fn earth_rate_eci(epoch: [f64; 6], build: Build, opt: &FrameOpt) -> Result<V
     let um = crate::time::addsec(epoch, -d);
     let tp = convert_utc(up[0], up[1], up[2], up[3], up[4], up[5], 0.0);
     let tm = convert_utc(um[0], um[1], um[2], um[3], um[4], um[5], 0.0);
-    let t0 = convert_utc(epoch[0], epoch[1], epoch[2], epoch[3], epoch[4], epoch[5], 0.0);
     {
         let (_, ctp, _) = eci2ecef_impl(up, build, opt, Some(tp.gmst_rad))?;
         let (_, ctm, _) = eci2ecef_impl(um, build, opt, Some(tm.gmst_rad))?;
-        let (c0, _, _) = eci2ecef_impl(epoch, build, opt, Some(t0.gmst_rad))?;
-        Ok(crate::gen::earthframes::earth_rate_from(ctp, ctm, c0, d))
+        Ok(crate::gen::earthframes::earth_rate_from(ctp, ctm, d))
     }
 }

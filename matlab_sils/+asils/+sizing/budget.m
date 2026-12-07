@@ -1,13 +1,14 @@
 function b = budget(fill, lookup)
 %ASILS.SIZING.BUDGET  The ADCS's mass / power / volume per fill (design/sizebudget.pc: sizebudget's budget_line and
-%   budget_total, S12.13's budget_growth, budget_electronics, budget_growth_total and budget_mass; the engine's adcs-design
+%   budget_total, S12.13's budget_growth, S13.16's budget_electronics, budget_growth_total and budget_mass; the engine's adcs-design
 %   budget). The parts' current best estimate, their growth by maturity (AIAA S-120A; a part's `made`: in-house a new design,
 %   bought existing; a propellant is not grown), and the electronics, harness and brackets only where every part's datasheet
-%   states electronics_harness_mass_kg, otherwise not stated (empty), never a number of ours. fill: a cell of the product's
+%   states electronics_harness_mass_kg, otherwise the owner's 20 % of the line's mass (S13.16, stated by the owner in session,
+%   7 Dec 2026; DR-design-007 (a)); the budget says which. fill: a cell of the product's
 %   fill entries; lookup: a part number -> its part record.
 %   Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
     n = numel(fill);
-    items = cell(1, n); ms = zeros(n, 1); ps = ms; pks = ms; vs = ms; gs = ms; es = ms;
+    items = cell(1, n); ms = zeros(n, 1); ps = ms; pks = ms; vs = ms; gs = ms; es = ms; byallow = false;
     for i = 1:n
         f = fill{i};
         pt = lookup(f.part);
@@ -17,7 +18,8 @@ function b = budget(fill, lookup)
             num_(nm, 'power_W'), num_(nm, 'power_at_max_W'), num_(nm, 'power_peak_W'), num_(nm, 'volume_L'));
         [mat, matword] = maturity_(pt);
         g = asils.models.sizebudget.budget_growth(m, nn*num_(nm, 'propellant_kg'), mat);
-        e = asils.models.sizebudget.budget_electronics(nn, num_(nm, 'electronics_harness_mass_kg'));
+        e = asils.models.sizebudget.budget_electronics(nn, num_(nm, 'electronics_harness_mass_kg'), m);
+        byallow = byallow || isnan(num_(nm, 'electronics_harness_mass_kg'));
         items{i} = struct('slot', f.slot, 'part', f.part, 'n', nn, 'mass_kg', m, 'growth_kg', g, 'maturity', matword, 'power_W', p, ...
             'power_peak_W', pk, 'volume_L', v);
         ms(i) = m; gs(i) = g; es(i) = e; ps(i) = p; pks(i) = pk; vs(i) = v;
@@ -27,8 +29,13 @@ function b = budget(fill, lookup)
     m = asils.models.sizebudget.budget_mass(cbe, growth, elec);
     if isnan(elec)
         ev = [];
-        why = ['not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), ' ...
+        why = ['not stated: the electronics, harness and brackets of this budget were not given, ' ...
                'so mass_kg is the parts and their growth only and does not close'];
+    elseif byallow
+        ev = elec;
+        why = sprintf(['the owner''s allowance: %.0f %% of the parts'' mass where no datasheet states the electronics, harness and brackets ' ...
+                       '(electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet''s own value stands ' ...
+                       'where a part states one'], 100*asils.models.sizebudget.budget_electronics_fraction());
     else
         ev = elec; why = 'stated by every part''s datasheet';
     end

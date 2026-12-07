@@ -83,6 +83,12 @@ class RefusalEndsTheLoop(unittest.TestCase):
 
 
 class DecisionRecords(unittest.TestCase):
+    def test_solution_families_only_is_the_owners(self):
+        d = tomllib.loads((ROOT / "design" / "decisions" / "DR-design-001.toml").read_text(encoding="utf-8"))
+        self.assertIn("stated by the owner in session, 7 Dec 2026", d["owner_statement"])
+        self.assertIn("solution families only", d["owner_statement"])
+        self.assertEqual(d["signature"], {})
+
     """Items 1-3: the owner's statements of 7 Dec 2026 are in the records and the docs, stated as the owner's in session."""
 
     WHEN = "stated by the owner in session, 7 Dec 2026"
@@ -107,6 +113,77 @@ class DecisionRecords(unittest.TestCase):
     def test_the_five_percent_rule_is_recorded_as_confirmed(self):
         text = (ROOT / "docs" / "TEST_BENCH_PLAN.md").read_text(encoding="utf-8")
         self.assertRegex(text, r"5 % SILS-vs-soft-OILS rule[^\n]*" + self.WHEN)
+
+
+class MassIsAHardLimitInTheLoop(unittest.TestCase):
+    """Item 7: a lever whose resulting family mass would exceed the case's mass limit is not taken; the loop names it "blocked by
+    mass" and tries the next lever. Referents: the numbers of the finding (ais_3u's mtq_fmr at 14.8 kg against req.mass 1.6 kg)
+    and arithmetic written here; the sizing is a stand-in (mass by knob)."""
+
+    MODES = [{"id": "nadir_pointing", "objective": "ape_los_p9973",
+              "options": [{"id": "mtq", "actuator": "mtq", "family": "mtq"},
+                          {"id": "fmr+mtq", "actuator": "fmr", "dump": "mtq", "family": "fmr"}]}]
+
+    @staticmethod
+    def res(option, failing, slot="pointing"):
+        import pipeline_base as B
+        return {"mode": "nadir_pointing", "option": option, "alg": None, "slot": slot, "feasible": False,
+                "failing": {m: B.cls(m) for m in failing}, "violation": {m: 1.0 for m in failing}, "objective": 5.0,
+                "objective_id": "ape_los_p9973", "objective_req": 10.0}
+
+    @staticmethod
+    def size(per_lambda=14.8):
+        """a stand-in sizing: 1.5 kg; the pump's copper (lambda above 0.1) takes the fluid family to 14.8 kg; a star tracker adds 0.05."""
+        def f(k):
+            fmr = 1.5 if k.get("fmr_lambda", 0.1) <= 0.1 else per_lambda
+            return {"families": {"mtq_fmr": {"mass_kg": fmr + (0.05 if k.get("star_tracker") else 0.0)}, "mtq": {"mass_kg": 0.9}}}
+        return f
+
+    def converge(self, results, knobs, limit, sel_extra=None):
+        import pipeline_design as D
+        sel = {"demand": {"req": {"mass": limit}}, "families": {}}
+        return D.node_converge("ais_3u", results, knobs, set(), {}, False, self.MODES, sel, size=self.size())
+
+    def test_the_predicate_blocks_a_raise_that_ends_over_the_limit_only(self):
+        from design_call import call
+        over = lambda b, a, lim: call("looprules::loop_lever_over_mass", b, a, lim)[0]
+        self.assertEqual(over(1.5, 14.8, 1.6), 1.0)
+        self.assertEqual(over(1.5, 1.55, 1.6), 0.0)
+        self.assertEqual(over(1.7, 1.9, 1.6), 1.0, "a family already over is not raised further")
+        self.assertEqual(over(1.9, 1.7, 1.6), 0.0, "a lever that lowers the mass is never blocked")
+        self.assertEqual(over(1.5, 14.8, float("nan")), 0.0, "no stated limit: nothing to break")
+        self.assertEqual(over(1.5, float("nan"), 1.6), 1.0, "a mass that is no number against a stated limit")
+
+    def test_a_pump_lever_over_the_limit_is_blocked_by_mass_and_the_next_lever_is_tried(self):
+        r = {("nadir_pointing", "fmr+mtq"): self.res("fmr+mtq", ["power_mean"]),
+             ("nadir_pointing", "mtq"): self.res("mtq", ["ake_los_p9973"], slot="mtq_pointing")}
+        k, v, ch, bl = self.converge(r, {"fmr_lambda": 0.1}, 1.6)
+        self.assertEqual(k["fmr_lambda"], 0.1, "the pump's copper is not raised: 14.8 kg against 1.6")
+        self.assertTrue(any(b.startswith("blocked by mass") and "14.8" in b and "1.6" in b for b in bl), bl)
+        self.assertTrue(k.get("star_tracker"), "the next lever is tried and stands (1.55 kg)")
+        self.assertTrue(any("star tracker" in c for c in ch), ch)
+
+    def test_a_lever_within_the_limit_stands(self):
+        r = {("nadir_pointing", "fmr+mtq"): self.res("fmr+mtq", ["power_mean"])}
+        k, v, ch, bl = self.converge(r, {"fmr_lambda": 0.1}, 20.0)
+        self.assertAlmostEqual(k["fmr_lambda"], 0.3)
+        self.assertFalse([b for b in bl if b.startswith("blocked by mass")])
+
+    def test_only_blocked_levers_left_ends_with_the_gaps_named(self):
+        r = {("nadir_pointing", "fmr+mtq"): self.res("fmr+mtq", ["power_mean"])}
+        k, v, ch, bl = self.converge(r, {"fmr_lambda": 0.1}, 1.6)
+        self.assertEqual(ch, [], "nothing taken: the loop ends")
+        self.assertTrue(any(b.startswith("blocked by mass") for b in bl), "and says why, never silently")
+
+    def test_the_spare_ring_over_the_limit_is_blocked_by_mass_too(self):
+        import pipeline_design as D
+        sel = {"selected": "mtq_fmr", "demand": {"req": {"mass": 1.6}},
+               "families": {"mtq_fmr": {"fault_gaps": ["fault: rotor_fail: ape_los_p9973"], "gaps": []}}}
+        size = lambda k: {"families": {"mtq_fmr": {"mass_kg": 14.8 if k.get("fmr_spare") else 1.5}}}
+        k, ch = D.node_redundancy(sel, {"scale": {}}, size=size)
+        self.assertFalse(k.get("fmr_spare"))
+        self.assertEqual(ch, [])
+        self.assertTrue(any(g.startswith("blocked by mass") for g in sel["families"]["mtq_fmr"]["gaps"]), sel)
 
 
 class MatlabTwinEarthRate(unittest.TestCase):

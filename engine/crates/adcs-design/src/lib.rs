@@ -508,10 +508,12 @@ fn maturity_of(part: &Value) -> Result<(i64, &'static str), Error> {
 }
 
 /// The ADCS's mass / power / volume per fill (design/sizebudget.pc): the parts' current best estimate, their growth by maturity
-/// (AIAA S-120A; a propellant is not grown), and the electronics, harness and brackets line, stated only when every part's
-/// datasheet states `electronics_harness_mass_kg` and otherwise "not stated" (null), never a number of ours.
+/// (AIAA S-120A; a propellant is not grown), and the electronics, harness and brackets line: a part's datasheet value
+/// (`electronics_harness_mass_kg`) where it states one, else the owner's fraction (20 %, stated by the owner in session, 7 Dec 2026:
+/// sizebudget's budget_electronics_fraction) of the line's mass; the budget says which.
 fn budget(fill: &[Value], lookup: &dyn Fn(&str) -> Result<Value, Error>) -> Result<Value, Error> {
     let mut items = vec![];
+    let mut by_allowance = false;
     let (mut ms, mut gs_, mut es, mut ps, mut pks, mut vs) = (vec![], vec![], vec![], vec![], vec![], vec![]);
     for f in fill {
         let slot = json::s(f, "slot", "");
@@ -523,7 +525,8 @@ fn budget(fill: &[Value], lookup: &dyn Fn(&str) -> Result<Value, Error>) -> Resu
         let (mat, mat_word) = maturity_of(&pt)?;
         let prop = n * num(&nm, "propellant_kg");
         let g = gb::budget_growth(m, prop, mat);
-        let e = gb::budget_electronics(n, num(&nm, "electronics_harness_mass_kg"));
+        let e = gb::budget_electronics(n, num(&nm, "electronics_harness_mass_kg"), m);
+        by_allowance |= num(&nm, "electronics_harness_mass_kg").is_nan();
         items.push(json!({"slot": slot, "part": f["part"], "n": n, "mass_kg": m, "growth_kg": g, "maturity": mat_word, "power_W": p, "power_peak_W": pk, "volume_L": v}));
         ms.push(m); gs_.push(g); es.push(e); ps.push(p); pks.push(pk); vs.push(v);
     }
@@ -531,7 +534,9 @@ fn budget(fill: &[Value], lookup: &dyn Fn(&str) -> Result<Value, Error>) -> Resu
     let (growth, elec) = gb::budget_growth_total(&mut gs_, &mut es, fill.len() as i64);
     let m = gb::budget_mass(cbe, growth, elec);
     let (elec_v, elec_why) = if elec.is_nan() {
-        (Value::Null, json!("not stated: no datasheet of the catalogue states the electronics, harness and brackets (electronics_harness_mass_kg), so mass_kg is the parts and their growth only and does not close"))
+        (Value::Null, json!("not stated: the electronics, harness and brackets of this budget were not given, so mass_kg is the parts and their growth only and does not close"))
+    } else if by_allowance {
+        (json!(elec), json!(format!("the owner's allowance: {:.0} % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one", 100.0 * gb::budget_electronics_fraction())))
     } else { (json!(elec), json!("stated by every part's datasheet")) };
     Ok(json!({"mass_kg": m, "mass_cbe_kg": cbe, "growth_kg": growth, "electronics_harness_kg": elec_v, "electronics_harness": elec_why,
         "power_W": p, "power_peak_W": peak, "volume_L": vol, "items": items}))
