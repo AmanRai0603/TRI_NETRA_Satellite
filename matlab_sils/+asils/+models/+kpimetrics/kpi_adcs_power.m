@@ -23,10 +23,10 @@ function [mean, peak, p_mtq, p_rw, p_rcs, p_sens, idx] = kpi_adcs_power(p_mtq, p
         p = (((p_mtq((j) + 1) + p_rw((j) + 1)) + p_rcs((j) + 1)) + p_sens((j) + 1));
         s = (s + p);
         if (~isnan(p))
-            h__685 = acc;
-            h__686 = p;
-            if h__686 > h__685, h__685 = h__686; end
-            acc = h__685;
+            h__686 = acc;
+            h__687 = p;
+            if h__687 > h__686, h__686 = h__687; end
+            acc = h__686;
             seen = (seen + 1);
         end
     end

@@ -1,6 +1,6 @@
 function [growth, electronics, g, e] = budget_growth_total(g, e, k)
-%BUDGET_GROWTH_TOTAL  The growth and the electronics over the product's k lines: the growth summed; the electronics summed, nan when any line's part
-%   does not state it (the line is then not stated for the product).
+%BUDGET_GROWTH_TOTAL  The growth and the electronics over the product's k lines: each summed (the electronics is stated for every line now, so the
+%   sum is never nan; a nan line, from a caller that gave none, would still make it nan and the caller says it is not stated).
 %   length: 16
 %   g: inout real[1][*] (passed a plain number)
 %   e: inout real[1][*] (passed a plain number)

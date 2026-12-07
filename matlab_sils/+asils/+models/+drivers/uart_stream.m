@@ -21,20 +21,20 @@ function [b, len] = uart_stream(junk, nj, pl, n, sync2, fault, k)
         len = (len + 1);
     end
     if (fault == 0)
-        h__669 = 1;
+        h__670 = 1;
     else
-        h__669 = 2;
+        h__670 = 2;
     end
-    nf = h__669;
+    nf = h__670;
     for f = (0):((nf) - 1)
         p = zeros(64, 1);
         for i = (0):((n) - 1)
             if (f == 0)
-                h__670 = pl((i) + 1);
+                h__671 = pl((i) + 1);
             else
-                h__670 = pl((rem((i + k), 36)) + 1);
+                h__671 = pl((rem((i + k), 36)) + 1);
             end
-            p((i) + 1) = h__670;
+            p((i) + 1) = h__671;
         end
         c = asils.models.drivers.crc16(p, n);
         if ((f == 1) && (fault == 2))

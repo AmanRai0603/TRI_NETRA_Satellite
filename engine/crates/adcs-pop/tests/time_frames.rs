@@ -249,10 +249,13 @@ fn earth_rate_matches_matlab() {
         let opt = FrameOpt { dut1: f(&c["dut1"]), eop: if build == Build::Gmst { None } else { Some(eop().clone()) }, ..Default::default() };
         let w = frames::earth_rate_eci(u6(&c["epoch"]), build, &opt).unwrap();
         let m = arr(&c["w"]);
+        // S13.16: the engine's rate is the frame's exact rotation, the MATLAB POP's (the fixture's) a +-15 s central difference of it,
+        // (omega d)^2 / 6 of itself short (the Taylor series of sin(x)/x, written here): the engine's is the fixture's times 1 + x^2/6
+        let x = (m[0] * m[0] + m[1] * m[1] + m[2] * m[2]).sqrt() * 15.0;
         for k in 0..3 {
-            let d = (w[k] - m[k]).abs();
+            let d = (w[k] - m[k] * (1.0 + x * x / 6.0)).abs();
             worst = worst.max(d);
-            assert!(d <= 1e-17, "earth rate {build:?}: {w:?} vs {m:?}");
+            assert!(d <= 1e-12 * x / 15.0, "earth rate {build:?}: {w:?} vs {m:?} corrected by (omega d)^2/6");
         }
     }
     eprintln!("earth rate: max |d| = {worst:e} rad/s");

@@ -84,10 +84,10 @@ function [n1, n2, u, z, p, a, b] = kpi_mann_whitney(a, b)
         f2 = n2;
         ntot = (f1 + f2);
         u1 = (r1 - ((f1 * (f1 + 1)) / 2));
-        h__710 = u1;
-        h__711 = ((f1 * f2) - u1);
-        if h__711 < h__710, h__710 = h__711; end
-        u = h__710;
+        h__711 = u1;
+        h__712 = ((f1 * f2) - u1);
+        if h__712 < h__711, h__711 = h__712; end
+        u = h__711;
         mu = ((f1 * f2) / 2);
         var = (((f1 * f2) / 12) * ((ntot + 1) - (ties / (ntot * (ntot - 1)))));
         if (var <= 0)
@@ -95,18 +95,18 @@ function [n1, n2, u, z, p, a, b] = kpi_mann_whitney(a, b)
             p = 1;
         else
             z = 0;
-            h__712 = (u1 - mu);
-            if h__712 < 0, h__712 = -h__712; elseif h__712 == 0, h__712 = 0; end
-            if (h__712 > 0.5)
-                h__713 = (u1 - mu);
-                if h__713 < 0, h__713 = -h__713; elseif h__713 == 0, h__713 = 0; end
-                h__714 = var;
-                if h__714 < 0, h__714 = NaN; else, h__714 = sqrt(h__714); end
-                z = ((h__713 - 0.5) / h__714);
+            h__713 = (u1 - mu);
+            if h__713 < 0, h__713 = -h__713; elseif h__713 == 0, h__713 = 0; end
+            if (h__713 > 0.5)
+                h__714 = (u1 - mu);
+                if h__714 < 0, h__714 = -h__714; elseif h__714 == 0, h__714 = 0; end
+                h__715 = var;
+                if h__715 < 0, h__715 = NaN; else, h__715 = sqrt(h__715); end
+                z = ((h__714 - 0.5) / h__715);
             end
-            h__715 = 2;
-            if h__715 < 0, h__715 = NaN; else, h__715 = sqrt(h__715); end
-            p = (1 - erf((z / h__715)));
+            h__716 = 2;
+            if h__716 < 0, h__716 = NaN; else, h__716 = sqrt(h__716); end
+            p = (1 - erf((z / h__716)));
         end
     end
 end

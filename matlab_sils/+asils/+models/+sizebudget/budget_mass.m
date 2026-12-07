@@ -1,6 +1,6 @@
 function [mass] = budget_mass(cbe, growth, electronics)
-%BUDGET_MASS  gb_0, the ADCS's mass: the parts' current best estimate cbe, their growth, and the electronics, harness and brackets where
-%   stated (a nan electronics is left out, and the caller says it is not stated).
+%BUDGET_MASS  gb_0, the ADCS's mass: the parts' current best estimate cbe, their growth, and the electronics, harness and brackets (the
+%   datasheets', else the owner's 20 %; a nan electronics, from a caller that gave none, is left out and the caller says so).
 %   cbe: real[1] (passed a plain number)
 %   growth: real[1] (passed a plain number)
 %   electronics: real[1] (passed a plain number)

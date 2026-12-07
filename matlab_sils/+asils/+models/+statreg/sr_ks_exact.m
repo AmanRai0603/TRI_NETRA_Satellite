@@ -52,9 +52,9 @@ function [p, w] = sr_ks_exact(n1, n2, c, w)
                 w((((n2 + 1) + j)) + 1) = 0;
             end
         end
-        h__836 = p;
-        h__837 = 1;
-        if h__837 < h__836, h__836 = h__837; end
-        p = h__836;
+        h__837 = p;
+        h__838 = 1;
+        if h__838 < h__837, h__837 = h__838; end
+        p = h__837;
     end
 end

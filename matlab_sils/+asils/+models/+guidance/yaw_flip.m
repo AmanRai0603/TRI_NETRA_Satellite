@@ -14,16 +14,16 @@ function [flip_out] = yaw_flip(r, v, q_off, sun_axis, roll_axis, sun_eci, flip, 
     flip_out = false;
     z = zeros(3, 1);
     [q, w, wd] = asils.models.guidance.guidance(0, r, v, 0, q_off, 0, 0, 1, z, [0; 0; 0; 1], sun_axis, roll_axis, sun_eci, false);
-    h__663 = asils.models.math.dcm(q);
-    h__664 = sqrt(sun_eci(1)*sun_eci(1) + sun_eci(2)*sun_eci(2) + sun_eci(3)*sun_eci(3));
-    if 1e-30 > h__664, h__664 = 1e-30; end
-    h__665 = (sun_eci / h__664);
-    sb = [h__663(1, 1)*h__665(1) + h__663(1, 2)*h__665(2) + h__663(1, 3)*h__665(3); h__663(2, 1)*h__665(1) + h__663(2, 2)*h__665(2) + h__663(2, 3)*h__665(3); h__663(3, 1)*h__665(1) + h__663(3, 2)*h__665(2) + h__663(3, 3)*h__665(3)];
+    h__664 = asils.models.math.dcm(q);
+    h__665 = sqrt(sun_eci(1)*sun_eci(1) + sun_eci(2)*sun_eci(2) + sun_eci(3)*sun_eci(3));
+    if 1e-30 > h__665, h__665 = 1e-30; end
+    h__666 = (sun_eci / h__665);
+    sb = [h__664(1, 1)*h__666(1) + h__664(1, 2)*h__666(2) + h__664(1, 3)*h__666(3); h__664(2, 1)*h__666(1) + h__664(2, 2)*h__666(2) + h__664(2, 3)*h__666(3); h__664(3, 1)*h__666(1) + h__664(3, 2)*h__666(2) + h__664(3, 3)*h__666(3)];
     a = [0; 0; (-(1))];
     if (sqrt(sun_axis(1)*sun_axis(1) + sun_axis(2)*sun_axis(2) + sun_axis(3)*sun_axis(3)) > 0)
-        h__666 = sqrt(sun_axis(1)*sun_axis(1) + sun_axis(2)*sun_axis(2) + sun_axis(3)*sun_axis(3));
-        if 1e-30 > h__666, h__666 = 1e-30; end
-        a = (sun_axis / h__666);
+        h__667 = sqrt(sun_axis(1)*sun_axis(1) + sun_axis(2)*sun_axis(2) + sun_axis(3)*sun_axis(3));
+        if 1e-30 > h__667, h__667 = 1e-30; end
+        a = (sun_axis / h__667);
     end
     d = (a(1)*sb(1) + a(2)*sb(2) + a(3)*sb(3));
     flip_out = flip;

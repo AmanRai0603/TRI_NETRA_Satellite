@@ -37,7 +37,7 @@ fn inloop_matches_matlab_pop() {
         let build = if g("frame_build")[0] == 1.0 { Build::A } else { Build::Gmst };
         assert_eq!(build, Build::A, "the twin flies the frame the design states");
         let frame = FrameOpt { eop: (build == Build::A).then(adcs_pop::eop::Eop::from_snapshot), ..Default::default() };
-        let world = World::new([e[0], e[1], e[2], e[3], e[4], e[5]], build, frame, Field::default_field(), Forces::sils(g("cr")[0]),
+        let mut world = World::new([e[0], e[1], e[2], e[3], e[4], e[5]], build, frame, Field::default_field(), Forces::sils(g("cr")[0]),
             Sc { mass: g("mass")[0], aref: g("aref")[0], cd: Some(g("cd")[0]), cr: Some(g("cr")[0]), r_bi: I3, srp_facets: vec![], drag_facets: None },
             Some(ManualIndices { f107: sw[0], f107a: Some(sw[1]), kp: Some(KpIn::Scalar(sw[2])), ap: Some(sw[3]), ap3: None }), None).unwrap();
         let (r0, v0, raan) = sso_initial(&world, g("alt_km")[0], g("ecc")[0], g("inc_deg")[0], g("ltan_h")[0], g("argp_deg")[0], g("u0_deg")[0]).unwrap();
@@ -45,7 +45,13 @@ fn inloop_matches_matlab_pop() {
         let y0 = g("y0");
         assert!(rel(&[r0[0], r0[1], r0[2], v0[0], v0[1], v0[2]], &y0) < 1e-15, "y0");
         let omega = g("omega_eci");
-        assert!(rel(&world.omega_eci, &omega) < 1e-15, "omega_eci");
+        // S13.16: the engine's Earth rate is the frame's exact rotation; the POP's earthRateECI (the fixture's) is the +-15 s central
+        // difference, (omega d)^2 / 6 of itself short (the Taylor series of sin(x)/x, written here: d = 15 s). The rate is held to that
+        // relation, and the rest of the chain (drag, the orbit) is held to the POP flown on its own rate, as the fixture was made
+        let x = (omega[0] * omega[0] + omega[1] * omega[1] + omega[2] * omega[2]).sqrt() * 15.0;
+        let want: Vec<f64> = omega.iter().map(|w| w * (1.0 + x * x / 6.0)).collect();
+        assert!(rel(&world.omega_eci, &want) < 1e-12, "omega_eci: {:?} against the fixture's {:?} corrected by (omega d)^2/6", world.omega_eci, omega);
+        world.omega_eci = [omega[0], omega[1], omega[2]];
         let mut o = InLoop::new(world, g("step")[0], r0, v0).unwrap();
         let (a0, p, ..) = o.world.accel(0.0, &r0, &v0).unwrap();
         let mut worst = [0.0f64; 8];

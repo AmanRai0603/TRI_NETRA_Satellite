@@ -18,9 +18,9 @@ function [r] = orem(x, y)
         else
             r = (x - (y * fix(q)));
             if (x ~= y)
-                h__343 = r;
-                if h__343 < 0, h__343 = -h__343; elseif h__343 == 0, h__343 = 0; end
-                r = (h__343 * sign(x));
+                h__344 = r;
+                if h__344 < 0, h__344 = -h__344; elseif h__344 == 0, h__344 = 0; end
+                r = (h__344 * sign(x));
             end
         end
     end

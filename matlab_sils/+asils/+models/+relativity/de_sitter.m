@@ -12,12 +12,12 @@ function [a] = de_sitter(r, v, earth_helio_pos, earth_helio_vel, gamma)
     k = asils.models.de440.de440_constants();
     c = k.c;
     gms = k.gm_sun;
-    h__491 = (sqrt(earth_helio_pos(1)*earth_helio_pos(1) + earth_helio_pos(2)*earth_helio_pos(2) + earth_helio_pos(3)*earth_helio_pos(3)))^(3);
-    if ~isreal(h__491), h__491 = NaN; end
-    den = ((c * c) * h__491);
+    h__492 = (sqrt(earth_helio_pos(1)*earth_helio_pos(1) + earth_helio_pos(2)*earth_helio_pos(2) + earth_helio_pos(3)*earth_helio_pos(3)))^(3);
+    if ~isreal(h__492), h__492 = NaN; end
+    den = ((c * c) * h__492);
     ae = [(((-(gms)) * earth_helio_pos(1)) / den); (((-(gms)) * earth_helio_pos(2)) / den); (((-(gms)) * earth_helio_pos(3)) / den)];
-    h__492 = [earth_helio_vel(2)*ae(3) - earth_helio_vel(3)*ae(2); earth_helio_vel(3)*ae(1) - earth_helio_vel(1)*ae(3); earth_helio_vel(1)*ae(2) - earth_helio_vel(2)*ae(1)];
-    w = [h__492(2)*v(3) - h__492(3)*v(2); h__492(3)*v(1) - h__492(1)*v(3); h__492(1)*v(2) - h__492(2)*v(1)];
+    h__493 = [earth_helio_vel(2)*ae(3) - earth_helio_vel(3)*ae(2); earth_helio_vel(3)*ae(1) - earth_helio_vel(1)*ae(3); earth_helio_vel(1)*ae(2) - earth_helio_vel(2)*ae(1)];
+    w = [h__493(2)*v(3) - h__493(3)*v(2); h__493(3)*v(1) - h__493(1)*v(3); h__493(1)*v(2) - h__493(2)*v(1)];
     g = (1 + (2 * gamma));
     a = [(g * w(1)); (g * w(2)); (g * w(3))];
 end

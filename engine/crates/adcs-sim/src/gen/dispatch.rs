@@ -90,9 +90,14 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             let r = crate::sizebudget::budget_growth(x[0], x[1], x[2] as i64);
             out.push(r);
         }
+        "sizebudget::budget_electronics_fraction" => {
+            if x.len() != 0 { return None; }
+            let r = crate::sizebudget::budget_electronics_fraction();
+            out.push(r);
+        }
         "sizebudget::budget_electronics" => {
-            if x.len() != 2 { return None; }
-            let r = crate::sizebudget::budget_electronics(x[0], x[1]);
+            if x.len() != 3 { return None; }
+            let r = crate::sizebudget::budget_electronics(x[0], x[1], x[2]);
             out.push(r);
         }
         "sizebudget::budget_growth_total" => {

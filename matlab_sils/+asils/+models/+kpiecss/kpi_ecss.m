@@ -68,8 +68,8 @@ function [nout, e, t, idx, sums, cnt, out] = kpi_ecss(k, los, e, bs, t, idx, ni,
                     v = t__570;
                     e = t__571;
                     if ((isfinite(v(1)) && isfinite(v(2))) && isfinite(v(3)))
-                        h__679 = (v - m);
-                        out((nout) + 1) = (sqrt(h__679(1)*h__679(1) + h__679(2)*h__679(2) + h__679(3)*h__679(3)) * (180 / pi));
+                        h__680 = (v - m);
+                        out((nout) + 1) = (sqrt(h__680(1)*h__680(1) + h__680(2)*h__680(2) + h__680(3)*h__680(3)) * (180 / pi));
                         nout = (nout + 1);
                     end
                 elseif (k == 1)
@@ -82,12 +82,12 @@ function [nout, e, t, idx, sums, cnt, out] = kpi_ecss(k, los, e, bs, t, idx, ni,
                             pj = q;
                         end
                     end
-                    h__680 = (t((idx((pj) + 1)) + 1) - want);
-                    if h__680 < 0, h__680 = -h__680; elseif h__680 == 0, h__680 = 0; end
-                    if ((h__680 <= 0.000001) && (cnt((pj) + 1) > 0))
+                    h__681 = (t((idx((pj) + 1)) + 1) - want);
+                    if h__681 < 0, h__681 = -h__681; elseif h__681 == 0, h__681 = 0; end
+                    if ((h__681 <= 0.000001) && (cnt((pj) + 1) > 0))
                         ma = [sums(((3 * pj)) + 1); sums((((3 * pj) + 1)) + 1); sums((((3 * pj) + 2)) + 1)];
-                        h__681 = (m - ma);
-                        out((nout) + 1) = (sqrt(h__681(1)*h__681(1) + h__681(2)*h__681(2) + h__681(3)*h__681(3)) * (180 / pi));
+                        h__682 = (m - ma);
+                        out((nout) + 1) = (sqrt(h__682(1)*h__682(1) + h__682(2)*h__682(2) + h__682(3)*h__682(3)) * (180 / pi));
                         nout = (nout + 1);
                     end
                 end

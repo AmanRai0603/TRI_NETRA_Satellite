@@ -47,18 +47,18 @@ function [n1, n2, a2, t, p, capped, a, b] = sr_ad_2samp(a, b)
         distinct = 0;
         for side = (0):((2) - 1)
             if (side == 0)
-                h__840 = numel(a);
+                h__841 = numel(a);
             else
-                h__840 = numel(b);
+                h__841 = numel(b);
             end
-            m = h__840;
+            m = h__841;
             for i = (0):((m) - 1)
                 if (side == 0)
-                    h__841 = a((i) + 1);
+                    h__842 = a((i) + 1);
                 else
-                    h__841 = b((i) + 1);
+                    h__842 = b((i) + 1);
                 end
-                z = h__841;
+                z = h__842;
                 if isfinite(z)
                     first = true;
                     for u = (0):((numel(a)) - 1)
@@ -130,9 +130,9 @@ function [n1, n2, a2, t, p, capped, a, b] = sr_ad_2samp(a, b)
             cc = ((((((((6 * h) + (2 * g)) - 2) * k) * k) + ((((4 * h) - (4 * g)) + 6) * k)) + (((2 * h) - 6) * hh)) + (4 * h));
             cd = (((((2 * h) + 6) * k) * k) - ((4 * h) * k));
             var = (((((((ca * nf) * nf) * nf) + ((cb * nf) * nf)) + (cc * nf)) + cd) / (((nf - 1) * (nf - 2)) * (nf - 3)));
-            h__842 = var;
-            if h__842 < 0, h__842 = NaN; else, h__842 = sqrt(h__842); end
-            t = ((a2 - (k - 1)) / h__842);
+            h__843 = var;
+            if h__843 < 0, h__843 = NaN; else, h__843 = sqrt(h__843); end
+            t = ((a2 - (k - 1)) / h__843);
             b0 = [0.675; 1.281; 1.645; 1.96; 2.326; 2.573; 3.085];
             b1 = [(-(0.245)); 0.25; 0.678; 1.149; 1.822; 2.364; 3.615];
             b2 = [(-(0.105)); (-(0.305)); (-(0.362)); (-(0.391)); (-(0.396)); (-(0.345)); (-(0.154))];
@@ -142,17 +142,17 @@ function [n1, n2, a2, t, p, capped, a, b] = sr_ad_2samp(a, b)
             cmin = Inf;
             cmax = (-(Inf));
             for i = (0):((7) - 1)
-                h__843 = mm;
-                if h__843 < 0, h__843 = NaN; else, h__843 = sqrt(h__843); end
-                cv((i) + 1) = ((b0((i) + 1) + (b1((i) + 1) / h__843)) + (b2((i) + 1) / mm));
-                h__844 = cmin;
-                h__845 = cv((i) + 1);
-                if h__845 < h__844, h__844 = h__845; end
-                cmin = h__844;
-                h__846 = cmax;
-                h__847 = cv((i) + 1);
-                if h__847 > h__846, h__846 = h__847; end
-                cmax = h__846;
+                h__844 = mm;
+                if h__844 < 0, h__844 = NaN; else, h__844 = sqrt(h__844); end
+                cv((i) + 1) = ((b0((i) + 1) + (b1((i) + 1) / h__844)) + (b2((i) + 1) / mm));
+                h__845 = cmin;
+                h__846 = cv((i) + 1);
+                if h__846 < h__845, h__845 = h__846; end
+                cmin = h__845;
+                h__847 = cmax;
+                h__848 = cv((i) + 1);
+                if h__848 > h__847, h__847 = h__848; end
+                cmax = h__847;
             end
             if (t < cmin)
                 p = 0.25;
@@ -171,9 +171,9 @@ function [n1, n2, a2, t, p, capped, a, b] = sr_ad_2samp(a, b)
                 y2 = 0;
                 for i = (0):((7) - 1)
                     x = cv((i) + 1);
-                    h__848 = log(sig((i) + 1));
-                    if ~isreal(h__848), h__848 = NaN; end
-                    y = h__848;
+                    h__849 = log(sig((i) + 1));
+                    if ~isreal(h__849), h__849 = NaN; end
+                    y = h__849;
                     s0 = (s0 + 1);
                     s1 = (s1 + x);
                     s2 = (s2 + (x * x));

@@ -33,10 +33,10 @@ function [n, mmax, c_mjd, c_xp, c_yp, c_ut, c_dx, c_dy, f_mjd, f_xp, f_yp, f_ut,
     mmax = 0;
     mmax = (-(Inf));
     for i = (0):((numel(c_mjd)) - 1)
-        h__260 = mmax;
-        h__261 = c_mjd((i) + 1);
-        if h__261 > h__260, h__260 = h__261; end
-        mmax = h__260;
+        h__261 = mmax;
+        h__262 = c_mjd((i) + 1);
+        if h__262 > h__261, h__261 = h__262; end
+        mmax = h__261;
     end
     n = 0;
     for i1 = (0):((numel(c_mjd)) - 1)

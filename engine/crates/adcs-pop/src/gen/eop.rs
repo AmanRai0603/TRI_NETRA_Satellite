@@ -29,9 +29,9 @@ pub fn leap_at(ls_mjd: &mut [f64], ls_dat: &mut [f64], mjd: f64) -> f64 {
     let mut d: f64 = 0.0;
     d = (*ls_dat)[0];
     {
-        let __end31: i64 = ((*ls_mjd).len() as i64);
+        let __end29: i64 = ((*ls_mjd).len() as i64);
         let mut i: i64 = 0;
-        while i < __end31 {
+        while i < __end29 {
             if ((*ls_mjd)[(i) as usize] <= mjd) {
                 d = (*ls_dat)[(i) as usize];
             }
@@ -54,8 +54,8 @@ pub fn count_at_or_below(x: &mut [f64], n: i64, xi: f64) -> i64 {
     let mut lo: i64 = 0;
     let mut hi: i64 = n;
     {
-        let __n33: i64 = 64;
-        let mut __k32: i64 = 0;
+        let __n31: i64 = 64;
+        let mut __k30: i64 = 0;
         loop {
             if (lo < hi) {
                 let mut mid: i64 = (lo + ((hi - lo) / 2));
@@ -65,9 +65,9 @@ pub fn count_at_or_below(x: &mut [f64], n: i64, xi: f64) -> i64 {
                     hi = mid;
                 }
             }
-            __k32 += 1;
+            __k30 += 1;
             if (!(lo < hi)) { break; }
-            if __k32 >= __n33 {
+            if __k30 >= __n31 {
                 break;
             }
         }
@@ -115,14 +115,14 @@ pub fn lagr(x: &mut [f64], f: &mut [f64], xi: f64) -> f64 {
     let mut y: f64 = 0.0;
     y = 0.0;
     {
-        let __end34: i64 = ((*x).len() as i64);
+        let __end32: i64 = ((*x).len() as i64);
         let mut a: i64 = 0;
-        while a < __end34 {
+        while a < __end32 {
             let mut l: f64 = 1.0;
             {
-                let __end35: i64 = ((*x).len() as i64);
+                let __end33: i64 = ((*x).len() as i64);
                 let mut b: i64 = 0;
-                while b < __end35 {
+                while b < __end33 {
                     if (b != a) {
                         l = ((l * (xi - (*x)[(b) as usize])) / ((*x)[(a) as usize] - (*x)[(b) as usize]));
                     }
@@ -149,9 +149,9 @@ pub fn ut1_tai(mjd: &mut [f64], dut1: &mut [f64], ls_mjd: &mut [f64], ls_dat: &m
     let mut n: i64 = 0;
     n = ((*mjd).len() as i64);
     {
-        let __end36: i64 = n;
+        let __end34: i64 = n;
         let mut i: i64 = 0;
-        while i < __end36 {
+        while i < __end34 {
             let mut d: f64 = crate::gen::eop::leap_at(&mut (*ls_mjd), &mut (*ls_dat), (*mjd)[(i) as usize]);
             (*out)[(i) as usize] = ((*dut1)[(i) as usize] - d);
             i += 1;
@@ -175,18 +175,18 @@ pub fn merge_asc(key: &mut [f64], src: &mut [i64], dst: &mut [i64], m: i64, w: i
     z = 0;
     let mut nb: i64 = (((m + (2 * w)) - 1) / (2 * w));
     {
-        let __end37: i64 = nb;
+        let __end35: i64 = nb;
         let mut bk: i64 = 0;
-        while bk < __end37 {
+        while bk < __end35 {
             let mut lo: i64 = ((bk * 2) * w);
             let mut mid: i64 = rt::imin((lo + w), m);
             let mut hi: i64 = rt::imin((lo + (2 * w)), m);
             let mut i: i64 = lo;
             let mut j: i64 = mid;
             {
-                let __end38: i64 = hi;
+                let __end36: i64 = hi;
                 let mut k: i64 = lo;
-                while k < __end38 {
+                while k < __end36 {
                     if ((i < mid) && ((j >= hi) || (!((*key)[((*src)[(j) as usize]) as usize] < (*key)[((*src)[(i) as usize]) as usize])))) {
                         (*dst)[(k) as usize] = (*src)[(i) as usize];
                         i = (i + 1);
@@ -216,18 +216,18 @@ pub fn sort_asc(key: &mut [f64], ix: &mut [i64], tmp: &mut [i64], m: i64) -> i64
     let mut passes: i64 = 0;
     passes = 0;
     {
-        let __end39: i64 = m;
+        let __end37: i64 = m;
         let mut i0: i64 = 0;
-        while i0 < __end39 {
+        while i0 < __end37 {
             (*ix)[(i0) as usize] = i0;
             i0 += 1;
         }
     }
     let mut w: i64 = 1;
     {
-        let __end40: i64 = 62;
+        let __end38: i64 = 62;
         let mut it: i64 = 0;
-        while it < __end40 {
+        while it < __end38 {
             if (w < m) {
                 if ((passes % 2) == 0) {
                     let mut z0: i64 = crate::gen::eop::merge_asc(&mut (*key), &mut (*ix), &mut (*tmp), m, w);
@@ -242,9 +242,9 @@ pub fn sort_asc(key: &mut [f64], ix: &mut [i64], tmp: &mut [i64], m: i64) -> i64
     }
     if ((passes % 2) == 1) {
         {
-            let __end41: i64 = m;
+            let __end39: i64 = m;
             let mut i: i64 = 0;
-            while i < __end41 {
+            while i < __end39 {
                 (*ix)[(i) as usize] = (*tmp)[(i) as usize];
                 i += 1;
             }
@@ -265,17 +265,17 @@ pub fn permute(v: &mut [f64], ix: &mut [i64], w: &mut [f64], m: i64) -> i64 {
     let mut z: i64 = 0;
     z = m;
     {
-        let __end42: i64 = m;
+        let __end40: i64 = m;
         let mut i: i64 = 0;
-        while i < __end42 {
+        while i < __end40 {
             (*w)[(i) as usize] = (*v)[((*ix)[(i) as usize]) as usize];
             i += 1;
         }
     }
     {
-        let __end43: i64 = m;
+        let __end41: i64 = m;
         let mut k: i64 = 0;
-        while k < __end43 {
+        while k < __end41 {
             (*v)[(k) as usize] = (*w)[(k) as usize];
             k += 1;
         }
@@ -318,18 +318,18 @@ pub fn splice(c_mjd: &mut [f64], c_xp: &mut [f64], c_yp: &mut [f64], c_ut: &mut 
     let mut mmax: f64 = 0.0;
     mmax = (-(f64::INFINITY));
     {
-        let __end44: i64 = ((*c_mjd).len() as i64);
+        let __end42: i64 = ((*c_mjd).len() as i64);
         let mut i: i64 = 0;
-        while i < __end44 {
+        while i < __end42 {
             mmax = rt::fmax(mmax, (*c_mjd)[(i) as usize]);
             i += 1;
         }
     }
     n = 0;
     {
-        let __end45: i64 = ((*c_mjd).len() as i64);
+        let __end43: i64 = ((*c_mjd).len() as i64);
         let mut i1: i64 = 0;
-        while i1 < __end45 {
+        while i1 < __end43 {
             (*o_mjd)[(n) as usize] = (*c_mjd)[(i1) as usize];
             (*o_xp)[(n) as usize] = (*c_xp)[(i1) as usize];
             (*o_yp)[(n) as usize] = (*c_yp)[(i1) as usize];
@@ -343,9 +343,9 @@ pub fn splice(c_mjd: &mut [f64], c_xp: &mut [f64], c_yp: &mut [f64], c_ut: &mut 
         }
     }
     {
-        let __end46: i64 = ((*f_mjd).len() as i64);
+        let __end44: i64 = ((*f_mjd).len() as i64);
         let mut i2: i64 = 0;
-        while i2 < __end46 {
+        while i2 < __end44 {
             if ((*f_mjd)[(i2) as usize] > mmax) {
                 (*o_mjd)[(n) as usize] = (*f_mjd)[(i2) as usize];
                 (*o_xp)[(n) as usize] = (*f_xp)[(i2) as usize];
@@ -362,9 +362,9 @@ pub fn splice(c_mjd: &mut [f64], c_xp: &mut [f64], c_yp: &mut [f64], c_ut: &mut 
     }
     if (!has_cdx) {
         {
-            let __end47: i64 = n;
+            let __end45: i64 = n;
             let mut i3: i64 = 0;
-            while i3 < __end47 {
+            while i3 < __end45 {
                 let mut vx: f64 = crate::gen::eop::interp1_linear(&mut (*f_mjd), &mut (*f_dx), (*o_mjd)[(i3) as usize], true, 0.0);
                 let mut vy: f64 = crate::gen::eop::interp1_linear(&mut (*f_mjd), &mut (*f_dy), (*o_mjd)[(i3) as usize], true, 0.0);
                 (*o_dx)[(i3) as usize] = vx;
@@ -487,9 +487,9 @@ pub fn eop_lagrange(mjd_t: &mut [f64], xp_t: &mut [f64], yp_t: &mut [f64], dx_t:
     dat = crate::gen::eop::leap_at(&mut (*ls_mjd), &mut (*ls_dat), mjd);
     let mut reg: [f64; 4] = [0.0, 0.0, 0.0, 0.0];
     {
-        let __end48: i64 = 4;
+        let __end46: i64 = 4;
         let mut k: i64 = 0;
-        while k < __end48 {
+        while k < __end46 {
             reg[(k) as usize] = ((*ut_t)[((i0 + k)) as usize] - crate::gen::tidaleop::tidal_ut1_zonal(mw[(k) as usize]));
             k += 1;
         }

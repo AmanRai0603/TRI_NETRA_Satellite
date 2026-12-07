@@ -12,26 +12,26 @@ function [p] = norm_legendre_pot(sp, cp, nn)
     p = zeros(14641, 1);
     p(1) = 1;
     if (nn >= 1)
-        h__317 = 3;
-        if h__317 < 0, h__317 = NaN; else, h__317 = sqrt(h__317); end
-        p((st) + 1) = (h__317 * sp);
         h__318 = 3;
         if h__318 < 0, h__318 = NaN; else, h__318 = sqrt(h__318); end
-        p(((st + 1)) + 1) = (h__318 * cp);
+        p((st) + 1) = (h__318 * sp);
+        h__319 = 3;
+        if h__319 < 0, h__319 = NaN; else, h__319 = sqrt(h__319); end
+        p(((st + 1)) + 1) = (h__319 * cp);
     end
     for n = (2):(((nn + 1)) - 1)
         nf = n;
-        h__319 = (((2 * nf) + 1) / (2 * nf));
-        if h__319 < 0, h__319 = NaN; else, h__319 = sqrt(h__319); end
-        p((((n * st) + n)) + 1) = ((h__319 * cp) * p((((((n - 1) * st) + n) - 1)) + 1));
+        h__320 = (((2 * nf) + 1) / (2 * nf));
+        if h__320 < 0, h__320 = NaN; else, h__320 = sqrt(h__320); end
+        p((((n * st) + n)) + 1) = ((h__320 * cp) * p((((((n - 1) * st) + n) - 1)) + 1));
         for m = (0):((n) - 1)
             mf = m;
-            h__320 = ((((2 * nf) + 1) * ((2 * nf) - 1)) / ((nf - mf) * (nf + mf)));
-            if h__320 < 0, h__320 = NaN; else, h__320 = sqrt(h__320); end
-            a = h__320;
-            h__321 = (((((2 * nf) + 1) * ((nf + mf) - 1)) * ((nf - mf) - 1)) / ((((2 * nf) - 3) * (nf - mf)) * (nf + mf)));
+            h__321 = ((((2 * nf) + 1) * ((2 * nf) - 1)) / ((nf - mf) * (nf + mf)));
             if h__321 < 0, h__321 = NaN; else, h__321 = sqrt(h__321); end
-            b = h__321;
+            a = h__321;
+            h__322 = (((((2 * nf) + 1) * ((nf + mf) - 1)) * ((nf - mf) - 1)) / ((((2 * nf) - 3) * (nf - mf)) * (nf + mf)));
+            if h__322 < 0, h__322 = NaN; else, h__322 = sqrt(h__322); end
+            b = h__322;
             if (m == (n - 1))
                 p((((n * st) + m)) + 1) = ((a * sp) * p(((((n - 1) * st) + m)) + 1));
             else

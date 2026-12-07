@@ -23,9 +23,9 @@ function [total] = pointing_combine(n, e, cls)
             p = (p + e((i) + 1));
         end
     end
-    h__734 = r2;
-    if h__734 < 0, h__734 = NaN; else, h__734 = sqrt(h__734); end
-    total = ((b + h__734) + p);
+    h__735 = r2;
+    if h__735 < 0, h__735 = NaN; else, h__735 = sqrt(h__735); end
+    total = ((b + h__735) + p);
     if unknown
         total = NaN;
     end

@@ -807,6 +807,9 @@ function y = call(name, x)
         case 'looprules::loop_robust_budget'
             [o1] = asils.models.looprules.loop_robust_budget(x(1), x(2));
             y = [double(o1)];
+        case 'looprules::loop_lever_over_mass'
+            [o1] = asils.models.looprules.loop_lever_over_mass(x(1), x(2), x(3));
+            y = [double(o1)];
         case 'looprules::loop_redundancy'
             [o1] = asils.models.looprules.loop_redundancy((x(1) ~= 0), (x(2) ~= 0), (x(3) ~= 0));
             y = [double(o1)];
@@ -856,8 +859,11 @@ function y = call(name, x)
         case 'sizebudget::budget_growth'
             [o1] = asils.models.sizebudget.budget_growth(x(1), x(2), x(3));
             y = [double(o1)];
+        case 'sizebudget::budget_electronics_fraction'
+            [o1] = asils.models.sizebudget.budget_electronics_fraction();
+            y = [double(o1)];
         case 'sizebudget::budget_electronics'
-            [o1] = asils.models.sizebudget.budget_electronics(x(1), x(2));
+            [o1] = asils.models.sizebudget.budget_electronics(x(1), x(2), x(3));
             y = [double(o1)];
         case 'sizebudget::budget_growth_total'
             at = 0;
@@ -1377,7 +1383,7 @@ function y = call(name, x)
             [o1, o2] = asils.models.earthframes.eci2ecef_gmst(x(1), x(2), x(3));
             y = [reshape((o1).', [], 1); reshape((o2).', [], 1)];
         case 'earthframes::earth_rate_from'
-            [o1] = asils.models.earthframes.earth_rate_from(reshape(x(1:9), 3, 3).', reshape(x(10:18), 3, 3).', reshape(x(19:27), 3, 3).', x(28));
+            [o1] = asils.models.earthframes.earth_rate_from(reshape(x(1:9), 3, 3).', reshape(x(10:18), 3, 3).', x(19));
             y = [reshape(o1, [], 1)];
         case 'earthir::knocke_emissivity'
             [o1] = asils.models.earthir.knocke_emissivity(x(1), x(2));

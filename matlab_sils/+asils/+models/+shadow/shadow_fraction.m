@@ -11,20 +11,20 @@ function [nu] = shadow_fraction(r_sat, r_sun)
     rs = [r_sat(1); r_sat(2); (r_sat(3) * sz)];
     rn = [r_sun(1); r_sun(2); (r_sun(3) * sz)];
     d = (rn - rs);
-    h__493 = asin((695700000 / sqrt(d(1)*d(1) + d(2)*d(2) + d(3)*d(3))));
-    if ~isreal(h__493), h__493 = NaN; end
-    a = h__493;
-    h__494 = asin(((6378137 + 12000) / sqrt(rs(1)*rs(1) + rs(2)*rs(2) + rs(3)*rs(3))));
+    h__494 = asin((695700000 / sqrt(d(1)*d(1) + d(2)*d(2) + d(3)*d(3))));
     if ~isreal(h__494), h__494 = NaN; end
-    b = h__494;
-    h__495 = ((-((rs(1)*d(1) + rs(2)*d(2) + rs(3)*d(3)))) / (sqrt(rs(1)*rs(1) + rs(2)*rs(2) + rs(3)*rs(3)) * sqrt(d(1)*d(1) + d(2)*d(2) + d(3)*d(3))));
-    h__496 = (-(1));
-    if h__496 > h__495, h__495 = h__496; end
-    h__496 = 1;
-    if h__496 < h__495, h__495 = h__496; end
-    h__497 = acos(h__495);
-    if ~isreal(h__497), h__497 = NaN; end
-    c = h__497;
+    a = h__494;
+    h__495 = asin(((6378137 + 12000) / sqrt(rs(1)*rs(1) + rs(2)*rs(2) + rs(3)*rs(3))));
+    if ~isreal(h__495), h__495 = NaN; end
+    b = h__495;
+    h__496 = ((-((rs(1)*d(1) + rs(2)*d(2) + rs(3)*d(3)))) / (sqrt(rs(1)*rs(1) + rs(2)*rs(2) + rs(3)*rs(3)) * sqrt(d(1)*d(1) + d(2)*d(2) + d(3)*d(3))));
+    h__497 = (-(1));
+    if h__497 > h__496, h__496 = h__497; end
+    h__497 = 1;
+    if h__497 < h__496, h__496 = h__497; end
+    h__498 = acos(h__496);
+    if ~isreal(h__498), h__498 = NaN; end
+    c = h__498;
     if (c >= (a + b))
         nu = 1;
     elseif (c < (b - a))
@@ -32,28 +32,28 @@ function [nu] = shadow_fraction(r_sat, r_sun)
     else
         x = ((((c * c) + (a * a)) - (b * b)) / (2 * c));
         if (((a * a) - (x * x)) > 0)
-            h__498 = ((a * a) - (x * x));
+            h__499 = ((a * a) - (x * x));
         else
-            h__498 = 0;
+            h__499 = 0;
         end
-        h__499 = h__498;
-        if h__499 < 0, h__499 = NaN; else, h__499 = sqrt(h__499); end
-        y = h__499;
-        h__500 = (x / a);
-        h__501 = (-(1));
-        if h__501 > h__500, h__500 = h__501; end
-        h__501 = 1;
-        if h__501 < h__500, h__500 = h__501; end
-        h__502 = acos(h__500);
-        if ~isreal(h__502), h__502 = NaN; end
-        h__503 = ((c - x) / b);
-        h__504 = (-(1));
-        if h__504 > h__503, h__503 = h__504; end
-        h__504 = 1;
-        if h__504 < h__503, h__503 = h__504; end
-        h__505 = acos(h__503);
-        if ~isreal(h__505), h__505 = NaN; end
-        ar = ((((a * a) * h__502) + ((b * b) * h__505)) - (c * y));
+        h__500 = h__499;
+        if h__500 < 0, h__500 = NaN; else, h__500 = sqrt(h__500); end
+        y = h__500;
+        h__501 = (x / a);
+        h__502 = (-(1));
+        if h__502 > h__501, h__501 = h__502; end
+        h__502 = 1;
+        if h__502 < h__501, h__501 = h__502; end
+        h__503 = acos(h__501);
+        if ~isreal(h__503), h__503 = NaN; end
+        h__504 = ((c - x) / b);
+        h__505 = (-(1));
+        if h__505 > h__504, h__504 = h__505; end
+        h__505 = 1;
+        if h__505 < h__504, h__504 = h__505; end
+        h__506 = acos(h__504);
+        if ~isreal(h__506), h__506 = NaN; end
+        ar = ((((a * a) * h__503) + ((b * b) * h__506)) - (c * y));
         nu = (1 - (ar / ((pi * a) * a)));
     end
 end

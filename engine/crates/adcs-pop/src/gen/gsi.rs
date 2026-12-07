@@ -184,9 +184,9 @@ pub fn dria(s: f64, delta: f64, n_o: f64, t: f64, tw: f64) -> (f64, f64) {
     let mut cp: f64 = 0.0;
     let mut ct: f64 = 0.0;
     let mut a_t: f64 = crate::gen::gsi::sesam(n_o, t);
-    let __t79 = crate::gen::gsi::sentman(s, delta, a_t, tw, t);
-    cp = __t79.0;
-    ct = __t79.1;
+    let __t77 = crate::gen::gsi::sentman(s, delta, a_t, tw, t);
+    cp = __t77.0;
+    ct = __t77.1;
     (cp, ct)
 }
 
@@ -204,21 +204,21 @@ pub fn panel_coeffs(model: i64, s: f64, delta: f64, g: Gsi, talt: f64, n_o: f64)
     let mut cp: f64 = 0.0;
     let mut ct: f64 = 0.0;
     if (model == crate::gen::gsi::PANELMODEL_SENTMAN) {
-        let __t80 = crate::gen::gsi::sentman(s, delta, g.a_t, g.tw, talt);
+        let __t78 = crate::gen::gsi::sentman(s, delta, g.a_t, g.tw, talt);
+        cp = __t78.0;
+        ct = __t78.1;
+    } else if (model == crate::gen::gsi::PANELMODEL_DRIA) {
+        let __t79 = crate::gen::gsi::dria(s, delta, n_o, talt, g.tw);
+        cp = __t79.0;
+        ct = __t79.1;
+    } else if (model == crate::gen::gsi::PANELMODEL_CLL) {
+        let __t80 = crate::gen::gsi::cll(s, delta, g.sig_n, g.sig_t, g.tw, talt);
         cp = __t80.0;
         ct = __t80.1;
-    } else if (model == crate::gen::gsi::PANELMODEL_DRIA) {
-        let __t81 = crate::gen::gsi::dria(s, delta, n_o, talt, g.tw);
+    } else {
+        let __t81 = crate::gen::gsi::sentman(s, delta, crate::gen::gsi::sesam(n_o, talt), g.tw, talt);
         cp = __t81.0;
         ct = __t81.1;
-    } else if (model == crate::gen::gsi::PANELMODEL_CLL) {
-        let __t82 = crate::gen::gsi::cll(s, delta, g.sig_n, g.sig_t, g.tw, talt);
-        cp = __t82.0;
-        ct = __t82.1;
-    } else {
-        let __t83 = crate::gen::gsi::sentman(s, delta, crate::gen::gsi::sesam(n_o, talt), g.tw, talt);
-        cp = __t83.0;
-        ct = __t83.1;
     }
     (cp, ct)
 }

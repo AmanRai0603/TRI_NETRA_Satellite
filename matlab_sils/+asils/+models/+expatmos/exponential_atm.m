@@ -17,10 +17,10 @@ function [rho, t, mmol, n_o] = exponential_atm(alt_km)
     end
     [h0, rho0, hs] = asils.models.env.atmosphere((h * 1000));
     rho = ((rho0 / 1) * exp(((-((h - (h0 / 1000)))) / (hs / 1000))));
-    h__285 = h;
-    h__286 = 90;
-    if h__286 > h__285, h__285 = h__286; end
-    t = (1000 - ((1000 - 186) * exp(((-((h__285 - 90))) / 70))));
+    h__286 = h;
+    h__287 = 90;
+    if h__287 > h__286, h__286 = h__287; end
+    t = (1000 - ((1000 - 186) * exp(((-((h__286 - 90))) / 70))));
     mmol = asils.models.expatmos.mean_molar_mass(h);
     na = (6.02214076e+23 * 1000);
     n_o = ((rho * na) / mmol);

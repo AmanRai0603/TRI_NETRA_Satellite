@@ -23,9 +23,9 @@ function [r, v, raan] = sso_initial(jd_utc, alt_km, ecc, inc_deg, ltan_h, argp_d
     a = (k.re_earth + (alt_km * 1000));
     inc = ((inc_deg * pi) / 180);
     raan = asils.models.timescales.omod((asils.models.forcemodel.mean_sun_ra(jd_utc) + ((((ltan_h - 12) * 15) * pi) / 180)), (2 * pi));
-    h__300 = 5;
-    if h__300 < 0, h__300 = NaN; else, h__300 = sqrt(h__300); end
-    [t__525, t__526] = asils.models.forcemodel.mean_to_osculating(a, ecc, inc, raan, ((argp_deg * pi) / 180), ((u0_deg * pi) / 180), k.mu_earth, D__EGM2008_RE(1), ((-(D__EGM2008_C(43))) * h__300));
+    h__301 = 5;
+    if h__301 < 0, h__301 = NaN; else, h__301 = sqrt(h__301); end
+    [t__525, t__526] = asils.models.forcemodel.mean_to_osculating(a, ecc, inc, raan, ((argp_deg * pi) / 180), ((u0_deg * pi) / 180), k.mu_earth, D__EGM2008_RE(1), ((-(D__EGM2008_C(43))) * h__301));
     r = t__525;
     v = t__526;
 end

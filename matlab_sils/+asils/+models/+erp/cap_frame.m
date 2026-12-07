@@ -19,13 +19,13 @@ function [zhat, e1, e2, shat, rho_max] = cap_frame(r_sat, r_sun)
     zhat = [(r_sat(1) / d); (r_sat(2) / d); (r_sat(3) / d)];
     ns = sqrt(r_sun(1)*r_sun(1) + r_sun(2)*r_sun(2) + r_sun(3)*r_sun(3));
     shat = [(r_sun(1) / ns); (r_sun(2) / ns); (r_sun(3) / ns)];
-    h__269 = acos(asils.models.srp.min_one((re / d)));
-    if ~isreal(h__269), h__269 = NaN; end
-    rho_max = h__269;
+    h__270 = acos(asils.models.srp.min_one((re / d)));
+    if ~isreal(h__270), h__270 = NaN; end
+    rho_max = h__270;
     t = [1; 0; 0];
-    h__270 = zhat(1);
-    if h__270 < 0, h__270 = -h__270; elseif h__270 == 0, h__270 = 0; end
-    if (h__270 > 0.9)
+    h__271 = zhat(1);
+    if h__271 < 0, h__271 = -h__271; elseif h__271 == 0, h__271 = 0; end
+    if (h__271 > 0.9)
         t = [0; 1; 0];
     end
     c = [zhat(2)*t(3) - zhat(3)*t(2); zhat(3)*t(1) - zhat(1)*t(3); zhat(1)*t(2) - zhat(2)*t(1)];

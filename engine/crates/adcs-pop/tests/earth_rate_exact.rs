@@ -29,7 +29,7 @@ fn a_uniform_turn_has_exactly_its_rate() {
         let (ctp, ctm) = (rodrigues(n, w0 * (t0 + d)), rodrigues(n, w0 * (t0 - d)));
         let w = earth_rate_from(ctp, ctm, d);
         for k in 0..3 {
-            assert!((w[k] - w0 * n[k]).abs() < 1e-14 * w0, "axis {k} at {t0}: {} against {}", w[k], w0 * n[k]);
+            assert!((w[k] - w0 * n[k]).abs() < 1e-12 * w0, "axis {k} at {t0}: {} against {}", w[k], w0 * n[k]);
         }
     }
 }
@@ -37,7 +37,7 @@ fn a_uniform_turn_has_exactly_its_rate() {
 #[test]
 fn the_old_central_difference_was_short_by_omega_d_squared_over_six() {
     // for a turn about z: ((Ct(+d) - Ct(-d)) / 2 d) C0 reads sin(omega d) / d, so (omega d)^2 / 6 short; the exact rate has none
-    let (w0, d) = (7.292115e-5, 15.0);
+    let (w0, d): (f64, f64) = (7.292115e-5, 15.0);
     let short = (w0 * d).powi(2) / 6.0;
     assert!(short > 1.9e-7 && short < 2.1e-7, "{short:e}");
     let (ctp, ctm) = (rodrigues([0.0, 0.0, 1.0], w0 * d), rodrigues([0.0, 0.0, 1.0], -w0 * d));

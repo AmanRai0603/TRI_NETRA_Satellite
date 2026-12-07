@@ -26,8 +26,8 @@ function [ok, s, u] = sun_sample(u, d, s_body, nu)
             g = u.g;
             if d.chain
                 rh = asils.models.sunquad.head_frame((d.normals((jm) + 1, :)).');
-                h__742 = asils.models.coildisp.small_rotation((u.bias((jm) + 1, :)).');
-                sb = [h__742(1, 1)*s_body(1) + h__742(1, 2)*s_body(2) + h__742(1, 3)*s_body(3); h__742(2, 1)*s_body(1) + h__742(2, 2)*s_body(2) + h__742(2, 3)*s_body(3); h__742(3, 1)*s_body(1) + h__742(3, 2)*s_body(2) + h__742(3, 3)*s_body(3)];
+                h__743 = asils.models.coildisp.small_rotation((u.bias((jm) + 1, :)).');
+                sb = [h__743(1, 1)*s_body(1) + h__743(1, 2)*s_body(2) + h__743(1, 3)*s_body(3); h__743(2, 1)*s_body(1) + h__743(2, 2)*s_body(2) + h__743(2, 3)*s_body(3); h__743(3, 1)*s_body(1) + h__743(3, 2)*s_body(2) + h__743(3, 3)*s_body(3)];
                 [t__628, t__629] = asils.models.sunquad.quad_currents([rh(1, 1)*sb(1) + rh(1, 2)*sb(2) + rh(1, 3)*sb(3); rh(2, 1)*sb(1) + rh(2, 2)*sb(2) + rh(2, 3)*sb(3); rh(3, 1)*sb(1) + rh(3, 2)*sb(2) + rh(3, 3)*sb(3)], d.head, g);
                 cur = t__628;
                 g = t__629;
@@ -41,8 +41,8 @@ function [ok, s, u] = sun_sample(u, d, s_body, nu)
                 n = t__630;
                 g = t__631;
                 e = ((u.bias((jm) + 1, :)).' + (n * d.noise));
-                h__743 = asils.models.coildisp.small_rotation(e);
-                s = asils.models.facets.unit_or_zero([h__743(1, 1)*s_body(1) + h__743(1, 2)*s_body(2) + h__743(1, 3)*s_body(3); h__743(2, 1)*s_body(1) + h__743(2, 2)*s_body(2) + h__743(2, 3)*s_body(3); h__743(3, 1)*s_body(1) + h__743(3, 2)*s_body(2) + h__743(3, 3)*s_body(3)]);
+                h__744 = asils.models.coildisp.small_rotation(e);
+                s = asils.models.facets.unit_or_zero([h__744(1, 1)*s_body(1) + h__744(1, 2)*s_body(2) + h__744(1, 3)*s_body(3); h__744(2, 1)*s_body(1) + h__744(2, 2)*s_body(2) + h__744(2, 3)*s_body(3); h__744(3, 1)*s_body(1) + h__744(3, 2)*s_body(2) + h__744(3, 3)*s_body(3)]);
                 ok = true;
             end
             u.g = g;

@@ -15,17 +15,17 @@ function [lo, pa] = st_first_not_below(pa, np, x)
             mid = (lo + fix(((hi - lo)) / (2)));
             left = (pa((mid) + 1) < x);
             if left
-                h__789 = (mid + 1);
+                h__790 = (mid + 1);
             else
-                h__789 = lo;
+                h__790 = lo;
             end
-            lo = h__789;
+            lo = h__790;
             if left
-                h__790 = hi;
+                h__791 = hi;
             else
-                h__790 = mid;
+                h__791 = mid;
             end
-            hi = h__790;
+            hi = h__791;
         end
         k__706 = k__706 + 1;
         if (~(lo < hi)), break; end

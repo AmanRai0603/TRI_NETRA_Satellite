@@ -33,11 +33,11 @@ function [dn] = datenum(year, month, day, hour, minute, second)
         fracyear = (yr - floor(yr));
         yr = floor(yr);
         if asils.models.timescales.is_leap_year((yr + 1))
-            h__587 = 1;
+            h__588 = 1;
         else
-            h__587 = 0;
+            h__588 = 0;
         end
-        dd = (dd + (fracyear * (365 + h__587)));
+        dd = (dd + (fracyear * (365 + h__588)));
     end
     dd = (dd + ((((365 * yr) + floor((yr / 4))) - floor((yr / 100))) + floor((yr / 400))));
     dn = (dd + ((hour + ((minute + (second / 60)) / 60)) / 24));

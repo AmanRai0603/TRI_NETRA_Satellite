@@ -30,11 +30,11 @@ function [dut1, xp, yp, dx, dy, dat, flag, mjd_t, xp_t, yp_t, dx_t, dy_t, ut_t, 
     flag = 0;
     n = numel(mjd_t);
     if ((mjd < mjd_t(1)) || (mjd > mjd_t(((n - 1)) + 1)))
-        h__262 = 1;
+        h__263 = 1;
     else
-        h__262 = 0;
+        h__263 = 0;
     end
-    flag = h__262;
+    flag = h__263;
     [t__483, t__484, t__485] = asils.models.eop.interp1_linear(mjd_t, xp_t, mjd, false, 0);
     ix = t__483;
     mjd_t = t__484;

@@ -122,7 +122,7 @@ above 200 k in 221 of 1,003 replies: hand over to a new session sooner.
 
 1. Sign or change the S13 decision records (§4), above all DR-design-006's gross boundary and DR-vv-007's scale.
 2. State electronics, harness and bracket mass and `req.ppk` (DR-design-007), so the mass budget can close.
-3. Say whether the 5 % SILS-vs-OILS rule fits a coils-only last-orbit APE (44 rows).
+3. Say whether the 5 % SILS-vs-OILS rule fits a coils-only last-orbit APE (44 rows). **Answered (S13.16):** confirmed as it is, stated by the owner in session, 7 Dec 2026 (docs/TEST_BENCH_PLAN.md section 5).
 4. The Earth-rate fix: yes or no.
 5. Decision 11, the margin limits, the dispersions' sources, the tip-off bound, iint = imax.
 6. Whether to merge S0-S13 into `main` (not done without your word).

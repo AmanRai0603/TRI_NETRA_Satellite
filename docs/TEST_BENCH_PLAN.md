@@ -157,6 +157,8 @@ These map onto the roadmap's U-phases:
 | OILS vs HILS | Magnetometer in the cage: bias/scale residual < 2 % / 1°; closed-loop detumble time within ±20 % of the lab twin over 5 repeats; pointing on the bearing within the lab twin's 95th percentile; every exceedance a ledger line with a cause |
 | Link and real time | 10⁶ random frames: no hang, no unanswered frame; 1 % injected datagram loss gives counted hold-last behaviour and no verdict flip in detumble; PPS offset < 100 µs |
 
+**Confirmed by the owner (S13.16).** The 5 % SILS-vs-soft-OILS rule above (`DIFF_TOL` and `KNIFE_EDGE` of `tools/engine_oils.py`) is confirmed as it is, including for a coils-only last-orbit APE (the 44 rows of S13.14): stated by the owner in session, 7 Dec 2026. No code change.
+
 ## Sources
 
 - ECSS-E-TM-10-21A, System modelling and simulation: https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-TM-10-21A16April2010.pdf

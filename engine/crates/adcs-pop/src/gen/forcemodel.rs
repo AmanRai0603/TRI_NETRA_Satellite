@@ -119,9 +119,9 @@ pub fn empirical_accel(r: [f64; 3], v: [f64; 3], acc: [f64; 3]) -> [f64; 3] {
     let mut tt: [f64; 3] = rt::cross(nn, rr);
     a = [0.0; 3];
     {
-        let __end56: i64 = 3;
+        let __end54: i64 = 3;
         let mut i: i64 = 0;
-        while i < __end56 {
+        while i < __end54 {
             a[(i) as usize] = (((acc[0] * rr[(i) as usize]) + (acc[1] * tt[(i) as usize])) + (acc[2] * nn[(i) as usize]));
             i += 1;
         }
@@ -308,8 +308,8 @@ pub fn sso_initial(jd_utc: f64, alt_km: f64, ecc: f64, inc_deg: f64, ltan_h: f64
     let mut a: f64 = (k.re_earth + (alt_km * 1000.0));
     let mut inc: f64 = ((inc_deg * core::f64::consts::PI) / 180.0);
     raan = crate::gen::timescales::omod((crate::gen::forcemodel::mean_sun_ra(jd_utc) + ((((ltan_h - 12.0) * 15.0) * core::f64::consts::PI) / 180.0)), (2.0 * core::f64::consts::PI));
-    let __t57 = crate::gen::forcemodel::mean_to_osculating(a, ecc, inc, raan, ((argp_deg * core::f64::consts::PI) / 180.0), ((u0_deg * core::f64::consts::PI) / 180.0), k.mu_earth, crate::gen::egm2008::DATA_EGM2008_RE[0], ((-(crate::gen::egm2008::DATA_EGM2008_C[42])) * f64::sqrt(5.0)));
-    r = __t57.0;
-    v = __t57.1;
+    let __t55 = crate::gen::forcemodel::mean_to_osculating(a, ecc, inc, raan, ((argp_deg * core::f64::consts::PI) / 180.0), ((u0_deg * core::f64::consts::PI) / 180.0), k.mu_earth, crate::gen::egm2008::DATA_EGM2008_RE[0], ((-(crate::gen::egm2008::DATA_EGM2008_C[42])) * f64::sqrt(5.0)));
+    r = __t55.0;
+    v = __t55.1;
     (r, v, raan)
 }

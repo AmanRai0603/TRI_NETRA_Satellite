@@ -154,7 +154,51 @@ def events(flat, n_events):
     return [(EVENTS[int(cols[0][i])], int(cols[1][i]), int(cols[2][i]), cols[3][i], cols[4][i], cols[5][i], int(cols[6][i])) for i in range(n_events)]
 
 
-def node_converge(case, res, knobs, variants_on, history, fine, modes, sel=None, k_h=None):
+def mass_limits(sel):
+    """The case's stated mass limits (req.mass, resources.malloc) as (key, kg) pairs, from the selection's demand."""
+    req = ((sel or {}).get("demand") or {}).get("req") or {}
+    return [(key, req[key]) for key in ("mass", "malloc") if isinstance(req.get(key), (int, float))]
+
+
+class LeverMass:
+    """S13.16 (the owner's rule, 7 Dec 2026): the mass budget is a hard limit inside the converge loop. A lever change whose
+    resulting family mass (the sizing's mass_kg: cbe, growth and the owner's electronics allowance) would break a stated mass limit
+    while raising it is not taken (design: looprules' loop_lever_over_mass, which extends the robustness rule loop_robust_budget).
+    `size` sizes a set of knobs (its result's families' mass_kg); a sizing that refuses blocks the lever with the refusal's text."""
+
+    def __init__(self, size, sel):
+        self.size, self.limits, self.cache = size, mass_limits(sel), {}
+
+    def active(self):
+        return self.size is not None and bool(self.limits)
+
+    def masses(self, knobs):
+        key = json.dumps(knobs, sort_keys=True)
+        if key not in self.cache:
+            try:
+                fams = self.size(knobs)["families"]
+                self.cache[key] = {f: (x["mass_kg"] if isinstance(x.get("mass_kg"), (int, float)) else float("nan")) for f, x in fams.items()}
+            except SystemExit as e:
+                self.cache[key] = str(e).strip()
+        return self.cache[key]
+
+    def over(self, before, after):
+        """The reasons the lever from knobs `before` to knobs `after` is blocked: a list of (family, text); empty when it stands."""
+        a = self.masses(after)
+        if isinstance(a, str):
+            return [("", f"sizing refuses it: {a}")]
+        b = self.masses(before)
+        b = {} if isinstance(b, str) else b
+        out = []
+        for f, ma in a.items():
+            mb = b.get(f, 0.0)
+            for key, lim in self.limits:
+                if call("looprules::loop_lever_over_mass", mb if mb == mb else 0.0, ma, lim)[0] == 1.0:
+                    out.append((f, f"{f} {mb:.3g} -> {ma:.3g} kg > {lim:g} ({'req.mass' if key == 'mass' else 'resources.malloc'})"))
+        return out
+
+
+def node_converge(case, res, knobs, variants_on, history, fine, modes, sel=None, k_h=None, size=None):
     """The knob changes the failures call for (design_loop_converge, design/looprules.pc, asked through the engine).
     k_h is the case's momentum margin (the sizing's demand), from which the loop derives the momentum parts' lower authority
     bound (looprules' loop_scale_floor); where none is handed in, the sizing's floor. Returns (new knobs, new variants, changes, blocked)."""
@@ -239,7 +283,9 @@ def node_converge(case, res, knobs, variants_on, history, fine, modes, sel=None,
         raise SystemExit(f"converge: {case}: the loop's rules made {n_events} decisions, the most the lists hold")
     o_lost, o_feas = bufs[-2], bufs[-1]
     new_last_up = {}
+    mass = LeverMass(size, sel)
     for kind, i, p, a, b, c, f in events(bufs[-EVENT_BUFS - 2:-2], n_events):
+        snap = (json.loads(json.dumps(k)), len(changes), history.get("_lam_up"), len(history.get(PARTS[p], [])) if p >= 0 else 0, dict(new_last_up))
         key = keys[i] if i >= 0 else None
         name = f"{key[0]}/{key[1]}" if key else ""
         r = res[key] if key else None
@@ -336,6 +382,26 @@ def node_converge(case, res, knobs, variants_on, history, fine, modes, sel=None,
                     new_last_up[part] = (s0, res)
                 k["scale"][part] = b
                 changes.append(f"{part}: authority x{s0:g} -> x{b:g} ({'performance' if f else 'power'})")
+        # S13.16: a lever that raises a family's mass over the case's limit is not taken; the next lever is tried
+        if mass.active() and k != snap[0]:
+            why = mass.over(snap[0], k)
+            if why:
+                text = " ".join(changes[snap[1]:]) or kind
+                del changes[snap[1]:]
+                k = snap[0]
+                if snap[2] is None:
+                    history.pop("_lam_up", None)
+                else:
+                    history["_lam_up"] = snap[2]
+                if p >= 0:
+                    del history.setdefault(PARTS[p], [])[snap[3]:]
+                new_last_up.clear()
+                new_last_up.update(snap[4])
+                blocked.append(f"blocked by mass: {text} ({'; '.join(w for _f, w in why)})")
+                for fam_id, w in why:
+                    gaps = ((sel or {}).get("families", {}).get(fam_id) or {}).get("gaps")
+                    if gaps is not None:
+                        gaps.append(f"blocked by mass: {text} ({w})")
     history["_last_up"] = new_last_up
     return k, v, changes, blocked
 
@@ -346,7 +412,7 @@ def node_key(disp, sized, build, extra=""):
     return sha(scen, prod, parts, build, extra, case_bytes(scen["case"]))
 
 
-def node_redundancy(sel, knobs):
+def node_redundancy(sel, knobs, size=None):
     """The fault campaign's lever (node faults, select fault_policy gap): when the selected or closest family carries
     fluid rings and loses fine pointing to a single ring failure, fit the spare ring (adcs-design knob fmr_spare: a
     fourth, skewed ring that stands in for any one), once (design_loop_redundancy, design/looprules.pc)."""
@@ -356,4 +422,11 @@ def node_redundancy(sel, knobs):
         return knobs, []
     k = json.loads(json.dumps(knobs))
     k["fmr_spare"] = True
-    return k, [f"redundancy ({sel['selected']}): {ring_gap[0]} -> a spare fluid ring, skewed, that stands in for any one ring"]
+    text = f"redundancy ({sel['selected']}): {ring_gap[0]} -> a spare fluid ring, skewed, that stands in for any one ring"
+    guard = LeverMass(size, sel)
+    if guard.active():
+        why = guard.over(knobs, k)
+        if why:                                    # S13.16: the spare ring that would break the mass limit is not fitted, and the gap says so
+            fam.setdefault("gaps", []).append(f"blocked by mass: {text} ({'; '.join(w for _f, w in why)})")
+            return knobs, []
+    return k, [text]

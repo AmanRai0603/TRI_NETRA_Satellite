@@ -9,8 +9,8 @@ function [b, disp] = mag_bias(bias_t, sigma, disp)
     [t__666, t__667] = asils.pc.stream_normal3(disp);
     e = t__666;
     disp = t__667;
-    h__748 = 3;
-    if h__748 < 0, h__748 = NaN; else, h__748 = sqrt(h__748); end
-    s3 = (1 / h__748);
+    h__749 = 3;
+    if h__749 < 0, h__749 = NaN; else, h__749 = sqrt(h__749); end
+    s3 = (1 / h__749);
     b = [((bias_t * s3) + (sigma * e(1))); ((bias_t * s3) + (sigma * e(2))); ((bias_t * s3) + (sigma * e(3)))];
 end

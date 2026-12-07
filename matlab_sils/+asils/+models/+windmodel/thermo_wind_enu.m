@@ -11,11 +11,11 @@ function [east, north] = thermo_wind_enu(lat, kp, scale)
     north = 0;
     w = (scale * asils.models.windmodel.thermo_wind_speed(lat, kp));
     if (lat >= 0)
-        h__594 = (-(1));
+        h__595 = (-(1));
     else
-        h__594 = 1;
+        h__595 = 1;
     end
-    toward = h__594;
+    toward = h__595;
     east = (0.6 * w);
     north = ((toward * 0.8) * w);
 end

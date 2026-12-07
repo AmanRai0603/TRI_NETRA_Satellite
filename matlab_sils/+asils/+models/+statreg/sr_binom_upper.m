@@ -14,28 +14,28 @@ function [t] = sr_binom_upper(n, r, pr)
     elseif (pr >= 1)
         t = 1;
     elseif (pr > 0)
-        h__849 = log(pr);
-        if ~isreal(h__849), h__849 = NaN; end
-        lp = h__849;
-        h__850 = log((1 - pr));
+        h__850 = log(pr);
         if ~isreal(h__850), h__850 = NaN; end
-        lq = h__850;
+        lp = h__850;
+        h__851 = log((1 - pr));
+        if ~isreal(h__851), h__851 = NaN; end
+        lq = h__851;
         lc = 0;
         for i = (0):(((n + 1)) - 1)
             if (i > 0)
-                h__851 = log(((n - i) + 1));
-                if ~isreal(h__851), h__851 = NaN; end
-                h__852 = log(i);
+                h__852 = log(((n - i) + 1));
                 if ~isreal(h__852), h__852 = NaN; end
-                lc = ((lc + h__851) - h__852);
+                h__853 = log(i);
+                if ~isreal(h__853), h__853 = NaN; end
+                lc = ((lc + h__852) - h__853);
             end
             if (i >= r)
                 t = (t + exp(((lc + (i * lp)) + ((n - i) * lq))));
             end
         end
-        h__853 = t;
-        h__854 = 1;
-        if h__854 < h__853, h__853 = h__854; end
-        t = h__853;
+        h__854 = t;
+        h__855 = 1;
+        if h__855 < h__854, h__854 = h__855; end
+        t = h__854;
     end
 end

@@ -15,11 +15,11 @@ function [gc, g] = crust_draw(rms, alt_km, g)
     k = ((20 - 14) + 1);
     ci = 0;
     for n = (14):(((20 + 1)) - 1)
-        h__288 = ((k * (n + 1)) * ((2 * n) + 1));
-        if h__288 < 0, h__288 = NaN; else, h__288 = sqrt(h__288); end
-        h__289 = ((r0 / 6371.2))^((n + 2));
-        if ~isreal(h__289), h__289 = NaN; end
-        sig = ((rms / h__288) * h__289);
+        h__289 = ((k * (n + 1)) * ((2 * n) + 1));
+        if h__289 < 0, h__289 = NaN; else, h__289 = sqrt(h__289); end
+        h__290 = ((r0 / 6371.2))^((n + 2));
+        if ~isreal(h__290), h__290 = NaN; end
+        sig = ((rms / h__289) * h__290);
         for m = (0):(((n + 1)) - 1)
             [t__521, t__522] = asils.pc.stream_normal(g);
             z = t__521;
