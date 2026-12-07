@@ -33,8 +33,8 @@ S13 is complete: every step merged, everything re-flown once (S13.14), the phase
 ## Open, found on the way
 
 - **Closed in S13.16:** the design loop now ends a refusal as blocked and writes its ledger.
-- **ais_img_3u does not converge, and neither case is feasible (S13.14).** ais_img_3u's nadir pointing APE and rate stability fail at 99.73 % with every lever the loop has, and both cases' ADCS mass is far over its budget (14.8 kg against 1.6, 12.1 against 1.85) and not closed (DR-design-007's owner ask: electronics, harness, bracket mass). The design-loop check of check_all stays failed.
-- **Soft OILS differs from SILS in 44 of 124 rows by more than 5 % (S13.14)**, against 20 in S12; the new rows are mostly coils-only last-orbit APE; the cause is not traced. Not tuned; the owner decides whether the 5 % rule fits a last-orbit APE of a coils-only satellite.
+- **ais_img_3u now converges (S13.16, 11 iterations), and neither case is feasible:** see the mass-limit finding below; the design-loop check of check_all stays failed (on the Rust soft-OILS verdict above).
+- **Soft OILS differs from SILS in 42 of 124 rows by more than 5 % (S13.16; 44 in S13.14)**; the owner confirmed the 5 % rule as it is (S13.16), so these stay failures; the cause is not traced. Not tuned.
 - **The Earth rate is fixed (S13.16, the owner's go-ahead);** the Orekit drag referent still reads 1.9e-9 against 1e-12 and keeps its expected failure; the cause is not diagnosed.
 - **ais_3u's Rust soft-OILS flight fails mean power (S13.16):** 2.01 W where SILS reads 1.74 W and C soft OILS 1.99 W; the verdict differs from SILS, so the design-loop check fails. Not tuned; the cause is not traced.
 - **No family meets the mass limit (S13.16):** with the owner's 20 % allowance and mass hard in the loop, the closest families are 10.7 kg (ais_3u) and 15.1 kg (ais_img_3u) against 1.6 and 1.85 kg. The owner decides whether the limits, the parts or the families change.
