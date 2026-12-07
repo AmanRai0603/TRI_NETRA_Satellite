@@ -3,9 +3,21 @@
 version = 4
 
 [[package]]
+name = "adcs-campaign"
+version = "1.0.0"
+dependencies = [
+ "adcs-design",
+ "adcs-fsw-abi",
+ "adcs-pop",
+ "adcs-sim",
+ "serde_json",
+]
+
+[[package]]
 name = "adcs-cli"
 version = "1.0.0"
 dependencies = [
+ "adcs-campaign",
  "adcs-design",
  "adcs-fsw",
  "adcs-fsw-abi",
