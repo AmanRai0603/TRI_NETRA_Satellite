@@ -73,3 +73,14 @@ steps = [
   { target = "[data-tab=\"My work\"]", title = "The workspaces", text = "My work, Node, System, Programme and Explore. Each says which step of the build fills it; the earlier pages still do their work meanwhile." },
   { target = "open-file", title = "Open another design", text = "Open a different design.tndb at any time; the header names the one that is open." },
 ]
+
+[tour.see]
+app = "see"
+steps = [
+  { target = "see-search", title = "Search by name or key", text = "Type part of a node's name or key. Every node of the design that has it is listed; choose one to open its page." },
+  { target = "see-group", title = "The tree, group by group", text = "Choose a group to see its nodes, each under the block it sits under, with its behaviour, owner and the release it comes from." },
+  { target = "[data-tab=\"Wires\"]", title = "Wires", text = "What reads what: every wire from the node that gives a value to the node that reads it." },
+  { target = "[data-tab=\"Closures and loops\"]", title = "Closures and loops", text = "Each requirement against the value achieved, and each loop with what it must settle." },
+  { target = "[data-tab=\"Cases\"]", title = "Cases", text = "A case the engine flies, line by line, with the node that declares each value." },
+  { target = "[data-tab=\"Groups and releases\"]", title = "Groups and releases", text = "Who owns what, the release each group's nodes come from, any release that was refused, and where groups mount on one another." },
+]
