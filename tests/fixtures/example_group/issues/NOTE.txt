@@ -1,0 +1,1 @@
+Every issue raised, one file each (<number>-<group>.tnissue), closed by the release that resolves it.

@@ -24,7 +24,7 @@ def load():
 
 def test_records_complete_and_unsigned():
     recs = load()
-    assert len(recs) == 36 + 15
+    assert len(recs) == 36 + 15 + 8
     for f, d in recs.items():
         assert not [k for k in REQUIRED if k not in d], f.name
         # S13.16: a record the owner stated in session is "owner-stated" with its owner_statement; it is not a signature
@@ -76,10 +76,23 @@ def test_s13_questions_carried_once():
     assert pnt["choice"].startswith("Refused by name until the owner states the values; the developer proposes none")
 
 
+def test_s8_decisions_carried_once():
+    """S8.1: every owner decision D1-D8 of docs/S8_INVENTORY.md section 2 is carried by exactly one record (DR-app-001..008),
+    on the developer's default as the owner stated it in session on 7 Dec 2026; the status stays proposed and the signature empty
+    (no key exists yet)."""
+    recs = {d["id"]: d for d in load().values() if d.get("owner_question_stage") == "S8"}
+    assert sorted(recs) == [f"DR-app-{i:03d}" for i in range(1, 9)]
+    for i in range(1, 9):
+        d = recs[f"DR-app-{i:03d}"]
+        assert d["owner_question"] == i and d["items"] == ["S8.1", f"D{i}"]
+        assert "7 Dec 2026" in d["stated_by_owner"] and "7 Dec 2026" in d["choice"]
+        assert d["choice"] and d["status"] == "proposed" and not d["signature"]
+
+
 def test_regression_copy_holds_them():
     c = sqlite3.connect(ROOT / "tests" / "regression" / "design.tndb")
     got = {r[0]: r[1] for r in c.execute("SELECT id, group_id FROM design_node WHERE kind = 'decision'")}
-    recs = {f: d for f, d in load().items() if d.get("owner_question_stage") != NOT_YET_IN_DESIGN or d["id"] in CARRIED_BY_A_REVISION}
+    recs = {f: d for f, d in load().items() if d.get("owner_question_stage") not in (NOT_YET_IN_DESIGN, "S8") or d["id"] in CARRIED_BY_A_REVISION}
     assert len(got) == len(recs)
     for f, d in recs.items():
         nid = d["id"].lower().replace("-", "_")

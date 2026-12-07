@@ -1,0 +1,9 @@
+{
+ "fingerprint": "8419c4a9f4b3edb117918104faa6d6c4a9f60db3a2053e4fd25ede4cc25259dc",
+ "kdf_iterations": 600000,
+ "name": "Test Second",
+ "nonce": "elbzBmvTMnlt61Cj",
+ "public_key": "aM5PinY+JIfwxVN5yn9i1/nvNc4y5935CoC9w9bCzCs=",
+ "salt": "qe7MKDmnA47/VrTOysMYvQ==",
+ "sealed_private": "q6llO3oUqaystjfxFf+QnR/I4nNsDr8e9hx3ancA9pOoFWvAbm11JKDCMwC25VJj"
+}

@@ -3,6 +3,8 @@
 // open each other's keys and check each other's signatures.
 //   node tnkeys_cli.mjs make NAME PASSPHRASE ITERATIONS        -> {key, statement, signature}
 //   node tnkeys_cli.mjs check KEYJSON PASSPHRASE STATEMENTJSON SIGNATURE   -> "ok" or the refusal
+//   node tnkeys_cli.mjs unlock KEYJSON PASSPHRASE             -> the key's fingerprint, or "refused: ..."
+//   node tnkeys_cli.mjs make-key NAME PASSPHRASE ITERATIONS   -> the sealed key alone (tools/example_group.py)
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import * as K from "./tnkeys.js";
 
@@ -21,6 +23,14 @@ try {
     await K.verify(key.public_key, st, sig);        // and checks its signature
     await K.checkChain([{ name: key.name, role: st.role, public_key: key.public_key }], st, sig, key.fingerprint);
     console.log("ok");
+  } else if (cmd === "unlock") {                    // a key opens with its passphrase: prints its fingerprint
+    const [keyJson, pass] = a;
+    const key = JSON.parse(keyJson);
+    await K.unlock(key, pass);
+    console.log(key.fingerprint);
+  } else if (cmd === "make-key") {                  // only the key: a person's key for the example group
+    const [name, pass, it] = a;
+    console.log(JSON.stringify(await K.seal(name, crypto.getRandomValues(new Uint8Array(32)), pass, Number(it))));
   } else {
     throw new Error(`no command ${cmd}`);
   }
