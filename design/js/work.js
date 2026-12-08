@@ -287,7 +287,9 @@ function editor(box, ctx, n, g) {
   let save, sign, undo, redo;
   const cbox = contractBox(s, ctx, g, n, e.who, () => drawNode(box, ctx, n, g));
   const doc = () => readDoc(s);
+  let painted = 0;                                         // the newest refresh paints; an older one that finishes later does not
   const refreshLive = async () => {
+    const mine = ++painted;
     e.doc = doc();
     const problems = check(e.doc, nctx);
     const bad = problems.filter((p) => p.level === "!");
@@ -300,6 +302,7 @@ function editor(box, ctx, n, g) {
     liveBox.update(Object.fromEntries(LIVE_KEYS.filter((k) => e.doc.content[k] !== undefined).map((k) => [k, e.doc.content[k]])));
     fill(live.status, s.dirty ? `${s.pending.length} change(s) not saved yet, kept in this browser until they are` : s.lastSaved ? `Saved at ${stamp(s.lastSaved.at)} as revision ${s.lastSaved.n}, read back and checked` : "Nothing changed yet");
     const sigs = await signaturesOf(s, g);
+    if (mine !== painted) return;                            // a change was made meanwhile: its own refresh paints, not this older one
     const savedRev = e.doc.revisions.length ? e.doc.revisions[e.doc.revisions.length - 1].n : 0;
     const held = sigs.filter((x) => x.ok && x.signer === e.who);
     fill(live.next, h("p", {}, h("b", {}, "Next step: "), h("span", { "data-testid": "node-next-step" }, nodeNextStep({ bad: bad.length, dirty: s.dirty, saved: savedRev, signedAt: held.length ? held[held.length - 1].revision : null }))));
