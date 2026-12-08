@@ -218,7 +218,9 @@ class DesignBuild(unittest.TestCase):
             stored = json.loads((ROOT / "matlab_sils" / "store" / "pipeline" / case / "mc" / "summary.json").read_text())
             met = {s["id"]: sum(1 for v in s["values"] if v is not None and v <= s["req"]) for s in stored["stats"] if s["req"] is not None}
             if case == "ais_img_3u":
-                self.assertEqual(met, {"detumble_time": 12, "ape_los_p9973": 0, "ake_los_p9973": 0, "power_mean": 12})  # S12.19: the mean power meets the stated 6 W in 12 of 12 (3.58 W)
+                # S13.16 (the loop re-run with the mass limit, 11 iterations, selection mtq_fmr_rcs, not feasible on mass): its 12
+                # dispersed runs now meet the APE and AKE limits in 12 of 12 (S12.19's mtq_fmr: 0 of 12); the mean power still 12 of 12
+                self.assertEqual(met, {"detumble_time": 12, "ape_los_p9973": 12, "ake_los_p9973": 12, "power_mean": 12})
             own = {"kpi_absolute_pointing_error_ape_verified": "ape_los_p9973", "kpi_absolute_knowledge_error_ake_verified": "ake_los_p9973",
                    "kpi_detumble_time_verified": "detumble_time", "kpi_adcs_orbit_average_power_verified": "power_mean"}
             # and the re-flown selection of ais_img_3u is itself 'closest (not feasible)' (before: feasible), so its closures,
