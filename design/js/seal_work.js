@@ -9,6 +9,7 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, field, choice, banner, badge, table, section, toolbar, impactList } from "./tn_ui.js";
 import { FileRefused } from "./tnfile.js";
+import { todayOf } from "./integrate_edit.js";
 import { look, contractOf, contractUsers, contractImpact, applyContract, contractRow, contractRequests, acknowledge, askContract, sealState, sealImpact, sealGroup, proposeVersion, seenReleases } from "./seal_edit.js";
 
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
@@ -20,17 +21,19 @@ const refusal = (e, testid) => h("div", { "data-testid": testid }, banner("error
 /** Every release of the drive, read as it is: the table a second person opens the drive to. */
 export function releasesSection(ctx, groups) {
   const box = h("div", { "data-testid": "releases" }, h("p", { class: "tn-help" }, "Reading the releases…"));
-  seenReleases(ctx.drive, groups).then((rows) => {
+  seenReleases(ctx.drive, groups).then((seen) => {
+    const rows = todayOf(seen, ctx.design);              // W16: what today's design does with each release; a refused one is marked red
     fill(box, table([
       { key: "group", label: "Group" }, { key: "version", label: "Version" },
       { label: "Sealed by", render: (r) => r.by || "—" }, { label: "When", render: (r) => stamp(r.at) },
       { label: "Nodes", render: (r) => String(r.nodes) },
       { label: "Signature", render: (r) => (r.ok === true ? badge(r.verdict.replace(/^signature holds/, "signature holds"), "ok") : r.ok === false ? badge(r.verdict, "error") : r.verdict) },
       { label: "Rules", render: (r) => (r.rules.length ? badge(`${r.rules.length} problem(s): ${r.rules[0]}`, "error") : badge("sound", "ok")) },
+      { label: "Today's design", render: (r) => (r.today === "refused" ? h("span", { class: "tn-badge error", "data-testid": "today-refused" }, r.todayText) : r.today === "in" ? badge(r.todayText, "ok") : r.todayText) },
       { label: "Notes", render: (r) => (r.notes.known ? `Believed: ${r.notes.believed}. Tested: ${r.notes.tested}. Now known: ${r.notes.known}.${r.notes.issues ? ` Issues: ${r.notes.issues}.` : ""}` : "—") },
     ], rows, { testid: "release-table", empty: "No group of this drive has a release yet." }));
   }, (e) => fill(box, refusal(e, "releases-refused")));
-  return section("Releases: who sealed what", h("p", { class: "tn-help" }, "Every group's sealed releases on this drive, each checked now: its rules (tools/release.py's) and its seal's signature, through the group's registry."), box);
+  return section("Releases: who sealed what", h("p", { class: "tn-help" }, "Every group's sealed releases on this drive, each checked now: its rules (tools/release.py's) and its seal's signature, through the group's registry. A release whose rules fail is refused: today's design keeps the group's last good release, marked here in red, until the next one passes."), box);
 }
 
 // ------------------------------------------------------------------ W4: change a contract

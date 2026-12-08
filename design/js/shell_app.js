@@ -277,7 +277,7 @@ function exploreWorkspace(w) {
 
 function myWorkWorkspace(w) {
   if (!app.see) return placeholder(w);
-  return h("div", { "data-testid": "workspace" }, section("My work", myWorkView({ model: app.see, identity, groups: app.groups, go, screen })));
+  return h("div", { "data-testid": "workspace" }, section("My work", myWorkView({ model: app.see, identity, groups: app.groups, go, screen, drive: editingDrive(), design: app.see })));
 }
 
 const editCtx = () => ({ drive: editingDrive(), identity, design: app.see, mode: app.mode, screen, changed: reloadGroups, rebuild: rebuildToday, rerender: app.mode === "app" ? () => { render(); if (app.tabs) app.tabs.show(SYSTEM_TAB); } : null });

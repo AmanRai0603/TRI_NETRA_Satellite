@@ -27,7 +27,7 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 | system budgets | `tools/pointing_budget.py`, `tools/margins.py`, `tools/floquet.py`, soft-OILS CPU and deadline, `tools/fsw_stack.py` (stack) | mass and power only inside the design loop | one budget view; flash and RAM |
 | flight build and seal | `tools/flight_build.py` gen, seal, verify, which | | in the app; signed images |
 | keys and signing | `keys.rs`, `chain.rs`, `content.rs`, `tnkeys.js`, `tncontent.js` (cross-tested) | | any CLI or screen that uses them; pages sign by name |
-| ownership-stage workflows W1-W13 on 2.0 | W6 health map (CLI); second writer stopped (`tnfile.js`) | W3, W5 (1.0 pages) | W1, W2, W4, W7-W13 on 2.0; My work; previews; issues; answers; programme decisions |
+| ownership-stage workflows W1-W13 on 2.0 | W6 health map (CLI); second writer stopped (`tnfile.js`); S8.12a: W6 red marks, W7 answers, W11 issues, W16 a refused release marked (`integrate_edit.js`) | W3, W5 (1.0 pages) | W1, W2, W4, W7-W13 on 2.0; My work; previews; issues; answers; programme decisions |
 | bringing data in (§7) | spreadsheet paste of results, node-form import; S8.13: formula, units, ranges, a worked example, results CSV, source files and scripts, a similar node or method template, a customer's case CSV (`design/js/data_in.js`, `design/js/data_in_view.js`) | | a whole system on one sheet (the node breakdown, W2); Excel files (refused: save as CSV) |
 | ease of use (§8) | 8.3 checked as you type (nodes), 8.5 nothing lost; S8.13: 8.1 the next step first, 8.2 plain words, 8.4 live in today's design, 8.6 no step numbers, 8.7 Help on the screen's page, 8.8 said with what to do (`design/js/ease.js`) | 8.4 overlays the node's content, not changed inputs | |
 | installed | zipped kits (`tools/kit.py`, `release.yml`), macOS app, wheel (`tools/build_wheel.py`) | | an OS installer |
@@ -92,6 +92,32 @@ sign over an open request); the subsystem engineer seals the group (releases/<g>
 behind, waiting for its checker or for an acknowledgement); today's design is rebuilt in the installed app (the page says it needs it); every release of
 the drive is shown to anyone with it open: who sealed, when, which version, whether the signature holds. A node is sealed `unconfirmed` with its
 signatures as the reason: the legacy `confirmed` (a checked-by line and an outside test vector) is not part of signing. Left: updating the base (W12).
+
+**S8.12a** is W6, W7, W11 and W16 in the page and the installed app (`design/js/integrate_edit.js` logic, `design/js/integrate_work.js` screens, shown
+in System for everyone with a key and in My work; `tests/browser/w6w13.test.mjs`, class `IntegrateBrowser` in `tests/test_pages.py`, seen red first; what
+the page writes is judged by `tndb check`, `tools/tndb.py check`, the drive check of `tools/convert_2_0.py`, `tndb verify-signature` through the group's
+registry (a copy changed by hand refused), `tools/release.py`, `tndb check-release` and `tools/design_build.py`, never by the page). W16: the releases table
+says what today's design does with each release; a group's newest release whose rules fail is marked red with the release today's design keeps
+(`design_build`'s own choice, from the design's `releases_used`), until a newer sound one supersedes it; a seal compares what moves against the newest
+sound release, and proposes the version after the refused one. W6: the red marks, each traced to its cause and its owner (the group's subsystem
+engineer), with the issues raised on each: every refused release today's design stands in for, and every refusal the design names. W11: *Raise issue*
+from a mark brings its evidence; the issue is addressed to a group (and a node) and its subsystem engineer, written once as `issues/<n>-<group>.tnissue`,
+signed with the raiser's key; the subsystem engineer assigns it in My work (a comment `issue:<id>` in the group's file, one revision: the issue file and
+its signature never change); it is resolved by the release whose notes name it, and closed when today's design holds that release and no red mark is on
+its evidence (both read, not written). W7: a sound release that moves an output a node of another group reads (against the group's previous sound
+release) is shown in My work to that group's subsystem engineer, with what moves and which of their nodes read it; they answer fine or object,
+because… (an objection says why), written once as `integration/<g>-<v>.<group>.tnanswer`, signed; on an objection the system engineer (registered as
+such in the releasing group) decides one of three, `integration/<g>-<v>.systems.tnanswer`, signed; release anyway keeps the objection in the record and
+raises it to the programme manager. The test drives register a system engineer, `Test Systems`, and make Test Second fsw's subsystem engineer.
+`tools/example_group.py variant DIR` makes a drive cut with the flight algorithm blocks and a programme group (never committed), for W8's flight images.
+The W1-W3 browser test's intermittent W3 failure in the full suite was the test, with a race in the page: it waited for the node's signature table,
+which is drawn empty before the signature lands, so a slow signing chain (sign, journal, write, reload) read it empty; proven by slowing
+`crypto.subtle.sign` by 1.5 s, which gave the same failure every time and passes with the fix (the test waits for the signature's row or a refusal; the
+editor's refresh paints only its newest run, so an older one finishing late cannot paint stale signatures). No engine crate other than `trinetra-app`
+(its generated pages) was changed. Left for S8.12b: W8 (the design release, its integration checks and flight images; the app's flight routes seal only
+the opened design, so writing `design/flight/` needs a route change), W9 (each level's review of a release), W10 (programme decisions and taking one back;
+the Programme workspace), W12 (updating a group's base), W13 (a breakdown and its reproduce check; a new group mounted); node-level red marks are on the
+health map (Explore, Health), not yet in the red-mark list; My work's requests, releases at your valve and decisions due are still named as not read.
 
 **S8.13** is bringing data in (§7) and the eight ease-of-use points (§8), in the page and the installed app (`design/js/data_in.js` logic,
 `design/js/ease.js` §8 logic, `design/js/data_in_view.js` screens in the node's page, *Bring data in* and *Live in today's design*, and in System,

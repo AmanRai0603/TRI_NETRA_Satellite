@@ -312,8 +312,7 @@ class MyWorkBrowser(unittest.TestCase):
             expect = {"drive": str(drive), "designOnly": str(d / "hd" / "design.tndb"), "people": people,
                       "stranger": {"name": "Test Stranger", "key": str(d / "stranger.tnkey"), "passphrase": "test-only stranger passphrase",
                                    "fingerprint": json.loads(made)["fingerprint"]},
-                      "later": [["requests", "Requests"], ["issues", "Issues"], ["previews", "Previews to answer"],
-                                ["releases", "Releases waiting at your valve"], ["decisions", "Decisions due"]]}
+                      "later": [["requests", "Requests"], ["releases", "Releases waiting at your valve"], ["decisions", "Decisions due"]]}
             (d / "expect.json").write_text(json.dumps(expect))
             self.assertTrue(any(p["behind"] for p in people), "the test must have work to list")
             r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "mywork.test.mjs"), str(page), str(d / "expect.json")],
@@ -694,6 +693,200 @@ class SealBrowser(unittest.TestCase):
                 self.assertEqual(c.execute("SELECT version FROM catalogue_output WHERE node = ? AND output = 'mag_ok'", (self.NODE,)).fetchone(), (2,))
                 body = json.loads(c.execute("SELECT content FROM design_node WHERE id = ?", (self.NODE,)).fetchone()[0])["body"]
                 self.assertEqual([o[:4] for o in body["output"]], [["mag_ok", "One", 0.0, 1.0]])
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class IntegrateBrowser(unittest.TestCase):
+    """S8.12: the integration stage's workflows on temp copies of the example group's drive, in the page and in the installed app: W7 (a
+    release that moves another group's value is answered by that group's subsystem engineer, signed; the system engineer decides on an
+    objection, signed), W16 (a group's latest release is refused: marked red, today's design keeps the last good one, the next seal replaces
+    it), W6 (each red mark traced to its cause and owner) and W11 (an issue raised from a red mark, signed; assigned; resolved by the release
+    whose notes name it; closed when today's design holds it). The screens are judged by tests/browser/w6w13.test.mjs; what was written is
+    judged here by the repository's own tools, never by the page: tndb check (Rust and tools/tndb.py), the drive check, tndb verify-signature
+    through the group's registry, tools/release.py, and tools/design_build.py.
+
+    The drives: `main`, every fdir node signed by its engineer (no checker), fdir_sensor_health's mag_ok given a range so the next seal moves
+    it, and fsw's lib_fsw_params_params reading it (so fsw's subsystem engineer, Test Second, is asked); a system engineer, Test Systems, is
+    registered in fdir and fsw. `broken`: the same, with releases/fdir-0.2.tnrel a copy of 0.1, refused by name (the file is named for
+    another release)."""
+
+    NODES = SealBrowser.NODES
+    NODE = "fdir_sensor_health"
+    READER = "lib_fsw_params_params"
+    SYSTEMS = ("Test Systems", "test-only systems passphrase")
+    sound_files = ("*.tndb", "*.tnrel", "*.tncase", "*.tnissue", "*.tnanswer")
+
+    @classmethod
+    def setUpClass(cls):
+        import convert_2_0
+        import release
+        cls.release = release
+        cls.drive_check = staticmethod(convert_2_0.check_folder)
+
+    sign = SealBrowser.sign
+
+    def prepare(self, d):
+        main, broken, out = d / "main", d / "broken", d / "out"
+        shutil.copytree(EXAMPLE, main)
+        made = subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "make-key", self.SYSTEMS[0], self.SYSTEMS[1], "1000"],
+                              capture_output=True, text=True, check=True).stdout
+        (d / "systems.tnkey").write_text(made)
+        sk = json.loads(made)
+        second = json.loads((EXAMPLE / "keys" / "test_second.tnkey").read_text())
+        at = "2026-12-07T00:00:00Z"
+        fd, fs = main / "groups" / "fdir", main / "groups" / "fsw"
+        with sqlite3.connect(fd / "fdir.group.tndb") as c:
+            c.executemany("INSERT INTO member_node VALUES (?, 'Test Engineer', ?)", [(n, at) for n in self.NODES])
+            c.execute("UPDATE group_frame SET checker_required = 0")
+            c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Owner')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
+        with sqlite3.connect(fs / "fsw.group.tndb") as c:
+            c.execute("UPDATE group_frame SET subsystem_engineer = 'Test Second'")
+            c.execute("INSERT INTO member_key VALUES (?, 'subsystem engineer', ?, ?, NULL, ?, 'Test Systems')", (second["name"], second["public_key"], second["fingerprint"], at))
+            c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Systems')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
+        with sqlite3.connect(fs / "nodes" / f"{self.READER}.node.tndb") as c:
+            c.execute("INSERT INTO input VALUES ('mag', ?, 'mag_ok', 'One')", (self.NODE,))
+        for n in self.NODES:
+            p = fd / "nodes" / f"{n}.node.tndb"
+            with sqlite3.connect(p) as c:
+                c.execute("UPDATE node SET author = 'Test Engineer'")
+                if n == self.NODE:
+                    c.execute("UPDATE output SET unit = 'One', lower = 0, upper = 1, reason_lower = 'A ratio is not below nothing.', reason_upper = 'A ratio of one is the whole band.'")
+                    c.executemany("INSERT INTO content (section, field, value, origin) VALUES ('output', ?, ?, 'typed by Test Engineer')",
+                                  [("unit", "One"), ("lower", "0"), ("upper", "1"), ("reason_lower", "A ratio is not below nothing."), ("reason_upper", "A ratio of one is the whole band.")])
+            self.sign(p, "engineer")
+        shutil.copytree(main, broken)
+        rel = broken / "groups" / "fdir" / "releases"
+        shutil.copy(rel / "fdir-0.1.tnrel", rel / "fdir-0.2.tnrel")
+        for dr in (main, broken):
+            build_design(dr, dr / "design.tndb")
+        self.baseline = {"main": self.drive_problems(main), "broken": self.drive_problems(broken),
+                         "main files": set(self.file_problems(main)), "broken files": set(self.file_problems(broken))}
+        self.assertEqual(self.baseline["main files"], set(), "the main drive's files are sound")
+        self.assertTrue(self.release.check(rel / "fdir-0.2.tnrel", rows={}), "the broken release must be refused by the repository's own check")
+        keys = {k: {"name": n, "key": str(EXAMPLE / "keys" / f"{f}.tnkey"), "passphrase": p} for k, (n, p, f) in WriteBrowser.KEYS.items()}
+        keys["systems"] = {"name": self.SYSTEMS[0], "key": str(d / "systems.tnkey"), "passphrase": self.SYSTEMS[1]}
+        return {"drive": str(main), "broken": str(broken), "out": str(out), "keys": keys, "notes": SealBrowser.NOTES,
+                "moved": {"node": self.NODE, "output": "mag_ok", "reader": self.READER},
+                "answer": {"because": "lib_fsw_params_params sizes its table for a band up to 4, not 1: the table must be cut again."},
+                "decision": {"because": "The table is cut in fsw's next release; the band is right as fdir states it."},
+                "issue": {"title": "fdir 0.2 is not the release it says", "body": "releases/fdir-0.2.tnrel holds 0.1: seal a true 0.3."}}
+
+    def run_js(self, d, expect):
+        (d / "expect.json").write_text(json.dumps(expect, default=str))
+        r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "w6w13.test.mjs"), str(expect["page"]), str(d / "expect.json")],
+                           capture_output=True, text=True, timeout=2400, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+        said = "\n".join(x[:600] for x in r.stdout.splitlines() if x.startswith(("PASS", "FAIL")))
+        sys.stdout.write(said + "\n")
+        self.assertEqual(r.returncode, 0, said + "\n" + (r.stdout if os.environ.get("W6W13_DEBUG") else r.stdout[-3000:]) + r.stderr[-2000:])
+
+    def sound(self, drive, scenario, baseline):
+        files = [str(p) for pat in self.sound_files for p in sorted(drive.rglob(pat))]
+        rc, so, se = tndb_run("check", *files)
+        self.assertEqual(rc, 0, f"{scenario}: tndb check: {so}{se}")
+        self.assertEqual(sorted(set(self.file_problems(drive)) - self.baseline[f"{baseline} files"]), [], f"{scenario}: tools/tndb.py check")
+        self.assertEqual(sorted(self.drive_problems(drive) - self.baseline[baseline]), [], f"{scenario}: a problem the prepared drive did not have")
+        self.assertFalse(list(drive.rglob("*.editing")), f"{scenario}: a file is still held")
+
+    def file_problems(self, drive):
+        """tools/tndb.py check of every file, each problem named by the file's place in the drive (the broken drive's fdir-0.2 is refused by design)."""
+        return [str(x).replace(str(drive), "") for pat in self.sound_files for p in sorted(drive.rglob(pat)) for x in tndb.check(p)]
+
+    def drive_problems(self, drive):
+        """The drive check of tools/convert_2_0.py, each problem named by its place in the drive."""
+        return {str(x).replace(str(drive), "") for x in self.drive_check(drive)}
+
+    def holds(self, path, group_file, who):
+        rc, so, se = tndb_run("verify-signature", path, group_file)
+        self.assertEqual((rc, so.strip()), (0, f"1 {who}: holds"), so + se)
+        # and what a person changes afterwards does not hold
+        with tempfile.TemporaryDirectory() as t:
+            bad = pathlib.Path(t) / path.name
+            shutil.copy(path, bad)
+            with sqlite3.connect(bad) as c:
+                table = "answer" if path.suffix == ".tnanswer" else "issue"
+                c.execute(f"UPDATE {table} SET by = 'Somebody Else'")
+            rc, so, _ = tndb_run("verify-signature", bad, group_file)
+            self.assertEqual(rc, 1, f"a changed {path.name} must not hold: {so}")
+
+    def answer(self, drive, release, group, verdict, by, because=None):
+        p = drive / "integration" / f"{release}.{group}.tnanswer"
+        self.assertTrue(p.is_file(), f"{p} is written")
+        with sqlite3.connect(p) as c:
+            rows = c.execute("SELECT release, answering_group, verdict, because, by FROM answer").fetchall()
+            self.assertEqual(c.execute("SELECT value FROM meta WHERE key = 'format'").fetchone(), ("answer",))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][:3] + rows[0][4:], (release, group, verdict, by))
+        if because:
+            self.assertEqual(rows[0][3], because)
+        return p
+
+    def issue(self, drive):
+        p = drive / "issues" / "1-fdir.tnissue"
+        self.assertTrue(p.is_file(), "the issue is written")
+        with sqlite3.connect(p) as c:
+            row = c.execute("SELECT id, group_id, by, title, evidence, addressed_to, state FROM issue").fetchall()
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row[0][:4], ("1-fdir", "fdir", "Test Engineer", "fdir 0.2 is not the release it says"))
+        self.assertIn("fdir-0.2.tnrel", row[0][4])
+        self.assertEqual(row[0][5:], ("Test Owner", "open"))
+        self.holds(p, drive / "groups" / "fdir" / "fdir.group.tndb", "Test Engineer (node engineer)")
+
+    def resolved(self, drive, scenario):
+        rel = drive / "groups" / "fdir" / "releases" / "fdir-0.3.tnrel"
+        self.assertEqual(self.release.check(rel, rows={}), [], scenario)
+        rc, so, se = tndb_run("check-release", rel)
+        self.assertEqual(rc, 0, so + se)
+        with sqlite3.connect(rel) as c:
+            st = json.loads(c.execute("SELECT statement FROM signature WHERE role = 'sealed'").fetchone()[0])
+        self.assertEqual(st["notes"]["issues"], "1-fdir")
+        build_design(drive, drive / "built.tndb")
+        with sqlite3.connect(drive / "built.tndb") as c:
+            meta = dict(c.execute("SELECT key, value FROM meta"))
+        self.assertEqual(json.loads(meta["releases_used"])["fdir"], "0.3", f"{scenario}: today's design takes the next sound release")
+        self.assertFalse([x for x in json.loads(meta["refused"]) if "fdir" in str(x)], f"{scenario}: nothing of fdir is refused any more")
+        self.issue(drive)                                      # the issue file is not changed by its resolution: its signature still holds
+
+    def test_w6_w7_w11_w16_on_the_example_drive(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            expect["page"] = pages.build(d / "pages")["shell"][0]
+            out = pathlib.Path(expect["out"])
+            self.run_js(d, expect)
+            for scenario, base in (("w7_answered", "main"), ("w7_decided", "main"), ("w11_raised", "broken"), ("w11_resolved", "broken")):
+                self.sound(out / scenario, scenario, base)
+            fdir = out / "w7_decided" / "groups" / "fdir" / "fdir.group.tndb"
+            p = self.answer(out / "w7_answered", "fdir-0.2", "fsw", "object", "Test Second", expect["answer"]["because"])
+            self.holds(p, out / "w7_answered" / "groups" / "fsw" / "fsw.group.tndb", "Test Second (subsystem engineer)")
+            p = self.answer(out / "w7_decided", "fdir-0.2", "systems", "release anyway", "Test Systems", expect["decision"]["because"])
+            self.holds(p, fdir, "Test Systems (system engineer)")
+            self.answer(out / "w7_decided", "fdir-0.2", "fsw", "object", "Test Second")
+            self.issue(out / "w11_raised")
+            # the assignment is the owner's, in the group's file, with its revision
+            with sqlite3.connect(out / "w11_resolved" / "groups" / "fdir" / "fdir.group.tndb") as c:
+                self.assertEqual(c.execute("SELECT by, about, body FROM comment").fetchall(), [("Test Owner", "issue:1-fdir", "assigned to Test Engineer")])
+                self.assertIn(("Test Owner", "issue 1-fdir assigned to Test Engineer"), c.execute("SELECT by, summary FROM revision").fetchall())
+            self.resolved(out / "w11_resolved", "the page")
+
+    @unittest.skipUnless(APP.is_file(), "the installed app is not built (cargo build --release -p trinetra-app)")
+    def test_the_installed_app_raises_seals_rebuilds_and_answers(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            live = pathlib.Path(expect["broken"])
+            p, url = start_app(d)
+            try:
+                expect["mode"], expect["app"], expect["page"] = "app", {"url": url, "drive": str(live)}, ROOT / "build" / "unused.html"
+                self.run_js(d, expect)
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            self.sound(live, "the installed app", "broken")
+            self.resolved(live, "the installed app")
+            with sqlite3.connect(d / "store" / "design" / "today.tndb") as c:
+                self.assertIn(("fdir", "0.3"), c.execute("SELECT id, version FROM design_group").fetchall())
+            p = self.answer(live, "fdir-0.3", "fsw", "fine", "Test Second")
+            self.holds(p, live / "groups" / "fsw" / "fsw.group.tndb", "Test Second (subsystem engineer)")
 
 
 def js_num(x):

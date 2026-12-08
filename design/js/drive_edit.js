@@ -121,6 +121,8 @@ export function readGroup(db) {
     keys: all(db, "SELECT name, role, public_key, fingerprint, deputy_of FROM member_key ORDER BY name").map(([name, role, publicKey, fp, deputyOf]) => ({ name, role, publicKey, fingerprint: fp, deputyOf: text(deputyOf) })),
     nodes: all(db, "SELECT id, label, state, stage FROM group_node ORDER BY id").map(([id, label, state, stage]) => ({ id, label: text(label), state: text(state), stage: text(stage) })),
     assigned: new Map(all(db, "SELECT node, author FROM member_node").map(([n, a]) => [n, text(a)])),
+    // an issue's latest note from the group (W11: who it is assigned to), by the issue's id
+    issueNotes: new Map(all(db, "SELECT about, body FROM comment WHERE about LIKE 'issue:%' ORDER BY at, id").map(([a, b]) => [text(a).slice(6), text(b)])),
   };
 }
 

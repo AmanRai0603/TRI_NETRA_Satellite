@@ -17,6 +17,7 @@ import { plainProblem, vectorWords, nodeNextStep } from "./ease.js";
 import { nodeDataIn, liveView } from "./data_in_view.js";
 import { CATALOG } from "./node_catalog.js";
 import { releasesSection, contractSection, sealSection, contractWaiting, contractBox } from "./seal_work.js";
+import { integrationSections } from "./integrate_work.js";
 import { ownerCheck, frameImpact, applyFrame, startImpact, startGroup, assignImpact, assignNode, writeCheck, openToWrite, signaturesOf, signBlockers, signNode, checkerState, entryOf, CHECKER_ROLE, WRITER_ROLE } from "./drive_edit.js";
 
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
@@ -78,6 +79,7 @@ function draw(box, ctx, groups) {
     parts.push(h("div", { "data-testid": "system-notowner" }, banner("warn", `${who.name} sets no group's frame here.`,
       groups.map((g) => ownerCheck(g, who).why).join(" "))));
     parts.push(releasesSection(ctx, groups));            // the seals are everyone's to see (W5)
+    parts.push(...integrationSections(ctx, groups, reload));   // the red marks, issues, previews and answers are everyone's (W6, W7, W11)
     fill(box, ...parts);
     return;
   }
@@ -92,6 +94,7 @@ function draw(box, ctx, groups) {
   parts.push(contractSection(ctx, groups, g, owner, reload));      // W4 (seal_work.js)
   parts.push(sealSection(ctx, groups, g, owner, reload));          // W5
   parts.push(releasesSection(ctx, groups));
+  parts.push(...integrationSections(ctx, groups, reload));   // W6, W7, W11 (integrate_work.js)
   parts.push(startSection(ctx, groups, owner, reload, redraw));
   fill(box, ...parts);
 }
