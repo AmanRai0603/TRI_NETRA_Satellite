@@ -8,6 +8,9 @@
 //   compileEngine(bytes)             a WebAssembly.Module of the engine
 //   flyIn(module, request)           one flight, here and now (a fresh instance each time): the engine's answer
 //   flyInWorker(module, request)     the same flight in a worker, so the page stays live while it flies
+//   pageEngine(doc)                  the engine the page carries, compiled once (S8.15b: Run and Variations share it), or null
+//   withCase(design, caseId, lines)  the design's rows with one case's lines replaced (a variation's own case, S8.15b)
+//   keptRuns                         the runs flown in a page, kept in the browser's storage (IndexedDB), listed again later
 //   CANNOT_IN_PAGE                   what the page cannot fly, by name, and where it flies
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 
@@ -66,6 +69,57 @@ export async function engineBytes(doc) {
 }
 
 export async function compileEngine(bytes) { return WebAssembly.compile(bytes); }
+
+let compiled = null;
+/** The engine this page carries, compiled once for every screen that flies (Explore, Run and Variations): a Module, or null. */
+export function pageEngine(doc = globalThis.document) {
+  if (!compiled) compiled = engineBytes(doc).then((b) => (b ? compileEngine(b) : null));
+  return compiled;
+}
+
+/** The design's rows with one case's lines in place of the design's own (a variation's case, S8.15b): as the installed
+ *  application flies a variation from a case file of its own, the engine reads this case where it would read the base. */
+export function withCase(design, caseId, lines) {
+  return { ...design, cases: [...design.cases.filter(([c]) => c !== caseId), ...lines.map((l) => [caseId, l])] };
+}
+
+/** A run flown in a page, kept in this browser's storage (IndexedDB "trinetra-page-runs"): a page has no store of its own,
+ *  so the browser keeps it, and Explore, Run lists it again when the page is opened again. Each call says by name when the
+ *  browser refuses its storage (a private window, storage turned off). */
+export const keptRuns = {
+  db: null,
+  async open() {
+    if (this.db) return this.db;
+    const idb = globalThis.indexedDB;
+    if (!idb) throw new Error("this browser has no storage for pages (IndexedDB)");
+    this.db = await new Promise((res, rej) => {
+      const q = idb.open("trinetra-page-runs", 1);
+      q.onupgradeneeded = () => q.result.createObjectStore("runs", { keyPath: "kept_id" });
+      q.onsuccess = () => res(q.result);
+      q.onerror = () => rej(q.error || new Error("the browser refused its storage"));
+    });
+    return this.db;
+  },
+  async tx(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const t = db.transaction("runs", mode);
+      const r = fn(t.objectStore("runs"));
+      t.oncomplete = () => res(r && "result" in r ? r.result : undefined);
+      t.onerror = () => rej(t.error);
+      t.onabort = () => rej(t.error || new Error("the browser did not keep it (its storage may be full)"));
+    });
+  },
+  /** Keep a run; its id. */
+  async put(run) {
+    const kept_id = run.kept_id || `${new Date().toISOString()}-${crypto.getRandomValues(new Uint32Array(1))[0].toString(16)}`;
+    await this.tx("readwrite", (s) => s.put({ ...run, kept_id }));
+    return kept_id;
+  },
+  /** Every kept run, newest first. */
+  async all() { return ((await this.tx("readonly", (s) => s.getAll())) || []).sort((a, b) => (a.kept_id < b.kept_id ? 1 : -1)); },
+  async remove(id) { return this.tx("readwrite", (s) => s.delete(id)); },
+};
 
 // one flight on a fresh instance: self-contained (it is also the worker's code, sent as its own text)
 function flyOnce(module, reqText) {

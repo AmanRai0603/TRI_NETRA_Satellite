@@ -1186,11 +1186,68 @@ class WasmRunBrowser(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             man = json.loads((out / "manifest.json").read_text())
             csv = (out / "channels.csv").read_text().rstrip("\n").split("\n")
+            # S8.15b: the installed run's figures and report, as `adcs figures` and `adcs report` draw them from the run folder
+            r = subprocess.run([str(APP.parent / "adcs"), "figures", str(out), "--out", str(d / "figs"), "--full", "--prefix", "p"], capture_output=True, text=True, timeout=300)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            r = subprocess.run([str(APP.parent / "adcs"), "report", str(out), "--out", str(d / "report")], capture_output=True, text=True, timeout=300)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            verdicts = re.findall(r'<tr><td><code>([^<]*)</code></td><td class="n">[^<]*</td><td>[^<]*</td><td class="n">[^<]*</td><td class="(pass|fail|muted)">',
+                                  (d / "report" / "report.html").read_text())
             expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "flight": flight,
-                      "native": {"metrics": man["metrics"], "fsw": man["fsw"], "channels_header": csv[0], "rows": len(csv) - 1},
+                      "native": {"metrics": man["metrics"], "fsw": man["fsw"], "channels_header": csv[0], "rows": len(csv) - 1,
+                                 "figures": sorted(p.name[len("p_"):-len(".svg")] for p in (d / "figs").glob("p_*.svg")), "report_verdicts": verdicts},
                       "tol": golden.load()["campaign_relative_tolerance"]}
             (d / "expect.json").write_text(json.dumps(expect))
             r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "wasmrun.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+
+    def test_a_variation_flies_in_the_page_beside_its_base(self):
+        """S8.15b (P4 and S8.7 as a page): Explore -> Variations in the page built with the engine flies a variation of ais_3u and
+        its base in the browser, as POST /v1/variation/run flies them installed: the oracle is `adcs run` here, the base case as the
+        design holds it, and the variation's own case file (the design's case rows with the variation's values, written here with
+        Python's csv module from design_case's columns) with its setting as --set; every verdict equal, every metric within DR-vv-003's
+        tolerance for a run on another libm."""
+        engine_fresh.require_fresh()
+        case, scenario, vid, seed, duration = "ais_3u", "detumble_ais", "pavg_tight", 3, 600
+        lines = [{"key": "req.pavg", "value": "1.5"}, {"key": "req.ake", "value": "0.1"}, {"key": "fsw.bdot_gain_scale", "value": "2"}]
+        rows = {ln["key"]: ln["value"] for ln in lines if not ln["key"].startswith("fsw.")}
+        sets = {ln["key"]: ln["value"] for ln in lines if ln["key"].startswith("fsw.")}
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = engine_wasm.page(d / "pages")
+            with sqlite3.connect(REGRESSION) as c:
+                cols = ["section", "key", "label", "unit", "value", "lo", "hi", "level", "note"]
+                caserows = c.execute(f'SELECT {", ".join(chr(34) + x + chr(34) for x in cols)} FROM design_case WHERE case_id = ? ORDER BY ord', (case,)).fetchall()
+                before = float(next(r[4] for r in caserows if r[1] == "req.pavg"))
+            import csv
+            import io
+            buf = io.StringIO()
+            w = csv.writer(buf, lineterminator="\n")
+            w.writerow(cols)
+            for r in caserows:
+                r = ["" if x is None else str(x) for x in r]
+                if r[1] in rows:
+                    r[4] = rows[r[1]]
+                w.writerow(r)
+            (d / "var").mkdir()
+            (d / "var" / f"{case}.csv").write_text(buf.getvalue())
+
+            def fly(out, *extra):
+                r = subprocess.run([str(APP.parent / "adcs"), "run", scenario, "--fsw", "rust", "--seed", str(seed), "--out", str(out), "--quiet",
+                                    "--set", f"engine.duration_s={duration}", *extra], capture_output=True, text=True, timeout=600,
+                                   env={**os.environ, "TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(d / "store")})
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                return json.loads((out / "manifest.json").read_text())
+            mb = fly(d / "base")
+            mv = fly(d / "variation", "--case", str(d / "var" / f"{case}.csv"), *[x for k, v in sets.items() for x in ("--set", f"{k}={v}")])
+            self.assertEqual(next(m["req"] for m in mv["metrics"] if m.get("req_key") == "req.pavg"), 1.5, "the oracle flies the variation's case")
+            expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "id": vid, "base": case, "scenario": scenario, "lines": lines,
+                      "seed": seed, "duration_s": duration, "set": sets, "native": {"base": {"metrics": mb["metrics"]}, "variation": {"metrics": mv["metrics"]}},
+                      "tol": golden.load()["campaign_relative_tolerance"], "pavg": {"before": before if before != int(before) else int(before), "after": 1.5}}
+            (d / "expect.json").write_text(json.dumps(expect))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "wasmvar.test.mjs"), str(page), str(d / "expect.json")],
                                capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])

@@ -154,6 +154,37 @@ class EngineWasm(unittest.TestCase):
                               f"{sum(golden.same(a['value'], b['value']) for a, b in zip(w['metrics'], n['metrics']))} of {len(n['metrics'])} metrics bit-identical")
         print("\n" + "\n".join(report))
 
+    def test_a_flight_in_a_page_has_the_installed_runs_figures_and_report(self):
+        """S8.15b: the engine in the page draws the run's figures and report with adcs-plot, from the run's manifest and
+        channels.csv, as the installed application and `adcs report` draw a stored run's. The native build of the page's engine
+        draws `adcs figures --full`'s SVGs byte for byte (it is the native engine); the wasm draws the same figures, by name, and a
+        report with the same metrics and the same verdicts (its numbers are those of a run on another libm, held above)."""
+        verdict = re.compile(r'<tr><td><code>([^<]*)</code></td><td class="n">[^<]*</td><td>[^<]*</td><td class="n">[^<]*</td><td class="(pass|fail|muted)">')
+        for got in self.flown[:2]:
+            f, w = got["flight"], got["result"]
+            with self.subTest(scenario=f["scenario"]), tempfile.TemporaryDirectory() as t:
+                t = pathlib.Path(t)
+                n = native(got["request"], t)
+                adcs_run(f, t / "run")
+                r = subprocess.run([str(ADCS), "figures", str(t / "run"), "--out", str(t / "figs"), "--format", "svg", "--full", "--prefix", "p"],
+                                   capture_output=True, text=True, timeout=300)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                r = subprocess.run([str(ADCS), "report", str(t / "run"), "--out", str(t / "report")], capture_output=True, text=True, timeout=300)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                names = sorted(p.name[len("p_"):-len(".svg")] for p in (t / "figs").glob("p_*.svg"))
+                self.assertEqual(sorted(x["name"] for x in n["figures"]), names, "the installed run's figures, by name")
+                for x in n["figures"]:
+                    self.assertEqual(x["svg"], (t / "figs" / f"p_{x['name']}.svg").read_text(), f"{x['name']}: adcs figures' SVG, byte for byte")
+                self.assertEqual([x["name"] for x in w["figures"]], [x["name"] for x in n["figures"]], "the page draws the same figures")
+                for x in w["figures"]:
+                    self.assertTrue(x["svg"].startswith("<svg") and len(x["svg"]) > 1000, f"{x['name']}: an SVG")
+                installed = verdict.findall((t / "report" / "report.html").read_text())
+                self.assertTrue(installed, "the installed report holds its verdicts")
+                self.assertEqual(verdict.findall(n["report_html"]), installed, "the native page engine's report: the installed report's verdicts")
+                self.assertEqual(verdict.findall(w["report_html"]), installed, "the page's report: the installed report's metrics and verdicts")
+                self.assertEqual(w["report_html"].count("<svg "), len(w["figures"]), "every figure in the report")
+                self.assertTrue(base64.b64decode(w["report_pdf"]).startswith(b"%PDF-"), "the report as a PDF")
+
     def test_what_the_page_cannot_fly_is_refused_by_name(self):
         for got, (_, words) in zip(self.flown[len(FLIGHTS):], REFUSED):
             r = got["result"]

@@ -19,6 +19,8 @@
 //   readVariation(SQL, bytes, name)               { id, base, label, scenario, note, design, by, at, lines }, or VariationRefused
 //   impact(model, v, { bundle, scenario, runs })  { lines, closures, nodes, adcs, budgets, scenario, kpis, design }
 //   scenariosOf(model, caseId)                    the design's scenarios that fly the case
+//   flownOf(model, v)                             { caseLines, set, changes, notFlown }: what a run takes of it, as the installed
+//                                                 application's POST /v1/variation/run takes it (S8.15b: the page's engine flies it)
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { readDesign, health } from "./health.js";
 import { budgetLines, VERDICTS } from "./system.js";
@@ -195,6 +197,50 @@ function withRun(bundle, base, run) {
   const files = { ...((bundle && bundle.files) || {}) };
   files[OILS(base)] = { oils: { metrics: run.manifest.metrics || [], oils: run.manifest.oils } };
   return { ...(bundle || {}), files };
+}
+
+/** The fields of one CSV line, quotes taken off ("" is one quote): trinetra-app's variation::csv_split. */
+export function csvSplit(line) {
+  const out = [];
+  let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q && c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+    else if (c === '"') q = !q;
+    else if (!q && c === ",") { out.push(cur); cur = ""; }
+    else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+/** One CSV line, a field quoted only when it must be: variation::csv_join. */
+export const csvJoin = (f) => f.map((x) => (/[,"\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x)).join(",");
+
+/** What a run takes of a variation, as the installed application's POST /v1/variation/run takes it (trinetra-app variation::derive):
+ *  `caseLines`, the base case's lines (design_case.line, in order) with the variation's rows in them (null when no row changes), the
+ *  run settings (`set`, as `adcs run --set`), and what the run does not take (a stated node: the engine flies the design's stated
+ *  value), each by name. Refused by name when the variation is not one the open design can take. */
+export function flownOf(m, v) {
+  const { lines, problems } = checkVariation(m, v);
+  if (problems.length) throw new VariationRefused(problems.join("; "));
+  const base = str(v.base);
+  const rows = rowsOf(m.db, 'SELECT "key", "line" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', [base]);
+  const by = new Map(lines.filter((l) => l.kind === "case").map((l) => [l.key, l]));
+  const changes = [];
+  const caseLines = rows.map(([key, line]) => {
+    const l = by.get(str(key));
+    if (!l) return line;
+    const f = csvSplit(line);
+    while (f.length < 9) f.push("");
+    const was = { value: f[4], lo: f[5], hi: f[6] };
+    [f[4], f[5], f[6]] = [l.value || f[4], l.lo || f[5], l.hi || f[6]];
+    changes.push({ key: l.key, value: f[4], lo: f[5], hi: f[6], was });
+    return csvJoin(f);
+  });
+  const set = Object.fromEntries(lines.filter((l) => l.kind === "setting").map((l) => [l.key, l.value]));
+  const notFlown = lines.filter((l) => l.kind === "node").map((l) => ({ key: l.key,
+    why: `${l.key} is neither a row of the case ${base} nor a run setting, so it acts on the closures, not the run: the engine flies the design's stated values` }));
+  return { caseLines: changes.length ? caseLines : null, set, changes, notFlown };
 }
 
 const sameNum = (a, b) => (a === null || a === undefined ? b === null || b === undefined : a === b);
