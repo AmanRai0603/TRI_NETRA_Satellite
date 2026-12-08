@@ -20,7 +20,7 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 | open and build today's design | `tools/design_build.py` (drive -> design.tndb, refused releases kept out), `tools/convert_2_0.py`, `tools/drive.py`, Rust `trinetra-design` (open, check, compare, health summary), engine reads `$TRINETRA_DESIGN` | | any screen that does it |
 | see: tree, values, owners | node page (one node, 1.0 layout), group page (structure, owners, 1.0 layout), desktop Design tab (groups and case values) | | a whole-design tree over the 2.0 database; closures, wires, mounts, loops on a screen |
 | health map, trace to cause, range verdict, tornado | `tools/health.py` (Python, through the JS interpreter); S8.4: `design/js/health.js` in Explore, Health (page and installed app; the app serves the runs at `/v1/evidence`), held equal by `tests/test_health_js.py` | `tndb health` (summary) | recomputing as a node is edited (S8.11) |
-| run a case | desktop app `POST /v1/run` (one scenario, C or Rust FSW, seed, duration) | | |
+| run a case | desktop app `POST /v1/run` (one scenario, C or Rust FSW, seed, duration); S8.14: a page flies the Rust FSW in the browser (`engine/crates/adcs-web` in WebAssembly) | | |
 | campaigns, sweeps | `tools/engine_campaigns.py` (Python; reads the data folder, not the design) | soft-OILS CPI sweep | in the app; a general sweep; campaigns from the design |
 | soft OILS | `tools/engine_oils.py`, `tools/oils_gate.py`, `adcs run --fsw qemu` | | in the app (`oils: None`) |
 | variation and impact | `adcs run --set k=v` (kept in the run's manifest), `.tncase` tables in the schema; S8.7: `design/js/variation.js` (file, impact), Explore, Variations; `POST /v1/variation/run` | | |
@@ -31,7 +31,7 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 | bringing data in (§7) | spreadsheet paste of results, node-form import; S8.13: formula, units, ranges, a worked example, results CSV, source files and scripts, a similar node or method template, a customer's case CSV (`design/js/data_in.js`, `design/js/data_in_view.js`) | | a whole system on one sheet (the node breakdown, W2); Excel files (refused: save as CSV) |
 | ease of use (§8) | 8.3 checked as you type (nodes), 8.5 nothing lost; S8.13: 8.1 the next step first, 8.2 plain words, 8.4 live in today's design, 8.6 no step numbers, 8.7 Help on the screen's page, 8.8 said with what to do (`design/js/ease.js`) | 8.4 overlays the node's content, not changed inputs | |
 | installed | zipped kits (`tools/kit.py`, `release.yml`), macOS app, wheel (`tools/build_wheel.py`) | | an OS installer |
-| as a page | five self-contained pages (`tools/pages.py`, sql.js inlined) | WASM for `adcs-relations` only | `apps/TRI-NETRA.html`; the engine in WASM |
+| as a page | five self-contained pages (`tools/pages.py`, sql.js inlined); S8.2 `apps/TRI-NETRA.html`; S8.14 the engine in WASM in it (`tools/engine_wasm.py page`) | the kits' page is built without the engine | |
 | example group | | | `tests/fixtures/` does not exist |
 | CI | `ci.yml` -> `check_all` with Playwright: the 1.0 pages | `app.test.mjs` only when the app is built | every S8 done-when workflow |
 
@@ -129,3 +129,44 @@ the flight software booted with) and are listed with it; the screen shows each K
 flown lines (CPU load, deadline) from those runs. No engine crate other than `trinetra-app` was changed. Left: a variation's own Monte Carlo and
 campaigns (a closure judged by runs is judged on the design's runs, said on the screen); `kpi_verdict_confidence` is read by `tools/evaluate.py` from
 `data/stated.json`, not the design, so a variation of that node moves the page's closure and not the tool's (a page/tool difference older than S8.7).
+
+**S8.14** is the page with the engine in WebAssembly (D2): `apps/TRI-NETRA.html`, opened from disk with nothing installed, flies a case of the
+design it has open with the Rust flight software, in the browser (`engine/crates/adcs-web`, built for `wasm32-unknown-unknown` by
+`tools/engine_wasm.py`, the relations crate's toolchain: cargo and rustup's target, nothing else; `design/js/engine_wasm.js` reads the open design's
+`meta`, `engine_input` and `design_case` rows with the page's own SQLite into the engine's request and flies it on a fresh instance in a worker;
+`design/js/run_page.js` is Explore, Run in a page; `tests/test_engine_wasm.py` with `tests/js/engine_wasm.test.mjs`, check `engine-wasm`;
+`tests/browser/wasmrun.test.mjs`, class `WasmRunBrowser` in `tests/test_pages.py`). `tools/engine_wasm.py page` puts the engine in the shell's
+place for it, gzip then base64: 5,777,392 bytes of WebAssembly (4.4 MB of it the design's compiled tables: the DE440 slice, the space-weather and
+EOP tables), 1,478,040 bytes in the page, which is 3,289,085 bytes in all; `tools/pages.py` leaves the place empty, so the installed app's copy
+of the shell does not carry it (the app flies the native engine). The engine source changes are target-gated and leave the native engine
+unchanged (the baseline and the new `adcs` give identical channels.csv, metrics, build id and mode log on 7 runs, C and Rust; the golden check
+says no difference): on wasm32 the C flight software is not compiled and is refused by name (`adcs-fsw-abi`), SQLite is not linked (the page hands
+the engine the rows; `Design::from_rows`, which `Design::open` now uses too), the run's wall clock reads zero, and the precision orbit reads the
+DE440 records the design carries (1 Dec 2026 to 1 Feb 2028 TDB, which the engine already reads ahead of the kernel), a run reaching outside them
+refused by name (`adcs_sim::pop_slice_refusal`); `rec::channels` and `rec::channels_csv` are `rec::write`'s own text, factored out.
+
+**Equality with the native engine: not bit for bit; DR-vv-003's rule for a run on another libm, met.** The native build of the same crate is the
+native engine (its channels.csv is `adcs run`'s byte for byte, its metrics bit for bit). The WebAssembly is not: `wasm32-unknown-unknown` has no
+glibc, and Rust's std takes sin, cos, exp, ln, atan2, powf, asin, acos, tan, atan, log10, sinh and hypot from its port of musl's libm, which gives
+other last bits than glibc on some inputs (measured: each of those differs on 200,000 inputs; sqrt, fused multiply-add and powi agree; the
+arithmetic is IEEE 754 in both). The native C = Rust parity is bit-exact only because both call the host's libm, which the browser does not have;
+the page cannot be made bit-exact without changing the native engine's maths (and so every stored result). The test holds five flights
+(detumble_ais whole, fine_hold_img 900 s seed 7, sun_mtq_ais 1200 s seed 3 with a density setting, slew_img whole, mission_img whole) to the rule
+DR-vv-003 states across toolchain fingerprints: every verdict, the algorithms, the mode log, the flight software build and every fact equal; every
+metric within 5 % (`campaign_relative_tolerance`). Measured: every verdict equal, 22 of 27 metrics bit-identical, four within 9e-9 relative, and one
+outside the golden table's own per-metric tolerance (1e-6): **mission_img's `ape_los_last_half_orbit_p9973`, 0.0053832 in the page and 0.0053698
+natively, 2.48e-3 relative, both passing** (a fine-pointing percentile after 17,220 s of a closed loop carrying the last bits; the same effect as the
+1.41e-2 DR-vv-003 records for campaign runs across machines). The test prints every such metric by name; the tolerance was not tuned to the
+measurement. The recorded channels differ in their last bits (about 1e-5 relative on the attitude after 17,220 s). In WebAssembly (V8), a 900 s
+fine hold flew in 0.9 s and the whole 17,220 s detumble in 5.7 s (1.7 to 2.9 times the native time).
+
+What a page cannot fly is said by name (`CANNOT_IN_PAGE`, and refused by the engine): the C flight software, soft OILS (QEMU and the firmware),
+campaigns and sweeps of a run setting, the flight build, a precision orbit outside the design's DE440 slice; each with the installed app. A design
+built for another toolbox, a scenario the design does not hold, a bad seed or duration are refused by name. Left: the kits (`tools/kit.py`) still
+ship the shell built by `tools/pages.py` alone, without the engine (it needs the wasm32 target on every release runner; `tools/engine_wasm.py page`
+makes the one with it); a run flown in a page is not kept (a page has no store): its channels and result are saved as files, and it has no figures
+or report (`adcs-plot` is not in it); the result id and input hash of `store::provenance` are not computed in the page (they read the clock, which
+wasm32-unknown-unknown has not); whether DR-vv-003's 5 % is the owner's tolerance for a single run in a page, rather than the golden table's per-metric
+one that mission_img's APE exceeds, is the owner's to say (DR-vv-003 is unsigned). Seen while checking, not touched: `WriteBrowser`'s W3 signing step fails about one run in
+three (it reads `node-signature-table` as soon as it appears, sometimes before the signature lands: "Nobody has signed this node yet"); it passes
+alone more often than not and S8.14 changes nothing it drives.

@@ -29,7 +29,15 @@ pub enum Truth { Pop(Box<adcs_pop::accel::InLoop>), Fast(Orbit, f64) }
 impl Truth {
     pub fn new(c: &Config) -> Result<(Truth, f64), Error> {
         if c.orbit_model == "pop" {
+            #[cfg(not(target_arch = "wasm32"))]
             if let Some(e) = crate::pop_kernel_missing() { return Err(e); }
+            // built for WebAssembly: the design's DE440 slice compiled in, no kernel file (Ephem::open_default)
+            #[cfg(target_arch = "wasm32")]
+            if let Some(e) = crate::pop_slice_refusal(c) { return Err(e); }
+            #[cfg(not(target_arch = "wasm32"))]
+            let kernel = Some(crate::pop_kernel());
+            #[cfg(target_arch = "wasm32")]
+            let kernel = None;
             use adcs_pop::accel::{sso_initial, Forces, InLoop, Sc, World};
             let cr = adcs_pop::gen::forcemodel::sils_cr(c.refl); // env_force_model: Cr = 1 + the reflectivity
             // env_earth_frame_build (DR-env-002): the Earth frame, build A with the EOP of env_eop_snapshot, linear interpolation
@@ -41,7 +49,7 @@ impl Truth {
                     // the torques' box and the case's Cd: the orbit's drag on the area the faces present to the flow (S12.10c, P10)
                     drag_facets: Some(adcs_pop::drag::geom::build_box(c.box_m[0], c.box_m[1], c.box_m[2])) },
                 Some(adcs_pop::spaceweather::ManualIndices { f107: c.f107, f107a: Some(c.f107a), kp: Some(adcs_pop::atmos::dtm2020::KpIn::Scalar(c.kp)), ap: Some(c.ap), ap3: None }),
-                Some(crate::pop_kernel()))?;
+                kernel)?;
             let mut w = w;
             w.set_sw_source(c.sw_source);       // env_sw_source: the manual indices above, the dated table or JB2008's (S12.9a)
             w.set_wind(c.wind_scale, c.kp);     // env_wind_model: the truth's thermospheric wind at the case's Kp (S12.10c, E15)
@@ -563,7 +571,7 @@ pub fn run(c: &Config, o: &Opts) -> Result<Record, Error> {
     if let Some(m) = &o.oils {
         if m.cpi_max < m.cpi { return Err(Error::refused(format!("soft OILS: the worst CPI {} is below the nominal {}", m.cpi_max, m.cpi))); }
     }
-    let wall = std::time::Instant::now();
+    let wall = crate::clock::Instant::now();
     let seed = c.seed;
     let rs = |name: &str| Rng::new(seed, stream_id(name));
     let d = &c.dev;
@@ -612,7 +620,7 @@ pub fn run(c: &Config, o: &Opts) -> Result<Record, Error> {
     let mut eacc = [0.0; 3];
     let mut fault_done = vec![false; c.faults.len()];
     let (mut b_eci, mut sun_rel, mut moon_rel, mut nu, mut v_rel, mut rho, mut psrp, mut v_earth) = ([0.0; 3], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], 1.0, [0.0; 3], 0.0, 0.0, [0.0; 3]);
-    let mut last_print = std::time::Instant::now();
+    let mut last_print = crate::clock::Instant::now();
     let mut oils = o.oils.as_ref().map(|m| OilsStats { model: Some(m.clone()), ..Default::default() });
     if oils.is_some() && o.oils.as_ref().map(|m| m.fixed_s.is_none()).unwrap_or(false) && !matches!(o.fsw, Impl::Obc(_)) { return Err(Error::run("soft OILS needs the flight software on a virtual OBC (--fsw qemu | qemu-rs | obc-posix ...)")); }
     if let (Some(st), Some(m)) = (oils.as_mut(), o.oils.as_ref()) {
@@ -717,7 +725,7 @@ pub fn run(c: &Config, o: &Opts) -> Result<Record, Error> {
         }
         x = step_plant(&x, dt, &body, &tau_d, &tau_mtq, &sky.b_b, &a, (oils.is_some() || delay > 0.0).then_some(lat), &mut held);
         if !o.quiet && last_print.elapsed().as_secs_f64() > 10.0 {
-            last_print = std::time::Instant::now();
+            last_print = crate::clock::Instant::now();
             eprintln!("  t = {:7.0} / {:.0} s  mode {:<13} |w| {:.3} deg/s  ({:.0} s wall)", t, c.duration_s,
                 crate::config::MODES.get(mode as usize).unwrap_or(&"?"), norm(&x.w).to_degrees(), wall.elapsed().as_secs_f64());
         }

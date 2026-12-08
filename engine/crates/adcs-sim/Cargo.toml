@@ -12,5 +12,8 @@ adcs-pop = { path = "../adcs-pop" }
 adcs-fsw-abi = { path = "../adcs-fsw-abi" }
 adcs-fsw = { path = "../../../fsw-rs" }
 serde_json = { version = "1", features = ["preserve_order"] }
-# the results index (index.rs); bundled: SQLite compiled in, nothing to install
+
+# the results index (index.rs) and the design database (source.rs); bundled: SQLite compiled in, nothing to install.
+# Not in the engine built for WebAssembly (the page's engine, adcs-web; S8.14): the page reads the design with its own SQLite.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 rusqlite = { version = "0.40", features = ["bundled"] }

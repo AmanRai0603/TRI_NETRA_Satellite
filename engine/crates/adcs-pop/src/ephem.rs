@@ -100,7 +100,13 @@ use crate::gen::de440 as de;
 
 impl Ephem {
     /// `de440.open()`: load [`default_kernel_path`].
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn open_default() -> Result<Ephem, SpkError> { Ephem::open(default_kernel_path()) }
+    /// Built for WebAssembly (the page's engine, S8.14) there is no file to open: the design's slice alone ([`Ephem::design`]),
+    /// whose records [`Ephem::inputs`] reads ahead of a kernel's wherever they reach, so a run inside it reads what it reads with
+    /// the kernel open. The engine refuses by name a run that reaches outside it (adcs_sim::pop_slice_refusal).
+    #[cfg(target_arch = "wasm32")]
+    pub fn open_default() -> Result<Ephem, SpkError> { Ok(Ephem::design()) }
 
     /// `de440.open(bspPath)`.
     pub fn open<P: AsRef<Path>>(path: P) -> Result<Ephem, SpkError> {

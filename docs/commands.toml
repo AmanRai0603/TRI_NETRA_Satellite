@@ -1187,6 +1187,18 @@ checks = "wire --check: the wiring is current (tools/engine_build.py gen --check
 undo = "wire writes generated files only: `git checkout -- design/groups` puts back the committed ones, or run it again. deliver: delete dist/test-apps/."
 
 [[command]]
+tool = "engine_wasm.py"
+name = "engine-wasm"
+usage = "python3 tools/engine_wasm.py build [--out FILE] | page [--out DIR]"
+what = "The engine in the page (docs/S8_INVENTORY.md S8.14, decision D2): the time engine with the Rust flight software (engine/crates/adcs-web) built for wasm32-unknown-unknown, with the same toolchain as the relations crate's WebAssembly (cargo and rustup's target; a missing target is refused by name); page writes every offline page (tools/pages.py build) with the engine in the shell, apps/TRI-NETRA.html, gzip-compressed and base64-encoded in its place (<script id=\"tn-engine-wasm\">), so the page flies a case of the design it has open from disk, with no installed application. The installed application's copy of the shell keeps the place empty (it flies the native engine). What the page flies is held to the native engine by tests/test_engine_wasm.py (DR-vv-003: a run on another libm)."
+steps = ["cargo build --locked --release --target wasm32-unknown-unknown -p adcs-web --lib", "page: build every offline page (tools/pages.py)", "page: put the engine (gzip, base64) in the shell's place for it, hold the page to no outside hosts and its size"]
+reads = ["engine/crates/adcs-web, adcs-sim, adcs-sim-core, adcs-pop, adcs-fsw-abi, fsw-rs (the engine's sources)", "design/pages/, design/js/, design/vendor/ (the pages)"]
+writes = ["engine/target/wasm32-unknown-unknown/release/adcs_web.wasm", "build: FILE (--out)", "page: DIR/*.html and DIR/apps/TRI-NETRA.html (default build/pages)"]
+runs = ["cargo build --target wasm32-unknown-unknown -p adcs-web"]
+checks = "the shell has one place for the engine; the page with it loads nothing from outside and is at most 6 MB"
+undo = "It writes build outputs only: delete build/pages (or DIR) and engine/target/wasm32-unknown-unknown."
+
+[[command]]
 tool = "group.py"
 name = "group"
 usage = "python3 tools/group.py check DIR | list DIR | verify DIR | merge DIR [--require-all] | impact DIR NODE"

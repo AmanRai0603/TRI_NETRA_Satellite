@@ -1,0 +1,21 @@
+[package]
+name = "adcs-web"
+description = "The engine for the page (S8.14, decision D2): one flight of a design's case with the Rust flight software, built for wasm32-unknown-unknown and carried in apps/TRI-NETRA.html (tools/engine_wasm.py); the same code built natively holds it to the native engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+# the WebAssembly the page carries (cdylib), and the library the native build below and the tests use
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+# the same request flown natively: tests/test_engine_wasm.py holds the wasm to it, and it to `adcs run`
+name = "adcs-web"
+path = "src/main.rs"
+
+[dependencies]
+adcs-sim = { path = "../adcs-sim" }
+adcs-fsw-abi = { path = "../adcs-fsw-abi" }
+serde_json = "1"

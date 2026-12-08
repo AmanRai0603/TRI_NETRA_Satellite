@@ -119,6 +119,7 @@ fn code(s: Status) -> i32 { s as i32 }
 #[repr(C)]
 struct CInit { abi_version: u32, config_blob: *const u8, config_len: usize, start_ns: u64 }
 
+#[cfg(not(target_arch = "wasm32"))]
 extern "C" {
     fn adcs_fsw_init(init: *const CInit) -> i32;
     fn adcs_fsw_step(now_ns: u64) -> i32;
@@ -127,6 +128,25 @@ extern "C" {
     fn adcs_fsw_build_id() -> *const std::os::raw::c_char;
     fn adcs_fsw_debug(out: *mut f64, n: i32) -> i32;
 }
+
+/// Built for WebAssembly (the page's engine, engine/crates/adcs-web; S8.14) the C flight software is not compiled in (build.rs):
+/// a C instance is refused by name at init, so these are never called.
+#[cfg(target_arch = "wasm32")]
+#[allow(clippy::missing_safety_doc)]
+mod c_absent {
+    pub unsafe fn adcs_fsw_init(_: *const super::CInit) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_step(_: u64) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_command(_: *const u8, _: usize) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_peek(_: *mut adcs_fsw::State) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_build_id() -> *const std::os::raw::c_char { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_debug(_: *mut f64, _: i32) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+}
+#[cfg(target_arch = "wasm32")]
+use c_absent::*;
+
+/// Why the C flight software does not fly in the engine built for WebAssembly.
+pub const C_NOT_IN_WASM: &str = "the C flight software is compiled C and is not in the engine built for WebAssembly: in a page only the Rust \
+    flight software flies; fly the C one in the installed application (TRI-NETRA)";
 
 /// The flight-software layer's error. `Refused`: the flight software, or this layer, will not take
 /// what it was given (a configuration outside its rules, a mode the hardware cannot fly, an
@@ -250,6 +270,7 @@ impl Fsw {
     pub fn init(which: Impl, blob: &[u8], start_ns: u64, bus: &mut Bus) -> Result<Fsw, FswError> {
         match which {
             Impl::C => {
+                if cfg!(target_arch = "wasm32") { return Err(FswError::Refused(C_NOT_IN_WASM.into())); }
                 let g = C_LOCK.lock().unwrap_or_else(|e| e.into_inner());
                 let a = CInit { abi_version: adcs_fsw::ABI_VERSION, config_blob: blob.as_ptr(), config_len: blob.len(), start_ns };
                 let rc = Self::with(bus, || unsafe { adcs_fsw_init(&a) });

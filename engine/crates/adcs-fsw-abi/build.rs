@@ -1,5 +1,7 @@
 // Compiles the reference flight software (fsw/, C99) with the flags of spec §9.6.
 fn main() {
+    // built for WebAssembly (the page's engine, S8.14) the C flight software is not compiled: only the Rust one flies there
+    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") { return; }
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fsw");
     let mut b = cc::Build::new();
     b.include(root.join("include")).include(root.join("alg").join("include")).std("c99").opt_level(2).flag("-ffp-contract=off").flag("-fno-fast-math").warnings(true);

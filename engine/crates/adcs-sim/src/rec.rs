@@ -25,6 +25,12 @@ pub fn g9(x: f64) -> String {
 
 pub fn write(dir: &Path, c: &Config, rec: &Record, d: &Derived, metrics: &[Value]) -> Result<(), crate::Error> {
     std::fs::create_dir_all(dir).map_err(|e| crate::Error::io(dir, e))?;
+    crate::fsio::write(&dir.join("channels.csv"), channels_csv(&channels(rec, d)))?;
+    manifest(dir, c, rec, metrics)
+}
+
+/// The recorded channels of a run, by name, in the order channels.csv holds them (the columns of asils.rec.write).
+pub fn channels(rec: &Record, d: &Derived) -> Vec<(String, Vec<f64>)> {
     let rows = &rec.rows;
     let mut cols: Vec<(String, Vec<f64>)> = vec![];
     let mut col = |name: &str, f: &dyn Fn(usize) -> f64| cols.push((name.to_string(), (0..rows.len()).map(f).collect()));
@@ -60,16 +66,23 @@ pub fn write(dir: &Path, c: &Config, rec: &Record, d: &Derived, metrics: &[Value
     col("rho_kgm3", &|j| rows[j].rho); col("shadow_nu", &|j| rows[j].nu);
     col("P_gen_W", &|j| d.p_gen[j]); col("soc", &|j| d.soc[j]);
     col("sun_ok", &|j| rows[j].sun_ok as u8 as f64); col("st_ok", &|j| rows[j].st_ok as u8 as f64); col("ad_ok", &|j| rows[j].ad_ok as u8 as f64);
+    cols
+}
 
-    let mut s = String::with_capacity(rows.len()*cols.len()*12);
+/// channels.csv's text: the names, then a row per record step, each value as C's "%.9g".
+pub fn channels_csv(cols: &[(String, Vec<f64>)]) -> String {
+    let n = cols.first().map(|c| c.1.len()).unwrap_or(0);
+    let mut s = String::with_capacity(n*cols.len()*12);
     s.push_str(&cols.iter().map(|c| c.0.as_str()).collect::<Vec<_>>().join(","));
     s.push('\n');
-    for j in 0..rows.len() {
+    for j in 0..n {
         for (i, c) in cols.iter().enumerate() { if i > 0 { s.push(','); } let _ = write!(s, "{}", g9(c.1[j])); }
         s.push('\n');
     }
-    crate::fsio::write(&dir.join("channels.csv"), s)?;
+    s
+}
 
+fn manifest(dir: &Path, c: &Config, rec: &Record, metrics: &[Value]) -> Result<(), crate::Error> {
     let mut alg = serde_json::Map::new();
     for (k, v) in &c.alg { alg.insert(k.clone(), json!(v)); }
     let mut man = json!({

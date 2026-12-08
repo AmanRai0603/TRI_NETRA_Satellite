@@ -19,6 +19,9 @@ import urllib.error
 import urllib.request
 
 import _path  # puts tools/ on the import path
+import engine_fresh
+import engine_wasm
+import golden
 import group
 import pages
 import seed_design
@@ -894,6 +897,43 @@ class RunBrowser(unittest.TestCase):
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
             self.assertNotIn(str(ROOT / "matlab_sils" / "store"), str(store), "the flight went to the temporary store")
+
+
+def wasm_target():
+    r = subprocess.run(["rustup", "target", "list", "--installed"], capture_output=True, text=True) if shutil.which("rustup") else None
+    return bool(r and "wasm32-unknown-unknown" in r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(shutil.which("cargo") and wasm_target(), "cargo and the wasm32-unknown-unknown target are needed (rustup target add wasm32-unknown-unknown)")
+@unittest.skipUnless((APP.parent / "adcs").is_file(), "the engine is not built (cargo build --release -p adcs-cli): the page's flight is held to it")
+class WasmRunBrowser(unittest.TestCase):
+    """S8.14: Explore -> Run in apps/TRI-NETRA.html built with the engine in WebAssembly (tools/engine_wasm.py page), from file://
+    with no installed app: a case of the regression design flown in the browser with the Rust flight software, its verdicts the
+    native engine's and its metrics within DR-vv-003's tolerance for a run on another libm (`adcs run`, read here from disk); what
+    a page cannot fly said by name; bad input refused by name; nothing fetched from outside."""
+
+    def test_a_case_flown_in_the_page_is_the_native_engines_run(self):
+        engine_fresh.require_fresh()
+        flight = {"case": "ais_3u", "scenario": "detumble_ais", "seed": 2, "duration_s": 900}
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = engine_wasm.page(d / "pages")
+            out = d / "native"
+            r = subprocess.run([str(APP.parent / "adcs"), "run", flight["scenario"], "--fsw", "rust", "--seed", str(flight["seed"]), "--out", str(out), "--quiet",
+                                "--set", f"engine.duration_s={flight['duration_s']}"], capture_output=True, text=True, timeout=600,
+                               env={**os.environ, "TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(d / "store")})
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            man = json.loads((out / "manifest.json").read_text())
+            csv = (out / "channels.csv").read_text().rstrip("\n").split("\n")
+            expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "flight": flight,
+                      "native": {"metrics": man["metrics"], "fsw": man["fsw"], "channels_header": csv[0], "rows": len(csv) - 1},
+                      "tol": golden.load()["campaign_relative_tolerance"]}
+            (d / "expect.json").write_text(json.dumps(expect))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "wasmrun.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")

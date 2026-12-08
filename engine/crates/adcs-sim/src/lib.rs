@@ -18,7 +18,13 @@ pub mod metrics;
 pub mod rec;
 pub mod fsio;
 pub mod store;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod index;
+/// Built for WebAssembly (the page's engine, S8.14) there is no SQLite: the index is absent by name.
+#[cfg(target_arch = "wasm32")]
+#[path = "index_wasm.rs"]
+pub mod index;
+pub mod clock;
 pub mod flight;
 pub mod error;
 pub mod schema;
@@ -93,6 +99,29 @@ pub fn pop_kernel_candidates() -> Vec<std::path::PathBuf> {
 pub fn pop_kernel() -> std::path::PathBuf {
     let c = pop_kernel_candidates();
     c.iter().find(|p| p.is_file()).cloned().unwrap_or_else(|| c[0].clone())
+}
+
+/// The span the engine built for WebAssembly (the page's engine, S8.14) flies the precision orbit in: the DE440 records the design
+/// carries compiled in (adcs_pop::ephem::Ephem::design), which the engine reads ahead of the kernel wherever they reach.
+pub const DE440_SLICE: &str = "1 Dec 2026 to 1 Feb 2028 TDB";
+
+/// Where there is no DE440 kernel to read (the engine built for WebAssembly), why a precision-orbit run cannot fly on the design's
+/// slice alone: its first or its last epoch is outside [`DE440_SLICE`]. The last is the run's end and the orbit's next two nodes
+/// past it and one environment refresh (what the loop evaluates ahead: the orbit's interpolation, the field at the next refresh).
+/// None when the slice holds the whole run. Never clamped: a run outside is refused, by name, with where it can fly.
+pub fn pop_slice_refusal(c: &config::Config) -> Option<Error> {
+    use adcs_pop::time::{addsec, convert_utc};
+    let tdb = |t: f64| { let u = addsec(c.epoch_utc, t); convert_utc(u[0], u[1], u[2], u[3], u[4], u[5], 0.0).tdb_jd };
+    let last = c.duration_s + 2.0*c.orbit_step_s + c.env_dt_s;
+    let outside: Vec<String> = [("starts", 0.0), ("ends", last)].iter()
+        .filter(|(_, t)| !adcs_pop::ephem::Ephem::in_design(tdb(*t)))
+        .map(|(w, t)| { let u = addsec(c.epoch_utc, *t);
+            format!("{w} at {:04}-{:02}-{:02} {:02}:{:02}:{:02} UTC", u[0] as i64, u[1] as i64, u[2] as i64, u[3] as i64, u[4] as i64, u[5].floor() as i64) })
+        .collect();
+    (!outside.is_empty()).then(|| Error::refused(format!(
+        "the precision orbit here reads the Sun and the Moon from the DE440 records the design carries ({DE440_SLICE}); this run {}, outside them. \
+         Fly it in the installed application (TRI-NETRA), which reads the whole DE440 kernel, or with the fast orbit (engine.orbit = fast)",
+        outside.join(" and "))))
 }
 
 /// The refusal when no DE440 kernel is found, naming every place looked in.

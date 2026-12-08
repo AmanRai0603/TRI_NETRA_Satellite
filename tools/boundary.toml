@@ -274,6 +274,11 @@ class = "application"
 why = "the desktop app: its HTTP server and routes"
 
 [[part]]
+glob = "engine/crates/adcs-web/src/*"
+class = "application"
+why = "the engine in the page (S8.14): one flight of a design's case as `adcs run` flies it, from the design's rows the page read, built for WebAssembly (and natively, to hold it to the native engine); it calls the engine and holds no relation"
+
+[[part]]
 glob = "engine/crates/trinetra-design/*"
 class = "library"
 why = "the library: the schema, writing, content hash, keys, signatures, checks, comparison, the node rules, the twin's tndb read"

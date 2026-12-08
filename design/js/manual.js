@@ -2658,6 +2658,104 @@ export const MANUAL = {
      [
       [
        "t",
+       "Installed, or as a page"
+      ]
+     ]
+    ],
+    [
+     "table",
+     [
+      [],
+      [
+       [
+        "t",
+        "installed"
+       ]
+      ],
+      [
+       [
+        "t",
+        "as a page, with nothing installed"
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        [
+         "b",
+         "fly a case"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the C or the Rust flight software; each run kept, with its figures and report"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the Rust flight software, flown in the browser by the engine the page carries; save its channels and result to keep them"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "campaigns, sweeps of a setting, soft OILS, the flight build"
+        ]
+       ],
+       [
+        [
+         "t",
+         "yes"
+        ]
+       ],
+       [
+        [
+         "t",
+         "no: the page names each and sends you to the installed application"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "the precision orbit"
+        ]
+       ],
+       [
+        [
+         "t",
+         "any epoch: it reads the whole DE440 ephemeris"
+        ]
+       ],
+       [
+        [
+         "t",
+         "1 Dec 2026 to 1 Feb 2028, the part of DE440 the design carries; another epoch is refused by name"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "A case flown in a page and the same case flown installed give the same verdicts. Their numbers can differ in the last digits, because the browser works out sines, exponentials and the like with a maths library of its own; the rule for such a difference is DR-vv-003 (every verdict the same, every metric within 5 %)."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
        "Eight things it does for you"
       ]
      ]
@@ -3851,7 +3949,7 @@ export const MANUAL = {
     },
     {
      "target": "run-go",
-     "text": "Flying needs the installed app. A bad seed or duration is refused by name before anything flies; a flight the engine refuses says why.",
+     "text": "The installed app flies the C or the Rust flight software and keeps the run; a page flies the Rust one in the browser and says by name what it cannot fly. A bad seed or duration is refused by name before anything flies; a flight the engine refuses says why.",
      "title": "Fly it"
     },
     {

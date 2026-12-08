@@ -81,6 +81,11 @@ impl Design {
     /// Open a design database read-only and take every input it holds; refused, by name, when it
     /// is not a design database of format version 2 or later, or an input is not what its
     /// fingerprint says.
+    #[cfg(target_arch = "wasm32")]
+    pub fn open(path: &Path) -> Result<Design, Error> {
+        Err(Error::refused(format!("design database {}: the engine built for WebAssembly opens no file; the page reads the design and hands its rows over (Design::from_rows)", path.display())))
+    }
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn open(path: &Path) -> Result<Design, Error> {
         use rusqlite::{Connection, OpenFlags};
         let bad = |m: String| Error::refused(format!("design database {}: {m}", path.display()));
@@ -97,29 +102,48 @@ impl Design {
             .and_then(|mut s| s.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?.unwrap_or_default())))?.collect())
             .map_err(|e| bad(if e.to_string().contains("not a database") { "not a database file (damaged, or not a design file)".into() }
                              else { format!("no meta table: not a design file ({e})") }))?;
+        Self::check_meta(path, &meta)?;
+        let q = |sql: &str| -> Result<Vec<(String, String, Vec<u8>)>, Error> {
+            c.prepare(sql).and_then(|mut s| s.query_map([], |r| Ok((r.get(0)?, r.get::<_, Option<String>>(1)?.unwrap_or_default(), r.get::<_, Option<Vec<u8>>>(2)?.unwrap_or_default())))?.collect())
+                .map_err(|e| bad(e.to_string()))
+        };
+        let inputs = q(r#"SELECT "path", "fingerprint", "body" FROM engine_input ORDER BY "path""#)?;
+        let cases = q(r#"SELECT "case_id", "line", NULL FROM design_case ORDER BY "case_id", "ord""#)?.into_iter().map(|(c, l, _)| (c, l)).collect::<Vec<_>>();
+        Self::from_rows(path, &meta, inputs, cases)
+    }
+
+    /// Whether a design's meta says it is a design database this program can run; refused by name, as [`Design::open`] refuses.
+    pub fn check_meta(path: &Path, meta: &BTreeMap<String, String>) -> Result<(), Error> {
+        let bad = |m: String| Error::refused(format!("design database {}: {m}", path.display()));
         if meta.get("format").map(String::as_str) != Some("design") {
             return Err(bad(format!("a {} file, not a design database", meta.get("format").map(String::as_str).unwrap_or("?"))));
         }
         let v: u32 = meta.get("format_version").and_then(|v| v.parse().ok()).unwrap_or(0);
         if v < 2 { return Err(bad(format!("format version {v} holds no engine inputs: rebuild it (python3 tools/seed_design.py, or tools/group.py merge)"))); }
         if let Some(why) = cannot_run(&meta) { return Err(bad(format!("this program cannot run it: {why}"))); }
+        Ok(())
+    }
+
+    /// A design from its rows, as read from the database: its meta (checked as [`Design::check_meta`] does), every
+    /// `engine_input` row (path, fingerprint, body), each held to its fingerprint, and every `design_case` line (case id, line),
+    /// in the order of their case and `ord`. [`Design::open`] reads them with SQLite; the page's engine (adcs-web) is handed the
+    /// rows the page read, so both make the same design from the same database. `path` names it in messages.
+    pub fn from_rows(path: &Path, meta: &BTreeMap<String, String>, inputs: Vec<(String, String, Vec<u8>)>, cases: Vec<(String, String)>) -> Result<Design, Error> {
+        Self::check_meta(path, meta)?;
+        let bad = |m: String| Error::refused(format!("design database {}: {m}", path.display()));
         let mut files = BTreeMap::new();
-        let q = |sql: &str| -> Result<Vec<(String, String, Vec<u8>)>, Error> {
-            c.prepare(sql).and_then(|mut s| s.query_map([], |r| Ok((r.get(0)?, r.get::<_, Option<String>>(1)?.unwrap_or_default(), r.get::<_, Option<Vec<u8>>>(2)?.unwrap_or_default())))?.collect())
-                .map_err(|e| bad(e.to_string()))
-        };
-        for (p, fp, body) in q(r#"SELECT "path", "fingerprint", "body" FROM engine_input ORDER BY "path""#)? {
+        for (p, fp, body) in inputs {
             if fnv_hex(&body) != fp { return Err(bad(format!("{p} is not what its fingerprint says (changed outside the tools?)"))); }
             files.insert(p, body);
         }
         // each case: its lines in order, under the one header
-        let mut cases: BTreeMap<String, String> = BTreeMap::new();
-        for (case, line, _) in q(r#"SELECT "case_id", "line", NULL FROM design_case ORDER BY "case_id", "ord""#)? {
-            let t = cases.entry(case).or_insert_with(|| format!("{CASE_HEADER}\n"));
+        let mut texts: BTreeMap<String, String> = BTreeMap::new();
+        for (case, line) in cases {
+            let t = texts.entry(case).or_insert_with(|| format!("{CASE_HEADER}\n"));
             t.push_str(&line);
             t.push('\n');
         }
-        for (case, text) in cases { files.insert(format!("cases/{case}.csv"), text.into_bytes()); }
+        for (case, text) in texts { files.insert(format!("cases/{case}.csv"), text.into_bytes()); }
         Ok(Design { file: path.to_path_buf(), fingerprint: meta.get("inputs_fingerprint").cloned().unwrap_or_default(),
                     version: meta.get("design_version").filter(|v| !v.is_empty()).cloned(),
                     toolbox: meta.get("toolbox").cloned().unwrap_or_default(), files })
