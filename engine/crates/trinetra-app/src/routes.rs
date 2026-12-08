@@ -1,7 +1,7 @@
 //! What each request does. Reading routes are GET; the three that change something (fly,
 //! quit, and the page's heartbeat) are POST and carry the page's own header.
 //!
-//!   GET  /                 the shell (apps/TRI-NETRA.html, the one application's page)    GET /legacy  the earlier screens
+//!   GET  /                 the shell (apps/TRI-NETRA.html, the one application's page; the earlier screens, /legacy, were removed in S8.16)
 //!   Campaigns, sweeps and soft OILS: campaign.rs (/v1/campaigns, /v1/campaign*, /v1/sweep*, /v1/oils); POST /v1/run takes "set" and fsw "qemu".
 //!   Variations: variation.rs (POST /v1/variation/run); a run flown for a variation keeps variation.json beside its manifest, and
 //!   /v1/runs and /v1/run name it.
@@ -25,7 +25,6 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-static PAGE: &str = include_str!("page.html");
 static SHELL: &str = include_str!("shell.html");
 /// the design database the shell built or was given: it comes before the engine's own design file
 static OPENED: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -39,7 +38,6 @@ pub fn route(r: &Request, port: u16) -> Response {
     if r.path.starts_with("/v1/drive/fs/") { return drive_files(r); }   // S8.11a: the drive's files, in their own block below
     match (r.method.as_str(), r.path.as_str()) {
         ("GET", "/") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: SHELL.as_bytes().to_vec(), extra: vec![] } }
-        ("GET", "/legacy") => { crate::seen(); Response { status: 200, kind: "text/html; charset=utf-8", body: PAGE.as_bytes().to_vec(), extra: vec![] } }
         ("GET", "/v1/design/file") => design_file_bytes(),
         (_, p) if p.starts_with("/v1/flight") => crate::flight::route(r),
         ("GET", "/v1/drive") => drive_groups(),
@@ -555,8 +553,7 @@ mod t {
         let page = route(&req("GET", "/", "", ""), 7788);
         assert!(page.status == 200 && page.kind.starts_with("text/html"));
         assert!(String::from_utf8_lossy(&page.body).contains("tnShell"), "/ is the shell");
-        let legacy = route(&req("GET", "/legacy", "", ""), 7788);
-        assert!(legacy.status == 200 && String::from_utf8_lossy(&legacy.body).contains("tnApp"), "/legacy is the earlier screens");
+        assert_eq!(route(&req("GET", "/legacy", "", ""), 7788).status, 404, "the earlier screens are gone (S8.16): the shell is the one page");
         assert_eq!(route(&req("GET", "/nowhere", "", ""), 7788).status, 404);
         // the design routes: no database open is said by name; a drive is named, never guessed
         std::env::remove_var("TRINETRA_DESIGN");

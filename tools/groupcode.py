@@ -1,31 +1,23 @@
 #!/usr/bin/env python3
 """Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10): every computing row's pseudocode
-wired into one module per group (design/groups), and delivered to each group as a test app (one offline
-page that runs the group's rows in the browser's interpreter and in WebAssembly built from the generated
-Rust). The code is generated from the wiring by tools/engine_build.py (S7.16), folded with the design's
+wired into one module per group (design/groups). The code is generated from the wiring by tools/engine_build.py (S7.16), folded with the design's
 relations into one crate and one MATLAB package (engine/crates/adcs-relations, matlab_sils/+asils/+relations),
 each relation once, and tested there against the interpreter's vectors and the nodes' own.
 
     python3 tools/groupcode.py wire [--design DIR] [--check]
-        each group's computing rows into design/groups/<group>.pc and <group>.wire.json, from the
-        merged design (DIR/design.tndb after tools/group.py merge) or, without DIR, from the design
-        as seeded and carried over (tools/seed_design.py, tools/carry_over.py)
-    python3 tools/groupcode.py deliver [--out dist/test-apps]
-        a test app per group: build/pages/testapp.html with the group's rows, their pseudocode and the
-        WebAssembly module (adcs-relations, built for wasm32-unknown-unknown) inside
+        each group's computing rows into design/groups/<group>.pc and <group>.wire.json, from a
+        design folder's DIR/design.tndb or, without DIR, from the design as seeded and carried over
+        (tools/seed_design.py, tools/carry_over.py)
 
 After `wire`, `python3 tools/engine_build.py gen` writes the code and `cargo test -p adcs-relations` holds it.
-No row's physics is written by hand here: a row with no pseudocode is listed in its group's test app
-as having no code yet, with its owner team. Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
+No row's physics is written by hand here: a row with no pseudocode is wired as having no code yet. Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
 import argparse
-import base64
 import json
 import pathlib
 import re
 import shutil
 import sqlite3
-import subprocess
 import sys
 import tempfile
 
@@ -190,48 +182,12 @@ def _compare(files, check):
     return stale
 
 
-# ------------------------------------------------------------------ test apps
-
-def build_wasm():
-    r = subprocess.run(["cargo", "build", "--locked", "--release", "--target", "wasm32-unknown-unknown", "-p", "adcs-relations"],
-                       cwd=ROOT / "engine", capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit("groupcode: the WebAssembly build failed (rustup target add wasm32-unknown-unknown?)\n" + r.stderr[-3000:])
-    return (ROOT / "engine" / "target" / "wasm32-unknown-unknown" / "release" / "adcs_relations.wasm").read_bytes()
-
-
-def deliver(out):
-    import pages
-    out = pathlib.Path(out)
-    out.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as d:
-        page = pages.build(pathlib.Path(d))["testapp"][0].read_text(encoding="utf-8")
-    wasm = base64.b64encode(build_wasm()).decode()
-    names = json.loads(re.search(r"NAMES: &\[&str\] = &\[(.*?)\];", (CRATE / "src" / "wasm.rs").read_text(), re.S).group(1).join("[]"))
-    made = []
-    for wf in sorted(SRC.glob("*.wire.json")):
-        w = json.loads(wf.read_text(encoding="utf-8"))
-        srcs = [p for p in (SRC / "shared.pc", SRC / f"{w['group']}.pc") if p.exists() and (p.name != "shared.pc" or w.get("shared"))]
-        data = {"wire": w, "sources": [{"file": p.name, "text": p.read_text(encoding="utf-8")} for p in srcs], "names": names}
-        blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-        html = page.replace('<script type="application/json" id="tn-testapp">null</script>', f'<script type="application/json" id="tn-testapp">{blob}</script>', 1) \
-                   .replace('<script type="text/plain" id="tn-groups-wasm"></script>', f'<script type="text/plain" id="tn-groups-wasm">{wasm}</script>', 1)
-        if blob not in html:
-            raise SystemExit("groupcode: the test app page has no place for the group's data")
-        p = out / f"{w['group']}.test-app.html"
-        p.write_text(html, encoding="utf-8")
-        made.append(p)
-    return made
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     w = sub.add_parser("wire")
     w.add_argument("--design")
     w.add_argument("--check", action="store_true")
-    d = sub.add_parser("deliver")
-    d.add_argument("--out", default=str(ROOT / "dist" / "test-apps"))
     a = ap.parse_args(argv)
     if a.cmd == "wire":
         files = wire_files(a.design)
@@ -246,8 +202,6 @@ def main(argv=None):
         rows = sum(len(json.loads(t)["rows"]) for p, t in files.items() if p.suffix == ".json")
         print(f"groupcode: {sum(1 for p in files if p.suffix == '.pc')} group module(s), {rows} computing row(s) wired" + (" (current)" if a.check else ""))
         return 0
-    made = deliver(a.out)
-    print(f"groupcode: {len(made)} test app(s) in {a.out}")
     return 0
 
 

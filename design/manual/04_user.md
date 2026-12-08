@@ -13,7 +13,7 @@ You hand in a question (your case) and get back a report (the result). The repor
 
 - **Your case** is the only thing you edit. The software never guesses a number you left blank: it names the key and stops.
 - **The result** is one file holding every number and plot of the run. Opening it runs nothing.
-- **Asking for something different** is a node form sent to the developer team, or a word with the group lead who owns the node.
+- **Asking for something different** is a word with the group lead who owns the node.
 - **Which release.** The software shows which release of each group it contains; the release notes list every node still UNCONFIRMED.
 
 The user manual in full is in `spec/manual/user/`, starting with *Start here*.

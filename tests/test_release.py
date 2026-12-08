@@ -1,6 +1,6 @@
 """Group releases (docs/RELEASE_PLAN.md P6): the group app's release side (design/js/release.js) on
 the whole seeded design under Node (all 20 groups sealed 1.0, a node of each re-issued and changed and each sealed 1.1,
-a damaged node file made again from a release, a node form imported), then through the page in
+a damaged node file made again from a release, a lead's comment), then through the page in
 Chromium; and every release it wrote held by tools/release.py, a separate checker, which must also
 find each release broken on purpose.
 
@@ -33,31 +33,6 @@ TNDB = ROOT / "engine" / "target" / "release" / "tndb"
 HAVE_TNDB = TNDB.is_file() and os.access(TNDB, os.X_OK)
 PLAYWRIGHT = next((pathlib.Path(p) for p in (os.environ.get("PLAYWRIGHT_MODULE"), "/opt/node22/lib/node_modules/playwright/index.mjs")
                    if p and pathlib.Path(p).is_file()), None)
-FORM_OPEN = '<script type="application/json" id="adcs-node-form">'
-
-
-def filled_form(out_dir):
-    """m2_4's seed node form (spec/tools/forms.py), filled in as a team member would: a requester,
-    an explanation, a test vector from a book, a belief record."""
-    out_dir = pathlib.Path(out_dir)
-    subprocess.run([sys.executable, "tools/forms.py", "seed", "m2_4", "--out", str(out_dir / "forms")], cwd=ROOT / "archive" / "design-1.0" / "spec", check=True, capture_output=True)
-    src = next((out_dir / "forms").glob("*.html"))
-    t = src.read_text(encoding="utf-8")
-    i = t.index(FORM_OPEN) + len(FORM_OPEN)
-    j = t.index("</script>", i)
-    f = json.loads(t[i:j])
-    r = f["request"]
-    r["requested_by"], r["team"] = "Asha", "environment"
-    p = r["proposed"]
-    p["explain"]["simply"] = "Add the Earth's radius to the height."
-    p["relation"]["why"] = "From the form."
-    p["fixtures"] = [{"label": "book", "inputs": {"h": 500000}, "expect": 6878137, "tolerance": 1e-12,
-                      "provenance": "published-source", "source": "vallado2013", "where": "p. 98, eq. 2-58"}]
-    r["derisk"].update({"area": "model", "believed": "The radius is the altitude plus R_E.", "status": "held"})
-    body = json.dumps(f, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    path = out_dir / "m2_4.request.html"
-    path.write_text(t[:i] + body + t[j:], encoding="utf-8")
-    return path
 
 
 @unittest.skipUnless(NODE, "Node.js is needed")
@@ -67,8 +42,7 @@ class Releases(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.d = pathlib.Path(cls.tmp.name)
         seed_design.seed(cls.d / "design", sync=False)
-        form = filled_form(cls.d)
-        cls.run_ = subprocess.run([NODE, str(ROOT / "tests" / "js" / "release.test.mjs"), str(cls.d / "design"), str(form)],
+        cls.run_ = subprocess.run([NODE, str(ROOT / "tests" / "js" / "release.test.mjs"), str(cls.d / "design")],
                                   capture_output=True, text=True, timeout=1200)
 
     @classmethod
@@ -90,22 +64,9 @@ class Releases(unittest.TestCase):
         self.assertEqual(rows[("act", "1.0")], (138, 1))         # gm_0, checked and its stage signed
         self.assertEqual(rows[("act", "1.1")], (138, 1))
 
-    def test_every_group_verifies_and_merges_into_the_design(self):
+    def test_every_group_verifies(self):
         d = self.d / "design"
         self.assertEqual({g: p for g, p in group.verify(d).items() if p}, {})
-        summary, problems = group.merge(d, require_all=True)
-        self.assertEqual(problems, [])
-        self.assertEqual((summary["groups"], summary["nodes"], summary["not_released"]), (20, 734, []))
-        self.assertEqual(tndb.check(d / "design.tndb"), [])
-        self.assertTrue((d / "design.tndb.prev").exists(), "the seeded design database is kept beside it")
-        with sqlite3.connect(d / "design.tndb") as c:
-            self.assertEqual(c.execute("SELECT count(DISTINCT version) FROM design_group").fetchone()[0], 1)
-            self.assertEqual(c.execute("SELECT version FROM design_group LIMIT 1").fetchone()[0], "1.1")
-            self.assertEqual(c.execute("SELECT release FROM design_node WHERE id = 'gm_0'").fetchone()[0], "act 1.1")
-            n_cat = c.execute("SELECT count(*) FROM catalogue_output").fetchone()[0]
-            n_out = sum(len(json.loads(x)["body"]["output"]) for (x,) in c.execute("SELECT content FROM design_node"))
-            self.assertEqual(n_cat, n_out, "the catalogue lists every output of every node")
-            self.assertGreater(n_cat, 0)
         owner, readers, _ = group.impact(d, "m2_4")
         self.assertEqual(owner, "env")
         self.assertTrue(any(g != "env" for _, g, _ in readers), "m2_4 is read across groups")
@@ -117,7 +78,6 @@ class Releases(unittest.TestCase):
             c.execute("UPDATE group_node SET state = 'archived' WHERE id = (SELECT id FROM group_node LIMIT 1)")
         ps = group.verify(d)["catalogue"]
         self.assertTrue(any("is no longer a node of catalogue" in p for p in ps), ps)
-        self.assertEqual(group.merge(d)[0], None)
 
     def broken(self, name, edit):
         """A copy of a release file, changed by edit(conn), and what tools/release.py finds."""
@@ -277,9 +237,8 @@ class Browser(unittest.TestCase):
             d = pathlib.Path(d)
             built = pages.build(d / "pages")
             seed_design.seed(d / "design", sync=False)
-            form = filled_form(d)
             r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "release.test.mjs"), str(built["group"][0]), str(built["node"][0]),
-                                str(d / "design"), str(form), str(d / "out")],
+                                str(d / "design"), str(d / "out")],
                                capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             sys.stdout.write(r.stdout[-3000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])

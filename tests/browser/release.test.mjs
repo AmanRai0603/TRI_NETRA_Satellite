@@ -2,20 +2,19 @@
 // docs/RELEASE_PLAN.md P6 through the page. act (the largest group) shows its progress and is
 // assembled; its stage owner signs a stage; someone who is not the lead is refused the seal; the lead
 // seals act 1.0, re-issues a node, comments on it, renames it and seals 1.1, and compares the two;
-// env imports a node form and seals 1.0; catalogue (the smallest) seals 1.0; in the node app a
+// env seals 1.0; catalogue (the smallest) seals 1.0; in the node app a
 // sealed node opens read-only, saying why. tests/js/release.test.mjs proves the same rules on all
 // 20 groups under Node; this proves the page.
 //
-//   node tests/browser/release.test.mjs GROUP.html NODE.html DESIGN_DIR FORM.html OUT_DIR
-// DESIGN_DIR: a seeded design folder, served and copied into the browser's private folder; FORM.html:
-// a filled node form for m2_4; OUT_DIR gets the folder back (with releases/), for tools/tndb.py,
+//   node tests/browser/release.test.mjs GROUP.html NODE.html DESIGN_DIR OUT_DIR
+// DESIGN_DIR: a seeded design folder, served and copied into the browser's private folder; OUT_DIR gets the folder back (with releases/), for tools/tndb.py,
 // tools/group.py and tools/release.py. tests/test_release.py runs this.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
-const [groupPage, nodePage, design, formPath, outDir] = process.argv.slice(2);
+const [groupPage, nodePage, design, outDir] = process.argv.slice(2);
 const pw = await import(process.env.PLAYWRIGHT_MODULE || "playwright").catch(() => import("/opt/node22/lib/node_modules/playwright/index.mjs"));
 const browser = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const files = [];
@@ -174,22 +173,13 @@ await test("gm_0 re-issued, commented on and renamed; act seals 1.1; 1.0 against
   await page.locator("dialog[open]").last().getByRole("button", { name: "Close" }).click();
 });
 
-await test("env imports a node form into m2_4 and seals 1.0; catalogue, the smallest, seals 1.0", async () => {
+await test("env seals 1.0; catalogue, the smallest, seals 1.0", async () => {
   await group(page, "env");
   await tab(page, "People");
   await as(page, "Lead of env");
   await page.locator("[data-testid=add-member]").click();
   await dlg(page, { "f-name": "Lead of env", "f-role": "lead" }, "Next");
   await impact(page);
-  await tab(page, "Release");
-  const pending = impact(page, ["field(s) filled from the form", "test vector(s) from the form"]);
-  await page.locator("[data-testid=import]").setInputFiles(formPath);
-  await pending;
-  ok(await page.evaluate(async () => {
-    const d = await window.__root.getDirectoryHandle("nodes");
-    const t = new TextDecoder().decode(new Uint8Array(await (await (await d.getFileHandle("m2_4.node.tndb")).getFile()).arrayBuffer()));
-    return t.includes("Add the Earth's radius to the height.");
-  }), "the form's answer is in m2_4's file");
   await tab(page, "Release");
   await page.locator("[data-testid=seal]").click();
   await impact(page, ["releases/env-1.0.tnrel"]);

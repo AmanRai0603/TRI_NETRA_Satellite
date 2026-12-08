@@ -51,7 +51,7 @@ run it; `docs/COMMANDS.md` lists them all.
   finds a hand edit.
 - **A node's content comes from its group's release.** In the design files a node is written by
   its author in the node app, checked by a second engineer, and sealed by its group's lead;
-  `group.py merge` takes sealed releases, and nothing else, into `design.tndb`. The developer
+  `tools/design_build.py` takes sealed releases that pass their checks, and nothing else, into `design.tndb`. The developer
   team never edits node content: a node that should be different goes back to its group.
 - **A result says where it came from.** A run's manifest carries its inputs' fingerprints;
   `adcs results show <run>` prints them.

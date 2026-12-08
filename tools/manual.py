@@ -149,7 +149,7 @@ def tours():
 # ------------------------------------------------------------------ the journey, drawn
 
 STEPS = [("Write", "author", "node app"), ("Check", "second engineer", "node app"), ("Sign stage", "stage owner", "group app"),
-         ("Seal", "group lead", "group app"), ("Build", "developer team", "repository"), ("Accept", "group lead", "test app"),
+         ("Seal", "group lead", "group app"), ("Build", "developer team", "repository"),
          ("Release", "owner", "main")]
 
 
@@ -178,7 +178,7 @@ def journey_svg():
         p.append(f'<text x="{(xa + xb) / 2:.0f}" y="{y - 6}" text-anchor="middle" font-size="12" fill="#475569">{label}</text>')
     back(1, 0, top + bh + 34, "an edit takes the signature off")
     back(3, 0, top + bh + 70, "re-issue opens a sealed node again")
-    back(5, 3, top + bh + 34, "not accepted: back with reasons")
+    back(4, 3, top + bh + 34, "fails its checks: back with reasons")
     p.append("</svg>")
     return "\n".join(p) + "\n"
 

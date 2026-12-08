@@ -13,7 +13,7 @@ scenarios), read with the standard library's sqlite3 and nothing to install.
 
     python -m trinetra_adcs.design [groups | nodes GROUP | node ID | cases | case ID | scenarios]
 
-The file is opened read-only; nothing here writes it (the group app and tools/group.py merge do).
+The file is opened read-only; nothing here writes it (tools/design_build.py and the application do).
 A file that is not a design database, or one older than the engine's inputs (format version 2),
 is refused by name.
 
@@ -47,7 +47,7 @@ def cannot_run(meta, version=None):
         except ImportError:  # a checkout: the repository's VERSION
             f = pathlib.Path(__file__).resolve().parents[2] / "VERSION"
             version = f.read_text().strip() if f.is_file() else None
-    rebuild = "rebuild it (python3 tools/seed_design.py, or tools/group.py merge)"
+    rebuild = "rebuild it (python3 tools/design_build.py, or tools/seed_design.py)"
     t = meta.get("toolbox")
     if not t:
         return f"it names no toolbox: built before designs said what they need; {rebuild}"

@@ -644,7 +644,7 @@ def main(argv=None):
     d = design_folder(a.dir)
     if not (d / "design.tndb").is_file():
         raise SystemExit(f"evaluate: {d} has node files but no design.tndb, which holds the cases "
-                         "(build it: python3 tools/seed_design.py, or tools/group.py merge)")
+                         "(build it: python3 tools/design_build.py, or tools/seed_design.py)")
     res = [evaluate(d, c) for c in cases]
     out = pathlib.Path(a.out)
     prev = json.loads((out / "evaluation.json").read_text()) if (out / "evaluation.json").exists() else None

@@ -102,14 +102,13 @@
 | [`adcs-sim scenario-schema`](#adcs-sim-scenario-schema) | The scenario schema for the MATLAB twin: every scenario key the engine reads, with its type, written from the engine's own table so the twin refuses exactly what the engine refuses. |
 | [`pcode.py pcode`](#pcodepy-pcode) | Pseudocode v2 (docs/PSEUDOCODE_V2.md): check a file (units, types, every output set, no recursion), run a function in the interpreter, and write or check everything it makes of itself: the language's self-test as a Rust crate and a MATLAB package with test vectors from the interpreter, the flight algorithms (fsw/pseudocode/*.pc) as test vectors for the C and Rust flight software, the MATLAB runtime, and the browser checker page. gen --check also holds the physics (spec/physics/*.pc, whose code tools/engine_build.py writes into adcs-relations) to spec/plan/physics.toml; fixtures runs the seeded, sourced test vectors of the physics rows. |
 | [`pages.py pages`](#pagespy-pages) | The offline pages (TRI-NETRA Files today; the node and group apps next): each one HTML file that runs from disk, with SQLite in WebAssembly, the fonts and the component set inside it and nothing loaded from anywhere. check builds them into a scratch folder and refuses a vendored file that is not the pinned one, a page that makes its own controls or styles, and anything that would load from an outside host. |
-| [`groupcode.py groupcode`](#groupcodepy-groupcode) | Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from the merged releases or from the design as seeded and carried; deliver builds a test app per group, with the WebAssembly of the relations crate. The code itself is generated from the wiring by tools/engine_build.py gen (engine/crates/adcs-relations and +asils/+relations, folded with the design's relations, each relation once; S7.16) and tested by cargo test -p adcs-relations. |
+| [`groupcode.py groupcode`](#groupcodepy-groupcode) | Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from a design folder's design.tndb or from the design as seeded and carried (the test apps that deliver built were removed in S8.16). The code itself is generated from the wiring by tools/engine_build.py gen (engine/crates/adcs-relations and +asils/+relations, folded with the design's relations, each relation once; S7.16) and tested by cargo test -p adcs-relations. |
 | [`engine_wasm.py engine-wasm`](#engine_wasmpy-engine-wasm) | The engine in the page (docs/S8_INVENTORY.md S8.14, decision D2): the time engine with the Rust flight software (engine/crates/adcs-web) built for wasm32-unknown-unknown, with the same toolchain as the relations crate's WebAssembly (cargo and rustup's target; a missing target is refused by name); page writes every offline page (tools/pages.py build) with the engine in the shell, apps/TRI-NETRA.html, gzip-compressed and base64-encoded in its place (<script id="tn-engine-wasm">), so the page flies a case of the design it has open from disk, with no installed application. The installed application's copy of the shell keeps the place empty (it flies the native engine). What the page flies is held to the native engine by tests/test_engine_wasm.py (DR-vv-003: a run on another libm). |
 | [`done_when.py done-when`](#done_whenpy-done-when) | S8's done-when, line by line (docs/S8_INVENTORY.md S8.15): docs/S8_DONE_WHEN.toml names, for every done-when line of the plan (S8), every workflow W1-W16, every row of bringing data in (section 7), every ease-of-use point (section 8), every workspace (section 4) and every capability step S8.3-S8.14, the tests that drive it installed (through trinetra-app) and as a page (apps/TRI-NETRA.html, file://) and on which data. check refuses, by name, a source line the ledger lacks, a line no source holds, a test that does not exist, a mode with no test and no reason (D2's page refusals name their test), a line on one data alone without why; a line owed is said by name (--strict fails on it). run runs every Python test the ledger names and fails one that is skipped (CI's done-when job). |
-| [`group.py group`](#grouppy-group) | The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; merge takes every latest release into design.tndb with the catalogue of every output (the contract at every group boundary); impact lists who reads a node, across groups. |
-| [`delivery.py delivery`](#deliverypy-delivery) | Test, deliver, accept, ship (docs/RELEASE_PLAN.md P12, docs/DELIVERY.md): a group's sealed release delivered in its wave's order, with its generated code checked to be the release's, its tests run, its test app and a note; its lead accepts it in the group app; the shipping record says, group by group, who accepted which version, and which group ships visibly UNCONFIRMED and why. |
+| [`group.py group`](#grouppy-group) | The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; impact lists who reads a node, across groups. |
 | [`evaluate.py evaluate`](#evaluatepy-evaluate) | Every row of the design evaluated for a case, or shown as not computed and why; every KPI closure answered or blocked by name (docs/RELEASE_PLAN.md P13). A row's value is stated by the case (from design.tndb, in SI) or by the design (a stated block's value.number in its output's unit, or value.list), computed by its pseudocode in the interpreter (with the modules it uses) from the rows its inputs name (an element of an array, one output of a supplier's function, in the unit the function takes), or supplied as evidence by the selected design's Monte Carlo; a row computed during a run (its inputs the run's, code.run_inputs) says so; a closure compares its requirement with its evidence or its analysis row in the requirement's sense. |
 | [`end_to_end.py end-to-end`](#end_to_endpy-end-to-end) | Both cases through everything from the design database (docs/RELEASE_PLAN.md P13, docs/END_TO_END.md): the design loop and the case's campaigns with every engine run reading its inputs from design.tndb alone (TRINETRA_DESIGN), every number held to the one stored before, every row and closure evaluated, the traceability. |
-| [`release_notes.py release-notes`](#release_notespy-release-notes) | The release notes' generated part (docs/RELEASE_PLAN.md P14): what ships, group by group, from the shipping record (tools/delivery.py ship), and every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. |
+| [`release_notes.py release-notes`](#release_notespy-release-notes) | The release notes' generated part (docs/RELEASE_PLAN.md P14): every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.) |
 | [`manual.py manual`](#manualpy-manual) | The apps' manual (design/manual/: a guide per role, the journey of a node, the glossary, the guide to TRI-NETRA Files, and the tours in tours.toml) written as design/js/manual.js, which every app opens in place with Help, and the journey diagram as design/manual/journey.svg. --check says whether both are current and holds the rules: every page starts with its one line (the explanation standard), every tour target is in its app, every field, choice and set of checks in the apps has help beside it. |
 | [`node_catalog.py node_catalog`](#node_catalogpy-node_catalog) | The node app's catalogue (design/js/node_catalog.js), written from the spec: the units and the quantities each measures, the physics relations, the sources, the evidence metrics and rungs, the provenance and belief words, the tags and every row of the tree with its label, kind, quantity, unit and layer. The node app offers these as its choices, so they are never typed by hand. --check says whether the committed file is current. |
 | [`evidence_files.py evidence`](#evidence_filespy-evidence) | The evidence files the closures and the health map read outside the design database, for the cases, as one JSON ({files: {path: JSON}}): the design loop's Monte Carlo and its selection, the campaigns' summaries and the definition of each edge campaign, the metric kinds, and the sensitivity studies. The page computes from this as tools/evaluate.py and tools/health.py do from the same files; the installed app serves the same at /v1/evidence. A file that is not there is not in it. |
@@ -2014,20 +2013,19 @@ The offline pages (TRI-NETRA Files today; the node and group apps next): each on
 
 ## groupcode.py groupcode
 
-Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from the merged releases or from the design as seeded and carried; deliver builds a test app per group, with the WebAssembly of the relations crate. The code itself is generated from the wiring by tools/engine_build.py gen (engine/crates/adcs-relations and +asils/+relations, folded with the design's relations, each relation once; S7.16) and tested by cargo test -p adcs-relations.
+Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from a design folder's design.tndb or from the design as seeded and carried (the test apps that deliver built were removed in S8.16). The code itself is generated from the wiring by tools/engine_build.py gen (engine/crates/adcs-relations and +asils/+relations, folded with the design's relations, each relation once; S7.16) and tested by cargo test -p adcs-relations.
 
-    python3 tools/groupcode.py wire [--design DIR] [--check] | deliver [--out DIR]
+    python3 tools/groupcode.py wire [--design DIR] [--check]
 
 **Steps**
 
 1. wire: read the design's nodes, group their pseudocode, refuse a function written two ways
-2. deliver: build the relations crate for wasm32-unknown-unknown and one offline test app per group
 
-- **Reads:** `DIR/design.tndb or the seeded and carried design`; `design/groups/`; `engine/crates/adcs-relations/src/wasm.rs (the test apps' names)`
-- **Writes:** `design/groups/`; `dist/test-apps/ (deliver)`
-- **Starts:** node; cargo build --target wasm32-unknown-unknown -p adcs-relations (deliver)
+- **Reads:** `DIR/design.tndb or the seeded and carried design`; `design/groups/`
+- **Writes:** `design/groups/`
+- **Starts:** node
 - **Checks:** wire --check: the wiring is current (tools/engine_build.py gen --check holds the code generated from it)
-- **Undo:** wire writes generated files only: `git checkout -- design/groups` puts back the committed ones, or run it again. deliver: delete dist/test-apps/.
+- **Undo:** wire writes generated files only: `git checkout -- design/groups` puts back the committed ones, or run it again.
 - **Code:** `tools/groupcode.py`
 
 ## engine_wasm.py engine-wasm
@@ -2070,9 +2068,9 @@ S8's done-when, line by line (docs/S8_INVENTORY.md S8.15): docs/S8_DONE_WHEN.tom
 
 ## group.py group
 
-The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; merge takes every latest release into design.tndb with the catalogue of every output (the contract at every group boundary); impact lists who reads a node, across groups.
+The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; impact lists who reads a node, across groups.
 
-    python3 tools/group.py check DIR | list DIR | verify DIR | merge DIR [--require-all] | impact DIR NODE
+    python3 tools/group.py check DIR | list DIR | verify DIR | impact DIR NODE
 
 **Steps**
 
@@ -2080,39 +2078,14 @@ The structure of a design folder (structure/ and nodes/, as tools/seed_design.py
 2. read every node file and compare it with its group
 3. list every problem
 4. verify: check every group's latest release with tools/release.py and against the folder
-5. merge: write every latest release into design.tndb with the catalogue of outputs, keeping the previous one as design.tndb.prev
-6. impact: follow the edges from a node across groups
+5. impact: follow the edges from a node across groups
 
 - **Reads:** `DIR/structure/`; `DIR/nodes/`; `DIR/releases/`
-- **Writes:** `DIR/design.tndb (merge only)`; `DIR/design.tndb.prev (merge only)`
+- **Writes:** nothing
 - **Starts:** nothing
-- **Checks:** the structure rules over a design folder; verify: a release against its group; merge: every group's latest release
-- **Undo:** check, list, verify, impact: nothing. merge: delete or restore the design.tndb it wrote (it keeps the previous one as design.tndb.prev).
+- **Checks:** the structure rules over a design folder; verify: a release against its group
+- **Undo:** It writes nothing.
 - **Code:** `tools/group.py`
-
-## delivery.py delivery
-
-Test, deliver, accept, ship (docs/RELEASE_PLAN.md P12, docs/DELIVERY.md): a group's sealed release delivered in its wave's order, with its generated code checked to be the release's, its tests run, its test app and a note; its lead accepts it in the group app; the shipping record says, group by group, who accepted which version, and which group ships visibly UNCONFIRMED and why.
-
-    python3 tools/delivery.py deliver DIR [GROUP ...] [--wave A..E] [--no-test] [--out-of-order REASON] | status DIR [--json] | ship DIR [--out FILE] [--require-accepted]
-
-**Steps**
-
-1. deliver: verify the releases (tools/group.py verify) and the wave order
-2. merge every release into design.tndb
-3. check the generated code is the release's wiring (tools/groupcode.py)
-4. run the group's tests (cargo test -p adcs-relations)
-5. build its test app
-6. write deliveries/<group>-<version>.delivery.json and .md
-7. status: released, delivered, accepted, wave by wave
-8. ship: the shipping record (JSON and Markdown)
-
-- **Reads:** `DIR/structure/`; `DIR/releases/`; `DIR/deliveries/`; `design/groups/`; `design/groups.toml`
-- **Writes:** `DIR/design.tndb (deliver)`; `DIR/deliveries/<group>-<version>.delivery.json, .md, .test-app.html (deliver)`; `FILE and FILE.md (ship --out)`
-- **Starts:** cargo test -p adcs-relations; cargo build --target wasm32-unknown-unknown -p adcs-relations
-- **Checks:** the release passes verify; earlier waves delivered first; the generated code is the release's; the tests pass (recorded); an acceptance is by the lead and names the release's and the delivery's fingerprints
-- **Undo:** deliver: delete the delivery's three files from deliveries/ (and restore design.tndb.prev). status: nothing. ship: delete the files it wrote. An acceptance is a signature in the group file; a later release needs its own.
-- **Code:** `tools/delivery.py`
 
 ## evaluate.py evaluate
 
@@ -2160,20 +2133,19 @@ Both cases through everything from the design database (docs/RELEASE_PLAN.md P13
 
 ## release_notes.py release-notes
 
-The release notes' generated part (docs/RELEASE_PLAN.md P14): what ships, group by group, from the shipping record (tools/delivery.py ship), and every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers.
+The release notes' generated part (docs/RELEASE_PLAN.md P14): every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.)
 
-    python3 tools/release_notes.py [--design DIR] [--check]
+    python3 tools/release_notes.py [--check]
 
 **Steps**
 
-1. make the shipping record of the design that ships (default: seeded and carried over)
-2. read the gap register
-3. write the part between the markers
+1. read the gap register
+2. write the part between the markers
 
-- **Reads:** `docs/ADCS_GAPS.md`; DIR (a design folder)
+- **Reads:** `docs/ADCS_GAPS.md`
 - **Writes:** `docs/RELEASE_NOTES.md`
 - **Starts:** nothing
-- **Checks:** --check: the notes are what the records make; every group named accepted or UNCONFIRMED with why
+- **Checks:** --check: the notes are what the records make
 - **Undo:** It writes a generated part only: `git checkout -- docs/RELEASE_NOTES.md`.
 - **Code:** `tools/release_notes.py`
 

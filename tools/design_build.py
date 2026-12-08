@@ -9,7 +9,7 @@ with its group file and releases/, and cases/.
 
 What it writes:
   - design.tndb (format 3): every group's release it used (design_group), every node as released
-    (design_node, as tools/group.py merge writes it), the wires, the catalogue of outputs, which
+    (design_node, as the 1.0 merge wrote it), the wires, the catalogue of outputs, which
     design this is (design_release: kind "today", with the releases it used) and what it needs to run
     (toolbox, application); and the engine's inputs: every case line by line (design_case) and every
     file under data/ (engine_input), each GENERATED from the design's own blocks and case files.

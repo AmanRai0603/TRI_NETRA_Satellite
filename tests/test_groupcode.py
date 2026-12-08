@@ -1,19 +1,16 @@
 """Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, tools/groupcode.py) and generated with the design's
 relations into one crate (tools/engine_build.py, S7.16): the wiring in design/groups/ is the design's, the generated Rust,
 WebAssembly face and MATLAB are current and the crate a workspace member, every computing row with pseudocode is in the
-generated code (no physics written by hand), each relation once, the Rust reproduces the interpreter on every drawn vector
-and every node's own test vectors, and every group's test app passes in the browser, in the interpreter and in WebAssembly
-alike.
+generated code (no physics written by hand), each relation once, and the Rust reproduces the interpreter on every drawn
+vector and every node's own test vectors. (The groups' test apps, which ran the rows in the browser's interpreter and in
+WebAssembly, were removed with the 1.0 delivery path in S8.16.)
 
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
 import json
-import os
 import pathlib
 import shutil
 import subprocess
-import sys
-import tempfile
 import unittest
 
 import _path  # puts tools/ on the import path
@@ -23,13 +20,6 @@ import groupcode
 _ = _path  # imported for its effect: tools/ on sys.path
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NODE, CARGO = shutil.which("node"), shutil.which("cargo")
-PLAYWRIGHT = next((pathlib.Path(p) for p in (os.environ.get("PLAYWRIGHT_MODULE"), "/opt/node22/lib/node_modules/playwright/index.mjs")
-                   if p and pathlib.Path(p).is_file()), None)
-
-
-def wasm_target():
-    r = subprocess.run(["rustup", "target", "list", "--installed"], capture_output=True, text=True) if shutil.which("rustup") else None
-    return bool(r and "wasm32-unknown-unknown" in r.stdout)
 
 
 @unittest.skipUnless(NODE, "Node.js is needed (the pseudocode runs as JavaScript)")
@@ -73,18 +63,6 @@ class Generated(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr[-3000:])
         fx = json.loads((groupcode.CRATE / "tests" / "fixtures.json").read_text())
         self.assertGreater(len(fx), 0)
-
-
-@unittest.skipUnless(NODE and PLAYWRIGHT and CARGO and wasm_target(), "Node.js, Playwright, cargo and the wasm32-unknown-unknown target are needed for the test apps")
-class TestApps(unittest.TestCase):
-    def test_every_groups_test_app_passes_in_the_browser(self):
-        with tempfile.TemporaryDirectory() as d:
-            made = groupcode.deliver(d)
-            self.assertEqual(len(made), 20)
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "testapp.test.mjs"), d], capture_output=True, text=True, timeout=900,
-                               env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
-            sys.stdout.write(r.stdout[-2000:])
-            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
 
 
 if __name__ == "__main__":

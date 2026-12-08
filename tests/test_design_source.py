@@ -156,30 +156,6 @@ class Inputs(unittest.TestCase):
             p.terminate()
             p.wait(timeout=10)
 
-    @unittest.skipUnless(APP.is_file() and NODE and PLAYWRIGHT, "the app, Node.js and Playwright are needed for the page's browser test")
-    def test_the_app_page_flies_and_draws_from_the_database(self):
-        bare = self.d / "bare_page"
-        bare.mkdir()
-        (bare / "pop").symlink_to(ROOT / "matlab_sils" / "pop")
-        port = 7913
-        p = subprocess.Popen([str(APP)], cwd=self.d, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                             env={**os.environ, "ADCS_ROOT": str(bare), "TRINETRA_DESIGN": str(self.db), "TRINETRA_PORT": str(port),
-                                  "TRINETRA_NO_BROWSER": "1", "TRINETRA_STORE": str(self.d / "store_page")})
-        try:
-            for _ in range(100):
-                try:
-                    urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/version", timeout=2)
-                    break
-                except OSError:
-                    time.sleep(0.1)
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "app.test.mjs"), f"http://127.0.0.1:{port}"], capture_output=True, text=True,
-                               timeout=600, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
-            sys.stdout.write(r.stdout[-2000:])
-            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-        finally:
-            p.terminate()
-            p.wait(timeout=10)
-
 
 if __name__ == "__main__":
     unittest.main()

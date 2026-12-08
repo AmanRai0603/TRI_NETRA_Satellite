@@ -1,5 +1,7 @@
 # Test, deliver, accept, ship
 
+> **Retired in S8.16** (docs/PLAN_2_0.md §S8 "It replaces", decision D7): `tools/delivery.py`, its test, the test apps and the lead's acceptance in the group app were removed. In 2.0 the integration record inside each released design takes the place of `deliveries/` and the five waves (docs/OPERATING_2_0.md). This page is kept as the record of 1.0.0.
+
 **In one line:** each group's sealed release is tested and delivered by the developer side, in five waves in dependency order; its lead accepts the delivery in the group app; what ships says, group by group, who accepted which version, and which group goes visibly UNCONFIRMED and why (`tools/delivery.py`, `docs/RELEASE_PLAN.md` P12).
 
 ## Say it simply

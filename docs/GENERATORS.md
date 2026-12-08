@@ -57,7 +57,7 @@ Every value is passed in SI (metres, kilograms, seconds), whatever unit the pseu
 |---|---|
 | The Rust is the pseudocode | every drawn vector reproduced (`tests/vectors.rs`) |
 | The twin is the pseudocode | the same vectors in Octave (`matlab_sils/tests/run_all_tests.m`, `t_physics_vectors`) |
-| The browser's WebAssembly is the Rust | it is the Rust, compiled for `wasm32-unknown-unknown`; the test apps compare it with the interpreter (`tests/browser/testapp.test.mjs`) |
+| The browser's WebAssembly is the Rust | it is the Rust, compiled for `wasm32-unknown-unknown`; nothing compares it with the interpreter in a browser since S8.16 removed the test apps (`tests/browser/testapp.test.mjs`) that did |
 | The pseudocode is right | the node's own test vectors, answers from outside the code |
 | Nothing is hand-written | every computing row with pseudocode is in the generated code (`tests/test_groupcode.py`); the generated files say "do not edit" and `gen --check` finds an edit |
 | Today's numbers are unchanged | the generated crate sits beside the engine; `check_all` flies the engine's own tests and parity as before |
