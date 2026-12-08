@@ -1,0 +1,677 @@
+# S8's done-when, line by line (S8.15 in docs/S8_INVENTORY.md). Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
+#
+# "Done when CI drives, on the converted design and on the example group, installed and as a page, the listed workflows"
+# (docs/PLAN_2_0.md S8). Every line of the sources is here: the plan's done-when (P1-P7), the workflows W1-W16 of
+# docs/OPERATING_2_0.md section 11, the rows of section 7 (bringing data in, D7.n), the points of section 8 (ease of use,
+# E8.n), the workspaces of section 4 (WS), and the capability steps S8.3-S8.14 of docs/S8_INVENTORY.md. `text` is the
+# source's own words; `python3 tools/done_when.py check` refuses a line the sources hold and this file does not, a line
+# with no test in a mode, a test that does not exist, and a line without its data; `run` runs every test named here and
+# fails a skipped one (CI's done-when job).
+#
+#   installed     the tests that drive it through the trinetra-app binary (the page it serves, its routes, its store)
+#   page          the tests that drive it in apps/TRI-NETRA.html from file:// (the shell tools/pages.py builds; the engine in
+#                 it for S8.14, tools/engine_wasm.py page)
+#   page_refuses  D2: the page cannot do it and says so by name, with the installed app; the tests that check the refusal
+#   data          converted = tests/regression/design.tndb (the converted design); example = tests/fixtures/example_group
+#                 (and the drives cut from it: its integration variant, tools/example_group.py variant)
+#   owed          what no test can drive until product code exists, with why; reported by name on every check
+#   same_as       a line made of other lines: driven where they are, owed where they are
+#   outside_app   a developer's workflow that is not a screen of the application, with the tests that hold it (held_by)
+# A test is `tests/<file>.py::Class::method` (what runs) or `tests/browser/<file>.test.mjs: <its title>` (the step in it).
+
+# ---------------------------------------------------------------- docs/PLAN_2_0.md S8, done when
+
+[[line]]
+id = "P1"
+source = "docs/PLAN_2_0.md S8 Done when"
+text = "opening the database and building today's design;"
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::ShellBrowser::test_the_shell_opens_a_database_a_drive_and_builds_through_the_app",
+             "tests/browser/shell.test.mjs: (c) served by the installed app, it builds today's design from the drive and shows the same header",
+             "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link_installed",
+             "tests/test_pages.py::AppDesignRoutes::test_build_serves_the_file_and_refuses_by_name"]
+page = ["tests/test_pages.py::ShellBrowser::test_the_shell_without_the_app_still_opens_a_database_and_a_drive",
+        "tests/browser/shell.test.mjs: (a) from file://, it opens the converted design and shows the five workspaces and the header",
+        "tests/browser/shell.test.mjs: (b) it opens the example group's drive and reads the design built in it"]
+page_refuses = ["tests/browser/shell.test.mjs: (b) a drive with no built design says by name that the installed app builds it"]
+page_refuses_why = "the page opens a database and a drive's built design; building today's design from a drive runs tools/design_build.py, which the installed app does"
+note = "The page opens both; building is the installed app's, and the page says so by name."
+
+[[line]]
+id = "P2"
+source = "docs/PLAN_2_0.md S8 Done when"
+text = "the health map traced from a failing closure to its cause;"
+data = ["converted"]
+data_why = "the example group's cut holds no closure (its 7 nodes are fdir's and fsw's parameter table); its red marks are traced to their cause and owner in W6"
+installed = ["tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado_installed"]
+page = ["tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado",
+        "tests/browser/health.test.mjs: ${C.id}: a blocked closure is walked step by step to its cause"]
+
+[[line]]
+id = "P3"
+source = "docs/PLAN_2_0.md S8 Done when"
+text = "a case, a campaign and a soft-OILS run flown, with their results and report;"
+data = ["converted"]
+data_why = "the example group's design holds no scenario to fly (one engine input, no data/scenarios/): the engine flies the converted design"
+installed = ["tests/test_pages.py::RunBrowser::test_fly_list_open_and_name_the_design_and_flight_image",
+             "tests/browser/run.test.mjs: (b) the installed app flies a short run into a temporary store",
+             "tests/test_pages.py::CampaignBrowser::test_campaign_sweep_and_soft_oils",
+             "tests/browser/campaign.test.mjs: (b) a campaign is listed",
+             "tests/browser/campaign.test.mjs: (d) soft OILS: the run with its CPU load and deadline margin"]
+page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
+        "tests/browser/wasmrun.test.mjs: (c) a case flies in the browser"]
+page_refuses = ["tests/browser/wasmrun.test.mjs: (a) from file://, the page flies a case itself and names what it cannot fly",
+                "tests/browser/campaign.test.mjs: (a) from file://, campaigns, sweeps and soft OILS each say they need the installed app"]
+page_refuses_why = "D2: campaigns and soft OILS need the installed app (the engine's campaign and QEMU with the firmware); the page flies a case with the Rust flight software"
+owed = [{mode = "page", why = "a case flown in the page has its result and channels saved as files, and no figures or report: adcs-plot is not in the WebAssembly build and a page has no store (S8.14's left)"}]
+
+[[line]]
+id = "P4"
+source = "docs/PLAN_2_0.md S8 Done when"
+text = "a variation flown and its impact shown on the closures and KPIs;"
+data = ["converted"]
+data_why = "a variation is of a case the engine flies, and its impact is on closures and KPIs: the example group's cut holds neither"
+installed = ["tests/test_pages.py::VariationBrowser::test_a_variation_its_run_and_its_impact",
+             "tests/browser/variation.test.mjs: (b) installed: the saved variation opened and flown beside its base"]
+page = ["tests/test_pages.py::VariationBrowser::test_a_variation_its_run_and_its_impact",
+        "tests/browser/variation.test.mjs: (a) from file://: a variation made, a bad key refused by name, its impact on the closures and budgets",
+        "tests/test_variation.py::VariationImpact::test_the_closures_and_nodes_that_move_equal_health_py_on_the_design_with_the_variation_in"]
+owed = [{mode = "page", why = "the page shows a variation's impact and saves it, and says flying it needs the installed app: the Variations view does not fly through the page's WebAssembly engine (S8.14 flies Explore, Run only)"}]
+
+[[line]]
+id = "P5"
+source = "docs/PLAN_2_0.md S8 Done when"
+text = "a flight parameter changed in a variation and flown in soft OILS;"
+data = ["converted"]
+data_why = "soft OILS flies the converted design's flight software; the example group's cut holds no scenario"
+installed = ["tests/test_pages.py::VariationBrowser::test_a_variation_its_run_and_its_impact",
+             "tests/browser/variation.test.mjs: (c) a flight parameter changed and flown in soft OILS"]
+page_refuses = ["tests/browser/variation.test.mjs: (a) from file://: a variation made"]
+page_refuses_why = "D2: soft OILS (QEMU and the firmware) is the installed app's; the page's Variations view says flying needs it, naming soft OILS"
+note = "tools/done_when.py run sets TRINETRA_REQUIRE_OILS=1: there the refusal path fails, the run must fly on QEMU."
+
+[[line]]
+id = "P6"
+source = "docs/PLAN_2_0.md S8 Done when"
+text = "a flight image built and sealed;"
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::FlightBrowser::test_build_seal_and_sign_through_the_page",
+             "tests/browser/flight.test.mjs: (b) the seal keeps the image",
+             "tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+             "tests/browser/w8w13.test.mjs: app: W8: the system engineer releases the design with its flight image"]
+page_refuses = ["tests/browser/flight.test.mjs: (a) from file://, the Flight build view says it needs the installed app",
+                "tests/browser/w8w13.test.mjs: page: W8: the integration checks on today's design, each with its lines; the flight images need the installed application"]
+page_refuses_why = "D2: the flight build compiles the flight software with the installed app's toolchains"
+note = "On the converted design (Explore, Flight build, signed with the example group's key) and on the example group's integration variant (W8's flight image)."
+
+[[line]]
+id = "P7"
+source = "docs/PLAN_2_0.md S8 Done when"
+text = "every editing workflow of W1 to W13 on the example group (a second writer stopped, a seal seen by a second person, a refused release replaced and marked, an objection answered, a breakdown that reproduces its node's cases and one that does not, a new group mounted, a design released with its flight images, a programme decision taken back, each way of bringing data in), ready for the ownership stage."
+same_as = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13",
+           "D7.1", "D7.2", "D7.3", "D7.4", "D7.5", "D7.6", "D7.7", "D7.8", "D7.9", "D7.10"]
+
+# ---------------------------------------------------------------- docs/OPERATING_2_0.md section 11: the work, W1 to W16
+
+[[line]]
+id = "W1"
+source = "docs/OPERATING_2_0.md §11"
+text = "The system sets the frame"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5); the converted design is a database, not a drive anyone signs on"
+installed = ["tests/test_pages.py::WriteBrowser::test_the_installed_app_writes_the_same_files_through_its_routes",
+             "tests/browser/w1w3.test.mjs: the installed app: W1 the owner sets the frame and mounts through the app's routes",
+             "tests/browser/w1w3.test.mjs: the installed app: the same screens write the drive through the app's routes"]
+page = ["tests/test_pages.py::WriteBrowser::test_w1_to_w3_on_the_example_drive",
+        "tests/browser/w1w3.test.mjs: W1: the owner sets a frame and mounts",
+        "tests/browser/w1w3.test.mjs: W2: the owner starts a group"]
+note = "Mounts, a deputy, the checker and the base, and a group started (W1 step 2). W1's allocations, budgets and shared cases are set in the design's nodes (W3), its declared loop shown in System (S8.8)."
+
+[[line]]
+id = "W2"
+source = "docs/OPERATING_2_0.md §11"
+text = "A subsystem sets its own frame"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_installed",
+             "tests/test_pages.py::WriteBrowser::test_the_installed_app_writes_the_same_files_through_its_routes"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_in_the_page",
+        "tests/browser/w8w13.test.mjs: page: W2: the owner issues nodes into fdir",
+        "tests/test_pages.py::WriteBrowser::test_w1_to_w3_on_the_example_drive",
+        "tests/browser/w1w3.test.mjs: W2: a node given to an engineer"]
+
+[[line]]
+id = "W3"
+source = "docs/OPERATING_2_0.md §11"
+text = "A node is written, every day"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::WriteBrowser::test_the_installed_app_writes_the_same_files_through_its_routes",
+             "tests/browser/w1w3.test.mjs: the installed app: the same screens write the drive through the app's routes, and a second writer is stopped there too"]
+page = ["tests/test_pages.py::WriteBrowser::test_w1_to_w3_on_the_example_drive",
+        "tests/browser/w1w3.test.mjs: W3: the node engineer signs the day's work",
+        "tests/browser/w1w3.test.mjs: a second writer is stopped by the name of the one who holds the node"]
+
+[[line]]
+id = "W4"
+source = "docs/OPERATING_2_0.md §11"
+text = "A contract changes"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::SealBrowser::test_the_installed_app_seals_and_rebuilds_todays_design",
+             "tests/browser/w4w5.test.mjs: the installed app: the group is sealed through the app's routes, today's design is rebuilt with it, and a contract change is written and refused at the seal"]
+page = ["tests/test_pages.py::SealBrowser::test_w4_and_w5_on_the_example_drive",
+        "tests/browser/w4w5.test.mjs: W4: the owner proposes a contract change",
+        "tests/browser/w4w5.test.mjs: W4: the reader's page shows the change until the reader acknowledges it"]
+
+[[line]]
+id = "W5"
+source = "docs/OPERATING_2_0.md §11"
+text = "A subsystem seals, and its work joins today's design"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::SealBrowser::test_the_installed_app_seals_and_rebuilds_todays_design",
+             "tests/browser/w4w5.test.mjs: the installed app: W5 a second person opening the drive in the app sees the seal"]
+page = ["tests/test_pages.py::SealBrowser::test_w4_and_w5_on_the_example_drive",
+        "tests/browser/w4w5.test.mjs: W5: the owner seals the group",
+        "tests/browser/w4w5.test.mjs: W5: a second person opening the drive sees the seal"]
+note = "Today's design is rebuilt with the seal in the installed app; the page says it cannot rebuild it (it builds nothing, P1)."
+
+[[line]]
+id = "W6"
+source = "docs/OPERATING_2_0.md §11"
+text = "Everyone looks at today's design, and discusses it"
+data = ["example"]
+data_why = "the red marks of releases are on a drive (D5); the health map of the converted design is P2"
+installed = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive",
+        "tests/browser/w6w13.test.mjs: W6 and W11: the red mark is traced to its cause and its owner"]
+
+[[line]]
+id = "W7"
+source = "docs/OPERATING_2_0.md §11"
+text = "Values that move are answered"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive_installed",
+             "tests/test_pages.py::IntegrateBrowser::test_the_installed_app_raises_seals_rebuilds_and_answers"]
+page = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive",
+        "tests/browser/w6w13.test.mjs: W7: fsw's subsystem engineer sees the release in My work and answers object",
+        "tests/browser/w6w13.test.mjs: W7: the system engineer decides on the objection"]
+
+[[line]]
+id = "W8"
+source = "docs/OPERATING_2_0.md §11"
+text = "The system engineer releases the design"
+data = ["example"]
+data_why = "the design is released from a drive (the example group's integration variant) by the system engineer's key (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+             "tests/browser/w8w13.test.mjs: app: W8: the system engineer releases the design with its flight image",
+             "tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_installed"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_in_the_page",
+        "tests/browser/w8w13.test.mjs: page: W8: the integration checks on today's design",
+        "tests/browser/w8w13.test.mjs: page: W8: a base that no longer fits refuses the release whole"]
+page_refuses = ["tests/browser/w8w13.test.mjs: page: W8: the integration checks on today's design, each with its lines; the flight images need the installed application"]
+page_refuses_why = "D2: the release writes a flight image per target, built and checked by the flight build of the installed app; the page runs the integration checks and says so by name"
+
+[[line]]
+id = "W9"
+source = "docs/OPERATING_2_0.md §11"
+text = "Each level reviews the release"
+data = ["example"]
+data_why = "the review reads the design the app released from the example group's integration variant (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+        "tests/browser/w8w13.test.mjs: released: W9: each level reviews the release"]
+note = "The released phase runs twice: in the page, and (S8.15) in the installed app on its own copy of the released drive."
+
+[[line]]
+id = "W10"
+source = "docs/OPERATING_2_0.md §11"
+text = "The programme decides"
+data = ["example"]
+data_why = "decisions are signed into the programme's branch of a drive (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+             "tests/browser/w8w13.test.mjs: app: W10: the programme manager decides on the released design",
+             "tests/browser/w8w13.test.mjs: released: W10: the programme manager takes the decision back"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+        "tests/browser/w8w13.test.mjs: released: W10: the programme manager takes the decision back"]
+note = "A decision is made in the installed app and taken back in both (the released phase runs in the page and in the app)."
+
+[[line]]
+id = "W11"
+source = "docs/OPERATING_2_0.md §11"
+text = "An issue is raised and resolved"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::IntegrateBrowser::test_the_installed_app_raises_seals_rebuilds_and_answers",
+             "tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive",
+        "tests/browser/w6w13.test.mjs: W11: the owner assigns the issue in My work"]
+
+[[line]]
+id = "W12"
+source = "docs/OPERATING_2_0.md §11"
+text = "A group's base moves"
+data = ["example"]
+data_why = "a base is a group's, on a drive (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+             "tests/browser/w8w13.test.mjs: app: W12: the subsystem engineer sees what moved under fdir and updates its base"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+        "tests/browser/w8w13.test.mjs: released: W12: the subsystem engineer sees what moved under fdir since its base"]
+
+[[line]]
+id = "W13"
+source = "docs/OPERATING_2_0.md §11"
+text = "A node is broken down further"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_installed"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_in_the_page",
+        "tests/browser/w8w13.test.mjs: page: W13: broken down into children that reproduce the node's cases",
+        "tests/browser/w8w13.test.mjs: page: W13: broken down into children that do not reproduce them"]
+
+[[line]]
+id = "W14"
+source = "docs/OPERATING_2_0.md §11"
+text = "Something needs the code"
+data = ["example"]
+data_why = "a request is written on a drive (D5)"
+owed = [{mode = "both", why = "My work's Requests holds the breakdowns asked (W13); a request for the developer, with its example, is not built in either way of opening the application"}]
+
+[[line]]
+id = "W15"
+source = "docs/OPERATING_2_0.md §11"
+text = "The application is released"
+outside_app = "the developer's release from main (the regression copy re-flown, the kits, the wheel, the pages into apps/), not a screen of the application"
+held_by = ["tests/test_golden.py::Table::test_every_scenario_is_in_the_table",
+           "tests/test_kit.py::FilesOnly::test_it_holds_exactly_the_data_the_design_database_the_ephemeris_the_documents_and_version",
+           "tests/test_pages.py::Rules::test_every_page_builds_and_keeps_the_rules"]
+note = "CI's golden job re-flies every scenario against results/golden.json; the release workflow builds the kits."
+
+[[line]]
+id = "W16"
+source = "docs/OPERATING_2_0.md §11"
+text = "Something goes wrong"
+data = ["example"]
+data_why = "the workflows edit a drive with people and keys (D5)"
+installed = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive_installed",
+             "tests/test_pages.py::IntegrateBrowser::test_the_installed_app_raises_seals_rebuilds_and_answers"]
+page = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive",
+        "tests/browser/w6w13.test.mjs: W16: a group's latest release is refused"]
+owed = [{mode = "both", why = "of W16's rows only 'a group's latest release is refused' (marked, kept, replaced by the next seal) and 'a group release is wrong' are driven; a released design re-released from design/archive/, a node file left in Downloads named, a deputy signing, and the drive unreachable have no test, and the first three no screen"}]
+
+# ---------------------------------------------------------------- docs/OPERATING_2_0.md section 7: bringing data in
+
+[[line]]
+id = "D7.1"
+source = "docs/OPERATING_2_0.md §7"
+text = "a formula in a paper, a book or their notes"
+data = ["example"]
+data_why = "brought into a node of a drive, signed by its engineer (D5); tests/js/data_in.test.mjs (DataIn) runs the logic on the converted design too"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a formula, a worked example, a CSV of results, a source and a script"]
+
+[[line]]
+id = "D7.2"
+source = "docs/OPERATING_2_0.md §7"
+text = "a table from a datasheet or a spreadsheet"
+data = ["example"]
+data_why = "brought into a node of a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a formula, a worked example, a CSV of results, a source and a script"]
+owed = [{mode = "both", why = "a table pasted from a spreadsheet becomes the node's cases (test vectors); a lookup table (a catalogue part's figures) is not built"}]
+
+[[line]]
+id = "D7.3"
+source = "docs/OPERATING_2_0.md §7"
+text = "a worked example in the source"
+data = ["example"]
+data_why = "brought into a node of a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a formula, a worked example"]
+
+[[line]]
+id = "D7.4"
+source = "docs/OPERATING_2_0.md §7"
+text = "results from their own MATLAB, Python or spreadsheet"
+data = ["example"]
+data_why = "brought into a node of a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a formula, a worked example, a CSV of results"]
+
+[[line]]
+id = "D7.5"
+source = "docs/OPERATING_2_0.md §7"
+text = "a single number with a source"
+data = ["example"]
+data_why = "brought into a node of a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a number with its unit and its source"]
+
+[[line]]
+id = "D7.6"
+source = "docs/OPERATING_2_0.md §7"
+text = "a number they are unsure of"
+data = ["example"]
+data_why = "brought into a node of a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a number with its unit and its source, a unit of another kind refused, a range"]
+
+[[line]]
+id = "D7.7"
+source = "docs/OPERATING_2_0.md §7"
+text = "a PDF, a picture, a datasheet"
+data = ["example"]
+data_why = "kept beside a node of a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a formula, a worked example, a CSV of results, a source and a script"]
+
+[[line]]
+id = "D7.8"
+source = "docs/OPERATING_2_0.md §7"
+text = "many nodes to set up"
+data = ["example"]
+data_why = "nodes are issued into a group of a drive (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_installed"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_w2_w13_and_w8_checks_in_the_page",
+        "tests/browser/w8w13.test.mjs: page: W2: the owner issues nodes into fdir"]
+note = "The System workspace's sheet, a row a node (W2). Pasting whole columns of a whole system is not separately driven."
+
+[[line]]
+id = "D7.9"
+source = "docs/OPERATING_2_0.md §7"
+text = "something close to what they need"
+data = ["example"]
+data_why = "copied into a node of a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a number with its unit and its source, a unit of another kind refused, a range; a similar node offered"]
+
+[[line]]
+id = "D7.10"
+source = "docs/OPERATING_2_0.md §7"
+text = "a customer's requirements"
+data = ["example"]
+data_why = "written to the cases/ of a drive (D5); tools/design_build.py takes it into today's design"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a customer's case CSV"]
+
+# ---------------------------------------------------------------- docs/OPERATING_2_0.md section 8: ease of use
+
+[[line]]
+id = "E8.1"
+source = "docs/OPERATING_2_0.md §8"
+text = "My work first."
+data = ["example"]
+data_why = "My work is a person's, read from a drive's group files (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 8.1 it opens on My work"]
+
+[[line]]
+id = "E8.2"
+source = "docs/OPERATING_2_0.md §8"
+text = "One next step, named:"
+data = ["example"]
+data_why = "the next step is a person's, read from a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed",
+             "tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 8.1 it opens on My work, and once the key is open, on the one next step, named",
+        "tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work"]
+
+[[line]]
+id = "E8.3"
+source = "docs/OPERATING_2_0.md §8"
+text = "Checked as you type, in plain words, with the fix."
+data = ["example"]
+data_why = "checked while a node of a drive is written (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed",
+             "tests/test_pages.py::WriteBrowser::test_the_installed_app_writes_the_same_files_through_its_routes"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/test_pages.py::WriteBrowser::test_w1_to_w3_on_the_example_drive",
+        "tests/browser/w1w3.test.mjs: W3: the node engineer writes the node: checks as they type"]
+
+[[line]]
+id = "E8.4"
+source = "docs/OPERATING_2_0.md §8"
+text = "Live."
+data = ["example"]
+data_why = "the live view is of a node being written on a drive; on the example design it says the node is a run model and nothing moves, and tests/js/data_in.test.mjs (DataIn) shows a node that moves another on the regression design"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive"]
+note = "tests/test_pages.py::DataIn (tests/js/data_in.test.mjs, the page's code under Node.js, no browser) shows a node that moves another on the regression design."
+owed = [{mode = "both", why = "live impact overlays the node's content, not changed inputs or bindings (S8.13's left); on the example design no closure moves"}]
+
+[[line]]
+id = "E8.5"
+source = "docs/OPERATING_2_0.md §8"
+text = "Nothing is lost."
+data = ["example"]
+data_why = "revisions, undo and refusals are of a drive's files (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed",
+             "tests/test_pages.py::WriteBrowser::test_the_installed_app_writes_the_same_files_through_its_routes"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/test_pages.py::WriteBrowser::test_w1_to_w3_on_the_example_drive",
+        "tests/browser/w1w3.test.mjs: W3: unsaved work survives a closed page"]
+note = "A write that fails part-way leaving every file as it was is driven in the page (a failing disk is simulated there); installed, the app's routes write whole files (drive_fs.rs's own tests)."
+
+[[line]]
+id = "E8.6"
+source = "docs/OPERATING_2_0.md §8"
+text = "One application, one page, one vocabulary."
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed",
+             "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 8.6 no workspace shows a developer's step number",
+        "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link"]
+note = "The same page in both ways of opening it: the installed app serves apps/TRI-NETRA.html's shell (tools/pages.py app)."
+
+[[line]]
+id = "E8.7"
+source = "docs/OPERATING_2_0.md §8"
+text = "Pictures first, examples always."
+data = ["example"]
+data_why = "the fields and Help of a node being written on a drive (D5)"
+installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 7 a formula, a worked example, a CSV of results, a source and a script; 8.2 to 8.5 and 8.7"]
+
+[[line]]
+id = "E8.8"
+source = "docs/OPERATING_2_0.md §8"
+text = "It works where people are."
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::ShellBrowser::test_the_shell_opens_a_database_a_drive_and_builds_through_the_app",
+             "tests/browser/shell.test.mjs: (c) served by the installed app, it builds today's design from the drive"]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 8.8 a browser that cannot open folders, and a design opened on its own, say so with what to do"]
+
+# ---------------------------------------------------------------- docs/OPERATING_2_0.md section 4: the workspaces
+
+[[line]]
+id = "WS My work"
+source = "docs/OPERATING_2_0.md §4 the workspaces"
+text = "everything that needs you now: your nodes behind, failing or unsigned; requests and issues addressed to you; previews to answer; releases waiting at your valve; decisions due"
+data = ["example"]
+data_why = "My work is a person's, read from a drive's group files and keys (D5)"
+installed = ["tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work_installed",
+             "tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive_installed",
+             "tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides"]
+page = ["tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work",
+        "tests/browser/mywork.test.mjs: ${P.name}: My work lists the nodes that person owns that are behind or unsigned",
+        "tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive"]
+owed = [{mode = "both", why = "My work does not yet gather contract requests addressed to you (S8.13's left)"}]
+
+[[line]]
+id = "WS Node"
+source = "docs/OPERATING_2_0.md §4 the workspaces"
+text = "one node, edited in its live page"
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::WriteBrowser::test_the_installed_app_writes_the_same_files_through_its_routes",
+             "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link_installed"]
+page = ["tests/test_pages.py::WriteBrowser::test_w1_to_w3_on_the_example_drive",
+        "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link",
+        "tests/browser/see.test.mjs: ${name}: a node page is reachable by link"]
+
+[[line]]
+id = "WS System"
+source = "docs/OPERATING_2_0.md §4 the workspaces"
+text = "the branch, its valve below and above, today's view of it, and its release"
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::SystemBrowser::test_every_budget_line_equals_the_tools_output",
+             "tests/test_pages.py::SealBrowser::test_the_installed_app_seals_and_rebuilds_todays_design"]
+page = ["tests/test_pages.py::SystemBrowser::test_every_budget_line_equals_the_tools_output",
+        "tests/test_pages.py::SealBrowser::test_w4_and_w5_on_the_example_drive"]
+
+[[line]]
+id = "WS Programme"
+source = "docs/OPERATING_2_0.md §4 the workspaces"
+text = "mission health per case and customer, gates, risks, the organisation, decisions"
+data = ["example"]
+data_why = "the programme's decisions are on a drive's programme group (D5)"
+installed = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides"]
+owed = [{mode = "both", why = "the Programme workspace holds decisions (W10); mission health per case and customer, gates, risks and the organisation are not on it"}]
+
+[[line]]
+id = "WS Explore"
+source = "docs/OPERATING_2_0.md §4 the workspaces"
+text = "today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause"
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::RunBrowser::test_fly_list_open_and_name_the_design_and_flight_image",
+             "tests/test_pages.py::CampaignBrowser::test_campaign_sweep_and_soft_oils",
+             "tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado_installed",
+             "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link_installed"]
+page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
+        "tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado",
+        "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link"]
+page_refuses = ["tests/browser/campaign.test.mjs: (a) from file://, campaigns, sweeps and soft OILS each say they need the installed app"]
+page_refuses_why = "D2: campaigns and sweeps of a run setting are the installed app's"
+owed = [{mode = "both", why = "Explore opens today's design (or a database); opening a released design from design/archive/, or two side by side to compare, is not built"}]
+
+# ---------------------------------------------------------------- docs/S8_INVENTORY.md section 3: the capability steps
+
+[[line]]
+id = "S8.3"
+source = "docs/S8_INVENTORY.md §3"
+text = "**See**: the tree, every value with state, maturity, range and source; methods, wires, mounts, closures, loops, cases, owners"
+data = ["converted", "example"]
+installed = ["tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link_installed"]
+page = ["tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link",
+        "tests/browser/see.test.mjs: ${name}: wires, closures, loops, mounts"]
+
+[[line]]
+id = "S8.4"
+source = "docs/S8_INVENTORY.md §3"
+text = "the health map, trace to cause, range verdict and tornado, in JS, held equal to `health.py`"
+data = ["converted"]
+data_why = "the example group's cut holds no closure, so no range verdict or tornado; its nodes' health is read in My work (MyWorkBrowser, from tools/health.py)"
+installed = ["tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado_installed"]
+page = ["tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado",
+        "tests/browser/health.test.mjs: ${C.id}: a closure that does not close shows its range verdict and its tornado"]
+
+[[line]]
+id = "S8.5"
+source = "docs/S8_INVENTORY.md §3"
+text = "**Run**: a case (C or Rust), its results, figures and report, the design and flight image that made it"
+data = ["converted"]
+data_why = "the example group's design holds no scenario to fly"
+installed = ["tests/test_pages.py::RunBrowser::test_fly_list_open_and_name_the_design_and_flight_image",
+             "tests/browser/run.test.mjs: (b) the installed app flies a short run into a temporary store, and the Run view shows it",
+             "tests/browser/run.test.mjs: (d) the installed app flies the C flight software too",
+             "tests/test_design_source.py::Inputs::test_the_app_page_flies_and_draws_from_the_database"]
+page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
+        "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_webassembly_equals_the_native_engine_as_dr_vv_003_states"]
+page_refuses = ["tests/browser/wasmrun.test.mjs: (a) from file://, the page flies a case itself and names what it cannot fly",
+                "tests/browser/run.test.mjs: (a) from file://, the Run view says flying needs the installed app"]
+page_refuses_why = "D2: the C flight software is the installed app's (not compiled for WebAssembly); a page without the engine says flying needs the app"
+owed = [{mode = "page", why = "a run flown in the page has no figures or report (adcs-plot is not in the WebAssembly build) and is not kept (a page has no store) (S8.14's left)"}]
+note = "test_the_app_page_flies_and_draws_from_the_database drives the desktop app's old page (tests/browser/app.test.mjs), which S8.16 removes."
+
+[[line]]
+id = "S8.6"
+source = "docs/S8_INVENTORY.md §3"
+text = "campaigns and sweeps in the engine (`adcs campaign`, bit-exact against the Python), from the design; soft OILS in the app"
+data = ["converted"]
+data_why = "the example group's design holds no campaign or scenario"
+installed = ["tests/test_pages.py::CampaignBrowser::test_campaign_sweep_and_soft_oils",
+             "tests/browser/campaign.test.mjs: (c) a 3-point sweep"]
+page_refuses = ["tests/test_pages.py::CampaignBrowser::test_campaign_sweep_and_soft_oils",
+                "tests/browser/campaign.test.mjs: (a) from file://, campaigns, sweeps and soft OILS each say they need the installed app",
+                "tests/test_engine_wasm.py::EngineWasm::test_what_the_page_cannot_fly_is_refused_by_name"]
+page_refuses_why = "D2: campaigns, sweeps of a run setting and soft OILS need the installed app"
+note = "Bit-exact against the Python: tests/test_engine_campaign_rs.py (check engine and python-tests)."
+
+[[line]]
+id = "S8.7"
+source = "docs/S8_INVENTORY.md §3"
+text = "**Variations and impact**: the `.tncase` variation, its run, the diff of closures, KPIs and budgets against the design; a flight parameter changed and flown in soft OILS"
+same_as = ["P4", "P5"]
+
+[[line]]
+id = "S8.8"
+source = "docs/S8_INVENTORY.md §3"
+text = "**System**: every ADCS budget in one view, the FSW CPU, memory and deadline budget from soft OILS, the declared loop"
+data = ["converted"]
+data_why = "the budgets are the converted design's cases' (the example group's cut states none)"
+installed = ["tests/test_pages.py::SystemBrowser::test_every_budget_line_equals_the_tools_output",
+             "tests/browser/system.test.mjs: in the installed application the evidence is served and the lines are the same"]
+page = ["tests/test_pages.py::SystemBrowser::test_every_budget_line_equals_the_tools_output",
+        "tests/browser/system.test.mjs: ${C.id}: every budget line's value, limit, margin and verdict are the tools' (file://)"]
+
+[[line]]
+id = "S8.9"
+source = "docs/S8_INVENTORY.md §3"
+text = "**Flight build** in the app: build the design to try, seal the images, signed with a key"
+same_as = ["P6"]
+
+[[line]]
+id = "S8.10"
+source = "docs/S8_INVENTORY.md §3"
+text = "keys, who you are, roles, **My work**"
+data = ["example"]
+data_why = "keys and roles are a drive's (D5: the example group's test keys)"
+installed = ["tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work_installed"]
+page = ["tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work",
+        "tests/browser/mywork.test.mjs: ${P.name}: the key opens with its passphrase"]
+
+[[line]]
+id = "S8.11"
+source = "docs/S8_INVENTORY.md §3"
+text = "W1-W5 on the 2.0 drive: frame and mounts, breakdown, write and sign, contracts, seal into today's design (a second writer stopped, a seal seen by a second person)"
+same_as = ["W1", "W2", "W3", "W4", "W5"]
+
+[[line]]
+id = "S8.12"
+source = "docs/S8_INVENTORY.md §3"
+text = "W6-W13: previews and answers, design release with flight images, review, programme decisions (and taking one back), issues, base update, breakdowns that reproduce or do not, a new group mounted, a refused release replaced and marked"
+same_as = ["W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13"]
+
+[[line]]
+id = "S8.13"
+source = "docs/S8_INVENTORY.md §3"
+text = "bringing data in (§7) and the eight ease-of-use points (§8); the manual and tours"
+same_as = ["D7.1", "D7.2", "D7.3", "D7.4", "D7.5", "D7.6", "D7.7", "D7.8", "D7.9", "D7.10",
+           "E8.1", "E8.2", "E8.3", "E8.4", "E8.5", "E8.6", "E8.7", "E8.8"]
+
+[[line]]
+id = "S8.14"
+source = "docs/S8_INVENTORY.md §3"
+text = "the page with the engine in WebAssembly (D2)"
+data = ["converted"]
+data_why = "the engine flies the converted design's cases; the example group's design holds no scenario"
+installed_na = "it is the page's own engine: the installed app flies the native engine (S8.5), held equal by the same tests"
+page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
+        "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_webassembly_equals_the_native_engine_as_dr_vv_003_states",
+        "tests/test_engine_wasm.py::EngineWasm::test_the_page_carries_the_engine"]

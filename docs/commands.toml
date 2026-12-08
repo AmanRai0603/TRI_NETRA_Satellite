@@ -1199,6 +1199,18 @@ checks = "the shell has one place for the engine; the page with it loads nothing
 undo = "It writes build outputs only: delete build/pages (or DIR) and engine/target/wasm32-unknown-unknown."
 
 [[command]]
+tool = "done_when.py"
+name = "done-when"
+usage = "python3 tools/done_when.py check [--strict] | list | run [--only TEXT...]"
+what = "S8's done-when, line by line (docs/S8_INVENTORY.md S8.15): docs/S8_DONE_WHEN.toml names, for every done-when line of the plan (S8), every workflow W1-W16, every row of bringing data in (section 7), every ease-of-use point (section 8), every workspace (section 4) and every capability step S8.3-S8.14, the tests that drive it installed (through trinetra-app) and as a page (apps/TRI-NETRA.html, file://) and on which data. check refuses, by name, a source line the ledger lacks, a line no source holds, a test that does not exist, a mode with no test and no reason (D2's page refusals name their test), a line on one data alone without why; a line owed is said by name (--strict fails on it). run runs every Python test the ledger names and fails one that is skipped (CI's done-when job)."
+steps = ["read the sources (docs/PLAN_2_0.md, docs/OPERATING_2_0.md, docs/S8_INVENTORY.md) and the ledger", "find each named test in its file (Python by its class and method, a browser test by its title)", "run: python -m unittest of every named test, TRINETRA_REQUIRE_OILS=1"]
+reads = ["docs/S8_DONE_WHEN.toml", "docs/PLAN_2_0.md, docs/OPERATING_2_0.md, docs/S8_INVENTORY.md", "tests/*.py, tests/browser/*.test.mjs"]
+writes = ["nothing (check, list); run: what the tests write, in temporary folders"]
+runs = ["run: the named tests (the browser tests need Node.js, Playwright with Chromium, and the release trinetra-app, adcs and tndb)"]
+checks = "every source line in the ledger, every named test found, every mode driven or its reason given"
+undo = "It writes nothing."
+
+[[command]]
 tool = "group.py"
 name = "group"
 usage = "python3 tools/group.py check DIR | list DIR | verify DIR | merge DIR [--require-all] | impact DIR NODE"

@@ -18,8 +18,8 @@ const pw = await import(process.env.PLAYWRIGHT_MODULE || "playwright").catch(() 
 const browser = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let passed = 0, failed = 0;
 async function test(name, fn) {
-  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 180 s")), 180000))]); passed++; console.log(`PASS ${name}`); }
-  catch (e) { failed++; console.log(`FAIL ${name}: ${e.stack || e}`); }
+  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 180 s")), 180000))]); passed++; console.log(`PASS ${E.installed ? "[installed] " : ""}${name}`); }
+  catch (e) { failed++; console.log(`FAIL ${E.installed ? "[installed] " : ""}${name}: ${e.stack || e}`); }
 }
 function ok(c, msg) { if (!c) throw new Error(msg); }
 const errors = [], outside = [];
@@ -28,19 +28,27 @@ const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 } }
 ctx.setDefaultTimeout(30000);
 await ctx.addInitScript(() => { try { for (const k of ["shell-start", "shell-open", "see", "health"]) localStorage.setItem(`trinetra.tour.${k}`, "seen"); } catch (e) { /* none */ } });
 
+// S8.15: with EXPECT.installed every test that has run evidence runs in the page the installed app serves (started with the design,
+// TRINETRA_DESIGN): the app serves the runs itself, so nothing is picked; the test without evidence is the page's alone (the app always has its store)
+const INST = !!E.installed;
 async function openHealth(withEvidence, caseId) {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url())) outside.push(r.url()); });
-  await page.goto(url);
+  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url()) && !(INST && r.url().startsWith(E.appUrl))) outside.push(r.url()); });
+  await page.goto(INST ? E.appUrl : url);
   await page.evaluate(() => window.tnShell.ready);
-  await page.setInputFiles('input[data-testid="open-file"]', E.path);
+  if (!INST) await page.setInputFiles('input[data-testid="open-file"]', E.path);
   await page.waitForSelector('[data-testid="design-header"]', { timeout: 30000 });
   await page.click('[data-tab="Explore"]');
   await page.waitForSelector('[data-testid="see"]');
   await page.click('[data-tab="Health"]');
   await page.waitForSelector('[data-testid="health-counts"]');
-  if (withEvidence) {
+  if (withEvidence && INST) {
+    // the app's runs are read for the case chosen (as the test of the served runs below does)
+    if (caseId) { await page.selectOption('[data-testid="health-case"]', caseId); caseId = null; }
+    await page.waitForFunction(() => /Run evidence loaded/.test(document.querySelector('[data-testid="health"]').textContent), null, { timeout: 30000 });
+    ok((await page.textContent('[data-testid="health"]')).includes("the installed application"), "the runs are the app's");
+  } else if (withEvidence) {
     await page.setInputFiles('input[data-testid="health-evidence-file"]', E.evidence);
     await page.waitForFunction(() => /Run evidence loaded/.test(document.querySelector('[data-testid="health"]').textContent));
   }
@@ -129,7 +137,7 @@ for (const C of E.cases) {
     });
   }
 
-  await test(`${C.id}: with no run evidence, each row that needs a run says so by name and nothing is invented`, async () => {
+  if (!INST) await test(`${C.id}: with no run evidence, each row that needs a run says so by name and nothing is invented`, async () => {
     const page = await openHealth(false, C.id);
     ok((await page.textContent('[data-testid="health"]')).includes("No run evidence"), "it says there is none");
     await page.selectOption('[data-testid="health-filter"]', "open");
@@ -146,7 +154,7 @@ for (const C of E.cases) {
   });
 }
 
-if (E.appUrl) {
+if (E.appUrl && !INST) {
   await test("in the installed application the runs are served and read without being opened", async () => {
     const C = E.cases[0];
     const page = await ctx.newPage();

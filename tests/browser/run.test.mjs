@@ -178,6 +178,29 @@ await test("(c) a run made on another design, and one that does not record its f
   await page.close();
 });
 
+await test("(d) the installed app flies the C flight software too: the manifest names it and its build, and the Run view lists it", async () => {
+  // S8.15: a case flown with C (D2: the C flight software is the installed app's; the page refuses it by name)
+  const before = runDirs();
+  const page = await openRun(E.app.url + "/");
+  await page.waitForSelector('[data-testid="run-case"] option', { state: "attached" });
+  await page.selectOption('[data-testid="run-case"]', "ais_3u");
+  await page.selectOption('[data-testid="run-scenario"]', "detumble_ais");
+  await page.selectOption('[data-testid="run-fsw"]', "c");
+  await page.fill('[data-testid="run-seed"]', "2");
+  await page.fill('[data-testid="run-duration"]', "30");
+  await page.click('[data-testid="run-go"]');
+  await page.waitForSelector('[data-testid="run-result"]', { timeout: 240000 });
+  const made = runDirs().filter((n) => !before.includes(n));
+  ok(made.length === 1, `one run: ${made}`);
+  const m = manifest(made[0]);
+  ok(String(m.fsw.impl).toLowerCase().startsWith("c"), `flown on C: ${m.fsw.impl}`);
+  ok(m.fsw.build_id && !m.fsw.build_id.startsWith("trinetra-fsw-rs/"), `the C build is recorded: ${m.fsw.build_id}`);
+  ok(m.inputs.design && m.inputs.design.fingerprint === E.regression.fingerprint, "made on the opened design");
+  await page.waitForSelector('[data-testid="runs-table"] tbody tr');
+  await page.waitForFunction((impl) => [...document.querySelectorAll('[data-testid="runs-table"] tbody tr')].some((r) => r.textContent.includes(impl)), String(m.fsw.impl));
+  await page.close();
+});
+
 await test("the page asked for nothing outside, and raised no error", async () => {
   ok(outside.length === 0, `outside requests: ${outside}`);
   ok(errors.length === 0, `page errors: ${errors}`);

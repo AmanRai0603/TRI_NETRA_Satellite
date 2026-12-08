@@ -33,7 +33,7 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 | installed | zipped kits (`tools/kit.py`, `release.yml`), macOS app, wheel (`tools/build_wheel.py`) | | an OS installer |
 | as a page | five self-contained pages (`tools/pages.py`, sql.js inlined); S8.2 `apps/TRI-NETRA.html`; S8.14 the engine in WASM in it (`tools/engine_wasm.py page`) | the kits' page is built without the engine | |
 | example group | | | `tests/fixtures/` does not exist |
-| CI | `ci.yml` -> `check_all` with Playwright: the 1.0 pages | `app.test.mjs` only when the app is built | every S8 done-when workflow |
+| CI | `ci.yml` -> `check_all` with Playwright: the 1.0 pages; S8.15: the done-when ledger checked (`done-when`), and job `done-when` builds the release `trinetra-app`, `adcs`, `tndb`, the firmware and the engine in WebAssembly and runs every test the ledger names, installed and as a page, a skipped one failing (`tools/done_when.py run`) | | the lines the ledger names as owed |
 
 **To remove at the release** (PLAN: "It replaces"): `tools/delivery.py` and its test, `tools/group.py merge` (and
 evaluate.py's message naming it), the test apps (`groupcode.py deliver`, `testapp_*`, its browser test, kit entry),

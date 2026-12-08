@@ -45,6 +45,49 @@ jobs:
           python3 -m pip install -q -r tools/requirements-ci.txt
           python3 tools/check_all.py
 
+  # S8.15: S8's done-when, driven. docs/S8_DONE_WHEN.toml names, for every done-when line, the tests that drive it installed
+  # (through the release trinetra-app) and as a page (apps/TRI-NETRA.html from file://); `tools/done_when.py run` runs every one
+  # of them and fails one that is skipped (a mode not driven), with TRINETRA_REQUIRE_OILS=1 so soft OILS must fly on QEMU. The
+  # named tests are dealt into three shards, whole classes each, run in parallel; the ledger itself is checked in `checks`.
+  done-when:
+    name: S8's done-when, installed and as a page (tools/done_when.py run, shard ${{ matrix.shard }} of 3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: the pinned Rust toolchain (rust-toolchain.toml), WebAssembly for the page's engine, Cortex-M4 for the firmware
+        run: rustup toolchain install && rustup target add wasm32-unknown-unknown thumbv7em-none-eabihf
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        with:
+          workspaces: |
+            engine
+            fsw-rs
+      - name: the ARM compiler and QEMU, for soft OILS
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+      - name: the firmware and the instruction counter (soft OILS flies them)
+        run: make -C fsw obc
+      - name: the installed application, the engine and the library's command (release)
+        run: cargo build --locked --release -p trinetra-app -p adcs-cli -p trinetra-design --manifest-path engine/Cargo.toml
+      - name: the engine in WebAssembly, for the page (tools/engine_wasm.py)
+        run: python3 tools/engine_wasm.py build --out "$RUNNER_TEMP/adcs_web.wasm"
+      - name: Playwright and Chromium, for the browser tests (tests/browser/)
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.56.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+      - name: python3 tools/done_when.py run --shard ${{ matrix.shard }}/3
+        run: |
+          python3 -m pip install -q -r tools/requirements-ci.txt
+          python3 tools/done_when.py check
+          python3 tools/done_when.py run --shard ${{ matrix.shard }}/3
+
   golden:
     name: every scenario re-flown against results/golden.json (tools/golden.py)
     runs-on: ubuntu-latest
