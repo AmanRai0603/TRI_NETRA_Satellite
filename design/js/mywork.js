@@ -17,6 +17,7 @@ import { ORDER } from "./health.js";
 import { healthOf, healthBadge } from "./see.js";
 import { firstWork } from "./ease.js";
 import { myIssuesSection, myPreviewsSection } from "./integrate_work.js";
+import { myRequestsSection, myValveSection, myReviewSection, myDecisionsSection } from "./release_work.js";
 
 const STORED = "trinetra.key.sealed";
 const BEHIND = ["fails", "refused", "blocked", "open", "unproven"];
@@ -168,11 +169,6 @@ export function workOf(model, who, groups) {
 }
 
 // ------------------------------------------------------------------ the screens
-const LATER = [
-  { testid: "mywork-later-requests", title: "Requests", text: "Contract changes waiting for you show on each node's page (Node) until you acknowledge them. They are not read here, in My work, yet; none is invented." },
-  { testid: "mywork-later-releases", title: "Releases waiting at your valve", text: "Design releases waiting for you to review and pass are not read here yet." },
-  { testid: "mywork-later-decisions", title: "Decisions due", text: "Programme decisions due from you are not read here yet." },
-];
 
 function keyPanel(ctx) {
   const id = ctx.identity;
@@ -261,6 +257,6 @@ export function myWorkView(ctx) {
     h("p", { "data-testid": "mywork-count" }, `${w.mine.length} node(s) are yours: ${w.behind.length} behind, ${w.unsigned.length} unsigned.`),
     behindTable(ctx, w), unsignedTable(ctx, w),
     myIssuesSection(ctx), myPreviewsSection(ctx),       // W11 and W7 (integrate_work.js): read from the drive's issues/ and integration/
-    LATER.map((x) => h("div", { "data-testid": x.testid }, section(x.title, banner("info", `${x.title}: not read here yet.`, x.text)))));
+    myRequestsSection(ctx), myValveSection(ctx), myReviewSection(ctx), myDecisionsSection(ctx));   // W13, W8, W9, W10 (release_work.js)
 }
 

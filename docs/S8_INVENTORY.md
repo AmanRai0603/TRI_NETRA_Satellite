@@ -27,7 +27,7 @@ app and the command line, and the pages work on the 1.0 folder layout, not on th
 | system budgets | `tools/pointing_budget.py`, `tools/margins.py`, `tools/floquet.py`, soft-OILS CPU and deadline, `tools/fsw_stack.py` (stack) | mass and power only inside the design loop | one budget view; flash and RAM |
 | flight build and seal | `tools/flight_build.py` gen, seal, verify, which | | in the app; signed images |
 | keys and signing | `keys.rs`, `chain.rs`, `content.rs`, `tnkeys.js`, `tncontent.js` (cross-tested) | | any CLI or screen that uses them; pages sign by name |
-| ownership-stage workflows W1-W13 on 2.0 | W6 health map (CLI); second writer stopped (`tnfile.js`); S8.12a: W6 red marks, W7 answers, W11 issues, W16 a refused release marked (`integrate_edit.js`) | W3, W5 (1.0 pages) | W1, W2, W4, W7-W13 on 2.0; My work; previews; issues; answers; programme decisions |
+| ownership-stage workflows W1-W13 on 2.0 | W6 health map (CLI); second writer stopped (`tnfile.js`); S8.12a: W6 red marks, W7 answers, W11 issues, W16 a refused release marked (`integrate_edit.js`); S8.12b: W2 nodes issued, W8 the design released with its flight images, W9 review, W10 programme decisions, W12 base update, W13 breakdowns (`release_edit.js`) | W3, W5 (1.0 pages) | W1, W4, W7 on 2.0 beyond S8.11-S8.12b; node-level red marks in the red-mark list |
 | bringing data in (§7) | spreadsheet paste of results, node-form import; S8.13: formula, units, ranges, a worked example, results CSV, source files and scripts, a similar node or method template, a customer's case CSV (`design/js/data_in.js`, `design/js/data_in_view.js`) | | a whole system on one sheet (the node breakdown, W2); Excel files (refused: save as CSV) |
 | ease of use (§8) | 8.3 checked as you type (nodes), 8.5 nothing lost; S8.13: 8.1 the next step first, 8.2 plain words, 8.4 live in today's design, 8.6 no step numbers, 8.7 Help on the screen's page, 8.8 said with what to do (`design/js/ease.js`) | 8.4 overlays the node's content, not changed inputs | |
 | installed | zipped kits (`tools/kit.py`, `release.yml`), macOS app, wheel (`tools/build_wheel.py`) | | an OS installer |
@@ -118,6 +118,39 @@ editor's refresh paints only its newest run, so an older one finishing late cann
 the opened design, so writing `design/flight/` needs a route change), W9 (each level's review of a release), W10 (programme decisions and taking one back;
 the Programme workspace), W12 (updating a group's base), W13 (a breakdown and its reproduce check; a new group mounted); node-level red marks are on the
 health map (Explore, Health), not yet in the red-mark list; My work's requests, releases at your valve and decisions due are still named as not read.
+
+**S8.12b** is W2 (node files issued), W8, W9, W10, W12 and W13 in the page and the installed app (`design/js/release_edit.js` logic,
+`design/js/release_work.js` screens, shown in System, in the node's page, in the Programme workspace and in My work; tours `system-edit`, `node-edit`,
+`mywork` and `programme`; `tests/browser/w8w13.test.mjs` in three phases (the page; the installed app; the page on the drive the app released), class
+`ReleaseBrowser` in `tests/test_pages.py`; what is written is judged by `tndb check`, `tools/tndb.py check`, the drive check of `tools/convert_2_0.py`,
+`tndb verify-signature`, `tools/release.py`, `tools/flight_build.py verify`, `tools/pcode.py run` and `tools/design_build.py`, never by the page). W2:
+the subsystem engineer issues nodes from a sheet, one a line (id | label | under | answer | node engineer | method), each its own node file (open, under a
+node or mounted block of the group, its method written from a formula when given) and the group file in one revision, every file or none; an id taken,
+a place outside the branch or a person not registered as a node engineer is refused by name. W13: the node engineer asks for a node to be broken down
+(a request `breakdown:<node>` in its file, saved at once); its subsystem engineer breaks it down (its behaviour `children`, its method kept as the
+block's estimate, the request answered, the children issued in the same write) or mounts a new group on it (*Mount a new group on it* fills Start a
+group's mount; the node file is not touched); whether the children reproduce the node's cases is shown case by case (`case v1: <node> expects 19 and
+its children give 17 (the estimate gives 19)`), held by `tools/pcode.py run` on the children's methods. W8: the integration checks on today's design,
+each with what it found: the seal and the signature chain (a conversion baseline passes, named), the base still fitting, every node's method run on its
+cases (a flight algorithm's positional vectors are left, by name, to the flight build's own tests, which every image's seal runs), no relation from an
+assistant, both ends of every declared range (the health map's verdicts), the declared loop and every evidence closure (each refused by name: the
+application cannot show them here), the breakdowns reproducing, every red mark raised as an issue, every answer in. One refused refuses the release
+whole, by name. Only the system engineer releases, in the installed app (a page says by name that the flight images need it): `design/design-<v>.tnrel`
+(year.month.sequence) with its integration record, signed (`tndb verify-signature` holds), the same as `design/design.tnrel`, a flight image per chosen
+target sealed by the app's flight route into `design/flight/` (the route now takes a released design named by its place in the drive,
+`design/design-<v>.tnrel`, and nothing else; Rust test seen red first), the previous release with its images into `design/archive/`, `design/NOTES.md`
+and `readable/` (Groups, Nodes, Status CSV); any failure takes every written file back. The app's drive route now serves `readable/` (test seen red
+first). W12: what moved under a group since its base (its mount, each input that changed in meaning, for its node engineer); the base updated with one
+revision. W10: the Programme workspace: decisions (gate, risk, case or KPI, margin policy, new case) on the design released last, each a node
+`decision_<n>` of the programme's branch signed by the programme manager (`programme manager` is an owner role) and sealed in a programme release;
+taking one back is a later decision that names it (`withdraws`); a decision says why or is refused. W9 and My work: each of your levels' review of the
+design released last (the node engineer: each node as written or changed since; the subsystem engineer: the group and its base; the system engineer: the
+integration record, the flight images and the signature), Requests (breakdowns asked), Releases waiting at your valve (group releases sealed after the
+design released last) and Decisions due; the placeholders are gone. `tools/example_group.py variant` keeps `nav_onboard_orbit`, without which the
+variant's flight build does not compile. Changed among the engine crates: only `trinetra-app` (`flight.rs`, `drive_fs.rs`, its generated pages).
+Not done: node-level red marks in the W6 list (still on the health map); the W9 test's drive shows a node changed since the release, not one that holds
+as written, because its nodes are given their engineer after fdir 0.1 is sealed; the browser test was written before the screens, but its first run was
+with the screens in place (only the two Rust route tests were seen red first).
 
 **S8.13** is bringing data in (§7) and the eight ease-of-use points (§8), in the page and the installed app (`design/js/data_in.js` logic,
 `design/js/ease.js` §8 logic, `design/js/data_in_view.js` screens in the node's page, *Bring data in* and *Live in today's design*, and in System,

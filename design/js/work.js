@@ -18,6 +18,7 @@ import { nodeDataIn, liveView } from "./data_in_view.js";
 import { CATALOG } from "./node_catalog.js";
 import { releasesSection, contractSection, sealSection, contractWaiting, contractBox } from "./seal_work.js";
 import { integrationSections } from "./integrate_work.js";
+import { issueSection, breakdownSections, releaseSections, baseSection, breakdownAskBox } from "./release_work.js";
 import { ownerCheck, frameImpact, applyFrame, startImpact, startGroup, assignImpact, assignNode, writeCheck, openToWrite, signaturesOf, signBlockers, signNode, checkerState, entryOf, CHECKER_ROLE, WRITER_ROLE } from "./drive_edit.js";
 
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
@@ -80,6 +81,8 @@ function draw(box, ctx, groups) {
       groups.map((g) => ownerCheck(g, who).why).join(" "))));
     parts.push(releasesSection(ctx, groups));            // the seals are everyone's to see (W5)
     parts.push(...integrationSections(ctx, groups, reload));   // the red marks, issues, previews and answers are everyone's (W6, W7, W11)
+    parts.push(...breakdownSections(ctx, groups, reload, null));   // the breakdowns asked and made are everyone's to see (W13)
+    parts.push(...releaseSections(ctx, groups, reload));      // the integration checks and the released designs (W8; only the system engineer releases)
     fill(box, ...parts);
     return;
   }
@@ -90,11 +93,16 @@ function draw(box, ctx, groups) {
     help: "The groups whose frame your key is registered to set (you are their subsystem engineer, or the system engineer).", onChange: (v) => { sys.gid = v; sys.form = null; sys.done = null; redraw(); } });
   parts.push(section("The group", pick.el));
   parts.push(frameSection(ctx, groups, g, owner, reload, redraw));
+  parts.push(baseSection(ctx, groups, g, owner, reload));          // W12 (release_work.js)
+  parts.push(issueSection(ctx, groups, g, owner, reload));         // W2: the breakdown of the branch, its nodes issued
   parts.push(assignSection(ctx, groups, g, owner, reload, redraw));
   parts.push(contractSection(ctx, groups, g, owner, reload));      // W4 (seal_work.js)
   parts.push(sealSection(ctx, groups, g, owner, reload));          // W5
   parts.push(releasesSection(ctx, groups));
   parts.push(...integrationSections(ctx, groups, reload));   // W6, W7, W11 (integrate_work.js)
+  const mountOn = (gid, nid) => { Object.assign(sys.start, { parent: gid, mounts: `${nid} | ` }); sys.done = null; redraw(); const el = box.querySelector('[data-testid="start-id"]'); if (el) el.scrollIntoView({ block: "start" }); };
+  parts.push(...breakdownSections(ctx, groups, reload, mountOn));   // W13 (release_work.js)
+  parts.push(...releaseSections(ctx, groups, reload));             // W8
   parts.push(startSection(ctx, groups, owner, reload, redraw));
   fill(box, ...parts);
 }
@@ -369,6 +377,7 @@ function editor(box, ctx, n, g) {
     section("Bring data in", dataIn),
     section("Live in today's design", liveBox.el),
     section("Contract changes", cbox.el),
+    section("Break it down", breakdownAskBox(s, n, e.who, () => drawNode(box, ctx, n, g))),
     section("Sign", statement.el, toolbar(sign), live.sig),
     section("Revisions", live.revs),
     toolbar(close),

@@ -20,7 +20,7 @@ import { contentHash } from "./tncontent.js";
 import { sign, checkChain, KeyError } from "./tnkeys.js";
 import { readDoc, check } from "./node_model.js";
 
-export const OWNER_ROLES = ["subsystem engineer", "system engineer"];
+export const OWNER_ROLES = ["subsystem engineer", "system engineer", "programme manager"];   // the programme manager owns the programme's branch (W10)
 export const WRITER_ROLE = "node engineer";
 export const CHECKER_ROLE = "checker";
 const GROUP_ID = /^[a-z][a-z0-9_]{1,30}$/;

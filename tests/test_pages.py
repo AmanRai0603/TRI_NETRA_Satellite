@@ -315,7 +315,10 @@ class MyWorkBrowser(unittest.TestCase):
             expect = {"drive": str(drive), "designOnly": str(d / "hd" / "design.tndb"), "people": people,
                       "stranger": {"name": "Test Stranger", "key": str(d / "stranger.tnkey"), "passphrase": "test-only stranger passphrase",
                                    "fingerprint": json.loads(made)["fingerprint"]},
-                      "later": [["requests", "Requests"], ["releases", "Releases waiting at your valve"], ["decisions", "Decisions due"]]}
+                      # S8.12b: read from the drive now; the example drive has no breakdown asked and no released design, so each says so
+                      "later": [["requests", "Requests", "No breakdown asked waits for you"],
+                                ["valve", "Releases waiting at your valve", "not registered as the system engineer|Nothing waits at your valve"],
+                                ["decisions", "Decisions due", "not registered in the programme's group as the programme manager|No decision is due"]]}
             (d / "expect.json").write_text(json.dumps(expect))
             self.assertTrue(any(p["behind"] for p in people), "the test must have work to list")
             r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "mywork.test.mjs"), str(page), str(d / "expect.json")],
@@ -1484,6 +1487,261 @@ class DataInBrowser(unittest.TestCase):
         with sqlite3.connect(drive / "today.tndb") as c:
             got = [x for (x,) in c.execute('SELECT "line" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', ("ais_customer",))]
         self.assertEqual(got, self.csv_text.strip("\n").split("\n")[1:], "today's design holds the customer's case as the CSV gave it")
+
+
+PARENT_CODE = "## mag_ok = a * x^2 + b\nfn fdir_sensor_health(a: real[1], x: real[1], b: real[1]) -> mag_ok: real[1]\n    mag_ok = a * x^2 + b\nend"
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(TNDB.is_file() and os.access(TNDB, os.X_OK), "the library's command is not built (cargo build --release -p trinetra-design)")
+class ReleaseBrowser(unittest.TestCase):
+    """S8.12b: the release stage's workflows, in the page and in the installed app. W2 (node files issued into a group by its subsystem
+    engineer), W13 (a breakdown asked; the node broken down into children that reproduce its cases or do not; a new group mounted on it),
+    W8 (the integration checks; the design released by the system engineer, with its flight image), W12 (a group's base updated), W10 (a
+    programme decision, and taking it back) and W9 (each level's review). The screens are judged by tests/browser/w8w13.test.mjs; what was
+    written is judged here by the repository's own tools, never by the page: tndb check (Rust and tools/tndb.py), the drive check,
+    tndb verify-signature, tools/release.py, tools/flight_build.py verify, tools/pcode.py run and tools/design_build.py.
+
+    The drives: `w13`, the example drive with fdir_sensor_health made a formula with two cases and given to Test Engineer; `variant`, the
+    integration variant (tools/example_group.py variant) with every fdir node given to Test Engineer and signed, a system engineer (Test
+    Systems) registered in fdir and the programme, and the programme's manager (Test Programme) its owner, mgm signed; `variantBad`, the
+    same with fdir based on a design that was never released."""
+
+    P = "fdir_sensor_health"
+    PM = ("Test Programme", "test-only programme passphrase")
+    sound_files = ("*.tndb", "*.tnrel", "*.tncase", "*.tnissue", "*.tnanswer")
+    CHECKS = ["the seal and the signature chain", "the base still fitting", "every node's method, cases and record", "no relation supplied by an assistant",
+              "both ends of every declared range", "the declared loop settling within its tolerance", "every evidence closure's results made by this design",
+              "broken-down nodes reproduce their cases", "every red mark understood: raised as an issue", "every answer in"]
+
+    @classmethod
+    def setUpClass(cls):
+        import convert_2_0
+        import release
+        cls.release = release
+        cls.drive_check = staticmethod(convert_2_0.check_folder)
+
+    file_problems = IntegrateBrowser.file_problems
+    drive_problems = IntegrateBrowser.drive_problems
+
+    def sign(self, path, who, role="node engineer", key_file=None):
+        """A file signed at its revision 0 (a node as converted) by a test key, through tnkeys_cli.mjs."""
+        if key_file:
+            name, passphrase = who
+            key = pathlib.Path(key_file).read_text()
+        else:
+            name, passphrase, file = WriteBrowser.KEYS[who]
+            key = (EXAMPLE / "keys" / f"{file}.tnkey").read_text()
+        h = tndb_run("hash", path)[1].strip()
+        st = {"role": role, "signer": name, "revision": 0, "content_hash": h, "at": "2026-12-07T09:00:00Z", "statement": "signed for the test drive"}
+        sig = subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "sign", key, passphrase, json.dumps(st)], capture_output=True, text=True, check=True).stdout.strip()
+        with sqlite3.connect(path) as c:
+            c.execute("INSERT INTO key_signature VALUES (1, ?, ?, ?, 0, ?, ?, ?, ?)", (st["role"], name, json.loads(key)["fingerprint"], h, st["at"], st["statement"], sig))
+
+    def make_key(self, d, name, passphrase, file):
+        made = subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "make-key", name, passphrase, "1000"], capture_output=True, text=True, check=True).stdout
+        (d / file).write_text(made)
+        return json.loads(made)
+
+    def prepare(self, d):
+        w13, variant, bad, out = d / "w13", d / "variant", d / "variantBad", d / "out"
+        at = "2026-12-07T00:00:00Z"
+        sk = self.make_key(d, "Test Systems", "test-only systems passphrase", "systems.tnkey")
+        pk = self.make_key(d, self.PM[0], self.PM[1], "pm.tnkey")
+        # w13: the example drive, fdir_sensor_health a formula with its cases, written by Test Engineer
+        shutil.copytree(EXAMPLE, w13)
+        fd = w13 / "groups" / "fdir"
+        with sqlite3.connect(fd / "fdir.group.tndb") as c:
+            c.execute("INSERT INTO member_node VALUES (?, 'Test Engineer', ?)", (self.P, at))
+            c.execute("UPDATE group_frame SET checker_required = 0")
+        with sqlite3.connect(fd / "nodes" / f"{self.P}.node.tndb") as c:
+            c.execute("UPDATE node SET author = 'Test Engineer'")
+            c.execute("UPDATE content SET value = ? WHERE section = 'code' AND field = 'pseudocode'", (PARENT_CODE,))
+            c.executemany("INSERT INTO input VALUES (?, '', NULL, '1')", [("a",), ("x",), ("b",)])
+            c.executemany("INSERT INTO fixture VALUES (?, ?, ?, 1e-9, 'worked by hand for the test', 1)",
+                          [("v1", json.dumps({"a": 2, "x": 3, "b": 1}), "19"), ("v2", json.dumps({"a": 1, "x": 0.5, "b": 0.25}), "0.5")])
+        build_design(w13, w13 / "design.tndb")
+        # the variant, its system engineer and its programme manager
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "example_group.py"), "variant", str(variant)], capture_output=True, text=True, timeout=900)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        fd, pg = variant / "groups" / "fdir", variant / "groups" / "programme"
+        fdir_nodes = [x[0] for x in self.node_rows(fd / "fdir.group.tndb", "SELECT id FROM group_node")]
+        with sqlite3.connect(fd / "fdir.group.tndb") as c:
+            c.executemany("INSERT INTO member_node VALUES (?, 'Test Engineer', ?)", [(n, at) for n in fdir_nodes])
+            c.execute("UPDATE group_frame SET checker_required = 0")
+            c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Owner')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
+        for n in fdir_nodes:
+            p = fd / "nodes" / f"{n}.node.tndb"
+            with sqlite3.connect(p) as c:
+                c.execute("UPDATE node SET author = 'Test Engineer'")
+            self.sign(p, "engineer")
+        with sqlite3.connect(pg / "programme.group.tndb") as c:
+            c.execute("UPDATE group_frame SET subsystem_engineer = ?", (self.PM[0],))
+            c.execute("INSERT INTO member_key VALUES (?, 'programme manager', ?, ?, NULL, ?, 'Test Systems')", (pk["name"], pk["public_key"], pk["fingerprint"], at))
+            c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Systems')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
+            c.execute("INSERT INTO member_node VALUES ('mgm', ?, ?)", (self.PM[0], at))
+        with sqlite3.connect(pg / "nodes" / "mgm.node.tndb") as c:
+            c.execute("UPDATE node SET author = ?", (self.PM[0],))
+        self.sign(pg / "nodes" / "mgm.node.tndb", self.PM, role="programme manager", key_file=d / "pm.tnkey")
+        shutil.copytree(variant, bad)
+        with sqlite3.connect(bad / "groups" / "fdir" / "fdir.group.tndb") as c:
+            c.execute("UPDATE group_frame SET base = '2026.11.9'")
+        for dr in (variant, bad):
+            build_design(dr, dr / "design.tndb")
+        self.baseline = {k: self.drive_problems(v) for k, v in (("w13", w13), ("variant", variant))}
+        self.baseline_files = {k: set(self.file_problems(v)) for k, v in (("w13", w13), ("variant", variant))}
+        keys = {k: {"name": n, "key": str(EXAMPLE / "keys" / f"{f}.tnkey"), "passphrase": p} for k, (n, p, f) in WriteBrowser.KEYS.items()}
+        keys["systems"] = {"name": sk["name"], "key": str(d / "systems.tnkey"), "passphrase": "test-only systems passphrase"}
+        keys["pm"] = {"name": self.PM[0], "key": str(d / "pm.tnkey"), "passphrase": self.PM[1]}
+        now = time.gmtime()
+        return {"w13": str(w13), "variant": str(variant), "variantBad": str(bad), "out": str(out), "keys": keys, "parent": self.P, "checks": self.CHECKS,
+                "issue": {"refused": "fdir_safe_mode | Safe mode again | fdir__carried | safe_ok | Nobody Here",
+                          "sheet": "fdir_watchdog | Watchdog | fdir__carried | wd_ok | Test Engineer\nfdir_reset | Reset after a fault | fdir__carried | reset_ok"},
+                "breakdown": {"ask": "The band and the verdict are two questions: break it into the band term and the verdict on it.",
+                              "good": f"fdir_band_t | Band term | {self.P} | t | Test Engineer | t = a * x^2\nfdir_band_ok | Band verdict | {self.P} | mag_ok | Test Engineer | mag_ok = t + b",
+                              "bad": f"fdir_band_t | Band term | {self.P} | t | Test Engineer | t = a * x^2\nfdir_band_ok | Band verdict | {self.P} | mag_ok | Test Engineer | mag_ok = t - b",
+                              "expect1": "19", "got1": "17"},
+                "mounted": {"id": "fdir_health", "label": "Sensor health, its own group", "via": "the sensor health verdict"},
+                "release": {"version": f"{now.tm_year}.{now.tm_mon}.1", "changed": "fdir's nodes are written and signed by their engineer.",
+                            "fails": "Nothing is known to fail."},
+                "decision": {"what": "The design passes its first gate.", "because": "Every integration check passes and the flight image is built and checked.",
+                             "back": "The gate is taken again after the next release."},
+                "reviewNode": self.P}
+
+    def run_js(self, d, expect, phase):
+        expect = {**expect, "phase": phase}
+        (d / "expect.json").write_text(json.dumps(expect, default=str))
+        r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "w8w13.test.mjs"), str(expect["page"]), str(d / "expect.json")],
+                           capture_output=True, text=True, timeout=3600, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+        said = "\n".join(x[:600] for x in r.stdout.splitlines() if x.startswith(("PASS", "FAIL")))
+        sys.stdout.write(said + "\n")
+        self.assertEqual(r.returncode, 0, said + "\n" + (r.stdout if os.environ.get("W8W13_DEBUG") else r.stdout[-3000:]) + r.stderr[-2000:])
+        self.assertIn("PASS", r.stdout, f"{phase}: no test ran")
+
+    def sound(self, drive, scenario, baseline):
+        files = [str(p) for pat in self.sound_files for p in sorted(drive.rglob(pat))]
+        rc, so, se = tndb_run("check", *files)
+        self.assertEqual(rc, 0, f"{scenario}: tndb check: {so}{se}")
+        self.assertEqual(sorted(set(self.file_problems(drive)) - self.baseline_files[baseline]), [], f"{scenario}: tools/tndb.py check")
+        self.assertEqual(sorted(self.drive_problems(drive) - self.baseline[baseline]), [], f"{scenario}: a problem the prepared drive did not have")
+        self.assertFalse(list(drive.rglob("*.editing")), f"{scenario}: a file is still held")
+        build_design(drive, drive.parent / f"{drive.name}.built.tndb")
+
+    def holds(self, path, group_file, who):
+        rc, so, se = tndb_run("verify-signature", path, group_file)
+        self.assertEqual(rc, 0, so + se)
+        self.assertIn(f"{who}: holds", so.strip().splitlines()[-1], so + se)
+
+    def pcode(self, d, code, fn, args):
+        f = d / f"{fn}.pc"
+        f.write_text(code)
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "pcode.py"), "run", str(f), "--fn", fn, "--args", json.dumps(args)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r.stdout
+
+    def node_rows(self, path, sql):
+        with sqlite3.connect(path) as c:
+            return c.execute(sql).fetchall()
+
+    def issued(self, drive):
+        fd = drive / "groups" / "fdir"
+        for n, eng in (("fdir_watchdog", "Test Engineer"), ("fdir_reset", None)):
+            p = fd / "nodes" / f"{n}.node.tndb"
+            self.assertTrue(p.is_file(), f"{n} is written")
+            self.assertEqual(self.node_rows(p, "SELECT id, group_id, state, author FROM node"), [(n, "fdir", "open", eng)])
+            self.assertEqual(self.node_rows(p, "SELECT parent FROM block"), [("fdir__carried",)])
+        g = fd / "fdir.group.tndb"
+        self.assertEqual(sorted(self.node_rows(g, "SELECT id FROM group_node WHERE id IN ('fdir_watchdog', 'fdir_reset')")), [("fdir_reset",), ("fdir_watchdog",)])
+        self.assertIn(("fdir_watchdog", "Test Engineer"), self.node_rows(g, "SELECT node, author FROM member_node"))
+
+    def broken_down(self, d, drive, scenario, minus):
+        fd = drive / "groups" / "fdir" / "nodes"
+        p = fd / f"{self.P}.node.tndb"
+        self.assertEqual(self.node_rows(p, "SELECT behaviour, estimate FROM block"), [("children", PARENT_CODE)], scenario)
+        self.assertEqual(self.node_rows(p, "SELECT state FROM change_request WHERE about = ?".replace("?", f"'breakdown:{self.P}'")), [("broken down",)], scenario)
+        code = {n: self.node_rows(fd / f"{n}.node.tndb", "SELECT value FROM content WHERE section = 'code' AND field = 'pseudocode'")[0][0] for n in ("fdir_band_t", "fdir_band_ok")}
+        for n in code:
+            self.assertEqual(self.node_rows(fd / f"{n}.node.tndb", "SELECT parent FROM block"), [(self.P,)])
+        self.assertEqual(self.node_rows(fd / "fdir_band_ok.node.tndb", "SELECT name, from_node FROM input ORDER BY name"), [("b", ""), ("t", "fdir_band_t")])
+        # the repository's interpreter, on case v1 (a = 2, x = 3, b = 1, expected 19): the children give 19, or 17 when they subtract
+        t = json.loads(self.pcode(d, code["fdir_band_t"], "fdir_band_t", [2, 3]).strip().splitlines()[-1])
+        t = t[0] if isinstance(t, list) else t
+        got = json.loads(self.pcode(d, code["fdir_band_ok"], "fdir_band_ok", [t, 1] if "(t" in code["fdir_band_ok"] else [1, t]).strip().splitlines()[-1])
+        got = got[0] if isinstance(got, list) else got
+        self.assertEqual(got, 17 if minus else 19, f"{scenario}: tools/pcode.py run")
+
+    def test_w2_w13_and_w8_checks_in_the_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            expect["page"] = pages.build(d / "pages")["shell"][0]
+            out = pathlib.Path(expect["out"])
+            self.run_js(d, expect, "page")
+            for scenario in ("w2_issued", "w13_reproduces", "w13_not", "w13_mounted"):
+                self.sound(out / scenario, scenario, "w13")
+            self.issued(out / "w2_issued")
+            self.broken_down(d, out / "w13_reproduces", "w13_reproduces", minus=False)
+            self.broken_down(d, out / "w13_not", "w13_not", minus=True)
+            g = out / "w13_mounted" / "groups" / expect["mounted"]["id"] / f"{expect['mounted']['id']}.group.tndb"
+            self.assertEqual(self.node_rows(g, "SELECT on_block FROM mount"), [(self.P,)])
+            self.assertEqual(self.node_rows(out / "w13_mounted" / "groups" / "fdir" / "nodes" / f"{self.P}.node.tndb", "SELECT behaviour FROM block"), [("method",)],
+                             "mounting a group on the node does not change the node")
+
+    @unittest.skipUnless(APP.is_file(), "the installed app is not built (cargo build --release -p trinetra-app)")
+    def test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            live = d / "live"
+            shutil.copytree(expect["variant"], live)
+            page = pages.build(d / "pages")["shell"][0]
+            p, url = start_app(d)
+            try:
+                self.run_js(d, {**expect, "app": {"url": url, "drive": str(live)}, "page": ROOT / "build" / "unused.html"}, "app")
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            v = expect["release"]["version"]
+            rel = live / "design" / f"design-{v}.tnrel"
+            self.assertTrue(rel.is_file(), "the released design is written")
+            self.assertEqual((live / "design" / "design.tnrel").read_bytes(), rel.read_bytes(), "design.tnrel is the release")
+            rc, so, se = tndb_run("check", rel)
+            self.assertEqual(rc, 0, so + se)
+            self.assertEqual(tndb.check(rel), [])
+            self.holds(rel, live / "groups" / "fdir" / "fdir.group.tndb", "Test Systems (system engineer)")
+            with sqlite3.connect(rel) as c:
+                self.assertEqual(c.execute("SELECT version, kind FROM design_release").fetchone(), (v, "released"))
+                record = c.execute('SELECT "check", result FROM integration_record').fetchall()
+            self.assertEqual({x[0] for x in record}, set(self.CHECKS) | {"flight image posix"})
+            self.assertFalse([x for x in record if x[1] != "passed"], record)
+            self.assertIn(("flight image posix", "passed"), record)
+            fl = sorted((live / "design" / "flight").glob(f"design-{v}.*.tnfsw"))
+            self.assertEqual(len(fl), 1, list((live / "design" / "flight").iterdir()))
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "flight_build.py"), "verify", str(fl[0])], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn(v, (live / "design" / "NOTES.md").read_text())
+            for f in ("Groups.csv", "Nodes.csv", "Status.csv"):
+                self.assertTrue((live / "readable" / f).is_file(), f)
+            # W12 and W10
+            self.assertEqual(self.node_rows(live / "groups" / "fdir" / "fdir.group.tndb", "SELECT base FROM group_frame"), [(v,)])
+            pg = live / "groups" / "programme"
+            self.assertEqual(self.release.check(pg / "releases" / "programme-0.2.tnrel", rows={}), [])
+            self.holds(pg / "nodes" / "decision_1.node.tndb", pg / "programme.group.tndb", f"{self.PM[0]} (programme manager)")
+            self.assertEqual(dict(self.node_rows(pg / "nodes" / "decision_1.node.tndb", "SELECT field, value FROM content WHERE section = 'decision'")),
+                             {"kind": "gate", "what": expect["decision"]["what"], "because": expect["decision"]["because"], "on": v})
+            self.sound(live, "the installed app", "variant")
+            # the page, on the drive the app released: W9, W10 taken back, My work
+            released = d / "released"
+            shutil.copytree(live, released)
+            out = pathlib.Path(expect["out"])
+            self.run_js(d, {**expect, "released": str(released), "page": page}, "released")
+            back = out / "w10_taken_back"
+            self.sound(back, "w10_taken_back", "variant")
+            bp = back / "groups" / "programme"
+            self.assertEqual(self.release.check(bp / "releases" / "programme-0.3.tnrel", rows={}), [])
+            self.holds(bp / "nodes" / "decision_2.node.tndb", bp / "programme.group.tndb", f"{self.PM[0]} (programme manager)")
+            self.assertEqual(self.node_rows(bp / "nodes" / "decision_2.node.tndb", "SELECT field, value FROM content WHERE section = 'decision' AND field IN ('kind', 'withdraws') ORDER BY field"),
+                             [("kind", "take back"), ("withdraws", "decision_1")])
 
 
 def convert_2_0_check(drive):

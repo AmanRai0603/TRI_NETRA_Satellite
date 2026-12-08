@@ -3805,15 +3805,33 @@ export const MANUAL = {
      "title": "Your nodes that are unsigned"
     },
     {
-     "target": "mywork-later-requests",
-     "text": "Requests, issues, previews, releases at your valve and decisions due are not gathered here yet; each says so, and none is invented. Contract changes waiting for you show on each node's page.",
-     "title": "What is not read here yet"
+     "target": "mywork-requests",
+     "text": "A node asked to be broken down, in a group you answer for or asked by you. Contract changes waiting for you show on each node's page.",
+     "title": "Requests"
+    },
+    {
+     "target": "mywork-valve",
+     "text": "For the system engineer: each group release sealed after the design released last, which joins the next release of the design when it passes the integration checks.",
+     "title": "Releases waiting at your valve"
+    },
+    {
+     "target": "mywork-review",
+     "text": "The design released last as each of your roles looks at it: your nodes as you wrote them, your group and its base, the integration record and the flight images.",
+     "title": "The released design, reviewed"
+    },
+    {
+     "target": "mywork-decisions",
+     "text": "For the programme manager: a released design the programme has not decided on yet.",
+     "title": "Decisions due"
     },
     {
      "target": "key-close",
      "text": "Forgets the opened key from memory. Closing the page does the same.",
      "title": "Close your key"
     }
+   ],
+   "with": [
+    "release"
    ]
   },
   "mywork-key": {
@@ -3860,6 +3878,11 @@ export const MANUAL = {
      "title": "Contract changes"
     },
     {
+     "target": "breakdown-ask",
+     "text": "When one node is not enough, say why and into what: the request is saved in the node's file, and its subsystem engineer answers by breaking it down or mounting a new group on it.",
+     "title": "Ask for it to be broken down"
+    },
+    {
      "target": "node-sign-statement",
      "text": "A sentence that goes into the signature beside your name.",
      "title": "What you sign"
@@ -3876,7 +3899,8 @@ export const MANUAL = {
     }
    ],
    "with": [
-    "seal"
+    "seal",
+    "release"
    ]
   },
   "node-list": {
@@ -3931,6 +3955,26 @@ export const MANUAL = {
      "target": "help",
      "text": "The guide for authors, the glossary, the journey of a node from you to a release, and this tour again.",
      "title": "Help is always here"
+    }
+   ]
+  },
+  "programme": {
+   "app": "release",
+   "steps": [
+    {
+     "target": "decision-table",
+     "text": "Each decision on a released design: its kind, what was decided and why, who signed it, the programme release it is sealed in, and whether it is in force or was taken back.",
+     "title": "The programme's decisions"
+    },
+    {
+     "target": "decide-kind",
+     "text": "A gate, a risk, a case or KPI, a margin policy, a new case; or take back a decision in force. Each says why.",
+     "title": "Decide"
+    },
+    {
+     "target": "decide-apply",
+     "text": "Writes the decision as a node of the programme's branch, signed with your key as the programme manager, and seals the branch with it; every file or none. It goes into the next design release through the main valve.",
+     "title": "Sign and seal"
     }
    ]
   },
@@ -4123,6 +4167,31 @@ export const MANUAL = {
      "title": "Seal the group"
     },
     {
+     "target": "base-changes",
+     "text": "The released design the group's work is based on. When a new design is released, what moved under the group is named, each input that changed in meaning for its node engineer, and the base is updated with one revision.",
+     "title": "Its base"
+    },
+    {
+     "target": "issue-sheet",
+     "text": "The breakdown of the branch: one node a line, its id, name, the node it sits under, what it answers, its node engineer and its method (the last two optional). Each is written as its own file, every one or none; an id taken or a person not registered is refused by name.",
+     "title": "Issue nodes"
+    },
+    {
+     "target": "breakdown-sheet",
+     "text": "A node asked to be broken down becomes its children: its method is kept as its estimate and its cases are run against them. Whether they reproduce it is shown case by case below. The other answer is a new group mounted on the node.",
+     "title": "Break a node down"
+    },
+    {
+     "target": "release-checks",
+     "text": "Each check of the release on today's design, with what it found: the seals, the base, every method and its cases, the ranges, the loop, the evidence, the breakdowns, the red marks and the answers. One refused refuses the release whole, by name.",
+     "title": "The integration checks"
+    },
+    {
+     "target": "release-apply",
+     "text": "The system engineer releases it in the installed application: the signed file with its integration record, the flight images built from it into design/flight/, the release before it archived, NOTES.md and readable/. Every file or none.",
+     "title": "Release the design"
+    },
+    {
      "target": "release-table",
      "text": "Every release of the drive, checked now: who sealed it, when, which version, whether its signature holds through the group's registry, and the notes it carries. Anyone with the drive open sees it.",
      "title": "Who sealed what"
@@ -4139,7 +4208,8 @@ export const MANUAL = {
     }
    ],
    "with": [
-    "seal"
+    "seal",
+    "release"
    ]
   },
   "variation": {
