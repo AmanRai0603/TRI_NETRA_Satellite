@@ -18,4 +18,6 @@ path = "src/main.rs"
 [dependencies]
 adcs-sim = { path = "../adcs-sim" }
 adcs-fsw-abi = { path = "../adcs-fsw-abi" }
+# the run's figures and report, drawn as the installed application draws them (S8.15b)
+adcs-plot = { path = "../adcs-plot" }
 serde_json = "1"

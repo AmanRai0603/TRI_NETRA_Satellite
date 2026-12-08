@@ -4,14 +4,17 @@
 // the engine) and its channels to save. What a page cannot fly is said by name (CANNOT_IN_PAGE): the C flight software, soft
 // OILS, campaigns and sweeps, the flight build, a precision orbit outside the ephemeris the design carries. A copy of the page
 // built without the engine (tools/pages.py alone) says so, and that the installed application flies every case.
+// S8.15b: a run flown here has the installed run's figures and report (drawn by adcs-plot inside the engine, from the run's
+// manifest and channels, as /v1/figures and /v1/report draw them), and it is kept in this browser's storage (engine_wasm.js
+// keptRuns), listed with the runs flown here, also after the page is closed and opened again; or it is saved as files.
 //   runInPage(model, ctx)   ctx: { mode: "page", fingerprint: the open design's, screen(name) }
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, field, choice, banner, badge, table, section, toolbar, kv, download } from "./tn_ui.js";
-import { CANNOT_IN_PAGE, designInputs, flightRequest, engineBytes, compileEngine, flyInWorker } from "./engine_wasm.js";
+import { CANNOT_IN_PAGE, designInputs, flightRequest, pageEngine, flyInWorker, keptRuns } from "./engine_wasm.js";
 
 const DASH = "—";
-let engine = null;          // the compiled engine, once per page: Promise<WebAssembly.Module | null>
-const flown = [];           // this page's flights, newest first: a page keeps no store
+let flown = [];             // the runs flown in this page or kept by this browser, newest first
+let keptRead = null;        // the kept runs, read once per page
 
 function fmt(v) {
   if (v === null || v === undefined || Number.isNaN(v)) return DASH;
@@ -56,12 +59,49 @@ function scenarios(db) {
   return out;
 }
 
-function result(r, open, req) {
+const svgUrls = new Map();     // a figure's SVG text -> its blob: URL, made once
+function svgUrl(svg) {
+  if (!svgUrls.has(svg)) svgUrls.set(svg, URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
+  return svgUrls.get(svg);
+}
+function fromBase64(s) { return Uint8Array.from(atob(s || ""), (c) => c.charCodeAt(0)); }
+
+/** The run's figures, as the installed application shows a run's (Explore, Run, Figures). */
+function figures(r, stem) {
+  const fs = r.figures || [];
+  return h("div", { class: "tn-figures", "data-testid": "page-run-figures" }, fs.length ? fs.map((f) => h("figure", { class: "tn-figure" },
+    h("img", { src: svgUrl(f.svg), alt: f.title, loading: "lazy", "data-figure": f.name }),
+    h("figcaption", {}, f.title || f.name, " ", button("SVG", () => download(`${stem}_${f.name}.svg`, new TextEncoder().encode(f.svg), "image/svg+xml"), { kind: "quiet", title: "Keep this figure as SVG" }))))
+    : h("p", { class: "tn-dim" }, "This run was flown by an engine that drew no figures (a page built before S8.15b): fly it again here to draw them."));
+}
+
+/** The report's buttons, as the installed application's (open, print, PDF), from the report the engine drew. */
+function reportButtons(r, stem) {
+  if (!r.report_html) return null;
+  const open = (print) => {
+    const w = window.open(URL.createObjectURL(new Blob([r.report_html], { type: "text/html" })), "_blank");
+    if (w && print) w.addEventListener("load", () => w.print(), { once: true });
+  };
+  return toolbar(
+    button("Open report", () => open(false), { testid: "page-run-open-report", title: "The run's report as a page in a new tab: what was flown, every verdict and every figure" }),
+    button("Print report", () => open(true), { testid: "page-run-print-report", title: "Open the report and print it (or save it as PDF from the print window)" }),
+    button("Save report (HTML)", () => download(`${stem}.report.html`, new TextEncoder().encode(r.report_html), "text/html"), { testid: "page-run-report-html", title: "The report as one page, its figures inside it" }),
+    button("Save report (PDF)", () => download(`${stem}.report.pdf`, fromBase64(r.report_pdf), "application/pdf"), { testid: "page-run-report-pdf", title: "The same report as a PDF" }));
+}
+
+function keptText(r) {
+  if (r.kept_id) return `Kept in this browser (its storage for this page, not a file): it is listed under "Flown in this page" also when the page is opened again. Save its channels, result or report to keep a copy elsewhere; the installed application keeps every run it flies in its store.`;
+  return `Not kept: ${r.not_kept || "this browser keeps nothing for this page"}. Save its channels, result or report to keep them.`;
+}
+
+function result(r, open, req, forget) {
   const stem = `${r.scenario}_${r.case}_seed${r.seed}`;
   const enc = new TextEncoder();
   return h("div", { "data-testid": "page-run-result" },
     banner("info", `Flown in this page: ${r.scenario} on ${r.case}.`, `${fmt(r.duration_s)} s of flight in ${fmt(r.page_wall_s)} s, by the engine this page carries, with the Rust flight software. `
-      + "Not kept: a page keeps no store. Save its channels or its result to keep them; the installed application keeps every run it flies."),
+      + "Not bit for bit the installed application's: in a browser the engine's sine, cosine, exponential and the like come from another maths library, so the last bits differ; "
+      + "every verdict is the same and every metric within 5 % (DR-vv-003). The result id is not computed in a page (it reads the clock)."),
+    h("p", { class: "tn-help", "data-testid": "page-run-kept" }, keptText(r), r.kept_id && forget ? [" ", button("Forget it", () => forget(r), { kind: "quiet", testid: "page-run-forget", title: "Take this run out of this browser's storage" })] : null),
     kv([["Made on", h("span", { "data-testid": "page-run-design" }, r.design === open ? `this design (${open})` : `another design ${r.design}`)],
       ["Flight software", h("span", { "data-testid": "page-run-fsw" }, `${r.fsw.impl}, build id ${r.fsw.build_id}`)],
       ["Case, scenario, seed, duration", `${r.case} (${r.case_title || ""}), ${r.scenario}, seed ${r.seed}, ${fmt(r.duration_s)} s`],
@@ -70,8 +110,12 @@ function result(r, open, req) {
     verdicts(r.metrics),
     toolbar(
       button("Save channels (CSV)", () => download(`${stem}.channels.csv`, enc.encode(r.channels_csv), "text/csv"), { testid: "page-run-csv", title: "The run's channels as channels.csv, as the installed application writes them" }),
-      button("Save the result (JSON)", () => { const { channels_csv: _c, ...rest } = r; download(`${stem}.result.json`, enc.encode(JSON.stringify({ request: { ...req, design: undefined }, result: rest }, null, 1)), "application/json"); },
-        { testid: "page-run-json", title: "The run's metrics, verdicts and facts as JSON" })));
+      button("Save the result (JSON)", () => {
+        const { channels_csv: _c, figures: _f, report_html: _h, report_pdf: _p, request: _r, kept_id: _k, ...rest } = r;
+        download(`${stem}.result.json`, enc.encode(JSON.stringify({ request: { ...req, design: undefined }, result: rest }, null, 1)), "application/json");
+      }, { testid: "page-run-json", title: "The run's metrics, verdicts and facts as JSON" })),
+    section("Report", reportButtons(r, stem)),
+    section("Figures", figures(r, stem)));
 }
 
 export function runInPage(m, ctx) {
@@ -80,18 +124,32 @@ export function runInPage(m, ctx) {
   const refused = h("div", { "data-testid": "page-run-refused" });
   const progress = h("div", {});
   const out = h("div", {});
-  const list = h("div", {});
+  const list = h("div", { "data-testid": "page-runs-box" });
   let flying = false;
 
-  const showList = () => fill(list, table([{ key: "scenario", label: "Scenario", mono: true }, { key: "case", label: "Case", mono: true },
+  const forget = async (r) => {
+    try { await keptRuns.remove(r.kept_id); } catch (e) { fill(refused, banner("error", "Not forgotten.", `This browser's storage refused it: ${e.message}.`)); return; }
+    flown = flown.filter((x) => x !== r);
+    fill(out);
+    showList();
+  };
+  const showList = () => fill(list, table([{ label: "Kept", render: (r) => (r.kept_id ? r.kept_id.slice(0, 19).replace("T", " ") : "not kept") },
+    { label: "Made on", render: (r) => (r.design === open ? "this design" : `another design ${String(r.design || DASH).slice(0, 12)}`) },
+    { key: "scenario", label: "Scenario", mono: true }, { key: "case", label: "Case", mono: true },
     { key: "seed", label: "Seed" }, { label: "Duration, s", render: (r) => fmt(r.duration_s) },
+    { label: "Variation", render: (r) => (r.variation ? `${r.variation.id} (${r.variation.role})` : "") },
     { label: "Pass / fail", render: (r) => { const p = r.metrics.filter((x) => x.pass === 1).length, f = r.metrics.filter((x) => x.pass === 0).length; return [badge(String(p), "ok"), " ", badge(String(f), f ? "error" : "")]; } }],
-  flown, { empty: "None yet in this page.", testid: "page-runs", onRow: (r) => fill(out, result(r, open, r.request)) }));
+  flown, { empty: "None yet in this page.", testid: "page-runs", onRow: (r) => fill(out, result(r, open, r.request, forget)) }));
+
+  if (!keptRead) {
+    keptRead = keptRuns.all().then((rs) => { const ids = new Set(flown.map((x) => x.kept_id)); flown = [...flown, ...rs.filter((x) => !ids.has(x.kept_id))]; return null; })
+      .catch((e) => `this browser keeps nothing for this page (${e.message})`);
+  }
+  keptRead.then((why) => { list.setAttribute("data-read", "1"); if (why) fill(list, banner("warn", "No run kept here.", `${why}. A run flown now is shown, and saved as files; the installed application keeps every run it flies.`)); else showList(); });
 
   (async () => {
-    if (!engine) engine = engineBytes(document).then((b) => (b ? compileEngine(b) : null));
     let mod = null;
-    try { mod = await engine; } catch (e) { fill(form, banner("error", "The engine in this page could not be started.", `${e.message}. The installed app (TRI-NETRA) flies every case.`)); return; }
+    try { mod = await pageEngine(document); } catch (e) { fill(form, banner("error", "The engine in this page could not be started.", `${e.message}. The installed app (TRI-NETRA) flies every case.`)); return; }
     if (!mod) {
       fill(form, banner("info", "This copy of the page carries no engine.", "Flying a case from a page needs the page built with the engine (tools/engine_wasm.py page): it flies the Rust flight software here."),
         h("p", { class: "tn-help", "data-testid": "run-needs-app" }, "Flying a case needs the installed app (TRI-NETRA), or this page built with the engine in WebAssembly (tools/engine_wasm.py page), "
@@ -141,9 +199,10 @@ export function runInPage(m, ctx) {
         const r = await flyInWorker(mod, req);
         if (!r.ok) { fill(refused, banner("error", "Not flown.", r.error)); return; }
         r.page_wall_s = (performance.now() - t0) / 1000;
-        r.request = req;
+        r.request = { ...req, design: undefined, design_file: req.design.file };
+        try { r.kept_id = await keptRuns.put(r); } catch (e) { r.not_kept = `this browser's storage refused it (${e.message})`; }
         flown.unshift(r);
-        fill(out, result(r, open, req));
+        fill(out, result(r, open, r.request, forget));
         showList();
       } catch (e) { fill(refused, banner("error", "Not flown.", e.message)); }
       finally { flying = false; go.disabled = false; fill(progress); }
@@ -155,6 +214,6 @@ export function runInPage(m, ctx) {
     section("Fly a case in this page", h("p", { class: "tn-help" }, "No installed application is needed: this page carries the time engine, built for WebAssembly, and flies the plant, the environment and the orbit "
       + "with the Rust flight software in the loop, then judges every metric against the case's requirements, as the installed application does."),
     form, refused, progress, out),
-    section("Flown in this page", list),
+    section("Flown in this page", h("p", { class: "tn-help" }, "Every run flown in this page is kept in this browser's storage and listed here, also when the page is opened again; choose one to see its verdicts, figures and report."), list),
     section("Not in a page", h("p", { class: "tn-help" }, "These need the installed application (TRI-NETRA):"), cannot(), ...needsApp()));
 }

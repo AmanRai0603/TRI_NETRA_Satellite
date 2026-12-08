@@ -2,12 +2,17 @@
 // .tncase: its base, the design it was made on, the values and ranges it changes), see its impact on the closures, the nodes and the
 // budgets against the design as it is (in the page, as a page or installed: variation.js), and, in the installed app, fly it beside its
 // base (same flight software, seed and duration; soft OILS too) to see each KPI of the two runs and the budget lines the runs give.
+// S8.15b: as a page that carries the engine (tools/engine_wasm.py page), it flies the two in the browser instead, with the Rust
+// flight software (engine_wasm.js): the base case as the design holds it, and the variation as POST /v1/variation/run flies it
+// (its case rows in a case of its own, its settings as --set, a stated node named as not taken by the run); both runs are kept
+// in this browser, tagged with the variation, and listed in Explore, Run with the runs flown in the page.
 // It never edits the design: Save keeps the variation as a file of its own, in the person's folder.
 //   variationTab(model, ctx)   ctx: { mode: "app" | "page", fingerprint, SQL, screen(name) }
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, fileButton, field, choice, banner, badge, section, table, toolbar, download } from "./tn_ui.js";
-import { impact, readVariation, variationBytes, scenariosOf, checkVariation, KIND_WORDS, VariationRefused } from "./variation.js";
+import { impact, readVariation, variationBytes, scenariosOf, checkVariation, flownOf, KIND_WORDS, VariationRefused } from "./variation.js";
 import { sha256 } from "./tnfile.js";
+import { designInputs, flightRequest, flyInWorker, pageEngine, withCase, keptRuns } from "./engine_wasm.js";
 
 const DASH = "—";
 const RANGE_WORDS = { whole: "closes for the whole range", part: "closes for part of the range", fails: "fails for all of it", blocked: "blocked" };
@@ -177,7 +182,16 @@ export function variationTab(m, ctx) {
   }
 
   async function listRuns() {
-    if (!app) return;
+    if (!app) {
+      let mine = [];
+      try { mine = (await keptRuns.all()).filter((x) => x.variation && x.variation.id === V.id); } catch (e) { mine = []; }
+      if (!mine.length && !V.runs) { fill(runsBox); return; }
+      fill(runsBox, section("Runs of this variation", table([{ label: "Kept (UTC)", render: (x) => x.kept_id.slice(0, 19).replace("T", " ") }, { label: "Role", render: (x) => x.variation.role },
+        { label: "Run", render: (x) => x.variation.run, mono: true }, { label: "Flight software", render: (x) => `${x.fsw.impl} (in this page)` }], mine,
+      { testid: "var-runs", empty: "Not kept: this browser keeps nothing for this page." }),
+      h("p", { class: "tn-help" }, "Kept in this browser with the runs flown in this page, each tagged with the variation: Explore, Run lists them, with their figures and report.")));
+      return;
+    }
     try {
       const r = await call("/v1/runs");
       const mine = r.runs.filter((x) => x.variation && x.variation.id === V.id);
@@ -187,11 +201,75 @@ export function variationTab(m, ctx) {
     } catch (e) { fill(runsBox, banner("error", "The runs could not be read.", e.message)); }
   }
 
+  /** As a page: the two flown in the browser by the engine the page carries, as the installed application flies them (S8.15b). */
+  function flyInPage() {
+    const box = h("div", {}, h("p", { class: "tn-dim" }, "Looking for the engine in this page…"));
+    pageEngine(document).then((mod) => {
+      if (!mod) {
+        fill(box, h("p", { class: "tn-help", "data-testid": "var-needs-app" }, "Flying a variation beside its base needs the installed app (TRI-NETRA), or this page built with the engine in WebAssembly "
+          + "(tools/engine_wasm.py page): the app flies both with the C or the Rust flight software, or in soft OILS on the emulated flight computer, and keeps both runs tagged with the variation. "
+          + "The closures, nodes and budgets above are worked out here, in the page."));
+        return;
+      }
+      const fsw = choice("Flight software", [["rust", "Rust (in this page)"]], { value: "rust", testid: "var-fsw",
+        help: "The same for the base and the variation. A page carries the Rust flight software; the C one and soft OILS on the emulated flight computer fly in the installed app (TRI-NETRA)." });
+      const seed = field("Seed", { value: "1", testid: "var-seed", help: "Which draw of the sensor noise, a whole number; the same for both runs." });
+      const dur = field("Duration, seconds", { value: "60", testid: "var-duration", help: "How many seconds of flight, the same for both runs; blank is the scenario's own length." });
+      const go = button("Fly it beside its base, in this page", async () => {
+        if (flying) return;
+        const bad = [];
+        if (!V.scenario) bad.push("Scenario: choose the flight to fly the variation in.");
+        if (!/^[0-9]+$/.test(seed.value.trim())) bad.push("Seed: a whole number.");
+        const d = dur.value.trim();
+        if (d !== "" && !(Number.isFinite(Number(d)) && Number(d) > 0)) bad.push("Duration: a number of seconds above zero, or blank.");
+        const { problems } = checkVariation(m, V);
+        bad.push(...problems);
+        if (bad.length) { fill(flyRefused, banner("error", "Not flown.", bad.join(" "))); return; }
+        fill(flyRefused); fill(kpiBox);
+        flying = true; go.disabled = true;
+        try {
+          if (!V.bytes) V.bytes = variationBytes(ctx.SQL, m, V, {});
+          const sha = await sha256(V.bytes);
+          const fl = flownOf(m, V);
+          const design = designInputs(m.db, ctx && ctx.name);
+          const f = { scenario: V.scenario, case: V.base, fsw: "rust", seed: Number(seed.value.trim()), duration_s: d === "" ? undefined : d };
+          const runs = {};
+          for (const role of ["base", "variation"]) {
+            const isVar = role === "variation";
+            const name = `${V.scenario}-${V.base}-${V.id}${isVar ? "" : "-base"}`;
+            fill(progress, h("div", { "data-testid": "var-progress" }, banner("info", isVar ? `Flying the variation ${V.id} with the Rust flight software, in this page…` : `Flying the base ${V.base} with the Rust flight software, in this page…`,
+              isVar ? `The base flew: ${runs.base.run}.` : "Then the variation; the KPIs appear when both have flown.")));
+            const req = flightRequest(isVar && fl.caseLines ? withCase(design, V.base, fl.caseLines) : design, isVar ? { ...f, set: fl.set } : f);
+            const t0 = performance.now();
+            const r = await flyInWorker(mod, req);
+            if (!r.ok) throw new Error(`${isVar ? "the variation" : "the base"}: ${r.error}`);
+            r.page_wall_s = (performance.now() - t0) / 1000;
+            r.request = { ...req, design: undefined, design_file: req.design.file };
+            r.variation = { schema: "trinetra-variation-run/1", id: V.id, base: V.base, label: V.label, scenario: V.scenario, role, run: name, made_on_design: V.design || ctx.fingerprint || "",
+              flown_on_design: r.design, sha256: sha, lines: V.lines.map(({ key, value, lo, hi }) => ({ key, value, lo, hi })),
+              sets: isVar ? Object.entries(fl.set).map(([k, x]) => `${k}=${x}`) : [], case_changes: isVar ? fl.changes : [], not_flown: isVar ? fl.notFlown : [],
+              base_run: isVar ? runs.base.run : null, flown_in: "this page (the engine in WebAssembly, Rust flight software)" };
+            try { r.kept_id = await keptRuns.put(r); } catch (e) { r.not_kept = `this browser's storage refused it (${e.message})`; }
+            runs[role] = { run: name, manifest: { metrics: r.metrics || [], oils: null }, result: r };
+          }
+          V.runs = { base: runs.base, variation: runs.variation };
+          const notes = [...fl.notFlown.map((x) => x.why), ...(runs.variation.result.not_kept ? [`Not kept: ${runs.variation.result.not_kept}.`] : [])];
+          if (notes.length) fill(flyRefused, banner("info", "Not taken by the run.", notes.join(" ")));
+          await listRuns();
+          recompute();
+        } catch (e) {
+          fill(flyRefused, banner("error", "Not flown.", e.message));
+        } finally { flying = false; go.disabled = false; fill(progress); }
+      }, { kind: "primary", testid: "var-go", title: "Fly the base case and then the variation in the browser, the same way, and compare them" });
+      fill(box, h("p", { class: "tn-help", "data-testid": "var-in-page" }, "This page carries the engine: it flies the base and the variation here, with the Rust flight software, the same seed and duration. "
+        + "Its numbers are a run on another maths library than the installed app's (not bit for bit; every verdict the same, every metric within 5 %). Soft OILS and the C flight software fly in the installed app (TRI-NETRA)."),
+      fsw.el, seed.el, dur.el, toolbar(go));
+    }).catch((e) => fill(box, banner("error", "The engine in this page could not be started.", `${e.message}. The installed app (TRI-NETRA) flies variations.`)));
+    return box;
+  }
+
   function flyPart() {
-    if (!app) {
-      return h("p", { class: "tn-help", "data-testid": "var-needs-app" }, "Flying a variation beside its base needs the installed app (TRI-NETRA): it flies both with the C or the Rust flight software, "
-        + "or in soft OILS on the emulated flight computer, and keeps both runs tagged with the variation. The closures, nodes and budgets above are worked out here, in the page.");
-    }
+    if (!app) return flyInPage();
     const fsw = choice("Flight software", [["c", "C"], ["rust", "Rust"], ["qemu", "Soft OILS (the firmware on the emulated OBC)"]], { value: "c", testid: "var-fsw",
       help: "The same for the base and the variation. Soft OILS needs QEMU and the firmware; when one is missing the refusal names it." });
     const seed = field("Seed", { value: "1", testid: "var-seed", help: "Which draw of the sensor noise, a whole number; the same for both runs." });

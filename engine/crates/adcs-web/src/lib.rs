@@ -13,7 +13,11 @@
 //! channels.csv's text as `adcs run` writes it, and `bits`, a fingerprint (FNV-1a 64) over every recorded double's bits, channel by
 //! channel; or `{ok: false, kind, error}`, the engine's refusal or failure by name. What the page cannot fly is refused here by name:
 //! the C flight software (not compiled in; adcs_fsw_abi::C_NOT_IN_WASM), a soft-OILS or OBC target, a precision orbit outside the
-//! DE440 records the design carries (adcs_sim::pop_slice_refusal). Nothing is written anywhere: a page keeps no store.
+//! DE440 records the design carries (adcs_sim::pop_slice_refusal). Nothing is written anywhere: the page keeps the run itself.
+//!
+//! S8.15b: the answer also holds the run's `manifest` (`rec::manifest_value`, manifest.json but its provenance, which reads the
+//! clock), its `figures` ([{name, title, svg}]) and its report (`report_html`, `report_pdf` as base64), drawn by adcs-plot from that
+//! manifest and the channels.csv text above, as the installed application (`/v1/figures`, `/v1/report`) and `adcs report` draw them.
 //!
 //! Built for WebAssembly, the arithmetic is IEEE 754 as natively (and sqrt, fused multiply-add and powi give the same bits), but the
 //! transcendental functions (sin, cos, exp, ln, atan2, powf, asin, acos, tan, atan, sinh, hypot ...) come from Rust's port of musl's
@@ -54,6 +58,17 @@ pub fn base64_decode(s: &str) -> Result<Vec<u8>, String> {
         out.extend_from_slice(&[(n >> 16) as u8, (n >> 8) as u8, n as u8][..3 - pad]);
     }
     Ok(out)
+}
+
+/// Standard base64 (RFC 4648, with padding), as the page's atob reads it.
+pub fn base64_encode(b: &[u8]) -> String {
+    const A: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(b.len().div_ceil(3) * 4);
+    for q in b.chunks(3) {
+        let n = (q[0] as u32) << 16 | (*q.get(1).unwrap_or(&0) as u32) << 8 | *q.get(2).unwrap_or(&0) as u32;
+        for i in 0..4 { out.push(if i <= q.len() { A[(n >> (18 - 6 * i) & 63) as usize] as char } else { '=' }); }
+    }
+    out
 }
 
 /// FNV-1a 64 over every channel's name and every value's bits (little-endian), channel by channel: two runs with the same
@@ -113,6 +128,16 @@ pub fn fly(req: &Value) -> Result<Value, Error> {
     let ms = metrics::evaluate(&c, &r, &d);
     let cols = rec::channels(&r, &d);
     let des = adcs_sim::source::current()?;
+    let csv = rec::channels_csv(&cols);
+    // the figures and the report, from the manifest and channels.csv's text as the installed application reads them from the store
+    let mut man = rec::manifest_value(&c, &r, &ms);
+    man["inputs"] = json!({"overrides": c.overrides.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>(),
+                           "design": des.as_ref().map(|d| json!({"fingerprint": d.fingerprint, "version": d.version, "toolbox": d.toolbox}))});
+    let ch = adcs_plot::Channels::parse(&csv).map_err(|e| Error::run(format!("channels.csv: {e}")))?;
+    let figs = adcs_plot::run_figures(&man, &ch, true);
+    let report_html = adcs_plot::report_html(&man, &figs);
+    let report_pdf = base64_encode(&adcs_plot::report_pdf(&man, &figs));
+    let figures: Vec<Value> = figs.iter().map(|(n, f)| json!({"name": n, "title": f.title.lines().last().unwrap_or(""), "svg": f.to_svg()})).collect();
     Ok(json!({
         "ok": true, "scenario": c.id, "case": c.case.id, "case_title": c.case.title, "product": c.dev.id, "seed": c.seed,
         "duration_s": c.duration_s, "dt_s": c.dt, "epoch_utc": c.epoch_utc, "set": set,
@@ -121,7 +146,8 @@ pub fn fly(req: &Value) -> Result<Value, Error> {
         "engine": adcs_sim::ENGINE, "algorithms": c.alg, "metrics": ms,
         "mode_log": r.mode_log.iter().map(|(t, m)| json!({"t": t, "mode": m})).collect::<Vec<_>>(),
         "channels": cols.iter().map(|c| c.0.clone()).collect::<Vec<_>>(), "rows": r.rows.len(),
-        "bits": bits(&cols), "channels_csv": rec::channels_csv(&cols), "wall_s": r.wall_s,
+        "bits": bits(&cols), "channels_csv": csv, "wall_s": r.wall_s,
+        "manifest": man, "figures": figures, "report_html": report_html, "report_pdf": report_pdf,
     }))
 }
 
@@ -192,6 +218,12 @@ mod t {
         assert_eq!(base64_decode("AP8=").unwrap(), [0u8, 255]);
         assert!(base64_decode("TWF").unwrap_err().contains("multiple of 4"));
         assert!(base64_decode("TW*u").unwrap_err().contains("not base64"));
+    }
+    #[test]
+    fn base64_writes_what_atob_reads() {
+        for (b, s) in [(&b""[..], ""), (b"M", "TQ=="), (b"Ma", "TWE="), (b"Man", "TWFu"), (&[0u8, 255][..], "AP8=")] { assert_eq!(base64_encode(b), s); }
+        let all: Vec<u8> = (0..=255u8).cycle().take(1000).collect();
+        assert_eq!(base64_decode(&base64_encode(&all)).unwrap(), all);
     }
     #[test]
     fn the_bits_fingerprint_sees_one_bit() {

@@ -82,10 +82,13 @@ pub fn channels_csv(cols: &[(String, Vec<f64>)]) -> String {
     s
 }
 
-fn manifest(dir: &Path, c: &Config, rec: &Record, metrics: &[Value]) -> Result<(), crate::Error> {
+/// The run's manifest as manifest.json holds it, but for its provenance (`store::provenance`: the result id, the time it was
+/// made, the inputs' fingerprints): what a run's figures and report read. The page's engine (adcs-web) draws a run flown in a
+/// page from it, as `adcs report` draws one from manifest.json.
+pub fn manifest_value(c: &Config, rec: &Record, metrics: &[Value]) -> Value {
     let mut alg = serde_json::Map::new();
     for (k, v) in &c.alg { alg.insert(k.clone(), json!(v)); }
-    let mut man = json!({
+    json!({
         "schema": "adcs-rec/1", "engine": crate::ENGINE, "owner": "Agastya",
         "scenario": c.id, "case": c.case.id, "case_title": c.case.title, "product": c.dev.id, "family": c.dev.family,
         "label": crate::json::s(&c.scenario, "label", ""), "algorithms": alg, "seed": c.seed, "epoch_utc": c.epoch_utc,
@@ -106,7 +109,11 @@ fn manifest(dir: &Path, c: &Config, rec: &Record, metrics: &[Value]) -> Result<(
         "oils": rec.oils.as_ref().map(|s| s.json(c.dt)),
         // the Earth frame and whether the EOP and leap-second snapshot was valid to the end of the run (S12.4a, DR-env-002)
         "frame": rec.frame.as_ref().map(|f| f.json()),
-    });
+    })
+}
+
+fn manifest(dir: &Path, c: &Config, rec: &Record, metrics: &[Value]) -> Result<(), crate::Error> {
+    let mut man = manifest_value(c, rec, metrics);
     if let (Some(o), Value::Object(p)) = (man.as_object_mut(), crate::store::provenance(c, &impl_label(&rec.fsw_impl), &impl_id(&rec.fsw_impl))) { o.extend(p); }
     // the inputs it flew, kept once by fingerprint, so it can be flown again exactly
     let inputs = crate::store::inputs_dir(dir);

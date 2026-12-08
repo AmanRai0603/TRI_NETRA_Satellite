@@ -101,6 +101,7 @@ name = "adcs-web"
 version = "1.0.0"
 dependencies = [
  "adcs-fsw-abi",
+ "adcs-plot",
  "adcs-sim",
  "serde_json",
 ]

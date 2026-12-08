@@ -59,11 +59,14 @@ installed = ["tests/test_pages.py::RunBrowser::test_fly_list_open_and_name_the_d
              "tests/browser/campaign.test.mjs: (b) a campaign is listed",
              "tests/browser/campaign.test.mjs: (d) soft OILS: the run with its CPU load and deadline margin"]
 page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
-        "tests/browser/wasmrun.test.mjs: (c) a case flies in the browser"]
+        "tests/browser/wasmrun.test.mjs: (c) a case flies in the browser",
+        "tests/browser/wasmrun.test.mjs: (d) the run flown in the page has the installed run's figures and report",
+        "tests/browser/wasmrun.test.mjs: (e) the run is kept by this browser",
+        "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_a_page_has_the_installed_runs_figures_and_report"]
 page_refuses = ["tests/browser/wasmrun.test.mjs: (a) from file://, the page flies a case itself and names what it cannot fly",
                 "tests/browser/campaign.test.mjs: (a) from file://, campaigns, sweeps and soft OILS each say they need the installed app"]
 page_refuses_why = "D2: campaigns and soft OILS need the installed app (the engine's campaign and QEMU with the firmware); the page flies a case with the Rust flight software"
-owed = [{mode = "page", why = "a case flown in the page has its result and channels saved as files, and no figures or report: adcs-plot is not in the WebAssembly build and a page has no store (S8.14's left)"}]
+note = "S8.15b: a case flown in the page has the installed run's figures and report (adcs-plot in the WebAssembly build) and is kept in the browser's storage, listed with the runs flown in the page. Its numbers are a run on another libm: every verdict equal, every metric within 5 % (DR-vv-003), not bit for bit."
 
 [[line]]
 id = "P4"
@@ -75,8 +78,12 @@ installed = ["tests/test_pages.py::VariationBrowser::test_a_variation_its_run_an
              "tests/browser/variation.test.mjs: (b) installed: the saved variation opened and flown beside its base"]
 page = ["tests/test_pages.py::VariationBrowser::test_a_variation_its_run_and_its_impact",
         "tests/browser/variation.test.mjs: (a) from file://: a variation made, a bad key refused by name, its impact on the closures and budgets",
-        "tests/test_variation.py::VariationImpact::test_the_closures_and_nodes_that_move_equal_health_py_on_the_design_with_the_variation_in"]
-owed = [{mode = "page", why = "the page shows a variation's impact and saves it, and says flying it needs the installed app: the Variations view does not fly through the page's WebAssembly engine (S8.14 flies Explore, Run only)"}]
+        "tests/test_variation.py::VariationImpact::test_the_closures_and_nodes_that_move_equal_health_py_on_the_design_with_the_variation_in",
+        "tests/test_pages.py::WasmRunBrowser::test_a_variation_flies_in_the_page_beside_its_base",
+        "tests/browser/wasmvar.test.mjs: (b) flown beside its base in the browser"]
+page_refuses = ["tests/browser/wasmvar.test.mjs: (a) a variation with no scenario to fly is refused by name in the page"]
+page_refuses_why = "D2: a page flies a variation with the Rust flight software; the C flight software and soft OILS fly it in the installed app (the Variations view offers only Rust in a page)"
+note = "S8.15b: the Variations view flies a variation and its base through the page's WebAssembly engine as POST /v1/variation/run flies them installed (its case rows in a case of its own, its settings as --set), held to adcs run of the base and of the variation's own case file (every verdict equal, every metric within 5 %)."
 
 [[line]]
 id = "P5"
@@ -552,13 +559,20 @@ data = ["converted", "example"]
 installed = ["tests/test_pages.py::RunBrowser::test_fly_list_open_and_name_the_design_and_flight_image",
              "tests/test_pages.py::CampaignBrowser::test_campaign_sweep_and_soft_oils",
              "tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado_installed",
-             "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link_installed"]
+             "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link_installed",
+             "tests/test_pages.py::ExploreBrowser::test_a_released_design_opened_and_two_compared_installed",
+             "tests/browser/explore.test.mjs: (a) the drive's released designs are listed, and one of design/archive/ opens in Explore",
+             "tests/browser/explore.test.mjs: (b) two designs side by side"]
 page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
         "tests/test_pages.py::HealthBrowser::test_the_map_the_trace_to_cause_and_the_tornado",
-        "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link"]
+        "tests/test_pages.py::SeeBrowser::test_the_tree_values_methods_wires_closures_cases_search_and_link",
+        "tests/test_pages.py::ExploreBrowser::test_a_released_design_opened_and_two_compared",
+        "tests/browser/explore.test.mjs: (a) the drive's released designs are listed, and one of design/archive/ opens in Explore",
+        "tests/browser/explore.test.mjs: (b) two designs side by side",
+        "tests/browser/explore.test.mjs: (c) the same design twice, and a file that is not a design, are refused by name"]
 page_refuses = ["tests/browser/campaign.test.mjs: (a) from file://, campaigns, sweeps and soft OILS each say they need the installed app"]
 page_refuses_why = "D2: campaigns and sweeps of a run setting are the installed app's"
-owed = [{mode = "both", why = "Explore opens today's design (or a database); opening a released design from design/archive/, or two side by side to compare, is not built"}]
+note = "S8.15b: Explore, Released and compare: the drive's released designs (design/ and design/archive/) listed and opened in Explore as the open design, or a released design's file; any two designs side by side (release.js's node compare, health.js on each, the rows table by table as tndb compare counts them), held to tndb compare, sqlite and tools/health.py."
 
 # ---------------------------------------------------------------- docs/S8_INVENTORY.md section 3: the capability steps
 
@@ -592,12 +606,14 @@ installed = ["tests/test_pages.py::RunBrowser::test_fly_list_open_and_name_the_d
              "tests/browser/run.test.mjs: (d) the installed app flies the C flight software too",
              "tests/test_design_source.py::Inputs::test_the_app_page_flies_and_draws_from_the_database"]
 page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
-        "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_webassembly_equals_the_native_engine_as_dr_vv_003_states"]
+        "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_webassembly_equals_the_native_engine_as_dr_vv_003_states",
+        "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_a_page_has_the_installed_runs_figures_and_report",
+        "tests/browser/wasmrun.test.mjs: (d) the run flown in the page has the installed run's figures and report",
+        "tests/browser/wasmrun.test.mjs: (e) the run is kept by this browser"]
 page_refuses = ["tests/browser/wasmrun.test.mjs: (a) from file://, the page flies a case itself and names what it cannot fly",
                 "tests/browser/run.test.mjs: (a) from file://, the Run view says flying needs the installed app"]
 page_refuses_why = "D2: the C flight software is the installed app's (not compiled for WebAssembly); a page without the engine says flying needs the app"
-owed = [{mode = "page", why = "a run flown in the page has no figures or report (adcs-plot is not in the WebAssembly build) and is not kept (a page has no store) (S8.14's left)"}]
-note = "test_the_app_page_flies_and_draws_from_the_database drives the desktop app's old page (tests/browser/app.test.mjs), which S8.16 removes."
+note = "S8.15b: a run flown in the page has its figures and report and is kept in the browser's storage (not bit for bit: every verdict equal, every metric within 5 %, DR-vv-003). test_the_app_page_flies_and_draws_from_the_database drives the desktop app's old page (tests/browser/app.test.mjs), which S8.16 removes."
 
 [[line]]
 id = "S8.6"

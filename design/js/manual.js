@@ -2641,13 +2641,13 @@ export const MANUAL = {
        [
         [
          "t",
-         "today's design"
+         "today's design or any released one"
         ]
        ],
        [
         [
          "t",
-         "see the tree, the health map with trace to cause, runs, campaigns and variations; it changes nothing"
+         "see the tree, the health map with trace to cause, runs, campaigns and variations; open a released design (from design/ or design/archive/) and compare any two side by side; it changes nothing"
         ]
        ]
       ]
@@ -2690,13 +2690,33 @@ export const MANUAL = {
        [
         [
          "t",
-         "the C or the Rust flight software; each run kept, with its figures and report"
+         "the C or the Rust flight software; each run kept in the store, with its figures and report"
         ]
        ],
        [
         [
          "t",
-         "the Rust flight software, flown in the browser by the engine the page carries; save its channels and result to keep them"
+         "the Rust flight software, flown in the browser by the engine the page carries, with the same figures and report; each run kept in this browser and listed again when the page is opened again (save its channels, result or report to keep a copy elsewhere)"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "fly a variation beside its base"
+        ]
+       ],
+       [
+        [
+         "t",
+         "C, Rust, or soft OILS on the emulated flight computer"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the Rust flight software, in the browser; both runs kept in this browser, tagged with the variation"
         ]
        ]
       ],
@@ -2748,6 +2768,93 @@ export const MANUAL = {
       [
        "t",
        "A case flown in a page and the same case flown installed give the same verdicts. Their numbers can differ in the last digits, because the browser works out sines, exponentials and the like with a maths library of its own; the rule for such a difference is DR-vv-003 (every verdict the same, every metric within 5 %)."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "A released design, and two side by side"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Explore, "
+      ],
+      [
+       "i",
+       "Released and compare"
+      ],
+      [
+       "t",
+       ", lists every design the system engineer has released: the latest in "
+      ],
+      [
+       "code",
+       "design/"
+      ],
+      [
+       "t",
+       ", every earlier one in "
+      ],
+      [
+       "code",
+       "design/archive/"
+      ],
+      [
+       "t",
+       ", each with who released it and whether its signature holds. "
+      ],
+      [
+       "i",
+       "Open in Explore"
+      ],
+      [
+       "t",
+       " shows that design in place of today's: its tree, health map, runs and variations, with "
+      ],
+      [
+       "i",
+       "Opened from"
+      ],
+      [
+       "t",
+       " in the header. To come back, open today's design from the drive again."
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "i",
+       "Compare"
+      ],
+      [
+       "t",
+       " puts any two side by side: the open design, a released one, or a design file you add. It lists what differs: the group releases each holds, the values node by node (with the stated value on each side), the case rows, the closures and verdicts of a case (each design judged as "
+      ],
+      [
+       "i",
+       "Health"
+      ],
+      [
+       "t",
+       " judges one, on the same run evidence) and, table by table, the rows only one of them holds, as "
+      ],
+      [
+       "code",
+       "tndb compare"
+      ],
+      [
+       "t",
+       " counts them. Nothing is changed."
       ]
      ]
     ],
@@ -3603,6 +3710,31 @@ export const MANUAL = {
   }
  ],
  "tours": {
+  "compare": {
+   "app": "compare",
+   "steps": [
+    {
+     "target": "rel-designs",
+     "text": "The drive's released designs: the latest in design/, every earlier one in design/archive/, each with who released it and whether its signature holds. Open one, and Explore shows it in place of today's design: its tree, health map, runs and variations.",
+     "title": "Every released design"
+    },
+    {
+     "target": "rel-open-file",
+     "text": "A design-\u003cversion>.tnrel (or any design file) from your computer, opened the same way.",
+     "title": "Or a released design's file"
+    },
+    {
+     "target": "cmp-a",
+     "text": "Choose the left and the right: the open design, a released one, or a design file you add. Then the case whose closures to compare.",
+     "title": "Two designs side by side"
+    },
+    {
+     "target": "cmp-go",
+     "text": "The group releases, the values node by node, the case rows, the closures and verdicts (each design judged as Explore, Health judges one) and the rows table by table, as tndb compare counts them. Nothing is changed.",
+     "title": "What differs"
+    }
+   ]
+  },
   "data-in": {
    "app": "datain",
    "steps": [
@@ -4237,7 +4369,7 @@ export const MANUAL = {
     },
     {
      "target": "var-lines",
-     "text": "Its changes are listed here. In the installed app (Fly it, below): the base and the variation flown the same way (C, Rust, or soft OILS on the emulated flight computer), both runs tagged with the variation, and each KPI of the two compared. What cannot fly is refused here by name.",
+     "text": "Its changes are listed here. Fly it, below: the base and the variation flown the same way, both runs tagged with the variation, and each KPI of the two compared. The installed app flies C, Rust or soft OILS on the emulated flight computer; a page that carries the engine flies the Rust flight software in the browser and keeps both runs there. What cannot fly is refused here by name.",
      "title": "Fly it beside its base"
     }
    ]

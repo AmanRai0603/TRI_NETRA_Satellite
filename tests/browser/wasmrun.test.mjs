@@ -6,11 +6,14 @@
 // (c) a case flies in the browser with the Rust flight software: its verdicts are the native engine's (`adcs run`, read here
 //     from disk, never from the page's code), every metric within DR-vv-003's tolerance for a run on another libm, the flight
 //     software build is the native one, the run is "made on this design"; its saved channels have the native channels' columns
-//     and rows, and its saved result the native metrics; nothing is fetched from anywhere.
+//     and rows, and its saved result the native metrics; nothing is fetched from anywhere;
+// (d) S8.15b: that run, opened again from the runs flown in this page, has the installed run's figures (`adcs figures --full`, by
+//     name) and report (`adcs report`: the same metrics and verdicts, every figure), open in a tab, saved as HTML and as PDF;
+// (e) it is kept by this browser (IndexedDB): listed with the runs when the page is opened again, and forgotten on request.
 //
 //   node tests/browser/wasmrun.test.mjs PAGE.html EXPECT.json
 // EXPECT.json: { regression: {path, fingerprint}, flight: {case, scenario, seed, duration_s},
-//                native: {metrics, fsw: {impl, build_id}, channels_header, rows}, tol }
+//                native: {metrics, fsw: {impl, build_id}, channels_header, rows, figures, report_verdicts}, tol }
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -105,6 +108,47 @@ await test("(c) a case flies in the browser and is the native engine's run as DR
   ok(csv.length - 1 === E.native.rows, `${csv.length - 1} rows, natively ${E.native.rows}`);
   ok((await page.$$('[data-testid="page-runs"] tbody tr')).length === 1, "listed as flown in this page");
   await page.close();
+});
+
+await test("(d) the run flown in the page has the installed run's figures and report", async () => {
+  // the run of (c), kept by this browser: opened again from the list of runs flown in this page
+  const page = await openRun();
+  await page.waitForSelector('[data-testid="page-runs"] tbody tr');
+  await page.click('[data-testid="page-runs"] tbody tr');
+  await page.waitForSelector('[data-testid="page-run-figures"] img');
+  const names = await page.$$eval('[data-testid="page-run-figures"] img', (xs) => xs.map((x) => x.getAttribute("data-figure")));
+  ok(JSON.stringify([...names].sort()) === JSON.stringify(E.native.figures), `the installed run's figures (adcs figures --full): ${names}, natively ${E.native.figures}`);
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-testid="page-run-figures"] img')].every((x) => x.complete && x.naturalWidth > 0), null, { timeout: 30000 });
+  const html = await saved(page, "page-run-report-html");
+  const rows = [...html.matchAll(/<tr><td><code>([^<]*)<\/code><\/td><td class="n">[^<]*<\/td><td>[^<]*<\/td><td class="n">[^<]*<\/td><td class="(pass|fail|muted)">/g)].map((m) => [m[1], m[2]]);
+  ok(JSON.stringify(rows) === JSON.stringify(E.native.report_verdicts), `the report's metrics and verdicts are the installed report's (adcs report): ${JSON.stringify(rows)}`);
+  ok((html.match(/<svg /g) || []).length === names.length, "every figure in the report");
+  ok(html.includes(E.flight.scenario) && html.includes(E.native.fsw.build_id), "the report says what was flown");
+  const [d] = await Promise.all([page.waitForEvent("download"), page.click('[data-testid="page-run-report-pdf"]')]);
+  ok(readFileSync(await d.path()).subarray(0, 5).toString() === "%PDF-", "the report as a PDF");
+  const [tab] = await Promise.all([ctx.waitForEvent("page"), page.click('[data-testid="page-run-open-report"]')]);
+  await tab.waitForLoadState();
+  ok(/Run report/.test(await tab.title()), `the report opens in its own tab: ${await tab.title()}`);
+  await tab.close();
+  await page.close();
+});
+
+await test("(e) the run is kept by this browser: listed with the runs after the page is opened again, and forgotten on request", async () => {
+  const page = await openRun();
+  await page.waitForSelector('[data-testid="page-runs"] tbody tr');
+  const rows = await page.$$eval('[data-testid="page-runs"] tbody tr', (rs) => rs.map((x) => x.innerText));
+  ok(rows.length === 1 && rows[0].includes(E.flight.scenario) && rows[0].includes("this design"), `the run of (c), kept: ${rows}`);
+  await page.click('[data-testid="page-runs"] tbody tr');
+  ok(/Kept in this browser/.test(await page.textContent('[data-testid="page-run-kept"]')), "said to be kept in this browser");
+  const r = JSON.parse(await saved(page, "page-run-json")).result;
+  ok(r.metrics.length === E.native.metrics.length && r.metrics.every((m, i) => m.pass === E.native.metrics[i].pass), "the kept run's verdicts");
+  await page.click('[data-testid="page-run-forget"]');
+  await page.waitForSelector('[data-testid="page-runs"].tn-empty');
+  await page.close();
+  const again = await openRun();
+  await again.waitForSelector('[data-testid="page-runs-box"][data-read="1"]');
+  ok((await again.$('[data-testid="page-runs"].tn-empty')) !== null, "forgotten: not listed when the page is opened again");
+  await again.close();
 });
 
 await test("nothing was fetched from outside the page, and no script failed", async () => {

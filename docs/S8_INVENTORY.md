@@ -269,3 +269,31 @@ the tests wait for the build (`tnShell.app.building`). No engine crate changed, 
 Run here as CI runs it (the release binaries built, `make -C fsw obc`, QEMU and Playwright's Chromium present): `python3 tools/done_when.py run`,
 35 tests, 0 failed, 0 skipped, in 22 min 20 s (180 browser steps PASS, none FAIL); `python3 tools/done_when.py check` as above. Not run here: the
 CI job itself (it runs on the next push), and its three shards apart (`--shard`, checked by `tests/test_done_when.py` to deal every class once).
+
+**S8.15b, part A** drives three of the owed lines: P3 and S8.5 in the page, P4 (and S8.7) in the page, and WS Explore in both modes.
+A run flown in the page now has the installed run's figures and report: `adcs-web` links `adcs-plot` and its `fly` answers with the run's
+manifest (`rec::manifest_value`, factored out of `rec::manifest` in `adcs-sim`; the native manifest is unchanged), every figure as SVG and the
+report as HTML and PDF. `run_page.js` shows them (`page-run-figures`, open, print and save the report) and keeps the run in this browser
+(IndexedDB `trinetra-page-runs`, `keptRuns` in `engine_wasm.js`), listed with the runs when the page is opened again (`page-runs-box`) and
+forgotten on request. It says plainly that it is not bit for bit: the page's engine uses musl's libm, so DR-vv-003 holds it (every verdict
+equal, every metric within the design's `campaign_relative_tolerance`, 5 %). The Variations view flies a variation in the page (`var-in-page`)
+through the same engine, beside its base, as `POST /v1/variation/run` does installed (the installed path unchanged): the base case's
+`design_case` lines replaced as `variation::derive` does, settings sent as `set`, a stated node reported as not flown, a variation with no
+scenario refused by name; both runs kept and listed. Explore gains a tab, "Released and compare" (`compare_view.js`, `compare.js`): the drive's
+released designs (`design/archive/*.tnrel` and `design/design-<v>.tnrel`, listed by `release_edit.js`'s `releasedDesigns`, read only) or a
+file picked from disk open as the open design ("Opened from" in the header); two designs side by side show the tables, values, case rows,
+closures and verdicts that differ, by the existing logic (`release.js` `compare` for nodes, `health.js` for closures and verdicts, the row diff
+of `tndb compare` ported); the same design twice and a file that is not a design are refused by name.
+Tests: `tests/test_engine_wasm.py` (`a_flight_in_a_page_has_the_installed_runs_figures_and_report`: the WebAssembly crate's own figures equal
+`adcs figures --full` byte for byte and its report's verdicts `adcs report`'s); `wasmrun.test.mjs` steps (d) and (e); `wasmvar.test.mjs` (new,
+`WasmRunBrowser::test_a_variation_flies_in_the_page_beside_its_base`, each KPI against `adcs run` of the base and of the derived case);
+`explore.test.mjs` (new, `ExploreBrowser`, page and `_installed`, against `tndb compare`, sqlite and `health.py`). The tests were written
+alongside the code, not all before it. Manual: the Explore and page rows of `07_application.md`, a section on released and compared designs, a
+tour `compare`. Engine crates changed: `adcs-sim` (`rec.rs`, the manifest factored, output identical) and `adcs-web`; `tools/golden.py check`:
+124 scenario(s), no difference. The WebAssembly grew to 5,996,120 bytes (1,570,680 in a page).
+The ledger after it: 58 lines, **owed 8**: D7.2, E8.4, W14, W16, WS My work, WS Programme (in hand elsewhere), P7 and S8.13 through the lines
+they are made of. 46 driven installed and as a page; 9 with the page's refusal by name (P4 gains "a variation with no scenario").
+Run here as CI runs it (release binaries, `make -C fsw obc`, the engine in WebAssembly, Playwright's Chromium): `python3 tools/done_when.py run`,
+39 tests, 0 failed, 0 skipped, in 23 min 28 s (222 browser steps PASS, none FAIL); `tools/pages.py check`, `tools/manual.py --check` (0
+problems), `tests/test_done_when.py` (10 passed) pass. Seen and fixed in the test: the installed Explore test builds today's design, so it
+runs with a store of its own (the repository's runs linked in as evidence), never writing into `matlab_sils/store`.

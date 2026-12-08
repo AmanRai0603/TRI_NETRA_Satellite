@@ -245,7 +245,7 @@ const WORKSPACES = [
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
     "The programme's decisions, and taking one back, are here once a design is open with the drive (deciding needs your key as the programme manager); the health it would show is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
-    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; flying needs the installed app), with campaigns, sweeps and soft OILS (installed). Variations of a case and their impact on the closures, budgets and KPIs are here too (Explore, Variations; flying them needs the installed app)."],
+    "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; a page that carries the engine flies the Rust flight software), with campaigns, sweeps and soft OILS (installed). Variations of a case and their impact on the closures, budgets and KPIs are here too (Explore, Variations). A released design is opened, and any two designs compared, in Explore, Released and compare."],
 ];
 
 function placeholder([name, what, fills]) {
@@ -257,7 +257,7 @@ function placeholder([name, what, fills]) {
 }
 
 // ------------------------------------------------------------------ See: Explore, and the Node workspace's read-only view
-const NODE_TAB = 1, SYSTEM_TAB = 2;
+const NODE_TAB = 1, SYSTEM_TAB = 2, EXPLORE_TAB = 4;
 function nodeHash() { const m = /(?:^#|&)node=([^&]*)/.exec(window.location.hash); try { return m ? decodeURIComponent(m[1]) : null; } catch (e) { return m ? m[1] : null; } }
 function applyHash() {
   const id = nodeHash();
@@ -273,7 +273,21 @@ window.addEventListener("hashchange", applyHash);
 function exploreWorkspace(w) {
   if (!app.see) return placeholder(w);
   screen("see");
-  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, SQL: app.SQL, fingerprint: app.design ? app.design.fingerprint : "", identity, groups: app.groups, rolesOf })));
+  return h("div", { "data-testid": "workspace" }, section("Explore", h("p", {}, "See: the tree, every value with its state, maturity, range and source, the methods, wires, closures, loops and cases of the open design."), exploreView(app.see, go, { screen, mode: app.mode, SQL: app.SQL, fingerprint: app.design ? app.design.fingerprint : "", identity, groups: app.groups, rolesOf,
+    drive: editingDrive(), design: app.design, openDesign: openReleased })));
+}
+
+/** S8.15b: a released design (the drive's design/ or design/archive/, or a file) opened in Explore as the open design, the drive kept. */
+async function openReleased(name, bytes) {
+  const keep = { root: app.root, groups: app.groups, appDrive: app.appDrive };
+  app.refused = null;
+  openBytes(name, bytes, true);
+  if (!app.design) return render();
+  Object.assign(app, keep);
+  app.design.openedFrom = name;
+  render();
+  if (app.tabs) app.tabs.show(EXPLORE_TAB);
+  return undefined;
 }
 
 function myWorkWorkspace(w) {
@@ -323,7 +337,8 @@ function designHeader() {
   const num = (testid, v) => h("span", { "data-testid": testid }, String(v));
   return h("div", { "data-testid": "design-header" },
     section("The open design",
-      kv([["Design", `${d.id || "design"} (${d.name})`], ["Kind", d.kind || "—"],
+      kv([["Design", `${d.id || "design"} (${d.name})`], ["Kind", h("span", { "data-testid": "design-kind" }, d.kind || "—")],
+        ...(d.openedFrom ? [["Opened from", h("span", { class: "tn-mono", "data-testid": "design-opened-from" }, d.openedFrom)]] : []),
         ["Fingerprint", h("span", { class: "tn-mono", "data-testid": "fingerprint" }, d.fingerprint)],
         ["Groups", num("count-groups", d.groups.length)], ["Nodes", num("count-nodes", d.nodes)], ["Toolbox", d.toolbox || "—"]]),
       d.refused.length ? banner("warn", "Left out of this design.", `${d.refused.length} release(s) failed their checks and were kept out: ${d.refused.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join("; ")}`) : null,
