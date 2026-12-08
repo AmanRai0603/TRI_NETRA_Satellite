@@ -229,3 +229,43 @@ wasm32-unknown-unknown has not); whether DR-vv-003's 5 % is the owner's toleranc
 one that mission_img's APE exceeds, is the owner's to say (DR-vv-003 is unsigned). Seen while checking, not touched: `WriteBrowser`'s W3 signing step fails about one run in
 three (it reads `node-signature-table` as soon as it appears, sometimes before the signature lands: "Nobody has signed this node yet"); it passes
 alone more often than not and S8.14 changes nothing it drives.
+
+**S8.15** is CI driving every done-when line, installed and as a page. `docs/S8_DONE_WHEN.toml` is the ledger: every line of S8's sources
+(the plan's done-when P1-P7, OPERATING §11's W1-W16, §7's rows D7.1-D7.10, §8's points E8.1-E8.8, §4's five workspaces, the inventory's
+S8.3-S8.14), each with its source's own words, its data (the converted design `tests/regression/design.tndb`, the example group
+`tests/fixtures/example_group` and the drives cut from it), the tests that drive it installed (through the `trinetra-app` binary: the page it
+serves, its routes, its store) and as a page (`apps/TRI-NETRA.html` from file://), or the page's refusal by name (D2), or what is owed and why.
+`tools/done_when.py check` (check `done-when` in `tools/check_all.py`; `tests/test_done_when.py`, class `Ledger`) reads the sources itself and
+refuses by name a source line the ledger lacks, a mode with neither a test nor a reason, a test that does not exist (a Python `file::Class::method`
+parsed, a browser step's title found in its `.test.mjs`), a line without its data; the owed lines are printed by name on every check, and
+`--strict` fails them. `tools/done_when.py run [--shard K/N]` runs every Python test the ledger names (35, whole classes dealt into the shards)
+with `TRINETRA_REQUIRE_OILS=1`, and a skipped test fails by name (a mode not driven). CI's job `done-when` (three shards) builds the release
+`trinetra-app`, `adcs-cli` and `trinetra-design`, the firmware and instruction counter (`make -C fsw obc`, with the ARM compiler and QEMU), the
+engine in WebAssembly, installs Playwright's Chromium, checks the ledger and runs its shard.
+
+The ledger: 58 lines. As one partition: 35 driven installed and as a page; 5 driven installed with what the page cannot do refused there by
+name (P1, P5, P6, W8, S8.6); 1 the page's own (S8.14, the engine in WebAssembly); 10 owed in a mode (P3, P4 and S8.5 in the page only, driven
+installed); 6 made of others (`same_as`); 1 outside the application (W15, the developer's loop, held by the golden, kit and Rules tests). The
+check's own summary counts overlapping kinds (46 with a test in both modes, 8 with a refusal in the page). **Owed, 13 lines**, each for want of product
+code: P3 and S8.5 in the page (a run flown in the page has no figures or report: `adcs-plot` is not in the WebAssembly build, and a page has no
+store); P4 in the page (the Variations view does not fly through the page's engine); W14 (a request to the developer, with its example, is not
+built); W16 (of its rows only "a group's latest release is refused" and "a group release is wrong" are driven: re-releasing from
+`design/archive/`, a node file left in Downloads, a deputy signing and the drive unreachable have no test, the first three no screen); D7.2 (a
+lookup table is not built); E8.4 (live impact overlays the node's content, not changed inputs); WS My work (contract requests are not gathered);
+WS Programme (health per case and customer, gates, risks, the organisation); WS Explore (a released design from the archive, two side by side);
+P7, S8.7 and S8.13 through the lines they are made of.
+
+Tests added, written before they were run against the app: `tests/browser/app_drive.mjs` puts a drive in a folder, opens it in the app by its
+path (`drive-path`, `build-design`) and reads back what the app wrote; with it W6, W7, W11, W16 (`w6w13`), W2, W8, W9, W10, W12, W13 (`w8w13`,
+both phases, and W12's rebase now driven in both modes), §7 and §8 (`datain`; 8.8's test is the page's), My work, See and Health (each design
+in an app started with it, `TRINETRA_DESIGN`) run in the installed app as well as from file://, each its own test method (`..._installed`); W1 in
+the app on a new drive (`w1w3`); W5's second person in the app (`w4w5`); the installed app flies the C flight software and lists it (`run`, (d));
+`TRINETRA_REQUIRE_OILS=1` fails `CampaignBrowser` and `VariationBrowser` where soft OILS is not ready, instead of skipping. Seen and fixed in
+the tests, not the product: in the installed app the seal rebuilds today's design, so W11's issue reads "closed by fdir 0.3" there and "resolved
+by" in the page; the app page shows two tours at once (My work's key, then the drive opener), so the tests close the top one first; and a page that
+opens a drive in an app already holding a design shows the old header before the build ends, the build's render then resetting the tabs, so
+the tests wait for the build (`tnShell.app.building`). No engine crate changed, and no generated file was edited (`tools/pages.py check`,
+`tools/manual.py --check` pass).
+Run here as CI runs it (the release binaries built, `make -C fsw obc`, QEMU and Playwright's Chromium present): `python3 tools/done_when.py run`,
+35 tests, 0 failed, 0 skipped, in 22 min 20 s (180 browser steps PASS, none FAIL); `python3 tools/done_when.py check` as above. Not run here: the
+CI job itself (it runs on the next push), and its three shards apart (`--shard`, checked by `tests/test_done_when.py` to deal every class once).
