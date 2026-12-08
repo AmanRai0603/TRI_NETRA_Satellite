@@ -5,6 +5,9 @@ tests/fixtures/example_group/ that CI drives W1-W13 on, cut from the converted d
     python3 tools/example_group.py gen      write the fixture (the keys are made once, and kept)
     python3 tools/example_group.py check    the committed fixture against what gen would make (exit 1 on a difference)
     python3 tools/example_group.py keys     make the three test keys that are missing (design/js/tnkeys_cli.mjs make-key)
+    python3 tools/example_group.py variant DIR
+                                            the integration variant (S8.12, W6-W13; never committed): the same cut, plus the
+                                            programme's group cut to the tree's root and the flight algorithm blocks
 
 What it holds (a drive as tools/convert_2_0.py writes it, cut small):
   groups/fdir/    one branch: the group FDIR (its frame and mount on gq, three nodes with methods under fdir__carried, and
@@ -46,6 +49,11 @@ PEOPLE = [("Test Owner", "subsystem engineer", "test-only owner passphrase"),
 CUT = {"fdir": ["fdir__carried", "fdir_rotor_health", "fdir_safe_mode", "fdir_sensor_health", "gq_2", "gq_3"],
        "fsw": ["lib_fsw_params_params"]}
 CASES = ["ais_3u"]
+# the integration variant (S8.12; not committed, made on demand by `variant DIR`): the same drive with the programme's group cut to the
+# tree's root (mgm, under which its decisions hang) and the flight algorithm blocks (fsw/pseudocode 03-09) of the groups that hold
+# them, so a design built from it can be flight-built and released with its images (W8), and the programme can decide (W10)
+VARIANT_CUT = {**CUT, "fsw": CUT["fsw"] + ["fsw_clock", "fsw_drivers"], "ctl": ["fsw_allocation", "fsw_control", "fsw_steplaws"],
+               "gdn": ["fsw_guidance", "fsw_modes"], "nav": ["fsw_estimation"], "programme": ["mgm"]}
 
 
 def slug(name):
@@ -127,18 +135,18 @@ The seal of the baseline release is the conversion's, not a person's: `sealed 0.
 """
 
 
-def build(out):
-    """The fixture, made into the empty folder `out`."""
+def build(out, cut=CUT):
+    """The fixture, made into the empty folder `out` (with `cut`, another cut of the converted design: VARIANT_CUT)."""
     out = pathlib.Path(out)
     with tempfile.TemporaryDirectory() as d:
         c = pathlib.Path(d) / "converted"
         conv.convert(c)
-        for gid, keep in CUT.items():
+        for gid, keep in cut.items():
             shutil.copytree(c / "groups" / gid, out / "groups" / gid)
         for cid in CASES:
             (out / "cases").mkdir(exist_ok=True)
             shutil.copy2(c / "cases" / f"{cid}.tncase", out / "cases" / f"{cid}.tncase")
-    for gid, keep in CUT.items():
+    for gid, keep in cut.items():
         gd = out / "groups" / gid
         revised = _cut(gd, gid, keep)
         if gid == "fdir":
@@ -193,11 +201,25 @@ def check():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["gen", "check", "keys"])
+    ap.add_argument("cmd", choices=["gen", "check", "keys", "variant"])
+    ap.add_argument("dir", nargs="?", help="variant: the empty (or new) folder the integration variant is written into")
     a = ap.parse_args(argv)
     if a.cmd == "keys":
         make_keys()
         return 0
+    if a.cmd == "variant":
+        if not a.dir:
+            ap.error("variant: say which folder (it must be new or empty)")
+        out = pathlib.Path(a.dir)
+        if out.exists() and any(out.iterdir()):
+            ap.error(f"variant: {out} is not empty")
+        out.mkdir(parents=True, exist_ok=True)
+        build(out, VARIANT_CUT)
+        problems = [str(p) for f in sorted(out.rglob("*")) if f.suffix in (".tndb", ".tnrel", ".tncase") for p in tndb.check(f)]
+        for p in problems:
+            print(f"example_group: {p}", file=sys.stderr)
+        print(f"example_group: variant written to {out}, {len(problems)} problem(s)")
+        return 1 if problems else 0
     problems = gen() if a.cmd == "gen" else check()
     for p in problems:
         print(f"example_group: {p}", file=sys.stderr)

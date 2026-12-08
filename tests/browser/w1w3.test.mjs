@@ -369,7 +369,9 @@ await test("W3: the node engineer signs the day's work; the signature holds, and
   ok(!(await page.isDisabled('[data-testid="node-sign"]')), "saved, checks pass: signable");
   await page.fill('[data-testid="node-sign-statement"]', E.statement);
   await page.click('[data-testid="node-sign"]');
-  await page.waitForSelector('[data-testid="node-signature-table"]');
+  // the table is there before the signature is: wait for the signature's row or a refusal, never for the table alone
+  await page.waitForFunction((st) => document.querySelector('[data-testid="node-signature-table"]')?.textContent.includes(st) || document.querySelector('[data-testid="node-edit-refused"]'), E.statement);
+  ok(!(await page.$('[data-testid="node-edit-refused"]')), `not signed: ${await page.textContent('[data-testid="node-edit-refused"]').catch(() => "")}`);
   const sig = await txt(page, '[data-testid="node-signature-table"]');
   ok(/Test Engineer/.test(sig) && /node engineer/.test(sig) && sig.includes(E.statement) && /holds/.test(sig), sig);
   // a change stops the signature holding; undoing it brings it back

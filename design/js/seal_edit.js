@@ -248,9 +248,14 @@ export async function sealState(drive, gid, groups) {
   for (const x of groups) if (x.id !== gid) for (const n of x.nodes) if (listed.has(n.id) && n.state !== "archived") dup.push({ id: n.id, group: x.id });
   const releases = await releasesOf(drive, gid);
   let previous = null;
-  if (releases.length) {
-    const rl = await look(drive, `groups/${gid}/releases`, releases.at(-1).name);
-    if (rl) { try { previous = { version: releases.at(-1).version, nodes: new Map(rl.query("SELECT id, content FROM release_node").map(([id, c]) => [id, JSON.parse(JSON.parse(c).body)])) }; } finally { rl.close(); } }
+  for (const r of [...releases].reverse()) {                // what moves is told against the newest sound release: a refused one is in no design (W16)
+    const rl = await look(drive, `groups/${gid}/releases`, r.name);
+    if (!rl) continue;
+    try {
+      if ((await releaseProblems(rl.db, r.name)).length) continue;
+      previous = { version: r.version, nodes: new Map(rl.query("SELECT id, content FROM release_node").map(([id, c]) => [id, JSON.parse(JSON.parse(c).body)])) };
+      break;
+    } finally { rl.close(); }
   }
   return { g, nodes, extra: [...names].filter((n) => !listed.has(n)).sort(), dup, releases, previous, reads };
 }

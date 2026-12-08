@@ -16,6 +16,7 @@ import { unlock, fingerprint, readable, KeyError } from "./tnkeys.js";
 import { ORDER } from "./health.js";
 import { healthOf, healthBadge } from "./see.js";
 import { firstWork } from "./ease.js";
+import { myIssuesSection, myPreviewsSection } from "./integrate_work.js";
 
 const STORED = "trinetra.key.sealed";
 const BEHIND = ["fails", "refused", "blocked", "open", "unproven"];
@@ -169,8 +170,6 @@ export function workOf(model, who, groups) {
 // ------------------------------------------------------------------ the screens
 const LATER = [
   { testid: "mywork-later-requests", title: "Requests", text: "Contract changes waiting for you show on each node's page (Node) until you acknowledge them. They are not read here, in My work, yet; none is invented." },
-  { testid: "mywork-later-issues", title: "Issues", text: "Issues addressed to you are not read here yet (the drive's issues folder holds none)." },
-  { testid: "mywork-later-previews", title: "Previews to answer", text: "Previews you are asked to answer are not read here yet." },
   { testid: "mywork-later-releases", title: "Releases waiting at your valve", text: "Design releases waiting for you to review and pass are not read here yet." },
   { testid: "mywork-later-decisions", title: "Decisions due", text: "Programme decisions due from you are not read here yet." },
 ];
@@ -243,7 +242,8 @@ function unsignedTable(ctx, w) {
       w.unsigned, { testid: "mywork-unsigned", empty: "Nothing of yours is unsigned." }));
 }
 
-/** The My work workspace. ctx: { model, identity, groups: { files, unread } | null, go(nodeId), screen(name) }. */
+/** The My work workspace. ctx: { model, identity, groups: { files, unread } | null, go(nodeId), screen(name), drive (the drive to read issues
+ *  and answers from, or null), design (the open design: which release of each group it holds) }. */
 export function myWorkView(ctx) {
   if (!ctx.identity.who) {
     ctx.screen("mywork-key");
@@ -260,6 +260,7 @@ export function myWorkView(ctx) {
   return h("div", { "data-testid": "mywork" }, next, whoPanel(ctx), unknownOwners,
     h("p", { "data-testid": "mywork-count" }, `${w.mine.length} node(s) are yours: ${w.behind.length} behind, ${w.unsigned.length} unsigned.`),
     behindTable(ctx, w), unsignedTable(ctx, w),
+    myIssuesSection(ctx), myPreviewsSection(ctx),       // W11 and W7 (integrate_work.js): read from the drive's issues/ and integration/
     LATER.map((x) => h("div", { "data-testid": x.testid }, section(x.title, banner("info", `${x.title}: not read here yet.`, x.text)))));
 }
 
