@@ -20,6 +20,7 @@ import { Drive, AppFolder } from "./drive_edit.js";
 import { systemView as systemEditView, nodeEditView, closeEditing } from "./work.js";
 import { systemView as budgetView } from "./system.js";
 import { caseIn } from "./data_in_view.js";
+import { programmeView } from "./release_work.js";
 import { pageFor } from "./ease.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
@@ -240,9 +241,9 @@ const WORKSPACES = [
   ["Node", "One node, edited in its live page: its six parts, the answer, the curve, the method running line by line, and the source it comes from.",
     "Open a design first: a node is read here, and written here when it is yours (open the drive's folder and your key), bringing its data in as you have it."],
   ["System", "A branch as a tree, its map, its valve above and below, today's view of it, every ADCS budget, and its release.",
-    "A group's frame, mounts and nodes' engineers, and every ADCS budget with the declared loop, are here once a design is open (editing needs your key); the tree and every value are in Explore, See; the health map is in Explore (Health); releasing the design is not in the application yet."],
+    "A group's frame, mounts and nodes' engineers, and every ADCS budget with the declared loop, are here once a design is open (editing needs your key); the tree and every value are in Explore, See; the health map is in Explore (Health); the integration checks and releasing the design (in the installed app) are here too."],
   ["Programme", "Mission health per case and customer, gates, risks, the organisation and decisions.",
-    "Programme decisions, and taking one back, are not in the application yet; the health it would show is in Explore (Health)."],
+    "The programme's decisions, and taking one back, are here once a design is open with the drive (deciding needs your key as the programme manager); the health it would show is in Explore (Health)."],
   ["Explore", "Today's design or any released one: run, sweep, campaign, compare, the health map, trace to cause.",
     "See and the health map (with trace to cause, each closure's range verdict and tornado) are here now (Explore). Running a case is here too (Explore, Run; flying needs the installed app), with campaigns, sweeps and soft OILS (installed). Variations of a case and their impact on the closures, budgets and KPIs are here too (Explore, Variations; flying them needs the installed app)."],
 ];
@@ -300,6 +301,12 @@ function nodeWorkspace(w) {
       : banner("info", "No node chosen.", "Find one in Explore, See, or follow a link that ends in #node=<key>. A node that is yours is written from its page: opened with your key, its data brought in, saved as revisions, signed.")));
 }
 
+// S8.12b (W10, release_work.js): the Programme workspace
+function programmeWorkspace(w) {
+  if (!app.see) return placeholder(w);
+  return h("div", { "data-testid": "workspace" }, section("Programme", programmeView(editCtx())));
+}
+
 // S8.8 (budgets, system.js) and S8.11 (frame, mounts, groups, work.js): the System workspace
 function systemWorkspace(w) {
   if (!app.see) return placeholder(w);
@@ -345,7 +352,7 @@ function render() {
   else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
     ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
     : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
-  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, System: systemWorkspace, Explore: exploreWorkspace };
+  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, System: systemWorkspace, Programme: programmeWorkspace, Explore: exploreWorkspace };
   app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
   parts.push(app.tabs.el);
   if (app.mode === "app") parts.push(h("p", { class: "tn-help" }, "The earlier screens (Fly, Runs, Design) are kept until the new ones replace them: ", button("Fly a scenario", () => window.location.assign("/legacy"), { kind: "quiet", testid: "legacy", title: "The earlier screens, until the new ones replace them" })));

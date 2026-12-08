@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "design" / "manual"
 OUT_JS = ROOT / "design" / "js" / "manual.js"
 OUT_SVG = SRC / "journey.svg"
-APPS = {"files": "files_app.js", "node": "node_app.js", "group": "group_app.js", "shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "mywork.js", "work": "work.js", "system": "system.js", "seal": "seal_work.js", "variation": "variation_view.js", "datain": "data_in_view.js", "flight": "flight.js", "integrate": "integrate_work.js"}
+APPS = {"files": "files_app.js", "node": "node_app.js", "group": "group_app.js", "shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "mywork.js", "work": "work.js", "system": "system.js", "seal": "seal_work.js", "variation": "variation_view.js", "datain": "data_in_view.js", "flight": "flight.js", "integrate": "integrate_work.js", "release": "release_work.js"}
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)]+\))")
 
