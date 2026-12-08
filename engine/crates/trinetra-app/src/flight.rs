@@ -78,14 +78,38 @@ fn overview() -> Response {
         "last_build": last, "images": images(), "drive": drive_dir().map(|d| d.display().to_string()), "store": flight_dir().display().to_string()}))
 }
 
+/// W8 (docs/OPERATING_2_0.md §11): a released design on the drive, named by its place there (design/design-<version>.tnrel), and the
+/// folder its flight images go to (the drive's design/flight/). Anything else is refused by name.
+pub(crate) fn released_design(drive: &Path, rel: &str) -> Result<(PathBuf, PathBuf), String> {
+    let name = rel.strip_prefix("design/").unwrap_or("");
+    let ok = !name.is_empty() && !name.contains(['/', '\\']) && !name.contains("..") && name.starts_with("design-") && name.ends_with(".tnrel")
+        && name.len() > "design-.tnrel".len() && name.chars().all(|c| c.is_ascii_alphanumeric() || "._-".contains(c));
+    if !ok { return Err(format!("a released design is named by its place in the drive, design/design-<version>.tnrel: {rel:?} is not one")); }
+    let p = drive.join("design").join(name);
+    if !p.is_file() { return Err(format!("{rel} is not on the drive ({}): release the design first, then seal its images", drive.display())); }
+    Ok((p, drive.join("design").join("flight")))
+}
+
 fn build(r: &Request, seal: bool) -> Response {
     let body: Value = match serde_json::from_slice(&r.body) { Ok(v) => v, Err(_) => return Response::error(400, "the request is not JSON") };
     let target = body["target"].as_str().unwrap_or("");
     if !TARGETS.contains(&target) { return Response::error(400, &format!("which target? ({}): {target:?} is not one", TARGETS.join(", "))); }
+    // W8: {"design": "design/design-<version>.tnrel"} seals that released design's image into the drive's design/flight/
+    let released = body["design"].as_str().filter(|s| !s.is_empty()).map(str::to_string);
+    if released.is_some() && !seal { return Response::error(400, "a released design's images are sealed (POST /v1/flight/seal), not built to try"); }
     let (py, fb) = match tools() { Ok(t) => t, Err(e) => return e };
-    let Some(design) = opened_file() else { return Response::error(404, "the app has no design open: build today's design from a drive folder, or open a design first") };
+    let (design, images_folder) = match &released {
+        Some(rel) => {
+            let Some(drive) = drive_dir() else { return Response::error(409, "no drive is known: build today's design from the drive folder first, then release") };
+            match released_design(&drive, rel) { Ok(x) => x, Err(e) => return Response::error(400, &e) }
+        }
+        None => match opened_file() {
+            Some(d) => (d, images_dir()),
+            None => return Response::error(404, "the app has no design open: build today's design from a drive folder, or open a design first"),
+        },
+    };
     let Ok(_one) = BUILDING.try_lock() else { return Response::error(409, "a flight build is already running: wait for it to finish") };
-    let (work, images_folder) = (flight_dir().join("work"), images_dir());
+    let work = flight_dir().join("work");
     let mut cmd = std::process::Command::new(&py);
     cmd.arg(&fb).arg(if seal { "seal" } else { "build" }).args(["--design"]).arg(&design).arg("--work").arg(&work).args(["--target", target, "--json"]);
     if seal {
@@ -105,7 +129,11 @@ fn build(r: &Request, seal: bool) -> Response {
     result["work"] = json!(work.display().to_string());
     result["sealed"] = json!(seal);
     if !seal { let _ = std::fs::create_dir_all(flight_dir()); let _ = std::fs::write(flight_dir().join(format!("last_build.{target}.json")), result.to_string()); }
-    let image = result["file"].as_str().and_then(|f| images().into_iter().find(|i| i["file"] == json!(f)));
+    let image = if released.is_some() {
+        let s = Schema::embedded().ok();
+        result["file"].as_str().zip(s.as_ref()).and_then(|(f, s)| describe(&images_folder.join(f), s, registry(s).ok().as_deref()))
+    } else { result["file"].as_str().and_then(|f| images().into_iter().find(|i| i["file"] == json!(f))) };
+    if released.is_some() { result["folder"] = json!("design/flight"); }
     Response::json(200, &json!({"ok": true, "passed": result["ok"], "result": result, "image": image}))
 }
 
@@ -195,5 +223,30 @@ fn sign(r: &Request) -> Response {
             Response::json(200, &json!({"ok": true, "image": img}))
         }
         Err(e) => Response::error(403, &format!("the signature was refused: {}", e.0)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// W8 (S8.12b): a release's images are sealed from the released design on the drive, into its design/flight/; the design is named
+    /// by its place in the drive, and anything else is refused by name.
+    #[test]
+    fn a_released_design_is_named_by_its_place_in_the_drive_and_nothing_else() {
+        let d = std::env::temp_dir().join(format!("flight-released-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("design")).unwrap();
+        std::fs::write(d.join("design").join("design-2026.12.1.tnrel"), b"x").unwrap();
+        let (design, out) = released_design(&d, "design/design-2026.12.1.tnrel").unwrap();
+        assert_eq!(design, d.join("design").join("design-2026.12.1.tnrel"));
+        assert_eq!(out, d.join("design").join("flight"));
+        for bad in ["design/../x.tnrel", "/etc/passwd", "design/design.tnrel", "groups/fdir/releases/fdir-0.1.tnrel", "design/design-2026.12.1.tndb", "design/flight/design-1.tnrel"] {
+            let e = released_design(&d, bad).unwrap_err();
+            assert!(e.contains("design/design-<version>.tnrel"), "{bad}: {e}");
+        }
+        let e = released_design(&d, "design/design-2026.12.2.tnrel").unwrap_err();
+        assert!(e.contains("not on the drive"), "{e}");
+        let _ = std::fs::remove_dir_all(&d);
     }
 }

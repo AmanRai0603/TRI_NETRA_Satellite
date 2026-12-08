@@ -53,7 +53,7 @@ CASES = ["ais_3u"]
 # tree's root (mgm, under which its decisions hang) and the flight algorithm blocks (fsw/pseudocode 03-09) of the groups that hold
 # them, so a design built from it can be flight-built and released with its images (W8), and the programme can decide (W10)
 VARIANT_CUT = {**CUT, "fsw": CUT["fsw"] + ["fsw_clock", "fsw_drivers"], "ctl": ["fsw_allocation", "fsw_control", "fsw_steplaws"],
-               "gdn": ["fsw_guidance", "fsw_modes"], "nav": ["fsw_estimation"], "programme": ["mgm"]}
+               "gdn": ["fsw_guidance", "fsw_modes"], "nav": ["fsw_estimation", "nav_onboard_orbit"], "programme": ["mgm"]}
 
 
 def slug(name):
