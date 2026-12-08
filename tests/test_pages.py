@@ -1359,6 +1359,109 @@ ADCS_BIN = ROOT / "engine" / "target" / "release" / "adcs"
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(TNDB_BIN.is_file(), "tndb is not built (cargo build --release -p trinetra-design): it is the comparison's oracle")
+class ExploreBrowser(unittest.TestCase):
+    """S8.15b, the Explore workspace (docs/OPERATING_2_0.md section 4): a released design of the drive's design/archive/ opened in Explore,
+    and two designs side by side (the open one and design/design-<v>.tnrel), on the example group's drive holding two released designs made
+    from the converted design. The expected values are `tndb compare`'s, sqlite's and tools/health.py's on each design, never the page's."""
+
+    def test_a_released_design_opened_and_two_compared(self):
+        self.explore(installed=False)
+
+    @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+    def test_a_released_design_opened_and_two_compared_installed(self):
+        """S8.15: the same in the page the installed app serves, the drive opened by its path and the runs served by it."""
+        self.explore(installed=True)
+
+    @staticmethod
+    def released(src, dst, version, lines=None):
+        """A released design as W8 writes one (design_release, its kind in meta), made from a design here with sqlite; unsigned."""
+        from test_variation import applied_copy
+        if lines:
+            applied_copy(src, dst, "ais_3u", lines)
+        else:
+            shutil.copy(src, dst)
+        with sqlite3.connect(dst) as c:
+            row = c.execute("SELECT needs_application, toolbox FROM design_release").fetchone()
+            c.execute("DELETE FROM design_release")
+            c.execute("INSERT INTO design_release VALUES (?, 'released', ?, 'Test Owner', ?, ?)", (version, f"{version.replace('.', '-')}T00:00:00Z", row[0], row[1]))
+            for k, v in (("design_kind", "released"), ("released_by", "Test Owner")):
+                c.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, v))
+        return dst
+
+    def explore(self, installed):
+        import evidence_files
+        from test_variation import health_py
+        case = "ais_3u"
+        lines = [{"key": "req.pavg", "value": "1.5"}, {"key": "req.ake", "value": "0.1"}, {"key": "fsw_tune_mtq_wn", "value": "0.01"}]
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            drive = d / "drive"
+            shutil.copytree(EXAMPLE, drive)
+            if not installed:
+                build_design(EXAMPLE, drive / "design.tndb")          # today's design, built: the page opens it (installed, the app builds it)
+            (drive / "design" / "archive").mkdir(parents=True, exist_ok=True)
+            old = self.released(REGRESSION, drive / "design" / "archive" / "design-2026.12.1.tnrel", "2026.12.1")
+            new = self.released(REGRESSION, drive / "design" / "design-2026.12.2.tnrel", "2026.12.2", lines)
+            shutil.copy(new, drive / "design" / "design.tnrel")
+            # the oracles: tndb compare, sqlite and tools/health.py on each design
+            r = subprocess.run([str(TNDB_BIN), "compare", str(old), str(new)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            tables = [[m.group(1), int(m.group(2)), int(m.group(3))] for m in re.finditer(r"^(\w+): (\d+) row\(s\) only in the first, (\d+) only in the second$", r.stdout, re.M)]
+            self.assertTrue(tables, r.stdout)
+            with sqlite3.connect(old) as a, sqlite3.connect(new) as b:
+                ca, cb = dict(a.execute("SELECT id, content FROM design_node")), dict(b.execute("SELECT id, content FROM design_node"))
+                nodes = sorted(i for i in set(ca) | set(cb) if ca.get(i) != cb.get(i))
+                stated = lambda c: next((str(x[2]) for x in json.loads(c)["body"]["content"] if x[0] == "value" and x[1] == "number"), "")  # noqa: E731
+                rows = lambda c: {(r[0], r[1]): r[2:] for r in c.execute("SELECT case_id, key, value, lo, hi FROM design_case")}  # noqa: E731
+                ra, rb = rows(a), rows(b)
+            cell = lambda x: f"{x[0] or '—'}" + (f" [{x[1] or '—'}, {x[2] or '—'}]" if (x[1] or x[2]) else "")  # noqa: E731
+            cases = [[k[0], k[1], cell(ra[k]), cell(rb[k])] for k in sorted(set(ra) | set(rb)) if ra.get(k) != rb.get(k)]
+            for p, x in (("a", old), ("b", new)):
+                (d / p).mkdir()
+                shutil.copy(x, d / p / "design.tndb")
+            ha, hb = health_py(d / "a", d / "oa"), health_py(d / "b", d / "ob")
+            cla, clb = {c["id"]: c for c in ha["closures"]}, {c["id"]: c for c in hb["closures"]}
+            key = lambda c: (c["answer"], c["verdict"], c["why"])  # noqa: E731
+            closures = [{"id": i, "a": {"answer": cla[i]["answer"], "verdict": cla[i]["verdict"]}, "b": {"answer": clb[i]["answer"], "verdict": clb[i]["verdict"]}}
+                        for i in clb if i in cla and key(cla[i]) != key(clb[i])]
+            self.assertTrue(closures and cases and nodes, "the two released designs differ in something to check")
+            (d / "evidence.json").write_text(json.dumps(evidence_files.bundle([case])))
+            (d / "not-a-design.tnrel").write_text("this is not a design file\n")
+            facts = design_facts(old)
+            expect = {"drive": str(drive), "installed": installed, "app": None, "evidence": None if installed else str(d / "evidence.json"),
+                      "released": [{"version": "2026.12.2", "file": "design/design-2026.12.2.tnrel", "folder": "design"},
+                                   {"version": "2026.12.1", "file": "design/archive/design-2026.12.1.tnrel", "folder": "design/archive"}],
+                      "archive": {"file": "design/archive/design-2026.12.1.tnrel", "fingerprint": facts["fingerprint"], "nodes": facts["nodes"]},
+                      "right": "design/design-2026.12.2.tnrel", "case": case, "tables": tables, "nodes": nodes,
+                      "value": {"id": "fsw_tune_mtq_wn", "a": stated(ca["fsw_tune_mtq_wn"]), "b": stated(cb["fsw_tune_mtq_wn"])},
+                      "cases": cases, "closures": closures, "adcs": {"a": ha["adcs"], "b": hb["adcs"]}, "notDesign": str(d / "not-a-design.tnrel")}
+            p = None
+            if installed:
+                (d / "drives").mkdir()
+                # the repository's runs are the evidence (as health.py reads them); today's design, built from the drive, goes in a
+                # store of the test's own, never the repository's
+                store = d / "store"
+                store.mkdir()
+                for e in (ROOT / "matlab_sils" / "store").iterdir():
+                    if e.name != "design":
+                        (store / e.name).symlink_to(e)
+                p, url = start_app(d, env={"TRINETRA_STORE": str(store)})
+                expect["app"] = {"url": url, "root": str(d / "drives")}
+            try:
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "explore.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                if p:
+                    p.terminate()
+                    p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK) and TNDB_BIN.is_file() and ADCS_BIN.is_file() and shutil.which("make") and shutil.which("gcc"),
                      "the app, tndb, the engine, make and gcc are needed (cargo build --release -p trinetra-app -p adcs-cli -p trinetra-design)")
 class FlightBrowser(unittest.TestCase):

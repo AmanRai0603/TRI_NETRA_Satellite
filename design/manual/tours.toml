@@ -123,7 +123,16 @@ steps = [
   { target = "var-key", title = "What it changes", text = "A row of the case (a value, or its range), a stated node of the design, or a run setting such as a flight software parameter (fsw.<name>). Anything else is refused by name and not taken." },
   { target = "var-add", title = "Its impact on the design", text = "Each change is checked against the open design when it is added. Below: where each change acts, the closures and nodes that move, and every budget line before and after, worked out here against the design as it is." },
   { target = "var-save", title = "Keep it", text = "Saved as <name>.tncase: its base case, the design it was made on and its changes. Open it again to see its impact on a later design." },
-  { target = "var-lines", title = "Fly it beside its base", text = "Its changes are listed here. In the installed app (Fly it, below): the base and the variation flown the same way (C, Rust, or soft OILS on the emulated flight computer), both runs tagged with the variation, and each KPI of the two compared. What cannot fly is refused here by name." },
+  { target = "var-lines", title = "Fly it beside its base", text = "Its changes are listed here. Fly it, below: the base and the variation flown the same way, both runs tagged with the variation, and each KPI of the two compared. The installed app flies C, Rust or soft OILS on the emulated flight computer; a page that carries the engine flies the Rust flight software in the browser and keeps both runs there. What cannot fly is refused here by name." },
+]
+
+[tour.compare]
+app = "compare"
+steps = [
+  { target = "rel-designs", title = "Every released design", text = "The drive's released designs: the latest in design/, every earlier one in design/archive/, each with who released it and whether its signature holds. Open one, and Explore shows it in place of today's design: its tree, health map, runs and variations." },
+  { target = "rel-open-file", title = "Or a released design's file", text = "A design-<version>.tnrel (or any design file) from your computer, opened the same way." },
+  { target = "cmp-a", title = "Two designs side by side", text = "Choose the left and the right: the open design, a released one, or a design file you add. Then the case whose closures to compare." },
+  { target = "cmp-go", title = "What differs", text = "The group releases, the values node by node, the case rows, the closures and verdicts (each design judged as Explore, Health judges one) and the rows table by table, as tndb compare counts them. Nothing is changed." },
 ]
 
 

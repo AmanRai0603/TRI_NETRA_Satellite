@@ -17,17 +17,24 @@ It is one building with five rooms. *My work* is the hall where your post waits;
 | **Node** | one node | read it; when it is yours, write it, bring its data in, save revisions and sign the day's work |
 | **System** | a branch | every ADCS budget; a group's frame, mounts and people; contracts; sealing; a customer's case brought in |
 | **Programme** | the programme | not in the application yet |
-| **Explore** | today's design | see the tree, the health map with trace to cause, runs, campaigns and variations; it changes nothing |
+| **Explore** | today's design or any released one | see the tree, the health map with trace to cause, runs, campaigns and variations; open a released design (from design/ or design/archive/) and compare any two side by side; it changes nothing |
 
 ## Installed, or as a page
 
 | | installed | as a page, with nothing installed |
 |---|---|---|
-| **fly a case** | the C or the Rust flight software; each run kept, with its figures and report | the Rust flight software, flown in the browser by the engine the page carries; save its channels and result to keep them |
+| **fly a case** | the C or the Rust flight software; each run kept in the store, with its figures and report | the Rust flight software, flown in the browser by the engine the page carries, with the same figures and report; each run kept in this browser and listed again when the page is opened again (save its channels, result or report to keep a copy elsewhere) |
+| **fly a variation beside its base** | C, Rust, or soft OILS on the emulated flight computer | the Rust flight software, in the browser; both runs kept in this browser, tagged with the variation |
 | **campaigns, sweeps of a setting, soft OILS, the flight build** | yes | no: the page names each and sends you to the installed application |
 | **the precision orbit** | any epoch: it reads the whole DE440 ephemeris | 1 Dec 2026 to 1 Feb 2028, the part of DE440 the design carries; another epoch is refused by name |
 
 A case flown in a page and the same case flown installed give the same verdicts. Their numbers can differ in the last digits, because the browser works out sines, exponentials and the like with a maths library of its own; the rule for such a difference is DR-vv-003 (every verdict the same, every metric within 5 %).
+
+## A released design, and two side by side
+
+Explore, *Released and compare*, lists every design the system engineer has released: the latest in `design/`, every earlier one in `design/archive/`, each with who released it and whether its signature holds. *Open in Explore* shows that design in place of today's: its tree, health map, runs and variations, with *Opened from* in the header. To come back, open today's design from the drive again.
+
+*Compare* puts any two side by side: the open design, a released one, or a design file you add. It lists what differs: the group releases each holds, the values node by node (with the stated value on each side), the case rows, the closures and verdicts of a case (each design judged as *Health* judges one, on the same run evidence) and, table by table, the rows only one of them holds, as `tndb compare` counts them. Nothing is changed.
 
 ## Eight things it does for you
 
