@@ -16,6 +16,7 @@
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { appDrive } from "./app_drive.mjs";
 
 const [pagePath, expectPath] = process.argv.slice(2);
 const E = JSON.parse(readFileSync(expectPath, "utf8"));
@@ -26,9 +27,9 @@ const opened = [];                                    // every page a test opene
 async function test(name, fn) {
   if (process.env.W6W13_ONLY && !name.includes(process.env.W6W13_ONLY)) return;
   if ((E.mode === "app") !== name.startsWith("the installed app")) return;   // the page's tests, or the installed app's: one run each
-  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 600 s")), 600000))]); passed++; console.log(`PASS ${name}`); }
+  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 600 s")), 600000))]); passed++; console.log(`PASS ${E.installed ? "[installed] " : ""}${name}`); }
   catch (e) {
-    failed++; console.log(`FAIL ${name}: ${e.stack || e}`);
+    failed++; console.log(`FAIL ${E.installed ? "[installed] " : ""}${name}: ${e.stack || e}`);
     if (process.env.W6W13_DEBUG && lastPage) console.log("TAB:", await lastPage.evaluate(() => document.querySelector('[aria-selected="true"]')?.textContent).catch(() => "?"), "ERRORS:", JSON.stringify(errors));
     if (process.env.W6W13_DEBUG && lastPage) console.log((await lastPage.evaluate(() => document.querySelector('[data-testid="workspace"]')?.innerText || document.body.innerText).catch(() => "")).slice(-2500));
   }
@@ -109,12 +110,19 @@ const putDrive = (page, name, files) => page.evaluate(([name, files]) => {
   window.__has = (rel) => { let d = top; for (const p of rel.split("/")) { d = d && d.kids && d.kids.get(p); if (!d) return false; } return true; };
 }, [name, files]);
 
+// S8.15: E.installed runs the page's tests in the installed app, on folders holding the same files (tests/browser/app_drive.mjs)
+const A = E.installed ? appDrive(E) : null;
 async function openPage(context, files, who) {
   const page = await context.newPage();
   lastPage = page;
   opened.push(page);
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url())) outside.push(r.url()); });
+  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url()) && !(A && r.url().startsWith(E.app.url))) outside.push(r.url()); });
+  if (A) {
+    await A.open(page, A.put(files));
+    if (who) await unlock(page, who);
+    return page;
+  }
   await page.goto(url);
   await page.evaluate(() => window.tnShell.ready);
   await putDrive(page, "the-drive", files);
@@ -131,8 +139,9 @@ async function unlock(page, who) {
   await page.waitForSelector('[data-testid="who"]');
 }
 const txt = async (page, sel) => (await page.textContent(sel)).replace(/\s+/g, " ").trim();
+const dumpOf = (page) => (A ? A.dump(A.dir(page)) : page.evaluate(() => window.__dump()));
 async function save(page, scenario) {
-  const files = await page.evaluate(() => window.__dump());
+  const files = await dumpOf(page);
   const dir = path.join(E.out, scenario);
   for (const [rel, b64] of Object.entries(files)) { const p = path.join(dir, rel); mkdirSync(path.dirname(p), { recursive: true }); writeFileSync(p, Buffer.from(b64, "base64")); }
 }
@@ -142,7 +151,7 @@ const goNode = async (page, id) => { await page.evaluate((id) => { window.locati
 
 const [OWNER, ENG, SECOND, SYSTEMS] = [E.keys.owner, E.keys.engineer, E.keys.second, E.keys.systems];
 let STATE = {};                                       // the drive as the last scenario left it (base64 files), for the next to open
-const kept = async (page) => { STATE = await page.evaluate(() => window.__dump()); };
+const kept = async (page) => { STATE = await dumpOf(page); };
 const goSystemAny = async (page) => { await page.click('[data-tab="System"]'); await page.waitForSelector('[data-testid="releases"]'); };   // a key that sets no frame has no group to pick
 const goMyWork = async (page) => { await page.click('[data-tab="My work"]'); await page.waitForSelector('[data-testid="mywork-next"]'); };
 const waitText = (page, sel, re) => page.waitForFunction(([sel, src]) => new RegExp(src).test(document.querySelector(sel)?.textContent || ""), [sel, re.source]);
@@ -276,8 +285,14 @@ await test("W11: the owner assigns the issue in My work; the next seal names it,
   await page.waitForFunction(() => !document.querySelector('[data-testid="seal-apply"]').disabled);
   await page.click('[data-testid="seal-apply"]');
   await page.waitForSelector('[data-testid="seal-done"]');
-  await waitText(page, '[data-testid="issue-table"]', /resolved by fdir 0\.3/);
-  ok(/closes when today's design holds fdir 0\.3/.test(await txt(page, '[data-testid="issue-table"]')), await txt(page, '[data-testid="issue-table"]'));
+  if (A) {
+    // installed, the seal rebuilds today's design with fdir 0.3 at once: the issue it resolves is closed by it
+    ok(/rebuilt today's design/.test(await txt(page, '[data-testid="seal-done"]')), await txt(page, '[data-testid="seal-done"]'));
+    await waitText(page, '[data-testid="issue-table"]', /closed by fdir 0\.3/);
+  } else {
+    await waitText(page, '[data-testid="issue-table"]', /resolved by fdir 0\.3/);
+    ok(/closes when today's design holds fdir 0\.3/.test(await txt(page, '[data-testid="issue-table"]')), await txt(page, '[data-testid="issue-table"]'));
+  }
   await save(page, "w11_resolved");
 });
 

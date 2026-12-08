@@ -21,12 +21,15 @@ const pw = await import(process.env.PLAYWRIGHT_MODULE || "playwright").catch(() 
 const browser = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let passed = 0, failed = 0;
 async function test(name, fn) {
-  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 180 s")), 180000))]); passed++; console.log(`PASS ${name}`); }
-  catch (e) { failed++; console.log(`FAIL ${name}: ${e.stack || e}`); }
+  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 180 s")), 180000))]); passed++; console.log(`PASS ${E.app ? "[installed] " : ""}${name}`); }
+  catch (e) { failed++; console.log(`FAIL ${E.app ? "[installed] " : ""}${name}: ${e.stack || e}`); }
 }
 function ok(c, msg) { if (!c) throw new Error(msg); }
 const errors = [], outside = [];
-const url = pathToFileURL(pagePath).href;
+// S8.15: with EXPECT.app ({url}) the same tests run in the page the installed app serves, the drive opened by its path (the app builds
+// today's design from it and serves its group files); nothing here writes the drive
+const url = E.app ? E.app.url : pathToFileURL(pagePath).href;
+const local = (u) => /^(data:|blob:|file:)/.test(u) || (E.app && u.startsWith(E.app.url));
 const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
 ctx.setDefaultTimeout(30000);
 // The first-time tours are marked seen once, from a page of their own, before any page of a test opens. Not from an init script:
@@ -64,15 +67,24 @@ const putDrive = (page, name, files) => page.evaluate(([name, files]) => {
 }, [name, files]);
 
 const DRIVE_FILES = walk(E.drive);
+async function attach(page) {
+  if (E.app) {                                        // installed: the drive by its path, today's design built by the app
+    await page.fill('[data-testid="drive-path"]', E.drive);
+    await page.click('[data-testid="build-design"]');
+    await page.waitForFunction(() => window.tnShell.mode === "app" && !window.tnShell.app.building && document.querySelector('[data-testid="design-header"]'));
+    return;
+  }
+  await putDrive(page, "the-drive", DRIVE_FILES);
+  await page.evaluate(() => window.tnShell.openDrive(window.__drive));
+}
 async function openPage(withDrive = true) {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url())) outside.push(r.url()); });
+  page.on("request", (r) => { if (!local(r.url())) outside.push(r.url()); });
   await page.goto(url);
   await page.evaluate(() => window.tnShell.ready);
   if (withDrive) {
-    await putDrive(page, "the-drive", DRIVE_FILES);
-    await page.evaluate(() => window.tnShell.openDrive(window.__drive));
+    await attach(page);
   } else {
     await page.setInputFiles('input[data-testid="open-file"]', E.designOnly);
   }
@@ -225,8 +237,7 @@ await test("the key is kept in memory only; remembered, only its sealed file is 
   const page2 = await ctx.newPage();
   await page2.goto(url);
   await page2.evaluate(() => window.tnShell.ready);
-  await putDrive(page2, "the-drive", DRIVE_FILES);
-  await page2.evaluate(() => window.tnShell.openDrive(window.__drive));
+  await attach(page2);
   await page2.click('[data-tab="My work"]');
   ok((await page2.textContent('[data-testid="key-remembered"]')).includes(P.name), "the remembered key is offered by name");
   ok(!(await page2.$('[data-testid="who"]')), "but it is not open: the passphrase is asked");

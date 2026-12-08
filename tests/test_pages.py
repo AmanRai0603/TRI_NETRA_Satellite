@@ -259,6 +259,14 @@ class MyWorkBrowser(unittest.TestCase):
               ("Test Second", "test-only second passphrase")]
 
     def test_keys_roles_and_my_work(self):
+        self.my_work(installed=False)
+
+    @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+    def test_keys_roles_and_my_work_installed(self):
+        """S8.15: the same tests in the page the installed app serves, the drive opened by its path."""
+        self.my_work(installed=True)
+
+    def my_work(self, installed):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             page = pages.build(d / "pages")["shell"][0]
@@ -321,8 +329,16 @@ class MyWorkBrowser(unittest.TestCase):
                                 ["decisions", "Decisions due", "not registered in the programme's group as the programme manager|No decision is due"]]}
             (d / "expect.json").write_text(json.dumps(expect))
             self.assertTrue(any(p["behind"] for p in people), "the test must have work to list")
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "mywork.test.mjs"), str(page), str(d / "expect.json")],
-                               capture_output=True, text=True, timeout=1200, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            app = start_app(d) if installed else None
+            try:
+                if app:
+                    (d / "expect.json").write_text(json.dumps({**expect, "app": {"url": app[1]}}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "mywork.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1200, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                if app:
+                    app[0].terminate()
+                    app[0].wait(timeout=10)
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
 
@@ -408,15 +424,18 @@ class WriteBrowser(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             expect = self.prepare(d)
-            live = d / "live"
+            live, frame = d / "live", d / "frame"
             shutil.copytree(expect["drive"], live)
+            shutil.copytree(expect["drive"], frame)
             p, url = start_app(d)
             try:
-                expect["mode"], expect["app"] = "app", {"url": url, "drive": str(live)}
+                expect["mode"], expect["app"] = "app", {"url": url, "drive": str(live), "frame": str(frame)}
                 self.run_node(d, ROOT / "build" / "unused.html", expect)
             finally:
                 p.terminate()
                 p.wait(timeout=10)
+            self.sound(frame, "the installed app: W1")
+            self.w1(frame)
             self.sound(live, "the installed app")
             self.w2_start(live)
             self.w2_assign(live)
@@ -853,12 +872,29 @@ class IntegrateBrowser(unittest.TestCase):
         self.issue(drive)                                      # the issue file is not changed by its resolution: its signature still holds
 
     def test_w6_w7_w11_w16_on_the_example_drive(self):
+        self.workflows(installed=False)
+
+    @unittest.skipUnless(APP.is_file(), "the installed app is not built (cargo build --release -p trinetra-app)")
+    def test_w6_w7_w11_w16_on_the_example_drive_installed(self):
+        """S8.15: the same tests, each drive a folder the installed app opens and writes through its routes (tests/browser/app_drive.mjs)."""
+        self.workflows(installed=True)
+
+    def workflows(self, installed):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             expect = self.prepare(d)
-            expect["page"] = pages.build(d / "pages")["shell"][0]
             out = pathlib.Path(expect["out"])
-            self.run_js(d, expect)
+            if installed:
+                (d / "drives").mkdir()
+                p, url = start_app(d)
+                try:
+                    self.run_js(d, {**expect, "installed": True, "app": {"url": url, "root": str(d / "drives")}, "page": ROOT / "build" / "unused.html"})
+                finally:
+                    p.terminate()
+                    p.wait(timeout=10)
+            else:
+                expect["page"] = pages.build(d / "pages")["shell"][0]
+                self.run_js(d, expect)
             for scenario, base in (("w7_answered", "main"), ("w7_decided", "main"), ("w11_raised", "broken"), ("w11_resolved", "broken")):
                 self.sound(out / scenario, scenario, base)
             fdir = out / "w7_decided" / "groups" / "fdir" / "fdir.group.tndb"
@@ -967,15 +1003,34 @@ class SeeBrowser(unittest.TestCase):
     """S8.3: Explore -> See and the Node workspace's read-only view, on the converted design and the example group's."""
 
     def test_the_tree_values_methods_wires_closures_cases_search_and_link(self):
+        self.see(installed=False)
+
+    @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+    def test_the_tree_values_methods_wires_closures_cases_search_and_link_installed(self):
+        """S8.15: the same tests in the page the installed app serves, one app for each design (started with it, TRINETRA_DESIGN)."""
+        self.see(installed=True)
+
+    def see(self, installed):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             page = pages.build(d / "pages")["shell"][0]
             built = d / "design.tndb"
             build_design(EXAMPLE, built)
             expect = {"designs": [see_facts(REGRESSION, "gf_0", "act_cmg_axes", "ring"), see_facts(built, "fdir_rotor_health", "fdir_rotor_health", "rotor")]}
-            (d / "expect.json").write_text(json.dumps(expect))
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "see.test.mjs"), str(page), str(d / "expect.json")],
-                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            apps = []
+            try:
+                if installed:
+                    for k, x in enumerate(expect["designs"]):
+                        (d / f"app{k}").mkdir()
+                        apps.append(start_app(d / f"app{k}", env={"TRINETRA_DESIGN": x["path"]}))
+                        x["appUrl"] = apps[-1][1]
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "see.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                for a in apps:
+                    a[0].terminate()
+                    a[0].wait(timeout=10)
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
             self.assertEqual(len(expect["designs"][0]["groups"]), 21)
@@ -992,6 +1047,14 @@ class HealthBrowser(unittest.TestCase):
     what tools/health.py writes for the same design and evidence."""
 
     def test_the_map_the_trace_to_cause_and_the_tornado(self):
+        self.health(installed=False)
+
+    @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+    def test_the_map_the_trace_to_cause_and_the_tornado_installed(self):
+        """S8.15: every test with run evidence in the page the installed app serves, the runs served by it."""
+        self.health(installed=True)
+
+    def health(self, installed):
         import evidence_files
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
@@ -1020,7 +1083,8 @@ class HealthBrowser(unittest.TestCase):
             if APP.is_file() and os.access(APP, os.X_OK):          # the installed application, when it is built: it serves the runs itself
                 app, app_url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(ROOT / "matlab_sils" / "store")})
             try:
-                (d / "expect.json").write_text(json.dumps({"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "cases": out, "evidenceRows": ev_rows, "appUrl": app_url}))
+                (d / "expect.json").write_text(json.dumps({"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "cases": out, "evidenceRows": ev_rows, "appUrl": app_url,
+                                                           "installed": installed}))
                 r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "health.test.mjs"), str(page), str(d / "expect.json")],
                                    capture_output=True, text=True, timeout=1200, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             finally:
@@ -1132,6 +1196,15 @@ class WasmRunBrowser(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
 
 
+def require_oils(ready, repo):
+    """S8.15: where the done-when is driven (TRINETRA_REQUIRE_OILS=1, tools/done_when.py run), a soft-OILS run must fly: the refusal that
+    names what is missing is a pass only on a computer without QEMU or the firmware, never there."""
+    if os.environ.get("TRINETRA_REQUIRE_OILS") == "1" and not ready:
+        missing = [x for x, ok in (("qemu-system-arm", shutil.which("qemu-system-arm")), ("fsw/build/obc_qemu.elf", (repo / "fsw" / "build" / "obc_qemu.elf").is_file()),
+                                   ("fsw/build/insn_count.so", (repo / "fsw" / "build" / "insn_count.so").is_file())) if not ok]
+        raise AssertionError(f"soft OILS must fly where the done-when is driven, and {', '.join(missing)} is missing (make -C fsw obc)")
+
+
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 @unittest.skipUnless((APP.parent / "adcs").is_file(), "the engine is not built (cargo build --release -p adcs-cli): the app runs campaigns through it")
@@ -1147,6 +1220,7 @@ class CampaignBrowser(unittest.TestCase):
             store = d / "store"
             repo = pathlib.Path(os.environ.get("ADCS_REPO") or ROOT)       # where the firmware is looked for, as the engine looks for it
             ready = bool(shutil.which("qemu-system-arm")) and all((repo / "fsw" / "build" / f).is_file() for f in ("obc_qemu.elf", "insn_count.so"))
+            require_oils(ready, repo)
             p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store), "ADCS_REPO": str(repo)})
             try:
                 with sqlite3.connect(REGRESSION) as c:       # the design's own list of campaigns, read here and not by the page's code
@@ -1201,6 +1275,7 @@ class VariationBrowser(unittest.TestCase):
             store = d / "store"
             repo = pathlib.Path(os.environ.get("ADCS_REPO") or ROOT)       # where the firmware is looked for, as the engine looks for it
             ready = bool(shutil.which("qemu-system-arm")) and all((repo / "fsw" / "build" / f).is_file() for f in ("obc_qemu.elf", "insn_count.so"))
+            require_oils(ready, repo)
             p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store), "ADCS_REPO": str(repo)})
             try:
                 expect = {"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "fingerprint": design_facts(REGRESSION)["fingerprint"], "id": vid,
@@ -1426,13 +1501,31 @@ class DataInBrowser(unittest.TestCase):
                 "results": str(files / "results.csv"), "pdf": str(files / "datasheet.pdf"), "script": str(files / "drag_check.m"), "exe": str(files / "run.exe")}
 
     def test_data_in_on_the_example_drive(self):
+        self.data_in(installed=False)
+
+    @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+    def test_data_in_on_the_example_drive_installed(self):
+        """S8.15: the same tests in the installed app, each drive a folder it opens and writes through its routes (8.8's test is the page's)."""
+        self.data_in(installed=True)
+
+    def data_in(self, installed):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
-            page = pages.build(d / "pages")["shell"][0]
+            page = ROOT / "build" / "unused.html" if installed else pages.build(d / "pages")["shell"][0]
             expect = self.prepare(d)
-            (d / "expect.json").write_text(json.dumps(expect))
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "datain.test.mjs"), str(page), str(d / "expect.json")],
-                               capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            app = None
+            try:
+                if installed:
+                    (d / "drives").mkdir()
+                    app = start_app(d)
+                    expect = {**expect, "installed": True, "app": {"url": app[1], "root": str(d / "drives")}}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "datain.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                if app:
+                    app[0].terminate()
+                    app[0].wait(timeout=10)
             sys.stdout.write(r.stdout[-6000:])
             self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
             out = pathlib.Path(expect["out"])
@@ -1671,12 +1764,34 @@ class ReleaseBrowser(unittest.TestCase):
         self.assertEqual(got, 17 if minus else 19, f"{scenario}: tools/pcode.py run")
 
     def test_w2_w13_and_w8_checks_in_the_page(self):
+        self.page_phase(installed=False)
+
+    @unittest.skipUnless(APP.is_file(), "the installed app is not built (cargo build --release -p trinetra-app)")
+    def test_w2_w13_and_w8_checks_installed(self):
+        """S8.15: the page phase's tests in the installed app, each drive a folder it opens and writes through its routes."""
+        self.page_phase(installed=True)
+
+    def installed_js(self, d, expect, phase):
+        """Run a phase's page tests in the installed app (tests/browser/app_drive.mjs), on folders under d/drives-<phase>."""
+        root = d / f"drives-{phase}"
+        root.mkdir()
+        p, url = start_app(d)
+        try:
+            self.run_js(d, {**expect, "installed": True, "app": {"url": url, "root": str(root)}, "page": ROOT / "build" / "unused.html"}, phase)
+        finally:
+            p.terminate()
+            p.wait(timeout=10)
+
+    def page_phase(self, installed):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             expect = self.prepare(d)
-            expect["page"] = pages.build(d / "pages")["shell"][0]
             out = pathlib.Path(expect["out"])
-            self.run_js(d, expect, "page")
+            if installed:
+                self.installed_js(d, expect, "page")
+            else:
+                expect["page"] = pages.build(d / "pages")["shell"][0]
+                self.run_js(d, expect, "page")
             for scenario in ("w2_issued", "w13_reproduces", "w13_not", "w13_mounted"):
                 self.sound(out / scenario, scenario, "w13")
             self.issued(out / "w2_issued")
@@ -1730,18 +1845,34 @@ class ReleaseBrowser(unittest.TestCase):
             self.assertEqual(dict(self.node_rows(pg / "nodes" / "decision_1.node.tndb", "SELECT field, value FROM content WHERE section = 'decision'")),
                              {"kind": "gate", "what": expect["decision"]["what"], "because": expect["decision"]["because"], "on": v})
             self.sound(live, "the installed app", "variant")
-            # the page, on the drive the app released: W9, W10 taken back, My work
-            released = d / "released"
+            # the page, on the drive the app released: W9, W10 taken back, W12 (on a copy with fdir's base as it was before), My work;
+            # then (S8.15) the same tests in the installed app, on their own copies
+            released, rebase = d / "released", d / "rebase"
             shutil.copytree(live, released)
+            shutil.copytree(live, rebase)
+            shutil.copy(pathlib.Path(expect["variant"]) / "groups" / "fdir" / "fdir.group.tndb", rebase / "groups" / "fdir" / "fdir.group.tndb")
             out = pathlib.Path(expect["out"])
-            self.run_js(d, {**expect, "released": str(released), "page": page}, "released")
-            back = out / "w10_taken_back"
-            self.sound(back, "w10_taken_back", "variant")
-            bp = back / "groups" / "programme"
-            self.assertEqual(self.release.check(bp / "releases" / "programme-0.3.tnrel", rows={}), [])
-            self.holds(bp / "nodes" / "decision_2.node.tndb", bp / "programme.group.tndb", f"{self.PM[0]} (programme manager)")
-            self.assertEqual(self.node_rows(bp / "nodes" / "decision_2.node.tndb", "SELECT field, value FROM content WHERE section = 'decision' AND field IN ('kind', 'withdraws') ORDER BY field"),
-                             [("kind", "take back"), ("withdraws", "decision_1")])
+            for installed in (False, True):
+                if out.exists():
+                    shutil.rmtree(out)
+                if installed:
+                    self.installed_js(d, {**expect, "released": str(released), "rebase": str(rebase)}, "released")
+                else:
+                    self.run_js(d, {**expect, "released": str(released), "rebase": str(rebase), "page": page}, "released")
+                self.released_phase(out, expect, v, "installed" if installed else "page")
+
+    def released_phase(self, out, expect, v, mode):
+        """What the released phase wrote, held by the repository's own checks: W12's base, W10's decision taken back."""
+        reb = out / "w12_rebased"
+        self.sound(reb, f"w12_rebased ({mode})", "variant")
+        self.assertEqual(self.node_rows(reb / "groups" / "fdir" / "fdir.group.tndb", "SELECT base FROM group_frame"), [(v,)], mode)
+        back = out / "w10_taken_back"
+        self.sound(back, "w10_taken_back", "variant")
+        bp = back / "groups" / "programme"
+        self.assertEqual(self.release.check(bp / "releases" / "programme-0.3.tnrel", rows={}), [])
+        self.holds(bp / "nodes" / "decision_2.node.tndb", bp / "programme.group.tndb", f"{self.PM[0]} (programme manager)")
+        self.assertEqual(self.node_rows(bp / "nodes" / "decision_2.node.tndb", "SELECT field, value FROM content WHERE section = 'decision' AND field IN ('kind', 'withdraws') ORDER BY field"),
+                         [("kind", "take back"), ("withdraws", "decision_1")])
 
 
 def convert_2_0_check(drive):

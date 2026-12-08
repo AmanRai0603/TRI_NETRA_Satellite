@@ -10,7 +10,9 @@
 //                  flight image built and sealed into design/flight/, NOTES.md and readable/
 //             W12  the group's base updated to the release;  W10  a programme decision made on it, signed and sealed
 //   released  (the page, on the drive the app released)  W9 each level's review;  W10 the decision taken back;  My work's valve and
-//                  decisions due
+//                  decisions due;  W12 the base updated (on that drive with fdir's group file as it was before the app updated it)
+// S8.15: with EXPECT.installed the phases page and released run in the installed app (tests/browser/app_drive.mjs): each drive the page
+// would open is a folder the app opens by its path and writes through its routes; the W8 test then says the app may release.
 // What the page wrote is taken out into EXPECT.out/<scenario>/ (the app writes the drive itself) for tests/test_pages.py to hold to the
 // repository's own checks; this file judges only what the screens say.
 //
@@ -19,6 +21,7 @@
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { appDrive } from "./app_drive.mjs";
 
 const [pagePath, expectPath] = process.argv.slice(2);
 const E = JSON.parse(readFileSync(expectPath, "utf8"));
@@ -29,9 +32,9 @@ const opened = [];                                    // every page a test opene
 async function test(name, fn) {
   if (process.env.W8W13_ONLY && !name.includes(process.env.W8W13_ONLY)) return;
   if (!name.startsWith(`${E.phase}: `)) return;                    // one phase a run: the page, the installed app, the page on the released drive
-  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 600 s")), 600000))]); passed++; console.log(`PASS ${name}`); }
+  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 600 s")), 600000))]); passed++; console.log(`PASS ${E.installed ? "[installed] " : ""}${name}`); }
   catch (e) {
-    failed++; console.log(`FAIL ${name}: ${e.stack || e}`);
+    failed++; console.log(`FAIL ${E.installed ? "[installed] " : ""}${name}: ${e.stack || e}`);
     if (process.env.W8W13_DEBUG && lastPage) console.log("TAB:", await lastPage.evaluate(() => document.querySelector('[aria-selected="true"]')?.textContent).catch(() => "?"), "ERRORS:", JSON.stringify(errors));
     if (process.env.W8W13_DEBUG && lastPage) console.log((await lastPage.evaluate(() => document.querySelector('[data-testid="workspace"]')?.innerText || document.body.innerText).catch(() => "")).slice(-2500));
   }
@@ -112,12 +115,19 @@ const putDrive = (page, name, files) => page.evaluate(([name, files]) => {
   window.__has = (rel) => { let d = top; for (const p of rel.split("/")) { d = d && d.kids && d.kids.get(p); if (!d) return false; } return true; };
 }, [name, files]);
 
+// S8.15: E.installed runs the page's tests in the installed app, on folders holding the same files (tests/browser/app_drive.mjs)
+const A = E.installed ? appDrive(E) : null;
 async function openPage(context, files, who) {
   const page = await context.newPage();
   lastPage = page;
   opened.push(page);
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url())) outside.push(r.url()); });
+  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url()) && !(A && r.url().startsWith(E.app.url))) outside.push(r.url()); });
+  if (A) {
+    await A.open(page, A.put(files));
+    if (who) await unlock(page, who);
+    return page;
+  }
   await page.goto(url);
   await page.evaluate(() => window.tnShell.ready);
   await putDrive(page, "the-drive", files);
@@ -134,8 +144,9 @@ async function unlock(page, who) {
   await page.waitForSelector('[data-testid="who"]');
 }
 const txt = async (page, sel) => (await page.textContent(sel)).replace(/\s+/g, " ").trim();
+const dumpOf = (page) => (A ? A.dump(A.dir(page)) : page.evaluate(() => window.__dump()));
 async function save(page, scenario) {
-  const files = await page.evaluate(() => window.__dump());
+  const files = await dumpOf(page);
   const dir = path.join(E.out, scenario);
   for (const [rel, b64] of Object.entries(files)) { const p = path.join(dir, rel); mkdirSync(path.dirname(p), { recursive: true }); writeFileSync(p, Buffer.from(b64, "base64")); }
 }
@@ -163,7 +174,7 @@ async function openApp(context, who) {
 
 const [OWNER, ENG, SYSTEMS, PM] = [E.keys.owner, E.keys.engineer, E.keys.systems, E.keys.pm];
 let STATE = {};                                       // the drive as a scenario left it (base64 files), for the next to open
-const kept = async (page) => { STATE = await page.evaluate(() => window.__dump()); return STATE; };
+const kept = async (page) => { STATE = await dumpOf(page); return STATE; };
 const goSystemAny = async (page) => { await page.click('[data-tab="System"]'); await page.waitForSelector('[data-testid="releases"]'); };
 const goMyWork = async (page) => { await page.click('[data-tab="My work"]'); await page.waitForSelector('[data-testid="mywork-next"]'); };
 const goProgramme = async (page) => { await page.click('[data-tab="Programme"]'); await page.waitForSelector('[data-testid="programme"]'); };
@@ -260,8 +271,13 @@ await test("page: W8: the integration checks on today's design, each with its li
   ok(/^2026\.\d+\.1$/.test(await page.inputValue('[data-testid="release-version"]')), "the version is proposed");
   await page.fill('[data-testid="release-changed"]', E.release.changed);
   await page.fill('[data-testid="release-fails"]', E.release.fails);
-  await waitText(page, '[data-testid="release-impact"]', /flight images are built and checked by the flight build of the installed application/);
-  ok(await page.isDisabled('[data-testid="release-apply"]'), "a page does not release");
+  if (A) {                                            // installed: the system engineer may release here (the release itself is the app phase's test)
+    await waitText(page, '[data-testid="release-impact"]', /Writes design\/design-/);
+    ok(!/flight build of the installed application/.test(await txt(page, '[data-testid="release-impact"]')), "the installed app does not send you to itself");
+  } else {
+    await waitText(page, '[data-testid="release-impact"]', /flight images are built and checked by the flight build of the installed application/);
+    ok(await page.isDisabled('[data-testid="release-apply"]'), "a page does not release");
+  }
   // someone who is not the system engineer sees the checks and cannot release
   const eng = await openPage(ctxA, walk(E.variant), ENG);
   await goSystemAny(eng);
@@ -334,6 +350,17 @@ await test("released: W9: each level reviews the release: the node engineer, the
   await waitText(se, '[data-testid="mywork-valve"]', /programme 0\.2 is sealed and not in a released design yet/);
   await goSystemAny(se);
   await waitText(se, '[data-testid="released-table"]', new RegExp(`${V()}.*signature holds`));
+});
+
+await test("released: W12: the subsystem engineer sees what moved under fdir since its base and updates it", async () => {
+  // E.rebase: the released drive with fdir's group file as it was before the app phase updated its base
+  const page = await openPage(ctxA, walk(E.rebase), OWNER);
+  await goSystem(page);
+  await waitText(page, '[data-testid="base-changes"]', new RegExp(`to ${V()}`));
+  await page.click('[data-testid="base-apply"]');
+  await page.waitForSelector('[data-testid="base-done"]');
+  await waitText(page, '[data-testid="base-changes"]', /based on the design released last/);
+  await save(page, "w12_rebased");
 });
 
 await test("released: W10: the programme manager takes the decision back: a later decision that names it, signed and sealed", async () => {

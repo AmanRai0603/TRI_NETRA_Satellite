@@ -437,7 +437,7 @@ await test("a second writer is stopped by the name of the one who holds the node
 });
 
 // ------------------------------------------------------------------ the installed app: the same writes through its routes
-async function openApp(context, who) {
+async function openApp(context, who, drive = E.app.drive) {
   const page = await context.newPage();
   lastPage = page;
   opened.push(page);
@@ -445,10 +445,10 @@ async function openApp(context, who) {
   page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url()) && !r.url().startsWith(E.app.url)) outside.push(r.url()); });
   await page.goto(E.app.url);
   await page.evaluate(() => window.tnShell.ready);
-  await page.fill('[data-testid="drive-path"]', E.app.drive);
+  await page.fill('[data-testid="drive-path"]', drive);
   await page.click('[data-testid="build-design"]');
-  await page.waitForSelector('[data-testid="design-header"]');
-  await page.waitForFunction(() => window.tnShell.mode === "app");
+  // the app may already hold a design: its header shows before the build ends, and the build's render resets the tabs
+  await page.waitForFunction(() => window.tnShell.mode === "app" && !window.tnShell.app.building && document.querySelector('[data-testid="design-header"]'));
   if (who) await unlock(page, who);
   return page;
 }
@@ -496,6 +496,27 @@ await test("the installed app: the same screens write the drive through the app'
   await b.close(); await ctxB.close();
   await page.click('[data-testid="node-close"]');
   await page.waitForSelector('[data-testid="node-edit-open"]');
+});
+
+await test("the installed app: W1 the owner sets the frame and mounts through the app's routes: the impact first, what stops it named, one revision", async () => {
+  // S8.15: a drive of its own (E.app.frame), so the group file holds this change alone for tests/test_pages.py to judge
+  const page = await openApp(ctxA, OWNER, E.app.frame);
+  await goSystem(page);
+  const still = await page.inputValue('[data-testid="sys-mounts"]');
+  ok(/^gq \|/.test(still), `the mount it has is shown: ${still}`);
+  ok(/Nothing is changed/.test(await txt(page, '[data-testid="sys-impact"]')) && await page.isDisabled('[data-testid="sys-apply"]'), "nothing changed, nothing to write");
+  await page.fill('[data-testid="sys-mounts"]', `${still}\nno_such_block | something | 1`);
+  let t = await txt(page, '[data-testid="sys-impact"]');
+  ok(/no_such_block is no block of today's design/.test(t) && /Stops it/.test(t) && await page.isDisabled('[data-testid="sys-apply"]'), t);
+  await page.selectOption('[data-testid="sys-deputy"]', E.frame.deputy);
+  await page.uncheck('[data-testid="sys-checker"] input');
+  await page.fill('[data-testid="sys-base"]', E.frame.base);
+  await page.fill('[data-testid="sys-mounts"]', `${still}\n${E.blocks.on} | ${E.blocks.via} | ${E.blocks.version}`);
+  t = await txt(page, '[data-testid="sys-impact"]');
+  ok(t.includes(`Mounts on ${E.blocks.on}`) && t.includes("groups/fdir/fdir.group.tndb (one new revision)") && !/Stops it/.test(t), t);
+  await page.click('[data-testid="sys-apply"]');
+  await page.waitForSelector('[data-testid="system-done"]');
+  ok(/fdir's frame is set/.test(await txt(page, '[data-testid="system-done"]')), "said");
 });
 
 await ctxA.close();

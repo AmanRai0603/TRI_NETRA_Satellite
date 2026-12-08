@@ -344,8 +344,8 @@ async function openApp(context, who) {
   await page.evaluate(() => window.tnShell.ready);
   await page.fill('[data-testid="drive-path"]', E.app.drive);
   await page.click('[data-testid="build-design"]');
-  await page.waitForSelector('[data-testid="design-header"]');
-  await page.waitForFunction(() => window.tnShell.mode === "app");
+  // the app may already hold a design: its header shows before the build ends, and the build's render resets the tabs
+  await page.waitForFunction(() => window.tnShell.mode === "app" && !window.tnShell.app.building && document.querySelector('[data-testid="design-header"]'));
   if (who) await unlock(page, who);
   return page;
 }
@@ -386,6 +386,18 @@ await test("the installed app: the group is sealed through the app's routes, tod
   await eng.waitForFunction(() => !document.querySelector('[data-testid="contract-ack"]'));
   await eng.click('[data-testid="node-close"]');
   await eng.waitForSelector('[data-testid="node-edit-open"]');
+});
+
+await test("the installed app: W5 a second person opening the drive in the app sees the seal: who, when, which version, and that the signature holds", async () => {
+  // S8.15: after the seal above, on the same drive, through the app
+  const page = await openApp(ctxA, SECOND);
+  await page.click('[data-tab="System"]');
+  await page.waitForSelector('[data-testid="release-table"]');
+  const rel = await txt(page, '[data-testid="release-table"]');
+  ok(/fdir/.test(rel) && /0\.2/.test(rel) && /Test Owner/.test(rel) && /signature holds/.test(rel), rel);
+  ok(/20\d\d-\d\d-\d\d \d\d:\d\d/.test(rel), `when: ${rel}`);
+  ok(rel.includes(E.notes.known), `what is now known: ${rel}`);
+  ok(!(await page.$('[data-testid="seal-apply"]')), "a node engineer seals nothing");
 });
 
 await ctxA.close();

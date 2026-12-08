@@ -17,6 +17,7 @@
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { appDrive } from "./app_drive.mjs";
 
 const [pagePath, expectPath] = process.argv.slice(2);
 const E = JSON.parse(readFileSync(expectPath, "utf8"));
@@ -26,9 +27,9 @@ let passed = 0, failed = 0, lastPage = null;
 const opened = [];                                    // every page a test opened: closed when it ends, so a failure holds nothing for the next
 async function test(name, fn) {
   if (process.env.DATAIN_ONLY && !name.includes(process.env.DATAIN_ONLY)) return;
-  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 600 s")), 600000))]); passed++; console.log(`PASS ${name}`); }
+  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 600 s")), 600000))]); passed++; console.log(`PASS ${E.installed ? "[installed] " : ""}${name}`); }
   catch (e) {
-    failed++; console.log(`FAIL ${name}: ${e.stack || e}`);
+    failed++; console.log(`FAIL ${E.installed ? "[installed] " : ""}${name}: ${e.stack || e}`);
     if (process.env.DATAIN_DEBUG) console.log("page errors:", JSON.stringify(errors.slice(0, 5)));
     if (process.env.DATAIN_DEBUG && lastPage) console.log("refused:", await lastPage.evaluate(() => document.querySelector('[data-testid="refused"]')?.innerText || "-").catch(() => "?"), "| status:", await lastPage.evaluate(() => document.querySelector('[data-testid="status"]')?.innerText || "-").catch(() => "?"));
     if (process.env.DATAIN_DEBUG && lastPage) console.log((await lastPage.evaluate(() => document.querySelector('[data-testid="workspace"]')?.innerText || document.body.innerText).catch(() => "")).slice(0, 2500));
@@ -110,12 +111,19 @@ const putDrive = (page, name, files) => page.evaluate(([name, files]) => {
   window.__has = (rel) => { let d = top; for (const p of rel.split("/")) { d = d && d.kids && d.kids.get(p); if (!d) return false; } return true; };
 }, [name, files]);
 
+// S8.15: E.installed runs these tests in the installed app, on folders holding the same files (tests/browser/app_drive.mjs)
+const A = E.installed ? appDrive(E) : null;
 async function openPage(context, files, who) {
   const page = await context.newPage();
   lastPage = page;
   opened.push(page);
   page.on("pageerror", (e) => errors.push(e.message + " " + (e.stack || "").split("\n").slice(1, 4).join(" | ")));
-  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url())) outside.push(r.url()); });
+  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url()) && !(A && r.url().startsWith(E.app.url))) outside.push(r.url()); });
+  if (A) {
+    await A.open(page, A.put(files));
+    if (who) await unlock(page, who);
+    return page;
+  }
   await page.goto(url);
   await page.evaluate(() => window.tnShell.ready);
   await putDrive(page, "the-drive", files);
@@ -132,8 +140,10 @@ async function unlock(page, who) {
   await page.waitForSelector('[data-testid="who"]');
 }
 const txt = async (page, sel) => (await page.textContent(sel)).replace(/\s+/g, " ").trim();
+const dumpOf = (page) => (A ? A.dump(A.dir(page)) : page.evaluate(() => window.__dump()));
+const has = (page, rel) => (A ? A.has(A.dir(page), rel) : page.evaluate((r) => window.__has(r), rel));
 async function save(page, scenario) {
-  const files = await page.evaluate(() => window.__dump());
+  const files = await dumpOf(page);
   const dir = path.join(E.out, scenario);
   for (const [rel, b64] of Object.entries(files)) { const p = path.join(dir, rel); mkdirSync(path.dirname(p), { recursive: true }); writeFileSync(p, Buffer.from(b64, "base64")); }
 }
@@ -321,7 +331,7 @@ await test("7 a customer's case CSV: refused by line and key when it is not the 
   ok(/ais_customer: the fixed format, every line/.test(await txt(page, '[data-testid="case-in-ok"]')), await txt(page, '[data-testid="case-in-ok"]'));
   await page.click('[data-testid="case-in-apply"]');
   await page.waitForSelector('[data-testid="case-in-done"]');
-  ok(await page.evaluate(() => window.__has("cases/ais_customer.tncase")), "written to the drive's cases");
+  ok(await has(page, "cases/ais_customer.tncase"), "written to the drive's cases");
   await page.setInputFiles('input[data-testid="case-in-file"]', E.csv);
   await page.waitForSelector('[data-testid="case-in-problems"]');
   ok(/ais_customer is already a case on the drive/.test(await txt(page, '[data-testid="case-in-problems"]')), await txt(page, '[data-testid="case-in-problems"]'));
@@ -341,7 +351,7 @@ await test("8.6 no workspace shows a developer's step number", async () => {
   await page.close();
 });
 
-await test("8.8 a browser that cannot open folders, and a design opened on its own, say so with what to do", async () => {
+if (!A) await test("8.8 a browser that cannot open folders, and a design opened on its own, say so with what to do", async () => {   // the page's alone: installed, the app opens the drive by its path
   const ctx = await newContext();
   await ctx.addInitScript(() => { delete window.showDirectoryPicker; });
   const page = await ctx.newPage();

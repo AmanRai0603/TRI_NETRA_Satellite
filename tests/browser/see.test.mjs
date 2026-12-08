@@ -18,8 +18,8 @@ const pw = await import(process.env.PLAYWRIGHT_MODULE || "playwright").catch(() 
 const browser = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let passed = 0, failed = 0;
 async function test(name, fn) {
-  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 120 s")), 120000))]); passed++; console.log(`PASS ${name}`); }
-  catch (e) { failed++; console.log(`FAIL ${name}: ${e.stack || e}`); }
+  try { await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("did not finish in 120 s")), 120000))]); passed++; console.log(`PASS ${installed}${name}`); }
+  catch (e) { failed++; console.log(`FAIL ${installed}${name}: ${e.stack || e}`); }
 }
 function ok(c, msg) { if (!c) throw new Error(msg); }
 const errors = [], outside = [];
@@ -29,16 +29,19 @@ ctx.setDefaultTimeout(20000);
 // a person who has seen the opening tours: the tour of See is tested on its own below
 await ctx.addInitScript(() => { try { for (const k of ["shell-start", "shell-open"]) localStorage.setItem(`trinetra.tour.${k}`, "seen"); } catch (e) { /* none */ } });
 
+// S8.15: a design with appUrl is seen in the page the installed app serves, the app started with that design (TRINETRA_DESIGN)
+const local = (u) => /^(data:|blob:|file:)/.test(u) || E.designs.some((d) => d.appUrl && u.startsWith(d.appUrl));
 async function openDesign(d, hash = "") {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url())) outside.push(r.url()); });
-  await page.goto(url + hash);
+  page.on("request", (r) => { if (!local(r.url())) outside.push(r.url()); });
+  await page.goto((d.appUrl || url) + hash);
   await page.evaluate(() => window.tnShell.ready);
-  await page.setInputFiles('input[data-testid="open-file"]', d.path);
+  if (!d.appUrl) await page.setInputFiles('input[data-testid="open-file"]', d.path);
   await page.waitForSelector('[data-testid="design-header"]', { timeout: 30000 });
   return page;
 }
+const installed = E.designs.some((d) => d.appUrl) ? "[installed] " : "";
 const explore = async (page) => { await page.click('[data-tab="Explore"]'); await page.waitForSelector('[data-testid="see"]'); };
 const sub = async (page, name) => { await page.click(`[data-tab="${name}"]`); };
 const cells = (page, testid) => page.$$eval(`[data-testid="${testid}"] tbody tr`, (rs) => rs.map((r) => [...r.querySelectorAll("td")].map((c) => c.innerText.replace(/ /g, " ").trim())));
@@ -164,11 +167,13 @@ for (const [k, d] of E.designs.entries()) {
 await test("the tour of See is shown once to a newcomer and points at the search", async () => {
   const fresh = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
   const page = await fresh.newPage();
-  await page.goto(url);
+  await page.goto(E.designs[0].appUrl || url);
   await page.evaluate(() => window.tnShell.ready);
-  await page.setInputFiles('input[data-testid="open-file"]', E.designs[0].path);
+  if (!E.designs[0].appUrl) await page.setInputFiles('input[data-testid="open-file"]', E.designs[0].path);
   await page.waitForSelector('[data-testid="design-header"]');
-  while (await page.$('[data-testid="tour-close"]')) await page.click('[data-testid="tour-close"]');
+  // The app page can open two tours at once (my-work key, then the drive
+  // opener); close the one on top first.
+  while (await page.$('[data-testid="tour-close"]')) await page.locator('[data-testid="tour-close"]').last().click();
   await page.click('[data-tab="Explore"]');
   await page.waitForSelector('[data-testid="tour"][data-tour="see"]');
   ok((await page.textContent('[data-testid="tour"]')).includes("Search"), "it speaks of search");
