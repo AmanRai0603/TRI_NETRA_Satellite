@@ -339,6 +339,64 @@ await test("7 a customer's case CSV: refused by line and key when it is not the 
   await page.close();
 });
 
+// ------------------------------------------------------------------ section 7, row 2: a lookup table, a catalogue part's figures
+await test("7 a lookup table from a datasheet: a catalogue part's figures, each in SI with its source; a figure without its unit and a part given twice refused by name", async () => {
+  const page = await openPage(ctxA, ASSIGNED, ENG);
+  await openNode(page, E.node);
+  await page.waitForSelector('[data-testid="di-lookups"]');
+  ok(/holds no lookup table yet/.test(await txt(page, '[data-testid="di-lookups"]')), await txt(page, '[data-testid="di-lookups"]'));
+  await page.fill('[data-testid="di-lookup-name"]', E.lookup.name);
+  await page.fill('[data-testid="di-lookup-source"]', E.lookup.source);
+  await page.fill('[data-testid="di-lookup-where"]', E.lookup.where);
+  for (const [bad, why] of E.lookup.refused) {
+    await page.fill('[data-testid="di-lookup"]', bad);
+    await page.waitForFunction((w) => (document.querySelector('[data-testid="di-lookup-refused"]') || {}).textContent?.includes(w), why);
+    ok(await page.isDisabled('[data-testid="di-lookup-apply"]'), `refused, not taken: ${why}`);
+  }
+  await page.fill('[data-testid="di-lookup"]', E.lookup.text);
+  await page.waitForSelector('[data-testid="di-lookup-rows"]');
+  const prev = await txt(page, '[data-testid="di-lookup-preview"]');
+  ok(/A lookup table of 2 row\(s\), by part/.test(prev) && /h in kg m\^2 s\^-1 \(given in mN m s\)/.test(prev) && /0\.00177/.test(prev), prev);
+  const status = await txt(page, '[data-testid="node-status"]');
+  await page.click('[data-testid="di-lookup-apply"]');
+  await done(page);
+  ok(/a lookup table brought in: /.test(await doneText(page)), await doneText(page));
+  ok(await txt(page, '[data-testid="node-status"]') !== status, "one change, kept until saved");
+  await page.waitForFunction((n) => (document.querySelector('[data-testid="di-lookups"]') || {}).textContent?.includes(n), E.lookup.name);
+  ok(new RegExp(`${E.lookup.parts.join(", ")}`).test(await txt(page, '[data-testid="di-lookups"]')), await txt(page, '[data-testid="di-lookups"]'));
+  await page.click('[data-testid="node-save"]');
+  await page.waitForSelector('[data-testid="node-done"]');
+  await page.click('[data-testid="node-close"]');
+  await page.waitForSelector('[data-testid="node-edit-open"]');
+  await save(page, "datain_lookup");
+  await page.close();
+});
+
+// ------------------------------------------------------------------ 8.4 live: the node's bindings changed, and a closure that moves
+await test("8.4 live: an input bound to another node, said in words, and the closure it decides moves from pass to fail, before anything is saved", async () => {
+  const page = await openPage(ctxA, walk(E.closure.drive), ENG);
+  await openNode(page, E.closure.node);
+  await page.selectOption('[data-testid="node-live-case"]', E.closure.case);
+  await page.waitForSelector('[data-testid="node-live-answer"]');
+  ok(/No closure moves/.test(await txt(page, '[data-testid="node-live-closures"]')), "nothing typed, nothing moves");
+  await page.click('[data-testid="node-steps"] [data-tab="Inputs and output"]');
+  await page.fill('[data-testid="f-inputs"]', E.closure.inputs);
+  await page.locator('[data-testid="f-inputs"]').blur();
+  await page.waitForSelector('[data-testid="node-live-inputs"]');
+  const said = await txt(page, '[data-testid="node-live-inputs"]');
+  ok(said.includes(E.closure.said), said);
+  await page.waitForFunction((k) => (document.querySelector('[data-testid="node-live-closures"]') || {}).textContent?.includes(k), E.closure.kpi);
+  const cl = await txt(page, '[data-testid="node-live-closures"]');
+  ok(new RegExp(`${E.closure.kpi}.*pass \\(whole\\).*fail \\(fails\\)`).test(cl), cl);
+  ok(/Its answer in today's design: 400/.test(await txt(page, '[data-testid="node-live-answer"]')), await txt(page, '[data-testid="node-live-answer"]'));
+  await page.click('[data-testid="node-save"]');
+  await page.waitForSelector('[data-testid="node-done"]');
+  await page.click('[data-testid="node-close"]');
+  await page.waitForSelector('[data-testid="node-edit-open"]');
+  await save(page, "datain_live");
+  await page.close();
+});
+
 // ------------------------------------------------------------------ 8.6 one vocabulary, 8.8 where people are
 await test("8.6 no workspace shows a developer's step number", async () => {
   const page = await openPage(ctxA, ASSIGNED, ENG);

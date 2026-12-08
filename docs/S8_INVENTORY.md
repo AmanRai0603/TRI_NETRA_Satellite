@@ -297,3 +297,38 @@ Run here as CI runs it (release binaries, `make -C fsw obc`, the engine in WebAs
 39 tests, 0 failed, 0 skipped, in 23 min 28 s (222 browser steps PASS, none FAIL); `tools/pages.py check`, `tools/manual.py --check` (0
 problems), `tests/test_done_when.py` (10 passed) pass. Seen and fixed in the test: the installed Explore test builds today's design, so it
 runs with a store of its own (the repository's runs linked in as evidence), never writing into `matlab_sils/store`.
+
+**S8.15b-B** drives six of the owed lines, each installed and as a page, and takes them off the ledger's owed list. **W14**: in My work,
+*Requests for the developer*, the node engineer chooses the node it holds up, what the code needs (a toolbox function, a port type, a picture
+or a check, a flight target or rig channel, a fault in the application, the engine's core, a translator, the flight software's runtime or the
+rigs), what is needed and its example; a request without its example is refused by name. It is written into the node file as a
+`change_request` `developer:<node>` (kind, what, example; no signature touched), every request on the drive is listed, and the node's page says
+what it waits for (`design/js/recover_edit.js`, `recover_work.js`). **W16**, its remaining rows: a deputy (`member_key.deputy_of`) writes and
+signs the node of the person they stand for, in that person's role, the signature table saying *deputy of* (`drive_edit.js` `writeCheck`,
+`signNode`); *Save by downloading* on the node gives one file named `<node>.node.tndb`, with the unsaved changes as a revision, and says where it
+goes; System's *Since each signature* names each signed node unchanged since its last signature (by content hash) or changed since; a save that
+fails because the drive cannot be reached says so by the drive's name, with what to do, nothing lost (the changes stay in the browser's
+journal) and the save goes through once it is back; System's *Release a good design again* releases an archived design under a new version,
+saying why (its nodes unchanged, a line in its integration record, its flight images, the wrong one archived, NOTES.md's **Why.**), installed;
+the page shows what it would do and refuses by name (D2) (`release_edit.js` `reReleaseImpact`, `reReleaseDesign`). **D7.2**: *A lookup table*
+under Bring data in keeps a datasheet's table (a header row, a units row, a row per part) in the node's content, section `table`, each figure in
+SI with its source; a figure without its unit, a key given twice, a cell that is not a number are refused by name (`data_in.js` `lookupFrom`).
+**E8.4**: the live view works out the node's bindings as typed too (`ease.js` `liveImpact`, `inputChanges`): *w_n now reads fsw_tune_mtq_wn,
+not gc_0*, and each closure with its answer before and now; on the example group's closure variant (`tools/example_group.py variant DIR
+--closure`: the example cut plus the settling-time closure of `ais_img_3u` and what decides it) rebinding gc_2 moves
+`kpi_settling_time_after_a_slew_analysis` from pass to fail before anything is saved, and `tools/health.py` says the same: pass on today's
+design built from the drive (gc_2 as its group sealed it), fail with gc_2's inputs as saved put in its place, as the next seal would.
+An input that reads no node is the node's own parameter, not a binding, and is left as the design has it. **WS My work**: *Contract requests*
+gathers, from every node file, the requests addressed to you: to answer (asked of a contract your group owns), asked by you (and answered), to
+acknowledge (a contract a node you write reads has changed). **WS Programme**: beside the decisions, mission health per case (each KPI's answer,
+verdict, by analysis or evidence, margin, from the health map on today's design), per customer, the gates decided, the risks decided and each
+node's belief record, the organisation (each key, group, role, deputy, nodes); what the drive does not hold yet is shown as absent, by name:
+cost and price targets, a case's customer (no `meta.customer` line), the gate criteria of the order lifecycle, a risk register, the programme file.
+
+Tests, written first: `tests/browser/w14w16.test.mjs` (class `RecoverBrowser`, `..._in_the_page` and `..._installed`, its drives an example copy
+with a reader and a deputy, and the integration variant with two designs released by its system engineer); two steps in
+`tests/browser/datain.test.mjs` (the lookup table, held by Python to the catalogue's own derived SI figures; the live rebinding, held to
+`tools/health.py`). What was written is held to `tndb check`, `tools/tndb.py` check, the drive check, `tndb verify-signature` (the deputy's
+signature, the design released again), `tools/flight_build.py verify` and `tools/design_build.py`. The ledger: owed 5 lines (P3, P4, S8.5 and
+S8.7 in the page; WS Explore, another step's), from 13, and none once S8.15b-A is merged; P7 and S8.13 follow D7.2 and E8.4. No engine crate's code changed: the app's embedded
+`shell.html` is regenerated by `tools/pages.py app`.

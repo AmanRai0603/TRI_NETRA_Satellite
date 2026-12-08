@@ -98,8 +98,15 @@ class Ledger(unittest.TestCase):
             self.assertIn("OWED ", last)
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(done_when.check(strict=True), 1)
-        # an owed line is owed where a line the same as it is
-        self.assertIn(("P7", "page", "through D7.2"), owed)
+        # an owed line is owed where a line the same as it is: each line made of others (same_as) is owed in a mode exactly through the
+        # lines of it owed in that mode, named
+        for x in [y for y in self.lines if y.get("same_as")]:
+            for m in ("installed", "page"):
+                parts = [p for p in x["same_as"] if (p, m) in {(o[0], o[1]) for o in owed}]
+                if parts:
+                    self.assertIn((x["id"], m, f"through {', '.join(parts)}"), owed)
+                else:
+                    self.assertNotIn((x["id"], m), {(o[0], o[1]) for o in owed})
 
     def test_a_ledger_with_a_problem_fails_the_check(self):
         text = done_when.LEDGER.read_text(encoding="utf-8").replace('id = "W11"', 'id = "W11b"', 1)

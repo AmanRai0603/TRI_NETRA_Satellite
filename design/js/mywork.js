@@ -18,6 +18,7 @@ import { healthOf, healthBadge } from "./see.js";
 import { firstWork } from "./ease.js";
 import { myIssuesSection, myPreviewsSection } from "./integrate_work.js";
 import { myRequestsSection, myValveSection, myReviewSection, myDecisionsSection } from "./release_work.js";
+import { myContractsSection, myDeveloperSection } from "./recover_work.js";
 
 const STORED = "trinetra.key.sealed";
 const BEHIND = ["fails", "refused", "blocked", "open", "unproven"];
@@ -257,6 +258,8 @@ export function myWorkView(ctx) {
     h("p", { "data-testid": "mywork-count" }, `${w.mine.length} node(s) are yours: ${w.behind.length} behind, ${w.unsigned.length} unsigned.`),
     behindTable(ctx, w), unsignedTable(ctx, w),
     myIssuesSection(ctx), myPreviewsSection(ctx),       // W11 and W7 (integrate_work.js): read from the drive's issues/ and integration/
-    myRequestsSection(ctx), myValveSection(ctx), myReviewSection(ctx), myDecisionsSection(ctx));   // W13, W8, W9, W10 (release_work.js)
+    myContractsSection(ctx),                            // W4: the contract requests addressed to you (recover_work.js)
+    myRequestsSection(ctx), myDeveloperSection(ctx),    // W13, W14: breakdowns asked, and requests for the developer
+    myValveSection(ctx), myReviewSection(ctx), myDecisionsSection(ctx));   // W8, W9, W10 (release_work.js)
 }
 

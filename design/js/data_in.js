@@ -306,6 +306,64 @@ export function fixturesFrom(table, doc, { how = "example", source = "", where =
   }));
 }
 
+// ------------------------------------------------------------------ a lookup table: a catalogue part's figures (row 2)
+
+const LOOKUP_NAME = /^[a-z][a-z0-9_]{0,63}$/;
+export const LOOKUP_SCHEMA = "trinetra-lookup/1";
+
+/** A unit's SI form, from its dimensions: kg m^2 s^-1 (rad for an angle; 1 for a plain number). */
+export function siText(u) {
+  const parts = [];
+  for (const [sym, p] of [["kg", u.dim[1]], ["m", u.dim[0]], ["s", u.dim[2]], ["A", u.dim[3]], ["K", u.dim[4]], ["rad", u.angle || 0]]) if (p) parts.push(p === 1 ? sym : `${sym}^${p}`);
+  return parts.join(" ") || "1";
+}
+
+/** A table from a datasheet or a spreadsheet as a lookup table the node holds (a catalogue part's figures): the first column names
+ *  each row (a part, a size, a mode), each other column is a figure with its unit (the units row), every number kept in SI. A blank
+ *  cell is kept as none, said so; anything else that is not a number, a row named twice, or a figure without its unit is refused
+ *  by name. { schema, name, key, columns: [{ name, unit (as written), si (its SI unit), kind }], rows: [{ key, values: [SI or null] }],
+ *  source, where, blanks: ["row, column"] }. taken: the lookup tables the node holds already. */
+export function lookupFrom(table, { name = "", source = "", where = "", taken = [] } = {}) {
+  const nm = str(name);
+  if (!LOOKUP_NAME.test(nm)) no(`${nm || "(none)"}: name the table in lower case, letters, digits and _, starting with a letter (such as wheel_figures)`);
+  if (taken.includes(nm)) no(`${nm} is already a lookup table of this node: a table brought in is never written over; give this one another name, or Undo the first`);
+  if (!str(source)) no("say which source the figures come from (a datasheet, a catalogue, a standard: its id or title)");
+  if (!str(where)) no("say where in it: the page, table or figure");
+  const [keyCol, ...figs] = table.columns;
+  if (!figs.length) no(`the table has one column (${keyCol.name}): a lookup table names each row in its first column and gives at least one figure beside it`);
+  if (keyCol.unit) no(`the first column, ${keyCol.name}, names each row (a part, a size, a mode) and has no unit; ${keyCol.unit} is given for it`);
+  const cols = figs.map((c) => {
+    if (!c.unit) no(`${c.name} has no unit: a second row gives each figure's unit (1 for a plain number), so the figures are kept in SI`);
+    const u = readUnit(c.unit === "1" ? "" : c.unit);
+    return { name: c.name, unit: c.unit, si: siText(u), kind: kindWords(u), scale: u.scale };
+  });
+  const seen = new Set(), blanks = [];
+  if (!table.rows.length) no("the table has no rows under its headings");
+  const rows = table.rows.map((r, i) => {
+    const key = str(r[0]);
+    if (!key) no(`row ${i + 1} has no name in ${keyCol.name}`);
+    if (seen.has(key)) no(`${key} is given twice in ${keyCol.name}: each row is named once`);
+    seen.add(key);
+    return { key, values: cols.map((c, j) => {
+      const v = str(r[j + 1]);
+      if (v === "") { blanks.push(`${key}, ${c.name}`); return null; }
+      if (!isNumber(v)) no(`row ${i + 1} (${key}), ${c.name}: "${v}" is not a number`);
+      return Number(v) * c.scale;
+    }) };
+  });
+  return { schema: LOOKUP_SCHEMA, name: nm, key: keyCol.name, columns: cols.map(({ scale, ...c }) => c), rows, source: str(source), where: str(where), blanks };
+}
+
+/** The lookup tables a node holds (content rows table.<name> of the lookup schema): [{ name, ...table }]. */
+export function lookupsOf(doc) {
+  const out = [];
+  for (const [k, v] of Object.entries(doc.content || {})) {
+    if (!k.startsWith("table.")) continue;
+    try { const t = JSON.parse(v); if (t && t.schema === LOOKUP_SCHEMA) out.push(t); } catch (e) { /* a table of another kind */ }
+  }
+  return out.sort((a, b) => (a.name < b.name ? -1 : 1));
+}
+
 // ------------------------------------------------------------------ a customer's case CSV (adcs-case/1, the archived SPEC section 8.3)
 
 export const CASE_HEADER = "section,key,label,unit,value,lo,hi,level,note";

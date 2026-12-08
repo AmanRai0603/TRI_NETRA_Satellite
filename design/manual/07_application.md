@@ -13,10 +13,10 @@ It is one building with five rooms. *My work* is the hall where your post waits;
 
 | workspace | what it is for | what you do there |
 |---|---|---|
-| **My work** | what needs you now | open your key; see your one next step first, then your nodes behind and unsigned |
+| **My work** | what needs you now | open your key; see your one next step first, then your nodes behind and unsigned, the contract requests addressed to you, and your requests for the developer |
 | **Node** | one node | read it; when it is yours, write it, bring its data in, save revisions and sign the day's work |
 | **System** | a branch | every ADCS budget; a group's frame, mounts and people; contracts; sealing; a customer's case brought in |
-| **Programme** | the programme | not in the application yet |
+| **Programme** | the programme | mission health per case (each KPI closed or not, by analysis or by evidence), per customer, the gates, the risks and beliefs, the organisation, and the decisions; what the drive does not hold yet (cost and price, a case's customer, the gate criteria, the risk register) is named as absent |
 | **Explore** | today's design or any released one | see the tree, the health map with trace to cause, runs, campaigns and variations; open a released design (from design/ or design/archive/) and compare any two side by side; it changes nothing |
 
 ## Installed, or as a page
@@ -41,7 +41,7 @@ Explore, *Released and compare*, lists every design the system engineer has rele
 1. **It opens on My work.** Once your key is open, the first line is *Your next step*, with a button that opens the node.
 2. **One next step, named.** On the node you write, the line under the toolbar says it: *Fix 3 checks*, *Save revision 5*, *Sign revision 4*.
 3. **Checked as you type, in plain words, with the fix.** *Inputs and output: Give the answer's unit.* A test vector that disagrees says both numbers and their unit, and by how much.
-4. **Live.** As you edit a node, *Live in today's design* shows its answer and every node and closure it moves, worked out by the health map's own code. Nothing is written to the design.
+4. **Live.** As you edit a node, *Live in today's design* shows its answer and every node and closure it moves, worked out by the health map's own code: a change to its content, and a change to what it reads (*w_n now reads fsw_tune_mtq_wn, not gc_0*), each closure with what it was and what it is now. Nothing is written to the design.
 5. **Nothing is lost.** Every change is kept in this browser at once, every save is a revision, Undo takes back any change (one brought in from a table too), and a refusal changes nothing.
 6. **One application, one vocabulary.** The same node page in every workspace; the words of the glossary; people and dates on signatures, not fingerprints.
 7. **Examples always.** Every field shows an example of what goes in it, and Help opens on the guide for the screen you are on.
@@ -50,3 +50,16 @@ Explore, *Released and compare*, lists every design the system engineer has rele
 ## When something is refused
 
 A refusal says by name what stopped it and what to do, and changes nothing. Put the named thing right and try again.
+
+## When the code is the problem
+
+Something the code must do that it cannot yet: a toolbox function, a port type, a picture or a check, a flight target or a rig channel, or a fault in the application, the engine, a translator, the flight software's runtime or the rigs. In **My work**, *Requests for the developer*, choose the node it holds up, say what is needed and give its example: the numbers that go in and what should come out, or the steps that show the fault. A request without its example is not written. It is written into the node's file (no signature is touched), every request on the drive is listed there, and the node's page says what it waits for. The developer builds it in an application release; until then the node stays open, or keeps its estimate.
+
+## When something goes wrong
+
+| what | what happens, and what you do |
+|---|---|
+| a released design is wrong | every earlier one is in `design/archive/`. The system engineer, in **System**, *Release a good design again*, chooses the last good one, gives it a new version and says why; it goes out with its flight images, the wrong one goes to the archive, and NOTES.md says why. Installed only: a page names the flight build it needs |
+| a node file was saved by downloading | the node's page has *Save by downloading*: one file named after the node, in your Downloads folder, with your changes as a revision. Put it in its place, `groups/<group>/nodes/`, when the drive is back. Until then the subsystem engineer's **System** view, *Since each signature*, names the node as unchanged since its last signature |
+| someone is away | their deputy (registered as their deputy in the group file) writes and signs their node, in their role; the signature says *deputy of* them, and checks against the registry |
+| the drive cannot be reached | a save says so by name: which drive, and what to do. Your changes are kept in this browser; nothing is lost, only delayed. When the drive is back, save again |

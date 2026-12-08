@@ -2567,7 +2567,7 @@ export const MANUAL = {
        [
         [
          "t",
-         "open your key; see your one next step first, then your nodes behind and unsigned"
+         "open your key; see your one next step first, then your nodes behind and unsigned, the contract requests addressed to you, and your requests for the developer"
         ]
        ]
       ],
@@ -2627,7 +2627,7 @@ export const MANUAL = {
        [
         [
          "t",
-         "not in the application yet"
+         "mission health per case (each KPI closed or not, by analysis or by evidence), per customer, the gates, the risks and beliefs, the organisation, and the decisions; what the drive does not hold yet (cost and price, a case's customer, the gate criteria, the risk register) is named as absent"
         ]
        ]
       ],
@@ -2955,7 +2955,15 @@ export const MANUAL = {
        ],
        [
         "t",
-        " shows its answer and every node and closure it moves, worked out by the health map's own code. Nothing is written to the design."
+        " shows its answer and every node and closure it moves, worked out by the health map's own code: a change to its content, and a change to what it reads ("
+       ],
+       [
+        "i",
+        "w_n now reads fsw_tune_mtq_wn, not gc_0"
+       ],
+       [
+        "t",
+        "), each closure with what it was and what it is now. Nothing is written to the design."
        ]
       ],
       [
@@ -3015,6 +3023,188 @@ export const MANUAL = {
       [
        "t",
        "A refusal says by name what stopped it and what to do, and changes nothing. Put the named thing right and try again."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "When the code is the problem"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Something the code must do that it cannot yet: a toolbox function, a port type, a picture or a check, a flight target or a rig channel, or a fault in the application, the engine, a translator, the flight software's runtime or the rigs. In "
+      ],
+      [
+       "b",
+       "My work"
+      ],
+      [
+       "t",
+       ", "
+      ],
+      [
+       "i",
+       "Requests for the developer"
+      ],
+      [
+       "t",
+       ", choose the node it holds up, say what is needed and give its example: the numbers that go in and what should come out, or the steps that show the fault. A request without its example is not written. It is written into the node's file (no signature is touched), every request on the drive is listed there, and the node's page says what it waits for. The developer builds it in an application release; until then the node stays open, or keeps its estimate."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "When something goes wrong"
+      ]
+     ]
+    ],
+    [
+     "table",
+     [
+      [
+       [
+        "t",
+        "what"
+       ]
+      ],
+      [
+       [
+        "t",
+        "what happens, and what you do"
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        [
+         "t",
+         "a released design is wrong"
+        ]
+       ],
+       [
+        [
+         "t",
+         "every earlier one is in "
+        ],
+        [
+         "code",
+         "design/archive/"
+        ],
+        [
+         "t",
+         ". The system engineer, in "
+        ],
+        [
+         "b",
+         "System"
+        ],
+        [
+         "t",
+         ", "
+        ],
+        [
+         "i",
+         "Release a good design again"
+        ],
+        [
+         "t",
+         ", chooses the last good one, gives it a new version and says why; it goes out with its flight images, the wrong one goes to the archive, and NOTES.md says why. Installed only: a page names the flight build it needs"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "a node file was saved by downloading"
+        ]
+       ],
+       [
+        [
+         "t",
+         "the node's page has "
+        ],
+        [
+         "i",
+         "Save by downloading"
+        ],
+        [
+         "t",
+         ": one file named after the node, in your Downloads folder, with your changes as a revision. Put it in its place, "
+        ],
+        [
+         "code",
+         "groups/\u003cgroup>/nodes/"
+        ],
+        [
+         "t",
+         ", when the drive is back. Until then the subsystem engineer's "
+        ],
+        [
+         "b",
+         "System"
+        ],
+        [
+         "t",
+         " view, "
+        ],
+        [
+         "i",
+         "Since each signature"
+        ],
+        [
+         "t",
+         ", names the node as unchanged since its last signature"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "someone is away"
+        ]
+       ],
+       [
+        [
+         "t",
+         "their deputy (registered as their deputy in the group file) writes and signs their node, in their role; the signature says "
+        ],
+        [
+         "i",
+         "deputy of"
+        ],
+        [
+         "t",
+         " them, and checks against the registry"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "the drive cannot be reached"
+        ]
+       ],
+       [
+        [
+         "t",
+         "a save says so by name: which drive, and what to do. Your changes are kept in this browser; nothing is lost, only delayed. When the drive is back, save again"
+        ]
+       ]
       ]
      ]
     ]
@@ -3230,6 +3420,34 @@ export const MANUAL = {
         [
          "t",
          "an open value with its range, as the node's bounds"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "t",
+         "a table of figures from a datasheet or a catalogue"
+        ]
+       ],
+       [
+        [
+         "t",
+         "paste it under "
+        ],
+        [
+         "b",
+         "A lookup table"
+        ],
+        [
+         "t",
+         ": a header row, a units row, one row per item, the key column first (a part's name), with its source and where in it"
+        ]
+       ],
+       [
+        [
+         "t",
+         "a lookup table kept in the node's content, each figure converted to SI with its unit, its source beside it; a figure without its unit, a key given twice or a cell that is not a number is refused by name"
         ]
        ]
       ],
@@ -3759,6 +3977,11 @@ export const MANUAL = {
      "title": "A table, or a CSV"
     },
     {
+     "target": "di-lookup",
+     "text": "A table of figures from a datasheet or a catalogue: a header row, a units row, one row per part. Each figure is kept in SI with its unit and its source, in the node's content; a figure without its unit, a key given twice or a cell that is not a number is refused by name.",
+     "title": "A lookup table"
+    },
+    {
      "target": "di-source-file",
      "text": "A PDF, a picture, a datasheet, or the script that made your results: kept in the node's file and listed on its page.",
      "title": "A source beside the node"
@@ -3937,9 +4160,19 @@ export const MANUAL = {
      "title": "Your nodes that are unsigned"
     },
     {
+     "target": "mywork-contracts",
+     "text": "Every contract request addressed to you, from the node files of the drive: a contract a node you write reads has changed (acknowledge it on that node's page), a node engineer asks a change of a contract your group owns (answer it in System), and the changes you asked, with where each stands.",
+     "title": "Contract requests"
+    },
+    {
      "target": "mywork-requests",
-     "text": "A node asked to be broken down, in a group you answer for or asked by you. Contract changes waiting for you show on each node's page.",
+     "text": "A node asked to be broken down, in a group you answer for or asked by you.",
      "title": "Requests"
+    },
+    {
+     "target": "dev-kind",
+     "text": "When the code must do something it cannot yet (a toolbox function, a port type, a picture or a check, a flight target, or a fault): choose the node it holds up, say what is needed and give its example. It is written into that node's file; the developer builds it in an application release, and until then the node says what it waits for.",
+     "title": "A request for the developer"
     },
     {
      "target": "mywork-valve",
@@ -3963,7 +4196,8 @@ export const MANUAL = {
     }
    ],
    "with": [
-    "release"
+    "release",
+    "recover"
    ]
   },
   "mywork-key": {
@@ -4015,8 +4249,13 @@ export const MANUAL = {
      "title": "Ask for it to be broken down"
     },
     {
+     "target": "node-download",
+     "text": "When the drive cannot be written, the node can be saved as one file in your Downloads folder, named after it, with your changes as a revision: put it in its place on the drive when the drive is back. If the drive cannot be reached at all, a save says so by name: your changes are kept in this browser, nothing is lost, only delayed.",
+     "title": "Save by downloading"
+    },
+    {
      "target": "node-sign-statement",
-     "text": "A sentence that goes into the signature beside your name.",
+     "text": "A sentence that goes into the signature beside your name. When the node's engineer is away, their deputy signs it for them, in their role.",
      "title": "What you sign"
     },
     {
@@ -4032,7 +4271,8 @@ export const MANUAL = {
    ],
    "with": [
     "seal",
-    "release"
+    "release",
+    "recover"
    ]
   },
   "node-list": {
@@ -4107,7 +4347,30 @@ export const MANUAL = {
      "target": "decide-apply",
      "text": "Writes the decision as a node of the programme's branch, signed with your key as the programme manager, and seals the branch with it; every file or none. It goes into the next design release through the main valve.",
      "title": "Sign and seal"
+    },
+    {
+     "target": "programme-health",
+     "text": "Each case's KPIs, closed or not, with their margins, by analysis and by evidence, worked out on today's design. What the design does not hold yet, such as cost and price, or a case's customer, is named as absent.",
+     "title": "Mission health"
+    },
+    {
+     "target": "programme-gates",
+     "text": "The gates the programme has decided, on which design. The order lifecycle's criteria are not on the drive yet, and it says so.",
+     "title": "Gates"
+    },
+    {
+     "target": "programme-risks",
+     "text": "The programme's risk decisions, and the belief each node records: what was believed, and whether a test broke it, held it, or has not been run.",
+     "title": "Risks"
+    },
+    {
+     "target": "programme-org",
+     "text": "From the group files: each person, their group and role, their deputy, and the nodes they write.",
+     "title": "The organisation"
     }
+   ],
+   "with": [
+    "recover"
    ]
   },
   "run": {
@@ -4324,9 +4587,19 @@ export const MANUAL = {
      "title": "Release the design"
     },
     {
+     "target": "rerelease-from",
+     "text": "When a released design is wrong, every earlier one is in design/archive/: the system engineer chooses the last good one, gives it a new version and says why. It goes out again with its flight images, the wrong one goes to the archive, and NOTES.md says why.",
+     "title": "Release a good design again"
+    },
+    {
      "target": "release-table",
      "text": "Every release of the drive, checked now: who sealed it, when, which version, whether its signature holds through the group's registry, and the notes it carries. Anyone with the drive open sees it.",
      "title": "Who sealed what"
+    },
+    {
+     "target": "sys-unchanged",
+     "text": "Each signed node of the group, unchanged since its last signature or changed since. A node you expected to move that reads unchanged may have been saved by downloading: its file is in its engineer's Downloads folder, named.",
+     "title": "Since each signature"
     },
     {
      "target": "start-id",
@@ -4341,7 +4614,8 @@ export const MANUAL = {
    ],
    "with": [
     "seal",
-    "release"
+    "release",
+    "recover"
    ]
   },
   "variation": {

@@ -5,9 +5,12 @@ tests/fixtures/example_group/ that CI drives W1-W13 on, cut from the converted d
     python3 tools/example_group.py gen      write the fixture (the keys are made once, and kept)
     python3 tools/example_group.py check    the committed fixture against what gen would make (exit 1 on a difference)
     python3 tools/example_group.py keys     make the three test keys that are missing (design/js/tnkeys_cli.mjs make-key)
-    python3 tools/example_group.py variant DIR
+    python3 tools/example_group.py variant DIR [--closure]
                                             the integration variant (S8.12, W6-W13; never committed): the same cut, plus the
                                             programme's group cut to the tree's root and the flight algorithm blocks
+                                            --closure: the closure variant instead (S8.15b; never committed): the same cut, plus a
+                                            closure that passes, the method that decides it and what it reads, so a node edited
+                                            live moves a closure (docs/OPERATING_2_0.md section 8, point 4)
 
 What it holds (a drive as tools/convert_2_0.py writes it, cut small):
   groups/fdir/    one branch: the group FDIR (its frame and mount on gq, three nodes with methods under fdir__carried, and
@@ -54,6 +57,15 @@ CASES = ["ais_3u"]
 # them, so a design built from it can be flight-built and released with its images (W8), and the programme can decide (W10)
 VARIANT_CUT = {**CUT, "fsw": CUT["fsw"] + ["fsw_clock", "fsw_drivers"], "ctl": ["fsw_allocation", "fsw_control", "fsw_steplaws"],
                "gdn": ["fsw_guidance", "fsw_modes"], "nav": ["fsw_estimation", "nav_onboard_orbit"], "programme": ["mgm"]}
+# the closure variant (S8.15b; not committed, made by `variant DIR --closure`): the same drive with the settling-time closure of the
+# case ais_img_3u, the only closure the converted design passes by analysis (kpi_settling_time_after_a_slew_analysis: gc_2, the
+# settling time 4/(zeta w_n) of the control loop, against the requirement p2k_1 the case states), the nodes it reads (gc_0, gc_1), the
+# KPI table that defines it (lib_spec_plan_kpis), and the flight software's magnetorquer loop frequency (fsw_tune_mtq_wn), a second
+# natural frequency gc_2 can be bound to; its people are registered in ctl too, so a node engineer can write gc_2
+CLOSURE_CUT = {**CUT, "fsw": CUT["fsw"] + ["fsw_tune_mtq_wn"], "ctl": ["gc", "gc_0", "gc_1", "gc_2"],
+               "kpi": ["p2", "p2k", "p2k_1", "lib_spec_plan_kpis", "kpi_settling_time_after_a_slew_analysis"]}
+CLOSURE_CASES = CASES + ["ais_img_3u"]
+CLOSURE_PEOPLE_IN = ("fdir", "ctl")
 
 
 def slug(name):
@@ -135,21 +147,22 @@ The seal of the baseline release is the conversion's, not a person's: `sealed 0.
 """
 
 
-def build(out, cut=CUT):
-    """The fixture, made into the empty folder `out` (with `cut`, another cut of the converted design: VARIANT_CUT)."""
+def build(out, cut=CUT, cases=None, people_in=("fdir",)):
+    """The fixture, made into the empty folder `out` (with `cut`, another cut of the converted design: VARIANT_CUT, CLOSURE_CUT;
+    `cases` the cases it holds, `people_in` the groups the test keys are registered in)."""
     out = pathlib.Path(out)
     with tempfile.TemporaryDirectory() as d:
         c = pathlib.Path(d) / "converted"
         conv.convert(c)
         for gid, keep in cut.items():
             shutil.copytree(c / "groups" / gid, out / "groups" / gid)
-        for cid in CASES:
+        for cid in cases or CASES:
             (out / "cases").mkdir(exist_ok=True)
             shutil.copy2(c / "cases" / f"{cid}.tncase", out / "cases" / f"{cid}.tncase")
     for gid, keep in cut.items():
         gd = out / "groups" / gid
         revised = _cut(gd, gid, keep)
-        if gid == "fdir":
+        if gid in people_in:
             _register(gd, gid, FIXED)
         conv.seal_baseline(gd, gid, revised)
     for name, text in drive.NOTES.items():
@@ -203,6 +216,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["gen", "check", "keys", "variant"])
     ap.add_argument("dir", nargs="?", help="variant: the empty (or new) folder the integration variant is written into")
+    ap.add_argument("--closure", action="store_true", help="variant: the closure variant (a closure that passes and what decides it) instead")
     a = ap.parse_args(argv)
     if a.cmd == "keys":
         make_keys()
@@ -214,7 +228,10 @@ def main(argv=None):
         if out.exists() and any(out.iterdir()):
             ap.error(f"variant: {out} is not empty")
         out.mkdir(parents=True, exist_ok=True)
-        build(out, VARIANT_CUT)
+        if a.closure:
+            build(out, CLOSURE_CUT, CLOSURE_CASES, CLOSURE_PEOPLE_IN)
+        else:
+            build(out, VARIANT_CUT)
         problems = [str(p) for f in sorted(out.rglob("*")) if f.suffix in (".tndb", ".tnrel", ".tncase") for p in tndb.check(f)]
         for p in problems:
             print(f"example_group: {p}", file=sys.stderr)

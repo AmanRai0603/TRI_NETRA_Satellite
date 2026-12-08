@@ -2,14 +2,15 @@
 // view of a node being written (section 8, point 4). The logic is data_in.js and ease.js; every control is tn_ui.js.
 //
 //   nodeDataIn(ctx)    "Bring data in" under the node being written: a value with its unit, a range or a spread; a formula as written; a table
-//                      pasted or a CSV dropped (test vectors and results); a source dropped beside the node; a similar node or a template
+//                      pasted or a CSV dropped (test vectors and results); a lookup table from a datasheet (a catalogue part's figures, in
+//                      SI); a source dropped beside the node; a similar node or a template
 //   liveView(ctx)      the node's answer and every node and closure it moves in today's design, as it is typed (nothing is written)
 //   caseIn(ctx)        a customer's case CSV in the fixed format, checked by line and key, written to the drive's cases/ folder
 // Each change is one change of the node's file (undo takes it back, the browser keeps it until it is saved); a refusal changes nothing.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, fileButton, field, choice, banner, badge, table, section, toolbar, download } from "./tn_ui.js";
 import { readQuantity, readFormula, formulaCode, drawParts, readTable, fixturesFrom, readCaseCsv, caseBytes, similarNodes, copyFields, copyInputs,
-  methodTemplate, sourceFile, DataRefused } from "./data_in.js";
+  methodTemplate, sourceFile, lookupFrom, lookupsOf, DataRefused } from "./data_in.js";
 import { liveImpact, vectorWords, num } from "./ease.js";
 import { setField, setInputs, setFixtures, pcodeCheck, tryIt } from "./node_model.js";
 import { CATALOG } from "./node_catalog.js";
@@ -31,7 +32,7 @@ export function nodeDataIn(ctx) {
   if (doc.kind === "declared" || doc.kind === "kpi" || doc.kind === "evidence") parts.push(valuePart(ctx, doc, refreshers));
   if (doc.kind === "computed" || !doc.kind) parts.push(formulaPart(ctx, doc, refreshers));
   if (doc.kind === "computed") parts.push(tablePart(ctx, doc));
-  parts.push(sourcePart(ctx, doc), similarPart(ctx, doc));
+  parts.push(lookupPart(ctx, doc), sourcePart(ctx, doc), similarPart(ctx, doc));
   const el = h("div", { "data-testid": "data-in" }, parts);
   el.refresh = () => { for (const f of refreshers) f(); };         // a field of the node changed (its unit, say): what is typed here is read again
   return el;
@@ -175,6 +176,49 @@ function tablePart(ctx, doc) {
   return section("A table, a worked example, your own results", how.el, h("div", { class: "tn-stack" }, text.el, toolbar(pick), src.el, where.el, tol.el), out, toolbar(go));
 }
 
+// ------------------------------------------------------------------ a lookup table: a catalogue part's figures (row 2)
+const ls = { text: "", name: "", source: "", where: "", file: "" };
+function lookupPart(ctx, doc) {
+  const out = h("div", { "data-testid": "di-lookup-preview" });
+  let go = null, got = null;
+  const held = lookupsOf(doc);
+  const show = () => {
+    got = null;
+    if (go) go.disabled = true;
+    if (blank(ls.text)) { fill(out); return; }
+    try {
+      const t = lookupFrom(readTable(ls.text), { name: ls.name, source: ls.source, where: ls.where, taken: held.map((x) => x.name) });
+      got = t;
+      fill(out, banner("ok", `A lookup table of ${t.rows.length} row(s), by ${t.key}.`, `Each figure in SI: ${t.columns.map((c) => `${c.name} in ${c.si}${c.unit !== c.si ? ` (given in ${c.unit})` : ""}`).join("; ")}. From ${t.source} (${t.where}).${t.blanks.length ? ` Left blank, kept as none: ${t.blanks.join("; ")}.` : ""}`),
+        table([{ key: "key", label: t.key, mono: true }, ...t.columns.map((c, j) => ({ label: `${c.name} (${c.si})`, render: (r) => (r.values[j] === null ? "none" : num(r.values[j])) }))], t.rows, { testid: "di-lookup-rows" }));
+      if (go) go.disabled = false;
+    } catch (e) { fill(out, refusedBox("di-lookup-refused", e)); }
+  };
+  const text = field("Paste the table, or drop a CSV", { testid: "di-lookup", multiline: true, mono: true, rows: 5, value: ls.text, placeholder: "part\th\ttorque\tmass\n\tmN m s\tmN m\tg\nRW-1\t1.77\t0.23\t60",
+    help: "As the datasheet or the spreadsheet has it: the first column names each row (a part, a size, a mode), each other column is a figure; a second row gives each figure's unit (1 for a plain number). Every figure is kept in SI.", onInput: (v) => { ls.text = v; show(); } });
+  const name = field("Its name", { testid: "di-lookup-name", mono: true, value: ls.name, placeholder: "wheel_figures", help: "How the node calls the table: lower case, letters, digits and _.", onInput: (v) => { ls.name = v; show(); } });
+  const src = field("Its source", { testid: "di-lookup-source", value: ls.source, placeholder: "CubeSpace Gen2 actuators datasheet (2023)", help: "The datasheet, catalogue or standard the figures come from.", onInput: (v) => { ls.source = v; show(); } });
+  const where = field("Where in it", { testid: "di-lookup-where", value: ls.where, placeholder: "p. 2, table 1", help: "The page, table or figure.", onInput: (v) => { ls.where = v; show(); } });
+  const pick = fileButton("Open a CSV…", async (files) => { const f = files[0]; ls.file = f.name; ls.text = await f.text(); text.input.value = ls.text; show(); }, { accept: ".csv,.txt,text/csv", testid: "di-lookup-file" });
+  go = button("Keep it as the node's lookup table", () => {
+    if (!got) return;
+    const t = got;
+    const { blanks, ...kept } = t;
+    ctx.change(`a lookup table brought in: ${t.name}`, (db) => {
+      db.run("DELETE FROM content WHERE section = 'table' AND field = ?", [t.name]);
+      db.run("INSERT INTO content (section, field, value, origin) VALUES ('table', ?, ?, ?)", [t.name, JSON.stringify(kept), `brought in by ${ctx.who}: ${t.source}, ${t.where}`]);
+    });
+    ls.text = ""; ls.name = "";
+  }, { kind: "primary", testid: "di-lookup-apply", disabled: true, title: "Keep the table in the node, every figure in SI with its source, as one change" });
+  show();
+  return section("A lookup table from a datasheet or a spreadsheet",
+    h("p", { class: "tn-help" }, "A catalogue part's figures, or any table the node reads a row of: kept in the node with its source, each figure in SI."),
+    table([{ key: "name", label: "Lookup table", mono: true }, { key: "key", label: "By" }, { label: "Rows", render: (r) => r.rows.map((x) => x.key).join(", ") },
+      { label: "Figures", render: (r) => r.columns.map((c) => `${c.name} (${c.si})`).join(", ") }, { label: "From", render: (r) => `${r.source}, ${r.where}` }],
+    held, { testid: "di-lookups", empty: "The node holds no lookup table yet." }),
+    h("div", { class: "tn-stack" }, text.el, toolbar(pick), name.el, src.el, where.el), out, toolbar(go));
+}
+
 // ------------------------------------------------------------------ a PDF, a picture, a datasheet (row 7)
 function sourcePart(ctx, doc) {
   const msg = h("div", {});
@@ -227,29 +271,31 @@ function similarPart(ctx, doc) {
 
 // ------------------------------------------------------------------ 8.4 live: what the node does to today's design as it is typed
 
-/** The live view. ctx: { design (see.js model), nodeId }. update(content) works it out again for what the node holds now. */
+/** The live view. ctx: { design (see.js model), nodeId }. update(content, inputs) works it out again for what the node holds now: its
+ *  content and its inputs (each binding and the node it reads, so a binding pointed at another node moves what it moves). */
 export function liveView(ctx) {
   const box = h("div", { "data-testid": "node-live" });
   const cases = [...ctx.design.cases.keys()].filter((c) => c !== "case_template");
   let cur = cases[0] || "", last = null;
   const body = h("div", {});
   const pick = choice("In the case", cases.map((c) => [c, c]), { value: cur, testid: "node-live-case", help: "The case today's design is worked out in, here, with what you have typed (nothing is written to the design).",
-    onChange: (v) => { cur = v; if (last) update(last); } });
-  const update = (content) => {
-    last = content;
+    onChange: (v) => { cur = v; if (last) update(...last); } });
+  const update = (content, inputs = null) => {
+    last = [content, inputs];
     if (!cur) { fill(body, banner("info", "", "Today's design has no case to work the node out in.")); return; }
-    const L = liveImpact(ctx.design, ctx.nodeId, content, cur);
+    const L = liveImpact(ctx.design, ctx.nodeId, content, cur, inputs);
     if (!L.node) { fill(body, banner("info", "", L.why)); return; }
     const moved = L.node.before !== L.node.after;
     fill(body,
+      L.inputs && L.inputs.length ? h("p", { "data-testid": "node-live-inputs" }, `Its inputs, as typed: ${L.inputs.join("; ")}.`) : null,
       h("p", { "data-testid": "node-live-answer" }, `Its answer in today's design: ${L.node.after === null || L.node.after === undefined || L.node.after === "" ? "none yet" : L.node.after}`,
         moved ? ` (it was ${L.node.before === null || L.node.before === "" ? "none" : L.node.before})` : "", `; its health: ${L.node.health}${L.node.why ? `, ${L.node.why}` : ""}.`),
       table([{ key: "id", label: "Node it moves", mono: true }, { label: "Was", render: (r) => r.before || "none" }, { label: "Now", render: (r) => r.after || "none" }, { label: "Health", render: (r) => (r.was === r.health ? r.health : `${r.was} → ${r.health}`) }],
         L.nodes, { testid: "node-live-nodes", empty: "No other node moves." }),
-      table([{ key: "id", label: "Closure it moves", mono: true }, { label: "Was", render: (r) => r.before || "none" }, { label: "Now", render: (r) => r.after }, { key: "why", label: "Why" }],
+      table([{ key: "id", label: "Closure it moves", mono: true }, { label: "Was", render: (r) => `${r.was || "none"}${r.before ? ` (${r.before})` : ""}` }, { label: "Now", render: (r) => `${r.answer}${r.after ? ` (${r.after})` : ""}` }, { key: "why", label: "Why" }],
         L.closures, { testid: "node-live-closures", empty: "No closure moves." }));
   };
-  fill(box, h("p", { class: "tn-help" }, "As you edit, the node is worked out inside today's design, with the health map's own code: its answer, and every node and closure it moves. Nothing is written to the design."), pick.el, body);
+  fill(box, h("p", { class: "tn-help" }, "As you edit, the node is worked out inside today's design, with the health map's own code: its answer, and every node and closure it moves, from what you type into its content and its inputs (a binding pointed at another node too). Nothing is written to the design."), pick.el, body);
   return { el: box, update };
 }
 

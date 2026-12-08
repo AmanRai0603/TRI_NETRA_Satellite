@@ -19,6 +19,7 @@ import {
   proposeDesignVersion, systemEngineerIn, releasedDesigns, latestReleased, integrationChecks, releaseImpact, releaseDesign, reviewOf,
   baseChanges, updateBase, DECISION_KINDS, decisionsOf, decideImpact, decide, PROGRAMME, PROGRAMME_ROLE, TARGETS,
 } from "./release_edit.js";
+import { programmeSections } from "./recover_work.js";
 
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
 const blocked = (items) => items.some((i) => i.level === "block");
@@ -165,7 +166,7 @@ export function breakdownAskBox(session, n, who, redraw) {
 // ------------------------------------------------------------------ System: W8, the design released
 
 const releasedColumns = () => [
-  { label: "Design", render: (r) => `${r.version}${r.current ? " (the one released last)" : r.folder === "design/archive" ? " (archived)" : ""}` },
+  { label: "Design", render: (r) => `${r.version}${r.current ? " (the one released last)" : r.folder === "design/archive" ? " (archived)" : ""}${r.againFrom ? `, released again from design ${r.againFrom}` : ""}` },
   { label: "File", render: (r) => h("span", { class: "tn-mono" }, r.file) },
   { label: "Released", render: (r) => `${r.by || "—"}, ${stamp(r.at)}` },
   { label: "Signature", render: (r) => badge(r.verdict, r.ok ? "ok" : "error") },
@@ -296,11 +297,13 @@ async function drawProgramme(box, ctx) {
       await drawProgramme(box, ctx);
     } catch (e) { fill(msg, refusal(e, "decide-refused")); }
   }, { kind: "primary", testid: "decide-apply", title: "Write the decision, signed, and seal the programme's branch with it, or nothing" });
+  const more = await programmeSections(ctx, groups, released, decisions);    // mission health per case and customer, gates, risks, the organisation
   fill(box,
     section("Programme", h("p", {}, "The programme's decisions on the released designs: gates, risks, cases and KPIs, margin policy, new cases. Each is a node of the programme's branch, signed by the programme manager and sealed; taking one back is a later decision that names it."),
       rel ? kv_(`The design released last: ${rel.version} (${rel.verdict}).`) : banner("info", "No design is released on this drive yet.", "A decision is made on a released design (W8).")),
     section("Decisions", st.decided ? h("div", { "data-testid": "decide-done" }, banner("ok", "Decided.", st.decided)) : null, tbl),
-    section("Decide", h("div", { class: "tn-stack" }, kind.el, what.el, withdraws.el, because.el), h("h3", {}, "What it does, and what stops it"), out, toolbar(go), msg));
+    section("Decide", h("div", { class: "tn-stack" }, kind.el, what.el, withdraws.el, because.el), h("h3", {}, "What it does, and what stops it"), out, toolbar(go), msg),
+    ...more);
   impact();
 }
 const kv_ = (t) => h("p", { class: "tn-help" }, t);
@@ -320,7 +323,7 @@ function later(ctx, { testid }, title, what, draw) {
 }
 const named = (g, who) => { const e = entryOf(g, who); return e ? e.name : null; };
 
-/** My work: the breakdowns asked of a group you answer for, or by you. Contract changes stay on each node's page (Node). */
+/** My work: the breakdowns asked of a group you answer for, or by you (contract requests: recover_work.js myContractsSection). */
 export function myRequestsSection(ctx) {
   return later(ctx, { testid: "mywork-requests" }, "Requests", "They are read from the node files of the drive.", async (groups) => {
     const who = ctx.identity.who;
@@ -328,7 +331,7 @@ export function myRequestsSection(ctx) {
       const g = groups.find((x) => x.id === r.group);
       return (ownerCheck(g, who).ok && r.state === "asked" && !r.mounted.length) || r.by === named(g, who);
     });
-    return [h("p", { class: "tn-help" }, "A node asked to be broken down, in a group you answer for (answer it in System, Break a node down) or asked by you. Contract changes waiting for you show on each node's page (Node)."),
+    return [h("p", { class: "tn-help" }, "A node asked to be broken down, in a group you answer for (answer it in System, Break a node down) or asked by you. Contract changes addressed to you are gathered above (Contract requests)."),
       table([{ label: "Node", render: (r) => `${r.node} (${r.group})` }, { label: "Asked by", render: (r) => `${r.by}, ${stamp(r.at)}` }, { label: "Why", key: "body" },
         { label: "State", render: (r) => (r.mounted.length ? `mounted: ${r.mounted.join(", ")}` : r.state) }], asked, { empty: "No breakdown asked waits for you." })];
   });
