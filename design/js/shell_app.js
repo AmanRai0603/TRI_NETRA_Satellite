@@ -155,6 +155,7 @@ function editingDrive() {
   const root = app.root || (app.appDrive ? appFolder : null);
   if (!root) return null;
   if (!driveFor || driveFor.root !== root) driveFor = new Drive({ SQL: app.SQL, root, journal, session: sessionId, profile: app.profile, locks: navigator.locks || null });
+  driveFor.where = app.root ? `the drive folder ${app.root.name}` : `the drive ${app.driveWhere || app.drivePath || ""}`.trim();   // its name, as a person knows it (W16)
   return driveFor;
 }
 const appFolder = new AppFolder("", "the drive");
@@ -220,6 +221,7 @@ async function groupsFromApp(quiet = false) {
   if (!r.ok) return undefined;
   app.appDrive = true;
   const j = await r.json();
+  app.driveWhere = j.drive || "";
   const files = [], unread = [];
   for (const id of j.groups || []) {
     try {

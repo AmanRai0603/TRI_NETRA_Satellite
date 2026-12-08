@@ -377,7 +377,8 @@ export async function releasedDesigns(drive, groups) {
         const rel = l.query('SELECT "version", "kind", "built_at", "built_by" FROM design_release')[0] || [];
         const sig = await signatureOf(l, "design", groups);
         const imgs = await filesIn(drive, folder === "design" ? "design/flight" : folder, new RegExp(`^design-${DESIGN_FILE.exec(name)[1].replace(/\./g, "\\.")}\\.[a-z-]+\\.tnfsw$`));
-        out.push({ version: DESIGN_FILE.exec(name)[1], file: `${folder}/${name}`, folder, kind: text(rel[1]), at: text(rel[2]), by: text(rel[3]), ...sig,
+        const again = l.query("SELECT value FROM meta WHERE key = 'released_again_from'")[0];
+        out.push({ version: DESIGN_FILE.exec(name)[1], file: `${folder}/${name}`, folder, kind: text(rel[1]), at: text(rel[2]), by: text(rel[3]), ...sig, againFrom: again ? text(again[0]) : "",
           groups: Object.fromEntries(l.query('SELECT "id", "version" FROM design_group ORDER BY "id"')),
           record: l.query('SELECT "release", "check", "result", "note" FROM integration_record ORDER BY "n"').map(([release, check, result, note]) => ({ release, check, result, note })),
           bodies: new Map(l.query('SELECT "id", "content" FROM design_node').map(([id, c]) => [id, JSON.parse(c).body])),
@@ -606,6 +607,110 @@ export async function releaseDesign({ drive, design, groups, who, mode, base = "
       for (const img of r.images) await remove(drive, "design/flight", img.split("/").pop());
     }
     return { version: v, file: `design/${name}`, images: targets.length };
+  } catch (err) {
+    for (const [path, nm, was] of written.reverse()) {
+      if (was) await putAny(await drive.dir(path), nm, was, `${path}/${nm}`).catch(() => {}); else await remove(drive, path, nm);
+    }
+    throw new FileRefused(`${String(err.message || err).split("\n")[0]}\nNothing was released: every file written for it was taken back.`, err.code || "write");
+  } finally { db.close(); }
+}
+
+// ------------------------------------------------------------------ W16: a released design is wrong, the last good one released again
+
+/** The released designs that can be released again: every one in design/archive/ whose signature holds. */
+export const archivedGood = (released) => released.filter((r) => r.folder === "design/archive" && r.ok);
+
+/** What releasing an archived design again does: [{ level, text }]. form: { from (its version), version (the new one), why, targets }. */
+export function reReleaseImpact(groups, who, form, released, mode) {
+  const out = [];
+  const add = (level, t) => out.push({ level, text: t });
+  const se = systemEngineerIn(groups, who);
+  if (!se) add("block", `${who.name}'s key is not registered as the system engineer in any group of this drive: only the system engineer releases the design, and releases one again.`);
+  const from = released.find((r) => r.version === text(form.from).trim() && r.folder === "design/archive");
+  if (!text(form.from).trim()) add("block", "Choose the released design to release again: one of design/archive/.");
+  else if (!from) add("block", `Design ${form.from} is not in design/archive/: only an earlier release is released again.`);
+  else if (!from.ok) add("block", `Design ${from.version}'s ${from.verdict}: a release whose signature does not hold is not released again.`);
+  const v = text(form.version).trim();
+  if (!/^\d{4}\.\d{1,2}\.\d+$/.test(v)) add("block", "The version is year.month.sequence: 2026.12.3.");
+  else if (released.some((r) => r.version === v)) add("block", `Design ${v} is released already: a release is never replaced.`);
+  else if (released.length && !vnewer(v, released[0].version)) add("block", `Design ${v} is not newer than design ${released[0].version}: the one released again goes out under a new version.`);
+  if (!text(form.why).trim()) add("block", "Say why: what is wrong with the design released last, and why this one is the last good one. The notes say it to everyone.");
+  const t = (form.targets || []).filter((x) => TARGETS.includes(x));
+  if (!t.length) add("block", "Choose the flight images to build: at least one target.");
+  if (mode !== "app") add("block", "The flight images are built and checked by the flight build of the installed application (TRI-NETRA): open this drive there to release a design again. What it would do is shown here as it is.");
+  const cur = released.filter((r) => r.folder === "design");
+  if (from && from.ok) add("info", `Design ${from.version} (${from.verdict}; released ${stamp(from.at)} by ${from.by || "—"}) holds ${Object.entries(from.groups).map(([g, x]) => `${g} ${x}`).join(", ") || "no group release"}: the same nodes go out again, unchanged.`);
+  for (const r of cur) add("warn", `Design ${r.version}, released last, is the one taken back: it goes to design/archive/ with its images, and stays there.`);
+  if (!bad(out)) {
+    add("info", `Writes design/design-${v}.tnrel, design ${from.version}'s nodes and integration record with a line saying it is released again and why, signed with your key as the system engineer (registered in ${se.g.id}); the same as design/design.tnrel; ${t.length} flight image(s) (${t.join(", ")}) built from it into design/flight/; ${cur.length ? "the design released last, with its images, into design/archive/; " : ""}NOTES.md, saying why. Every file or none.`);
+  }
+  return out;
+}
+const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
+
+/** Release an archived design again under a new version (W16): every file or none. */
+export async function reReleaseDesign({ drive, groups, who, mode, base = "" }, form) {
+  const released = await releasedDesigns(drive, groups);
+  const stop = reReleaseImpact(groups, who, form, released, mode).filter((i) => i.level === "block");
+  if (stop.length) throw new FileRefused(`Not released: ${stop.map((i) => i.text).join(" ")}`, "blocked");
+  const se = systemEngineerIn(groups, who);
+  const from = released.find((r) => r.version === text(form.from).trim() && r.folder === "design/archive");
+  const v = text(form.version).trim(), at = now(drive), name = `design-${v}.tnrel`, why = text(form.why).trim();
+  const targets = form.targets.filter((x) => TARGETS.includes(x));
+  const db = new drive.SQL.Database(await readBytes(drive, "design/archive", from.file.split("/").pop()));
+  const record = db.exec('SELECT "n", "at", "by", "release", "check", "result", "note" FROM integration_record ORDER BY "n"').flatMap((r) => r.values);
+  const again = [record.length + 1, at, se.entry.name, `design-${v}`, `released again from design ${from.version}`, "passed", `${from.file}, ${from.verdict}; why: ${why}`];
+  const written = [];
+  const put = async (path, nm, bytes, replace = false) => {
+    const was = await readBytes(drive, path, nm);
+    if (was && !replace) throw new FileRefused(`${path}/${nm} is there already: nothing was written over it`, "exists");
+    written.push([path, nm, was]);
+    await putAny(await drive.dir(path, true), nm, bytes, `${path}/${nm}`);
+  };
+  const fill = (withImages) => {
+    const old = db.exec('SELECT "needs_application", "toolbox" FROM design_release').flatMap((r) => r.values)[0] || [null, null];
+    db.run("DELETE FROM design_release");
+    db.run("INSERT INTO design_release VALUES (?, 'released', ?, ?, ?, ?)", [v, at, se.entry.name, old[0], old[1]]);
+    db.run("DELETE FROM integration_record");
+    for (const r of [...record.filter((x) => !String(x[4]).startsWith("flight image ")), again, ...withImages].map((x, i) => [i + 1, ...x.slice(1)])) db.run("INSERT INTO integration_record VALUES (?, ?, ?, ?, ?, ?, ?)", r);
+    db.run("DELETE FROM key_signature");
+    for (const [k, val] of [["design_kind", "released"], ["released_again_from", from.version], ["released_by", se.entry.name]]) db.run("INSERT OR REPLACE INTO meta VALUES (?, ?)", [k, val]);
+  };
+  try {
+    fill([]);
+    await put("design", name, db.export());
+    const images = [];
+    for (const t of targets) {
+      const r = await sealImage(base, `design/${name}`, t);
+      images.push([0, at, se.entry.name, `design-${v}`, `flight image ${t}`, "passed",
+        `design/flight/${r.file}: image ${r.image_sha256}, algorithms ${r.algorithms}, ${r.build_id}; ${r.checks.map((c) => `${c.name} ${c.passed ? "passed" : c.note.startsWith("NOT RUN") ? "not run" : "not passed"}`).join(", ")}`]);
+      written.push(["design/flight", r.file, null]);
+    }
+    fill(images);
+    const st = { role: se.entry.role, signer: se.entry.name, revision: 0, content_hash: await contentHash(db, "design"), at, statement: `released design ${from.version} again as ${v}` };
+    const signature = await sign(who.key, st);
+    db.run("INSERT INTO key_signature VALUES (1, ?, ?, ?, 0, ?, ?, ?, ?)", [st.role, st.signer, who.fingerprint, st.content_hash, st.at, st.statement, signature]);
+    const bytes = db.export();
+    const c = checkBytes(drive.SQL, bytes, { name, expectKind: "design" });
+    if (c.db) c.db.close();
+    if (c.problems.length) throw new FileRefused(c.problems.join("\n"), "format");
+    await putAny(await drive.dir("design"), name, bytes, `design/${name}`);
+    const cur = released.filter((x) => x.folder === "design");
+    for (const r of cur) {
+      const nm = r.file.split("/").pop();
+      await put("design/archive", nm, await readBytes(drive, "design", nm));
+      for (const img of r.images) { const n2 = img.split("/").pop(); await put("design/archive", n2, await readBytes(drive, "design/flight", n2)); }
+    }
+    await put("design", "design.tnrel", bytes, true);
+    const notes = await readBytes(drive, "design", "NOTES.md");
+    const head = `## Design ${v}\n\nReleased ${at.slice(0, 10)} by ${se.entry.name} (system engineer): design ${from.version} released again, unchanged, in place of ${cur.map((r) => `design ${r.version}`).join(", ") || "nothing"}. Holds ${Object.entries(from.groups).map(([g, x]) => `${g} ${x}`).join(", ")}. Flight images: ${targets.join(", ")}.\n\n**Why.** ${why}\n\n`;
+    const earlier = notes ? new TextDecoder().decode(notes).replace(/^# Released designs\n\n/, "") : "";
+    await put("design", "NOTES.md", utf8(`# Released designs\n\n${head}${earlier}`), true);
+    for (const r of cur) {
+      await remove(drive, "design", r.file.split("/").pop());
+      for (const img of r.images) await remove(drive, "design/flight", img.split("/").pop());
+    }
+    return { version: v, from: from.version, file: `design/${name}`, images: targets.length };
   } catch (err) {
     for (const [path, nm, was] of written.reverse()) {
       if (was) await putAny(await drive.dir(path), nm, was, `${path}/${nm}`).catch(() => {}); else await remove(drive, path, nm);

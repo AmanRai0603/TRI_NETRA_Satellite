@@ -20,6 +20,7 @@ Open a node that is yours (Node, *Write this node*). Under the steps is **Bring 
 | a formula in a paper, a book or your notes | type it as written: `y = a * x^2 + b` | the method: its inputs found, each unit asked, the equation drawn, the pseudocode written and checked |
 | a single number with a source | type it with its unit: `550 km; Wertz 1978, p. 41` | the stated value, converted to the node's unit, with its source |
 | a number you are unsure of | type a range or a spread: `2e-13 to 9e-12`, `0.8 ± 10%` | an open value with its range, as the node's bounds |
+| a table of figures from a datasheet or a catalogue | paste it under **A lookup table**: a header row, a units row, one row per item, the key column first (a part's name), with its source and where in it | a lookup table kept in the node's content, each figure converted to SI with its unit, its source beside it; a figure without its unit, a key given twice or a cell that is not a number is refused by name |
 | a worked example in the source | paste its numbers under headings named as the method's inputs and answer | test vectors marked as from that source, in SI |
 | results from your own MATLAB, Python or spreadsheet | drop the CSV, choose *results from my own tool* | test vectors marked as from your tool, and the node's results table |
 | the script that made them | drop the file beside the node | kept in the node's file as the record |

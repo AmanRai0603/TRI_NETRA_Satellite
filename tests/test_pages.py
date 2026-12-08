@@ -1493,12 +1493,35 @@ class DataInBrowser(unittest.TestCase):
         (files / "drag_check.m").write_text("% the script that made results.csv\nT = 0.5 .* rho .* v.^2 .* Cd .* A .* d;\n", encoding="utf-8")
         (files / "run.exe").write_bytes(b"MZ")
         self.drive_baseline = set(convert_2_0_check(EXAMPLE))
+        # D7.2: a lookup table, two catalogue parts' figures as their datasheet gives them (matlab_sils/data/catalogue)
+        parts = [json.loads((ROOT / "matlab_sils" / "data" / "catalogue" / f"{p}.json").read_text()) for p in self.PARTS]
+        self.parts = parts
+        rows = ["part\th\ttorque\tmass\tpower", "\tmN m s\tmN m\tg\tW"] + [
+            "\t".join([p["model"].split(" (")[0].replace(" ", "_")] + [str(p["datasheet"][k]) for k in ("h_mNms", "torque_mNm", "mass_g", "power_steady_W")]) for p in parts]
+        lookup = {"name": "wheel_figures", "source": parts[0]["quote"].split(",")[0], "where": "the CubeWheel table", "text": "\n".join(rows) + "\n",
+                  "parts": [r.split("\t")[0] for r in rows[2:]],
+                  "refused": [["\n".join(rows[:2] + rows[2:3] * 2) + "\n", "given twice"], ["\n".join([rows[0]] + rows[2:]) + "\n", "unit"]]}
+        # E8.4: the example group's closure variant, gc_2 (the closed loop's settling time, which decides a closure) given to Test Engineer
+        closure = d / "closure"
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "example_group.py"), "variant", str(closure), "--closure"], capture_output=True, text=True, timeout=900)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with sqlite3.connect(closure / "groups" / "ctl" / "ctl.group.tndb") as c:
+            c.execute("INSERT INTO member_node VALUES ('gc_2', 'Test Engineer', ?)", ("2026-12-07T00:00:00Z",))
+        with sqlite3.connect(closure / "groups" / "ctl" / "nodes" / "gc_2.node.tndb") as c:
+            c.execute("UPDATE node SET author = 'Test Engineer'")
+        build_design(closure, closure / "design.tndb")
+        self.closure_baseline = set(convert_2_0_check(closure))
         keys = {k: {"name": n, "key": str(EXAMPLE / "keys" / f"{f}.tnkey"), "passphrase": p}
                 for k, (n, p, f) in {"owner": ("Test Owner", "test-only owner passphrase", "test_owner"),
                                      "engineer": ("Test Engineer", "test-only engineer passphrase", "test_engineer")}.items()}
         return {"drive": str(base), "assigned": str(assigned), "out": str(out), "design": str(base / "design.tndb"), "keys": keys,
                 "node": self.NODE, "declared": self.DECLARED, "csv": str(files / "customer.csv"), "badCsv": str(files / "bad.csv"),
-                "results": str(files / "results.csv"), "pdf": str(files / "datasheet.pdf"), "script": str(files / "drag_check.m"), "exe": str(files / "run.exe")}
+                "results": str(files / "results.csv"), "pdf": str(files / "datasheet.pdf"), "script": str(files / "drag_check.m"), "exe": str(files / "run.exe"),
+                "lookup": lookup,
+                "closure": {"drive": str(closure), "node": "gc_2", "case": "ais_img_3u", "inputs": "w_n | fsw_tune_mtq_wn | AngularRate\nzeta | gc_1 | Ratio",
+                            "said": "w_n now reads fsw_tune_mtq_wn, not gc_0", "kpi": "kpi_settling_time_after_a_slew_analysis"}}
+
+    PARTS = ("cubespace_cubewheel_cw0017", "cubespace_cubewheel_cw0057")
 
     def test_data_in_on_the_example_drive(self):
         self.data_in(installed=False)
@@ -1529,18 +1552,21 @@ class DataInBrowser(unittest.TestCase):
             sys.stdout.write(r.stdout[-6000:])
             self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
             out = pathlib.Path(expect["out"])
-            for scenario in ("datain_node", "datain_value", "datain_case"):
+            for scenario in ("datain_node", "datain_value", "datain_case", "datain_lookup"):
                 self.sound(out / scenario, scenario)
+            self.sound(out / "datain_live", "datain_live", self.closure_baseline)
             self.node(out / "datain_node", d)
             self.value(out / "datain_value")
             self.case(out / "datain_case")
+            self.lookup(out / "datain_lookup")
+            self.live(out / "datain_live", d)
 
-    def sound(self, drive, scenario):
+    def sound(self, drive, scenario, baseline=None):
         files = [str(p) for p in sorted(drive.rglob("*.tndb")) + sorted(drive.rglob("*.tncase"))]
         rc, so, se = tndb_run("check", *files)
         self.assertEqual(rc, 0, f"{scenario}: tndb check: {so}{se}")
         self.assertEqual([x for f in files for x in tndb.check(pathlib.Path(f))], [], f"{scenario}: tools/tndb.py check")
-        self.assertEqual(sorted(set(convert_2_0_check(drive)) - self.drive_baseline), [], f"{scenario}: a problem the example drive did not have")
+        self.assertEqual(sorted(set(convert_2_0_check(drive)) - (self.drive_baseline if baseline is None else baseline)), [], f"{scenario}: a problem the drive did not have")
         self.assertFalse(list(drive.rglob("*.editing")), f"{scenario}: a file is still held")
 
     def node(self, drive, d):
@@ -1574,6 +1600,44 @@ class DataInBrowser(unittest.TestCase):
         self.assertEqual(float(content["value.number"]), 550000.0)
         self.assertEqual(content["value.source"], "Wertz 1978, p. 41")
         self.assertEqual([(u, float(lo), float(hi)) for u, lo, hi in out], [("Metre", 500000.0, 600000.0)])
+
+    def lookup(self, drive):
+        """D7.2: the lookup table kept in the node, each figure in SI, against the catalogue's own derived figures."""
+        with sqlite3.connect(drive / "groups" / "fdir" / "nodes" / f"{self.NODE}.node.tndb") as c:
+            got = c.execute("SELECT value, origin FROM content WHERE section = 'table' AND field = 'wheel_figures'").fetchall()
+        self.assertEqual(len(got), 1, "the lookup table is in the node's content")
+        t, origin = json.loads(got[0][0]), got[0][1]
+        self.assertEqual(t["schema"], "trinetra-lookup/1")
+        self.assertIn("Test Engineer", origin)
+        self.assertEqual([c["name"] for c in t["columns"]], ["h", "torque", "mass", "power"])
+        self.assertEqual(len(t["rows"]), len(self.parts))
+        for row, part in zip(t["rows"], self.parts):
+            h, torque, mass, power = row["values"]
+            for got_, want in ((h, part["derived"]["h_max_Nms"]), (torque, part["derived"]["torque_max_Nm"]), (mass, part["derived"]["mass_kg"]), (power, part["derived"]["power_steady_W"])):
+                self.assertAlmostEqual(got_, want, delta=1e-12 + 1e-9 * abs(want), msg=f"{row['key']}: {got_} against the catalogue's {want}")
+
+    def live(self, drive, d):
+        """E8.4: gc_2 saved reading fsw_tune_mtq_wn; the repository's health map (tools/health.py), on today's design built from the drive
+        with gc_2 as saved (today's design takes a node from its group's sealed release, so the saved inputs are put in its place, as the
+        next seal would), says the closure it decides now fails, as the live view said before it was saved; with gc_2 as sealed, it passes."""
+        with sqlite3.connect(drive / "groups" / "ctl" / "nodes" / "gc_2.node.tndb") as c:
+            saved = [list(r) for r in c.execute("SELECT name, from_node, from_output, unit FROM input ORDER BY rowid")]
+        self.assertEqual([r[:2] for r in sorted(saved)], [["w_n", "fsw_tune_mtq_wn"], ["zeta", "gc_1"]])
+        verdict = {}
+        for how in ("sealed", "saved"):
+            today = d / f"live_{how}"
+            today.mkdir()
+            build_design(drive, today / "design.tndb")
+            if how == "saved":
+                with sqlite3.connect(today / "design.tndb") as c:
+                    j = json.loads(c.execute("SELECT content FROM design_node WHERE id = 'gc_2'").fetchone()[0])
+                    j["body"]["input"] = saved
+                    c.execute("UPDATE design_node SET content = ? WHERE id = 'gc_2'", (json.dumps(j),))
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "health.py"), str(today), "ais_img_3u", "--out", str(today / "out")], capture_output=True, text=True, timeout=600)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            cl = {x["id"]: x for x in json.loads((today / "out" / "health.json").read_text())[0]["closures"]}
+            verdict[how] = cl["kpi_settling_time_after_a_slew_analysis"]["answer"]
+        self.assertEqual(verdict, {"sealed": "pass", "saved": "fail"})
 
     def case(self, drive):
         build_design(drive, drive / "today.tndb")
@@ -1873,6 +1937,284 @@ class ReleaseBrowser(unittest.TestCase):
         self.holds(bp / "nodes" / "decision_2.node.tndb", bp / "programme.group.tndb", f"{self.PM[0]} (programme manager)")
         self.assertEqual(self.node_rows(bp / "nodes" / "decision_2.node.tndb", "SELECT field, value FROM content WHERE section = 'decision' AND field IN ('kind', 'withdraws') ORDER BY field"),
                          [("kind", "take back"), ("withdraws", "decision_1")])
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(TNDB.is_file() and os.access(TNDB, os.X_OK), "the library's command is not built (cargo build --release -p trinetra-design)")
+class RecoverBrowser(unittest.TestCase):
+    """S8.15b: what a person asks of others and what goes wrong (docs/OPERATING_2_0.md section 4, My work and Programme; section 11, W14
+    and W16), in the page and in the installed app. W14 (a request for the developer, with its example, written into the node it holds
+    up), My work's contract requests (to answer, asked, to acknowledge), W16 (a deputy signing; a node saved by downloading, named, and
+    seen as unchanged since its signature; the drive unreachable, said by name, nothing lost; a released design re-released from
+    design/archive/), and the Programme workspace (mission health per case and customer, gates, risks, the organisation). The screens
+    are judged by tests/browser/w14w16.test.mjs; what was written is judged here by the repository's own tools, never by the page: tndb
+    check (Rust and tools/tndb.py), the drive check, tndb verify-signature, tools/flight_build.py verify, tools/design_build.py; the
+    Programme's figures are held to tools/health.py on the same design.
+
+    The drives: `contracts`, the example drive with fdir's nodes given to Test Engineer, gq_2 reading fdir_sensor_health.mag_ok and Test
+    Second registered as Test Engineer's deputy; `released`, the integration variant (tools/example_group.py variant) with its system
+    engineer (Test Systems) and programme manager (Test Programme), and two designs released from it by Test Systems: one in
+    design/archive/, the one after it current."""
+
+    NODE, READER = "fdir_sensor_health", "gq_2"
+    NODES = ["fdir__carried", "fdir_rotor_health", "fdir_safe_mode", "fdir_sensor_health", "gq_2", "gq_3"]
+    SYS = ("Test Systems", "test-only systems passphrase")
+    PM = ("Test Programme", "test-only programme passphrase")
+    sound_files = ("*.tndb", "*.tnrel", "*.tncase")
+
+    @classmethod
+    def setUpClass(cls):
+        import convert_2_0
+        cls.drive_check = staticmethod(convert_2_0.check_folder)
+
+    def helper(self):
+        return ReleaseBrowser("test_w2_w13_and_w8_checks_in_the_page")
+
+    def release_file(self, src, dst, version, at, key_file):
+        """A design released by Test Systems from today's design `src` (as the installed app releases one, without its flight images)."""
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(src, dst)
+        with sqlite3.connect(dst) as c:
+            old = c.execute("SELECT needs_application, toolbox FROM design_release").fetchone() or (None, None)
+            c.execute("DELETE FROM design_release")
+            c.execute("INSERT INTO design_release VALUES (?, 'released', ?, ?, ?, ?)", (version, at, self.SYS[0], *old))
+            c.execute("DELETE FROM integration_record")
+            c.execute("INSERT INTO integration_record VALUES (1, ?, ?, ?, 'released for the test drive', 'passed', 'made by tests/test_pages.py (RecoverBrowser)')", (at, self.SYS[0], f"design-{version}"))
+            c.execute("DELETE FROM key_signature")
+            for k, v in (("design_kind", "released"), ("released_by", self.SYS[0])):
+                c.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, v))
+        h = tndb_run("hash", dst)[1].strip()
+        key = pathlib.Path(key_file).read_text()
+        st = {"role": "system engineer", "signer": self.SYS[0], "revision": 0, "content_hash": h, "at": at, "statement": f"released design {version}"}
+        sig = subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "sign", key, self.SYS[1], json.dumps(st)], capture_output=True, text=True, check=True).stdout.strip()
+        with sqlite3.connect(dst) as c:
+            c.execute("INSERT INTO key_signature VALUES (1, ?, ?, ?, 0, ?, ?, ?, ?)", (st["role"], st["signer"], json.loads(key)["fingerprint"], h, at, st["statement"], sig))
+
+    def prepare(self, d):
+        rb = self.helper()
+        contracts, released, out = d / "contracts", d / "released", d / "out"
+        at = "2026-12-07T00:00:00Z"
+        # contracts: the example drive, fdir's nodes written by Test Engineer, gq_2 a reader of fdir_sensor_health, Test Second the deputy
+        shutil.copytree(EXAMPLE, contracts)
+        fd = contracts / "groups" / "fdir"
+        with sqlite3.connect(fd / "fdir.group.tndb") as c:
+            c.executemany("INSERT INTO member_node VALUES (?, 'Test Engineer', ?)", [(n, at) for n in self.NODES])
+            c.execute("UPDATE group_frame SET checker_required = 0")
+            c.execute("UPDATE member_key SET deputy_of = 'Test Engineer' WHERE name = 'Test Second'")
+        for n in self.NODES:
+            with sqlite3.connect(fd / "nodes" / f"{n}.node.tndb") as c:
+                c.execute("UPDATE node SET author = 'Test Engineer'")
+                if n == self.READER:
+                    c.execute("INSERT INTO input VALUES ('mag', ?, 'mag_ok', 'One')", (self.NODE,))
+        build_design(contracts, contracts / "design.tndb")
+        # released: the integration variant, its system engineer and programme manager, two designs released from it
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "example_group.py"), "variant", str(released)], capture_output=True, text=True, timeout=900)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        sk = rb.make_key(d, self.SYS[0], self.SYS[1], "systems.tnkey")
+        pk = rb.make_key(d, self.PM[0], self.PM[1], "pm.tnkey")
+        vf, pg = released / "groups" / "fdir", released / "groups" / "programme"
+        with sqlite3.connect(vf / "fdir.group.tndb") as c:
+            c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Owner')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
+        with sqlite3.connect(pg / "programme.group.tndb") as c:
+            c.execute("UPDATE group_frame SET subsystem_engineer = ?", (self.PM[0],))
+            c.execute("INSERT INTO member_key VALUES (?, 'programme manager', ?, ?, NULL, ?, 'Test Systems')", (pk["name"], pk["public_key"], pk["fingerprint"], at))
+            c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Systems')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
+        build_design(released, released / "design.tndb")
+        now = time.gmtime()
+        ym = f"{now.tm_year}.{now.tm_mon}"
+        first, second, again = f"{ym}.1", f"{ym}.2", f"{ym}.3"
+        self.release_file(released / "design.tndb", released / "design" / "archive" / f"design-{first}.tnrel", first, f"{now.tm_year:04d}-{now.tm_mon:02d}-01T09:00:00Z", d / "systems.tnkey")
+        self.release_file(released / "design.tndb", released / "design" / f"design-{second}.tnrel", second, f"{now.tm_year:04d}-{now.tm_mon:02d}-01T10:00:00Z", d / "systems.tnkey")
+        shutil.copy(released / "design" / f"design-{second}.tnrel", released / "design" / "design.tnrel")
+        (released / "design" / "NOTES.md").write_text(f"# Released designs\n\n## Design {second}\n\nReleased by {self.SYS[0]} (system engineer), for the test drive.\n\n## Design {first}\n\nReleased by {self.SYS[0]} (system engineer), for the test drive.\n\n", encoding="utf-8")
+        for f in (released / "design" / "archive" / f"design-{first}.tnrel", released / "design" / f"design-{second}.tnrel"):
+            self.holds(f, vf / "fdir.group.tndb", f"{self.SYS[0]} (system engineer)")
+        # what the Programme must show, from the repository's own health map on the same design
+        hd = d / "health"
+        hd.mkdir()
+        shutil.copy(released / "design.tndb", hd / "design.tndb")
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "health.py"), str(hd), "--out", str(hd / "out")], capture_output=True, text=True, timeout=900)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        health = json.loads((hd / "out" / "health.json").read_text())
+        closures = [[h["case"], c["kpi"] or c["id"], c["answer"]] for h in health for c in h["closures"]]
+        with sqlite3.connect(released / "design.tndb") as c:
+            bodies = [(i, json.loads(x)["body"]) for i, x in c.execute("SELECT id, content FROM design_node ORDER BY id")]
+        beliefs = []
+        for i, b in bodies:
+            bl = {f: v for s_, f, v, *_ in (b.get("content") or []) if s_ == "belief"}
+            if bl.get("believed") or bl.get("status"):
+                beliefs.append([i, bl.get("status") or "not said"])
+        people = []
+        for g in sorted((released / "groups").iterdir()):
+            with sqlite3.connect(g / f"{g.name}.group.tndb") as c:
+                people += [[n, g.name, role] for n, role in c.execute("SELECT name, role FROM member_key ORDER BY name")]
+        self.baseline = {k: IntegrateBrowser.drive_problems(self, v) for k, v in (("contracts", contracts), ("released", released))}
+        self.baseline_files = {k: set(IntegrateBrowser.file_problems(self, v)) for k, v in (("contracts", contracts), ("released", released))}
+        keys = {k: {"name": n, "key": str(EXAMPLE / "keys" / f"{f}.tnkey"), "passphrase": p} for k, (n, p, f) in WriteBrowser.KEYS.items()}
+        keys["systems"] = {"name": self.SYS[0], "key": str(d / "systems.tnkey"), "passphrase": self.SYS[1]}
+        keys["pm"] = {"name": self.PM[0], "key": str(d / "pm.tnkey"), "passphrase": self.PM[1]}
+        self.versions = (first, second, again)
+        return {"contracts": str(contracts), "released": str(released), "out": str(out), "keys": keys, "node": self.NODE, "reader": self.READER,
+                "statement": "the day's work, signed by the deputy while Test Engineer is away",
+                "dev": {"kind": "a toolbox function", "what": "A magnetometer band check that takes the expected field from the IGRF model at the orbit's position.",
+                        "example": "inputs: B = [21000, -3500, 41000] nT, expected |B| = 46600 nT, band 0.25 to 4\noutput: mag_ok = 1 (the ratio 0.996 is inside the band)"},
+                "ask": "Please state mag_ok's range: gq_2 relies on it being a ratio between 0 and 1.",
+                "contract": {"output": "mag_ok", "lower": "0", "upper": "1", "why": "The band is a ratio between 0 and 1: readers may now rely on that range."},
+                "fills": [list(x) for x in self.FILLS],
+                "change": ["Explanation", "f-explain.where_it_breaks", "fill", "When a sensor reads outside its range for two samples running, not one."],
+                "again": {"from": first, "current": second, "version": again,
+                          "why": f"Design {second} carries a wrong band in fdir_sensor_health; design {first} is the last good one."},
+                "programme": {"closures": closures, "cases": sorted({h["case"] for h in health}), "beliefs": beliefs, "people": people}}
+
+    FILLS = [
+        ("Explanation", "f-explain.where_it_breaks", "fill", "When a sensor reads outside its range for one sample only: one sample does not make it unhealthy."),
+        ("Theory and equations", "f-relation.expression", "fill", "mag_ok = stale_n"),
+        ("Theory and equations", "f-relation.source", "fill", "adcs_ref_c1"),
+        ("Theory and equations", "f-relation.why", "fill", "A sensor is unhealthy when its field leaves the band that physics allows for it."),
+        ("Inputs and output", "f-inputs", "fill", "stale_n | fdir_rotor_health | Ratio"),
+        ("Inputs and output", "f-output.quantity", "select", "Ratio"),
+        ("Inputs and output", "f-output.unit", "select", "One"),
+        ("Belief record", "f-belief.area", "select", "model"),
+        ("Belief record", "f-belief.believed", "fill", "A band of 0.25 to 4 times the expected field separates a healthy sensor from a failed one."),
+        ("Belief record", "f-belief.tested", "fill", "A campaign in which one magnetometer stops answering."),
+        ("Belief record", "f-belief.now_know", "fill", "The band holds for the example's sensors."),
+        ("Belief record", "f-belief.plan_change", "fill", "Nothing changes in the plan."),
+        ("Belief record", "f-belief.status", "select", "untested"),
+    ]
+
+    def holds(self, path, group_file, who):
+        rc, so, se = tndb_run("verify-signature", path, group_file)
+        self.assertEqual(rc, 0, so + se)
+        self.assertIn(f"{who}: holds", so.strip().splitlines()[-1], so + se)
+
+    def rows(self, path, sql, params=()):
+        with sqlite3.connect(path) as c:
+            return c.execute(sql, params).fetchall()
+
+    def sound(self, drive, scenario, baseline):
+        files = [str(p) for pat in self.sound_files for p in sorted(drive.rglob(pat))]
+        rc, so, se = tndb_run("check", *files)
+        self.assertEqual(rc, 0, f"{scenario}: tndb check: {so}{se}")
+        self.assertEqual(sorted(set(IntegrateBrowser.file_problems(self, drive)) - self.baseline_files[baseline]), [], f"{scenario}: tools/tndb.py check")
+        self.assertEqual(sorted(IntegrateBrowser.drive_problems(self, drive) - self.baseline[baseline]), [], f"{scenario}: a problem the prepared drive did not have")
+        self.assertFalse(list(drive.rglob("*.editing")), f"{scenario}: a file is still held")
+        build_design(drive, drive.parent / f"{drive.name}.built.tndb")
+
+    def run_js(self, d, expect):
+        (d / "expect.json").write_text(json.dumps(expect, default=str))
+        r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "w14w16.test.mjs"), str(expect["page"]), str(d / "expect.json")],
+                           capture_output=True, text=True, timeout=3600, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+        said = "\n".join(x[:600] for x in r.stdout.splitlines() if x.startswith(("PASS", "FAIL")))
+        sys.stdout.write(said + "\n")
+        self.assertEqual(r.returncode, 0, said + "\n" + (r.stdout if os.environ.get("W14W16_DEBUG") else r.stdout[-3000:]) + r.stderr[-2000:])
+        self.assertIn("PASS", r.stdout, "no test ran")
+
+    def test_w14_w16_my_work_and_programme_in_the_page(self):
+        self.recover(installed=False)
+
+    @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the installed app is not built (cargo build --release -p trinetra-app)")
+    def test_w14_w16_my_work_and_programme_installed(self):
+        """The same tests in the installed app, each drive a folder it opens and writes through its routes; there W16's release again
+        builds its flight image."""
+        self.recover(installed=True)
+
+    def recover(self, installed):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            expect = self.prepare(d)
+            out = pathlib.Path(expect["out"])
+            app = None
+            try:
+                if installed:
+                    (d / "drives").mkdir()
+                    app = start_app(d)
+                    expect = {**expect, "installed": True, "app": {"url": app[1], "root": str(d / "drives")}, "page": ROOT / "build" / "unused.html"}
+                else:
+                    expect["page"] = pages.build(d / "pages")["shell"][0]
+                self.run_js(d, expect)
+            finally:
+                if app:
+                    app[0].terminate()
+                    app[0].wait(timeout=10)
+            for scenario in ("w14_asked", "contracts", "w16_deputy", "w16_drive", "w16_unreachable"):
+                self.sound(out / scenario, scenario, "contracts")
+            self.w14(out / "w14_asked", expect)
+            self.contracts(out / "contracts", expect)
+            self.deputy(out / "w16_deputy")
+            self.downloads(out, expect)
+            self.unreachable(out / "w16_unreachable", expect)
+            if installed:
+                self.sound(out / "w16_rereleased", "w16_rereleased", "released")
+                self.rereleased(out / "w16_rereleased", expect)
+            else:
+                self.assertFalse((out / "w16_rereleased").exists(), "a page does not release")
+
+    def node_file(self, drive, n=None):
+        return drive / "groups" / "fdir" / "nodes" / f"{n or self.NODE}.node.tndb"
+
+    def w14(self, drive, expect):
+        got = self.rows(self.node_file(drive), "SELECT by, about, body, state FROM change_request WHERE about LIKE 'developer:%'")
+        self.assertEqual(len(got), 1, got)
+        by, about, body, state = got[0]
+        self.assertEqual((by, about, state), ("Test Engineer", f"developer:{self.NODE}", "asked"))
+        self.assertEqual(json.loads(body), {"kind": expect["dev"]["kind"], "what": expect["dev"]["what"], "example": expect["dev"]["example"]})
+        self.assertEqual(self.rows(self.node_file(drive), "SELECT count(*) FROM key_signature"), [(0,)], "a request touches no signature")
+
+    def contracts(self, drive, expect):
+        asked = self.rows(self.node_file(drive, self.READER), "SELECT by, about, body FROM change_request WHERE state = 'answered'")   # the change answered it
+        self.assertEqual(asked, [("Test Engineer", f"contract:{self.NODE}", expect["ask"])])
+        self.assertEqual(self.rows(self.node_file(drive, self.READER), "SELECT about, state FROM change_request WHERE state = 'open'"), [(f"contract:{self.NODE}.mag_ok@2", "open")])
+        self.assertEqual(self.rows(self.node_file(drive), "SELECT contract_version FROM node"), [(2,)])
+
+    def deputy(self, drive):
+        self.holds(self.node_file(drive), drive / "groups" / "fdir" / "fdir.group.tndb", "Test Second (node engineer)")
+        self.assertEqual(self.rows(self.node_file(drive), "SELECT signer, role FROM key_signature"), [("Test Second", "node engineer")])
+        self.assertEqual(self.rows(self.node_file(drive), "SELECT author FROM node"), [("Test Engineer",)], "the node stays Test Engineer's")
+
+    def downloads(self, out, expect):
+        got = out / "w16_downloads" / f"{self.NODE}.node.tndb"
+        self.assertTrue(got.is_file(), "the download is named after the node")
+        rc, so, se = tndb_run("check", got)
+        self.assertEqual(rc, 0, so + se)
+        self.assertEqual(tndb.check(got), [])
+        self.assertEqual(self.rows(got, "SELECT value FROM content WHERE section = 'explain' AND field = 'where_it_breaks'"), [(expect["change"][3],)])
+        self.assertTrue(self.rows(got, "SELECT summary FROM revision ORDER BY n DESC LIMIT 1")[0][0].startswith("saved by downloading: "))
+        on_drive = self.node_file(out / "w16_drive")
+        self.assertEqual(on_drive.read_bytes(), self.node_file(out / "w16_deputy").read_bytes(), "the drive's file is as signed: the change is only in Downloads")
+        rc, so, se = tndb_run("verify-signature", got, out / "w16_drive" / "groups" / "fdir" / "fdir.group.tndb")
+        self.assertNotIn("Test Second (node engineer): holds", so.strip().splitlines()[-1] if so.strip() else "", "the downloaded file has changed since its signature")
+
+    def unreachable(self, drive, expect):
+        f = self.node_file(drive)
+        self.assertEqual(self.rows(f, "SELECT value FROM content WHERE section = 'explain' AND field = 'where_it_breaks'"), [(expect["change"][3],)], "saved once the drive was back")
+        self.assertFalse(list(drive.rglob("*.editing")), "nothing is left held")
+
+    def rereleased(self, live, expect):
+        first, second, again = self.versions
+        rel = live / "design" / f"design-{again}.tnrel"
+        self.assertTrue(rel.is_file())
+        self.assertEqual((live / "design" / "design.tnrel").read_bytes(), rel.read_bytes(), "design.tnrel is the release")
+        self.assertEqual(tndb.check(rel), [])
+        self.holds(rel, live / "groups" / "fdir" / "fdir.group.tndb", f"{self.SYS[0]} (system engineer)")
+        self.assertTrue((live / "design" / "archive" / f"design-{second}.tnrel").is_file(), "the wrong one is archived")
+        self.assertFalse((live / "design" / f"design-{second}.tnrel").exists())
+        self.assertTrue((live / "design" / "archive" / f"design-{first}.tnrel").is_file(), "the good one stays archived")
+        with sqlite3.connect(rel) as c:
+            self.assertEqual(c.execute("SELECT version, kind FROM design_release").fetchone(), (again, "released"))
+            self.assertEqual(c.execute("SELECT value FROM meta WHERE key = 'released_again_from'").fetchone(), (first,))
+            record = c.execute('SELECT "check", result, note FROM integration_record ORDER BY n').fetchall()
+            nodes = c.execute("SELECT id, content FROM design_node ORDER BY id").fetchall()
+        with sqlite3.connect(live / "design" / "archive" / f"design-{first}.tnrel") as c:
+            self.assertEqual(c.execute("SELECT id, content FROM design_node ORDER BY id").fetchall(), nodes, "the same nodes go out again, unchanged")
+        self.assertIn((f"released again from design {first}", "passed"), [x[:2] for x in record])
+        self.assertIn(("flight image posix", "passed"), [x[:2] for x in record])
+        fl = sorted((live / "design" / "flight").glob(f"design-{again}.*.tnfsw"))
+        self.assertEqual(len(fl), 1, list((live / "design" / "flight").iterdir()))
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "flight_build.py"), "verify", str(fl[0])], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        notes = (live / "design" / "NOTES.md").read_text()
+        self.assertIn(f"## Design {again}", notes)
+        self.assertIn(f"**Why.** {expect['again']['why']}", notes)
 
 
 def convert_2_0_check(drive):

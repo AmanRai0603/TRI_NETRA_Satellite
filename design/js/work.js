@@ -19,6 +19,7 @@ import { CATALOG } from "./node_catalog.js";
 import { releasesSection, contractSection, sealSection, contractWaiting, contractBox } from "./seal_work.js";
 import { integrationSections } from "./integrate_work.js";
 import { issueSection, breakdownSections, releaseSections, baseSection, breakdownAskBox } from "./release_work.js";
+import { nodeWaitsBox, downloadBox, unreachableBox, unchangedSection, reReleaseSection } from "./recover_work.js";
 import { ownerCheck, frameImpact, applyFrame, startImpact, startGroup, assignImpact, assignNode, writeCheck, openToWrite, signaturesOf, signBlockers, signNode, checkerState, entryOf, CHECKER_ROLE, WRITER_ROLE } from "./drive_edit.js";
 
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
@@ -83,6 +84,7 @@ function draw(box, ctx, groups) {
     parts.push(...integrationSections(ctx, groups, reload));   // the red marks, issues, previews and answers are everyone's (W6, W7, W11)
     parts.push(...breakdownSections(ctx, groups, reload, null));   // the breakdowns asked and made are everyone's to see (W13)
     parts.push(...releaseSections(ctx, groups, reload));      // the integration checks and the released designs (W8; only the system engineer releases)
+    parts.push(reReleaseSection(ctx, groups, reload));        // W16: the last good design released again (recover_work.js)
     fill(box, ...parts);
     return;
   }
@@ -98,11 +100,13 @@ function draw(box, ctx, groups) {
   parts.push(assignSection(ctx, groups, g, owner, reload, redraw));
   parts.push(contractSection(ctx, groups, g, owner, reload));      // W4 (seal_work.js)
   parts.push(sealSection(ctx, groups, g, owner, reload));          // W5
+  parts.push(unchangedSection(ctx, g));                             // W16: each signed node unchanged since its signature, or not
   parts.push(releasesSection(ctx, groups));
   parts.push(...integrationSections(ctx, groups, reload));   // W6, W7, W11 (integrate_work.js)
   const mountOn = (gid, nid) => { Object.assign(sys.start, { parent: gid, mounts: `${nid} | ` }); sys.done = null; redraw(); const el = box.querySelector('[data-testid="start-id"]'); if (el) el.scrollIntoView({ block: "start" }); };
   parts.push(...breakdownSections(ctx, groups, reload, mountOn));   // W13 (release_work.js)
   parts.push(...releaseSections(ctx, groups, reload));             // W8
+  parts.push(reReleaseSection(ctx, groups, reload));               // W16
   parts.push(startSection(ctx, groups, owner, reload, redraw));
   fill(box, ...parts);
 }
@@ -268,11 +272,14 @@ function drawNode(box, ctx, n, g) {
   if (ed && ed.id === n.id && ed.session) { fill(box, section("Write this node", ...editor(box, ctx, n, g))); return; }
   if (ed && ed.id === n.id && ed.held) parts.push(h("div", { "data-testid": "node-held" }, banner("warn", "Someone else is writing this node.", ed.held)));
   if (ed && ed.id === n.id && ed.refused) parts.push(h("div", { "data-testid": "node-edit-refused" }, banner("error", "Not opened.", ed.refused)));
+  parts.push(nodeWaitsBox(ctx, g, n.id));                    // W14: what it waits for from the developer
   if (!can.ok) {
     parts.push(h("div", { "data-testid": "node-notyours" }, banner("warn", `${n.id} is not yours to write.`, can.why)));
   } else {
     parts.push(contractWaiting(ctx, g, n.id));
-    parts.push(h("p", { class: "tn-help" }, `${n.id} is yours: ${can.name} is its node engineer in ${g.id}. Writing it takes the file for you alone (a marker beside it says so to everyone else) until you close it.`));
+    parts.push(can.deputy
+      ? h("p", { class: "tn-help", "data-testid": "node-deputy" }, `${can.writer} writes ${n.id}, and is away: ${can.name}, ${can.writer}'s deputy in ${g.id}, writes and signs it for them, as ${can.role} (W16). Writing it takes the file for you alone until you close it.`)
+      : h("p", { class: "tn-help" }, `${n.id} is yours: ${can.name} is its node engineer in ${g.id}. Writing it takes the file for you alone (a marker beside it says so to everyone else) until you close it.`));
     parts.push(toolbar(button("Write this node", async () => {
       const path = `groups/${g.id}/nodes`, name = `${n.id}.node.tndb`;
       try {
@@ -310,14 +317,15 @@ function editor(box, ctx, n, g) {
     const t = e.doc.kind === "computed" && e.doc.fixtures.length && e.doc.content["code.pseudocode"] ? tryIt(e.doc) : null;
     fill(live.tried, t && t.runs.length ? h("ul", { class: "tn-problems" }, t.runs.map((r) => h("li", {}, badge(r.pass ? "agrees" : "differs", r.pass ? "ok" : "error"), " ", vectorWords(r, unit)))) : null);
     if (dataIn && dataIn.refresh) dataIn.refresh();
-    liveBox.update(Object.fromEntries(LIVE_KEYS.filter((k) => e.doc.content[k] !== undefined).map((k) => [k, e.doc.content[k]])));
+    liveBox.update(Object.fromEntries(LIVE_KEYS.filter((k) => e.doc.content[k] !== undefined).map((k) => [k, e.doc.content[k]])), e.doc.inputs);
     fill(live.status, s.dirty ? `${s.pending.length} change(s) not saved yet, kept in this browser until they are` : s.lastSaved ? `Saved at ${stamp(s.lastSaved.at)} as revision ${s.lastSaved.n}, read back and checked` : "Nothing changed yet");
     const sigs = await signaturesOf(s, g);
     if (mine !== painted) return;                            // a change was made meanwhile: its own refresh paints, not this older one
     const savedRev = e.doc.revisions.length ? e.doc.revisions[e.doc.revisions.length - 1].n : 0;
     const held = sigs.filter((x) => x.ok && x.signer === e.who);
     fill(live.next, h("p", {}, h("b", {}, "Next step: "), h("span", { "data-testid": "node-next-step" }, nodeNextStep({ bad: bad.length, dirty: s.dirty, saved: savedRev, signedAt: held.length ? held[held.length - 1].revision : null }))));
-    fill(live.sig, table([{ key: "n", label: "#" }, { key: "signer", label: "Signed by" }, { key: "role", label: "As" }, { label: "When", render: (r) => stamp(r.at) }, { key: "statement", label: "What" },
+    const deputyOf = (name) => { const k = g.keys.find((x) => x.name === name); return k && k.deputyOf ? ` (deputy of ${k.deputyOf})` : ""; };
+    fill(live.sig, table([{ key: "n", label: "#" }, { label: "Signed by", render: (r) => `${r.signer}${deputyOf(r.signer)}` }, { key: "role", label: "As" }, { label: "When", render: (r) => stamp(r.at) }, { key: "statement", label: "What" },
       { label: "Holds", render: (r) => (r.ok ? badge("holds", "ok") : badge(r.problem, "error")) }], sigs, { testid: "node-signature-table", empty: "Nobody has signed this node yet." }),
     (() => { const c = checkerState(g, sigs); return c.asked ? banner(c.done ? "ok" : "info", c.done ? "Checked." : "Waiting for a checker.", c.done ? `A checker has signed ${n.id}.` : `${g.id} asks for a checker: ${n.id} waits for the checker's signature too.`) : null; })());
     fill(live.revs, table([{ key: "n", label: "#" }, { label: "When", render: (r) => stamp(r.at) }, { key: "by", label: "By" }, { key: "summary", label: "What" }], [...e.doc.revisions].reverse().slice(0, 8), { testid: "node-revision-table", empty: "No revision yet." }));
@@ -341,7 +349,7 @@ function editor(box, ctx, n, g) {
   const act = async (fn, okText) => {
     fill(live.msg);
     try { await fn(); if (ctx.changed) await ctx.changed(); if (okText) fill(live.msg, h("div", { "data-testid": "node-done" }, banner("ok", "Done.", okText))); await refreshLive(); }
-    catch (err) { fill(live.msg, refusal(err, "node-edit-refused")); await refreshLive(); }
+    catch (err) { fill(live.msg, refusal(err, "node-edit-refused")); const away = await unreachableBox(ctx, err); if (away) live.msg.append(away); await refreshLive(); }
   };
   undo = button("Undo", () => act(async () => { await s.undo(); e.doc = doc(); stepTabs.show(stepTabs.current); }), { testid: "node-undo", title: "Take back your last change" });
   redo = button("Redo", () => act(async () => { await s.redo(); e.doc = doc(); stepTabs.show(stepTabs.current); }), { testid: "node-redo", title: "Put back what you took back" });
@@ -378,6 +386,7 @@ function editor(box, ctx, n, g) {
     section("Live in today's design", liveBox.el),
     section("Contract changes", cbox.el),
     section("Break it down", breakdownAskBox(s, n, e.who, () => drawNode(box, ctx, n, g))),
+    section("Save by downloading", downloadBox(s, n.id, g.id)),
     section("Sign", statement.el, toolbar(sign), live.sig),
     section("Revisions", live.revs),
     toolbar(close),

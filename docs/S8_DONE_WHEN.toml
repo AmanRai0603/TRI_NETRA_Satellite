@@ -277,7 +277,10 @@ source = "docs/OPERATING_2_0.md §11"
 text = "Something needs the code"
 data = ["example"]
 data_why = "a request is written on a drive (D5)"
-owed = [{mode = "both", why = "My work's Requests holds the breakdowns asked (W13); a request for the developer, with its example, is not built in either way of opening the application"}]
+installed = ["tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_installed"]
+page = ["tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_in_the_page",
+        "tests/browser/w14w16.test.mjs: W14: the node engineer asks the developer for what the code needs, with its example; refused without one; the node says what it waits for"]
+note = "The request is a change_request developer:<node> in the node file it holds up (kind, what, example), written as one revision; tests/test_pages.py reads it back with sqlite and tndb check. Building what it asks for is the developer's application release (W15)."
 
 [[line]]
 id = "W15"
@@ -296,10 +299,17 @@ text = "Something goes wrong"
 data = ["example"]
 data_why = "the workflows edit a drive with people and keys (D5)"
 installed = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive_installed",
-             "tests/test_pages.py::IntegrateBrowser::test_the_installed_app_raises_seals_rebuilds_and_answers"]
+             "tests/test_pages.py::IntegrateBrowser::test_the_installed_app_raises_seals_rebuilds_and_answers",
+             "tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_installed"]
 page = ["tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive",
-        "tests/browser/w6w13.test.mjs: W16: a group's latest release is refused"]
-owed = [{mode = "both", why = "of W16's rows only 'a group's latest release is refused' (marked, kept, replaced by the next seal) and 'a group release is wrong' are driven; a released design re-released from design/archive/, a node file left in Downloads named, a deputy signing, and the drive unreachable have no test, and the first three no screen"}]
+        "tests/browser/w6w13.test.mjs: W16: a group's latest release is refused",
+        "tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_in_the_page",
+        "tests/browser/w14w16.test.mjs: W16: someone is away: their deputy writes their node and signs it, in their role; the signature says so and holds",
+        "tests/browser/w14w16.test.mjs: W16: a node saved by downloading: one file in Downloads, named, with the change; the subsystem engineer sees it unchanged since its signature",
+        "tests/browser/w14w16.test.mjs: W16: the drive cannot be reached: the save says so by name with what to do, nothing is lost, and it goes through once the drive is back"]
+page_refuses = ["tests/browser/w14w16.test.mjs: W16: a released design is wrong: the system engineer releases the last good one again from design/archive/, under a new version, saying why"]
+page_refuses_why = "D2: a design released again goes out with its flight images, which the flight build of the installed application builds and checks; the page shows what it would do and refuses by name"
+note = "Every row: a group's latest release refused and a group release wrong (w6w13); a released design released again from design/archive/ with its flight image (installed; tools/flight_build.py verify, tndb verify-signature); a node file saved by downloading, named, and the node unchanged since its last signature in the subsystem engineer's view; a deputy writing and signing (tndb verify-signature holds); the drive unreachable, said by name, nothing lost. Results made by an older design marked stale is S8.12's (results/stale)."
 
 # ---------------------------------------------------------------- docs/OPERATING_2_0.md section 7: bringing data in
 
@@ -321,8 +331,9 @@ data = ["example"]
 data_why = "brought into a node of a drive (D5)"
 installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
 page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
-        "tests/browser/datain.test.mjs: 7 a formula, a worked example, a CSV of results, a source and a script"]
-owed = [{mode = "both", why = "a table pasted from a spreadsheet becomes the node's cases (test vectors); a lookup table (a catalogue part's figures) is not built"}]
+        "tests/browser/datain.test.mjs: 7 a formula, a worked example, a CSV of results, a source and a script",
+        "tests/browser/datain.test.mjs: 7 a lookup table from a datasheet: a catalogue part's figures, each in SI with its source; a figure without its unit and a part given twice refused by name"]
+note = "A table pasted from a spreadsheet becomes the node's cases (test vectors); a lookup table (two catalogue wheels' datasheet figures, matlab_sils/data/catalogue) is kept in the node's content, each figure in SI, and tests/test_pages.py holds it to the catalogue's own derived figures."
 
 [[line]]
 id = "D7.3"
@@ -448,9 +459,9 @@ text = "Live."
 data = ["example"]
 data_why = "the live view is of a node being written on a drive; on the example design it says the node is a run model and nothing moves, and tests/js/data_in.test.mjs (DataIn) shows a node that moves another on the regression design"
 installed = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive_installed"]
-page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive"]
-note = "tests/test_pages.py::DataIn (tests/js/data_in.test.mjs, the page's code under Node.js, no browser) shows a node that moves another on the regression design."
-owed = [{mode = "both", why = "live impact overlays the node's content, not changed inputs or bindings (S8.13's left); on the example design no closure moves"}]
+page = ["tests/test_pages.py::DataInBrowser::test_data_in_on_the_example_drive",
+        "tests/browser/datain.test.mjs: 8.4 live: an input bound to another node, said in words, and the closure it decides moves from pass to fail, before anything is saved"]
+note = "On the example group's closure variant (tools/example_group.py variant --closure, made by DataInBrowser): gc_2's input w_n bound to fsw_tune_mtq_wn instead of gc_0 is said in words and moves kpi_settling_time_after_a_slew_analysis from pass to fail before anything is saved; tools/health.py on the saved drive says the same. tests/test_pages.py::DataIn (tests/js/data_in.test.mjs, the page's code under Node.js, no browser) shows a node that moves another on the regression design."
 
 [[line]]
 id = "E8.5"
@@ -507,11 +518,13 @@ data = ["example"]
 data_why = "My work is a person's, read from a drive's group files and keys (D5)"
 installed = ["tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work_installed",
              "tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive_installed",
-             "tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides"]
+             "tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+             "tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_installed"]
 page = ["tests/test_pages.py::MyWorkBrowser::test_keys_roles_and_my_work",
         "tests/browser/mywork.test.mjs: ${P.name}: My work lists the nodes that person owns that are behind or unsigned",
-        "tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive"]
-owed = [{mode = "both", why = "My work does not yet gather contract requests addressed to you (S8.13's left)"}]
+        "tests/test_pages.py::IntegrateBrowser::test_w6_w7_w11_w16_on_the_example_drive",
+        "tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_in_the_page",
+        "tests/browser/w14w16.test.mjs: My work: the contract requests addressed to you: asked of a contract you own, asked by you, and to acknowledge after it changed"]
 
 [[line]]
 id = "WS Node"
@@ -540,9 +553,12 @@ source = "docs/OPERATING_2_0.md §4 the workspaces"
 text = "mission health per case and customer, gates, risks, the organisation, decisions"
 data = ["example"]
 data_why = "the programme's decisions are on a drive's programme group (D5)"
-installed = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides"]
-page = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides"]
-owed = [{mode = "both", why = "the Programme workspace holds decisions (W10); mission health per case and customer, gates, risks and the organisation are not on it"}]
+installed = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+             "tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_installed"]
+page = ["tests/test_pages.py::ReleaseBrowser::test_the_installed_app_releases_then_each_level_reviews_and_the_programme_decides",
+        "tests/test_pages.py::RecoverBrowser::test_w14_w16_my_work_and_programme_in_the_page",
+        "tests/browser/w14w16.test.mjs: Programme: mission health per case as the health map gives it, per customer, gates, risks and the organisation; what the drive does not hold, named"]
+note = "Mission health per case is the health map's (held to tools/health.py on the same design, KPI by KPI); what the drive does not hold yet is shown as absent, by name: cost and price targets, a case's customer (no meta.customer line), the gate criteria of the order lifecycle, a risk register, the programme file."
 
 [[line]]
 id = "WS Explore"

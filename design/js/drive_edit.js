@@ -418,7 +418,11 @@ export function writeCheck(g, nid, nodeAuthor, who) {
   const e = entryOf(g, who);
   if (!w) return { ok: false, why: `${nid} has no node engineer yet: ${g.frame.engineer || "the group's subsystem engineer"} gives it to one (System, Give a node to an engineer).` };
   if (!e) return { ok: false, why: `${who.name}'s key is not registered in ${g.id}; ${nid} is written by ${w}.`, writer: w };
-  if (e.name !== w) return { ok: false, why: `${nid} is written by ${w}; ${e.name} is registered in ${g.id} but is not its node engineer. One writer to a file.`, writer: w };
+  if (e.name !== w && e.deputyOf === w) {                 // W16: someone is away, and their deputy writes and signs for them, as them in role
+    const p = g.keys.find((k) => k.name === w);
+    return { ok: true, name: e.name, role: p ? p.role : e.role, writer: w, deputy: w };
+  }
+  if (e.name !== w) return { ok: false, why: `${nid} is written by ${w}; ${e.name} is registered in ${g.id} but is not its node engineer${e.deputyOf ? ` (nor ${w}'s deputy: ${e.name} is ${e.deputyOf}'s)` : ""}. One writer to a file.`, writer: w };
   return { ok: true, name: e.name, role: e.role, writer: w };
 }
 
@@ -461,13 +465,13 @@ export async function signNode(drive, session, g, who, statement, ctx = {}) {
   if (!(w.ok || (e.role === CHECKER_ROLE && g.frame.checker))) throw new FileRefused(`Not signed: ${w.why}`, "blocked");
   if (e.role === CHECKER_ROLE && e.name === w.writer) throw new FileRefused(`Not signed: ${e.name} writes ${nid}; its checker is someone else.`, "blocked");
   const revision = session.query("SELECT coalesce(max(n), 0) FROM revision")[0][0];
-  const st = { role: e.role, signer: e.name, revision, content_hash: await contentHash(session.db, "node"), at: now(drive), statement: String(statement || "the day's work").trim() || "the day's work" };
+  const st = { role: w.ok && w.deputy ? w.role : e.role, signer: e.name, revision, content_hash: await contentHash(session.db, "node"), at: now(drive), statement: String(statement || "the day's work").trim() || "the day's work" };
   const signature = await sign(who.key, st);
   await session.change(`signed: ${st.statement}`, (db) => {
     const n = db.exec("SELECT coalesce(max(n), 0) + 1 FROM key_signature")[0].values[0][0];
     db.run("INSERT INTO key_signature VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", [n, st.role, st.signer, who.fingerprint, st.revision, st.content_hash, st.at, st.statement, signature]);
   });
-  await writeAll([session], [`signed by ${e.name} as ${e.role}: ${st.statement}`]);
+  await writeAll([session], [`signed by ${e.name} as ${st.role}${w.ok && w.deputy ? ` (the deputy of ${w.deputy})` : ""}: ${st.statement}`]);
   return st;
 }
 
