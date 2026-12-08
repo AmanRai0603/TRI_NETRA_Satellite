@@ -76,8 +76,10 @@ firmware (`make -C fsw obc`), QEMU, the engine in WebAssembly (`tools/engine_was
     'ake_los_p9973': 12, 'power_mean': 12} != {... 'ape_los_p9973': 0, 'ake_los_p9973': 0 ...}`. The test holds the
     committed `matlab_sils/store/pipeline/ais_img_3u/mc/summary.json` to "APE and AKE met in 0 of 12"; the file, last
     written by the S13.16 checkpoint (4c265991, "design loop in progress (partial, not a result)"), now meets them in
-    12 of 12. S8.16 did not touch it; this failure was not in the list of known ones and is the stored campaign's, for
-    the owner (which of the two is today's evidence).
+    12 of 12. That file is not partial: it is the MC of the final S13.16 loop (11 iterations, `loop.json`; selection
+    `mtq_fmr_rcs`, not feasible on mass), written before that checkpoint and unchanged by the loop's end. The test's
+    pin was S12.19's mtq_fmr result; it now pins S13.16's (commit after the merge), and `tests/test_design_build.py`
+    passes, 12 of 12. A recorded result, not a tuned one: the closures stay 'fail' because the selection is infeasible.
   - Four tests skipped (the runner's quiet output does not name them; not chased). The other 26 checks are ok, among them
     offline-pages, structure, release, engine-wasm, done-when and groupcode, which the removals touched.
 - **`python3 tools/golden.py check`** (one engine crate changed: `adcs-sim`'s refusal text names
@@ -143,8 +145,6 @@ Build, Release, a release that fails its checks going back with its reasons.
 - **`tools/release_notes.py --check` now says the notes are not what the records make:** the published 1.0.0 notes
   (`docs/RELEASE_NOTES.md`, the release workflow's body) keep the shipping table the tool no longer makes. Not
   regenerated: they are 1.0.0's notes, to be written again for 2.0.0 (S17).
-- **`test_design_build.DesignBuild.test_the_health_map` fails** on the stored ais_img_3u campaign (§2), not listed among
-  the known failures before S8.16.
 - **The relations crate's WebAssembly face has no consumer now**, and nothing compares it with the interpreter in a
   browser (the test apps did). It is still generated and built.
 - **The kits ship the shell without the engine** (S8.14): a kit's page cannot fly a case; `tools/engine_wasm.py page`
@@ -157,7 +157,24 @@ Build, Release, a release that fails its checks going back with its reasons.
 
 ## 6 · What S8 cost (the token ledger)
 
-TOKEN-LEDGER
+`python3 tools/tokens.py ledger --stage S8` (recorded at the end of S8.16; the rows recorded as S8 also hold S13.16's
+agents, which ran in the same days):
+
+| stage | kind | tier | agents | tokens | weighted |
+|---|---|---|---:|---:|---:|
+| S8 | code | deep | 1 | 96 k | 481 k |
+| S8 | code | standard | 1 | 212 k | 637 k |
+| S8 | decide | deep | 2 | 236 k | 1.18 M |
+| S8 | page | deep | 1 | 98 k | 490 k |
+| S8 | page | standard | 2 | 442 k | 1.33 M |
+| S8 | run | deep | 1 | 340 k | 1.70 M |
+| S8 | run | standard | 3 | 578 k | 1.74 M |
+| S8 | unclassified | deep | 6 | 1.10 M | 5.51 M |
+| S8 | unclassified | standard | 6 | 1.23 M | 3.69 M |
+
+23 agents, about 16.7 M weighted; 2.90 M weighted would have been saved on the policy's tiers. The main session
+(`tools/tokens.py report`), 6 to 8 Dec, shared with S13.16: about 22.9 M weighted. Its context ran above 200 k in 458
+of 1,573 replies over the whole session, and 31 cold wakes cost 17 % of it: hand over to a new session sooner.
 
 ## 7 · What you are asked
 
