@@ -4,8 +4,7 @@
 // (listed from the design, flown through `adcs campaign` as the app's child with progress, their summary read from the store), a
 // one-parameter sweep of a case (`--set key=value` per point; its table and one metric plotted against the parameter) and soft OILS
 // (the flight software on the emulated OBC, with its CPU load and deadline margin). Each says by name that it needs the installed app.
-// The same code path as the earlier
-// screens (design/js/app_app.js, still at /legacy): it uses the installed app's routes (POST /v1/run, GET /v1/runs, /v1/run,
+// It uses the installed app's routes (POST /v1/run, GET /v1/runs, /v1/run,
 // /v1/figures, /v1/figure, /v1/report, /v1/export) and none of its own. From file:// the page flies the Rust flight software in the
 // browser with the engine it carries (S8.14, design/js/run_page.js), and says by name what it cannot fly.
 //   runTab(model, ctx)   ctx: { mode: "app" | "page", fingerprint: the open design's, screen(name) }

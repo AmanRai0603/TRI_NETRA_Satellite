@@ -56,7 +56,7 @@ steps = [
   { target = "[data-tab=\"People\"]", title = "People", text = "Add yourself as lead, your stage owners and authors. Names must be typed as they type them in the apps." },
   { target = "[data-tab=\"Progress\"]", title = "Progress", text = "Every node's work, signatures, problems and evidence debt, and what changed since the last release." },
   { target = "[data-tab=\"Assemble\"]", title = "Assemble", text = "The checks across your nodes, the stage signatures, and why each node is not yet confirmed." },
-  { target = "[data-tab=\"Release\"]", title = "Release", text = "Seal the group's release (only the lead), compare releases, re-issue a node, import node forms." },
+  { target = "[data-tab=\"Release\"]", title = "Release", text = "Seal the group's release (only the lead), compare releases, re-issue a node." },
 ]
 
 [tour.shell-start]

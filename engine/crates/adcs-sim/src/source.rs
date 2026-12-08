@@ -56,7 +56,7 @@ fn semver(v: &str) -> Option<(u64, u64, u64)> {
 /// toolbox or no application version was built before designs said what they need, and is
 /// refused too: rebuilding it writes both.
 pub fn cannot_run(meta: &BTreeMap<String, String>) -> Option<String> {
-    let rebuild = "rebuild it (python3 tools/seed_design.py, or tools/group.py merge)";
+    let rebuild = "rebuild it (python3 tools/design_build.py, or tools/seed_design.py)";
     match meta.get("toolbox").map(String::as_str) {
         None | Some("") => return Some(format!("it names no toolbox: built before designs said what they need; {rebuild}")),
         Some(t) if t != TOOLBOX => return Some(format!("it was built for the toolbox {t}; this program offers {TOOLBOX}")),
@@ -119,7 +119,7 @@ impl Design {
             return Err(bad(format!("a {} file, not a design database", meta.get("format").map(String::as_str).unwrap_or("?"))));
         }
         let v: u32 = meta.get("format_version").and_then(|v| v.parse().ok()).unwrap_or(0);
-        if v < 2 { return Err(bad(format!("format version {v} holds no engine inputs: rebuild it (python3 tools/seed_design.py, or tools/group.py merge)"))); }
+        if v < 2 { return Err(bad(format!("format version {v} holds no engine inputs: rebuild it (python3 tools/design_build.py, or tools/seed_design.py)"))); }
         if let Some(why) = cannot_run(&meta) { return Err(bad(format!("this program cannot run it: {why}"))); }
         Ok(())
     }

@@ -3,7 +3,7 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 export const MANUAL = {
  "images": {
-  "journey": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDI1MCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iMjUwIiBmb250LWZhbWlseT0iSW50ZXIsIEFyaWFsLCBzYW5zLXNlcmlmIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRoZSBqb3VybmV5IG9mIGEgbm9kZSI+CjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZmZmZmYiLz4KPGRlZnM+PG1hcmtlciBpZD0iYSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzQ3NTU2OSIvPjwvbWFya2VyPjwvZGVmcz4KPHRleHQgeD0iNTAwLjAiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMGYxNzJhIj5Gcm9tIGFuIGF1dGhvciB0byBhIHJlbGVhc2U8L3RleHQ+CjxyZWN0IHg9IjIxIiB5PSI0NiIgd2lkdGg9IjExOCIgaGVpZ2h0PSI5MiIgcng9IjEwIiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjgwIiB5PSI3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzBmMTcyYSI+MSBXcml0ZTwvdGV4dD4KPHRleHQgeD0iODAiIHk9IjEwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzMzNDE1NSI+YXV0aG9yPC90ZXh0Pgo8dGV4dCB4PSI4MCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIj5ub2RlIGFwcDwvdGV4dD4KPHJlY3QgeD0iMTYxIiB5PSI0NiIgd2lkdGg9IjExOCIgaGVpZ2h0PSI5MiIgcng9IjEwIiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjIyMCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwZjE3MmEiPjIgQ2hlY2s8L3RleHQ+Cjx0ZXh0IHg9IjIyMCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5zZWNvbmQgZW5naW5lZXI8L3RleHQ+Cjx0ZXh0IHg9IjIyMCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIj5ub2RlIGFwcDwvdGV4dD4KPGxpbmUgeDE9IjE0MSIgeTE9IjkyLjAiIHgyPSIxNTkiIHkyPSI5Mi4wIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjMwMSIgeT0iNDYiIHdpZHRoPSIxMTgiIGhlaWdodD0iOTIiIHJ4PSIxMCIgZmlsbD0iI2VkZTlmZSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8dGV4dCB4PSIzNjAiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMGYxNzJhIj4zIFNpZ24gc3RhZ2U8L3RleHQ+Cjx0ZXh0IHg9IjM2MCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5zdGFnZSBvd25lcjwvdGV4dD4KPHRleHQgeD0iMzYwIiB5PSIxMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiPmdyb3VwIGFwcDwvdGV4dD4KPGxpbmUgeDE9IjI4MSIgeTE9IjkyLjAiIHgyPSIyOTkiIHkyPSI5Mi4wIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjQ0MSIgeT0iNDYiIHdpZHRoPSIxMTgiIGhlaWdodD0iOTIiIHJ4PSIxMCIgZmlsbD0iI2VkZTlmZSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8dGV4dCB4PSI1MDAiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMGYxNzJhIj40IFNlYWw8L3RleHQ+Cjx0ZXh0IHg9IjUwMCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5ncm91cCBsZWFkPC90ZXh0Pgo8dGV4dCB4PSI1MDAiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY0NzQ4YiI+Z3JvdXAgYXBwPC90ZXh0Pgo8bGluZSB4MT0iNDIxIiB5MT0iOTIuMCIgeDI9IjQzOSIgeTI9IjkyLjAiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHJlY3QgeD0iNTgxIiB5PSI0NiIgd2lkdGg9IjExOCIgaGVpZ2h0PSI5MiIgcng9IjEwIiBmaWxsPSIjZjFmNWY5IiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjY0MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwZjE3MmEiPjUgQnVpbGQ8L3RleHQ+Cjx0ZXh0IHg9IjY0MCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5kZXZlbG9wZXIgdGVhbTwvdGV4dD4KPHRleHQgeD0iNjQwIiB5PSIxMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiPnJlcG9zaXRvcnk8L3RleHQ+CjxsaW5lIHgxPSI1NjEiIHkxPSI5Mi4wIiB4Mj0iNTc5IiB5Mj0iOTIuMCIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cmVjdCB4PSI3MjEiIHk9IjQ2IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjkyIiByeD0iMTAiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iNzgwIiB5PSI3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzBmMTcyYSI+NiBBY2NlcHQ8L3RleHQ+Cjx0ZXh0IHg9Ijc4MCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5ncm91cCBsZWFkPC90ZXh0Pgo8dGV4dCB4PSI3ODAiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY0NzQ4YiI+dGVzdCBhcHA8L3RleHQ+CjxsaW5lIHgxPSI3MDEiIHkxPSI5Mi4wIiB4Mj0iNzE5IiB5Mj0iOTIuMCIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cmVjdCB4PSI4NjEiIHk9IjQ2IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjkyIiByeD0iMTAiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iOTIwIiB5PSI3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzBmMTcyYSI+NyBSZWxlYXNlPC90ZXh0Pgo8dGV4dCB4PSI5MjAiIHk9IjEwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzMzNDE1NSI+b3duZXI8L3RleHQ+Cjx0ZXh0IHg9IjkyMCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIj5tYWluPC90ZXh0Pgo8bGluZSB4MT0iODQxIiB5MT0iOTIuMCIgeDI9Ijg1OSIgeTI9IjkyLjAiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTIyMCwxMzggVjE3MiBIODAgVjE0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+Cjx0ZXh0IHg9IjE1MCIgeT0iMTY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNDc1NTY5Ij5hbiBlZGl0IHRha2VzIHRoZSBzaWduYXR1cmUgb2ZmPC90ZXh0Pgo8cGF0aCBkPSJNNTAwLDEzOCBWMjA4IEg4MCBWMTQyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHRleHQgeD0iMjkwIiB5PSIyMDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM0NzU1NjkiPnJlLWlzc3VlIG9wZW5zIGEgc2VhbGVkIG5vZGUgYWdhaW48L3RleHQ+CjxwYXRoIGQ9Ik03ODAsMTM4IFYxNzIgSDUwMCBWMTQyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHRleHQgeD0iNjQwIiB5PSIxNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM0NzU1NjkiPm5vdCBhY2NlcHRlZDogYmFjayB3aXRoIHJlYXNvbnM8L3RleHQ+Cjwvc3ZnPgo="
+  "journey": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDI1MCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iMjUwIiBmb250LWZhbWlseT0iSW50ZXIsIEFyaWFsLCBzYW5zLXNlcmlmIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRoZSBqb3VybmV5IG9mIGEgbm9kZSI+CjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZmZmZmYiLz4KPGRlZnM+PG1hcmtlciBpZD0iYSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iIzQ3NTU2OSIvPjwvbWFya2VyPjwvZGVmcz4KPHRleHQgeD0iNTAwLjAiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMGYxNzJhIj5Gcm9tIGFuIGF1dGhvciB0byBhIHJlbGVhc2U8L3RleHQ+CjxyZWN0IHg9IjkxIiB5PSI0NiIgd2lkdGg9IjExOCIgaGVpZ2h0PSI5MiIgcng9IjEwIiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjE1MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwZjE3MmEiPjEgV3JpdGU8L3RleHQ+Cjx0ZXh0IHg9IjE1MCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5hdXRob3I8L3RleHQ+Cjx0ZXh0IHg9IjE1MCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIj5ub2RlIGFwcDwvdGV4dD4KPHJlY3QgeD0iMjMxIiB5PSI0NiIgd2lkdGg9IjExOCIgaGVpZ2h0PSI5MiIgcng9IjEwIiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjI5MCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwZjE3MmEiPjIgQ2hlY2s8L3RleHQ+Cjx0ZXh0IHg9IjI5MCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5zZWNvbmQgZW5naW5lZXI8L3RleHQ+Cjx0ZXh0IHg9IjI5MCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIj5ub2RlIGFwcDwvdGV4dD4KPGxpbmUgeDE9IjIxMSIgeTE9IjkyLjAiIHgyPSIyMjkiIHkyPSI5Mi4wIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjM3MSIgeT0iNDYiIHdpZHRoPSIxMTgiIGhlaWdodD0iOTIiIHJ4PSIxMCIgZmlsbD0iI2VkZTlmZSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8dGV4dCB4PSI0MzAiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMGYxNzJhIj4zIFNpZ24gc3RhZ2U8L3RleHQ+Cjx0ZXh0IHg9IjQzMCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5zdGFnZSBvd25lcjwvdGV4dD4KPHRleHQgeD0iNDMwIiB5PSIxMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiPmdyb3VwIGFwcDwvdGV4dD4KPGxpbmUgeDE9IjM1MSIgeTE9IjkyLjAiIHgyPSIzNjkiIHkyPSI5Mi4wIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjUxMSIgeT0iNDYiIHdpZHRoPSIxMTgiIGhlaWdodD0iOTIiIHJ4PSIxMCIgZmlsbD0iI2VkZTlmZSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8dGV4dCB4PSI1NzAiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMGYxNzJhIj40IFNlYWw8L3RleHQ+Cjx0ZXh0IHg9IjU3MCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5ncm91cCBsZWFkPC90ZXh0Pgo8dGV4dCB4PSI1NzAiIHk9IjEyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY0NzQ4YiI+Z3JvdXAgYXBwPC90ZXh0Pgo8bGluZSB4MT0iNDkxIiB5MT0iOTIuMCIgeDI9IjUwOSIgeTI9IjkyLjAiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHJlY3QgeD0iNjUxIiB5PSI0NiIgd2lkdGg9IjExOCIgaGVpZ2h0PSI5MiIgcng9IjEwIiBmaWxsPSIjZjFmNWY5IiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjcxMCIgeT0iNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwZjE3MmEiPjUgQnVpbGQ8L3RleHQ+Cjx0ZXh0IHg9IjcxMCIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMzM0MTU1Ij5kZXZlbG9wZXIgdGVhbTwvdGV4dD4KPHRleHQgeD0iNzEwIiB5PSIxMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OGIiPnJlcG9zaXRvcnk8L3RleHQ+CjxsaW5lIHgxPSI2MzEiIHkxPSI5Mi4wIiB4Mj0iNjQ5IiB5Mj0iOTIuMCIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cmVjdCB4PSI3OTEiIHk9IjQ2IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjkyIiByeD0iMTAiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iODUwIiB5PSI3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzBmMTcyYSI+NiBSZWxlYXNlPC90ZXh0Pgo8dGV4dCB4PSI4NTAiIHk9IjEwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzMzNDE1NSI+b3duZXI8L3RleHQ+Cjx0ZXh0IHg9Ijg1MCIgeT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjQ3NDhiIj5tYWluPC90ZXh0Pgo8bGluZSB4MT0iNzcxIiB5MT0iOTIuMCIgeDI9Ijc4OSIgeTI9IjkyLjAiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTI5MCwxMzggVjE3MiBIMTUwIFYxNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSIyMjAiIHk9IjE2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQ3NTU2OSI+YW4gZWRpdCB0YWtlcyB0aGUgc2lnbmF0dXJlIG9mZjwvdGV4dD4KPHBhdGggZD0iTTU3MCwxMzggVjIwOCBIMTUwIFYxNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSIzNjAiIHk9IjIwMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQ3NTU2OSI+cmUtaXNzdWUgb3BlbnMgYSBzZWFsZWQgbm9kZSBhZ2FpbjwvdGV4dD4KPHBhdGggZD0iTTcxMCwxMzggVjE3MiBINTcwIFYxNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSI2NDAiIHk9IjE2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzQ3NTU2OSI+ZmFpbHMgaXRzIGNoZWNrczogYmFjayB3aXRoIHJlYXNvbnM8L3RleHQ+Cjwvc3ZnPgo="
  },
  "pages": [
   {
@@ -230,7 +230,7 @@ export const MANUAL = {
        [
         [
          "t",
-         "the group's code generated from its pseudocode, tested against its test vectors, in a test app"
+         "the group's code generated from its pseudocode, tested against its test vectors, or the release sent back with what is wrong"
         ]
        ]
       ],
@@ -238,33 +238,7 @@ export const MANUAL = {
        [
         [
          "t",
-         "6 Accept"
-        ]
-       ],
-       [
-        [
-         "t",
-         "the group lead"
-        ]
-       ],
-       [
-        [
-         "t",
-         "the test app"
-        ]
-       ],
-       [
-        [
-         "t",
-         "the group accepted, or sent back with what is wrong"
-        ]
-       ]
-      ],
-      [
-       [
-        [
-         "t",
-         "7 Release"
+         "6 Release"
         ]
        ],
        [
@@ -293,7 +267,7 @@ export const MANUAL = {
      [
       [
        "t",
-       "Every step can be undone by the one before it: an edit takes a signature off, a re-issue opens a sealed node again, and a group that is not accepted goes back with its reasons."
+       "Every step can be undone by the one before it: an edit takes a signature off, a re-issue opens a sealed node again, and a release that fails its checks goes back with its reasons."
       ]
      ]
     ],
@@ -1211,35 +1185,6 @@ export const MANUAL = {
      [
       [
        "b",
-       "Accepting the delivery."
-      ],
-      [
-       "t",
-       " After you seal, the developer side tests your release and delivers it: your group's code generated from your nodes, its tests run, a test app, and a note, all in "
-      ],
-      [
-       "code",
-       "deliveries/"
-      ],
-      [
-       "t",
-       ". Open the test app from disk and see every test vector pass in it. Then "
-      ],
-      [
-       "b",
-       "Release → Deliveries → Accept…"
-      ],
-      [
-       "t",
-       ". Your acceptance names this release and this delivery; a later release needs its own. A group whose lead has not accepted ships visibly UNCONFIRMED, named in the release notes. Groups go through in five waves, the groups yours reads first."
-      ]
-     ]
-    ],
-    [
-     "p",
-     [
-      [
-       "b",
        "After a release."
       ],
       [
@@ -1260,15 +1205,7 @@ export const MANUAL = {
       ],
       [
        "t",
-       " shows what changed between two releases, or since the last one. "
-      ],
-      [
-       "b",
-       "Import node forms"
-      ],
-      [
-       "t",
-       " takes today's node forms into your node files, keeping what authors typed."
+       " shows what changed between two releases, or since the last one."
       ]
      ]
     ],
@@ -1458,7 +1395,7 @@ export const MANUAL = {
       ],
       [
        "t",
-       " the developer team turns each group's sealed release into tested software: it checks the release, generates every computing row's code from its pseudocode, tests it against the release's own test vectors, and hands the group a test app to accept."
+       " the developer team turns each group's sealed release into tested software: it checks the release, generates every computing row's code from its pseudocode, and tests it against the release's own test vectors."
       ]
      ]
     ],
@@ -1540,15 +1477,7 @@ export const MANUAL = {
       ],
       [
        "t",
-       " The release is merged into "
-      ],
-      [
-       "code",
-       "design.tndb"
-      ],
-      [
-       "t",
-       ", every computing row's code is generated from its pseudocode (Rust for the engine, MATLAB for the twin) and tested against the release's test vectors, the C and Rust flight software are held to the pseudocode interpreter, and the group gets a test app to accept."
+       " Every computing row's code is generated from its pseudocode (Rust for the engine, MATLAB for the twin) and tested against the release's test vectors, and the C and Rust flight software are held to the pseudocode interpreter. A release that fails goes back to its group, with why."
       ]
      ]
     ],
@@ -1751,7 +1680,7 @@ export const MANUAL = {
        ],
        [
         "t",
-        " is a node form sent to the developer team, or a word with the group lead who owns the node."
+        " is a word with the group lead who owns the node."
        ]
       ],
       [
@@ -2175,28 +2104,6 @@ export const MANUAL = {
         [
          "t",
          "Open a sealed node again, as it is or as a release had it"
-        ]
-       ]
-      ],
-      [
-       [
-        [
-         "t",
-         "Node form"
-        ]
-       ],
-       [
-        [
-         "t",
-         "Today's request file ("
-        ],
-        [
-         "code",
-         "adcs-node-form/1"
-        ],
-        [
-         "t",
-         "), which the group app can import"
         ]
        ]
       ],
@@ -4091,7 +3998,7 @@ export const MANUAL = {
     },
     {
      "target": "[data-tab=\"Release\"]",
-     "text": "Seal the group's release (only the lead), compare releases, re-issue a node, import node forms.",
+     "text": "Seal the group's release (only the lead), compare releases, re-issue a node.",
      "title": "Release"
     }
    ]

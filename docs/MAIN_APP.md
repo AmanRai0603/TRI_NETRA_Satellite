@@ -17,7 +17,7 @@ The design database is the one cupboard. The engine used to take its ingredients
 | `design_case` | every case row by row: its line exactly as written, its fields, and the node that declares the value (`spec/plan/case_inputs.toml`) | `tools/design_inputs.py`, from `matlab_sils/cases/*.csv` |
 | `engine_input` | every other file the engine reads under `data/` (scenarios, products, parts, algorithms, the catalogue, the classes), its bytes and their fingerprint (FNV-1a 64, as a run records it) | the same, from `matlab_sils/data/` |
 
-`meta.inputs_fingerprint` is one hash over all of them. `tools/seed_design.py` and `tools/group.py merge` both fill them, so a merged design flies; a version-1 database is upgraded by `tools/tndb.py` (a copy kept beside it) and refilled at the next seed or merge.
+`meta.inputs_fingerprint` is one hash over all of them. `tools/seed_design.py` and `tools/design_build.py` both fill them, so a built design flies (the 1.0 `tools/group.py merge` did too, until S8.16 removed it); a version-1 database is upgraded by `tools/tndb.py` (a copy kept beside it) and refilled at the next seed or build.
 
 ## Flying from it
 
@@ -77,6 +77,6 @@ with d.open() as db:
 
 ## The app's page
 
-Built by `tools/pages.py app` from `design/pages/app.template.html` and `design/js/app_app.js` with the one component set (`tn_ui.js`, `tn.css`) into `engine/crates/trinetra-app/src/page.html`, which the program carries inside it; `tools/pages.py check` holds it to a fresh build. Tabs: **Fly** (case and scenario from the database, verdicts, figures, the report as PDF or HTML, export), **Runs** (every run kept, its input hash and what differs, its figures and report), **Design** (the groups, and a case as the database holds it, value by value with its node).
+The app serves one page, the application's shell (`apps/TRI-NETRA.html`, docs/S8_INVENTORY.md), built by `tools/pages.py app` from `design/pages/shell.template.html` and `design/js/shell_app.js` with the one component set (`tn_ui.js`, `tn.css`) into `engine/crates/trinetra-app/src/shell.html`, which the program carries inside it; `tools/pages.py check` holds it to a fresh build. Flying, runs, figures and reports are in its Explore workspace (Run). The earlier page with its three tabs (Fly, Runs, Design; `app.template.html`, `app_app.js`, `page.html`, served at `/legacy`) was removed in S8.16.
 
 Routes: `GET /v1/design`, `GET /v1/design/case?case=C`, besides the flying and run routes listed at the head of `engine/crates/trinetra-app/src/routes.rs`.

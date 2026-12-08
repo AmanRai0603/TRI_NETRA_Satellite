@@ -5,8 +5,8 @@ fetched from anywhere, built from a template in design/pages/.
     python3 tools/pages.py build [--out DIR]   write every page (default build/pages/)
     python3 tools/pages.py check               build into a scratch folder and hold every page to
                                                the rules below; changes nothing
-    python3 tools/pages.py app [--check]       write (or check) the desktop app's pages into its crate
-                                               (engine/crates/trinetra-app/src/page.html and shell.html, compiled in)
+    python3 tools/pages.py app [--check]       write (or check) the installed app's page into its crate
+                                               (engine/crates/trinetra-app/src/shell.html, compiled in)
 
 The shell (S8.2) is written under the output folder as apps/TRI-NETRA.html: the same file the installed
 app serves at /.
@@ -27,7 +27,7 @@ The rules (check):
     - each module of a page runs in a scope of its own, and takes from the others only what they export.
 
 Built pages are not committed (they are built in CI and shipped in the kits), but for one: the
-desktop app's, which the program carries inside it, so it is written into the app's crate and
+shell, which the installed app carries inside it, so it is written into the app's crate and
 `check` holds it to a fresh build. The browser tests (tests/browser/*.test.mjs) run against a fresh build.
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
@@ -45,13 +45,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 from common import write_text  # noqa: E402
 
 PAGES = {"files": "design/pages/files.template.html", "group": "design/pages/group.template.html",
-         "node": "design/pages/node.template.html", "testapp": "design/pages/testapp.template.html",
-         "app": "design/pages/app.template.html", "shell": "design/pages/shell.template.html"}
+         "node": "design/pages/node.template.html", "shell": "design/pages/shell.template.html"}
 # where a built page is written under the output folder: the shell is apps/TRI-NETRA.html (S8.2), the rest by name
 OUT_NAMES = {"shell": "apps/TRI-NETRA.html"}
-# the desktop app serves its page from inside the program: built into the crate, and checked to be current
-APP_PAGE = ROOT / "engine" / "crates" / "trinetra-app" / "src" / "page.html"
-# ... and so does the shell, the one application's page (served at /; the earlier screens stay at /legacy until S8.16)
+# the installed app serves the shell, the one application's page, from inside the program (at /): built into the crate,
+# and checked to be current (its earlier screens, /legacy, were removed in S8.16)
 SHELL_PAGE = ROOT / "engine" / "crates" / "trinetra-app" / "src" / "shell.html"
 VENDOR = ROOT / "design" / "vendor"
 OUT = ROOT / "build" / "pages"
@@ -198,8 +196,6 @@ def build_page(template, files):
             return sqlite()
         if kind == "generated":
             return "<!--GENERATED-->"
-        if kind == "data":       # a place for data a later step fills in (tools/groupcode.py deliver)
-            return f'<script type="application/json" id="{arg}">null</script>'
         if kind == "blob":
             return f'<script type="text/plain" id="{arg}"></script>'
         raise PageError(f"{template}: no directive tn:{kind}")
@@ -255,19 +251,19 @@ def main(argv=None):
     b = sub.add_parser("build", help="write every page")
     b.add_argument("--out", default=str(OUT))
     sub.add_parser("check", help="build into a scratch folder and hold every page to the rules")
-    ap_ = sub.add_parser("app", help="write (or check) the desktop app's page into its crate")
+    ap_ = sub.add_parser("app", help="write (or check) the installed app's page (the shell) into its crate")
     ap_.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "app":
             with tempfile.TemporaryDirectory() as d:
                 w = build(d)
-                made = {APP_PAGE: w["app"][0].read_text(), SHELL_PAGE: w["shell"][0].read_text()}
+                made = {SHELL_PAGE: w["shell"][0].read_text()}
             if a.check:
                 for target, page in made.items():
                     if not target.is_file() or target.read_text() != page:
                         raise PageError(f"{target.relative_to(ROOT)} is stale: python3 tools/pages.py app")
-                print("pages: the app's pages (the shell and the earlier screens) are current")
+                print("pages: the app's page (the shell) is current")
             else:
                 for target, page in made.items():
                     write_text(target, page)
@@ -278,11 +274,11 @@ def main(argv=None):
         else:
             with tempfile.TemporaryDirectory() as d:
                 w = build(d)
-                made = {APP_PAGE: w["app"][0].read_text(), SHELL_PAGE: w["shell"][0].read_text()}
+                made = {SHELL_PAGE: w["shell"][0].read_text()}
             for target, page in made.items():
                 if not target.is_file() or target.read_text() != page:
                     raise PageError(f"{target.relative_to(ROOT)} is not the app page a fresh build makes: python3 tools/pages.py app")
-            print(f"pages: {len(w)} page(s) built and checked: vendored files pinned, one component set, no outside hosts; the app's pages are current")
+            print(f"pages: {len(w)} page(s) built and checked: vendored files pinned, one component set, no outside hosts; the app's page is current")
     except PageError as e:
         for line in str(e).splitlines():
             print("pages: " + line, file=sys.stderr)

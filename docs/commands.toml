@@ -1177,14 +1177,14 @@ undo = "Delete build/pages/."
 [[command]]
 tool = "groupcode.py"
 name = "groupcode"
-usage = "python3 tools/groupcode.py wire [--design DIR] [--check] | deliver [--out DIR]"
-what = "Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from the merged releases or from the design as seeded and carried; deliver builds a test app per group, with the WebAssembly of the relations crate. The code itself is generated from the wiring by tools/engine_build.py gen (engine/crates/adcs-relations and +asils/+relations, folded with the design's relations, each relation once; S7.16) and tested by cargo test -p adcs-relations."
-steps = ["wire: read the design's nodes, group their pseudocode, refuse a function written two ways", "deliver: build the relations crate for wasm32-unknown-unknown and one offline test app per group"]
-reads = ["DIR/design.tndb or the seeded and carried design", "design/groups/", "engine/crates/adcs-relations/src/wasm.rs (the test apps' names)"]
-writes = ["design/groups/", "dist/test-apps/ (deliver)"]
-runs = ["node", "cargo build --target wasm32-unknown-unknown -p adcs-relations (deliver)"]
+usage = "python3 tools/groupcode.py wire [--design DIR] [--check]"
+what = "Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from a design folder's design.tndb or from the design as seeded and carried (the test apps that deliver built were removed in S8.16). The code itself is generated from the wiring by tools/engine_build.py gen (engine/crates/adcs-relations and +asils/+relations, folded with the design's relations, each relation once; S7.16) and tested by cargo test -p adcs-relations."
+steps = ["wire: read the design's nodes, group their pseudocode, refuse a function written two ways"]
+reads = ["DIR/design.tndb or the seeded and carried design", "design/groups/"]
+writes = ["design/groups/"]
+runs = ["node"]
 checks = "wire --check: the wiring is current (tools/engine_build.py gen --check holds the code generated from it)"
-undo = "wire writes generated files only: `git checkout -- design/groups` puts back the committed ones, or run it again. deliver: delete dist/test-apps/."
+undo = "wire writes generated files only: `git checkout -- design/groups` puts back the committed ones, or run it again."
 
 [[command]]
 tool = "engine_wasm.py"
@@ -1213,26 +1213,14 @@ undo = "It writes nothing."
 [[command]]
 tool = "group.py"
 name = "group"
-usage = "python3 tools/group.py check DIR | list DIR | verify DIR | merge DIR [--require-all] | impact DIR NODE"
-what = "The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; merge takes every latest release into design.tndb with the catalogue of every output (the contract at every group boundary); impact lists who reads a node, across groups."
-steps = ["read every group file", "read every node file and compare it with its group", "list every problem", "verify: check every group's latest release with tools/release.py and against the folder", "merge: write every latest release into design.tndb with the catalogue of outputs, keeping the previous one as design.tndb.prev", "impact: follow the edges from a node across groups"]
+usage = "python3 tools/group.py check DIR | list DIR | verify DIR | impact DIR NODE"
+what = "The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; impact lists who reads a node, across groups."
+steps = ["read every group file", "read every node file and compare it with its group", "list every problem", "verify: check every group's latest release with tools/release.py and against the folder", "impact: follow the edges from a node across groups"]
 reads = ["DIR/structure/", "DIR/nodes/", "DIR/releases/"]
-writes = ["DIR/design.tndb (merge only)", "DIR/design.tndb.prev (merge only)"]
+writes = []
 runs = []
-checks = "the structure rules over a design folder; verify: a release against its group; merge: every group's latest release"
-undo = "check, list, verify, impact: nothing. merge: delete or restore the design.tndb it wrote (it keeps the previous one as design.tndb.prev)."
-
-[[command]]
-tool = "delivery.py"
-name = "delivery"
-usage = "python3 tools/delivery.py deliver DIR [GROUP ...] [--wave A..E] [--no-test] [--out-of-order REASON] | status DIR [--json] | ship DIR [--out FILE] [--require-accepted]"
-what = "Test, deliver, accept, ship (docs/RELEASE_PLAN.md P12, docs/DELIVERY.md): a group's sealed release delivered in its wave's order, with its generated code checked to be the release's, its tests run, its test app and a note; its lead accepts it in the group app; the shipping record says, group by group, who accepted which version, and which group ships visibly UNCONFIRMED and why."
-steps = ["deliver: verify the releases (tools/group.py verify) and the wave order", "merge every release into design.tndb", "check the generated code is the release's wiring (tools/groupcode.py)", "run the group's tests (cargo test -p adcs-relations)", "build its test app", "write deliveries/<group>-<version>.delivery.json and .md", "status: released, delivered, accepted, wave by wave", "ship: the shipping record (JSON and Markdown)"]
-reads = ["DIR/structure/", "DIR/releases/", "DIR/deliveries/", "design/groups/", "design/groups.toml"]
-writes = ["DIR/design.tndb (deliver)", "DIR/deliveries/<group>-<version>.delivery.json, .md, .test-app.html (deliver)", "FILE and FILE.md (ship --out)"]
-runs = ["cargo test -p adcs-relations", "cargo build --target wasm32-unknown-unknown -p adcs-relations"]
-checks = "the release passes verify; earlier waves delivered first; the generated code is the release's; the tests pass (recorded); an acceptance is by the lead and names the release's and the delivery's fingerprints"
-undo = "deliver: delete the delivery's three files from deliveries/ (and restore design.tndb.prev). status: nothing. ship: delete the files it wrote. An acceptance is a signature in the group file; a later release needs its own."
+checks = "the structure rules over a design folder; verify: a release against its group"
+undo = "It writes nothing."
 
 [[command]]
 tool = "evaluate.py"
@@ -1261,13 +1249,13 @@ undo = "It re-flies stored runs: `git checkout -- matlab_sils/store results` put
 [[command]]
 tool = "release_notes.py"
 name = "release-notes"
-usage = "python3 tools/release_notes.py [--design DIR] [--check]"
-what = "The release notes' generated part (docs/RELEASE_PLAN.md P14): what ships, group by group, from the shipping record (tools/delivery.py ship), and every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers."
-steps = ["make the shipping record of the design that ships (default: seeded and carried over)", "read the gap register", "write the part between the markers"]
-reads = ["docs/ADCS_GAPS.md", "DIR (a design folder)"]
+usage = "python3 tools/release_notes.py [--check]"
+what = "The release notes' generated part (docs/RELEASE_PLAN.md P14): every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.)"
+steps = ["read the gap register", "write the part between the markers"]
+reads = ["docs/ADCS_GAPS.md"]
 writes = ["docs/RELEASE_NOTES.md"]
 runs = []
-checks = "--check: the notes are what the records make; every group named accepted or UNCONFIRMED with why"
+checks = "--check: the notes are what the records make"
 undo = "It writes a generated part only: `git checkout -- docs/RELEASE_NOTES.md`."
 
 [[command]]

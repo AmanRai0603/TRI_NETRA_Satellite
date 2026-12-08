@@ -87,7 +87,7 @@ def build(out, rev="this checkout"):
     built = pages.build(out / "_pages")
     names = {"files": "TRI-NETRA Files.html", "group": "TRI-NETRA Group.html", "node": "TRI-NETRA Node.html"}
     for k, (p, _n) in built.items():
-        if k in names:                      # the app page and the test-app template run elsewhere, not from Drive
+        if k in names:                      # the shell (apps/TRI-NETRA.html) reads a 2.0 drive (D8), not this 1.0 folder
             shutil.move(str(p), out / "Apps" / names[k])
     shutil.rmtree(out / "_pages")
     seed_design.seed(out / "Design")

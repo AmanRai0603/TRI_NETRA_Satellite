@@ -619,8 +619,7 @@ data = ["converted"]
 data_why = "the example group's design holds no scenario to fly"
 installed = ["tests/test_pages.py::RunBrowser::test_fly_list_open_and_name_the_design_and_flight_image",
              "tests/browser/run.test.mjs: (b) the installed app flies a short run into a temporary store, and the Run view shows it",
-             "tests/browser/run.test.mjs: (d) the installed app flies the C flight software too",
-             "tests/test_design_source.py::Inputs::test_the_app_page_flies_and_draws_from_the_database"]
+             "tests/browser/run.test.mjs: (d) the installed app flies the C flight software too"]
 page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_the_native_engines_run",
         "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_webassembly_equals_the_native_engine_as_dr_vv_003_states",
         "tests/test_engine_wasm.py::EngineWasm::test_a_flight_in_a_page_has_the_installed_runs_figures_and_report",
@@ -629,7 +628,7 @@ page = ["tests/test_pages.py::WasmRunBrowser::test_a_case_flown_in_the_page_is_t
 page_refuses = ["tests/browser/wasmrun.test.mjs: (a) from file://, the page flies a case itself and names what it cannot fly",
                 "tests/browser/run.test.mjs: (a) from file://, the Run view says flying needs the installed app"]
 page_refuses_why = "D2: the C flight software is the installed app's (not compiled for WebAssembly); a page without the engine says flying needs the app"
-note = "S8.15b: a run flown in the page has its figures and report and is kept in the browser's storage (not bit for bit: every verdict equal, every metric within 5 %, DR-vv-003). test_the_app_page_flies_and_draws_from_the_database drives the desktop app's old page (tests/browser/app.test.mjs), which S8.16 removes."
+note = "S8.15b: a run flown in the page has its figures and report and is kept in the browser's storage (not bit for bit: every verdict equal, every metric within 5 %, DR-vv-003). S8.16 removed the desktop app's old page and its test (test_the_app_page_flies_and_draws_from_the_database, tests/browser/app.test.mjs); the run view's own tests above drive the line installed."
 
 [[line]]
 id = "S8.6"

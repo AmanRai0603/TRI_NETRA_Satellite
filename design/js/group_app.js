@@ -3,20 +3,20 @@
 // what, inputs from other groups), its nodes, stages and stage owners, people and who authors what
 // (issuing node files), contracts at its boundary, change requests both ways, and its history; and
 // take it to a release: every node's progress, the group assembled with the checks across its
-// nodes, stages signed by their owners, comments, releases sealed, compared and re-issued from,
-// node forms imported. Every change is an action (structure.js, release.js): its impact is shown
+// nodes, stages signed by their owners, comments, releases sealed, compared and re-issued from.
+// Every change is an action (structure.js, release.js): its impact is shown
 // before it is done, a block stops it, and it changes every file it touches or none.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { Journal, FileRefused } from "./tnfile.js";
 import { Workspace, integrity, summary, readersOutside, readersInside, inputsFromOutside, requestsTo, STRUCTURE, NODES } from "./structure.js";
-import { Releases, compare, nowNodes, parseForm, RELEASES } from "./release.js";
+import { Releases, compare, nowNodes, RELEASES } from "./release.js";
 import { renderNode } from "./node_view.js";
-import { h, fill, button, field, banner, badge, table, section, toolbar, spacer, kv, dialog, ask, toast, shell, tabs, graph, impactList, choice, checks, fileButton, manualDialog, tour, printEl } from "./tn_ui.js";
+import { h, fill, button, field, banner, badge, table, section, toolbar, spacer, kv, dialog, ask, toast, shell, tabs, graph, impactList, choice, checks, manualDialog, tour, printEl } from "./tn_ui.js";
 import { MANUAL } from "./manual.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA Group", "A group's structure and its releases: map, nodes, stages, people, contracts, change requests; progress, assemble, seal. Nothing leaves this computer.", { onHelp: () => help() });
-const RELEASE_ACTIONS = new Set(["seal", "signStage", "reissue", "comment", "import", "accept"]);
+const RELEASE_ACTIONS = new Set(["seal", "signStage", "reissue", "comment"]);
 const journal = new Journal();
 const session = crypto.getRandomValues(new Uint32Array(2)).join("-");
 const app = { SQL: null, root: null, ws: null, rel: null, asm: null, gid: null, sel: null, tab: 0, who: null, profile: null, problems: [] };
@@ -362,16 +362,7 @@ function releaseView(asm) {
       { key: "file", label: "File", mono: true }], rels, { empty: "Not sealed yet.", testid: "releases" }),
     toolbar(button(`Seal ${asm.next}…`, () => run({ type: "seal", group: asm.gid, version: asm.next }), { kind: "primary", testid: "seal" }),
       button("Compare…", () => compareDialog(asm), { disabled: !rels.length, testid: "compare" }),
-      button("Re-issue a node…", () => reissueNode(null), { testid: "reissue" }),
-      fileButton("Import node forms…", (files) => importForms(files), { accept: ".html,text/html", multiple: true, testid: "import" })),
-    section("Deliveries", table([{ key: "version", label: "Version", mono: true }, { key: "d", label: "Delivered", render: (x) => fmtTime(x.rec.delivered_at) },
-      { key: "t", label: "Tests", render: (x) => (x.rec.tests.passed ? badge("pass", "ok") : x.rec.tests.passed === false ? badge("fail", "error") : badge("not run", "warn")) },
-      { key: "v", label: "Test vectors", render: (x) => `${x.rec.code.test_vectors} (${x.rec.code.from_outside_the_code} from outside the code)` },
-      { key: "app", label: "Test app", mono: true, render: (x) => x.rec.test_app },
-      { key: "a", label: "Accepted", render: (x) => (x.accepted ? `${x.accepted.by}, ${fmtTime(x.accepted.at)}` : badge("not yet", "warn")) },
-      { key: "act", label: "", render: (x) => (x.accepted ? "" : button("Accept…", () => run({ type: "accept", group: asm.gid, version: x.version }), { testid: `accept-${x.version}`,
-        title: "Your signature: you opened the test app (deliveries/ in this folder), every vector passes, and the release is what the group meant to ship" })) }],
-    asm.deliveries, { empty: "Nothing delivered yet: the developer side delivers each sealed release (tools/delivery.py deliver), with a test app and a note in deliveries/.", testid: "deliveries" })),
+      button("Re-issue a node…", () => reissueNode(null), { testid: "reissue" })),
     h("p", { class: "tn-dim" }, `Only the lead (${asm.lead || "none yet: People → a member with the role lead"}) seals. A release is frozen in ${RELEASES}/; every node file is stamped with it and sealed until it is re-issued. A node goes in as confirmed only when someone other than its author checked it, its stage owner signed its stage as it is, the checks find nothing and, for a computing node, a test vector has its answer from outside the code; the rest go in UNCONFIRMED, each with why.`)),
   ];
 }
@@ -401,16 +392,6 @@ async function commentNode(id) {
   const body = field("Comment", { multiline: true, help: "Its author sees it on the node's Home in the node app.", testid: "f-comment" });
   const v = await form(`Comment on ${id}`, [body], "Next");
   if (v && v[0].trim()) await run({ type: "comment", group: app.gid, id, body: v[0].trim() });
-}
-
-async function importForms(files) {
-  for (const f of files) {
-    let form;
-    try { form = parseForm(await f.text()); } catch (e) { toast(`${f.name}: ${e.message}`, "error"); main.prepend(banner("error", `${f.name} was not imported.`, e.message)); continue; }
-    const id = (form.node || {}).tree_id;
-    if (!id) { toast(`${f.name}: the form names no node`, "error"); continue; }
-    await run({ type: "import", group: app.gid, id, name: f.name, form });
-  }
 }
 
 // ------------------------------------------------------------------ actions
@@ -573,4 +554,4 @@ const wasm = Uint8Array.from(atob(document.getElementById("tn-sqlite-wasm").text
 app.ready = Promise.all([window.initSqlJs({ wasmBinary: wasm }), profileId()]).then(([SQL, profile]) => { app.SQL = SQL; app.profile = profile; start(); });
 
 // for the browser tests (tests/browser/group.test.mjs) and for anyone automating the page
-window.tnGroup = { app, ready: app.ready, useFolder, openGroup, run, showGroups, importForms, select: async (id) => { app.sel = id; app.tab = 0; await showGroup(); } };
+window.tnGroup = { app, ready: app.ready, useFolder, openGroup, run, showGroups, select: async (id) => { app.sel = id; app.tab = 0; await showGroup(); } };

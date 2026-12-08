@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: TRI-NETRA's frontend agent: the offline pages (TRI-NETRA Files, Node, Group, the test apps) in design/js, design/css and design/pages, their manual (design/manual) and their browser tests (tests/browser). Use for a page change, a usability fix, help text, a tour, or a failing browser test.
+description: TRI-NETRA's frontend agent: the application (apps/TRI-NETRA.html, the shell) and the 1.0 offline pages (TRI-NETRA Files, Node, Group) in design/js, design/css and design/pages, their manual (design/manual) and their browser tests (tests/browser). Use for a page change, a usability fix, help text, a tour, or a failing browser test.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 ---

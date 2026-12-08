@@ -1,6 +1,6 @@
 """The engine's inputs, as the design database holds them (docs/RELEASE_PLAN.md P11): every case
 row by row (`design_case`) and every other file the engine reads under data/ (`engine_input`).
-tools/seed_design.py and tools/group.py merge put them into design.tndb; the engine and the app
+tools/seed_design.py and tools/design_build.py put them into design.tndb; the engine and the app
 read them from there (engine/crates/adcs-sim/src/source.rs) with the same bytes, so a run flown
 from the database has the same result id as one flown from the files.
 
