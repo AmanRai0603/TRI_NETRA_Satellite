@@ -13,7 +13,7 @@
 //!   POST /v1/drive/fs/remove?path=P[&recursive=1] a file, or a folder (an empty one, or with recursive)
 //!
 //! Every path is relative to the drive the app built today's design from, and is refused by name when it leaves the drive, is not
-//! one of the drive's own folders (groups, cases, issues, integration, results, design), or has a name no file of the drive has.
+//! one of the drive's own folders (groups, cases, issues, integration, results, design, readable), or has a name no file of the drive has.
 //! Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 use crate::http::{Request, Response};
 use serde_json::json;
@@ -21,7 +21,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 /// the folders of the drive the page may read and write
-const ROOTS: [&str; 6] = ["groups", "cases", "issues", "integration", "results", "design"];
+const ROOTS: [&str; 7] = ["groups", "cases", "issues", "integration", "results", "design", "readable"];
 /// the staging name of a file being put, beside it
 const STAGE: &str = ".upload~";
 
@@ -195,6 +195,9 @@ mod t {
         assert_eq!(std::fs::read(d.join("groups/fdir/a.node.tndb")).unwrap(), b"abc");
         assert_eq!(go(&d, "POST", "put", "path=groups%2Ffdir%2Fa.node.tndb&offset=0&total=2", b"abc").status, 400);
         assert_eq!(std::fs::read(d.join("groups/fdir/a.node.tndb")).unwrap(), b"abc", "a refused put leaves the file as it was");
+        // readable/ is the drive's too: a released design writes its readable files there (S8.12b, W8)
+        assert_eq!(go(&d, "POST", "mkdir", "path=readable", b"").status, 200);
+        assert_eq!(j(&go(&d, "POST", "put", "path=readable%2FStatus.csv&offset=0&total=2", b"a\n"))["done"], true);
         // an empty file; a folder that is not there yet is not made by a put
         assert_eq!(j(&go(&d, "POST", "put", "path=groups%2Ffdir%2Fe.editing&offset=0&total=0", b""))["done"], true);
         assert_eq!(go(&d, "POST", "put", "path=groups%2Fnew%2Fx&offset=0&total=1", b"x").status, 404);

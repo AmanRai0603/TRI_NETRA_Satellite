@@ -322,7 +322,8 @@ await test("app: W10: the programme manager decides on the released design: sign
 await test("released: W9: each level reviews the release: the node engineer, the subsystem engineer, the system engineer", async () => {
   const eng = await openPage(ctxA, walk(E.released), ENG);
   await goMyWork(eng);
-  await waitText(eng, '[data-testid="review-table"]', new RegExp(`${E.reviewNode}.*holds in design ${V()} as you wrote it`));
+  // the drive was given its node engineer after fdir 0.1 was sealed (node.author), so the review says, truly, that the node changed since
+  await waitText(eng, '[data-testid="review-table"]', new RegExp(`${E.reviewNode}.*has changed since design ${V()}: what is released is fdir 0\\.1`));
   const owner = await openPage(ctxA, walk(E.released), OWNER);
   await goMyWork(owner);
   await waitText(owner, '[data-testid="review-table"]', new RegExp(`subsystem engineer.*design ${V()} holds fdir`));

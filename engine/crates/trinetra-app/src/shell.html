@@ -15166,7 +15166,7 @@ async function integrationChecks(drive, design, groups) {
   // every node's method, cases and record
   const nodes = [...design.nodes.values()];
   const meth = [];
-  let methods = 0, withCases = 0;
+  let methods = 0, withCases = 0, vectors = 0;
   for (const n of nodes) {
     const code = (n.body.content || []).find((c) => c[0] === "code" && c[1] === "pseudocode");
     if (!n.sealed || (n.sealed === "unconfirmed" && !n.why.length)) meth.push(`!${n.id}: sealed with no record (sealed as ${n.sealed || "nothing"}, no reason)`);
@@ -15174,7 +15174,12 @@ async function integrationChecks(drive, design, groups) {
     methods++;
     if (!code || !text(code[2]).trim()) { meth.push(`!${n.id}: its behaviour is a method, and it has none`); continue; }
     const sym = ((n.body.output || [])[0] || [])[0];
-    const fx = n.body.fixture || [];
+    const all = n.body.fixture || [];
+    // a flight algorithm's vectors (positional, the doubles as hex: "allocation::dump 1 0") are run by the flight build's own tests
+    // (fsw/tests/pcode_vectors.txt, in the seal of every flight image of the release), not by name here
+    const vec = all.filter((x) => Array.isArray((() => { try { return JSON.parse(x[1] || "{}"); } catch (e) { return null; } })()));
+    if (vec.length) { vectors += vec.length; meth.push(`${n.id}: ${vec.length} flight-algorithm vector(s), run by the flight build's own tests when each flight image is sealed`); }
+    const fx = all.filter((x) => !vec.includes(x));
     if (!fx.length) continue;
     withCases++;
     for (const [name, inputs, expected, tol] of fx) {
@@ -15182,7 +15187,7 @@ async function integrationChecks(drive, design, groups) {
       catch (e) { meth.push(`!${n.id}: case ${name} cannot be run: ${e.message}`); }
     }
   }
-  meth.push(`${methods} method(s), ${withCases} with cases run here; every node sealed with its record`);
+  meth.push(`${methods} method(s), ${withCases} with cases run here${vectors ? `, ${vectors} flight-algorithm vector(s) left to the flight build` : ""}; every node sealed with its record`);
   put("every node's method, cases and record", meth);
   // no relation supplied by an assistant
   const ai = [];

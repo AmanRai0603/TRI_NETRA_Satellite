@@ -1565,7 +1565,7 @@ class ReleaseBrowser(unittest.TestCase):
         r = subprocess.run([sys.executable, str(ROOT / "tools" / "example_group.py"), "variant", str(variant)], capture_output=True, text=True, timeout=900)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         fd, pg = variant / "groups" / "fdir", variant / "groups" / "programme"
-        fdir_nodes = [x[0] for x in sqlite3.connect(fd / "fdir.group.tndb").execute("SELECT id FROM group_node")]
+        fdir_nodes = [x[0] for x in self.node_rows(fd / "fdir.group.tndb", "SELECT id FROM group_node")]
         with sqlite3.connect(fd / "fdir.group.tndb") as c:
             c.executemany("INSERT INTO member_node VALUES (?, 'Test Engineer', ?)", [(n, at) for n in fdir_nodes])
             c.execute("UPDATE group_frame SET checker_required = 0")
@@ -1712,10 +1712,9 @@ class ReleaseBrowser(unittest.TestCase):
             with sqlite3.connect(rel) as c:
                 self.assertEqual(c.execute("SELECT version, kind FROM design_release").fetchone(), (v, "released"))
                 record = c.execute('SELECT "check", result FROM integration_record').fetchall()
-                images = c.execute("SELECT target FROM flight_image").fetchall()
-            self.assertEqual({x[0] for x in record}, set(self.CHECKS))
+            self.assertEqual({x[0] for x in record}, set(self.CHECKS) | {"flight image posix"})
             self.assertFalse([x for x in record if x[1] != "passed"], record)
-            self.assertEqual(images, [("posix",)])
+            self.assertIn(("flight image posix", "passed"), record)
             fl = sorted((live / "design" / "flight").glob(f"design-{v}.*.tnfsw"))
             self.assertEqual(len(fl), 1, list((live / "design" / "flight").iterdir()))
             r = subprocess.run([sys.executable, str(ROOT / "tools" / "flight_build.py"), "verify", str(fl[0])], capture_output=True, text=True)
