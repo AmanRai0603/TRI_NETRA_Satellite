@@ -14,8 +14,9 @@ Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 > - **The CI job `done-when` has not yet run on GitHub.** Everything above was run in this environment; the job runs on
 >   the next push.
 >
-> The removals D7 asked for are done except one: **the three 1.0 pages (Files, Node, Group) are kept**, because
-> `tools/drive_pack.py` packs exactly those into the Drive pack that ci.yml's `drive-pack` job builds on every push (§4).
+> The removals D7 asked for are done. The three 1.0 pages (Files, Node, Group), kept at S8.16 only for the Drive pack,
+> went in S8.16b (11 Dec 2026) once **the Drive pack moved to 2.0** at your word: it now ships the application, with its
+> engine, beside the design converted into a 2.0 drive (§4).
 >
 > **Kind:** report · **For:** the owner · **Status:** complete; S17 (2.0.0) waits for your word. Nothing in S8 is
 > signed: the decisions D1-D8 were run on the developer's defaults, at your word "go on defaults" (7 Dec 2026). The
@@ -86,6 +87,14 @@ firmware (`make -C fsw obc`), QEMU, the engine in WebAssembly (`tools/engine_was
   `tools/design_build.py` instead of `group.py merge`): `golden check: 124 scenario(s), no difference`, the
   fingerprint equal to the table's, bit-exact.
 - `cargo test --release -p trinetra-app`: 13 passed (the `/legacy` route now answers 404, seen in the routes test).
+- **S8.16b** (the Drive pack to 2.0, the three 1.0 pages removed), at 35dbcfe1: `tools/done_when.py check` owes nothing (58
+  lines); `tools/done_when.py run`: `40 tests, 0 failed, 0 skipped`; `tools/check_all.py --only` lint, commands-doc,
+  boundary, design-files, structure, release, done-when, carry, engine-wasm, offline-pages: 10 of 10 ok;
+  `tools/pages.py check` and `tools/manual.py --check` clean; `tools/golden.py check`: `124 scenario(s), no difference`
+  (the app's embedded `shell.html` is regenerated; no engine code changed). The app was rebuilt with that shell while
+  `done_when.py run` was under way, so its first installed steps ran the previous build; offline-pages, after it, ran
+  every installed test on the new build. Not run: the whole of `check_all` (its known failures, above, are untouched by
+  S8.16b) and CI.
 
 ## 3 · The decisions D1-D8
 
@@ -120,7 +129,19 @@ removed; generated files were regenerated, never edited (`tools/trinetra.py docs
 | the test apps | `design/pages/testapp.template.html`, `design/js/testapp_app.js`, `tests/browser/testapp.test.mjs` (3) | `groupcode.py deliver` and `build_wasm`; `test_groupcode.py`'s `TestApps`; `tools/pages.py` (the page and its `tn:data` directive); the kit's entry; ci.yml's step name; check_all's description; docs/GENERATORS.md |
 | the node-form intake in `release.js` | none | `parseForm`, `formFields`, `FORM_SCHEMA` and the `import` action; the group page's *Import node forms*; the form step in `tests/js/release.test.mjs` (now: a sealed node re-issued by its lead and changed by its author) and in `tests/browser/release.test.mjs`; `test_release.py`'s form fixture; docs/GROUP_APP.md, the manual's lead, user and glossary pages, the Release tour |
 | the desktop app's old tabs (Fly, Runs, Design) | `design/pages/app.template.html`, `design/js/app_app.js`, `engine/crates/trinetra-app/src/page.html`, `tests/browser/app.test.mjs` (4) | the `/legacy` route (its route test now wants 404); the shell's *Fly a scenario* link to it; `tools/pages.py app` writes only the shell; `test_design_source.py`'s page test; the ledger's S8.5 line drops that test (still driven installed by the Run view's tests); docs/MAIN_APP.md |
-| **kept: the three 1.0 pages, Files, Node and Group** | none | `tools/drive_pack.py` packs exactly these three into `Apps/` of the Drive pack, beside a seeded 1.0 `Design/` folder, and ci.yml's `drive-pack` job builds and uploads it on every push. Removing them would leave that live job shipping a pack with no app to open its design (the shell reads only a 2.0 drive, D8), so they were not removed. They go once the Drive pack is moved to 2.0 (the shell and a converted drive) or retired |
+| the three 1.0 pages, Files, Node and Group (S8.16b, 35dbcfe1; kept at S8.16 only because the Drive pack shipped them) | `design/pages/files.template.html`, `group.template.html`, `node.template.html`, `design/js/files_app.js`, `group_app.js`, `node_app.js`, `node_view.js` (reached only by them), `tests/browser/files.test.mjs`, `group.test.mjs`, `node.test.mjs`, `help.test.mjs`, `release.test.mjs`, the manual's `01_author.md`, `02_lead.md`, `06_files.md` (15) | `tools/pages.py` builds the shell only; `test_pages.Browser` and `test_release.Browser`; the seven tours of the three pages; the journey's *Where* names the application; `tools/manual.py`'s apps; the kit's list; check_all's offline-pages, structure and release texts; docs/FILES_IN_THE_BROWSER.md, GROUP_APP.md and NODE_APP.md marked retired; CONTRIBUTING's who-changes-what; the frontend agent. **Kept:** `release.js` (its `compare` is the shell's Compare; its seal and re-issue write, under Node, the releases that `tools/release.py`, `tools/group.py` and the library's `check-release`, `verify-releases` and `check-folder` are held to in `tests/test_release.py`, check_all's `release`) and `structure.js` (release.js reads it; `tests/test_structure.py`, check_all's `structure`, holds `tools/group.py` to it). `tools/group.py`'s messages that name "the group app" are kept: the library's `check-folder` and `verify-releases` must print the same words |
+
+**The Drive pack moved to 2.0 (S8.16b, the owner's decision "Move the Drive pack to 2.0").** `tools/drive_pack.py` now packs
+`apps/TRI-NETRA.html` with the engine in WebAssembly (`tools/engine_wasm.py`), the repository's design converted into a 2.0
+drive (`tools/convert_2_0.py`, laid out as `tools/drive.py pack` lays it: 21 groups, 1,372 node files, each group's baseline
+release 0.1, the cases, readable CSVs, the guides and each folder's NOTE.txt), today's design built from those releases
+(`design.tndb`, `tools/design_build.py`, so the page opens the drive with nothing installed), START HERE.txt and a manifest
+that `tools/drive.py verify` reads too: 1,591 files, 212 MB. The example group is not in it: it is a CI fixture whose
+member keys' passphrases are published in it, not for the shared drive. ci.yml's `drive-pack` job adds the WebAssembly
+target and checks the pack against its manifest. Tests first: `tests/test_drive_pack.py` (red on the 1.0 pack, then 11
+tests OK) and `tests/test_pages.py` ShellBrowser's `test_the_drive_packs_application_opens_the_drive_packs_drive` (the
+packed page opens the packed drive from file:// in Chromium: the header's group and node counts and fingerprint are
+sqlite's, the five workspaces, nothing fetched from outside).
 
 The manual's journey lost its *Accept* step (the test app): the diagram now runs Write, Check, Sign stage, Seal,
 Build, Release, a release that fails its checks going back with its reasons.
@@ -138,10 +159,14 @@ Build, Release, a release that fails its checks going back with its reasons.
   application cannot show them there yet.
 - **W9's "holds as you wrote it" is not exercised:** the test drive shows a node changed since the release, never one
   that holds as written, because its nodes are given their engineer after fdir 0.1 is sealed.
-- **The three 1.0 pages remain** (§4), and with them the 1.0 group-app release code in `release.js` (seal, re-issue,
-  stage signatures, comments), now reached only by the Group page, its tests and the shell's `compare`.
-- **The Drive pack is still 1.0:** a seeded 1.0 design and the three 1.0 pages (D8 says the application does not carry
-  that layout).
+- **The 1.0 release and structure code stays** (§4): `release.js`'s seal, re-issue, stage signatures and comments and
+  `structure.js`'s actions have no page now; they are reached by the shell's `compare` and by the Node tests that hold
+  `tools/release.py`, `tools/group.py` and the library's release and folder checks to an independent writer. They go when
+  those checkers are held to the 2.0 writer (`seal_edit.js`) instead.
+- **The manual still speaks 1.0 in places:** the journey's stage signature, and the glossary's `structure/` path and
+  20 groups. Only what named the removed pages was changed in S8.16b.
+- **The Drive pack is large:** 212 MB, most of it the groups' node files and releases; the page that opens it reads
+  only `design.tndb` and the group files. Building today's design again after a seal needs the installed application.
 - **`tools/release_notes.py --check` now says the notes are not what the records make:** the published 1.0.0 notes
   (`docs/RELEASE_NOTES.md`, the release workflow's body) keep the shipping table the tool no longer makes. Not
   regenerated: they are 1.0.0's notes, to be written again for 2.0.0 (S17).
@@ -181,5 +206,6 @@ of 1,573 replies over the whole session, and 31 cold wakes cost 17 % of it: hand
 1. Sign or change DR-app-001..008 (§3).
 2. DR-vv-003's 5 % for a single run flown in a page (mission_img's `ape_los_last_half_orbit_p9973`, 2.48e-3 relative,
    outside the golden table's own 1e-6): is it your tolerance? Your answer is pending.
-3. The Drive pack: move it to 2.0 (the shell and a converted drive) or retire it, so the three 1.0 pages can go (§4).
+3. The Drive pack: **your answer (11 Dec 2026), "Move the Drive pack to 2.0"**, is done in S8.16b (§4): the pack ships
+   the application and a converted 2.0 drive, and the three 1.0 pages are removed. Nothing more is asked here.
 4. Whether to merge S0-S8 and S13 into `main` (not done without your word), and S17 (2.0.0).
