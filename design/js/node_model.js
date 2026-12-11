@@ -15,7 +15,7 @@
 //   comment, change_request                   from and to the group lead
 // The node row (group, stage, label, state) is the group's: the node app never changes it.
 //
-// Nothing here touches the page: design/js/node_app.js shows it, design/js/node_view.js previews it.
+// Nothing here touches the page: the application's node page (design/js/work.js, data_in_view.js) shows it.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { CATALOG } from "./node_catalog.js";
 import { compile, makeInterpreter } from "./pcode.js";

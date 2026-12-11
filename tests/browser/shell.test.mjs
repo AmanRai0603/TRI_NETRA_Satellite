@@ -3,12 +3,15 @@
 // design's header with the group and node counts; (b) it opens the example group's drive folder and
 // reads the design built in it, and says by name what a drive with none needs; (c) served by the
 // installed app, it builds today's design from the drive through the app's route and shows the same
-// header. The counts come from the databases (tests/test_pages.py counts them with sqlite), never from
-// the page's code.
+// header; (d) the Drive pack (tools/drive_pack.py): its application, the page with the engine, opens its 2.0 drive from
+// file:// with nothing installed. The counts come from the databases (tests/test_pages.py counts them with sqlite), never
+// from the page's code.
 //
 //   node tests/browser/shell.test.mjs PAGE.html EXPECT.json
 // EXPECT.json: { regression: {path, groups, nodes, fingerprint}, drive: {dir, groups, nodes, fingerprint, bare},
 //                app: {url, drive, groups, nodes, fingerprint} | null }
+//          or, for the Drive pack alone (PAGE.html is then the pack's apps/TRI-NETRA.html):
+//              { pack: {dir, groups, nodes, fingerprint} }
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
@@ -54,6 +57,7 @@ async function workspaces(page) {
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 ctx.setDefaultTimeout(20000);
 
+if (!E.pack) {
 await test("(a) from file://, it opens the converted design and shows the five workspaces and the header", async () => {
   const page = await openPage(pathToFileURL(pagePath).href, ctx);
   ok((await page.textContent("body")).includes("Open a design database"), "it starts by offering to open a database");
@@ -76,6 +80,7 @@ await test("(a) a file that is not a design is refused by its name", async () =>
   ok(!(await page.$('[data-testid="design-header"]')), "no header for a refused file");
   await page.close();
 });
+}
 
 function walk(dir, base = dir, out = {}) {
   for (const n of readdirSync(dir)) {
@@ -104,6 +109,7 @@ const putDrive = (page, name, files) => page.evaluate(([name, files]) => {
   window.__drive = root;
 }, [name, files]);
 
+if (!E.pack) {
 await test("(b) it opens the example group's drive and reads the design built in it", async () => {
   const page = await openPage(pathToFileURL(pagePath).href, ctx);
   await putDrive(page, "drive-built", walk(E.drive.dir));
@@ -166,6 +172,56 @@ if (E.app) {
     await page.click('[data-testid="build-design"]');
     await page.waitForSelector('[data-testid="refused"]');
     ok((await page.textContent('[data-testid="refused"]')).includes("/no/such/drive-xyz"), "names the drive");
+    await page.close();
+  });
+}
+}
+
+// every file under dir, with its size: [[relative path, bytes]]
+function sizes(dir, base = dir, out = []) {
+  for (const n of readdirSync(dir)) {
+    const p = path.join(dir, n);
+    if (statSync(p).isDirectory()) sizes(p, base, out); else out.push([path.relative(base, p).split(path.sep).join("/"), statSync(p).size]);
+  }
+  return out;
+}
+// The Drive pack's drive is large (every group, node and release of the converted design), so the folder handed to the page
+// holds the names only, and a file's bytes are read from disk when the page asks for them (through __packRead).
+const putLazyDrive = (page, name, rels) => page.evaluate(([name, rels]) => {
+  const dir = (nm) => ({ kind: "directory", name: nm, kids: new Map(),
+    async *entries() { yield* this.kids.entries(); },
+    async getDirectoryHandle(n) { const k = this.kids.get(n); if (!k || k.kind !== "directory") { const e = new Error(n); e.name = "NotFoundError"; throw e; } return k; },
+    async getFileHandle(n) { const k = this.kids.get(n); if (!k || k.kind !== "file") { const e = new Error(n); e.name = "NotFoundError"; throw e; } return k; } });
+  const root = dir(name);
+  const at = Date.now();
+  for (const [rel, size] of rels) {
+    let d = root;
+    const parts = rel.split("/");
+    for (const p of parts.slice(0, -1)) { if (!d.kids.has(p)) d.kids.set(p, dir(p)); d = d.kids.get(p); }
+    d.kids.set(parts.at(-1), { kind: "file", name: parts.at(-1), async getFile() {
+      return { name: parts.at(-1), size, lastModified: at, async arrayBuffer() { const b64 = await window.__packRead(rel); return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer; } };
+    } });
+  }
+  window.__drive = root;
+}, [name, rels]);
+
+if (E.pack) {
+  await test("(d) the Drive pack's application, from file://, opens the Drive pack's drive with nothing installed", async () => {
+    const page = await ctx.newPage();
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("request", (r) => { if (!/^(data:|blob:|file:)/.test(r.url())) outside.push(r.url()); });
+    await page.exposeFunction("__packRead", (rel) => readFileSync(path.join(E.pack.dir, ...rel.split("/"))).toString("base64"));
+    await page.goto(pathToFileURL(pagePath).href);
+    await page.evaluate(() => window.tnShell.ready);
+    ok(await page.evaluate(() => (document.getElementById("tn-engine-wasm")?.textContent || "").length > 1000), "the page carries the engine");
+    await putLazyDrive(page, "Trinetra Database", sizes(E.pack.dir));
+    await page.evaluate(() => window.tnShell.openDrive(window.__drive));
+    const t = await header(page);
+    const c = await counts(page);
+    ok(c.groups === E.pack.groups && c.nodes === E.pack.nodes && c.fingerprint === E.pack.fingerprint, `${JSON.stringify(c)} vs ${JSON.stringify(E.pack)}`);
+    ok(t.includes("design.tndb"), t);
+    ok(await page.evaluate(() => window.tnShell.mode) === "page", "from file://, the page's way");
+    await workspaces(page);
     await page.close();
   });
 }

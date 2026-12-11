@@ -6,7 +6,7 @@ KPI closure answered or blocked by name (docs/RELEASE_PLAN.md P13, docs/END_TO_E
     python3 tools/evaluate.py DIR --check                 exit 1 when a closure that answered before
                                                           is blocked now, or a stated value is lost
 
-DIR is a design folder (or the Drive pack's root, whose Design/ is used): its merged releases
+DIR is a design folder (or the 1.0 Drive pack's root, whose Design/ is used): its merged releases
 (DIR/design.tndb) when there are, else its node files. Anything else is refused by name.
 The case is read from DIR/design.tndb (its `design_case` rows), never from the data folder. So are the KPIs and the case's
 inputs (spec/plan/kpis.toml and case_inputs.toml, as that database holds them): a design that holds none has no closures.

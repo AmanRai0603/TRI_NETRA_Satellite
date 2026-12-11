@@ -5,21 +5,21 @@
 <rect x="91" y="46" width="118" height="92" rx="10" fill="#e0f2fe" stroke="#334155" stroke-width="1.2"/>
 <text x="150" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">1 Write</text>
 <text x="150" y="100" text-anchor="middle" font-size="12" fill="#334155">author</text>
-<text x="150" y="120" text-anchor="middle" font-size="12" fill="#64748b">node app</text>
+<text x="150" y="120" text-anchor="middle" font-size="12" fill="#64748b">application</text>
 <rect x="231" y="46" width="118" height="92" rx="10" fill="#e0f2fe" stroke="#334155" stroke-width="1.2"/>
 <text x="290" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">2 Check</text>
 <text x="290" y="100" text-anchor="middle" font-size="12" fill="#334155">second engineer</text>
-<text x="290" y="120" text-anchor="middle" font-size="12" fill="#64748b">node app</text>
+<text x="290" y="120" text-anchor="middle" font-size="12" fill="#64748b">application</text>
 <line x1="211" y1="92.0" x2="229" y2="92.0" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="371" y="46" width="118" height="92" rx="10" fill="#ede9fe" stroke="#334155" stroke-width="1.2"/>
+<rect x="371" y="46" width="118" height="92" rx="10" fill="#e0f2fe" stroke="#334155" stroke-width="1.2"/>
 <text x="430" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">3 Sign stage</text>
 <text x="430" y="100" text-anchor="middle" font-size="12" fill="#334155">stage owner</text>
-<text x="430" y="120" text-anchor="middle" font-size="12" fill="#64748b">group app</text>
+<text x="430" y="120" text-anchor="middle" font-size="12" fill="#64748b">application</text>
 <line x1="351" y1="92.0" x2="369" y2="92.0" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="511" y="46" width="118" height="92" rx="10" fill="#ede9fe" stroke="#334155" stroke-width="1.2"/>
+<rect x="511" y="46" width="118" height="92" rx="10" fill="#e0f2fe" stroke="#334155" stroke-width="1.2"/>
 <text x="570" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">4 Seal</text>
 <text x="570" y="100" text-anchor="middle" font-size="12" fill="#334155">group lead</text>
-<text x="570" y="120" text-anchor="middle" font-size="12" fill="#64748b">group app</text>
+<text x="570" y="120" text-anchor="middle" font-size="12" fill="#64748b">application</text>
 <line x1="491" y1="92.0" x2="509" y2="92.0" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="651" y="46" width="118" height="92" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
 <text x="710" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">5 Build</text>

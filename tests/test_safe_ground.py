@@ -40,7 +40,7 @@ class SafeGround(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.d = pathlib.Path(cls.tmp.name)
-        seed_design.seed(cls.d / "pack" / "Design", sync=False)   # laid out as the Drive pack is
+        seed_design.seed(cls.d / "pack" / "Design", sync=False)   # laid out as the 1.0 Drive pack was
         cls.db = cls.d / "pack" / "Design" / "design.tndb"
         cls.bare = cls.d / "bare"                                 # a data folder with nothing in it
         cls.bare.mkdir()
