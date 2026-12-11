@@ -22,19 +22,25 @@ jobs:
   checks:
     name: every check (tools/check_all.py)
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
-    timeout-minutes: 40
+    timeout-minutes: 150   # every check with the engine built runs about 96 min on a developer's machine
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - name: the pinned Rust toolchain (rust-toolchain.toml), and WebAssembly for the page's engine (check engine-wasm)
-        run: rustup toolchain install && rustup target add wasm32-unknown-unknown
+      - name: the pinned Rust toolchain (rust-toolchain.toml), WebAssembly for the page's engine (check engine-wasm), Cortex-M4 for the firmware
+        run: rustup toolchain install && rustup target add wasm32-unknown-unknown thumbv7em-none-eabihf
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: |
             engine
             fsw-rs
+      - name: the ARM compiler and QEMU (fsw-stack, flight-image, soft OILS)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+      - name: the firmware, the OBC processes and the instruction counter
+        run: make -C fsw obc
+      - name: the engine, the library's command and the installed application (release; trace, python-tests, credibility and others need them)
+        run: cargo build --locked --release -p trinetra-app -p adcs-cli -p trinetra-design --manifest-path engine/Cargo.toml
       - name: Playwright and Chromium, for the pages' browser tests (tests/browser/)
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.56.1
