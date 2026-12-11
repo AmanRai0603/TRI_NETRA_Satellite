@@ -1,6 +1,6 @@
 """The engine orchestration's pure parts: a campaign's dispersed draws, the campaign statistics,
-a mode test's scenario, the orbit period, the parity line, and the Floquet tool's attitude maths.
-Nothing here runs the engine. Copyright (c) 2026 Agastya. All rights reserved."""
+a mode test's scenario, the orbit period and the parity line (the Floquet certificate's own tests:
+tests/test_floquet.py). Nothing here runs the engine. Copyright (c) 2026 Agastya. All rights reserved."""
 import json
 import math
 import subprocess
@@ -12,8 +12,6 @@ import common
 import engine_campaigns as C
 import engine_runs
 import engine_solutions as S
-import floquet as F
-import numpy as np
 import rescore
 import run_matrix
 
@@ -51,9 +49,11 @@ class Draws(unittest.TestCase):
             self.assertAlmostEqual(m * 1000, d["cm_offset_mm"], places=9)
             self.assertEqual(set(d), {"F107", "Kp", "inertia_scale_x", "inertia_scale_y", "inertia_scale_z", "cm_offset_mm", "arg_lat_deg"})
 
-    def test_an_edge_campaign_puts_one_dispersion_at_a_time_on_its_bounds_then_all_adverse(self):
+    def test_an_edge_campaign_puts_one_dispersion_at_a_time_on_its_bounds_then_its_searched_corner(self):
+        # S13.9 (A9, DR-vv-006): the last run is the corner the search found for the requirement, not every upper bound
         E = {"case": "ais_3u", "seed": 1, "type": "edge",
-             "dispersions": [{"kind": "solar_flux", "lo": 70.0, "hi": 220.0}, {"kind": "accommodation", "lo": 0.7, "hi": 1.0}]}
+             "dispersions": [{"kind": "solar_flux", "lo": 70.0, "hi": 220.0}, {"kind": "accommodation", "lo": 0.7, "hi": 1.0}],
+             "adverse": [{"metric": "m", "corner": {"solar_flux": "lo", "accommodation": "hi"}}]}
         want = {1: ({"engine.f107": 70.0}, 1, 0), 2: ({"engine.f107": 220.0}, 1, 1),
                 3: ({"engine.accommodation": 0.7}, 2, 0), 4: ({"engine.accommodation": 1.0}, 2, 1)}
         for k, (val, which, hi) in want.items():
@@ -64,12 +64,28 @@ class Draws(unittest.TestCase):
             self.assertEqual(len(o), 2 if "engine.f107" in val else 1, "the other dispersion stays nominal")
             self.assertEqual((d["edge_case"], d["edge_high"]), (which, hi))
         o = sets(C.draw(E, 5)[0])
-        self.assertEqual((o["engine.f107"], o["engine.accommodation"]), (220.0, 1.0))
+        self.assertEqual((o["engine.f107"], o["engine.accommodation"]), (70.0, 1.0))
 
     def test_a_single_dispersion_need_not_be_a_list(self):
         one = {"case": "ais_3u", "seed": 1, "dispersions": {"kind": "reflectivity", "lo": 0.3, "hi": 0.9}}
         s, d = C.draw(one, 1)
         self.assertEqual(list(sets(s)), ["engine.refl"])
+
+    def test_the_thermospheric_wind_is_a_dispersion_of_its_scale(self):
+        # S12.10c (E15, DR-env-008): the wind's scale, uniform in its bounds, named as the run's key; an edge puts it on a bound;
+        # the draws of the dispersions before it do not move when it is appended
+        one = {"case": "ais_3u", "seed": 1, "dispersions": [{"kind": "wind_scale", "lo": 0.5, "hi": 1.5}]}
+        for k in range(1, 20):
+            s, d = C.draw(one, k)
+            o = sets(s)
+            self.assertEqual(list(o), ["engine.wind_scale"])
+            self.assertTrue(0.5 <= o["engine.wind_scale"] <= 1.5)
+            self.assertEqual(d, {"wind_scale": o["engine.wind_scale"]})
+        both = dict(self.MC, dispersions=self.MC["dispersions"] + [{"kind": "wind_scale", "lo": 0.5, "hi": 1.5}])
+        for k in (1, 2, 3):
+            self.assertEqual({a: b for a, b in sets(C.draw(both, k)[0]).items() if a != "engine.wind_scale"}, sets(C.draw(self.MC, k)[0]))
+        E = dict(one, type="edge")
+        self.assertEqual([sets(C.draw(E, k)[0])["engine.wind_scale"] for k in (1, 2)], [0.5, 1.5])
 
     def test_an_unknown_dispersion_is_refused(self):
         with self.assertRaisesRegex(ValueError, "unknown dispersion gravity"):
@@ -164,70 +180,6 @@ class Small(unittest.TestCase):
         self.assertEqual(n[0], 2, "an unchanged requirement is not counted")
 
 
-class Floquet(unittest.TestCase):
-    def setUp(self):
-        rng = np.random.default_rng(7)
-        self.q = [x / np.linalg.norm(x) for x in rng.normal(size=(6, 4))]
-
-    def test_the_dcm_is_a_rotation_and_identity_at_the_identity(self):
-        np.testing.assert_allclose(F.dcm(np.array([0, 0, 0, 1.0])), np.eye(3))
-        for q in self.q:
-            A = F.dcm(q)
-            np.testing.assert_allclose(A @ A.T, np.eye(3), atol=1e-12)
-            self.assertAlmostEqual(np.linalg.det(A), 1.0)
-            np.testing.assert_allclose(F.dcm(-q), A, atol=1e-12, err_msg="q and -q are one attitude")
-
-    def test_the_dcm_is_passive_and_composes_as_the_flight_software(self):
-        q = F.rv2q(np.array([0, 0, math.pi / 2]))
-        np.testing.assert_allclose(F.dcm(q) @ [1, 0, 0], [0, -1, 0], atol=1e-12)
-        for a, b in zip(self.q[:3], self.q[3:]):
-            np.testing.assert_allclose(F.dcm(F.qmul(a, b)), F.dcm(b) @ F.dcm(a), atol=1e-12)
-
-    def test_qmul_has_the_identity_and_the_conjugate_inverse(self):
-        e = np.array([0, 0, 0, 1.0])
-        for q in self.q:
-            np.testing.assert_allclose(F.qmul(q, e), q)
-            np.testing.assert_allclose(F.qmul(e, q), q)
-            np.testing.assert_allclose(F.qmul(q, np.array([-q[0], -q[1], -q[2], q[3]])), e, atol=1e-12)
-
-    def test_rv2q_is_a_unit_quaternion_of_that_angle_and_safe_at_zero(self):
-        for v in ([0.3, -0.2, 0.1], [math.pi, 0, 0], [0, 0, 1e-17], [0, 0, 0]):
-            q = F.rv2q(np.array(v, dtype=float))
-            self.assertAlmostEqual(np.linalg.norm(q), 1.0, places=12)
-            self.assertAlmostEqual(2 * math.acos(min(1.0, q[3])), np.linalg.norm(v), places=7)
-        np.testing.assert_allclose(F.rv2q(np.array([math.pi, 0, 0])), [1, 0, 0, 0], atol=1e-12)
-
-    P = {"J": np.diag([0.01, 0.04, 0.04]).tolist(), "mtq_Kp": [1e-4] * 3, "mtq_Kd": [2e-3] * 3, "mtq_eps": 0.1, "mtq_k1": 1.0, "mtq_k2": 1.0,
-         "mtq_lam16": 0.5, "mtq_k16": 1e-3, "sb_kp": 1e-4, "sb_kd": 1e-3, "sb_kroll": 0.0, "sb_roll_gate": 0.9, "sun_axis": [0, 0, 1],
-         "mtq_Pth": (1e-4 * np.eye(3)).tolist(), "mtq_Pw": (1e-3 * np.eye(3)).tolist()}
-
-    def test_every_law_asks_no_torque_on_the_reference(self):
-        n = 1.1e-3
-        wref = np.array([0, -n, 0])                    # about the orbit normal, a principal axis
-        e3 = np.array([0, 0, 1.0])
-        qe = np.array([0, 0, 0, 1.0])
-        for law in F.LAWS:
-            np.testing.assert_allclose(F.law_torque(law, self.P, qe, wref.copy(), wref, e3, None), 0, atol=1e-15, err_msg=F.LAWS[law])
-
-    def test_the_pd_law_restores_an_error_and_damps_a_rate(self):
-        qe = F.rv2q(np.array([0.1, 0, 0]))
-        tau = F.law_torque(0, self.P, qe, np.zeros(3), np.zeros(3), np.array([0, 0, 1.0]), None)
-        self.assertLess(tau[0], 0)
-        tau = F.law_torque(3, self.P, np.array([0, 0, 0, 1.0]), np.array([0, 0.01, 0]), np.zeros(3), np.array([0, 0, 1.0]), None)
-        np.testing.assert_allclose(tau, [0, -2e-5, 0])
-        # the short way round: q and -q ask the same torque
-        np.testing.assert_allclose(F.law_torque(0, self.P, -qe, np.zeros(3), np.zeros(3), None, None),
-                                   F.law_torque(0, self.P, qe, np.zeros(3), np.zeros(3), None, None))
-
-    def test_an_unknown_law_is_refused(self):
-        with self.assertRaises(ValueError):
-            F.law_torque(1, self.P, np.array([0, 0, 0, 1.0]), np.zeros(3), np.zeros(3), np.array([0, 0, 1.0]), None)
-
-    def test_the_laws_are_the_registrys_candidates(self):
-        import pipeline_base
-        self.assertLessEqual(set(F.LAWS.values()), set(pipeline_base.CANDIDATES["mtq_pointing"]))
-
-
 if __name__ == "__main__":
     unittest.main()
 
@@ -275,6 +227,48 @@ class Interpretations(unittest.TestCase):
         self.assertEqual(x[0]["temporal"], 1.0, "only the window's samples")
 
 
+class Windows(unittest.TestCase):
+    """window_index reads a window the way the engine and the twin do: the design's kpi_window."""
+    T = [float(i) for i in range(10)]
+    NU = [1, 1, 1, 0, 0, 0, 0, 1, 1, 1]                 # entry at t = 3, exit at t = 7
+    MODE = [0, 0, 1, 1, 2, 2, 2, 2, 3, 3]
+
+    def test_the_eclipse_window_is_the_samples_near_each_change_of_the_shadow(self):
+        # a half width of 1 s: within 1 s of t = 3 (2, 3, 4) and of t = 7 (6, 7, 8)
+        self.assertEqual(C.window_index(self.T, "eclipse_s:1", 100.0, self.MODE, self.NU), [2, 3, 4, 6, 7, 8])
+        self.assertEqual(C.window_index(self.T, "eclipse_s:0", 100.0, self.MODE, self.NU), [3, 7])
+        self.assertEqual(C.window_index(self.T, "eclipse_s:20", 100.0, self.MODE, self.NU), list(range(10)))
+
+    def test_no_shadow_change_no_eclipse_samples(self):
+        self.assertEqual(C.window_index(self.T, "eclipse_s:2", 100.0, self.MODE, [1.0] * 10), [])
+
+    def test_the_other_windows_are_the_designs_too(self):
+        self.assertEqual(C.window_index(self.T, "all", 100.0), list(range(10)))
+        self.assertEqual(C.window_index(self.T, "last_orbit", 4.0), [5, 6, 7, 8, 9])
+        self.assertEqual(C.window_index(self.T, "last_half_orbit", 4.0), [7, 8, 9])
+        self.assertEqual(C.window_index(self.T, "after_s:6", 100.0), [6, 7, 8, 9])
+        self.assertEqual(C.window_index(self.T, "pointing", 100.0, self.MODE, self.NU), list(range(2, 10)))
+
+    def test_a_window_without_the_channel_it_needs_is_refused_not_read_as_all(self):
+        with self.assertRaises(SystemExit):
+            C.window_index(self.T, "eclipse_s:1", 100.0)
+        with self.assertRaises(SystemExit):
+            C.window_index(self.T, "nonsense", 100.0)
+
+    def test_interpretations_judge_the_eclipse_window(self):
+        import pathlib, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = pathlib.Path(tmp) / "run_0001"
+            d.mkdir()
+            err = [9, 9, 9, 1, 2, 9, 9, 3, 9, 9]
+            rows = ["t_s,mode,shadow_nu,ape_los_deg"] + [f"{i},{self.MODE[i]},{self.NU[i]},{err[i]}" for i in range(10)]
+            (d / "channels.csv").write_text("\n".join(rows) + "\n")
+            (d / "manifest.json").write_text(json.dumps({"orbit": {"period_s": 100.0}}))
+            C.keep_interp(d)
+            m = [{"id": "e", "kind": "ape_los", "statistic": "max", "window": "eclipse_s:0"}]
+            self.assertEqual(C.interpretations([d], m)[0]["temporal"], 3.0, "the samples at the two changes only (1 and 3 within 0 s: t = 3, 7)")
+
+
 class Claims(unittest.TestCase):
     """How many runs a probability claim needs, and the reliability a campaign's runs show."""
 
@@ -298,10 +292,10 @@ class Claims(unittest.TestCase):
 
     def test_a_summary_says_whether_the_runs_meet_the_claim(self):
         runs = [{"metrics": [{"id": "ape", "value": 0.005, "req": 0.01, "pass": 1}]} for _ in range(1109)]
-        s = C.summarise(runs, claim=(0.9973, 0.95))[0]
+        s = C.summarise(runs, levels={"ape": 0.9973}, confidence=0.95)[0]      # S13.2 (A18): each metric's own level
         self.assertTrue(s["claim_met"])
         runs[0]["metrics"][0]["pass"] = 0
-        s = C.summarise(runs, claim=(0.9973, 0.95))[0]
+        s = C.summarise(runs, levels={"ape": 0.9973}, confidence=0.95)[0]
         self.assertFalse(s["claim_met"], "one failure in 1109 no longer shows 99.73 %")
         self.assertNotIn("claim_met", C.summarise(runs)[0], "no claim, no verdict on it")
 
@@ -322,3 +316,37 @@ class KeepInterp(unittest.TestCase):
             self.assertFalse((d / "channels.csv").exists())
             self.assertEqual((d / "interp.csv").read_text().splitlines()[0], "t_s,ape_los_deg,ake_los_deg")
             self.assertEqual(EC.interpretations([d], m), before)
+
+
+class DirectionGaps(unittest.TestCase):
+    """The parity tool's angle between engine and twin field, Sun and nadir directions."""
+
+    @staticmethod
+    def series(rot_deg):
+        """Rows in the equatorial plane; the twin's copy is turned about the pole by `rot_deg`."""
+        eng, twin = [], []
+        c, s = math.cos(math.radians(rot_deg)), math.sin(math.radians(rot_deg))
+        for i in range(12):
+            a = 0.5 * i
+            ex = {"r_x_m": 7e6 * math.cos(a), "r_y_m": 7e6 * math.sin(a), "r_z_m": 0.0,
+                  "sun_x": math.cos(a + 1), "sun_y": math.sin(a + 1), "sun_z": 0.0,
+                  "B_x_T": 3e-5 * math.cos(a + 2), "B_y_T": 3e-5 * math.sin(a + 2), "B_z_T": 0.0}
+            eng.append(ex)
+            tw = dict(ex)
+            for p in ("r_{}_m", "sun_{}", "B_{}_T"):
+                x, y = ex[p.format("x")], ex[p.format("y")]
+                tw[p.format("x")], tw[p.format("y")] = c * x - s * y, s * x + c * y
+            twin.append(tw)
+        return eng, twin
+
+    def test_precession_omitted_shows_in_all_three(self):
+        import engine_twin
+        got = engine_twin.direction_gaps(*self.series(0.2))
+        self.assertEqual(len(got), 3)
+        for g in got:
+            self.assertAlmostEqual(g, 0.2, places=6)
+
+    def test_identical_series_show_zero(self):
+        import engine_twin
+        eng, _twin = self.series(0.2)
+        self.assertEqual(engine_twin.direction_gaps(eng, [dict(r) for r in eng]), (0.0, 0.0, 0.0))

@@ -1,0 +1,143 @@
+[
+ {
+  "package": "physics",
+  "lang": "rust",
+  "functions": 41,
+  "values": 540,
+  "exact": 530,
+  "worst": 7.209023224514933e-16,
+  "failures": []
+ },
+ {
+  "package": "physics",
+  "lang": "c",
+  "functions": 41,
+  "values": 540,
+  "exact": 530,
+  "worst": 7.209023224514933e-16,
+  "failures": []
+ },
+ {
+  "package": "physics",
+  "lang": "matlab",
+  "functions": 41,
+  "values": 540,
+  "exact": 530,
+  "worst": 7.209023224514933e-16,
+  "failures": []
+ },
+ {
+  "package": "selftest",
+  "lang": "rust",
+  "functions": 29,
+  "values": 2988,
+  "exact": 2979,
+  "worst": 2.023284851609503e-16,
+  "failures": []
+ },
+ {
+  "package": "selftest",
+  "lang": "c",
+  "functions": 29,
+  "values": 2988,
+  "exact": 2979,
+  "worst": 2.023284851609503e-16,
+  "failures": []
+ },
+ {
+  "package": "selftest",
+  "lang": "matlab",
+  "functions": 29,
+  "values": 2988,
+  "exact": 2979,
+  "worst": 2.023284851609503e-16,
+  "failures": []
+ },
+ {
+  "package": "fsw",
+  "lang": "rust",
+  "functions": 101,
+  "values": 50113,
+  "exact": 50027,
+  "worst": 5.6630434964908815e-14,
+  "failures": []
+ },
+ {
+  "package": "fsw",
+  "lang": "c",
+  "functions": 101,
+  "values": 50113,
+  "exact": 50027,
+  "worst": 5.6630434964908815e-14,
+  "failures": []
+ },
+ {
+  "package": "fsw",
+  "lang": "matlab",
+  "functions": 101,
+  "values": 50113,
+  "exact": 50027,
+  "worst": 5.6630434964908815e-14,
+  "failures": []
+ },
+ {
+  "package": "groups",
+  "lang": "rust",
+  "functions": 83,
+  "values": 20772,
+  "exact": 20760,
+  "worst": 1.3086053638512992e-15,
+  "failures": []
+ },
+ {
+  "package": "groups",
+  "lang": "c",
+  "functions": 83,
+  "values": 20772,
+  "exact": 20760,
+  "worst": 1.3086053638512992e-15,
+  "failures": []
+ },
+ {
+  "package": "groups",
+  "lang": "matlab",
+  "functions": 83,
+  "values": 20772,
+  "exact": 20760,
+  "worst": 1.3086053638512992e-15,
+  "failures": []
+ },
+ {
+  "package": "env",
+  "lang": "rust",
+  "functions": 696,
+  "values": 2316155,
+  "exact": 2312340,
+  "worst": 6.916359383222628e-10,
+  "failures": [
+   "jb2008::dtsub: 0.11792914311242342 against 0.11792914311219604 (relative 1.93e-12)"
+  ]
+ },
+ {
+  "package": "env",
+  "lang": "c",
+  "functions": 696,
+  "values": 2316155,
+  "exact": 2312340,
+  "worst": 6.916359383222628e-10,
+  "failures": [
+   "jb2008::dtsub: 0.11792914311242342 against 0.11792914311219604 (relative 1.93e-12)"
+  ]
+ },
+ {
+  "package": "env",
+  "lang": "matlab",
+  "functions": 696,
+  "values": 2316155,
+  "exact": 2312340,
+  "worst": 6.916359383222628e-10,
+  "failures": [
+   "jb2008::dtsub: 0.11792914311242342 against 0.11792914311219604 (relative 1.93e-12)"
+  ]
+ }
+]

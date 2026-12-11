@@ -2,19 +2,26 @@ function c = read(file)
 %ASILS.CASE.READ  Read a case CSV (adcs-case/1): the user's only input.
 %   c = asils.case.read('cases/ais_3u.csv')
 %   c.id, c.title, c.v.<section>_<name> numeric value (NaN when not stated),
-%   c.rows (all rows with unit, lo, hi, level, note) for reports.
+%   c.rows (all rows with unit, lo, hi, level, note) for reports, c.lo.<key> and c.hi.<key> the stated range of a line, and
+%   c.proposals.<key> (value, lo, hi) the developer's UNCONFIRMED proposal rows (`proposal.<key>`): not stated values (asils.case.flown
+%   reads them, marked unconfirmed; nothing that sizes does).
 %   Refuses a file whose meta.schema is not adcs-case/1, a row with fewer than five
 %   fields, a key given twice, and a value that is neither blank (not stated) nor a
 %   finite number -- the same refusals as the engine's case reader (adcs-sim/src/case.rs).
-    fid = fopen(file, 'r');
-    assert(fid > 0, 'asils:case:open', 'Cannot open case file %s', file);
-    txt = fread(fid, '*char')'; fclose(fid);
+%   With a design database in use (asils.util.design), a case under cases/ is the design's.
+    if ~isempty(asils.util.design()) && ~isempty(asils.util.inputkey(file))
+        txt = asils.util.readtext(file);
+    else
+        fid = fopen(file, 'r');
+        assert(fid > 0, 'asils:case:open', 'Cannot open case file %s', file);
+        txt = fread(fid, '*char')'; fclose(fid);
+    end
     lines = regexp(txt, '\r?\n', 'split');
     hdr = splitcsv_(lines{1});
     need = {'section','key','label','unit','value','lo','hi','level','note'};
     assert(isequal(hdr(1:9), need), 'asils:case:header', ...
         'Case %s: header must be %s', file, strjoin(need, ','));
-    c = struct('file', file, 'id', '', 'title', '', 'class', '', 'v', struct(), 'rows', []);
+    c = struct('file', file, 'id', '', 'title', '', 'class', '', 'v', struct(), 'rows', [], 'proposals', struct());
     rows = struct('key', {}, 'label', {}, 'unit', {}, 'value', {}, 'lo', {}, 'hi', {}, 'level', {}, 'note', {});
     seen = {};
     for i = 2:numel(lines)
@@ -38,7 +45,10 @@ function c = read(file)
             case 'meta.title',   c.title = r.value;
             case 'meta.class',   c.class = strtrim(r.value);
             otherwise
-                if ~strncmp(r.key, 'meta.', 5)
+                if strncmp(r.key, 'proposal.', 9)
+                    % the developer's UNCONFIRMED reference value (S12.12, DR-design-004): not a stated value, so c.v never holds it
+                    c.proposals.(strrep(r.key(10:end), '.', '_')) = struct('value', value_(r.value, file, i, r.key), 'lo', r.lo, 'hi', r.hi);
+                elseif ~strncmp(r.key, 'meta.', 5)
                     c.v.(strrep(r.key, '.', '_')) = value_(r.value, file, i, r.key);
                     c.lo.(strrep(r.key, '.', '_')) = r.lo;
                     c.hi.(strrep(r.key, '.', '_')) = r.hi;

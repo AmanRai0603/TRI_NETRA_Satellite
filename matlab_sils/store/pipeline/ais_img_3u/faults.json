@@ -58,7 +58,7 @@
     "coils": 3,
     "rotors": 0,
     "gimbals": 0,
-    "st_heads": 1,
+    "st_heads": 2,
     "gyros": 1,
     "gnss": 1,
     "magnetometers": 1,
@@ -82,7 +82,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 59.59,
+        "value": 56.32333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -91,7 +91,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 75.229821392742,
+        "value": 93.70410809172553,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -100,25 +100,25 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.003357177700814213,
+        "value": 0.007553437988993038,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.07192198864616489,
+        "value": 5.550738665111372,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.3188772629300953,
+        "value": 6.500052164098919,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -138,7 +138,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 50.85666666666667,
+        "value": 50.056666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -147,7 +147,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 90.68518236296283,
+        "value": 71.9372097865267,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -156,7 +156,79 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.035241402893219476,
+        "value": 0.0044569172700154825,
+        "unit": "deg",
+        "req": 0.005,
+        "req_key": "req.ake",
+        "pass": 1
+       },
+       {
+        "id": "power_mean",
+        "kind": "power_mean",
+        "value": 5.537486405923096,
+        "unit": "W",
+        "req": 6.0,
+        "req_key": "req.pavg",
+        "pass": 1
+       },
+       {
+        "id": "power_peak",
+        "kind": "power_peak",
+        "value": 6.493863322600376,
+        "unit": "W",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       },
+       {
+        "id": "propellant",
+        "kind": "propellant",
+        "value": 0.0,
+        "unit": "g",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       }
+      ]
+     }
+    },
+    {
+     "kind": "st_head_fail",
+     "index": 2,
+     "t_s": 24391.0,
+     "flown": true,
+     "pass": false,
+     "failing": [
+      "ake_los_p9973"
+     ],
+     "also_fails_without_fault": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
+     "metrics": {
+      "1": [
+       {
+        "id": "detumble_time",
+        "kind": "time_to_rate",
+        "value": 56.32333333333334,
+        "unit": "min",
+        "req": 284.0,
+        "req_key": "req.detumble",
+        "pass": 1
+       },
+       {
+        "id": "ape_los_p9973",
+        "kind": "ape_los",
+        "value": 24.326920974898215,
+        "unit": "deg",
+        "req": 0.01,
+        "req_key": "req.ape",
+        "pass": 0
+       },
+       {
+        "id": "ake_los_p9973",
+        "kind": "ake_los",
+        "value": 0.01794967179020957,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -165,16 +237,72 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.0760846000169555,
+        "value": 5.550727640181575,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.3246734249926403,
+        "value": 6.500052164098919,
+        "unit": "W",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       },
+       {
+        "id": "propellant",
+        "kind": "propellant",
+        "value": 0.0,
+        "unit": "g",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       }
+      ],
+      "2": [
+       {
+        "id": "detumble_time",
+        "kind": "time_to_rate",
+        "value": 50.056666666666665,
+        "unit": "min",
+        "req": 284.0,
+        "req_key": "req.detumble",
+        "pass": 1
+       },
+       {
+        "id": "ape_los_p9973",
+        "kind": "ape_los",
+        "value": 17.95227464630053,
+        "unit": "deg",
+        "req": 0.01,
+        "req_key": "req.ape",
+        "pass": 0
+       },
+       {
+        "id": "ake_los_p9973",
+        "kind": "ake_los",
+        "value": 0.021724150755219076,
+        "unit": "deg",
+        "req": 0.005,
+        "req_key": "req.ake",
+        "pass": 0
+       },
+       {
+        "id": "power_mean",
+        "kind": "power_mean",
+        "value": 5.537924648693544,
+        "unit": "W",
+        "req": 6.0,
+        "req_key": "req.pavg",
+        "pass": 1
+       },
+       {
+        "id": "power_peak",
+        "kind": "power_peak",
+        "value": 6.493863322600376,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -201,8 +329,10 @@
      ],
      "t_s": 24391.0,
      "flown": true,
-     "pass": true,
-     "failing": [],
+     "pass": false,
+     "failing": [
+      "ake_los_p9973"
+     ],
      "also_fails_without_fault": [
       "ape_los_p9973",
       "ake_los_p9973"
@@ -212,7 +342,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 59.59,
+        "value": 56.32333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -221,7 +351,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 15.122225429126829,
+        "value": 26.55794966718012,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -230,25 +360,25 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0029189961602809522,
+        "value": 0.5925880218681236,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.07229132492954317,
+        "value": 5.550702531828502,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.3188772629300953,
+        "value": 6.500052164098919,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -268,7 +398,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 50.85666666666667,
+        "value": 50.056666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -277,7 +407,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 19.75109837902614,
+        "value": 24.76064098256785,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -286,7 +416,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.03719986983595664,
+        "value": 46.679808623391196,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -295,16 +425,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.07674024068662107,
+        "value": 5.537941421796734,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.3246734249926403,
+        "value": 6.493863322600376,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -338,7 +468,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 59.59,
+        "value": 56.32333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -347,7 +477,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 15.168908258836977,
+        "value": 24.23648993370719,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -356,25 +486,25 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0028758063423316442,
+        "value": 0.007110176593808769,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.07229457122630871,
+        "value": 5.5507329775051755,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.3188772629300953,
+        "value": 6.500052164098919,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -394,7 +524,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 50.85666666666667,
+        "value": 50.056666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -403,7 +533,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 18.446173822854867,
+        "value": 17.95244049324904,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -412,25 +542,25 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.025222275013727112,
+        "value": 0.002003507158949361,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 0
+        "pass": 1
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.07670807874599206,
+        "value": 5.537925461275396,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.3246734249926403,
+        "value": 6.493863322600376,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -459,11 +589,6 @@
      "skipped": "0 gimbals, needs 1"
     },
     {
-     "kind": "st_head_fail",
-     "flown": false,
-     "skipped": "1 st_heads, needs 2"
-    },
-    {
      "kind": "rcs_valve_fail",
      "flown": false,
      "skipped": "0 rcs_couples, needs 1"
@@ -474,7 +599,7 @@
      {
       "id": "detumble_time",
       "kind": "time_to_rate",
-      "value": 59.59,
+      "value": 56.32333333333334,
       "unit": "min",
       "req": 284.0,
       "req_key": "req.detumble",
@@ -483,7 +608,7 @@
      {
       "id": "ape_los_p9973",
       "kind": "ape_los",
-      "value": 15.148816587088724,
+      "value": 24.36344609720524,
       "unit": "deg",
       "req": 0.01,
       "req_key": "req.ape",
@@ -492,25 +617,25 @@
      {
       "id": "ake_los_p9973",
       "kind": "ake_los",
-      "value": 0.002918295239140803,
+      "value": 0.00613563716871868,
       "unit": "deg",
       "req": 0.005,
       "req_key": "req.ake",
-      "pass": 1
+      "pass": 0
      },
      {
       "id": "power_mean",
       "kind": "power_mean",
-      "value": 0.07229382113895928,
+      "value": 5.550719715010751,
       "unit": "W",
-      "req": 2.0,
+      "req": 6.0,
       "req_key": "req.pavg",
       "pass": 1
      },
      {
       "id": "power_peak",
       "kind": "power_peak",
-      "value": 0.3188772629300953,
+      "value": 6.500052164098919,
       "unit": "W",
       "req": null,
       "req_key": "",
@@ -530,7 +655,7 @@
      {
       "id": "detumble_time",
       "kind": "time_to_rate",
-      "value": 50.85666666666667,
+      "value": 50.056666666666665,
       "unit": "min",
       "req": 284.0,
       "req_key": "req.detumble",
@@ -539,7 +664,7 @@
      {
       "id": "ape_los_p9973",
       "kind": "ape_los",
-      "value": 18.44547133084349,
+      "value": 17.952339273594685,
       "unit": "deg",
       "req": 0.01,
       "req_key": "req.ape",
@@ -548,25 +673,25 @@
      {
       "id": "ake_los_p9973",
       "kind": "ake_los",
-      "value": 0.026918423238116204,
+      "value": 0.0019297751125476159,
       "unit": "deg",
       "req": 0.005,
       "req_key": "req.ake",
-      "pass": 0
+      "pass": 1
      },
      {
       "id": "power_mean",
       "kind": "power_mean",
-      "value": 0.07670845966437803,
+      "value": 5.537923980320723,
       "unit": "W",
-      "req": 2.0,
+      "req": 6.0,
       "req_key": "req.pavg",
       "pass": 1
      },
      {
       "id": "power_peak",
       "kind": "power_peak",
-      "value": 0.3246734249926403,
+      "value": 6.493863322600376,
       "unit": "W",
       "req": null,
       "req_key": "",
@@ -583,15 +708,18 @@
      }
     ]
    },
-   "gaps": []
+   "gaps": [
+    "fault: st_head_fail: ake_los_p9973",
+    "fault: gyro_bias_step: ake_los_p9973"
+   ]
   },
   "mtq_fmr": {
    "product": "SZ-ais_img_3u-mtq_fmr",
    "units": {
     "coils": 3,
-    "rotors": 4,
+    "rotors": 3,
     "gimbals": 0,
-    "st_heads": 1,
+    "st_heads": 2,
     "gyros": 1,
     "gnss": 1,
     "magnetometers": 1,
@@ -606,13 +734,16 @@
      "flown": true,
      "pass": true,
      "failing": [],
-     "also_fails_without_fault": [],
+     "also_fails_without_fault": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
      "metrics": {
       "1": [
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 73.825,
+        "value": 56.325,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -621,34 +752,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004087730914034275,
+        "value": 179.51620396221068,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0033123026415945206,
+        "value": 0.29020800921484724,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.38255644288137236,
+        "value": 5.256240421156944,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8518138894886615,
+        "value": 7.943809049061795,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -668,7 +799,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 65.39166666666667,
+        "value": 50.025,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -677,7 +808,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004029297957582194,
+        "value": 0.00358764615981441,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -686,7 +817,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.00311987068171583,
+        "value": 0.0013450100294685326,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -695,16 +826,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.3966818053099775,
+        "value": 5.084169537294638,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8527229244711587,
+        "value": 7.898222949424415,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -727,15 +858,21 @@
      "index": 1,
      "t_s": 12913.0,
      "flown": true,
-     "pass": true,
-     "failing": [],
-     "also_fails_without_fault": [],
+     "pass": false,
+     "failing": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
+     "also_fails_without_fault": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
      "metrics": {
       "1": [
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 73.825,
+        "value": 56.325,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -744,34 +881,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.003980176172726178,
+        "value": 145.18586136854924,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0032589693114378044,
+        "value": 0.18784925552283407,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.34379826639612987,
+        "value": 5.362347234874,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8518138894886615,
+        "value": 7.943809049061795,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -791,7 +928,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 65.39166666666667,
+        "value": 50.025,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -800,7 +937,133 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004106299952381241,
+        "value": 50.26487243153329,
+        "unit": "deg",
+        "req": 0.01,
+        "req_key": "req.ape",
+        "pass": 0
+       },
+       {
+        "id": "ake_los_p9973",
+        "kind": "ake_los",
+        "value": 0.9051776395347816,
+        "unit": "deg",
+        "req": 0.005,
+        "req_key": "req.ake",
+        "pass": 0
+       },
+       {
+        "id": "power_mean",
+        "kind": "power_mean",
+        "value": 5.194224724722662,
+        "unit": "W",
+        "req": 6.0,
+        "req_key": "req.pavg",
+        "pass": 1
+       },
+       {
+        "id": "power_peak",
+        "kind": "power_peak",
+        "value": 7.898222949424415,
+        "unit": "W",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       },
+       {
+        "id": "propellant",
+        "kind": "propellant",
+        "value": 0.0,
+        "unit": "g",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       }
+      ]
+     }
+    },
+    {
+     "kind": "st_head_fail",
+     "index": 2,
+     "t_s": 12913.0,
+     "flown": true,
+     "pass": true,
+     "failing": [],
+     "also_fails_without_fault": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
+     "metrics": {
+      "1": [
+       {
+        "id": "detumble_time",
+        "kind": "time_to_rate",
+        "value": 56.325,
+        "unit": "min",
+        "req": 284.0,
+        "req_key": "req.detumble",
+        "pass": 1
+       },
+       {
+        "id": "ape_los_p9973",
+        "kind": "ape_los",
+        "value": 25.748101611745305,
+        "unit": "deg",
+        "req": 0.01,
+        "req_key": "req.ape",
+        "pass": 0
+       },
+       {
+        "id": "ake_los_p9973",
+        "kind": "ake_los",
+        "value": 0.07062469587593513,
+        "unit": "deg",
+        "req": 0.005,
+        "req_key": "req.ake",
+        "pass": 0
+       },
+       {
+        "id": "power_mean",
+        "kind": "power_mean",
+        "value": 5.28179592420264,
+        "unit": "W",
+        "req": 6.0,
+        "req_key": "req.pavg",
+        "pass": 1
+       },
+       {
+        "id": "power_peak",
+        "kind": "power_peak",
+        "value": 7.943809049061795,
+        "unit": "W",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       },
+       {
+        "id": "propellant",
+        "kind": "propellant",
+        "value": 0.0,
+        "unit": "g",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       }
+      ],
+      "2": [
+       {
+        "id": "detumble_time",
+        "kind": "time_to_rate",
+        "value": 50.025,
+        "unit": "min",
+        "req": 284.0,
+        "req_key": "req.detumble",
+        "pass": 1
+       },
+       {
+        "id": "ape_los_p9973",
+        "kind": "ape_los",
+        "value": 0.003850321314636182,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -809,7 +1072,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.003117349962957594,
+        "value": 0.0016488745444561556,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -818,16 +1081,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.35995183870216846,
+        "value": 5.063085784421789,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8527229244711587,
+        "value": 7.898222949424415,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -854,15 +1117,21 @@
      ],
      "t_s": 12913.0,
      "flown": true,
-     "pass": true,
-     "failing": [],
-     "also_fails_without_fault": [],
+     "pass": false,
+     "failing": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
+     "also_fails_without_fault": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
      "metrics": {
       "1": [
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 73.825,
+        "value": 56.325,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -871,34 +1140,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004081459268696274,
+        "value": 31.23439208405996,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0033027586579865904,
+        "value": 0.6047211209316816,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.39334287600471946,
+        "value": 5.382926175069101,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8557967989791824,
+        "value": 7.95093741703462,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -918,7 +1187,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 65.39166666666667,
+        "value": 50.025,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -927,34 +1196,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004035880952725287,
+        "value": 29.675670812735707,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0031251332104943207,
+        "value": 1.359832952896333,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.4203850750103867,
+        "value": 5.252144090730997,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8600288438074633,
+        "value": 7.92407808731533,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -979,13 +1248,16 @@
      "flown": true,
      "pass": true,
      "failing": [],
-     "also_fails_without_fault": [],
+     "also_fails_without_fault": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
      "metrics": {
       "1": [
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 73.825,
+        "value": 56.325,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -994,34 +1266,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.008559207279910058,
+        "value": 24.512818121885292,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.003334734614778094,
+        "value": 0.018698972436409396,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.3933340903142791,
+        "value": 5.28138009394007,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8570191009090018,
+        "value": 7.943809049061795,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1041,7 +1313,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 65.39166666666667,
+        "value": 50.025,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1050,7 +1322,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.0041165215857353376,
+        "value": 0.003842957527585606,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -1059,7 +1331,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0031181640521575596,
+        "value": 0.0013604962751147304,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -1068,16 +1340,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.41080224686162103,
+        "value": 5.062712725694625,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 0.8544103290363185,
+        "value": 7.898222949424415,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1101,11 +1373,6 @@
      "skipped": "0 gimbals, needs 1"
     },
     {
-     "kind": "st_head_fail",
-     "flown": false,
-     "skipped": "1 st_heads, needs 2"
-    },
-    {
      "kind": "rcs_valve_fail",
      "flown": false,
      "skipped": "0 rcs_couples, needs 1"
@@ -1116,7 +1383,7 @@
      {
       "id": "detumble_time",
       "kind": "time_to_rate",
-      "value": 73.825,
+      "value": 56.325,
       "unit": "min",
       "req": 284.0,
       "req_key": "req.detumble",
@@ -1125,34 +1392,34 @@
      {
       "id": "ape_los_p9973",
       "kind": "ape_los",
-      "value": 0.004065567549770241,
+      "value": 24.403384293344462,
       "unit": "deg",
       "req": 0.01,
       "req_key": "req.ape",
-      "pass": 1
+      "pass": 0
      },
      {
       "id": "ake_los_p9973",
       "kind": "ake_los",
-      "value": 0.0033048824642448993,
+      "value": 0.05425661364110941,
       "unit": "deg",
       "req": 0.005,
       "req_key": "req.ake",
-      "pass": 1
+      "pass": 0
      },
      {
       "id": "power_mean",
       "kind": "power_mean",
-      "value": 0.3933814496093153,
+      "value": 5.28153770670002,
       "unit": "W",
-      "req": 2.0,
+      "req": 6.0,
       "req_key": "req.pavg",
       "pass": 1
      },
      {
       "id": "power_peak",
       "kind": "power_peak",
-      "value": 0.8559799524197897,
+      "value": 7.943809049061795,
       "unit": "W",
       "req": null,
       "req_key": "",
@@ -1172,7 +1439,7 @@
      {
       "id": "detumble_time",
       "kind": "time_to_rate",
-      "value": 65.39166666666667,
+      "value": 50.025,
       "unit": "min",
       "req": 284.0,
       "req_key": "req.detumble",
@@ -1181,7 +1448,7 @@
      {
       "id": "ape_los_p9973",
       "kind": "ape_los",
-      "value": 0.004038090770458827,
+      "value": 0.0036080847037737434,
       "unit": "deg",
       "req": 0.01,
       "req_key": "req.ape",
@@ -1190,7 +1457,7 @@
      {
       "id": "ake_los_p9973",
       "kind": "ake_los",
-      "value": 0.003122899417425807,
+      "value": 0.0013456854017424064,
       "unit": "deg",
       "req": 0.005,
       "req_key": "req.ake",
@@ -1199,16 +1466,16 @@
      {
       "id": "power_mean",
       "kind": "power_mean",
-      "value": 0.4116254963778878,
+      "value": 5.063086065721034,
       "unit": "W",
-      "req": 2.0,
+      "req": 6.0,
       "req_key": "req.pavg",
       "pass": 1
      },
      {
       "id": "power_peak",
       "kind": "power_peak",
-      "value": 0.8573806946628064,
+      "value": 7.898222949424415,
       "unit": "W",
       "req": null,
       "req_key": "",
@@ -1225,15 +1492,18 @@
      }
     ]
    },
-   "gaps": []
+   "gaps": [
+    "fault: rotor_fail: ape_los_p9973, ake_los_p9973",
+    "fault: gyro_bias_step: ape_los_p9973, ake_los_p9973"
+   ]
   },
   "mtq_fmr_rcs": {
    "product": "SZ-ais_img_3u-mtq_fmr_rcs",
    "units": {
     "coils": 3,
-    "rotors": 4,
+    "rotors": 3,
     "gimbals": 0,
-    "st_heads": 1,
+    "st_heads": 2,
     "gyros": 1,
     "gnss": 1,
     "magnetometers": 1,
@@ -1254,7 +1524,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.025,
+        "value": 2.0416666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1263,7 +1533,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004093423958134261,
+        "value": 0.0038844360000423596,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -1272,7 +1542,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.003311346091067261,
+        "value": 0.001455196257579594,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -1281,16 +1551,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.3353919581382534,
+        "value": 5.063946617955739,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 8.084056611655935,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1299,7 +1569,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.08721831115771245,
+        "value": 0.08031468515089542,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1310,7 +1580,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.125,
+        "value": 2.1083333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1319,7 +1589,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004033198150112695,
+        "value": 0.0035512659145048087,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -1328,7 +1598,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.003115628733989775,
+        "value": 0.0013207566486340833,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -1337,16 +1607,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.28945856273163123,
+        "value": 5.351285960757831,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 9.221732690164783,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1355,7 +1625,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.10949313688633311,
+        "value": 0.24419243197691431,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1369,15 +1639,18 @@
      "index": 1,
      "t_s": 12913.0,
      "flown": true,
-     "pass": true,
-     "failing": [],
+     "pass": false,
+     "failing": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
      "also_fails_without_fault": [],
      "metrics": {
       "1": [
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.025,
+        "value": 2.0416666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1386,34 +1659,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.003970466884438494,
+        "value": 1.9835004781054462,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0032618783902262586,
+        "value": 0.07675481793656774,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.2921412241529194,
+        "value": 5.153074536136695,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 8.084056611655935,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1422,7 +1695,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.08721831115771245,
+        "value": 0.32230744486761154,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1433,7 +1706,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.125,
+        "value": 2.1083333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1442,34 +1715,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004104648642992371,
+        "value": 1.995499516024775,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.003118254636248166,
+        "value": 0.06980501679998169,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.2997662548867861,
+        "value": 5.311163720560237,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 9.221732690164783,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1478,7 +1751,130 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.10949313688633311,
+        "value": 0.5121335125304982,
+        "unit": "g",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       }
+      ]
+     }
+    },
+    {
+     "kind": "st_head_fail",
+     "index": 2,
+     "t_s": 12913.0,
+     "flown": true,
+     "pass": true,
+     "failing": [],
+     "also_fails_without_fault": [],
+     "metrics": {
+      "1": [
+       {
+        "id": "detumble_time",
+        "kind": "time_to_rate",
+        "value": 2.0416666666666665,
+        "unit": "min",
+        "req": 284.0,
+        "req_key": "req.detumble",
+        "pass": 1
+       },
+       {
+        "id": "ape_los_p9973",
+        "kind": "ape_los",
+        "value": 0.0038695446130892395,
+        "unit": "deg",
+        "req": 0.01,
+        "req_key": "req.ape",
+        "pass": 1
+       },
+       {
+        "id": "ake_los_p9973",
+        "kind": "ake_los",
+        "value": 0.0015204145784976895,
+        "unit": "deg",
+        "req": 0.005,
+        "req_key": "req.ake",
+        "pass": 1
+       },
+       {
+        "id": "power_mean",
+        "kind": "power_mean",
+        "value": 5.046645362862713,
+        "unit": "W",
+        "req": 6.0,
+        "req_key": "req.pavg",
+        "pass": 1
+       },
+       {
+        "id": "power_peak",
+        "kind": "power_peak",
+        "value": 8.084056611655935,
+        "unit": "W",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       },
+       {
+        "id": "propellant",
+        "kind": "propellant",
+        "value": 0.08031468515089542,
+        "unit": "g",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       }
+      ],
+      "2": [
+       {
+        "id": "detumble_time",
+        "kind": "time_to_rate",
+        "value": 2.1083333333333334,
+        "unit": "min",
+        "req": 284.0,
+        "req_key": "req.detumble",
+        "pass": 1
+       },
+       {
+        "id": "ape_los_p9973",
+        "kind": "ape_los",
+        "value": 0.0037393818869375316,
+        "unit": "deg",
+        "req": 0.01,
+        "req_key": "req.ape",
+        "pass": 1
+       },
+       {
+        "id": "ake_los_p9973",
+        "kind": "ake_los",
+        "value": 0.001616108493619989,
+        "unit": "deg",
+        "req": 0.005,
+        "req_key": "req.ake",
+        "pass": 1
+       },
+       {
+        "id": "power_mean",
+        "kind": "power_mean",
+        "value": 5.360135196964836,
+        "unit": "W",
+        "req": 6.0,
+        "req_key": "req.pavg",
+        "pass": 1
+       },
+       {
+        "id": "power_peak",
+        "kind": "power_peak",
+        "value": 9.221732690164783,
+        "unit": "W",
+        "req": null,
+        "req_key": "",
+        "pass": null
+       },
+       {
+        "id": "propellant",
+        "kind": "propellant",
+        "value": 0.24419243197691431,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1496,15 +1892,18 @@
      ],
      "t_s": 12913.0,
      "flown": true,
-     "pass": true,
-     "failing": [],
+     "pass": false,
+     "failing": [
+      "ape_los_p9973",
+      "ake_los_p9973"
+     ],
      "also_fails_without_fault": [],
      "metrics": {
       "1": [
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.025,
+        "value": 2.0416666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1513,34 +1912,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004077169298183792,
+        "value": 0.5840793175365345,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0033013449720750284,
+        "value": 1.0100040065219655,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.35465712534376576,
+        "value": 5.313013220845493,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 9.322159903278163,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1549,7 +1948,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.08721831115771245,
+        "value": 0.4754401961953582,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1560,7 +1959,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.125,
+        "value": 2.1083333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1569,34 +1968,34 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004034245900271138,
+        "value": 0.9181471319581072,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.003124725467303394,
+        "value": 1.660243216653708,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
-        "pass": 1
+        "pass": 0
        },
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.3360046553078997,
+        "value": 5.434381406519174,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 9.530712485817055,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1605,7 +2004,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.10949313688633311,
+        "value": 0.8418719896524803,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1627,7 +2026,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.025,
+        "value": 2.0416666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1636,7 +2035,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.0085646777354407,
+        "value": 0.007357472261310718,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -1645,7 +2044,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0033371976172055,
+        "value": 0.001434525968435268,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -1654,16 +2053,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.35521548736043385,
+        "value": 5.046293971472289,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 8.084056611655935,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1672,7 +2071,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.08721831115771245,
+        "value": 0.08031468515089542,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1683,7 +2082,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.125,
+        "value": 2.1083333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1692,7 +2091,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.0041056210792731074,
+        "value": 0.003913735365786462,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -1701,7 +2100,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0031229422486595397,
+        "value": 0.0013365874833696524,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -1710,16 +2109,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.33606266802265516,
+        "value": 5.363450314716672,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 9.221732690164783,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1728,7 +2127,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.10949313688633311,
+        "value": 0.24419243197691431,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1750,7 +2149,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.025,
+        "value": 2.0416666666666665,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1759,7 +2158,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.004059558662811371,
+        "value": 0.0038627608030119905,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -1768,7 +2167,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0033094114562436327,
+        "value": 0.0014584750588551942,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -1777,16 +2176,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.3551389663558025,
+        "value": 5.0466312122566395,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 8.084056611655935,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1795,7 +2194,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.08721831115771245,
+        "value": 0.08031468515089542,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1806,7 +2205,7 @@
        {
         "id": "detumble_time",
         "kind": "time_to_rate",
-        "value": 2.125,
+        "value": 2.1083333333333334,
         "unit": "min",
         "req": 284.0,
         "req_key": "req.detumble",
@@ -1815,7 +2214,7 @@
        {
         "id": "ape_los_p9973",
         "kind": "ape_los",
-        "value": 0.00402782284074943,
+        "value": 0.003561479081169163,
         "unit": "deg",
         "req": 0.01,
         "req_key": "req.ape",
@@ -1824,7 +2223,7 @@
        {
         "id": "ake_los_p9973",
         "kind": "ake_los",
-        "value": 0.0031189473130000876,
+        "value": 0.001312550019553617,
         "unit": "deg",
         "req": 0.005,
         "req_key": "req.ake",
@@ -1833,16 +2232,16 @@
        {
         "id": "power_mean",
         "kind": "power_mean",
-        "value": 0.3370716325039572,
+        "value": 5.360101417978992,
         "unit": "W",
-        "req": 2.0,
+        "req": 6.0,
         "req_key": "req.pavg",
         "pass": 1
        },
        {
         "id": "power_peak",
         "kind": "power_peak",
-        "value": 3.0,
+        "value": 9.221732690164783,
         "unit": "W",
         "req": null,
         "req_key": "",
@@ -1851,7 +2250,7 @@
        {
         "id": "propellant",
         "kind": "propellant",
-        "value": 0.10949313688633311,
+        "value": 0.24419243197691431,
         "unit": "g",
         "req": null,
         "req_key": "",
@@ -1864,11 +2263,6 @@
      "kind": "gimbal_stuck",
      "flown": false,
      "skipped": "0 gimbals, needs 1"
-    },
-    {
-     "kind": "st_head_fail",
-     "flown": false,
-     "skipped": "1 st_heads, needs 2"
     }
    ],
    "nominal": {
@@ -1876,7 +2270,7 @@
      {
       "id": "detumble_time",
       "kind": "time_to_rate",
-      "value": 2.025,
+      "value": 2.0416666666666665,
       "unit": "min",
       "req": 284.0,
       "req_key": "req.detumble",
@@ -1885,7 +2279,7 @@
      {
       "id": "ape_los_p9973",
       "kind": "ape_los",
-      "value": 0.004059558662811371,
+      "value": 0.0038627608030119905,
       "unit": "deg",
       "req": 0.01,
       "req_key": "req.ape",
@@ -1894,7 +2288,7 @@
      {
       "id": "ake_los_p9973",
       "kind": "ake_los",
-      "value": 0.0033094114562436327,
+      "value": 0.0014584750588551942,
       "unit": "deg",
       "req": 0.005,
       "req_key": "req.ake",
@@ -1903,16 +2297,16 @@
      {
       "id": "power_mean",
       "kind": "power_mean",
-      "value": 0.3551389663558025,
+      "value": 5.0466312122566395,
       "unit": "W",
-      "req": 2.0,
+      "req": 6.0,
       "req_key": "req.pavg",
       "pass": 1
      },
      {
       "id": "power_peak",
       "kind": "power_peak",
-      "value": 3.0,
+      "value": 8.084056611655935,
       "unit": "W",
       "req": null,
       "req_key": "",
@@ -1921,7 +2315,7 @@
      {
       "id": "propellant",
       "kind": "propellant",
-      "value": 0.08721831115771245,
+      "value": 0.08031468515089542,
       "unit": "g",
       "req": null,
       "req_key": "",
@@ -1932,7 +2326,7 @@
      {
       "id": "detumble_time",
       "kind": "time_to_rate",
-      "value": 2.125,
+      "value": 2.1083333333333334,
       "unit": "min",
       "req": 284.0,
       "req_key": "req.detumble",
@@ -1941,7 +2335,7 @@
      {
       "id": "ape_los_p9973",
       "kind": "ape_los",
-      "value": 0.00402782284074943,
+      "value": 0.003561479081169163,
       "unit": "deg",
       "req": 0.01,
       "req_key": "req.ape",
@@ -1950,7 +2344,7 @@
      {
       "id": "ake_los_p9973",
       "kind": "ake_los",
-      "value": 0.0031189473130000876,
+      "value": 0.001312550019553617,
       "unit": "deg",
       "req": 0.005,
       "req_key": "req.ake",
@@ -1959,16 +2353,16 @@
      {
       "id": "power_mean",
       "kind": "power_mean",
-      "value": 0.3370716325039572,
+      "value": 5.360101417978992,
       "unit": "W",
-      "req": 2.0,
+      "req": 6.0,
       "req_key": "req.pavg",
       "pass": 1
      },
      {
       "id": "power_peak",
       "kind": "power_peak",
-      "value": 3.0,
+      "value": 9.221732690164783,
       "unit": "W",
       "req": null,
       "req_key": "",
@@ -1977,7 +2371,7 @@
      {
       "id": "propellant",
       "kind": "propellant",
-      "value": 0.10949313688633311,
+      "value": 0.24419243197691431,
       "unit": "g",
       "req": null,
       "req_key": "",
@@ -1985,7 +2379,10 @@
      }
     ]
    },
-   "gaps": []
+   "gaps": [
+    "fault: rotor_fail: ape_los_p9973, ake_los_p9973",
+    "fault: gyro_bias_step: ape_los_p9973, ake_los_p9973"
+   ]
   }
  }
 }

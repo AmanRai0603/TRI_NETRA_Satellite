@@ -1,0 +1,1 @@
+A snapshot of today's design, one per day, kept by the system engineer's application.

@@ -22,6 +22,15 @@ pub struct Cli {
 pub enum Cmd {
     /// fly one scenario on one case and judge it against the case's requirements
     Run(RunArgs),
+    /// fly Monte Carlo and edge campaigns: the dispersed runs, their store and summary.json (no Python)
+    #[command(after_help = "Each campaign (matlab_sils/data/campaigns/<id>.json, or the design database's when $TRINETRA_DESIGN is set) is drawn\n\
+                            as the Python campaign draws it (same generator, order and seeds), flown on --jobs workers into DIR/<id>/run_NNNN,\n\
+                            and summarised into DIR/<id>/summary.json (statistics, per-run metrics and draws, ECSS interpretations).\n\
+                            Exit status 1 when a run failed to fly.")]
+    Campaign(CampaignArgs),
+    /// replay a recorded link stream on an OBC and check that it answers as recorded
+    #[command(after_help = "Exit status 0 when every answer matches the recording (the recorded verdict is reproduced), 1 when not.")]
+    Replay(ReplayArgs),
     /// write the flight software's parameter blob (adcs-fswcfg/1) for a scenario
     Params(ParamsArgs),
     /// fly one scenario with two flight-software targets and compare them step by step
@@ -33,6 +42,9 @@ pub enum Cmd {
     /// list, show, keep, thin, export or import runs
     #[command(subcommand)]
     Results(ResultsCmd),
+    /// the design's methods a tool asks for: a catalogue model's parameters, any of the sizing's methods by name
+    #[command(subcommand)]
+    Design(DesignCmd),
     /// draw a run's figures (engine or MATLAB twin run folder) as SVG or PDF
     Figures(FiguresArgs),
     /// write a run's report: report.html (figures inline, prints to PDF) and report.pdf
@@ -42,6 +54,11 @@ pub enum Cmd {
                             line, step, scatter, hist and hbar series, reference lines and notes. Several figures into one\n\
                             .svg are written as FILE_1.svg, FILE_2.svg, ...; into one .pdf as a page each.")]
     Plot(PlotArgs),
+    /// write states as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, KVN), frame ICRF
+    #[command(after_help = "STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f].\n\
+                            Refused (exit 2): a frame other than ICRF, a time system the standard does not name, epochs that do not\n\
+                            increase, a state that is not a number. The states are not rotated; the export is first, the import and the OPM later.")]
+    Oem(OemArgs),
 }
 
 #[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq)]
@@ -85,6 +102,36 @@ pub struct PlotArgs {
     /// the file to write: .svg or .pdf
     #[arg(long, value_name = "FILE")]
     pub out: PathBuf,
+}
+
+#[derive(clap::Args, Debug)]
+pub struct OemArgs {
+    /// the states (CSV: epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms)
+    pub states: PathBuf,
+    /// the file to write
+    #[arg(long, value_name = "FILE.oem")]
+    pub out: PathBuf,
+    /// ORIGINATOR
+    #[arg(long, default_value = "TRI-NETRA")]
+    pub originator: String,
+    /// CREATION_DATE (YYYY-MM-DDThh:mm:ss), given so that the same states give the same bytes
+    #[arg(long, value_name = "EPOCH")]
+    pub creation_date: String,
+    /// OBJECT_NAME
+    #[arg(long, default_value = "TRI-NETRA")]
+    pub object_name: String,
+    /// OBJECT_ID
+    #[arg(long)]
+    pub object_id: String,
+    /// CENTER_NAME
+    #[arg(long, default_value = "EARTH")]
+    pub center: String,
+    /// REF_FRAME: ICRF is the only frame written
+    #[arg(long, default_value = "ICRF")]
+    pub frame: String,
+    /// TIME_SYSTEM of the epochs (UTC, TAI, TT, GPS, TDB, ...)
+    #[arg(long)]
+    pub time_system: String,
 }
 
 /// What every command that builds a configuration takes.
@@ -151,9 +198,53 @@ pub struct RunArgs {
     /// soft OILS: the share of the control period the command must land within (default 0.5)
     #[arg(long, value_name = "FRAC", value_parser = fraction)]
     pub deadline_frac: Option<f64>,
+    /// write the link's frames (TICK, OUT and the rest, with wall time) to FILE; `adcs replay FILE` flies them again
+    #[arg(long, value_name = "FILE")]
+    pub record: Option<PathBuf>,
     /// print only the verdicts
     #[arg(long, short)]
     pub quiet: bool,
+}
+
+#[derive(clap::Args, Debug)]
+pub struct CampaignArgs {
+    /// campaign ids (default: every campaign)
+    pub ids: Vec<String>,
+    /// the flight software: c | rust (in-process)
+    #[arg(long, value_name = "T", default_value = "c", value_parser = campaign_fsw)]
+    pub fsw: String,
+    /// runs flown at once (default: the processors); the C flight software keeps its state in statics, so with more than one
+    /// worker each of its runs is flown by a process of this program, the Rust one on threads
+    #[arg(long, value_name = "N", default_value_t = default_jobs())]
+    pub jobs: usize,
+    /// fly only the first N runs of each campaign (the draws of run k are the same however many are flown)
+    #[arg(long, value_name = "N")]
+    pub runs: Option<usize>,
+    /// where the campaigns' folders go (default: <store>/results_engine/campaigns)
+    #[arg(long, value_name = "DIR")]
+    pub out: Option<PathBuf>,
+    /// keep every run's folder after the summary (by default run_0001 and the failing runs stay)
+    #[arg(long)]
+    pub keep_runs: bool,
+    /// print every run's seed, settings and draws as JSON, fly nothing
+    #[arg(long)]
+    pub draws_only: bool,
+}
+
+fn default_jobs() -> usize { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1) }
+
+fn campaign_fsw(s: &str) -> Result<String, String> {
+    match s { "c" | "rust" => Ok(s.to_string()), _ => Err(format!("{s:?}: a campaign flies the flight software in-process: c or rust")) }
+}
+
+/// Fly a recorded link stream (adcs run --record) through another flight-software target.
+#[derive(clap::Args, Debug)]
+pub struct ReplayArgs {
+    /// the recording written by `adcs run --record`
+    pub file: PathBuf,
+    /// the OBC to replay it on: qemu | qemu-rs | obc-posix | obc-posix-rs | spawn:<cmd> | tcp:<host:port>
+    #[arg(long, value_name = "T", default_value = "qemu", value_parser = fsw)]
+    pub fsw: Impl,
 }
 
 #[derive(clap::Args, Debug)]
@@ -238,6 +329,28 @@ pub enum ResultsCmd {
         /// the folder (default: <store>/results_engine)
         dir: Option<PathBuf>,
     },
+    /// a stored fine-pointing run's pointing error budget (pnt's gp_0 to gp_5: its terms, total, room and verdict), as JSON
+    Budget {
+        run: PathBuf,
+        /// the run's metric of the flown APE across the boresight, p99.73
+        #[arg(long, value_name = "ID")]
+        flown: Option<String>,
+        /// the run's metric of the AKE across the boresight, p99.73
+        #[arg(long, value_name = "ID")]
+        knowledge: Option<String>,
+        /// the run's metric of the rotors' jitter [arcsec]
+        #[arg(long, value_name = "ID")]
+        jitter: Option<String>,
+        /// the run's metric of the RPE across the boresight over the window the case states (meta.window.req.rpe)
+        #[arg(long, value_name = "ID")]
+        rpe: Option<String>,
+        /// the flown APE [deg] from a campaign, in place of the run's metric --flown
+        #[arg(long, value_name = "DEG")]
+        flown_deg: Option<f64>,
+        /// the flown AKE [deg] from a campaign, in place of the run's metric --knowledge
+        #[arg(long, value_name = "DEG")]
+        knowledge_deg: Option<f64>,
+    },
     /// fly a stored run again from the inputs it kept, and show what changed
     Refly {
         run: PathBuf,
@@ -247,6 +360,25 @@ pub enum ResultsCmd {
         /// fly it on this flight software instead of the one it flew (c | rust | obc-posix | qemu | ...)
         #[arg(long, value_name = "T")]
         fsw: Option<String>,
+    },
+}
+
+#[derive(Subcommand, Debug)]
+pub enum DesignCmd {
+    /// each datasheet's derived block (catalogue's method, catalogue/catderive.pc), one JSON line per file, for
+    /// tools/catalogue.py
+    Derive {
+        /// datasheet files (adcs-datasheet/1)
+        #[arg(required = true)]
+        files: Vec<PathBuf>,
+    },
+    /// call one of the design's methods generated into the sizing (adcs-design) or the engine's set-up (adcs-sim) by
+    /// its name (module::function), its inputs flattened as numbers on stdin (a buffer: its length, then its elements;
+    /// true 1, false 0, a choice its option's number) and its outputs, then its changed inputs, flattened one a line
+    /// (exact: shortest round trip, NaN, inf), for the loop's tools and those that size a run by the case's orbit
+    Call {
+        /// the method, module::function (looprules::loop_converge)
+        name: String,
     },
 }
 
@@ -311,7 +443,7 @@ pub fn args(cmd: &Cmd) -> Option<Args> {
             cmd: "size".into(), scenario: z.case.clone(), case: None, fsw: Impl::C, fsw_b: None, seed: 1, out: z.out.clone(),
             set: z.knobs.iter().map(|f| ("knobs".to_string(), f.clone())).collect(), quiet: false, realtime: false, oils: None,
         },
-        Cmd::Results(_) | Cmd::Figures(_) | Cmd::Report(_) | Cmd::Plot(_) => return None,
+        Cmd::Results(_) | Cmd::Replay(_) | Cmd::Campaign(_) | Cmd::Design(_) | Cmd::Figures(_) | Cmd::Report(_) | Cmd::Plot(_) | Cmd::Oem(_) => return None,
     })
 }
 

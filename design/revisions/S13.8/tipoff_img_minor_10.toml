@@ -1,0 +1,53 @@
+# S13.8 (TS9; DR-vv-011, owner question 18, the developer's default, unsigned): the tip-off envelope, 10 deg/s about the
+# minor principal axis (body x, mass.imin: the design's principal_inertia puts mass.imin, mass.iint, mass.imax on x, y, z).
+# The base scenario is mission_img, the case's integrated chain (detumble, then the automatic switch to nadir_fine), with its
+# start rate stated in place of the case's mission.w0 in a random direction; nothing else is changed. The verdicts are the
+# run's, not predicted here. DR-gdn-002 still refuses the launch provider's tip-off until it is stated.
+schema = "adcs-scenario/1"
+id = "tipoff_img_minor_10"
+label = "3U imaging - tip-off of 10 deg/s about the minor principal axis (body x), detumble then nadir hold"
+case = "ais_img_3u"
+product = "TRN-P-3U-IMG"
+[time]
+duration_s = 17220.0
+dt_s = 0.1
+record_dt_s = 1.0
+[initial]
+attitude = { kind = "random" }
+rate = { kind = "body", value_deg_s = [10.0, 0.0, 0.0] }
+[fsw]
+start_mode = "detumble"
+auto_next = "nadir_fine"
+detumble_exit_deg_s = 0.5
+detumble_hold_s = 60.0
+guidance = { kind = "nadir" }
+rw_bandwidth = 0.9
+rw_damping = 2.0
+[[metrics]]
+id = "detumble_time"
+kind = "time_to_rate"
+rate_threshold_deg_s = 0.5
+hold_s = 600.0
+requirement = "req.detumble"
+[[metrics]]
+id = "ape_los_last_half_orbit_p9973"
+kind = "ape_los"
+window = "last_half_orbit"
+statistic = "p99.73"
+requirement = "req.ape"
+[[metrics]]
+id = "power_margin_last_orbit"
+kind = "power_margin"
+window = "last_orbit"
+limit = 0.0
+sense = "min"                # energy-positive: over an orbit the arrays give at least what everything draws
+[[metrics]]
+id = "battery_dod_last_orbit"
+kind = "battery_dod"
+window = "last_orbit"
+diagnostic = "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+[[metrics]]
+id = "nadir_entry"
+kind = "time_to_mode"
+mode = "nadir_fine"
+diagnostic = "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"

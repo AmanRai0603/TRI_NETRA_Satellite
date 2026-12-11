@@ -1,0 +1,127 @@
+## The ADCS's mass, power and volume budget of a product, transcribed from adcs-design lib.rs (budget) and the twin's
+## asils.product.load budget_: each fill line counts its units (the axes, spin axes, boresights or normals it lists, the
+## last of them it lists; the coarse Sun sensors are one unit however many normals; one when it lists none), and each
+## unit takes its part's mass, steady power (else its power, else its power at the full dipole) and volume, none when the
+## part states none. The totals are gb_0 (mass), gb_1 (orbit-average power), gb_2 (peak power) and gb_3 (volume). S11.8
+## (Y1): the sensors (a fill line of the gyro, the magnetometer, the Sun sensors, the star tracker, the Earth sensor, the
+## GNSS receiver) are lines like the others, each unit taking its part's steady power, so the budget is the whole ADCS's;
+## gb_2 is computed: each unit's peak is the part's stated peak power (never less than its steady power), the peak power
+## of the ADCS the sum of the units' (every unit at its peak at once, the bound the budget states). Masses in kg, powers
+## in W, volumes in L: plain numbers.
+## S12.13 (Y3, decision DR-design-003, owner question 22, the default, the developer's proposal, unsigned): gb_0 is the parts'
+## current best estimate (what budget_total sums) plus a mass growth allowance by maturity (budget_growth_allowance,
+## budget_growth), plus the electronics, harness and brackets only where a datasheet states them; where it does not, that line is
+## NOT STATED (not zero: budget_electronics keeps the nan) and the budget says so, never a number of the developer's.
+## The developer's transcription (S7.15) with S11.8's and S12.13's revisions, unsigned.
+module sizebudget
+
+## A product's fill slot (adcs-product/1): the coils, wheels, fluid rings, CMGs, VSCMGs, thrusters, the star tracker, the
+## magnetometer, the fine Sun sensors, the gyro, the GNSS receiver, the Earth sensor, the coarse Sun sensors, any other.
+choice Slot = coils, wheels, rings, cmg, vscmg, rcs, star_tracker, magnetometer, sun_sensors, gyro, gnss, earth_sensor, \
+              coarse_sun_sensors, other
+
+## One fill line of slot s: how many units (from the lengths of the axes, spin axes, boresights and normals it lists, -1
+## where it lists none), and their mass, power, peak power and volume from the part's mass, steady power ps, power pw,
+## power at the full dipole pm, peak power pk_part and volume (nan where the part states none).
+fn budget_line(s: Slot, na: int in -1 .. 4, ns: int in -1 .. 4, nb: int in -1 .. 2, nn: int in -1 .. 6, mass: real[1] in 0 .. 2, \
+               ps: real[1] in 0 .. 10, pw: real[1] in 0 .. 10, pm: real[1] in 0 .. 10, pk_part: real[1] in 0 .. 10, vol: real[1] in 0 .. 2) \
+        -> (n: real[1], m: real[1], p: real[1], pk: real[1], v: real[1])
+    n = 1.0
+    let counts = [na, ns, nb, nn]
+    for i in 0 .. 4
+        if counts[i] >= 0
+            n = real(counts[i])
+            if s == Slot.coarse_sun_sensors
+                n = 1.0
+            end
+        end
+    end
+    let mm = if isnan(mass) then 0.0 else mass
+    let pp: real[1] = 0.0
+    if not isnan(ps)
+        pp = ps
+    elif not isnan(pw)
+        pp = pw
+    elif not isnan(pm)
+        pp = pm
+    end
+    let pkk: real[1] = pp
+    if not isnan(pk_part) and pk_part > pp
+        pkk = pk_part
+    end
+    let vv = if isnan(vol) then 0.0 else vol
+    m = n*mm
+    p = n*pp
+    pk = n*pkk
+    v = n*vv
+end
+
+## The product's totals over its k lines (each line's mass m, power p, peak power pk, volume v): the ADCS's mass (gb_0),
+## power (gb_1), peak power (gb_2) and volume (gb_3), summed in the fill's order from zero.
+## length: 16
+fn budget_total(m: inout real[1][*] in 0 .. 2, p: inout real[1][*] in 0 .. 10, pk: inout real[1][*] in 0 .. 10, v: inout real[1][*] in 0 .. 2, \
+                k: int in 0 .. 16) -> (mass: real[1], power: real[1], peak: real[1], volume: real[1])
+    mass = 0.0
+    power = 0.0
+    peak = 0.0
+    volume = 0.0
+    for i in 0 .. k
+        mass = mass + m[i]
+        power = power + p[i]
+        peak = peak + pk[i]
+        volume = volume + v[i]
+    end
+end
+
+## A part's maturity, as the catalogue states it: a part the product makes (made "in-house": every sized part, our own boards)
+## is a new design, a part it buys (made "bought": the catalogue's wheels and CMGs, the sensors) is existing, off the shelf. The
+## catalogue has no finer maturity field (no TRL, no heritage): the partition is the `made` word.
+choice Maturity = new_design, existing
+
+## The mass growth allowance of a maturity, as a fraction of the part's mass: 0.30 for a new design and 0.05 for an existing,
+## off-the-shelf part with a datasheet mass. AIAA S-120A-2015 (Mass Properties Control for Space Systems), the mass growth
+## allowance by maturity code (its Table 1): THESE TWO PERCENTAGES ARE FROM MEMORY, NOT READ FROM THE STANDARD, for the owner
+## to check against it. The standard's table also splits by the kind of component (electrical, electronic, structural,
+## mechanical) and by mass range, and has finer maturity codes (layout, pre-release drawing, released drawing, actual); the
+## catalogue states none of that, so the two rows are the coarse ends. The developer's, unsigned.
+fn budget_growth_allowance(mat: Maturity) -> g: real[1]
+    g = 0.30
+    if mat == Maturity.existing
+        g = 0.05
+    end
+end
+
+## The growth [kg] of a fill line of mass m [kg] (the line's units' sum) of which prop [kg] is propellant (nan where it has
+## none): the allowance on the dry mass; a propellant is measured, not estimated, and is not grown.
+fn budget_growth(m: real[1] in 0 .. 2, prop: real[1] in 0 .. 2, mat: Maturity) -> g: real[1]
+    let pr = if isnan(prop) then 0.0 else prop
+    g = (m - pr)*budget_growth_allowance(mat)
+end
+
+## The electronics, harness and brackets of a fill line of n units whose part states elec [kg] each (nan where no datasheet
+## states it): n times it, nan kept. Nothing states it in the catalogue today: the line is not stated.
+fn budget_electronics(n: real[1] in 0 .. 6, elec: real[1] in 0 .. 1) -> e: real[1]
+    e = n*elec
+end
+
+## The growth and the electronics over the product's k lines: the growth summed; the electronics summed, nan when any line's part
+## does not state it (the line is then not stated for the product).
+## length: 16
+fn budget_growth_total(g: inout real[1][*] in 0 .. 2, e: inout real[1][*] in 0 .. 2, k: int in 0 .. 16) \
+        -> (growth: real[1], electronics: real[1])
+    growth = 0.0
+    electronics = 0.0
+    for i in 0 .. k
+        growth = growth + g[i]
+        electronics = electronics + e[i]
+    end
+end
+
+## gb_0, the ADCS's mass: the parts' current best estimate cbe, their growth, and the electronics, harness and brackets where
+## stated (a nan electronics is left out, and the caller says it is not stated).
+fn budget_mass(cbe: real[1] in 0 .. 10, growth: real[1] in 0 .. 10, electronics: real[1] in 0 .. 10) -> mass: real[1]
+    mass = cbe + growth
+    if not isnan(electronics)
+        mass = mass + electronics
+    end
+end

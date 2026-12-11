@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-pnt-001"
+decisions = []
+title = "The pointing budget's combination rule"
+group = "pnt"
+parent = "gp"
+owner_team = "pnt"
+status = "proposed"
+owner_question = 3
+owner_question_stage = "S13"
+items = ["A4"]
+context = "The pointing budget RSS-sums biases (design/groups/pnt.pc:7-13; tools/pointing_budget.py:55-70 flies one run per scenario); gp_1 = sqrt(APE^2 - AKE^2) assumes independence; the tracker bias, time tag, ephemeris, aberration and nutation terms are missing. Biases 0.004 and 0.003 deg with a random 0.002 deg total 0.009 deg when biases are linear, not 0.0051."
+current = "RSS of every term; one flown run per scenario"
+choice = "Biases add linearly, random terms add as RSS, periodic terms add at their peak, and the three are summed (ECSS-E-HB-60-10A); the flown term comes from a campaign, not one run. S13.1 (the developer's proposal, unsigned)."
+rationale = "A bias does not average out, so RSS under-states it; the handbook's rule is the one a reviewer expects."
+consequences = "The budget rows carry an error class (bias, random, periodic) and the budget total rises where biases were RSS-summed."
+sets = ["design nodes of the pnt group with error classes, to be stated in S13.6 (A4); the change lands in its S13 step, none is made by this record"]
+revisit_when = "the owner adopts another combination rule, or a term has a stated distribution"
+signature = {}
+
+[[option]]
+name = "linear biases, RSS random, peak periodic, summed (ECSS-E-HB-60-10A)"
+evidence = "ECSS-E-HB-60-10A; docs/S13_INVENTORY.md section 3 decision 3"
+rejected_because = ""
+
+[[option]]
+name = "RSS of every term (today)"
+evidence = "design/groups/pnt.pc:7-13"
+rejected_because = "treats biases as independent and shows 0.0051 where 0.009 deg is the sum"

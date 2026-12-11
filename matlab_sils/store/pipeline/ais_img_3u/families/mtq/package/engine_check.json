@@ -1,12 +1,12 @@
 {
  "c": {
   "rc": 0,
-  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1)",
+  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 59.59,
+    "value": 56.32333333333334,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -15,7 +15,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 15.148816587088724,
+    "value": 24.36344609720524,
     "unit": "deg",
     "req": 0.01,
     "req_key": "req.ape",
@@ -24,25 +24,25 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.002918295239140803,
+    "value": 0.00613563716871868,
     "unit": "deg",
     "req": 0.005,
     "req_key": "req.ake",
-    "pass": 1
+    "pass": 0
    },
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 0.07229382113895928,
+    "value": 5.550719715010751,
     "unit": "W",
-    "req": 2.0,
+    "req": 6.0,
     "req_key": "req.pavg",
     "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 0.3188772629300953,
+    "value": 6.500052164098919,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -64,104 +64,12 @@
     "mode": "detumble"
    },
    {
-    "t": 3574.6000000000004,
+    "t": 3378.8,
     "mode": "spinup"
    },
    {
-    "t": 4092.6000000000004,
+    "t": 6618.400000000001,
     "mode": "sun_spin"
-   },
-   {
-    "t": 4122.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 4247.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 4278.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 4796.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 4865.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 5998.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6028.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 6088.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6119.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 6179.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6209.200000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 6269.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6515.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 6670.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6700.400000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 6760.400000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6790.6,
-    "mode": "spinup"
-   },
-   {
-    "t": 7070.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 7105.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 9316.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9392.2,
-    "mode": "spinup"
-   },
-   {
-    "t": 9666.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9696.800000000001,
-    "mode": "spinup"
    },
    {
     "t": 11478.0,
@@ -171,12 +79,12 @@
  },
  "rust": {
   "rc": 0,
-  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1)",
+  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 59.59,
+    "value": 56.32333333333334,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -185,7 +93,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 15.148816587088724,
+    "value": 24.36344609720524,
     "unit": "deg",
     "req": 0.01,
     "req_key": "req.ape",
@@ -194,25 +102,25 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.002918295239140803,
+    "value": 0.00613563716871868,
     "unit": "deg",
     "req": 0.005,
     "req_key": "req.ake",
-    "pass": 1
+    "pass": 0
    },
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 0.07229382113895928,
+    "value": 5.550719715010751,
     "unit": "W",
-    "req": 2.0,
+    "req": 6.0,
     "req_key": "req.pavg",
     "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 0.3188772629300953,
+    "value": 6.500052164098919,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -234,104 +142,12 @@
     "mode": "detumble"
    },
    {
-    "t": 3574.6000000000004,
+    "t": 3378.8,
     "mode": "spinup"
    },
    {
-    "t": 4092.6000000000004,
+    "t": 6618.400000000001,
     "mode": "sun_spin"
-   },
-   {
-    "t": 4122.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 4247.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 4278.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 4796.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 4865.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 5998.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6028.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 6088.8,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6119.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 6179.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6209.200000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 6269.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6515.8,
-    "mode": "spinup"
-   },
-   {
-    "t": 6670.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6700.400000000001,
-    "mode": "spinup"
-   },
-   {
-    "t": 6760.400000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 6790.6,
-    "mode": "spinup"
-   },
-   {
-    "t": 7070.200000000001,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 7105.0,
-    "mode": "spinup"
-   },
-   {
-    "t": 9316.0,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9392.2,
-    "mode": "spinup"
-   },
-   {
-    "t": 9666.6,
-    "mode": "sun_spin"
-   },
-   {
-    "t": 9696.800000000001,
-    "mode": "spinup"
    },
    {
     "t": 11478.0,

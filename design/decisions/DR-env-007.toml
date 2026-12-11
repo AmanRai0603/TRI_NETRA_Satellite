@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-env-007"
+decisions = ["DD44"]
+title = "Orbit drag shape"
+group = "env"
+parent = "m2"
+owner_team = "env"
+status = "proposed"
+owner_question = 10
+owner_question_stage = "S12"
+items = ["P10"]
+context = "Orbit drag uses a fixed cannonball (S7.6/forcemodel.pc:62,69) while the attitude torques use facets (S7.4/facets.pc); set_attitude has no effect (adcs-pop/src/accel.rs:313)."
+current = "cannonball drag in the orbit; facets in the torques"
+choice = "The orbit's drag uses the attitude torques' facets with the case's Cd, so orbit and torque agree. Sentman panels are not adopted. S12.1 (the developer's proposal, unsigned). S12.10c (the developer's revision, unsigned): sils_forces takes the drag model `projected` (env_drag_force): the cannonball 1/2 Cd A_proj rho |v_r|^2 on the area the box's faces present to the relative flow (A_proj the sum of a_j cos(theta_j) over the faces the flow meets, drag_projected_area), the facets drag_box on the case's box, the Cd the case's; a spacecraft with no facets keeps its reference area. The fast analytic orbit keeps its fixed cannonball (it takes no attitude)."
+rationale = "One shape, one Cd: the orbit and the torque cannot disagree."
+consequences = "A 3U face-on (X-ram) and Z-ram orbit differ in drag by a ratio of about 3.4. Measured (S12.10c; adcs-pop tests/facet_drag.rs, adcs-sim tests/wind_run.rs, the twin's t_facet_drag): 3U 0.34 x 0.1 x 0.1 m at 550 km, the Z-ram orbit drag over the X-ram one is 3.4 (the areas 0.034 and 0.01 m^2), to 1e-9; it was 1; each attitude's drag is within 1e-9 of the closed form 1/2 Cd A rho |v_r|^2 / m; a tilted box presents the sum of its two faces' projections."
+sets = ["sils_forces drag_model (forcemodel.pc; S12.10c: DragModel.projected) reading the facet set of env (drag.pc: drag_projected_area; the facets drag_box on the case's box)"]
+revisit_when = "a Cd model by surface is stated"
+signature = {}
+
+[[option]]
+name = "the torques' facets with the case's Cd"
+evidence = "TECHNICAL_ROADMAP P10; docs/S12_INVENTORY.md section 5 question 10"
+rejected_because = ""
+
+[[option]]
+name = "Sentman panels"
+evidence = "Sentman (1961)"
+rejected_because = "needs the accommodation by material, which the catalogue does not state"

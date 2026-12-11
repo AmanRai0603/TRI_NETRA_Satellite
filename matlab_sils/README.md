@@ -3,11 +3,22 @@
 **Owner: Agastya.** Copyright (c) 2026 Agastya. All rights reserved.
 
 A complete, closed-loop software-in-the-loop simulation of the TRI-NETRA 3U
-ADCS. The truth orbit is the **Precision Orbit Propagator (POP v51)** stepped
+ADCS. The truth orbit is the **Precision Orbit Propagator (POP v51)**'s force model, env's
+methods generated into `+asils/+models` (the engine's adcs-pop calls the same), stepped
 *inside* the attitude loop (no pre-computed or recorded orbit data), and every
 environment quantity — magnetic field, Sun, eclipse, density, atmosphere-relative
 velocity, SRP pressure — flows from it into the disturbance torques, the sensors
 and the flight software.
+
+**The twin flies the design's code.** Every model (the plant, the environment, the units and their chains, the
+emulators' codecs, the metrics, the sizing laws) is the design's, generated into `+asils/+models` (and the relations
+into `+asils/+relations`) by `../tools/engine_build.py`; the flight software's algorithms are `../fsw/pseudocode`,
+generated into `+asils/+alg` by `../tools/flight_build.py`, behind a tick (`asils.fsw.step`, the engine's flight
+software's `fsw.rs` step in MATLAB) loaded with the very adcs-fswcfg/1 blob the engine builds (`adcs params`, decoded
+by the generated `asils.fsw.params_decode`). What is written by hand is the runner: the time stepping, the bus and
+the hardware-abstraction plumbing, the recording, the set-up's reading of the case, scenario and product, the
+campaigns and trades, the plots and the files. A run's noise and dispersions draw from the language's SplitMix64
+streams (`asils.pc`), the engine's, so the twin and the engine fly the same run value for value.
 
 Runs in **MATLAB** (base MATLAB, no toolboxes; `parfor` used if the Parallel
 Computing Toolbox is present) and **GNU Octave ≥ 8**.
@@ -26,6 +37,46 @@ addpath tools; run_campaign('mc_slew_img')                 % a Monte Carlo
 addpath tests; run_all_tests                               % the test suite
 ```
 
+## Open a design and fly it (`+trinetra`)
+
+The twin opens a design database (`.tndb`) itself, through the library's own command (`tndb`, bundled with the
+application: JSON over `system()`, no toolbox, MATLAB and GNU Octave ≥ 8), generates every function it flies from it,
+and files each run beside your copy of the design. No Python at run time.
+
+```matlab
+startup_asils                                         % once per session
+tn = trinetra.open('work/design.tndb')                % shows the design's health
+trinetra.build(tn)                                    % work/generated/: every generated function, read-only, on the path
+rec = trinetra.run(tn, 'detumble_ais')                % work/results/detumble_ais/: channels, manifest, rec.mat, figures, report
+res = trinetra.campaign(tn, 'mc_nadir_ais')           % work/results/mc_nadir_ais/
+trinetra.which('aero_torque')                         % the node (and its release and revision) a function came from
+```
+
+- **`trinetra.open(file)`** reads the design (`tndb health`, `tndb read`): its version and toolbox, its nodes by
+  behaviour and the built-in count, its groups' releases and signatures, its inputs (each held to its fingerprint),
+  and whether its generated code is built and is this design's. `tn.inputs` holds the twin's inputs by path
+  (`data/...`, `cases/<id>.csv`): the bytes `tools/from_design.py` exports to `data/` and `cases/` here.
+- **`trinetra.build(tn)`** runs `tndb build-matlab`: the design's models (`+asils/+models`), relations
+  (`+asils/+relations`, with the groups' wiring `design/groups` when the twin sits in the repository), flight
+  algorithms (`+asils/+alg`) and the language's runtime (`+asils/+pc`), byte for byte what `tools/engine_build.py`
+  and `tools/flight_build.py` write here, into `generated/` beside the design, read-only, with `generated/index.json`
+  naming each file's node, release and revision (`trinetra.which`). It goes on the path ahead of this folder's copies.
+- **`trinetra.run(tn, scenario, ...)`** and **`trinetra.campaign(tn, id, ...)`** fly the runner here (`asils.run`,
+  `asils.campaign.run`) on the design's inputs and generated code (`trinetra.use`): the case, scenario, product, parts,
+  algorithms, catalogue and stated values are the design's (`asils.util.design`), never `data/`'s, and the engine
+  builds the flight software's blob from the same design (`TRINETRA_DESIGN=… adcs params`). The run is filed in
+  `results/<scenario>/` (its manifest names the design), with its figures and report drawn by the engine's plotting
+  (`adcs figures`, `adcs report`). Options as `asils.run` (`'seed'`, `'set'`, `'quiet'`, `'checkpoint'`) and
+  `'case'`, `'save'`, `'figures'`, `'report'`, `'out'`.
+- **`c = trinetra.use(tn)`** makes any of the twin's own functions run on the design until `clear c`
+  (`asils.config`, `asils.sizing.size_all`, ...).
+- The programs are found as `$TNDB_BIN` / `$ADCS_BIN`, else `bin/` here (an install's), else the repository's
+  `engine/target/release/` (`cargo build --release -p trinetra-design -p adcs-cli` in `engine/`).
+
+Until the switch, the committed path stays as it was: `asils.run('nadir_hold_ais', 'cases/ais_3u.csv')` flies the
+copies committed here (`data/`, `cases/`, `+asils/+models`, `+relations`, `+alg`, `+pc`). The two give the same run bit
+for bit on the regression copy (`tests/test_trinetra_open.m`, in the suite).
+
 ## Your input is a case CSV
 
 `cases/ais_3u.csv` and `cases/ais_img_3u.csv` (format `adcs-case/1`, every key
@@ -35,7 +86,7 @@ per run without editing code:
 
 ```matlab
 rec = asils.run('nadir_hold_ais', 'cases/ais_3u.csv', 'seed', 7, ...
-      'set', struct('env__F107', 220, 'sc__mass_kg', 4.3, 'sim__duration_s', 6000));
+      'set', struct('engine__f107', 220, 'engine__mass_kg', 4.3, 'engine__duration_s', 6000));
 ```
 
 ## Actuator families (products in `data/products`)
@@ -68,14 +119,14 @@ asils.solution.dispatch('ais_3u');              % ../dist/dispatch/ais_3u/<famil
 - **Families** (`data/families.json`): our solutions `mtq`, `mtq_fmr`, `mtq_fmr_rcs`; the benchmarks
   `mtq_rw`, `mtq_cmg` and `mtq_vscmg`, each also with RCS. The simplest solution that passes every
   mode is recommended; the benchmarks are only compared.
-- **Sizing** (`+asils/+sizing`): the disturbance survey on the POP orbit, then physical sizing laws for
-  the coils, the fluid loop (with pump field power), the N2O cold-gas RCS (Isp 60–80 s), wheels, CMG
-  and VSCMG, and a frequency-domain jitter figure.
-- **Components** (`+asils/+comp`, `data/components`): each unit's own processing chain, next to the
-  model the SILS flies. Examples: the star tracker's render → centroid → identify → QUEST, the Sun
-  sensor's quadrant currents → angles, the Earth sensor's limb → horizon fit, and the fluid-loop flow
-  servo. Set a device's level with `dev__st__model = 'image'` (the star tracker's full chain) or
-  `dev__sun__level = 'chain'`. See `../docs/COMPONENTS.md`.
+- **Sizing** (`+asils/+sizing`, the engine's `adcs size` in MATLAB): the disturbance survey on the POP
+  orbit over the design's sweep of seasons and solar activity, then the design's laws (sizedemand,
+  sizemtq, sizefmr with its pump, sizercs, sizebudget, sizesensors) and the catalogue's lightest
+  wheel, CMG or VSCMG that meets the need (sizerotor). The convergence loop's knobs:
+  `asils.sizing.knobs`.
+- **Unit chains**: each unit's own processing chain (the star tracker's render → centroid → identify →
+  QUEST, the Sun sensor's quadrant currents → angles, the fluid loop's flow servo) is the design's,
+  flown by `asils.devices.sense` / `actuate` as the part's level asks. See `../docs/COMPONENTS.md`.
 
 ## Algorithms: one job, several algorithms, several hardware sets
 
@@ -132,10 +183,11 @@ Helmholtz-cage field, Sun-simulator direction and air-bearing rate for a HILS re
 
 | folder | contents |
 |---|---|
-| `+asils/` | the SILS: `+orbit` (in-loop POP), `+env`, `+plant`, `+devices` (unit models), `+comp` (unit chains), `+fsw`, `+hal`, `+faults`, `+metrics`, `+sizing`, `+solution`, `+campaign`, `+trade`, `+rec`, `+viz`, `+result`, `run.m`, `config.m` |
-| `pop/` | Precision Orbit Propagator v51 (vendored) |
+| `+asils/` | the SILS: generated `+models` (the design's models), `+relations`, `+alg` (the flight software's algorithms), `+pc` (the language's runtime); by hand `+orbit` (the in-loop precision orbit: its world, RK4 and Hermite over the generated force model), `+env`, `+plant`, `+devices` (the units' states, stepped through `+models`), `+fsw` (the tick, the blob), `+hal`, `+faults`, `+metrics`, `+sizing`, `+solution`, `+campaign`, `+trade`, `+rec`, `+viz`, `+result`, `run.m`, `config.m` |
+| `pop/` | Precision Orbit Propagator v51 (vendored): the referent the generated models are held to (the tests put it on the path); no run calls it |
 | `cases/`, `data/` | the case CSVs; exported parts, products, algorithms, modes, families, components, scenarios, campaigns, trades (JSON) |
-| `examples/`, `tests/`, `tools/` | worked examples, the test suite (27 tests), batch drivers |
+| `+trinetra/` | open a design database, build its code, fly it (`open`, `build`, `run`, `campaign`, `which`, `use`, `health`) |
+| `examples/`, `tests/`, `tools/` | worked examples, the test suite (44 tests), batch drivers |
 | `store/` | your results, filed per scenario |
 
 Architecture, node by node: `../docs/ARCHITECTURE_PLAN.md`. Results: `../docs/RESULTS.md`. Selection: `../docs/SELECTION.md`. Solutions: `../docs/SOLUTION_PIPELINE.md`, `../docs/SOLUTIONS.md`.

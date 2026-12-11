@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-env-009"
+decisions = ["DD3"]
+title = "What LTAN means, and the mean-element start"
+group = "env"
+parent = "m2"
+owner_team = "env"
+status = "proposed"
+owner_question = [12, 13]
+owner_question_stage = "S12"
+items = ["E12", "P12"]
+context = "The orbit start sets RAAN from the apparent Sun, atan2(sun) + (ltan-12) 15 deg (S7.6/orbitstart.pc:10-17; forcemodel.pc:142-146), up to 4 deg in RAAN from the equation of time; the SSO start uses osculating elements (forcemodel.pc:145-154 sso_initial), about 1 deg of LTAN a year."
+current = "LTAN from the apparent Sun; osculating start"
+choice = "LTAN is mean solar time (the launch-provider convention); the start converts mean to osculating elements by Eckstein-Ustinov (J2, near-circular). S12.1 (the developer's proposal, unsigned). S12.10b (the developer's revision, unsigned): env_ltan_convention states 1 (mean solar time); env_force_model's mean_sun_ra is the Sun's mean longitude less the aberration constant (Meeus 1998, ch. 28) carried to J2000 by the precession in right ascension, and sso_initial and env_orbit_start take the RAAN from it; mean_to_osculating adds the first-order J2 short-period terms of a near-circular orbit (Kozai 1959, Brouwer 1959 with e = 0, as Hoots and Roehrich 1980 give them for SGP4) to the Keplerian state of the mean elements. NEITHER Eckstein-Ustinov's papers NOR the books cited could be read here: the expressions are from memory, and are held (adcs-pop tests/mean_start.rs, adcs-sim tests/orbit_start.rs) to what does not depend on it (the sidereal-time relation of the mean Sun with Meeus's whole precession rotation, Lagrange's equation for the semi-major axis, the time average of the flown osculating elements); the owner's question 13 names Eckstein-Ustinov, so whether this is that theory is the owner's to say."
+rationale = "Mean solar time is how LTAN is quoted; Eckstein-Ustinov is enough for J2 near-circular orbits."
+consequences = "RAAN moves by up to about 4 deg at the equation-of-time extremes; the node drift falls below 0.0003 deg/day. Measured (S12.10b): the RAAN is within 0.0002 deg of the mean Sun's plus (LTAN - 12) 15 deg (3.5 and 4.1 deg off the apparent Sun's on 2027-02-11 and 2027-11-03); the osculating a at u0 = 0 is 9.4 km above the mean a (it was the mean a); the time average of the flown osculating a is the mean a within 10 m. The node drift against the mean Sun no longer depends on the start's phase (0.00003 deg/day between starts 90 deg apart; 0.0107 before), but its size on J2-J6 at the case's inclination (97.593 deg, J2's first-order closed form at the mean a) is 0.0022 deg/day, 0.0008 of it J2's second order and the rest J4 and J6: below 0.0003 needs a sun-synchronous inclination derived for the field flown, which is the case's value, not the start's."
+sets = ["env_ltan_convention (S12.10b: 1, mean solar time)", "env_orbit_start (orbitstart.pc: ltan_raan and fast_orbit_start take the mean Sun's right ascension) and env_force_model (forcemodel.pc: mean_sun_ra, mean_to_osculating, sso_initial)"]
+revisit_when = "a case states its LTAN as apparent"
+signature = {}
+
+[[option]]
+name = "mean solar time; Eckstein-Ustinov"
+evidence = "TECHNICAL_ROADMAP E12, P12; docs/S12_INVENTORY.md section 5 questions 12 and 13"
+rejected_because = ""
+
+[[option]]
+name = "apparent Sun; Brouwer-Lyddane"
+evidence = "Brouwer (1959); Lyddane (1963)"
+rejected_because = "LTAN quoted by providers is mean; the long-period terms are not needed for near-circular orbits"

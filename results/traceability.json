@@ -9,39 +9,194 @@
    "unconfirmed": false,
    "flight": [
     {
+     "scenario": "env_activity_high_ais",
+     "metric": "ape_los_last_orbit",
+     "value": 12.506278917845743,
+     "pass": 0,
+     "run": "2026-12-07T04:25:41Z"
+    },
+    {
+     "scenario": "env_activity_low_ais",
+     "metric": "ape_los_last_orbit",
+     "value": 4.755172405158989,
+     "pass": 1,
+     "run": "2026-12-07T04:25:43Z"
+    },
+    {
+     "scenario": "env_activity_moderate_ais",
+     "metric": "ape_los_last_orbit",
+     "value": 9.977002732173585,
+     "pass": 1,
+     "run": "2026-12-07T04:25:46Z"
+    },
+    {
+     "scenario": "env_beta_max_ais",
+     "metric": "ape_los_last_orbit",
+     "value": 10.076937740994484,
+     "pass": 0,
+     "run": "2026-12-07T04:25:52Z"
+    },
+    {
+     "scenario": "env_beta_min_ais",
+     "metric": "ape_los_last_orbit",
+     "value": 15.243518893514128,
+     "pass": 0,
+     "run": "2026-12-07T04:25:55Z"
+    },
+    {
+     "scenario": "env_season_ais_dec",
+     "metric": "ape_los_last_orbit",
+     "value": 8.83497709240976,
+     "pass": 1,
+     "run": "2026-12-07T04:26:01Z"
+    },
+    {
+     "scenario": "env_season_ais_jun",
+     "metric": "ape_los_last_orbit",
+     "value": 10.222483896089049,
+     "pass": 0,
+     "run": "2026-12-07T04:26:02Z"
+    },
+    {
+     "scenario": "env_season_ais_mar",
+     "metric": "ape_los_last_orbit",
+     "value": 13.008238291999708,
+     "pass": 0,
+     "run": "2026-12-07T04:26:04Z"
+    },
+    {
+     "scenario": "env_season_ais_sep",
+     "metric": "ape_los_last_orbit",
+     "value": 12.961896266940915,
+     "pass": 0,
+     "run": "2026-12-07T04:26:07Z"
+    },
+    {
      "scenario": "fault_gyro_ais",
      "metric": "ape_los_last_orbit",
-     "value": 10.918155064822782,
+     "value": 13.147860205134632,
      "pass": 0,
-     "run": "2026-10-03T18:50:55Z"
+     "run": "2026-12-07T04:26:30Z"
+    },
+    {
+     "scenario": "leop_ais",
+     "metric": "ape_los_last_orbit",
+     "value": 8.18068968173904,
+     "pass": 1,
+     "run": "2026-12-07T04:27:20Z"
     },
     {
      "scenario": "mission_ais",
      "metric": "ape_los_last_orbit",
-     "value": 11.501901673586454,
+     "value": 10.883410388573887,
      "pass": 0,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:27:05Z"
     },
     {
      "scenario": "nadir_hold_ais",
      "metric": "ape_los_last_orbit",
-     "value": 10.668629181550926,
+     "value": 10.80054589756479,
      "pass": 0,
-     "run": "2026-10-03T18:51:06Z"
+     "run": "2026-12-07T04:27:29Z",
+     "campaign": "mc_nadir_ais"
     },
     {
      "scenario": "nadir_hold_ais_css",
      "metric": "ape_los_last_orbit",
-     "value": 9.706064604999048,
-     "pass": 1,
-     "run": "2026-10-03T18:51:07Z"
+     "value": 10.15057417376833,
+     "pass": 0,
+     "run": "2026-12-07T04:27:30Z"
     },
     {
      "scenario": "safe_mode_ais",
      "metric": "ape_los_last_orbit",
-     "value": 12.295126389129983,
+     "value": 13.87133022268409,
      "pass": 0,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:35Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_02",
+     "metric": "ape_los_last_orbit",
+     "value": 11.476806809802431,
+     "pass": 0,
+     "run": "2026-12-07T04:27:47Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_10",
+     "metric": "ape_los_last_orbit",
+     "value": 11.683649105770895,
+     "pass": 0,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_20",
+     "metric": "ape_los_last_orbit",
+     "value": 14.299333751289305,
+     "pass": 0,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_30",
+     "metric": "ape_los_last_orbit",
+     "value": 9.094688589403377,
+     "pass": 1,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_02",
+     "metric": "ape_los_last_orbit",
+     "value": 9.557246484114975,
+     "pass": 1,
+     "run": "2026-12-07T04:27:57Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_10",
+     "metric": "ape_los_last_orbit",
+     "value": 10.849176356364838,
+     "pass": 0,
+     "run": "2026-12-07T04:27:59Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_20",
+     "metric": "ape_los_last_orbit",
+     "value": 10.10315820858029,
+     "pass": 0,
+     "run": "2026-12-07T04:28:00Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_30",
+     "metric": "ape_los_last_orbit",
+     "value": 10.614835531220779,
+     "pass": 0,
+     "run": "2026-12-07T04:28:00Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_02",
+     "metric": "ape_los_last_orbit",
+     "value": 12.1277962505536,
+     "pass": 0,
+     "run": "2026-12-07T04:28:07Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_10",
+     "metric": "ape_los_last_orbit",
+     "value": 12.61586748113917,
+     "pass": 0,
+     "run": "2026-12-07T04:28:09Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_20",
+     "metric": "ape_los_last_orbit",
+     "value": 10.830880200377441,
+     "pass": 0,
+     "run": "2026-12-07T04:28:11Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_30",
+     "metric": "ape_los_last_orbit",
+     "value": 12.5396388415062,
+     "pass": 0,
+     "run": "2026-12-07T04:28:10Z"
     }
    ],
    "design": null,
@@ -49,12 +204,38 @@
     {
      "mode": "nadir_pointing",
      "metric": "ape_los_p9973",
-     "value": 0.1487056076107227,
+     "value": 0.15094432459369753,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "not met (4 of 6)"
+   "campaigns": [
+    {
+     "scenario": "nadir_hold_ais",
+     "metric": "ape_los_last_orbit",
+     "answer": "fail",
+     "text": "fail (R <= 0.0107 at 95 %)",
+     "lower": 0.002358731225253543,
+     "upper": 0.010650332869145795,
+     "n": 1109,
+     "k": 6,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_nadir_ais"
+    }
+   ],
+   "status": "not met (mc_nadir_ais / ape_los_last_orbit: 6 of 1109 runs, fail (R <= 0.0107 at 95 %); 20 of 27)",
+   "verdict": {
+    "answer": "fail",
+    "text": "fail",
+    "lower": 0.23076923076923078,
+    "upper": 0.23076923076923078,
+    "n": 26,
+    "k": 6,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_3u",
@@ -62,35 +243,211 @@
    "label": "Absolute knowledge error (AKE)",
    "unit": "Degree",
    "value": 5.0,
-   "unconfirmed": true,
+   "unconfirmed": false,
    "flight": [
+    {
+     "scenario": "env_activity_high_ais",
+     "metric": "ake_los_last_orbit",
+     "value": 0.9627272738197334,
+     "pass": 1,
+     "run": "2026-12-07T04:25:41Z"
+    },
+    {
+     "scenario": "env_activity_low_ais",
+     "metric": "ake_los_last_orbit",
+     "value": 1.8208274630320134,
+     "pass": 1,
+     "run": "2026-12-07T04:25:43Z"
+    },
+    {
+     "scenario": "env_activity_moderate_ais",
+     "metric": "ake_los_last_orbit",
+     "value": 1.5284928901065598,
+     "pass": 1,
+     "run": "2026-12-07T04:25:46Z"
+    },
+    {
+     "scenario": "env_beta_max_ais",
+     "metric": "ake_los_last_orbit",
+     "value": 0.8262745903080032,
+     "pass": 1,
+     "run": "2026-12-07T04:25:52Z"
+    },
+    {
+     "scenario": "env_beta_min_ais",
+     "metric": "ake_los_last_orbit",
+     "value": 1.0239288368821917,
+     "pass": 1,
+     "run": "2026-12-07T04:25:55Z"
+    },
+    {
+     "scenario": "env_season_ais_dec",
+     "metric": "ake_los_last_orbit",
+     "value": 0.963486743455643,
+     "pass": 1,
+     "run": "2026-12-07T04:26:01Z"
+    },
+    {
+     "scenario": "env_season_ais_jun",
+     "metric": "ake_los_last_orbit",
+     "value": 0.9300259993283821,
+     "pass": 1,
+     "run": "2026-12-07T04:26:02Z"
+    },
+    {
+     "scenario": "env_season_ais_mar",
+     "metric": "ake_los_last_orbit",
+     "value": 0.6855096249793908,
+     "pass": 1,
+     "run": "2026-12-07T04:26:04Z"
+    },
+    {
+     "scenario": "env_season_ais_sep",
+     "metric": "ake_los_last_orbit",
+     "value": 1.3534816138162993,
+     "pass": 1,
+     "run": "2026-12-07T04:26:07Z"
+    },
+    {
+     "scenario": "fault_clock_step_back",
+     "metric": "ake_los_last_orbit",
+     "value": 1.2311031365433405,
+     "pass": 1,
+     "run": "2026-12-07T04:26:21Z"
+    },
+    {
+     "scenario": "fault_clock_step_fwd",
+     "metric": "ake_los_last_orbit",
+     "value": 1.2311031365427483,
+     "pass": 1,
+     "run": "2026-12-07T04:26:23Z"
+    },
+    {
+     "scenario": "fault_fsw_reset_day30",
+     "metric": "ake_los_last_orbit",
+     "value": 1.1857981683427397,
+     "pass": 1,
+     "run": "2026-12-07T04:26:22Z"
+    },
     {
      "scenario": "fault_gyro_ais",
      "metric": "ake_los_last_orbit",
-     "value": 1.0382992304791432,
+     "value": 1.1359013445622212,
      "pass": 1,
-     "run": "2026-10-03T18:50:55Z"
+     "run": "2026-12-07T04:26:30Z"
+    },
+    {
+     "scenario": "leop_ais",
+     "metric": "ake_los_last_orbit",
+     "value": 0.8588487279835425,
+     "pass": 1,
+     "run": "2026-12-07T04:27:20Z"
     },
     {
      "scenario": "mission_ais",
      "metric": "ake_los_last_orbit",
-     "value": 1.3160544273519241,
+     "value": 0.9019611441371226,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:27:05Z"
     },
     {
      "scenario": "nadir_hold_ais",
      "metric": "ake_los_last_orbit",
-     "value": 1.6379604164162762,
+     "value": 1.134195776809267,
      "pass": 1,
-     "run": "2026-10-03T18:51:06Z"
+     "run": "2026-12-07T04:27:29Z",
+     "campaign": "mc_nadir_ais"
     },
     {
      "scenario": "nadir_hold_ais_css",
      "metric": "ake_los_last_orbit",
-     "value": 1.5687609453593554,
+     "value": 1.6049664207299423,
      "pass": 1,
-     "run": "2026-10-03T18:51:07Z"
+     "run": "2026-12-07T04:27:30Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_02",
+     "metric": "ake_los_last_orbit",
+     "value": 0.9774517623825336,
+     "pass": 1,
+     "run": "2026-12-07T04:27:47Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_10",
+     "metric": "ake_los_last_orbit",
+     "value": 0.9671166971283246,
+     "pass": 1,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_20",
+     "metric": "ake_los_last_orbit",
+     "value": 1.200643618478636,
+     "pass": 1,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_30",
+     "metric": "ake_los_last_orbit",
+     "value": 1.0872866279357516,
+     "pass": 1,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_02",
+     "metric": "ake_los_last_orbit",
+     "value": 1.1742912143353699,
+     "pass": 1,
+     "run": "2026-12-07T04:27:57Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_10",
+     "metric": "ake_los_last_orbit",
+     "value": 1.2829709625139714,
+     "pass": 1,
+     "run": "2026-12-07T04:27:59Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_20",
+     "metric": "ake_los_last_orbit",
+     "value": 1.2266991107149605,
+     "pass": 1,
+     "run": "2026-12-07T04:28:00Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_30",
+     "metric": "ake_los_last_orbit",
+     "value": 1.2653292383801082,
+     "pass": 1,
+     "run": "2026-12-07T04:28:00Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_02",
+     "metric": "ake_los_last_orbit",
+     "value": 0.8540710876259496,
+     "pass": 1,
+     "run": "2026-12-07T04:28:07Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_10",
+     "metric": "ake_los_last_orbit",
+     "value": 0.9279990061062228,
+     "pass": 1,
+     "run": "2026-12-07T04:28:09Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_20",
+     "metric": "ake_los_last_orbit",
+     "value": 0.918937529546275,
+     "pass": 1,
+     "run": "2026-12-07T04:28:11Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_30",
+     "metric": "ake_los_last_orbit",
+     "value": 0.9298606429557045,
+     "pass": 1,
+     "run": "2026-12-07T04:28:10Z"
     }
    ],
    "design": null,
@@ -98,12 +455,38 @@
     {
      "mode": "nadir_pointing",
      "metric": "ake_los_p9973",
-     "value": 0.14602831847329792,
+     "value": 0.147341936670587,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "met"
+   "campaigns": [
+    {
+     "scenario": "nadir_hold_ais",
+     "metric": "ake_los_last_orbit",
+     "answer": "pass",
+     "text": "pass (R >= 0.9973 at 95 %)",
+     "lower": 0.997302353704843,
+     "upper": 1.0,
+     "n": 1109,
+     "k": 1109,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_nadir_ais"
+    }
+   ],
+   "status": "met",
+   "verdict": {
+    "answer": "pass",
+    "text": "pass",
+    "lower": 1.0,
+    "upper": 1.0,
+    "n": 28,
+    "k": 28,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_3u",
@@ -162,13 +545,14 @@
    "key": "req.slew",
    "label": "Reference slew time",
    "unit": "Second",
-   "value": null,
+   "value": 60.0,
    "unconfirmed": false,
    "flight": [],
    "design": null,
    "modes": [],
    "profile": [],
-   "status": "not stated"
+   "campaigns": [],
+   "status": "owed: nothing checks it"
   },
   {
    "case": "ais_3u",
@@ -214,13 +598,14 @@
    "key": "req.wmax",
    "label": "Maximum body rate",
    "unit": "DegreePerSecond",
-   "value": null,
+   "value": 2.0,
    "unconfirmed": false,
    "flight": [],
    "design": null,
    "modes": [],
    "profile": [],
-   "status": "not stated"
+   "campaigns": [],
+   "status": "owed: nothing checks it"
   },
   {
    "case": "ais_3u",
@@ -228,42 +613,134 @@
    "label": "Detumble time",
    "unit": "Minute",
    "value": 284.0,
-   "unconfirmed": true,
+   "unconfirmed": false,
    "flight": [
     {
      "scenario": "detumble_ais",
      "metric": "detumble_time",
-     "value": 37.74,
+     "value": 38.156666666666666,
      "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:36Z",
+     "campaign": "mc_detumble_ais"
     },
     {
      "scenario": "detumble_ais_bangbang",
      "metric": "detumble_time",
-     "value": 55.74,
+     "value": 36.92333333333333,
      "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:36Z"
     },
     {
      "scenario": "detumble_ais_mag",
      "metric": "detumble_time",
-     "value": 41.09,
+     "value": 41.84,
      "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:36Z"
     },
     {
      "scenario": "fault_coil_ais",
      "metric": "detumble_time",
-     "value": 82.19000000000001,
+     "value": 79.62333333333335,
      "pass": 1,
-     "run": "2026-10-03T18:50:54Z"
+     "run": "2026-12-07T04:26:23Z"
+    },
+    {
+     "scenario": "leop_ais",
+     "metric": "detumble_time",
+     "value": 38.156666666666666,
+     "pass": 1,
+     "run": "2026-12-07T04:27:20Z"
     },
     {
      "scenario": "mission_ais",
      "metric": "detumble_time",
-     "value": 37.74,
+     "value": 38.156666666666666,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:27:05Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_02",
+     "metric": "detumble_time",
+     "value": 28.873333333333335,
+     "pass": 1,
+     "run": "2026-12-07T04:27:47Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_10",
+     "metric": "detumble_time",
+     "value": 71.39000000000001,
+     "pass": 1,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_20",
+     "metric": "detumble_time",
+     "value": 78.24000000000001,
+     "pass": 1,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_intermediate_30",
+     "metric": "detumble_time",
+     "value": 90.05666666666667,
+     "pass": 1,
+     "run": "2026-12-07T04:27:50Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_02",
+     "metric": "detumble_time",
+     "value": 20.756666666666668,
+     "pass": 1,
+     "run": "2026-12-07T04:27:57Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_10",
+     "metric": "detumble_time",
+     "value": 80.05666666666667,
+     "pass": 1,
+     "run": "2026-12-07T04:27:59Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_20",
+     "metric": "detumble_time",
+     "value": 72.57333333333334,
+     "pass": 1,
+     "run": "2026-12-07T04:28:00Z"
+    },
+    {
+     "scenario": "tipoff_ais_major_30",
+     "metric": "detumble_time",
+     "value": 96.19000000000001,
+     "pass": 1,
+     "run": "2026-12-07T04:28:00Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_02",
+     "metric": "detumble_time",
+     "value": 2.5233333333333334,
+     "pass": 1,
+     "run": "2026-12-07T04:28:07Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_10",
+     "metric": "detumble_time",
+     "value": 9.389999999999999,
+     "pass": 1,
+     "run": "2026-12-07T04:28:09Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_20",
+     "metric": "detumble_time",
+     "value": 8.106666666666667,
+     "pass": 1,
+     "run": "2026-12-07T04:28:11Z"
+    },
+    {
+     "scenario": "tipoff_ais_minor_30",
+     "metric": "detumble_time",
+     "value": 22.706666666666667,
+     "pass": 1,
+     "run": "2026-12-07T04:28:10Z"
     }
    ],
    "design": null,
@@ -271,40 +748,51 @@
     {
      "mode": "detumble",
      "metric": "detumble_time",
-     "value": 41.306666666666665,
+     "value": 50.67333333333333,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "met"
+   "campaigns": [
+    {
+     "scenario": "detumble_ais",
+     "metric": "detumble_time",
+     "answer": "pass",
+     "text": "pass",
+     "lower": 1.0,
+     "upper": 1.0,
+     "n": 24,
+     "k": 24,
+     "level": 0.0,
+     "confidence": 0.95,
+     "interpretation": "each_run",
+     "campaign": "mc_detumble_ais"
+    }
+   ],
+   "status": "met",
+   "verdict": {
+    "answer": "pass",
+    "text": "pass",
+    "lower": 1.0,
+    "upper": 1.0,
+    "n": 17,
+    "k": 17,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_3u",
    "key": "req.sunacq",
    "label": "Sun-acquisition time in safe mode",
    "unit": "Minute",
-   "value": 95.0,
-   "unconfirmed": true,
-   "flight": [
-    {
-     "scenario": "sun_spin_ais",
-     "metric": "sun_spin_entry",
-     "value": 63.223333333333336,
-     "pass": 1,
-     "run": "2026-10-03T18:51:09Z"
-    }
-   ],
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
    "design": null,
-   "modes": [
-    {
-     "mode": "sun_acquisition",
-     "metric": "sun_acquisition_time",
-     "value": 2.2916666666666665,
-     "pass": 1
-    }
-   ],
+   "modes": [],
    "profile": [],
-   "status": "met"
+   "status": "not stated"
   },
   {
    "case": "ais_3u",
@@ -350,13 +838,14 @@
    "key": "req.dump",
    "label": "Momentum dump interval",
    "unit": "Hour",
-   "value": null,
+   "value": 6.0,
    "unconfirmed": false,
    "flight": [],
    "design": null,
    "modes": [],
    "profile": [],
-   "status": "not stated"
+   "campaigns": [],
+   "status": "owed: nothing checks it"
   },
   {
    "case": "ais_3u",
@@ -368,83 +857,150 @@
    "flight": [],
    "design": {
     "family": "mtq_fmr",
-    "value": 2.3188153385798076,
+    "value": 10.696173550983577,
     "pass": 0
    },
    "modes": [],
    "profile": [],
-   "status": "not met (1 of 1)"
+   "campaigns": [],
+   "status": "not met (1 of 1)",
+   "verdict": null
   },
   {
    "case": "ais_3u",
    "key": "req.pavg",
    "label": "ADCS orbit-average power",
    "unit": "Watt",
-   "value": 0.5,
-   "unconfirmed": true,
+   "value": 2.0,
+   "unconfirmed": false,
    "flight": [
     {
      "scenario": "detumble_ais",
      "metric": "power_mean",
-     "value": 0.02192329232985533,
+     "value": 1.522357058501941,
      "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:36Z",
+     "campaign": "mc_detumble_ais"
     },
     {
      "scenario": "detumble_ais_bangbang",
      "metric": "power_mean",
-     "value": 0.45558814696658373,
+     "value": 1.9623341207734684,
      "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:36Z"
     },
     {
      "scenario": "detumble_ais_mag",
      "metric": "power_mean",
-     "value": 0.07734011413759496,
+     "value": 1.574870033041036,
      "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:36Z"
+    },
+    {
+     "scenario": "env_activity_high_ais",
+     "metric": "power_mean",
+     "value": 1.510753722342399,
+     "pass": 1,
+     "run": "2026-12-07T04:25:41Z"
+    },
+    {
+     "scenario": "env_activity_low_ais",
+     "metric": "power_mean",
+     "value": 1.5103817338784944,
+     "pass": 1,
+     "run": "2026-12-07T04:25:43Z"
+    },
+    {
+     "scenario": "env_activity_moderate_ais",
+     "metric": "power_mean",
+     "value": 1.510786399374952,
+     "pass": 1,
+     "run": "2026-12-07T04:25:46Z"
+    },
+    {
+     "scenario": "env_beta_max_ais",
+     "metric": "power_mean",
+     "value": 1.5107048924605095,
+     "pass": 1,
+     "run": "2026-12-07T04:25:52Z"
+    },
+    {
+     "scenario": "env_beta_min_ais",
+     "metric": "power_mean",
+     "value": 1.510660100979717,
+     "pass": 1,
+     "run": "2026-12-07T04:25:55Z"
+    },
+    {
+     "scenario": "env_season_ais_dec",
+     "metric": "power_mean",
+     "value": 1.510515845425083,
+     "pass": 1,
+     "run": "2026-12-07T04:26:01Z"
+    },
+    {
+     "scenario": "env_season_ais_jun",
+     "metric": "power_mean",
+     "value": 1.5109172864906373,
+     "pass": 1,
+     "run": "2026-12-07T04:26:02Z"
+    },
+    {
+     "scenario": "env_season_ais_mar",
+     "metric": "power_mean",
+     "value": 1.510804565550057,
+     "pass": 1,
+     "run": "2026-12-07T04:26:04Z"
+    },
+    {
+     "scenario": "env_season_ais_sep",
+     "metric": "power_mean",
+     "value": 1.510525064401168,
+     "pass": 1,
+     "run": "2026-12-07T04:26:07Z"
     },
     {
      "scenario": "fault_coil_ais",
      "metric": "power_mean",
-     "value": 0.01818570313469999,
+     "value": 1.5185959438901917,
      "pass": 1,
-     "run": "2026-10-03T18:50:54Z"
+     "run": "2026-12-07T04:26:23Z"
     },
     {
      "scenario": "fault_gyro_ais",
      "metric": "power_mean",
-     "value": 0.01084420430901046,
+     "value": 1.5107463374674088,
      "pass": 1,
-     "run": "2026-10-03T18:50:55Z"
+     "run": "2026-12-07T04:26:30Z"
     },
     {
      "scenario": "nadir_hold_ais",
      "metric": "power_mean",
-     "value": 0.010596882533282304,
+     "value": 1.510748901205623,
      "pass": 1,
-     "run": "2026-10-03T18:51:06Z"
+     "run": "2026-12-07T04:27:29Z",
+     "campaign": "mc_nadir_ais"
     },
     {
      "scenario": "nadir_hold_ais_css",
      "metric": "power_mean",
-     "value": 0.010984113333902592,
+     "value": 1.2309829528552263,
      "pass": 1,
-     "run": "2026-10-03T18:51:07Z"
+     "run": "2026-12-07T04:27:30Z"
     },
     {
      "scenario": "sun_mtq_ais",
      "metric": "power_mean",
-     "value": 0.011127525765301717,
+     "value": 1.511135183100513,
      "pass": 1,
-     "run": "2026-10-03T18:51:09Z"
+     "run": "2026-12-07T04:27:41Z"
     },
     {
      "scenario": "sun_spin_ais",
      "metric": "power_mean",
-     "value": 0.4641378108999595,
+     "value": 1.9553701684373392,
      "pass": 1,
-     "run": "2026-10-03T18:51:09Z"
+     "run": "2026-12-07T04:27:41Z"
     }
    ],
    "design": null,
@@ -452,73 +1008,77 @@
     {
      "mode": "nadir_pointing",
      "metric": "power_mean",
-     "value": 0.2781240917999033,
+     "value": 1.8466418925011776,
      "pass": 1
     },
     {
      "mode": "sun_acquisition",
      "metric": "power_mean",
-     "value": 0.18377855613211622,
+     "value": 1.8031983694789633,
      "pass": 1
     },
     {
      "mode": "sun_referencing",
      "metric": "power_mean",
-     "value": 0.23603156876151657,
+     "value": 1.8636116997601668,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "met"
+   "campaigns": [
+    {
+     "scenario": "detumble_ais",
+     "metric": "power_mean",
+     "answer": "pass",
+     "text": "pass",
+     "lower": 1.0,
+     "upper": 1.0,
+     "n": 24,
+     "k": 24,
+     "level": 0.0,
+     "confidence": 0.95,
+     "interpretation": "each_run",
+     "campaign": "mc_detumble_ais"
+    },
+    {
+     "scenario": "nadir_hold_ais",
+     "metric": "power_mean",
+     "answer": "pass",
+     "text": "pass",
+     "lower": 1.0,
+     "upper": 1.0,
+     "n": 1109,
+     "k": 1109,
+     "level": 0.0,
+     "confidence": 0.95,
+     "interpretation": "each_run",
+     "campaign": "mc_nadir_ais"
+    }
+   ],
+   "status": "met",
+   "verdict": {
+    "answer": "pass",
+    "text": "pass",
+    "lower": 1.0,
+    "upper": 1.0,
+    "n": 16,
+    "k": 16,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_3u",
    "key": "req.ppk",
    "label": "ADCS peak power",
    "unit": "Watt",
-   "value": 1.5,
-   "unconfirmed": true,
-   "flight": [
-    {
-     "scenario": "detumble_ais",
-     "metric": "power_peak",
-     "value": 0.5476232337412641,
-     "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
-    },
-    {
-     "scenario": "detumble_ais_bangbang",
-     "metric": "power_peak",
-     "value": 0.7169983520004882,
-     "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
-    },
-    {
-     "scenario": "detumble_ais_mag",
-     "metric": "power_peak",
-     "value": 0.6482654194769127,
-     "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
-    },
-    {
-     "scenario": "fault_coil_ais",
-     "metric": "power_peak",
-     "value": 0.5476232337412641,
-     "pass": 1,
-     "run": "2026-10-03T18:50:54Z"
-    }
-   ],
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
    "design": null,
-   "modes": [
-    {
-     "mode": "detumble",
-     "metric": "power_peak",
-     "value": 0.3615948201459356,
-     "pass": 1
-    }
-   ],
+   "modes": [],
    "profile": [],
-   "status": "met"
+   "status": "not stated"
   },
   {
    "case": "ais_3u",
@@ -530,18 +1090,85 @@
    "flight": [],
    "design": {
     "family": "mtq_fmr",
-    "value": 0.5379773702787515,
+    "value": 0.5480184201678037,
     "pass": 1
    },
    "modes": [],
    "profile": [],
-   "status": "met"
+   "campaigns": [],
+   "status": "met",
+   "verdict": null
   },
   {
    "case": "ais_3u",
    "key": "req.prop",
    "label": "RCS propellant per year",
    "unit": "Kilogram",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_3u",
+   "key": "req.temp_op",
+   "label": "Operating temperature range",
+   "unit": "DegreeCelsius",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_3u",
+   "key": "req.cleanliness",
+   "label": "Cleanliness class",
+   "unit": "Count",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_3u",
+   "key": "req.leop_energy",
+   "label": "Energy for the first acquisition",
+   "unit": "WattHour",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_3u",
+   "key": "req.avail",
+   "label": "Availability",
+   "unit": "One",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_3u",
+   "key": "req.data",
+   "label": "ADCS data volume",
+   "unit": "Megabyte",
    "value": null,
    "unconfirmed": false,
    "flight": [],
@@ -561,233 +1188,413 @@
     {
      "scenario": "agile_slew_cmg",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.005506229902498288,
+     "value": 0.004248450070148958,
      "pass": 1,
-     "run": "2026-10-03T18:50:52Z"
+     "run": "2026-12-07T04:25:30Z"
     },
     {
      "scenario": "agile_slew_fmr_rcs",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.006691616030785554,
+     "value": 0.006346941919602372,
      "pass": 1,
-     "run": "2026-10-03T18:50:52Z"
+     "run": "2026-12-07T04:25:30Z"
     },
     {
      "scenario": "agile_slew_img",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.007962962674457466,
+     "value": 0.006389741220562565,
      "pass": 1,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:30Z"
     },
     {
      "scenario": "agile_slew_rw_rcs",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.008166906672949035,
+     "value": 0.006168001425342226,
      "pass": 1,
-     "run": "2026-10-03T18:50:52Z"
+     "run": "2026-12-07T04:25:30Z",
+     "campaign": "mc_agile_rw_rcs"
     },
     {
      "scenario": "agile_slew_vscmg",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.011646084670752,
+     "value": 0.013675143558377645,
      "pass": 0,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:31Z"
+    },
+    {
+     "scenario": "env_activity_high_img",
+     "metric": "ape_los_p9973",
+     "value": 0.005193719057258324,
+     "pass": 1,
+     "run": "2026-12-07T04:25:46Z"
+    },
+    {
+     "scenario": "env_activity_low_img",
+     "metric": "ape_los_p9973",
+     "value": 0.005186665135288602,
+     "pass": 1,
+     "run": "2026-12-07T04:25:48Z"
+    },
+    {
+     "scenario": "env_activity_moderate_img",
+     "metric": "ape_los_p9973",
+     "value": 0.005201736088595388,
+     "pass": 1,
+     "run": "2026-12-07T04:25:54Z"
+    },
+    {
+     "scenario": "env_beta_max_img",
+     "metric": "ape_los_p9973",
+     "value": 0.005267159706255938,
+     "pass": 1,
+     "run": "2026-12-07T04:25:58Z"
+    },
+    {
+     "scenario": "env_beta_min_img",
+     "metric": "ape_los_p9973",
+     "value": 0.005158216903841845,
+     "pass": 1,
+     "run": "2026-12-07T04:26:04Z"
+    },
+    {
+     "scenario": "env_season_img_dec",
+     "metric": "ape_los_p9973",
+     "value": 0.005187043312318162,
+     "pass": 1,
+     "run": "2026-12-07T04:26:12Z"
+    },
+    {
+     "scenario": "env_season_img_jun",
+     "metric": "ape_los_p9973",
+     "value": 0.005283678629343786,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_mar",
+     "metric": "ape_los_p9973",
+     "value": 0.005288438543748879,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_sep",
+     "metric": "ape_los_p9973",
+     "value": 0.005226801985244795,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
+    },
+    {
+     "scenario": "fault_clock_jitter_1us",
+     "metric": "ape_los_p9973",
+     "value": 0.004603211965422684,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
+    },
+    {
+     "scenario": "fault_clock_jitter_5ms",
+     "metric": "ape_los_p9973",
+     "value": 0.0045953778631643415,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
     },
     {
      "scenario": "fault_gimbal_cmg",
      "metric": "ape_los_p9973",
-     "value": 0.005704917870394455,
+     "value": 0.004780022004559285,
      "pass": 1,
-     "run": "2026-10-03T18:50:56Z"
+     "run": "2026-12-07T04:26:27Z"
     },
     {
      "scenario": "fault_gps_img",
      "metric": "ape_los_p9973",
-     "value": 0.011195902058714414,
-     "pass": 0,
-     "run": "2026-10-03T18:50:56Z"
+     "value": 0.009313803529848704,
+     "pass": 1,
+     "run": "2026-12-07T04:26:28Z"
     },
     {
      "scenario": "fault_st_img",
      "metric": "ape_los_p9973",
-     "value": 0.006980034947293854,
+     "value": 0.005406778636088738,
      "pass": 1,
-     "run": "2026-10-03T18:50:57Z"
+     "run": "2026-12-07T04:26:32Z"
     },
     {
      "scenario": "fault_valve_rcs",
      "metric": "ape_los_p9973",
-     "value": 2.7485240528683623,
+     "value": 1.2211357165129066,
      "pass": 0,
-     "run": "2026-10-03T18:50:58Z"
+     "run": "2026-12-07T04:26:33Z"
     },
     {
      "scenario": "fault_wheel_img",
      "metric": "ape_los_p9973",
-     "value": 0.6800073401388947,
+     "value": 0.47631397069260356,
      "pass": 0,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:34Z"
     },
     {
      "scenario": "fine_hold_cmg",
      "metric": "ape_los_p9973",
-     "value": 0.005217901465699834,
+     "value": 0.003988739469216589,
      "pass": 1,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:41Z"
     },
     {
      "scenario": "fine_hold_fmr",
      "metric": "ape_los_p9973",
-     "value": 0.005961977239161324,
+     "value": 0.004891575684554543,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:42Z"
     },
     {
      "scenario": "fine_hold_fmr_rcs",
      "metric": "ape_los_p9973",
-     "value": 0.005961977239161324,
+     "value": 0.004891575684554543,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:43Z"
     },
     {
      "scenario": "fine_hold_img",
      "metric": "ape_los_p9973",
-     "value": 0.006872698614672029,
+     "value": 0.00519603681267841,
      "pass": 1,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:45Z",
+     "campaign": "mc_fine_img"
+    },
+    {
+     "scenario": "fine_hold_img",
+     "metric": "ape_los_eclipse_60s_p9973",
+     "value": 0.004538773929436906,
+     "pass": 1,
+     "run": "2026-12-07T04:26:45Z",
+     "campaign": "mc_fine_img"
     },
     {
      "scenario": "fine_hold_img_lqr",
      "metric": "ape_los_p9973",
-     "value": 0.0042366786181092814,
+     "value": 0.004073915307236028,
      "pass": 1,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:51Z"
     },
     {
      "scenario": "fine_hold_img_smc",
      "metric": "ape_los_p9973",
-     "value": 0.019135399902392804,
+     "value": 0.010838396217688156,
      "pass": 0,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:52Z"
     },
     {
      "scenario": "fine_hold_rw_rcs",
      "metric": "ape_los_p9973",
-     "value": 0.006809842095918563,
+     "value": 0.0052014133546945535,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:55Z"
     },
     {
      "scenario": "fine_hold_vscmg",
      "metric": "ape_los_p9973",
-     "value": 0.00836937684281587,
+     "value": 0.00634006469483034,
      "pass": 1,
-     "run": "2026-10-03T18:51:04Z"
+     "run": "2026-12-07T04:26:57Z"
+    },
+    {
+     "scenario": "leop_img",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.04748040710708889,
+     "pass": 0,
+     "run": "2026-12-07T04:27:36Z"
     },
     {
      "scenario": "mission_cmg",
      "metric": "ape_los_last_half_orbit_p9973",
-     "value": 0.005214474810386373,
+     "value": 0.004147476660593709,
      "pass": 1,
-     "run": "2026-10-03T18:51:05Z"
+     "run": "2026-12-07T04:27:07Z"
     },
     {
      "scenario": "mission_fmr",
      "metric": "ape_los_last_half_orbit_p9973",
-     "value": 0.005883743160414358,
+     "value": 0.004835228537042922,
      "pass": 1,
-     "run": "2026-10-03T18:51:05Z"
+     "run": "2026-12-07T04:27:15Z"
     },
     {
      "scenario": "mission_fmr_rcs",
      "metric": "ape_los_last_half_orbit_p9973",
-     "value": 0.005883743160414358,
+     "value": 0.004835228537042922,
      "pass": 1,
-     "run": "2026-10-03T18:51:05Z"
+     "run": "2026-12-07T04:27:15Z"
     },
     {
      "scenario": "mission_img",
      "metric": "ape_los_last_half_orbit_p9973",
-     "value": 0.007339627175564502,
+     "value": 0.005369796369350185,
      "pass": 1,
-     "run": "2026-10-03T18:51:07Z"
+     "run": "2026-12-07T04:27:24Z"
     },
     {
      "scenario": "mission_rw_rcs",
      "metric": "ape_los_last_half_orbit_p9973",
-     "value": 0.014886904471609062,
-     "pass": 0,
-     "run": "2026-10-03T18:51:08Z"
+     "value": 0.005328980511186924,
+     "pass": 1,
+     "run": "2026-12-07T04:27:25Z"
     },
     {
      "scenario": "mission_vscmg",
      "metric": "ape_los_last_half_orbit_p9973",
-     "value": 0.009744620504449427,
+     "value": 0.0067556336246450506,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:29Z"
     },
     {
      "scenario": "slew_cmg",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.0036812971256004455,
+     "value": 0.003634511805452845,
      "pass": 1,
-     "run": "2026-10-03T18:51:07Z"
+     "run": "2026-12-07T04:27:30Z",
+     "campaign": "mc_slew_cmg"
     },
     {
      "scenario": "slew_fmr",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.006193293040951817,
+     "value": 0.006017566008703913,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z"
     },
     {
      "scenario": "slew_fmr_rcs",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.006193293040951817,
+     "value": 0.006017566008703913,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z"
     },
     {
      "scenario": "slew_img",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.007934166871821106,
+     "value": 0.006371266374654446,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z",
+     "campaign": "mc_slew_img"
     },
     {
      "scenario": "slew_img_lqr",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.0047102174424519085,
+     "value": 0.0046667262831096975,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z"
     },
     {
      "scenario": "slew_img_smc",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.017837471937538686,
-     "pass": 0,
-     "run": "2026-10-03T18:51:08Z"
+     "value": 0.009949042299160158,
+     "pass": 1,
+     "run": "2026-12-07T04:27:32Z"
     },
     {
      "scenario": "slew_rw_rcs",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.007921379577610054,
+     "value": 0.006384097966556647,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:32Z"
     },
     {
      "scenario": "slew_vscmg",
      "metric": "ape_los_on_target_p9973",
-     "value": 0.01081680340935087,
-     "pass": 0,
-     "run": "2026-10-03T18:51:09Z"
+     "value": 0.007262646791972181,
+     "pass": 1,
+     "run": "2026-12-07T04:27:33Z"
     },
     {
      "scenario": "target_img",
      "metric": "ape_los_p9973",
-     "value": 0.012072315785867403,
+     "value": 0.017164978447583117,
      "pass": 0,
-     "run": "2026-10-03T18:51:12Z"
+     "run": "2026-12-07T04:27:41Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_02",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.00539652006274328,
+     "pass": 1,
+     "run": "2026-12-07T04:28:16Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_10",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005388665941240466,
+     "pass": 1,
+     "run": "2026-12-07T04:28:18Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_20",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005364179172230333,
+     "pass": 1,
+     "run": "2026-12-07T04:28:18Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_30",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005374836635753574,
+     "pass": 1,
+     "run": "2026-12-07T04:28:18Z"
+    },
+    {
+     "scenario": "tipoff_img_major_02",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005372047587509049,
+     "pass": 1,
+     "run": "2026-12-07T04:28:25Z"
+    },
+    {
+     "scenario": "tipoff_img_major_10",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005366693332791305,
+     "pass": 1,
+     "run": "2026-12-07T04:28:27Z"
+    },
+    {
+     "scenario": "tipoff_img_major_20",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005373486244332209,
+     "pass": 1,
+     "run": "2026-12-07T04:28:27Z"
+    },
+    {
+     "scenario": "tipoff_img_major_30",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005379481068294003,
+     "pass": 1,
+     "run": "2026-12-07T04:28:27Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_02",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005375516111310436,
+     "pass": 1,
+     "run": "2026-12-07T04:28:34Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_10",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005389873842216975,
+     "pass": 1,
+     "run": "2026-12-07T04:28:35Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_20",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005368788427106285,
+     "pass": 1,
+     "run": "2026-12-07T04:28:35Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_30",
+     "metric": "ape_los_last_half_orbit_p9973",
+     "value": 0.005378035340679672,
+     "pass": 1,
+     "run": "2026-12-07T04:28:36Z"
     }
    ],
    "design": null,
@@ -795,12 +1602,94 @@
     {
      "mode": "nadir_pointing",
      "metric": "ape_los_p9973",
-     "value": 0.004032272332679532,
+     "value": 0.003850729554073437,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "not met (9 of 34)"
+   "campaigns": [
+    {
+     "scenario": "agile_slew_rw_rcs",
+     "metric": "ape_los_on_target_p9973",
+     "answer": "fail",
+     "text": "fail (R <= 0.9902 at 95 %)",
+     "lower": 0.9770952012697298,
+     "upper": 0.9902096285264463,
+     "n": 1109,
+     "k": 1092,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_agile_rw_rcs"
+    },
+    {
+     "scenario": "fine_hold_img",
+     "metric": "ape_los_p9973",
+     "answer": "fail",
+     "text": "fail (R <= 0.9311 at 95 %)",
+     "lower": 0.9030967894118811,
+     "upper": 0.9311152160361451,
+     "n": 1109,
+     "k": 1018,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_fine_img"
+    },
+    {
+     "scenario": "fine_hold_img",
+     "metric": "ape_los_eclipse_60s_p9973",
+     "answer": "fail",
+     "text": "fail (R <= 0.9781 at 95 %)",
+     "lower": 0.9604121406589354,
+     "upper": 0.9781433495379512,
+     "n": 1109,
+     "k": 1076,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_fine_img"
+    },
+    {
+     "scenario": "slew_cmg",
+     "metric": "ape_los_on_target_p9973",
+     "answer": "fail",
+     "text": "fail (R <= 0.9319 at 95 %)",
+     "lower": 0.9040644000064715,
+     "upper": 0.9319470802428476,
+     "n": 1109,
+     "k": 1019,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_slew_cmg"
+    },
+    {
+     "scenario": "slew_img",
+     "metric": "ape_los_on_target_p9973",
+     "answer": "fail",
+     "text": "fail (R <= 0.9427 at 95 %)",
+     "lower": 0.9166905817951774,
+     "upper": 0.942713325840012,
+     "n": 1109,
+     "k": 1032,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_slew_img"
+    }
+   ],
+   "status": "not met (mc_agile_rw_rcs / ape_los_on_target_p9973: 1092 of 1109 runs, fail (R <= 0.9902 at 95 %); mc_fine_img / ape_los_p9973: 1018 of 1109 runs, fail (R <= 0.9311 at 95 %); mc_fine_img / ape_los_eclipse_60s_p9973: 1076 of 1109 runs, fail (R <= 0.9781 at 95 %); mc_slew_cmg / ape_los_on_target_p9973: 1019 of 1109 runs, fail (R <= 0.9319 at 95 %); mc_slew_img / ape_los_on_target_p9973: 1032 of 1109 runs, fail (R <= 0.9427 at 95 %); 6 of 54)",
+   "verdict": {
+    "answer": "fail",
+    "text": "fail (R <= 0.9495 at 95 %)",
+    "lower": 0.7887393448429092,
+    "upper": 0.9495343601146724,
+    "n": 53,
+    "k": 47,
+    "level": 0.9973,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
@@ -808,105 +1697,183 @@
    "label": "Absolute knowledge error (AKE)",
    "unit": "Degree",
    "value": 0.005,
-   "unconfirmed": true,
+   "unconfirmed": false,
    "flight": [
+    {
+     "scenario": "env_activity_high_img",
+     "metric": "ake_los_p9973",
+     "value": 0.0024936793186444432,
+     "pass": 1,
+     "run": "2026-12-07T04:25:46Z"
+    },
+    {
+     "scenario": "env_activity_low_img",
+     "metric": "ake_los_p9973",
+     "value": 0.0024946780908470705,
+     "pass": 1,
+     "run": "2026-12-07T04:25:48Z"
+    },
+    {
+     "scenario": "env_activity_moderate_img",
+     "metric": "ake_los_p9973",
+     "value": 0.0024941935864988074,
+     "pass": 1,
+     "run": "2026-12-07T04:25:54Z"
+    },
+    {
+     "scenario": "env_beta_max_img",
+     "metric": "ake_los_p9973",
+     "value": 0.0025006638043829515,
+     "pass": 1,
+     "run": "2026-12-07T04:25:58Z"
+    },
+    {
+     "scenario": "env_beta_min_img",
+     "metric": "ake_los_p9973",
+     "value": 0.0024362179292423754,
+     "pass": 1,
+     "run": "2026-12-07T04:26:04Z"
+    },
+    {
+     "scenario": "env_season_img_dec",
+     "metric": "ake_los_p9973",
+     "value": 0.00244843243776389,
+     "pass": 1,
+     "run": "2026-12-07T04:26:12Z"
+    },
+    {
+     "scenario": "env_season_img_jun",
+     "metric": "ake_los_p9973",
+     "value": 0.00258335709692414,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_mar",
+     "metric": "ake_los_p9973",
+     "value": 0.0026292025630604353,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_sep",
+     "metric": "ake_los_p9973",
+     "value": 0.0026292984875771618,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
+    },
+    {
+     "scenario": "fault_clock_jitter_1us",
+     "metric": "ake_los_p9973",
+     "value": 0.0022222068291472556,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
+    },
+    {
+     "scenario": "fault_clock_jitter_5ms",
+     "metric": "ake_los_p9973",
+     "value": 0.0022205055555331236,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
+    },
     {
      "scenario": "fault_gimbal_cmg",
      "metric": "ake_los_p9973",
-     "value": 0.002868412380909158,
+     "value": 0.0027839399871453347,
      "pass": 1,
-     "run": "2026-10-03T18:50:56Z"
+     "run": "2026-12-07T04:26:27Z"
     },
     {
      "scenario": "fault_gps_img",
      "metric": "ake_los_p9973",
-     "value": 0.0028393882780055357,
+     "value": 0.0027816683071318466,
      "pass": 1,
-     "run": "2026-10-03T18:50:56Z"
+     "run": "2026-12-07T04:26:28Z"
     },
     {
      "scenario": "fault_st_img",
      "metric": "ake_los_p9973",
-     "value": 0.003055652182755497,
+     "value": 0.003041151915087649,
      "pass": 1,
-     "run": "2026-10-03T18:50:57Z"
+     "run": "2026-12-07T04:26:32Z"
     },
     {
      "scenario": "fault_valve_rcs",
      "metric": "ake_los_p9973",
-     "value": 0.0027277711256880784,
+     "value": 0.0027928764308134324,
      "pass": 1,
-     "run": "2026-10-03T18:50:58Z"
+     "run": "2026-12-07T04:26:33Z"
     },
     {
      "scenario": "fault_wheel_img",
      "metric": "ake_los_p9973",
-     "value": 0.002982978579997313,
+     "value": 0.0027400723620409242,
      "pass": 1,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:34Z"
     },
     {
      "scenario": "fine_hold_cmg",
      "metric": "ake_los_p9973",
-     "value": 0.0028476312918719274,
+     "value": 0.0024916189916410476,
      "pass": 1,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:41Z"
     },
     {
      "scenario": "fine_hold_fmr",
      "metric": "ake_los_p9973",
-     "value": 0.002868093820091756,
+     "value": 0.0024972629588984495,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:42Z"
     },
     {
      "scenario": "fine_hold_fmr_rcs",
      "metric": "ake_los_p9973",
-     "value": 0.002868093820091756,
+     "value": 0.0024972629588984495,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:43Z"
     },
     {
      "scenario": "fine_hold_img",
      "metric": "ake_los_p9973",
-     "value": 0.002841851342298204,
+     "value": 0.0024965661170381994,
      "pass": 1,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:45Z",
+     "campaign": "mc_fine_img"
     },
     {
      "scenario": "fine_hold_img_lqr",
      "metric": "ake_los_p9973",
-     "value": 0.0028572238890409423,
+     "value": 0.002500936628237773,
      "pass": 1,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:51Z"
     },
     {
      "scenario": "fine_hold_img_smc",
      "metric": "ake_los_p9973",
-     "value": 0.0027497116050227643,
+     "value": 0.002508101299882869,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:52Z"
     },
     {
      "scenario": "fine_hold_rw_rcs",
      "metric": "ake_los_p9973",
-     "value": 0.0028277257703111292,
+     "value": 0.002493178393746957,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:55Z"
     },
     {
      "scenario": "fine_hold_vscmg",
      "metric": "ake_los_p9973",
-     "value": 0.0028518102573415415,
+     "value": 0.0025016216172225785,
      "pass": 1,
-     "run": "2026-10-03T18:51:04Z"
+     "run": "2026-12-07T04:26:57Z"
     },
     {
      "scenario": "target_img",
      "metric": "ake_los_p9973",
-     "value": 0.01149205053705737,
+     "value": 0.016953380238246153,
      "pass": 0,
-     "run": "2026-10-03T18:51:12Z"
+     "run": "2026-12-07T04:27:41Z"
     }
    ],
    "design": null,
@@ -914,12 +1881,38 @@
     {
      "mode": "nadir_pointing",
      "metric": "ake_los_p9973",
-     "value": 0.0034111888990225833,
+     "value": 0.0014700541809097387,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "not met (1 of 15)"
+   "campaigns": [
+    {
+     "scenario": "fine_hold_img",
+     "metric": "ake_los_p9973",
+     "answer": "fail",
+     "text": "fail (R <= 0.9236 at 95 %)",
+     "lower": 0.8944090736296952,
+     "upper": 0.9236073609357627,
+     "n": 1109,
+     "k": 1009,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_fine_img"
+    }
+   ],
+   "status": "not met (mc_fine_img / ake_los_p9973: 1009 of 1109 runs, fail (R <= 0.9236 at 95 %))",
+   "verdict": {
+    "answer": "not demonstrated",
+    "text": "not demonstrated (R >= 0.82 at 95 %)",
+    "lower": 0.8171075302443538,
+    "upper": 0.9978650616302984,
+    "n": 24,
+    "k": 23,
+    "level": 0.9973,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
@@ -956,81 +1949,145 @@
    "unconfirmed": false,
    "flight": [
     {
+     "scenario": "env_activity_high_img",
+     "metric": "rate_stability_p9973",
+     "value": 0.003652936394469119,
+     "pass": 1,
+     "run": "2026-12-07T04:25:46Z"
+    },
+    {
+     "scenario": "env_activity_low_img",
+     "metric": "rate_stability_p9973",
+     "value": 0.003661227516177103,
+     "pass": 1,
+     "run": "2026-12-07T04:25:48Z"
+    },
+    {
+     "scenario": "env_activity_moderate_img",
+     "metric": "rate_stability_p9973",
+     "value": 0.003662146007407952,
+     "pass": 1,
+     "run": "2026-12-07T04:25:54Z"
+    },
+    {
+     "scenario": "env_beta_max_img",
+     "metric": "rate_stability_p9973",
+     "value": 0.003654365780942621,
+     "pass": 1,
+     "run": "2026-12-07T04:25:58Z"
+    },
+    {
+     "scenario": "env_beta_min_img",
+     "metric": "rate_stability_p9973",
+     "value": 0.0036521062693401288,
+     "pass": 1,
+     "run": "2026-12-07T04:26:04Z"
+    },
+    {
+     "scenario": "env_season_img_dec",
+     "metric": "rate_stability_p9973",
+     "value": 0.0036567624506512702,
+     "pass": 1,
+     "run": "2026-12-07T04:26:12Z"
+    },
+    {
+     "scenario": "env_season_img_jun",
+     "metric": "rate_stability_p9973",
+     "value": 0.003642459724586327,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_mar",
+     "metric": "rate_stability_p9973",
+     "value": 0.0036626939589514984,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_sep",
+     "metric": "rate_stability_p9973",
+     "value": 0.003662701401929131,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
+    },
+    {
      "scenario": "fault_gimbal_cmg",
      "metric": "rate_stability_p9973",
-     "value": 0.0029871894406951665,
+     "value": 0.0033144188866970356,
      "pass": 1,
-     "run": "2026-10-03T18:50:56Z"
+     "run": "2026-12-07T04:26:27Z"
     },
     {
      "scenario": "fault_st_img",
      "metric": "rate_stability_p9973",
-     "value": 0.003483718210793635,
+     "value": 0.0035583185545785554,
      "pass": 1,
-     "run": "2026-10-03T18:50:57Z"
+     "run": "2026-12-07T04:26:32Z"
     },
     {
      "scenario": "fault_wheel_img",
      "metric": "rate_stability_p9973",
-     "value": 0.03142886711997564,
+     "value": 0.04235663228417392,
      "pass": 0,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:34Z"
     },
     {
      "scenario": "fine_hold_cmg",
      "metric": "rate_stability_p9973",
-     "value": 0.002468584428508412,
+     "value": 0.0026878352945033353,
      "pass": 1,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:41Z"
     },
     {
      "scenario": "fine_hold_fmr",
      "metric": "rate_stability_p9973",
-     "value": 0.004811370410433045,
+     "value": 0.004959571003919155,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:42Z"
     },
     {
      "scenario": "fine_hold_fmr_rcs",
      "metric": "rate_stability_p9973",
-     "value": 0.004811370410433045,
+     "value": 0.004959571003919155,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:43Z"
     },
     {
      "scenario": "fine_hold_img",
      "metric": "rate_stability_p9973",
-     "value": 0.0034932579292065937,
+     "value": 0.0036578748995545075,
      "pass": 1,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:45Z",
+     "campaign": "mc_fine_img"
     },
     {
      "scenario": "fine_hold_img_lqr",
      "metric": "rate_stability_p9973",
-     "value": 0.006898274943426381,
+     "value": 0.006687440384991527,
      "pass": 0,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:51Z"
     },
     {
      "scenario": "fine_hold_img_smc",
      "metric": "rate_stability_p9973",
-     "value": 0.0033901569865150646,
+     "value": 0.0034647054380837466,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:52Z"
     },
     {
      "scenario": "fine_hold_rw_rcs",
      "metric": "rate_stability_p9973",
-     "value": 0.003533114784284647,
+     "value": 0.003644171190212224,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:55Z"
     },
     {
      "scenario": "fine_hold_vscmg",
      "metric": "rate_stability_p9973",
-     "value": 0.00473720147339445,
+     "value": 0.004635493295824069,
      "pass": 1,
-     "run": "2026-10-03T18:51:04Z"
+     "run": "2026-12-07T04:26:57Z"
     }
    ],
    "design": null,
@@ -1038,12 +2095,38 @@
     {
      "mode": "nadir_pointing",
      "metric": "rate_stability_p9973",
-     "value": 0.0043238258793035535,
+     "value": 0.0041390883538515175,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "not met (2 of 12)"
+   "campaigns": [
+    {
+     "scenario": "fine_hold_img",
+     "metric": "rate_stability_p9973",
+     "answer": "pass",
+     "text": "pass (R >= 0.9973 at 95 %)",
+     "lower": 0.997302353704843,
+     "upper": 1.0,
+     "n": 1109,
+     "k": 1109,
+     "level": 0.9973,
+     "confidence": 0.95,
+     "interpretation": "temporal",
+     "campaign": "mc_fine_img"
+    }
+   ],
+   "status": "not met (2 of 20)",
+   "verdict": {
+    "answer": "fail",
+    "text": "fail (R <= 0.9810 at 95 %)",
+    "lower": 0.7041979860249499,
+    "upper": 0.9809668798783759,
+    "n": 19,
+    "k": 17,
+    "level": 0.9973,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
@@ -1064,7 +2147,7 @@
    "label": "Reference slew time",
    "unit": "Second",
    "value": 60.0,
-   "unconfirmed": true,
+   "unconfirmed": false,
    "flight": [],
    "design": null,
    "modes": [],
@@ -1118,7 +2201,9 @@
      "pass": 1
     }
    ],
-   "status": "met"
+   "campaigns": [],
+   "status": "met",
+   "verdict": null
   },
   {
    "case": "ais_img_3u",
@@ -1126,69 +2211,111 @@
    "label": "Settling time after a slew",
    "unit": "Second",
    "value": 20.0,
-   "unconfirmed": true,
+   "unconfirmed": false,
    "flight": [
     {
      "scenario": "slew_cmg",
      "metric": "settle_time_after_slew",
-     "value": 12.400000000000034,
+     "value": 5.300000000000011,
      "pass": 1,
-     "run": "2026-10-03T18:51:07Z"
+     "run": "2026-12-07T04:27:30Z",
+     "campaign": "mc_slew_cmg"
     },
     {
      "scenario": "slew_fmr",
      "metric": "settle_time_after_slew",
-     "value": 12.900000000000034,
+     "value": 3.900000000000034,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z"
     },
     {
      "scenario": "slew_fmr_rcs",
      "metric": "settle_time_after_slew",
-     "value": 12.900000000000034,
+     "value": 3.900000000000034,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z"
     },
     {
      "scenario": "slew_img",
      "metric": "settle_time_after_slew",
-     "value": 12.100000000000023,
+     "value": 8.800000000000011,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z",
+     "campaign": "mc_slew_img"
     },
     {
      "scenario": "slew_img_lqr",
      "metric": "settle_time_after_slew",
      "value": 0.0,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:31Z"
     },
     {
      "scenario": "slew_img_smc",
      "metric": "settle_time_after_slew",
-     "value": null,
-     "pass": 0,
-     "run": "2026-10-03T18:51:08Z"
+     "value": 0.30000000000001137,
+     "pass": 1,
+     "run": "2026-12-07T04:27:32Z"
     },
     {
      "scenario": "slew_rw_rcs",
      "metric": "settle_time_after_slew",
-     "value": 12.100000000000023,
+     "value": 8.800000000000011,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:32Z"
     },
     {
      "scenario": "slew_vscmg",
      "metric": "settle_time_after_slew",
-     "value": 13.199999999999989,
+     "value": 8.800000000000011,
      "pass": 1,
-     "run": "2026-10-03T18:51:09Z"
+     "run": "2026-12-07T04:27:33Z"
     }
    ],
    "design": null,
    "modes": [],
    "profile": [],
-   "status": "not met (1 of 8)"
+   "campaigns": [
+    {
+     "scenario": "slew_cmg",
+     "metric": "settle_time_after_slew",
+     "answer": "fail",
+     "text": "fail",
+     "lower": 0.9422903516681695,
+     "upper": 0.9422903516681695,
+     "n": 1109,
+     "k": 1045,
+     "level": 0.0,
+     "confidence": 0.95,
+     "interpretation": "each_run",
+     "campaign": "mc_slew_cmg"
+    },
+    {
+     "scenario": "slew_img",
+     "metric": "settle_time_after_slew",
+     "answer": "fail",
+     "text": "fail",
+     "lower": 0.9585211902614968,
+     "upper": 0.9585211902614968,
+     "n": 1109,
+     "k": 1063,
+     "level": 0.0,
+     "confidence": 0.95,
+     "interpretation": "each_run",
+     "campaign": "mc_slew_img"
+    }
+   ],
+   "status": "not met (mc_slew_cmg / settle_time_after_slew: 1045 of 1109 runs, fail; mc_slew_img / settle_time_after_slew: 1063 of 1109 runs, fail)",
+   "verdict": {
+    "answer": "pass",
+    "text": "pass",
+    "lower": 1.0,
+    "upper": 1.0,
+    "n": 6,
+    "k": 6,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
@@ -1221,13 +2348,14 @@
    "key": "req.wmax",
    "label": "Maximum body rate",
    "unit": "DegreePerSecond",
-   "value": null,
+   "value": 2.0,
    "unconfirmed": false,
    "flight": [],
    "design": null,
    "modes": [],
    "profile": [],
-   "status": "not stated"
+   "campaigns": [],
+   "status": "owed: nothing checks it"
   },
   {
    "case": "ais_img_3u",
@@ -1235,63 +2363,154 @@
    "label": "Detumble time",
    "unit": "Minute",
    "value": 284.0,
-   "unconfirmed": true,
+   "unconfirmed": false,
    "flight": [
     {
      "scenario": "detumble_img",
      "metric": "detumble_time",
-     "value": 47.575,
+     "value": 47.50833333333333,
      "pass": 1,
-     "run": "2026-10-03T18:50:55Z"
+     "run": "2026-12-07T04:25:38Z"
     },
     {
      "scenario": "detumble_rcs",
      "metric": "detumble_time",
      "value": null,
      "pass": 0,
-     "run": "2026-10-03T18:50:53Z"
+     "run": "2026-12-07T04:25:37Z"
+    },
+    {
+     "scenario": "leop_img",
+     "metric": "detumble_time",
+     "value": 49.791666666666664,
+     "pass": 1,
+     "run": "2026-12-07T04:27:36Z"
     },
     {
      "scenario": "mission_cmg",
      "metric": "detumble_time",
-     "value": 56.775,
+     "value": 57.075,
      "pass": 1,
-     "run": "2026-10-03T18:51:05Z"
+     "run": "2026-12-07T04:27:07Z"
     },
     {
      "scenario": "mission_fmr",
      "metric": "detumble_time",
-     "value": 61.125,
+     "value": 61.375,
      "pass": 1,
-     "run": "2026-10-03T18:51:05Z"
+     "run": "2026-12-07T04:27:15Z"
     },
     {
      "scenario": "mission_fmr_rcs",
      "metric": "detumble_time",
-     "value": 61.125,
+     "value": 61.375,
      "pass": 1,
-     "run": "2026-10-03T18:51:05Z"
+     "run": "2026-12-07T04:27:15Z"
     },
     {
      "scenario": "mission_img",
      "metric": "detumble_time",
-     "value": 49.84166666666667,
+     "value": 49.791666666666664,
      "pass": 1,
-     "run": "2026-10-03T18:51:07Z"
+     "run": "2026-12-07T04:27:24Z"
     },
     {
      "scenario": "mission_rw_rcs",
      "metric": "detumble_time",
-     "value": 49.825,
+     "value": 49.891666666666666,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:25Z"
     },
     {
      "scenario": "mission_vscmg",
      "metric": "detumble_time",
-     "value": 56.891666666666666,
+     "value": 57.108333333333334,
      "pass": 1,
-     "run": "2026-10-03T18:51:08Z"
+     "run": "2026-12-07T04:27:29Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_02",
+     "metric": "detumble_time",
+     "value": 20.541666666666668,
+     "pass": 1,
+     "run": "2026-12-07T04:28:16Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_10",
+     "metric": "detumble_time",
+     "value": 50.725,
+     "pass": 1,
+     "run": "2026-12-07T04:28:18Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_20",
+     "metric": "detumble_time",
+     "value": 71.875,
+     "pass": 1,
+     "run": "2026-12-07T04:28:18Z"
+    },
+    {
+     "scenario": "tipoff_img_intermediate_30",
+     "metric": "detumble_time",
+     "value": 82.825,
+     "pass": 1,
+     "run": "2026-12-07T04:28:18Z"
+    },
+    {
+     "scenario": "tipoff_img_major_02",
+     "metric": "detumble_time",
+     "value": 20.975,
+     "pass": 1,
+     "run": "2026-12-07T04:28:25Z"
+    },
+    {
+     "scenario": "tipoff_img_major_10",
+     "metric": "detumble_time",
+     "value": 50.25833333333333,
+     "pass": 1,
+     "run": "2026-12-07T04:28:27Z"
+    },
+    {
+     "scenario": "tipoff_img_major_20",
+     "metric": "detumble_time",
+     "value": 70.125,
+     "pass": 1,
+     "run": "2026-12-07T04:28:27Z"
+    },
+    {
+     "scenario": "tipoff_img_major_30",
+     "metric": "detumble_time",
+     "value": 77.29166666666667,
+     "pass": 1,
+     "run": "2026-12-07T04:28:27Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_02",
+     "metric": "detumble_time",
+     "value": 9.291666666666666,
+     "pass": 1,
+     "run": "2026-12-07T04:28:34Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_10",
+     "metric": "detumble_time",
+     "value": 16.725,
+     "pass": 1,
+     "run": "2026-12-07T04:28:35Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_20",
+     "metric": "detumble_time",
+     "value": 21.041666666666668,
+     "pass": 1,
+     "run": "2026-12-07T04:28:35Z"
+    },
+    {
+     "scenario": "tipoff_img_minor_30",
+     "metric": "detumble_time",
+     "value": 29.325,
+     "pass": 1,
+     "run": "2026-12-07T04:28:36Z"
     }
    ],
    "design": null,
@@ -1299,40 +2518,36 @@
     {
      "mode": "detumble",
      "metric": "detumble_time",
-     "value": 58.59,
+     "value": 1.0916666666666666,
      "pass": 1
     }
    ],
    "profile": [],
-   "status": "not met (1 of 9)"
+   "campaigns": [],
+   "status": "not met (1 of 22)",
+   "verdict": {
+    "answer": "fail",
+    "text": "fail",
+    "lower": 0.9523809523809523,
+    "upper": 0.9523809523809523,
+    "n": 21,
+    "k": 20,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
    "key": "req.sunacq",
    "label": "Sun-acquisition time in safe mode",
    "unit": "Minute",
-   "value": 95.0,
-   "unconfirmed": true,
-   "flight": [
-    {
-     "scenario": "sun_acq_rotor_img",
-     "metric": "sun_acquisition_time",
-     "value": 2.2083333333333335,
-     "pass": 1,
-     "run": "2026-10-03T18:51:09Z"
-    }
-   ],
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
    "design": null,
-   "modes": [
-    {
-     "mode": "sun_acquisition",
-     "metric": "sun_acquisition_time",
-     "value": 2.2916666666666665,
-     "pass": 1
-    }
-   ],
+   "modes": [],
    "profile": [],
-   "status": "met"
+   "status": "not stated"
   },
   {
    "case": "ais_img_3u",
@@ -1378,13 +2593,14 @@
    "key": "req.dump",
    "label": "Momentum dump interval",
    "unit": "Hour",
-   "value": null,
+   "value": 6.0,
    "unconfirmed": false,
    "flight": [],
    "design": null,
    "modes": [],
    "profile": [],
-   "status": "not stated"
+   "campaigns": [],
+   "status": "owed: nothing checks it"
   },
   {
    "case": "ais_img_3u",
@@ -1395,126 +2611,192 @@
    "unconfirmed": false,
    "flight": [],
    "design": {
-    "family": "mtq_fmr",
-    "value": 1.794485934193919,
-    "pass": 1
+    "family": "mtq_fmr_rcs",
+    "value": 15.116713281735576,
+    "pass": 0
    },
    "modes": [],
    "profile": [],
-   "status": "met"
+   "campaigns": [],
+   "status": "not met (1 of 1)",
+   "verdict": null
   },
   {
    "case": "ais_img_3u",
    "key": "req.pavg",
    "label": "ADCS orbit-average power",
    "unit": "Watt",
-   "value": 2.0,
-   "unconfirmed": true,
+   "value": 6.0,
+   "unconfirmed": false,
    "flight": [
+    {
+     "scenario": "env_activity_high_img",
+     "metric": "power_mean",
+     "value": 5.065336865408711,
+     "pass": 1,
+     "run": "2026-12-07T04:25:46Z"
+    },
+    {
+     "scenario": "env_activity_low_img",
+     "metric": "power_mean",
+     "value": 5.065043551071252,
+     "pass": 1,
+     "run": "2026-12-07T04:25:48Z"
+    },
+    {
+     "scenario": "env_activity_moderate_img",
+     "metric": "power_mean",
+     "value": 5.065083821559471,
+     "pass": 1,
+     "run": "2026-12-07T04:25:54Z"
+    },
+    {
+     "scenario": "env_beta_max_img",
+     "metric": "power_mean",
+     "value": 5.063628508798027,
+     "pass": 1,
+     "run": "2026-12-07T04:25:58Z"
+    },
+    {
+     "scenario": "env_beta_min_img",
+     "metric": "power_mean",
+     "value": 5.067986039568975,
+     "pass": 1,
+     "run": "2026-12-07T04:26:04Z"
+    },
+    {
+     "scenario": "env_season_img_dec",
+     "metric": "power_mean",
+     "value": 5.062326235059903,
+     "pass": 1,
+     "run": "2026-12-07T04:26:12Z"
+    },
+    {
+     "scenario": "env_season_img_jun",
+     "metric": "power_mean",
+     "value": 5.072182120613842,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_mar",
+     "metric": "power_mean",
+     "value": 5.0623432315452925,
+     "pass": 1,
+     "run": "2026-12-07T04:26:14Z"
+    },
+    {
+     "scenario": "env_season_img_sep",
+     "metric": "power_mean",
+     "value": 5.067370734782675,
+     "pass": 1,
+     "run": "2026-12-07T04:26:17Z"
+    },
     {
      "scenario": "fault_gimbal_cmg",
      "metric": "power_mean",
-     "value": 1.6100357949455288,
+     "value": 5.110069691593117,
      "pass": 1,
-     "run": "2026-10-03T18:50:56Z"
+     "run": "2026-12-07T04:26:27Z"
     },
     {
      "scenario": "fault_gps_img",
      "metric": "power_mean",
-     "value": 1.5592197402484875,
+     "value": 5.05948210491066,
      "pass": 1,
-     "run": "2026-10-03T18:50:56Z"
+     "run": "2026-12-07T04:26:28Z"
     },
     {
      "scenario": "fault_st_img",
      "metric": "power_mean",
-     "value": 1.5592203215119478,
+     "value": 5.059484852038143,
      "pass": 1,
-     "run": "2026-10-03T18:50:57Z"
+     "run": "2026-12-07T04:26:32Z"
     },
     {
      "scenario": "fault_valve_rcs",
      "metric": "power_mean",
-     "value": 1.5129131523755033,
+     "value": 5.013024991364546,
      "pass": 1,
-     "run": "2026-10-03T18:50:58Z"
+     "run": "2026-12-07T04:26:33Z"
     },
     {
      "scenario": "fault_wheel_img",
      "metric": "power_mean",
-     "value": 1.1380259126253365,
+     "value": 4.641111413766347,
      "pass": 1,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:34Z"
     },
     {
      "scenario": "fine_hold_cmg",
      "metric": "power_mean",
-     "value": 1.610055876359756,
+     "value": 5.110080240153441,
      "pass": 1,
-     "run": "2026-10-03T18:50:59Z"
+     "run": "2026-12-07T04:26:41Z"
     },
     {
      "scenario": "fine_hold_fmr",
      "metric": "power_mean",
-     "value": 0.1012297024303643,
+     "value": 3.5810808927103217,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:42Z"
     },
     {
      "scenario": "fine_hold_fmr_rcs",
      "metric": "power_mean",
-     "value": 0.1012297024303643,
+     "value": 3.5810808927103217,
      "pass": 1,
-     "run": "2026-10-03T18:51:00Z"
+     "run": "2026-12-07T04:26:43Z"
     },
     {
      "scenario": "fine_hold_img",
      "metric": "power_mean",
-     "value": 1.5592202806815467,
+     "value": 5.06506452214631,
      "pass": 1,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:45Z",
+     "campaign": "mc_fine_img"
     },
     {
      "scenario": "fine_hold_img_lqr",
      "metric": "power_mean",
-     "value": 1.5596440948924053,
+     "value": 5.065628721030226,
      "pass": 1,
-     "run": "2026-10-03T18:51:01Z"
+     "run": "2026-12-07T04:26:51Z"
     },
     {
      "scenario": "fine_hold_img_smc",
      "metric": "power_mean",
-     "value": 1.5592264001905014,
+     "value": 5.065050307432173,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:52Z"
     },
     {
      "scenario": "fine_hold_rw_rcs",
      "metric": "power_mean",
-     "value": 1.5320263680137451,
+     "value": 5.037276511491197,
      "pass": 1,
-     "run": "2026-10-03T18:51:03Z"
+     "run": "2026-12-07T04:26:55Z"
     },
     {
      "scenario": "fine_hold_vscmg",
      "metric": "power_mean",
-     "value": 2.0142026840849696,
-     "pass": 0,
-     "run": "2026-10-03T18:51:04Z"
+     "value": 5.514642172740411,
+     "pass": 1,
+     "run": "2026-12-07T04:26:57Z"
     },
     {
      "scenario": "sun_fine_img",
      "metric": "power_mean",
-     "value": 1.5257310725637643,
+     "value": 5.026235430023239,
      "pass": 1,
-     "run": "2026-10-03T18:51:09Z"
+     "run": "2026-12-07T04:27:35Z"
     },
     {
      "scenario": "target_img",
      "metric": "power_mean",
-     "value": 1.5643925203271642,
+     "value": 5.064670574685001,
      "pass": 1,
-     "run": "2026-10-03T18:51:12Z"
+     "run": "2026-12-07T04:27:41Z"
     }
    ],
    "design": null,
@@ -1522,44 +2804,63 @@
     {
      "mode": "nadir_pointing",
      "metric": "power_mean",
-     "value": 0.30044354323788663,
-     "pass": 1
+     "value": 6.400381490829743,
+     "pass": 0
     },
     {
      "mode": "sun_acquisition",
      "metric": "power_mean",
-     "value": 0.19480916299461862,
+     "value": 4.368840866183039,
      "pass": 1
     },
     {
      "mode": "sun_referencing",
      "metric": "power_mean",
-     "value": 0.6781847154332382,
-     "pass": 1
+     "value": 7.4529263548764115,
+     "pass": 0
     }
    ],
    "profile": [],
-   "status": "not met (1 of 18)"
+   "campaigns": [
+    {
+     "scenario": "fine_hold_img",
+     "metric": "power_mean",
+     "answer": "pass",
+     "text": "pass",
+     "lower": 1.0,
+     "upper": 1.0,
+     "n": 1109,
+     "k": 1109,
+     "level": 0.0,
+     "confidence": 0.95,
+     "interpretation": "each_run",
+     "campaign": "mc_fine_img"
+    }
+   ],
+   "status": "not met (2 of 26)",
+   "verdict": {
+    "answer": "pass",
+    "text": "pass",
+    "lower": 1.0,
+    "upper": 1.0,
+    "n": 23,
+    "k": 23,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
    "key": "req.ppk",
    "label": "ADCS peak power",
    "unit": "Watt",
-   "value": 4.0,
-   "unconfirmed": true,
+   "value": null,
+   "unconfirmed": false,
    "flight": [],
    "design": null,
-   "modes": [
-    {
-     "mode": "detumble",
-     "metric": "power_peak",
-     "value": 0.3024658218934124,
-     "pass": 1
-    }
-   ],
+   "modes": [],
    "profile": [],
-   "status": "met"
+   "status": "not stated"
   },
   {
    "case": "ais_img_3u",
@@ -1570,19 +2871,86 @@
    "unconfirmed": false,
    "flight": [],
    "design": {
-    "family": "mtq_fmr",
-    "value": 0.660235891936444,
-    "pass": 1
+    "family": "mtq_fmr_rcs",
+    "value": 1.3944880785348834,
+    "pass": 0
    },
    "modes": [],
    "profile": [],
-   "status": "met"
+   "campaigns": [],
+   "status": "not met (1 of 1)",
+   "verdict": null
   },
   {
    "case": "ais_img_3u",
    "key": "req.prop",
    "label": "RCS propellant per year",
    "unit": "Kilogram",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_img_3u",
+   "key": "req.temp_op",
+   "label": "Operating temperature range",
+   "unit": "DegreeCelsius",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_img_3u",
+   "key": "req.cleanliness",
+   "label": "Cleanliness class",
+   "unit": "Count",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_img_3u",
+   "key": "req.leop_energy",
+   "label": "Energy for the first acquisition",
+   "unit": "WattHour",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_img_3u",
+   "key": "req.avail",
+   "label": "Availability",
+   "unit": "One",
+   "value": null,
+   "unconfirmed": false,
+   "flight": [],
+   "design": null,
+   "modes": [],
+   "profile": [],
+   "status": "not stated"
+  },
+  {
+   "case": "ais_img_3u",
+   "key": "req.data",
+   "label": "ADCS data volume",
+   "unit": "Megabyte",
    "value": null,
    "unconfirmed": false,
    "flight": [],
@@ -1651,6 +3019,721 @@
    "why": "the propellant a thruster detumble costs: the case states no propellant budget (req.prop)"
   },
   {
+   "scenario": "env_activity_high_ais",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_activity_high_ais",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_activity_high_img",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_activity_low_ais",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_activity_low_ais",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_activity_low_img",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_activity_moderate_ais",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_activity_moderate_ais",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_activity_moderate_img",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_beta_max_ais",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_beta_max_ais",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_beta_max_img",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_beta_min_ais",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_beta_min_ais",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_beta_min_img",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_ais_dec",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_season_ais_dec",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_ais_jun",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_season_ais_jun",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_ais_mar",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_season_ais_mar",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_ais_sep",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "env_season_ais_sep",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_season_img_dec",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_season_img_jun",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_season_img_mar",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "ape_los_max",
+   "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "ape_3ax_p9973",
+   "why": "the three-axis error, beside the judged line of sight: req.ape is on the imager's line of sight"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "time_to_0p01_deg",
+   "why": "acquisition from the initial error: no requirement states it (req.settle is after a slew)"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "wheel_momentum_peak",
+   "why": "momentum used, for sizing: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "rpe_los_10s_p9973",
+   "why": "ECSS relative pointing error over 10 s windows: the case does not state req.rpe"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "pde_los_10s_60s_max",
+   "why": "ECSS pointing drift between 10 s windows 60 s apart: the case does not state req.pde"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "rke_los_10s_p9973",
+   "why": "ECSS relative knowledge error over 10 s windows: the case does not state req.rke"
+  },
+  {
+   "scenario": "env_season_img_sep",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "fault_bus_coils_brownout",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_coils_brownout",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_coils_nack",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_coils_nack",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_coils_stuck",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_coils_stuck",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gnss_brownout",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gnss_brownout",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gnss_crc",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gnss_crc",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gnss_nack",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gnss_nack",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gnss_stuck",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gnss_stuck",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gyro_brownout",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gyro_brownout",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gyro_delay",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gyro_delay",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gyro_nack",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gyro_nack",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_gyro_stuck",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_gyro_stuck",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_mag_brownout",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_mag_brownout",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_mag_nack",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_mag_nack",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_mag_stuck",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_mag_stuck",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_mex_brownout",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_mex_brownout",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_mex_can_error",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_mex_can_error",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_mex_nack",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_mex_nack",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_mex_stuck",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_mex_stuck",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_st_brownout",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_st_brownout",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_st_crc",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_st_crc",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_st_nack",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_st_nack",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_st_stuck",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_st_stuck",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_sun_brownout",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_sun_brownout",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_sun_nack",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_sun_nack",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_bus_sun_stuck",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight over the run, beside the flag"
+  },
+  {
+   "scenario": "fault_bus_sun_stuck",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight after 60 s (the 2 deg start settled): what the fault does to the pointing (a bus delay shows here)"
+  },
+  {
+   "scenario": "fault_clock_step_back",
+   "metric": "ape_los_last_orbit",
+   "why": "the performance error beside the judged knowledge error: this product's line of sight does not meet req.ape on its case in a clean run either"
+  },
+  {
+   "scenario": "fault_clock_step_fwd",
+   "metric": "ape_los_last_orbit",
+   "why": "the performance error beside the judged knowledge error: this product's line of sight does not meet req.ape on its case in a clean run either"
+  },
+  {
+   "scenario": "fault_fsw_reset_day30",
+   "metric": "ape_los_last_orbit",
+   "why": "the performance error beside the judged knowledge error: this product's line of sight does not meet req.ape on its case in a clean run either"
+  },
+  {
    "scenario": "fault_gimbal_cmg",
    "metric": "ape_los_max",
    "why": "the worst sample, beside the judged p99.73: req.ape is a 3-sigma requirement"
@@ -1674,6 +3757,16 @@
    "scenario": "fault_gyro_ais",
    "metric": "ape_3axis_last_orbit",
    "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "fault_gyro_silent",
+   "metric": "ake_los_max",
+   "why": "the knowledge error across the line of sight, beside the judged three-axis bound (a clean run holds 0.004 deg)"
+  },
+  {
+   "scenario": "fault_gyro_silent",
+   "metric": "ape_los_max",
+   "why": "the performance error across the line of sight (a clean run holds 0.008 deg)"
   },
   {
    "scenario": "fault_st_img",
@@ -1896,6 +3989,31 @@
    "why": "momentum used, for sizing: the case does not state the margin req.hsat"
   },
   {
+   "scenario": "leop_ais",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "leop_ais",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "leop_ais",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "leop_img",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "leop_img",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
    "scenario": "mission_ais",
    "metric": "ape_3axis_last_orbit",
    "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
@@ -1984,11 +4102,311 @@
    "scenario": "sun_acq_rotor_img",
    "metric": "battery_dod_orbit",
    "why": "the deepest discharge of the acquisition orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_02",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_02",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_02",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_10",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_10",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_10",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_20",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_20",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_20",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_30",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_30",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_intermediate_30",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_major_02",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_major_02",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_major_02",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_major_10",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_major_10",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_major_10",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_major_20",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_major_20",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_major_20",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_major_30",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_major_30",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_major_30",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_02",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_02",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_minor_02",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_10",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_10",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_minor_10",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_20",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_20",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_minor_20",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_30",
+   "metric": "ape_3axis_last_orbit",
+   "why": "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+  },
+  {
+   "scenario": "tipoff_ais_minor_30",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_ais_minor_30",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_02",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_02",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_10",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_10",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_20",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_20",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_30",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_intermediate_30",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_major_02",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_major_02",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_major_10",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_major_10",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_major_20",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_major_20",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_major_30",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_major_30",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_minor_02",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_minor_02",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_minor_10",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_minor_10",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_minor_20",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_minor_20",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
+  },
+  {
+   "scenario": "tipoff_img_minor_30",
+   "metric": "battery_dod_last_orbit",
+   "why": "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+  },
+  {
+   "scenario": "tipoff_img_minor_30",
+   "metric": "nadir_entry",
+   "why": "the second the chain enters its nadir hold: no requirement states it (req.detumble is the detumble time)"
   }
  ],
  "counts": {
-  "metrics": 207,
-  "judged": 129,
-  "diagnostic": 78
+  "metrics": 632,
+  "judged": 344,
+  "diagnostic": 288
  }
 }

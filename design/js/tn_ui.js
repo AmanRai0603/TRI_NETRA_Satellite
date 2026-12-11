@@ -35,11 +35,11 @@ export function button(label, onClick, { kind = "default", disabled = false, tit
 }
 
 let fieldSeq = 0;
-/** A labelled input (or textarea when multiline). Returns { el, input, value, setError }. */
-export function field(label, { value = "", multiline = false, help = "", readOnly = false, mono = false, placeholder = "", testid = "", onInput = null, onChange = null, rows = null } = {}) {
+/** A labelled input (or textarea when multiline; secret hides what is typed, for a passphrase). Returns { el, input, value, setError }. */
+export function field(label, { value = "", multiline = false, help = "", readOnly = false, mono = false, placeholder = "", testid = "", onInput = null, onChange = null, rows = null, secret = false } = {}) {
   const id = `tn-f${++fieldSeq}`;
   const input = h(multiline ? "textarea" : "input", { id, class: `tn-input${mono ? " tn-mono" : ""}`, readonly: readOnly, placeholder: placeholder || null, rows: rows || null,
-    "data-testid": testid || null, type: multiline ? null : "text", oninput: onInput ? (e) => onInput(e.target.value) : null, onchange: onChange ? (e) => onChange(e.target.value) : null });
+    "data-testid": testid || null, type: multiline ? null : secret ? "password" : "text", autocomplete: secret ? "off" : null, oninput: onInput ? (e) => onInput(e.target.value) : null, onchange: onChange ? (e) => onChange(e.target.value) : null });
   input.value = value;
   const err = h("div", { class: "tn-error", role: "alert" });
   const el = h("div", { class: "tn-field" }, h("label", { for: id }, label), input, help ? h("div", { class: "tn-help" }, help) : null, err);

@@ -1,0 +1,39 @@
+## The Earth's shadow on the satellite: the conical model (Montenbruck and Gill 2000, Satellite Orbits, section 3.4.2), the
+## apparent radii of the Sun and the Earth seen from the satellite and the angle between their centres; the sunlit fraction
+## is one minus the share of the Sun's disc the Earth's disc covers (1 sunlit, 0 umbra). The Earth is env_srp_force's
+## 'fine' model (srp_eclipse, the Octave POP's srp.eclipse 'fine'): an oblate Earth, the frame's z axis scaled by Re/Rp so
+## that the ellipsoid is a sphere of Re (WGS-84's radius and flattening), with an opaque atmosphere 12 km high above it
+## (srp.eclipse's opts.hAtm); it was a sphere of 6378137 m, so the shadow came about 3 s early and left 3 s late at
+## 550 km (S12.10a, E11). The Sun's radius 6.957e8 m (IAU 2015 Resolution B3, nominal).
+## The developer's transcription (S7.4) and revision (S12.10a, E11), unsigned.
+module shadow
+
+## The Sun's nominal radius [m] (IAU 2015 Resolution B3).
+const SHADOW_R_SUN = 6.957e8 [m]
+## The Earth's flattening (WGS-84).
+const SHADOW_F_E = 1.0/298.257223563
+## The opaque atmosphere's height above the ellipsoid [m] (env_srp_force's eclipse_default, the Octave POP's hAtm).
+const SHADOW_H_ATM = 12000.0 [m]
+
+## The sunlit fraction nu of the Sun's disc seen from r_sat, the Sun at r_sun (both geocentric, the same frame, its z axis
+## the Earth's pole).
+## vectors: 160
+fn shadow_fraction(r_sat: vec3[m] in 4e6 .. 6e6, r_sun: vec3[m] in -1.5e11 .. 1.5e11) -> nu: real[1]
+    let sz = 1.0/(1.0 - SHADOW_F_E)
+    let rs: vec3[m] = [r_sat[0], r_sat[1], r_sat[2]*sz]
+    let rn: vec3[m] = [r_sun[0], r_sun[1], r_sun[2]*sz]
+    let d = rn - rs
+    let a = asin(SHADOW_R_SUN/norm(d))
+    let b = asin((R_E + SHADOW_H_ATM)/norm(rs))
+    let c = acos(clamp(-dot(rs, d)/(norm(rs)*norm(d)), -1.0, 1.0))
+    if c >= a + b
+        nu = 1.0
+    elif c < b - a
+        nu = 0.0
+    else
+        let x = (c*c + a*a - b*b)/(2.0*c)
+        let y = sqrt(if a*a - x*x > 0.0 then a*a - x*x else 0.0)
+        let ar = a*a*acos(clamp(x/a, -1.0, 1.0)) + b*b*acos(clamp((c - x)/b, -1.0, 1.0)) - c*y
+        nu = 1.0 - ar/(pi*a*a)
+    end
+end

@@ -1,18 +1,18 @@
 {
- "family": "mtq_fmr",
+ "family": "mtq_fmr_rcs",
  "selected": true,
- "dir": "dist/dispatch/ais_img_3u/mtq_fmr/converged",
+ "dir": "dist/dispatch/ais_img_3u/mtq_fmr_rcs/converged",
  "check_dir": "matlab_sils/store/pipeline/ais_img_3u/dispatch",
- "scenario": "/home/user/TRI_NETRA_Satellite/dist/dispatch/ais_img_3u/mtq_fmr/converged/mission_scenario.json",
+ "scenario": "/home/user/TRI_NETRA_Satellite/dist/dispatch/ais_img_3u/mtq_fmr_rcs/converged/mission_scenario.json",
  "check": {
   "c": {
    "rc": 0,
-   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1)",
+   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
    "metrics": [
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 73.825,
+     "value": 2.0416666666666665,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -21,7 +21,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.004065567549770241,
+     "value": 0.0038627608030119905,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -30,7 +30,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.0033048824642448993,
+     "value": 0.0014584750588551942,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -39,16 +39,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 0.3933814496093153,
+     "value": 5.0466312122566395,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
      "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 0.8559799524197897,
+     "value": 8.084056611655935,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -57,7 +57,7 @@
     {
      "id": "propellant",
      "kind": "propellant",
-     "value": 0.0,
+     "value": 0.08031468515089542,
      "unit": "g",
      "req": null,
      "req_key": "",
@@ -67,10 +67,10 @@
    "mode_log": [
     {
      "t": 0.0,
-     "mode": "detumble"
+     "mode": "detumble_rcs"
     },
     {
-     "t": 4429.0,
+     "t": 122.0,
      "mode": "sun_acq_rotor"
     },
     {
@@ -81,12 +81,12 @@
   },
   "rust": {
    "rc": 0,
-   "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1)",
+   "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
    "metrics": [
     {
      "id": "detumble_time",
      "kind": "time_to_rate",
-     "value": 73.825,
+     "value": 2.0416666666666665,
      "unit": "min",
      "req": 284.0,
      "req_key": "req.detumble",
@@ -95,7 +95,7 @@
     {
      "id": "ape_los_p9973",
      "kind": "ape_los",
-     "value": 0.004065567549770241,
+     "value": 0.0038627608030119905,
      "unit": "deg",
      "req": 0.01,
      "req_key": "req.ape",
@@ -104,7 +104,7 @@
     {
      "id": "ake_los_p9973",
      "kind": "ake_los",
-     "value": 0.0033048824642448993,
+     "value": 0.0014584750588551942,
      "unit": "deg",
      "req": 0.005,
      "req_key": "req.ake",
@@ -113,16 +113,16 @@
     {
      "id": "power_mean",
      "kind": "power_mean",
-     "value": 0.3933814496093153,
+     "value": 5.0466312122566395,
      "unit": "W",
-     "req": 2.0,
+     "req": 6.0,
      "req_key": "req.pavg",
      "pass": 1
     },
     {
      "id": "power_peak",
      "kind": "power_peak",
-     "value": 0.8559799524197897,
+     "value": 8.084056611655935,
      "unit": "W",
      "req": null,
      "req_key": "",
@@ -131,7 +131,7 @@
     {
      "id": "propellant",
      "kind": "propellant",
-     "value": 0.0,
+     "value": 0.08031468515089542,
      "unit": "g",
      "req": null,
      "req_key": "",
@@ -141,10 +141,10 @@
    "mode_log": [
     {
      "t": 0.0,
-     "mode": "detumble"
+     "mode": "detumble_rcs"
     },
     {
-     "t": 4429.0,
+     "t": 122.0,
      "mode": "sun_acq_rotor"
     },
     {
@@ -156,13 +156,12 @@
   "c_equals_rust_bitwise": true
  },
  "methods": {
-  "detumble": "mtq",
+  "detumble": "rcs",
   "sun_acquisition": "fmr",
-  "sun_referencing": "fmr+mtq",
+  "sun_referencing": "fmr+rcs",
   "nadir_pointing": "fmr+mtq"
  },
  "algorithms": {
-  "detumble": "bdot_gyro",
   "pointing": "pid"
  }
 }

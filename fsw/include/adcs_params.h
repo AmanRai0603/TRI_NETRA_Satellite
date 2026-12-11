@@ -5,8 +5,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define ADCS_PARAMS_PAYLOAD 2233u
-#define ADCS_PARAMS_BLOB_SIZE 2249u
+#define ADCS_PARAMS_PAYLOAD 2291u
+#define ADCS_PARAMS_BLOB_SIZE 2307u
 #define ADCS_MAX_ROTORS 8
 #define ADCS_MAX_GIMBALS 4
 #define ADCS_MAX_COUPLES 6
@@ -33,6 +33,10 @@ typedef struct {
     double jd0;  /* Julian date of tick 0 (UTC ~ TT for the onboard models) */
     double dt;  /* flight-software tick [s] */
     double mu;  /* Earth gravitational parameter [m^3/s^2] */
+    double eop_dut1;  /* UT1 - UTC [s] of the onboard Earth frame (the IERS value, set by telecommand 0x02; env_time_frames eci2ecef) */
+    double eop_xp;  /* polar motion xp [arcsec] of the onboard Earth frame (set by telecommand 0x02) */
+    double eop_yp;  /* polar motion yp [arcsec] of the onboard Earth frame (set by telecommand 0x02) */
+    uint8_t aberration_source;  /* aberration of starlight taken out of the star tracker's attitude: 0 none, 1 the GNSS velocity plus the Earth's from the Sun model's derivative (DR-nav-001) */
     uint8_t start_mode;  /* controller state at init (adcs_mode_t) */
     uint8_t auto_next;  /* state entered when detumble / rotor Sun acquisition completes (255 = none) */
     uint8_t n_sched;  /* number of commanded mode changes */
@@ -120,8 +124,9 @@ typedef struct {
     double ho_out_dps;  /* hand-over: rate error below which the pointing law takes over, held ho_hold_s [deg/s] */
     double ho_hold_s;  /* hand-over dwell [s] */
     uint8_t mtq_gg_ff;  /* gravity-gradient feed-forward in the magnetic pointing states: bit 0 Sun state, bit 1 nadir state */
-    double mekf_gate;  /* MEKF vector-update innovation gate on y' S^-1 y (chi-square, 3 dof; 0 = off) */
-    double mekf_rej_max;  /* consecutive gated vector updates after which the estimate is dropped and re-initialised by TRIAD */
+    double mekf_gate;  /* MEKF vector-update innovation gate on y' S^-1 y (chi-square, 2 dof: a unit direction's tangent plane, DR-nav-002; 0 = off) */
+    double mekf_gate_st;  /* MEKF star-tracker-update innovation gate on y' S^-1 y (chi-square, 3 dof: a quaternion's rotation vector, DR-nav-002; 0 = off) */
+    double mekf_rej_max;  /* consecutive gated updates (a vector sensor's own, or the star tracker's) after which the estimate is dropped and re-initialised */
     double mekf_mag_err_T;  /* magnetometer error not modelled by mekf_sig_mag (bias, noise) [T]; sigma = sqrt(sig_mag^2 + (err/|B|)^2) */
     uint8_t gnss_ecef;  /* GNSS fix frame: 1 ECEF (receiver standard, converted onboard), 0 J2000 */
     uint8_t gd_yaw_flip;  /* nadir-family guidance: 1 = turn 180 deg about the boresight when the power face would look away from the Sun */
@@ -177,6 +182,10 @@ typedef struct {
     double rate_lpf_s;
     uint8_t igrf_nmax;
     double gps_latency;  /* age of a GNSS fix when it arrives [s]: the fix is carried forward by it (0 = taken as current) */
+    double clock_step_max_s;  /* the forward bound of the onboard clock [s]: a clock reading further on than this after the previous one is refused and counted (the time moves by one tick); a step back holds (DR-fsw-001) */
+    uint8_t gyro_stale_ticks;  /* ticks a gyro sample may stay unchanged (or unanswered) before the gyro is quiet: its rate is zeroed for the controllers, the estimator's process noise is raised and the star-tracker coast ends (DR-fdir-002) */
+    double st_norm_tol;  /* how far from unit length a star tracker's quaternion may be and still be a reading: the filter's start and its updates both refuse a frame beyond it and count it (F4, S11.6) */
+    double triad_sin_min;  /* the least sine of the angle between the Sun and the field at which TRIAD fixes an attitude; below it the pair is refused (G1, S11.6; Shuster and Oh 1981) */
 } adcs_params_t;
 
 /* Decode an adcs-fswcfg/1 blob. 0 on success; -1 bad magic, -2 bad length, -3 bad CRC. */

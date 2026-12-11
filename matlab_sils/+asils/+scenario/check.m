@@ -45,9 +45,10 @@ function check(S, C)
                 bad{end+1} = sprintf('metrics[%d] (%s): judged, so not a diagnostic', i - 1, m.id);
             end
             if isfield(m, 'window') && ~any(strcmp(m.window, K.metric_windows))
-                x = regexp(m.window, '^after_s:([-+0-9.eE]+)$', 'tokens', 'once');
-                if isempty(x) || ~isfinite(str2double(x{1}))
-                    bad{end+1} = sprintf('metrics[%d] (%s).window = "%s": one of %s or after_s:<seconds>', i - 1, m.id, m.window, strjoin(K.metric_windows(:)', ', '));
+                % a timed window, as the engine's schema takes it: after_s:<seconds> or eclipse_s:<half width> (S11.10; S13.8)
+                x = regexp(m.window, '^(after_s|eclipse_s):([-+0-9.eE]+)$', 'tokens', 'once');
+                if isempty(x) || ~isfinite(str2double(x{2}))
+                    bad{end+1} = sprintf('metrics[%d] (%s).window = "%s": one of %s, after_s:<seconds> or eclipse_s:<half width, seconds>', i - 1, m.id, m.window, strjoin(K.metric_windows(:)', ', '));
                 end
             end
         end
@@ -96,8 +97,8 @@ function bad = typed(p, e, v, C, bad)
     switch e.type
         case 'num',       ok = num(v);
         case 'numorcase', ok = num(v) || (ischar(v) && strncmp(v, 'case:', 5));
-            if ok && ischar(v) && ~(isfield(C.v, strrep(v(6:end), '.', '_')) && isfinite(C.v.(strrep(v(6:end), '.', '_'))))
-                bad{end+1} = sprintf('%s = %s: the case does not state %s', p, v, v(6:end));
+            if ok && ischar(v) && ~isfinite(asils.case.flown(C, v(6:end)))
+                bad{end+1} = sprintf('%s = %s: the case neither states %s nor proposes a value for it (a proposal is flown, marked unconfirmed; a blank is refused)', p, v, v(6:end));
             end
         case 'str',       ok = ischar(v);
         case 'bool',      ok = islogical(v) && isscalar(v);

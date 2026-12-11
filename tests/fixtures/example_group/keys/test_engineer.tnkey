@@ -1,0 +1,9 @@
+{
+ "fingerprint": "a2603ed4b708b32f3a318a2b4c3e7030f18f4f3a105811f2d7ae46edabf0f457",
+ "kdf_iterations": 600000,
+ "name": "Test Engineer",
+ "nonce": "mNKDsy6Al+AF4Zxx",
+ "public_key": "UYINTwUVzdy/EdrEuPLzlzhFbppbz11d3+5rhdVEoaU=",
+ "salt": "8h4haFfP0aKhI+fRvOc2Xg==",
+ "sealed_private": "rUy/tayanjWoMcm9UhykOtG3XfPrLwpX4T4G5PYkD7mXcbwNqezHUG2S5iCs8kWA"
+}

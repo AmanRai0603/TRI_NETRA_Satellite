@@ -15,7 +15,7 @@ env:
 jobs:
   mutation:
     name: deliberate faults the flight software's tests must catch (cargo-mutants)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

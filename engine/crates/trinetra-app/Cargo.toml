@@ -14,7 +14,10 @@ path = "src/main.rs"
 adcs-sim = { path = "../adcs-sim" }
 adcs-plot = { path = "../adcs-plot" }
 adcs-fsw-abi = { path = "../adcs-fsw-abi" }
+adcs-campaign = { path = "../adcs-campaign" }
 serde_json = "1"
+# the flight image's signatures: checked through the drive's registry (S8.9)
+trinetra-design = { path = "../trinetra-design" }
 # the design database (design.tndb): its groups and case rows for the page; bundled, as the engine's
 rusqlite = { version = "0.40", features = ["bundled"] }
 

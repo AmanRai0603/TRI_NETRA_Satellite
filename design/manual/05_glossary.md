@@ -29,5 +29,4 @@
 | Confirmed | Sealed with every check passing and signed by a checker and its stage owner |
 | UNCONFIRMED | Sealed with at least one reason not to trust it yet, named in the release |
 | Re-issue | Open a sealed node again, as it is or as a release had it |
-| Node form | Today's request file (`adcs-node-form/1`), which the group app can import |
 | Fingerprint | A SHA-256 hash: if one byte changes, the fingerprint changes |

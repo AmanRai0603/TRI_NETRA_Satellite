@@ -14,7 +14,8 @@ import argparse, json, math, sys
 
 from common import write_text, ROOT
 sys.path.insert(0, str(ROOT / "tools"))
-import engine as E                                   # noqa: E402  (summarise, case_values)
+import engine as E                                   # noqa: E402  (summarise)
+import common
 
 STORES = ["matlab_sils/store/results", "matlab_sils/store/results_engine", "matlab_sils/store/solutions",
           "matlab_sils/store/solutions_engine", "matlab_sils/store/pipeline", "dist/dispatch"]
@@ -25,13 +26,27 @@ _cases = {}
 
 
 def req(case, key):
+    """The requirement a metric is judged against: the case's stated value, else the developer's UNCONFIRMED proposal (S12.12,
+    DR-design-004), else None."""
     if case not in _cases:
         p = ROOT / "matlab_sils/cases" / f"{case}.csv"
         if not p.exists():
             raise SystemExit(f"rescore: a result names case {case!r}, and {p.relative_to(ROOT)} does not exist")
-        _cases[case] = E.case_values(case)
-    v = _cases[case].get(key)
-    return v if isinstance(v, (int, float)) and math.isfinite(v) else None
+        _cases[case] = {}
+    if key not in _cases[case]:
+        f = common.case_flown(case, key)
+        _cases[case][key] = f if f and math.isfinite(f[0]) else None
+    f = _cases[case][key]
+    return f[0] if f else None
+
+
+def unconfirmed(case, key):
+    """Whether req(case, key) is only the developer's proposal (a case that is not there: no)."""
+    try:
+        f = common.case_flown(case, key)
+    except SystemExit:
+        return False
+    return bool(f and f[1])
 
 
 def judge(node, case, n):
@@ -41,15 +56,21 @@ def judge(node, case, n):
         k = node.get("req_key")
         if isinstance(k, str) and k.startswith("req.") and case and "value" in node:
             r = req(case, k)
+            unconf = r is not None and unconfirmed(case, k)
             if r is None and (node.get("req") is not None or node.get("pass") is not None):
-                # the case no longer states this requirement: the old verdict goes with it
+                # the case neither states nor proposes this requirement: the old verdict goes with it
                 node["req"], node["pass"] = None, None
+                node.pop("unconfirmed", None)
                 n[0] += 1
-            elif r is not None and node.get("req") != r:
+            elif r is not None and (node.get("req") != r or bool(node.get("unconfirmed")) != unconf):
                 v = node.get("value")
                 ok = isinstance(v, (int, float)) and math.isfinite(v)
                 node["req"] = r
                 node["pass"] = int(ok and (v >= r if node.get("id") in MIN_SENSE else v <= r))
+                if unconf:
+                    node["unconfirmed"] = True      # reported against the developer's proposal, not a stated requirement
+                else:
+                    node.pop("unconfirmed", None)
                 n[0] += 1
         for x in node.values():
             judge(x, case, n)
@@ -81,10 +102,12 @@ def rejudge_stats(d):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--store", action="append", default=None, metavar="DIR",
+                    help="only this store (repeatable; default every store): the engine's stored campaigns are matlab_sils/store/results_engine")
     a = ap.parse_args()
     files = changed = 0
     unreadable = []
-    for s in STORES:
+    for s in (a.store or STORES):
         for p in sorted((ROOT / s).rglob("*.json")):
             if any(x in str(p) for x in SKIP):
                 continue

@@ -1,0 +1,31 @@
+schema = "trinetra-decision/1"
+id = "DR-env-004"
+decisions = ["DD44"]
+title = "Space-weather indices in the loop, and the F10.7 lag on the dated path"
+group = "env"
+parent = "m3"
+owner_team = "env"
+status = "proposed"
+owner_question = [8, 9]
+owner_question_stage = "S12"
+items = ["P1", "T6/E9", "ENV-storm", "P3"]
+context = "The loop feeds drag only the manual indices (adcs-pop/src/accel.rs:175, SwSources manual; run.rs:37); JB2008 and the dated DTM2020 are unreachable (a World with JB2008 returns MissingDriver, drag.rs:324); the dated path gives DTM2020 the daily-mean Kp in both delayed slots and same-day F10.7 (adcs-pop/src/spaceweather.rs:232,196)."
+drivers = ["density along the orbit"]
+standard = ["DTM2020 specification", "CelesTrak SW-All"]
+current = "manual indices only; same-day F10.7 on the dated path"
+choice = "Manual indices stay the default. A dated path is offered by a stated node (the dated CelesTrak SW-All table, read in S12.2) choosing the source: manual, dated or JB2008 indices. On the dated path F10.7 is the previous day's, per the DTM2020 specification, and the 3-h-delayed and 24-h-mean Kp slots are filled from the 3-hourly ap. One historic storm, 10-11 May 2024, is a scenario. S12.1 (the developer's proposal, unsigned). S12.9a (the developer's reading, unsigned): at an epoch in a 3-hour interval the interval is not complete, so the delayed slot is the Kp of the interval before it and the 24 h slot the mean of the eight before it; the F10.7 is the previous day's observed value and its 81-day mean the epoch's day's centred one; these follow the DTM2020 specification as the developer remembers it (Bruinsma and Boniface 2021, not read here). SW-All's observed rows run from 2020-01-01 to 2025-07-20: the dated path holds 2020-01-02 to 2025-07-20 and refuses any epoch outside it by name, never answering from the nearest row (the file's later daily predictions hold no Kp or Ap; its monthly ones only F10.7). JB2008's SET indices hold 1997-01-06 to 2026-05-17 and are refused outside it likewise. The storm of 10-11 May 2024 is usable as a dated case; a mission epoch before 2025.0 is outside env_epoch_span, so S12.15 opens that span for its scenario."
+rationale = "The default keeps every present run unchanged; the dated path is opt-in and follows the model's own specification."
+consequences = "No present run moves; the May 2024 scenario is new and carries stated verdicts. S12.15 (the developer's, unsigned): the synthetic activity levels come first, as the decision says: scenarios env_activity_low, env_activity_moderate and env_activity_high for each case, F10.7 70, 150, 250 sfu with Kp 0, 4, 9 (TEST_STRATEGY section 4; the 81-day mean the daily value; Ap the standard Kp-ap table's node of that Kp, 0, 27, 400; the truth's field error on), through the scenario's `environment` block. THE DATED STORM OF 10-11 MAY 2024 IS NOT A SCENARIO YET: SW-All holds it, but the truth's EOP snapshot, the leap-second table (env_epoch_span) and the flight software's blob (env_flight_epoch_span) start at 2025.0, so the engine and the twin refuse environment.epoch for that date by name (held by a test); opening the span needs the EOP series, the ephemeris slice and the flight parameter's span widened, which is a change to those data nodes, not to the scenario. The levels are not the activity table's (env_activity_table: 70, 140, 250 sfu with Kp 0, 3, 5, DR-env-003): TEST_STRATEGY's moderate level and Kp differ from it, and the owner says which table the scenarios take."
+sets = ["env_sw_source (the stated index-source switch, S12.9a: 0 manual, the default, 1 the dated table, 2 JB2008's SET indices; a run's engine.sw_source overrides it)", "env_space_weather's dated rule (S12.9a: dated_sw over env_sw_all_table, dated_window_sw, dtm_akp), its refusals by name (dated_before_table, dated_past_observed_end, dated_gap, jb_before_indices, jb_past_indices), jb_status, sw_source_status and atmos_for_source"]
+revisit_when = "the owner asks for the dated path as the default"
+signature = {}
+
+[[option]]
+name = "manual default; dated table by a stated node; the lagged F10.7"
+evidence = "TECHNICAL_ROADMAP E9; docs/S12_INVENTORY.md section 5 questions 8 and 9; the DTM2020 specification"
+rejected_because = ""
+
+[[option]]
+name = "dated path as the default, same-day F10.7"
+evidence = "the present reader (spaceweather.rs:196)"
+rejected_because = "same-day F10.7 departs from the model's specification and smooths storm onsets by up to a day"

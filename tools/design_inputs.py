@@ -1,6 +1,6 @@
 """The engine's inputs, as the design database holds them (docs/RELEASE_PLAN.md P11): every case
 row by row (`design_case`) and every other file the engine reads under data/ (`engine_input`).
-tools/seed_design.py and tools/group.py merge put them into design.tndb; the engine and the app
+tools/seed_design.py and tools/design_build.py put them into design.tndb; the engine and the app
 read them from there (engine/crates/adcs-sim/src/source.rs) with the same bytes, so a run flown
 from the database has the same result id as one flown from the files.
 
@@ -34,7 +34,8 @@ def fnv_hex(b):
 
 
 def _nodes_of_keys():
-    ci = tomllib.loads((ROOT / "spec" / "plan" / "case_inputs.toml").read_text())
+    import from_design
+    ci = tomllib.loads(from_design.text("spec/plan/case_inputs.toml"))
     return {x["key"]: x.get("tree_id") for x in ci.get("input", []) if x.get("key")}
 
 
@@ -75,13 +76,51 @@ def gather():
     return rows, files, h.hexdigest()
 
 
+# The toolbox this design is built for, and the oldest application that can run it: the engine,
+# the app and the Python package refuse a design that names another toolbox or a newer application
+# (engine/crates/adcs-sim/src/source.rs, `cannot_run`). Raise TOOLBOX when the functions a design may
+# call change; NEEDS_APPLICATION follows the program version that wrote the design.
+# /2 (S7.2): data tables, inf and nan, choices, named capacities, inputs by reference, the sort, random streams.
+# /3 (S7.3): trunc; log2 and hypot from each language's maths library (the published models' transcriptions).
+# /4 (S7.6): erf from each language's maths library (the gas-surface interaction of the drag's panel models).
+# /5 (S7.10): buffers whose length is the caller's (`real[1][*]`, `int[*]`; the star tracker's frame and pair table).
+# /6 (S7.15b): eig, the eigenvalues of a real square matrix (EISPACK's balanc, orthes and hqr; the Floquet multipliers).
+TOOLBOX = "trinetra-toolbox/6"
+
+
+def needs_application():
+    return (ROOT / "VERSION").read_text().strip()
+
+
 def fill(conn, got=None):
-    """Write the engine's inputs into an open design database (its meta gains `inputs_fingerprint`)."""
+    """Write the engine's inputs into an open design database (its meta gains `inputs_fingerprint`,
+    `toolbox` and `needs_application`)."""
     rows, files, fp = got or gather()
     conn.executemany("INSERT INTO design_case VALUES (" + ", ".join("?" * 13) + ")", rows)
     conn.executemany("INSERT INTO engine_input VALUES (?, ?, ?)", files)
     conn.execute('INSERT OR REPLACE INTO meta VALUES (?, ?)', ("inputs_fingerprint", fp))
+    conn.execute('INSERT OR REPLACE INTO meta VALUES (?, ?)', ("toolbox", TOOLBOX))
+    conn.execute('INSERT OR REPLACE INTO meta VALUES (?, ?)', ("needs_application", needs_application()))
     return {"cases": len({r[0] for r in rows}), "case_rows": len(rows), "files": len(files), "fingerprint": fp}
+
+
+def inputs_fingerprint(conn):
+    """The inputs' own fingerprint of an open design database, from the rows it holds (the same hash gather()
+    and tools/design_build.py give: every case line, every input file's fingerprint)."""
+    h = hashlib.sha256()
+    for cid, ord_, line in conn.execute('SELECT "case_id", "ord", "line" FROM design_case ORDER BY "case_id", "ord"'):
+        h.update(f"case {cid} {ord_} {line}\n".encode())
+    for p, fp in conn.execute('SELECT "path", "fingerprint" FROM engine_input ORDER BY "path"'):
+        h.update(f"file {p} {fp}\n".encode())
+    return h.hexdigest()
+
+
+def set_input(conn, path, body):
+    """Change one engine input a design database holds (its bytes, its fingerprint) and the database's inputs
+    fingerprint with it, as merging a changed release would: what the engine then reads from the design."""
+    if conn.execute('UPDATE engine_input SET "fingerprint" = ?, "body" = ? WHERE "path" = ?', (fnv_hex(body), body, path)).rowcount != 1:
+        raise SystemExit(f"design_inputs: the design holds no input {path}")
+    conn.execute('INSERT OR REPLACE INTO meta VALUES (?, ?)', ("inputs_fingerprint", inputs_fingerprint(conn)))
 
 
 def differences(db):

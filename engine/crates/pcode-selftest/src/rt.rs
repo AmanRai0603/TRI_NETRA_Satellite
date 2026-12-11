@@ -17,7 +17,6 @@ pub fn imax(a: i64, b: i64) -> i64 { if b > a { b } else { a } }
 pub fn fabs(x: f64) -> f64 { if x < 0.0 { -x } else if x == 0.0 { 0.0 } else { x } }
 pub fn clamp(x: f64, lo: f64, hi: f64) -> f64 { fmin(fmax(x, lo), hi) }
 pub fn sign(x: f64) -> f64 { if x > 0.0 { 1.0 } else if x < 0.0 { -1.0 } else { 0.0 } }
-pub fn hypot(a: f64, b: f64) -> f64 { (a * a + b * b).sqrt() }
 pub fn dot<const N: usize>(a: [f64; N], b: [f64; N]) -> f64 { let mut s = a[0] * b[0]; for i in 1..N { s = s + a[i] * b[i]; } s }
 pub fn cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] { [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]] }
 pub fn norm<const N: usize>(a: [f64; N]) -> f64 { dot(a, a).sqrt() }
@@ -56,4 +55,251 @@ pub fn lookup_linear<const C: usize, const R: usize>(t: &[[f64; C]; R], x: f64) 
     let mut r = t[i];
     for j in 0..C { r[j] = t[i][j] + s * (t[i + 1][j] - t[i][j]); }
     r
+}
+/// The indices of a vector in ascending order, equal values in their order (an insertion sort).
+pub fn argsort<T: PartialOrd + Copy, const N: usize>(v: [T; N]) -> [i64; N] {
+    let mut ix = [0i64; N];
+    for i in 0..N { ix[i] = i as i64; }
+    for i in 1..N {
+        let k = ix[i];
+        let mut j = i;
+        while j > 0 && v[ix[j - 1] as usize] > v[k as usize] { ix[j] = ix[j - 1]; j -= 1; }
+        ix[j] = k;
+    }
+    ix
+}
+/// The vector in ascending order, equal values in their order.
+pub fn sort<T: PartialOrd + Copy, const N: usize>(v: [T; N]) -> [T; N] { let ix = argsort(v); let mut r = v; for i in 0..N { r[i] = v[ix[i] as usize]; } r }
+/// A counter-based random stream (adcs-sim-core rng.rs): SplitMix64 over a counter, normal draws by Box-Muller.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Stream { pub key: u64, pub n: u64, pub spare: f64, pub has: bool }
+impl Stream {
+    /// From its six numbers (the key's and the counter's high and low 32 bits, the spare, whether there is one).
+    pub fn from_words(w: [f64; 6]) -> Stream { Stream { key: ((w[0] as u64) << 32) | (w[1] as u64), n: ((w[2] as u64) << 32) | (w[3] as u64), spare: w[4], has: w[5] != 0.0 } }
+    pub fn words(&self) -> [f64; 6] { [(self.key >> 32) as f64, (self.key & 0xFFFF_FFFF) as f64, (self.n >> 32) as f64, (self.n & 0xFFFF_FFFF) as f64, self.spare, if self.has { 1.0 } else { 0.0 }] }
+}
+pub fn splitmix64(mut z: u64) -> u64 {
+    z = z.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+/// The stream of a seed and an id.
+pub fn stream(seed: i64, id: u64) -> Stream { Stream { key: splitmix64((seed as u64) ^ splitmix64(id)), n: 0, spare: 0.0, has: false } }
+/// Uniform on (0, 1).
+pub fn uniform(s: &mut Stream) -> f64 { s.n = s.n.wrapping_add(1); let z = splitmix64(s.key ^ splitmix64(s.n)); ((z >> 11) as f64 + 0.5) * (1.0 / 9007199254740992.0) }
+/// Normal, by Box-Muller, the spare kept for the next draw.
+pub fn normal(s: &mut Stream) -> f64 {
+    if s.has { s.has = false; let v = s.spare; s.spare = 0.0; return v; }
+    let u1 = uniform(s);
+    let u2 = uniform(s);
+    let r = f64::sqrt(-2.0 * f64::ln(u1));
+    s.spare = r * f64::sin(2.0 * core::f64::consts::PI * u2);
+    s.has = true;
+    r * f64::cos(2.0 * core::f64::consts::PI * u2)
+}
+pub fn normal3(s: &mut Stream) -> [f64; 3] { let a = normal(s); let b = normal(s); let c = normal(s); [a, b, c] }
+extern "C" {
+    #[link_name = "erf"]
+    fn c_erf(x: f64) -> f64;
+}
+/// The error function of the platform's C maths library, the one C and MATLAB call (Rust's std has none).
+pub fn erf(x: f64) -> f64 {
+    // SAFETY: erf is a pure C99 <math.h> function of one double, in the system libm std already links.
+    unsafe { c_erf(x) }
+}
+fn eig_sqrt(x: f64) -> f64 { x.sqrt() }
+fn eig_sgn(x: f64, y: f64) -> f64 { if y >= 0.0 { fabs(x) } else { -fabs(x) } }
+/// The eigenvalues of a real square matrix, each [re, im], in the order the QR iteration leaves them on the diagonal
+/// (pcode.js rt.eig, trinetra-toolbox/6): EISPACK's balanc by powers of 2 without its permutations (Parlett and Reinsch
+/// 1969; at most 100 sweeps), orthes (Martin and Wilkinson 1968) and hqr (Martin, Peters and Wilkinson 1970; the 1983
+/// revision; at most 30 n iterations, after which the eigenvalues not found are nan), sequential, no fused multiply-add.
+pub fn eig<const N: usize>(m: [[f64; N]; N]) -> [[f64; 2]; N] {
+    let n = N;
+    let mut a = m;
+    let mut wr = [0.0f64; N];
+    let mut wi = [0.0f64; N];
+    let mut ort = [0.0f64; N];
+    let mut done = false;
+    let mut sweep = 0;
+    while sweep < 100 && !done {
+        done = true;
+        for i in 0..n {
+            let mut c = 0.0;
+            let mut r = 0.0;
+            for j in 0..n { if j != i { c = c + fabs(a[j][i]); r = r + fabs(a[i][j]); } }
+            if c != 0.0 && r != 0.0 && (c + r).is_finite() {
+                let mut g = r / 2.0;
+                let mut f = 1.0;
+                let s = c + r;
+                while c < g { f = f * 2.0; c = c * 4.0; }
+                g = r * 2.0;
+                while c > g { f = f / 2.0; c = c / 4.0; }
+                if (c + r) / f < 0.95 * s {
+                    done = false;
+                    g = 1.0 / f;
+                    for j in 0..n { a[i][j] = a[i][j] * g; }
+                    for j in 0..n { a[j][i] = a[j][i] * f; }
+                }
+            }
+        }
+        sweep += 1;
+    }
+    for m in 1..n.saturating_sub(1) {
+        let mut h = 0.0;
+        let mut scale = 0.0;
+        ort[m] = 0.0;
+        for i in m..n { scale = scale + fabs(a[i][m - 1]); }
+        if scale != 0.0 {
+            for i in (m..n).rev() { ort[i] = a[i][m - 1] / scale; h = h + ort[i] * ort[i]; }
+            let g = -eig_sgn(eig_sqrt(h), ort[m]);
+            h = h - ort[m] * g;
+            ort[m] = ort[m] - g;
+            for j in m..n {
+                let mut f = 0.0;
+                for i in (m..n).rev() { f = f + ort[i] * a[i][j]; }
+                f = f / h;
+                for i in m..n { a[i][j] = a[i][j] - f * ort[i]; }
+            }
+            for i in 0..n {
+                let mut f = 0.0;
+                for j in (m..n).rev() { f = f + ort[j] * a[i][j]; }
+                f = f / h;
+                for j in m..n { a[i][j] = a[i][j] - f * ort[j]; }
+            }
+            ort[m] = scale * ort[m];
+            a[m][m - 1] = scale * g;
+        }
+    }
+    for i in 2..n { for j in 0..i - 1 { a[i][j] = 0.0; } }
+    let mut norm = 0.0;
+    let mut k0 = 0;
+    for i in 0..n { for j in k0..n { norm = norm + fabs(a[i][j]); } k0 = i; }
+    let mut left = n;
+    let mut t = 0.0;
+    let mut itn = 30 * n;
+    while left > 0 {
+        let en = left - 1;
+        let mut its = 0;
+        loop {
+            let mut l = en;
+            while l > 0 {
+                let mut s = fabs(a[l - 1][l - 1]) + fabs(a[l][l]);
+                if s == 0.0 { s = norm; }
+                if s + fabs(a[l][l - 1]) == s { break; }
+                l -= 1;
+            }
+            let mut x = a[en][en];
+            if l == en { wr[en] = x + t; wi[en] = 0.0; left -= 1; break; }
+            let na = en - 1;
+            let mut y = a[na][na];
+            let mut w = a[en][na] * a[na][en];
+            if l == na {
+                let p = (y - x) / 2.0;
+                let q = p * p + w;
+                let mut zz = eig_sqrt(fabs(q));
+                x = x + t;
+                if q >= 0.0 {
+                    zz = p + eig_sgn(zz, p);
+                    wr[na] = x + zz;
+                    wr[en] = wr[na];
+                    if zz != 0.0 { wr[en] = x - w / zz; }
+                    wi[na] = 0.0;
+                    wi[en] = 0.0;
+                } else {
+                    wr[na] = x + p;
+                    wr[en] = x + p;
+                    wi[na] = zz;
+                    wi[en] = -zz;
+                }
+                left -= 2;
+                break;
+            }
+            if itn == 0 { for i in 0..=en { wr[i] = f64::NAN; wi[i] = f64::NAN; } left = 0; break; }
+            let enm2 = na - 1;
+            if its == 10 || its == 20 {
+                t = t + x;
+                for i in 0..=en { a[i][i] = a[i][i] - x; }
+                let s = fabs(a[en][na]) + fabs(a[na][enm2]);
+                x = 0.75 * s;
+                y = x;
+                w = -0.4375 * s * s;
+            }
+            its += 1;
+            itn -= 1;
+            let mut m = enm2;
+            let mut p;
+            let mut q;
+            let mut r;
+            let mut zz;
+            loop {
+                zz = a[m][m];
+                r = x - zz;
+                let mut s = y - zz;
+                p = (r * s - w) / a[m + 1][m] + a[m][m + 1];
+                q = a[m + 1][m + 1] - zz - r - s;
+                r = a[m + 2][m + 1];
+                s = fabs(p) + fabs(q) + fabs(r);
+                p = p / s;
+                q = q / s;
+                r = r / s;
+                if m == l { break; }
+                let tst1 = fabs(p) * (fabs(a[m - 1][m - 1]) + fabs(zz) + fabs(a[m + 1][m + 1]));
+                if tst1 + fabs(a[m][m - 1]) * (fabs(q) + fabs(r)) == tst1 { break; }
+                m -= 1;
+            }
+            for i in m + 2..=en { a[i][i - 2] = 0.0; if i != m + 2 { a[i][i - 3] = 0.0; } }
+            for k in m..=na {
+                let notlas = k != na;
+                if k != m {
+                    p = a[k][k - 1];
+                    q = a[k + 1][k - 1];
+                    r = 0.0;
+                    if notlas { r = a[k + 2][k - 1]; }
+                    x = fabs(p) + fabs(q) + fabs(r);
+                    if x == 0.0 { continue; }
+                    p = p / x;
+                    q = q / x;
+                    r = r / x;
+                }
+                let s = eig_sgn(eig_sqrt(p * p + q * q + r * r), p);
+                if k != m { a[k][k - 1] = -s * x; } else if l != m { a[k][k - 1] = -a[k][k - 1]; }
+                p = p + s;
+                x = p / s;
+                y = q / s;
+                zz = r / s;
+                q = q / p;
+                r = r / p;
+                let jm = if k + 3 < en { k + 3 } else { en };
+                if notlas {
+                    for j in k..=en {
+                        p = a[k][j] + q * a[k + 1][j] + r * a[k + 2][j];
+                        a[k][j] = a[k][j] - p * x;
+                        a[k + 1][j] = a[k + 1][j] - p * y;
+                        a[k + 2][j] = a[k + 2][j] - p * zz;
+                    }
+                    for i in l..=jm {
+                        p = x * a[i][k] + y * a[i][k + 1] + zz * a[i][k + 2];
+                        a[i][k] = a[i][k] - p;
+                        a[i][k + 1] = a[i][k + 1] - p * q;
+                        a[i][k + 2] = a[i][k + 2] - p * r;
+                    }
+                } else {
+                    for j in k..=en {
+                        p = a[k][j] + q * a[k + 1][j];
+                        a[k][j] = a[k][j] - p * x;
+                        a[k + 1][j] = a[k + 1][j] - p * y;
+                    }
+                    for i in l..=jm {
+                        p = x * a[i][k] + y * a[i][k + 1];
+                        a[i][k] = a[i][k] - p;
+                        a[i][k + 1] = a[i][k + 1] - p * q;
+                    }
+                }
+            }
+        }
+    }
+    let mut out = [[0.0f64; 2]; N];
+    for i in 0..N { out[i] = [wr[i], wi[i]]; }
+    out
 }

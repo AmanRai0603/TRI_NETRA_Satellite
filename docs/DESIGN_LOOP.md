@@ -26,7 +26,7 @@ and `docs/NODES.md` is generated from it (`python3 tools/nodes_doc.py`).
 | 3 | size / select_rotor | Rust (`adcs size`) | MTQ, fluid loop, N2O RCS (ours) designed to the demand with the current **knobs**; RW, CMG, VSCMG (benchmarks) **chosen from the datasheet catalogue** (`matlab_sils/data/catalogue`, `docs/CATALOGUE.md`): the lightest model that meets the per-unit need; one product per family; mass / power / volume budget | `iter_k/sized/{parts,products}/` |
 | 4 | matrix | Rust engine, C flight software | every mission mode × option × seed on the sized products (`ADCS_SIZED_DIR`); options that failed on performance also fly every algorithm of their slot | cached runs `cache/<hash>/` |
 | 5 | assess | Python | per option: feasible on every seed? each failing requirement classed as performance, knowledge, power or propellant | `iter_k/assess.json` |
-| 6 | converge | Python | the knob changes the failures call for (below); converged when nothing is left to change | `loop.json` |
+| 6 | converge | the design's rules (`design_loop_converge`, `design/looprules.pc`), through the engine | the knob changes the failures call for (below); converged when nothing is left to change. Python hands the iteration over (`adcs design call`) and says each decision in words | `loop.json` |
 | 7 | select | Python | every family scored on the same modes and budget; the **lightest feasible solution** family is selected (then steady power, volume); the benchmarks are ranked by the same rule and the best one is reported beside it. When no solution passes, the closest one is named with its gaps. Once the loop has converged, node **faults** flies each solution family's mission fault-free and once per single fault its hardware can carry (one coil, one rotor, the second star-tracker head, a gyro bias step, a GNSS outage, one RCS valve; `nodes.json` `faults.set`), and select runs again counting it: with `select.fault_policy = "gap"` (the default) a fault that breaks a requirement the fault-free run meets is a gap `fault: <kind>: <metrics>`; with `"rank"` it only ranks the family lower. | `selection.json`, `faults.json` |
 | 8 | dispatch | Rust | the selected family's mission (detumble → Sun acquisition → nadir), its adcs-fswcfg/1 blob, the converged sized products, a C and Rust check (bit-identical) | `dist/dispatch/<case>/<family>/` |
 | 9 | mc | Rust engine | Monte Carlo of the dispatched mission with the case's dispersions | `mc/summary.json` |
@@ -50,7 +50,7 @@ A part that one failure pushes up and another pushes down is frozen and reported
 conflict. The loop stops when no change is proposed. `results/DESIGN_<case>.md` lists every
 iteration, every change and, for the last one, why each remaining failure cannot be fixed by a knob.
 
-## The fluid loop's electromagnetic pump (`engine/crates/adcs-design/src/empump.rs`)
+## The fluid loop's electromagnetic pump (act's `l3_fmr_row_07`, `act/sizepump.pc`)
 
 Our fluid loop is pumped by a DC conduction (Faraday) pump with an electromagnet. There is no
 permanent magnet. The loop and its pump are designed together, per ring:
@@ -76,7 +76,22 @@ from the hydraulic load and the designed efficiency, and the pressure-limited to
 
 ## Why the sizing is in Rust now
 
-`adcs-design` is a port of `+asils/+sizing`. Its demand survey and the coil, fluid-loop and RCS laws
+Since S7.15 every law of the sizing is the design's: methods of design and act (the survey's reductions and the
+demand, the coil, the rotors' selection, the rings and their pump, the thrusters, the sensors, the budget), the
+catalogue's derive rule a method of catalogue, and the loop's rules (converge, the Monte Carlo's feedback, the spare
+ring) methods of design, all generated into `adcs-design` (`tools/engine_build.py`); the crate keeps the survey's
+step order and the files' formats, and the loop's tools ask the engine for the rules (`adcs design call`,
+`tools/design_call.py`). The robustness rule and the spare ring are the same kind of rule, `design_loop_robustness`
+and `design_loop_redundancy`. Since S13.10 (Y6, DR-design-006) the robustness rule checks its own moves: each move
+is flown at the next pass and undone, its lever closed, when the worst pass rate of its class did not rise; a move whose
+sizing takes the family over a stated mass limit is blocked and the family reported infeasible with that cause; a
+performance failure all of whose failing runs lie beyond the fine loop's capture angle is gross and asks no authority; and
+the previous pass's Monte Carlo is kept as `mc_pass_<n>` with its failing runs. The Floquet certificate (node certify) is ctl's analysis method since S7.15b
+(`ctl_floquet_certificate`, generated into `adcs-design`; the owner's decision 3): `tools/floquet.py` reads the inputs,
+asks the engine (`adcs design call floquet::...`) and writes `floquet.json`. Its multipliers are the toolbox's `eig`, not
+numpy's: within 1e-12 of the committed results with every verdict the same, not bit for bit (docs/S7_INVENTORY.md S7.15b).
+
+`adcs-design` began as a port of `+asils/+sizing`. Its demand survey and the coil, fluid-loop and RCS laws
 matched the MATLAB sizing to 1e-14 on both cases. The benchmarks' wheels and CMGs now come from the datasheet catalogue,
 not from the MATLAB rotor laws. Those laws made a notional unit sized exactly to the demand, with mass
 and power from a scaling anchor. A bought unit comes in fixed sizes, with the mass, power and volume on its datasheet.

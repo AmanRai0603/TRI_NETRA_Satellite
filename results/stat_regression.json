@@ -1,0 +1,433 @@
+{
+ "schema": "adcs-stat-regression/1",
+ "owner": "Agastya",
+ "convergence": [
+  {
+   "campaign": "mc_agile_rw_rcs",
+   "metric": "ape_los_on_target_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.14561388115830318,
+   "lo": 0.034315715393989095,
+   "hi": 0.19781799422119142,
+   "settled_from": 100,
+   "running": {
+    "24": 0.009241433447747908,
+    "100": 0.07022258855403955,
+    "370": 0.19781799422119142,
+    "1109": 0.14561388115830318
+   }
+  },
+  {
+   "campaign": "mc_fine_img",
+   "metric": "ape_los_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.06864025800523,
+   "lo": 0.05197466382602817,
+   "hi": 0.07056804116575338,
+   "settled_from": 20,
+   "running": {
+    "24": 0.06864025800523,
+    "100": 0.07024262875551676,
+    "370": 0.07056804116575338,
+    "1109": 0.06864025800523
+   }
+  },
+  {
+   "campaign": "mc_fine_img",
+   "metric": "ape_los_eclipse_60s_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 1.1811745820322044,
+   "lo": 0.9680778664554189,
+   "hi": 1.3801446304929559,
+   "settled_from": 375,
+   "running": {
+    "24": 0.7962613545062892,
+    "100": 0.7962613545062892,
+    "370": 1.2451914995228623,
+    "1109": 1.1811745820322044
+   }
+  },
+  {
+   "campaign": "mc_fine_img",
+   "metric": "ake_los_p9973",
+   "req": 0.005,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.06879268918881115,
+   "lo": 0.05144713908949128,
+   "hi": 0.07064242972663495,
+   "settled_from": 20,
+   "running": {
+    "24": 0.06879268918881115,
+    "100": 0.07003406256370323,
+    "370": 0.07064242972663495,
+    "1109": 0.06879268918881115
+   }
+  },
+  {
+   "campaign": "mc_fine_img",
+   "metric": "rate_stability_p9973",
+   "req": 0.005,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 0.004079253888730412,
+   "lo": 0.004023423706304297,
+   "hi": 0.004163379487144656,
+   "settled_from": 60,
+   "running": {
+    "24": 0.004004562794063609,
+    "100": 0.004060901989574279,
+    "370": 0.004063778735562023,
+    "1109": 0.004079253888730412
+   }
+  },
+  {
+   "campaign": "mc_nadir_ais",
+   "metric": "ape_los_last_orbit",
+   "req": 10.0,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 176.94857799621536,
+   "lo": 174.45931864971092,
+   "hi": 177.96413630834013,
+   "settled_from": 97,
+   "running": {
+    "24": 151.29897725481302,
+    "100": 174.45931864971092,
+    "370": 177.13875351358618,
+    "1109": 176.94857799621536
+   }
+  },
+  {
+   "campaign": "mc_nadir_ais",
+   "metric": "ake_los_last_orbit",
+   "req": 5.0,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 4.489750056781934,
+   "lo": 4.187266263443054,
+   "hi": 4.672686275188724,
+   "settled_from": 387,
+   "running": {
+    "24": 3.2608659421393362,
+    "100": 3.2608659421393362,
+    "370": 4.195569518435009,
+    "1109": 4.489750056781934
+   }
+  },
+  {
+   "campaign": "mc_slew_cmg",
+   "metric": "ape_los_on_target_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 3.7801665488191483,
+   "lo": 2.409121374428861,
+   "hi": 7.123906380772265,
+   "settled_from": 399,
+   "running": {
+    "24": 0.2627967864917797,
+    "100": 1.1869794833846046,
+    "370": 2.7077044759428004,
+    "1109": 3.7801665488191483
+   }
+  },
+  {
+   "campaign": "mc_slew_img",
+   "metric": "ape_los_on_target_p9973",
+   "req": 0.01,
+   "level": 0.9973,
+   "confidence": 0.95,
+   "n": 1109,
+   "no_value": 0,
+   "rank": 1107,
+   "value": 3.5813303759612856,
+   "lo": 2.5431161671291402,
+   "hi": 4.8535145348187525,
+   "settled_from": 80,
+   "running": {
+    "24": 0.03786734494316033,
+    "100": 3.7971061852077024,
+    "370": 4.8535145348187525,
+    "1109": 3.5813303759612856
+   }
+  }
+ ],
+ "reduced": {
+  "runs": 100,
+  "alpha": 0.01,
+  "campaigns": {
+   "mc_agile_rw_rcs": {
+    "wall_s": 18.763710498809814,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_agile_rw_rcs",
+      "metric": "ape_los_on_target_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.052164111812443646,
+      "ks_p": 0.9519743709027322,
+      "ad_t": -1.029449501845592,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_detumble_ais": {
+    "wall_s": 161.9021544456482,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_detumble_ais",
+      "metric": "detumble_time",
+      "n_base": 24,
+      "n_now": 100,
+      "ks_d": 0.14666666666666667,
+      "ks_p": 0.74279958832342,
+      "ad_t": -0.5446038589722467,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_detumble_ais",
+      "metric": "power_mean",
+      "n_base": 24,
+      "n_now": 100,
+      "ks_d": 0.17833333333333334,
+      "ks_p": 0.5091721156084241,
+      "ad_t": -0.4103989664042973,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_detumble_ais",
+      "metric": "power_peak",
+      "n_base": 24,
+      "n_now": 100,
+      "ks_d": 0.19166666666666668,
+      "ks_p": 0.41887896966384475,
+      "ad_t": -0.31285343714003183,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_fine_img": {
+    "wall_s": 321.4507567882538,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_fine_img",
+      "metric": "ape_los_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.0687917042380523,
+      "ks_p": 0.7497615621278091,
+      "ad_t": -0.45570872248142547,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "ake_los_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.06587015329125338,
+      "ks_p": 0.794133794118285,
+      "ad_t": -0.3321416684058892,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "rate_stability_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.13266907123534716,
+      "ks_p": 0.07169858333727708,
+      "ad_t": 1.8894844337699466,
+      "ad_p": 0.05405091934915517,
+      "ad_capped": 0,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "power_mean",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.07361587015329125,
+      "ks_p": 0.6727844012183374,
+      "ad_t": -0.7528869990678457,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_fine_img",
+      "metric": "power_margin_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.14102795311091074,
+      "ks_p": 0.046741625875027754,
+      "ad_t": 1.0788436936683026,
+      "ad_p": 0.11714903858120244,
+      "ad_capped": 0,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_nadir_ais": {
+    "wall_s": 116.26306939125061,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "ape_los_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.08216411181244364,
+      "ks_p": 0.5361601692445286,
+      "ad_t": 0.040679579878397015,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "ake_los_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.10628494138863841,
+      "ks_p": 0.23286121497794332,
+      "ad_t": 0.19954826372061446,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "power_mean",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.0769161406672678,
+      "ks_p": 0.6194927749092208,
+      "ad_t": -0.6494843440402491,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_nadir_ais",
+      "metric": "power_margin_last_orbit",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.146429215509468,
+      "ks_p": 0.034975478569333335,
+      "ad_t": 3.206822035663598,
+      "ad_p": 0.01618242405179154,
+      "ad_capped": 0,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_slew_cmg": {
+    "wall_s": 19.110013723373413,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_slew_cmg",
+      "metric": "settle_time_after_slew",
+      "n_base": 1091,
+      "n_now": 99,
+      "ks_d": 0.052495625364552954,
+      "ks_p": 0.9517176430561592,
+      "ad_t": -0.8600349693027842,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_slew_cmg",
+      "metric": "ape_los_on_target_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.058872858431018936,
+      "ks_p": 0.887884619724506,
+      "ad_t": -0.7642368289168702,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   },
+   "mc_slew_img": {
+    "wall_s": 18.29950213432312,
+    "failed_to_fly": 0,
+    "rows": [
+     {
+      "campaign": "mc_slew_img",
+      "metric": "settle_time_after_slew",
+      "n_base": 1094,
+      "n_now": 98,
+      "ks_d": 0.08803119053837256,
+      "ks_p": 0.4605081440951022,
+      "ad_t": -0.284770397604369,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     },
+     {
+      "campaign": "mc_slew_img",
+      "metric": "ape_los_on_target_p9973",
+      "n_base": 1109,
+      "n_now": 100,
+      "ks_d": 0.06062218214607755,
+      "ks_p": 0.8665850222204784,
+      "ad_t": -0.9387891823929028,
+      "ad_p": 0.25,
+      "ad_capped": 1,
+      "status": "same"
+     }
+    ]
+   }
+  },
+  "complete": true
+ }
+}

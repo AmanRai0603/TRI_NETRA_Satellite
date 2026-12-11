@@ -12,7 +12,7 @@
 [[command]]
 tool = "adcs"
 name = "run"
-usage = "adcs run <scenario> [--case F] [--fsw c|rust|obc-posix|qemu|...] [--seed N] [--out DIR] [--set k=v]... [--oils] [--quiet]"
+usage = "adcs run <scenario> [--case F] [--fsw c|rust|obc-posix|qemu|...] [--seed N] [--out DIR] [--set k=v]... [--oils] [--record FILE] [--quiet]"
 what = "Fly one scenario on one case: the plant, the environment and the POP orbit in Rust, the flight software (C or Rust, or a virtual OBC) behind the byte HAL, then the metrics and their verdicts."
 steps = ["check the scenario id, the case and every --set (refused by name, never guessed)", "build the configuration: case + scenario + product, the flight-software parameters", "fly the closed loop for the scenario's duration", "derive the metrics and judge them against the case's requirements", "keep the case and scenario files it flew, once each by fingerprint, in the store's inputs/", "write channels.csv, then manifest.json with the run's provenance (engine source, case, scenario and product fingerprints)", "apply the store's retention when the run went into the store (a kit: time series older than 30 days, pinned runs aside; TRINETRA_RETENTION_DAYS)"]
 reads = ["matlab_sils/data/scenarios/<scenario>.json", "matlab_sils/cases/<case>.csv", "matlab_sils/data/products, parts, algorithms", "matlab_sils/pop/.../de440s.bsp"]
@@ -20,6 +20,30 @@ writes = ["matlab_sils/store/results_engine/<scenario>/ (or --out): channels.csv
 runs = []
 checks = "the scenario id, the case keys and every --set exist and are in range (refused by name, never guessed); the metrics against the case's requirements"
 undo = "Delete the run folder it wrote (the store's index forgets it at the next `adcs results list`); the inputs it kept by fingerprint are shared and harmless to leave."
+
+[[command]]
+tool = "adcs"
+name = "campaign"
+usage = "adcs campaign [id ...] [--fsw c|rust] [--jobs N] [--runs N] [--out DIR] [--keep-runs] [--draws-only]"
+what = "Monte Carlo and edge campaigns without Python: every run's dispersions drawn as the Python campaign draws them (the same generator, order, distributions and seeds, so run k is the same run), the runs flown on --jobs workers, the store written as `engine.py campaign` writes it, and summary.json (statistics, per-run metrics and draws, the ECSS interpretations). The definitions, cases and scenarios come from the design database when TRINETRA_DESIGN is set, else from the data folder."
+steps = ["read every campaign, its case and its scenario (the design database or the data folder); refuse a stream two campaigns share, a flight shorter than a requirement it judges, an edge campaign whose run count is not its dispersions' and corners'", "draw each run's dispersions (the realisable inertia and the Kp to ap table are the design's)", "fly each run (`adcs run`'s flight: in-process; the C flight software, which keeps its state in statics, one process a run when --jobs is above 1)", "keep each run's manifest and interp.csv, in place of channels.csv", "summarise: per-metric statistics, the reliability a claim shows (kpistats' kpi_cp_lower), the ECSS interpretations over the metric windows (kpistats' kpi_window, kpi_statistic)", "write summary.json; keep run_0001 and every failing run, remove the other runs' folders"]
+reads = ["matlab_sils/data/campaigns/<id>.json (or the design database)", "matlab_sils/cases/<case>.csv", "matlab_sils/data/scenarios/<scenario>.json", "as `adcs run`"]
+writes = ["matlab_sils/store/results_engine/campaigns/<id>/ (or --out): summary.json, run_NNNN/manifest.json, interp.csv", "matlab_sils/store/inputs/"]
+runs = ["adcs run"]
+checks = "a dispersion whose distribution is not stated sensibly, a campaign short of its requirement, a stream shared with another campaign: refused by name before any run is flown; engine/crates/adcs-campaign and tests/test_engine_campaign_rs.py (the draws and the summary equal the Python campaign's, field by field)"
+undo = "Delete the campaign folders it wrote (--out, or <store>/results_engine/campaigns/<id>); the inputs it kept by fingerprint are shared and harmless to leave."
+
+[[command]]
+tool = "adcs"
+name = "replay"
+usage = "adcs replay <recording> [--fsw qemu|qemu-rs|obc-posix|...]"
+what = "Replay a link recording (adcs run --record) on an OBC, soft OILS by default, and check that every answer equals the recorded one; the same answers to the same inputs reproduce the recorded verdict. Exit status 1 when an answer differs."
+steps = ["read the recording (adcs-rec/1: every frame of the link, both ways, with its wall time, and the recorded run's verdict)", "start the OBC and send it each recorded engine frame", "compare each answer with the recorded one (an OUT without its timing trailer, a CONFIG ACK by its code)", "print the frames, the differences and the recorded verdict"]
+reads = ["the recording"]
+writes = []
+runs = ["qemu-system-arm (or the OBC process the --fsw names)"]
+checks = "tests/test_record_replay.py: a recording of a short soft-OILS scenario replays with no difference and its verdict; one with an altered answer is not reproduced"
+undo = "It writes nothing."
 
 [[command]]
 tool = "adcs"
@@ -60,14 +84,26 @@ undo = "Nothing to undo: it writes nothing."
 [[command]]
 tool = "adcs"
 name = "results"
-usage = "adcs results list [DIR] | show <run> | pin|unpin <run> | thin --older-than DAYS [DIR] [--dry-run] | export <run> --out F.trinetra | import F.trinetra --out DIR | query --sql SELECT [DIR] | stale [DIR] | refly <run> [--out DIR] [--fsw T]"
-what = "The results store: every run with its provenance, one line each; one run in full; runs kept (pinned) or thinned to their manifest when old; a run as one share file, and back; any read-only question to its SQLite index; the runs another engine or other inputs flew; a stored run flown again with what changed."
-steps = ["list: find every manifest.json (adcs-rec/1) under the folder, reading only those new or changed since its index (.adcs-index.sqlite), then bring the index to exactly what is there", "show: print the run's provenance and requirement metrics and the command that flies it again, from the inputs it kept", "pin: mark a run to keep; thin: remove the bulk (channels.csv, the twin's rec.mat and run_*.mat) of unpinned runs older than DAYS, keeping every manifest", "export: write README, manifest, channels and the kept inputs into one zip", "import: check every entry's name and checksum, then write them into the folder", "query: bring the index up to date, then run one read-only SQL statement on its runs and metrics tables", "stale: compare every run's engine source, case, scenario and product fingerprints with today's and name what differs; exit 1 when any run is stale", "refly: fly the run again from its kept inputs into <store>/refly/<run> and print every metric stored against now"]
-reads = ["matlab_sils/store/results_engine/ (or DIR)", "the case, scenario and product files the runs name (stale)", "the run's kept inputs (refly)"]
+usage = "adcs results list [DIR] | show <run> | pin|unpin <run> | thin --older-than DAYS [DIR] [--dry-run] | export <run> --out F.trinetra | import F.trinetra --out DIR | query --sql SELECT [DIR] | stale [DIR] | budget <run> [--flown ID] [--knowledge ID] [--jitter ID] [--rpe ID] [--flown-deg DEG] [--knowledge-deg DEG] | refly <run> [--out DIR] [--fsw T]"
+what = "The results store: every run with its provenance, one line each; one run in full; runs kept (pinned) or thinned to their manifest when old; a run as one share file, and back; any read-only question to its SQLite index; the runs another engine or other inputs flew; a fine-pointing run's pointing error budget; a stored run flown again with what changed."
+steps = ["list: find every manifest.json (adcs-rec/1) under the folder, reading only those new or changed since its index (.adcs-index.sqlite), then bring the index to exactly what is there", "show: print the run's provenance and requirement metrics and the command that flies it again, from the inputs it kept", "pin: mark a run to keep; thin: remove the bulk (channels.csv, the twin's rec.mat and run_*.mat) of unpinned runs older than DAYS, keeping every manifest", "export: write README, manifest, channels and the kept inputs into one zip", "import: check every entry's name and checksum, then write them into the folder", "query: bring the index up to date, then run one read-only SQL statement on its runs and metrics tables", "stale: compare every run's engine source, case, scenario and product fingerprints, and the design it flew (when one was in use), with today's and name what differs; exit 1 when any run is stale", "budget: read the run's metrics (or a campaign's flown APE and AKE, --flown-deg and --knowledge-deg), its case and its product, and print its pointing error budget as pnt's methods give it (the terms gp_0 to gp_4 and their error classes, the total by the classes: biases linearly, random terms in quadrature, periodic terms at their peak, the room req.ape leaves for alignment and thermal, the verdict, every term not stated named with what would state it, a rotor part that states no imbalance among them, and the RPE row: the case's req.rpe over its window meta.window.req.rpe against the metric --rpe) as JSON", "refly: fly the run again from its kept inputs into <store>/refly/<run> and print every metric stored against now"]
+reads = ["matlab_sils/store/results_engine/ (or DIR)", "the case, scenario and product files the runs name (stale, budget)", "the run's kept inputs (refly)"]
 writes = ["list, query, stale: <folder>/.adcs-index.sqlite; pin: <run>/PINNED; thin: removes the bulk files; export: the .trinetra file; import: the folder; refly: <store>/refly/<run>/ (or --out)"]
 runs = []
 checks = "each stored run's provenance against the engine and inputs that made it (stale when they changed)"
 undo = "list/query/stale: nothing (the index is rebuilt from the runs). pin: delete <run>/PINNED. thin: a thinned time series is gone; fly the run again."
+
+[[command]]
+tool = "adcs"
+name = "design"
+usage = "adcs design derive FILE... | call MODULE::FUNCTION"
+what = "The design's methods a tool asks for, so the tool keeps no relation of its own (docs/S7_INVENTORY.md S7.15): a datasheet catalogue model's derived block (catalogue's method, for tools/catalogue.py), and any method generated into adcs-design or adcs-sim called by its name (the design loop's rules, for tools/pipeline_design.py and pipeline_verify.py; the Floquet certificate, for tools/floquet.py, S7.15b; the case's orbit period, env_case_orbit's caseorbit::dispersed_period, for the tools that size a run by it, S7.19b)."
+steps = ["derive: read each datasheet file (adcs-datasheet/1) and the numbers its supply and dimensions name, run catalogue_datasheet_derive's method, print one JSON line a file: selectable, what it misses, the derived block, what was assumed and the rule's constants", "call: read the method's inputs from stdin as numbers (a buffer its length, then its elements), call it through the translator's dispatcher, print its outputs and its changed inputs one a line, exactly (shortest round trip)"]
+reads = ["the datasheet files named (derive)", "stdin (call)"]
+writes = []
+runs = []
+checks = "derive: a file that is not a datasheet is refused by name; call: a method the sizing does not carry, or the wrong count of inputs, is refused by name"
+undo = "Nothing: it only prints."
 
 [[command]]
 tool = "adcs"
@@ -104,6 +140,42 @@ writes = ["the --out file"]
 runs = []
 checks = "the JSON description: every kind, scale, layout, limit and grid named and valid (anything else refused with exit 2, by name)"
 undo = "Delete the --out file(s)."
+
+[[command]]
+tool = "adcs"
+name = "oem"
+usage = "adcs oem STATES.csv --out FILE.oem --creation-date EPOCH --object-id ID --time-system UTC [--originator O] [--object-name N] [--center EARTH] [--frame ICRF]"
+what = "States written as a CCSDS 502.0-B-3 Orbit Ephemeris Message (OEM, keyword-value form, version 3.0), frame ICRF (S13.11, DR-env-012). STATES is a CSV with the header epoch,x_km,y_km,z_km,vx_kms,vy_kms,vz_kms and epochs YYYY-MM-DDThh:mm:ss[.f]; the states are written as given, never rotated. The export comes first; the import and the OPM later."
+steps = ["read the states; a header that does not name the units, a short line or a value that is not a number is refused", "check the frame (ICRF only), the time system (the standard's names), the epochs (the standard's form, strictly increasing) and that every state is finite", "write the message: header, one META block with START_TIME and STOP_TIME the first and last epochs, one line per state"]
+reads = ["STATES.csv"]
+writes = ["the --out file"]
+runs = []
+checks = "a frame other than ICRF, a time system the standard does not name, epochs that do not increase, a state that is not finite: refused with exit 2, by name, and nothing is written (engine/crates/adcs-pop/tests/oem.rs; tests/test_oem.py reads the file back with a hand-written reader and with the oem package)"
+undo = "Delete the --out file."
+
+[[command]]
+tool = "orbit_validation.py"
+name = "orbit-validation"
+usage = "python3 tools/orbit_validation.py sp3 FILE [SAT]"
+what = "The orbit validation readers (S13.11, P13, DR-vv-010), ported from matlab_sils/pop/06_validation: read_sp3 (an SP3-a/b/c/d file's epochs, ECEF positions in m and velocities in m/s), rtn_project and rtn_stats (a series in the radial, along-track, cross-track triad of the orbit). The command prints what an SP3 file holds. The ITSG metrics and the TLE reader are not ported."
+steps = ["read the file; one that is not SP3, whose header epoch count the data does not keep, with no EOF, with epochs that do not increase, or with several satellites when none is named, is refused", "print the satellite, its epochs and ECEF positions"]
+reads = ["FILE (SP3)"]
+writes = []
+runs = []
+checks = "tests/test_orbit_validation.py: the printed digits of an SP3-c file, the sp3 package (1.1.1) as the independent parser, the textbook rotation for the RTN triad"
+undo = "It writes nothing."
+
+[[command]]
+tool = "referents.py"
+name = "referents"
+usage = "python3 tools/referents.py"
+what = "The referents' ledger (S13.12, TS12-BSK, TS12-OREKIT, VAL; DR-vv-009, DR-vv-010): runs the tests that compare the engine with Basilisk (bsk 2.12.2: four attitude scenarios) and Orekit (orekit-jpype 13.1.9.0: GCRF to ITRF, the forces one at a time, a 7-day orbit, the OEM through its parser) and writes what each measured, its bound and its verdict, with the referents that could not be run and why."
+steps = ["run cargo test --release on engine/crates/adcs-sim-core/tests/basilisk_reference.rs and engine/crates/adcs-pop/tests/orekit_reference.rs with their printed lines", "run tests/test_referents.py's OEM-through-Orekit test", "write each test's verdict (its outcome; an expected failure is named as a finding) and its printed line, and the blocked referents"]
+reads = ["tests/data/basilisk_reference.txt", "tests/data/orekit_reference.txt"]
+writes = ["results/referents.json", "results/REFERENTS.md"]
+runs = ["cargo test", "python3 -m unittest test_referents"]
+checks = "the comparisons are the tests themselves; tests/test_referents.py holds each committed fixture to what its package writes today (python3 tests/data/basilisk_reference_make.py --check, tests/data/orekit_reference_make.py --check)"
+undo = "git checkout results/referents.json results/REFERENTS.md"
 
 # ---------------------------------------------------------------- orchestration (Python)
 
@@ -194,7 +266,7 @@ undo = "Delete dist/dispatch/<case>/."
 [[command]]
 tool = "engine.py"
 name = "campaign"
-usage = "python3 tools/engine.py campaign [campaign ...] [--fsw c|rust] [--jobs N]"
+usage = "python3 tools/engine.py campaign [campaign ...] [--fsw c|rust] [--jobs N] [--runs N] [--reuse] [--keep-runs] [--rust]"
 what = "Every Monte Carlo and edge campaign (or those named) on the engine, with the twin's draws: the same dispersions, bounds, run count and per-run seeds."
 steps = ["draw each run's dispersions (the Kp -> ap table included)", "one `adcs run` per run", "summarise the campaign", "rewrite the engine-vs-twin campaign ledger"]
 reads = ["matlab_sils/data/campaigns/", "matlab_sils/store/results/<campaign>/summary.json (the twin)"]
@@ -202,6 +274,18 @@ writes = ["matlab_sils/store/results_engine/campaigns/<campaign>/", "results/ENG
 runs = ["adcs run"]
 checks = "each campaign's statistics against the twin's"
 undo = "Delete the campaign folders it wrote; It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
+
+[[command]]
+tool = "engine.py"
+name = "twosample"
+usage = "python3 tools/engine.py twosample <campaign> [--draws 100] [--jobs N] [--duration-s S] [--out FILE]"
+what = "Fly the same dispersion draws on the engine and the twin and file a two-sample test per metric for the campaign ledger (S11.10, A2)."
+steps = ["draw the campaign's dispersions once (draws.json)", "fly every draw on the engine", "fly the same draws on the twin", "compare the two samples per metric and write the result"]
+reads = ["the campaign's definition", "the design (tests/regression/design.tndb)"]
+writes = ["results/engine_twosample.json"]
+runs = ["engine/target/release/adcs", "octave (matlab_sils/tools/run_draws.m)"]
+checks = "both sides flew every draw; fewer than 100 draws is labelled not a result"
+undo = "It writes a generated file only: `git checkout -- results/engine_twosample.json` puts back the committed one."
 
 [[command]]
 tool = "engine.py"
@@ -259,8 +343,8 @@ what = "The design loop, node by node: from a customer case to a selected, dispa
 steps = ["size: the demand survey and every option sized", "matrix: every mode x option x seed flown with the sized products", "assess: each failing requirement classed (performance, knowledge, power, propellant)", "select: the lightest solution family (then power, then volume) that passes every mode within the mass and volume budget", "converge: resize or upgrade what failed, and repeat from size until nothing is left to change", "faults: each solution family's mission flown once per single fault its hardware can carry; select counts the faults it does not survive", "dispatch: the selected family's flight configuration, checked with C and Rust", "mc: a Monte Carlo of the dispatched mission", "robust: a requirement the Monte Carlo breaks sends the loop back to size with more margin", "family_missions: every solution family's mission flown (SILS C and Rust, and a Monte Carlo)", "certify: the Floquet certificate of each magnetic pointing law", "soft_oils: the dispatched mission on the Cortex-M4F firmware (unless --no-oils)", "ledger: the design ledger and its JSON"]
 reads = ["matlab_sils/cases/<case>.csv", "matlab_sils/data/"]
 writes = ["matlab_sils/store/pipeline/<case>/<node>.json", "dist/dispatch/<case>/"]
-runs = ["adcs size", "adcs run", "adcs params", "qemu-system-arm"]
-checks = "each node's inputs, outputs and rules (matlab_sils/data/pipeline/nodes.json); each decision recomputable"
+runs = ["adcs size", "adcs run", "adcs params", "adcs design call", "qemu-system-arm"]
+checks = "each node's inputs, outputs and rules (matlab_sils/data/pipeline/nodes.json); each decision recomputable; converge, robust and the spare ring are the design's rules (design_loop_*, design/looprules.pc), asked through the engine"
 undo = "Delete matlab_sils/store/pipeline/<case>/ and dist/dispatch/<case>/."
 
 # ---------------------------------------------------------------- reports and packages
@@ -319,10 +403,10 @@ undo = "Delete the zip from dist/."
 tool = "gen_fsw_params.py"
 name = "gen-fsw-params"
 usage = "python3 tools/gen_fsw_params.py [--check]"
-what = "The flight software's parameter and table sources, C and Rust, from their one definition. --check says which generated file is stale, and changes nothing."
-steps = ["read fsw/params/params.toml and the IGRF table", "write the C header and source and the Rust module"]
+what = "The flight software's parameter and table sources, C and Rust, from their one definition, and the MATLAB twin's decoder of the same adcs-fswcfg/1 blob (asils.fsw.params_decode). --check says which generated file is stale, and changes nothing."
+steps = ["read fsw/params/params.toml and the IGRF table", "write the C header and source, the Rust module and the twin's MATLAB decoder"]
 reads = ["fsw/params/params.toml", "matlab_sils/data/igrf13coeffs.txt"]
-writes = ["fsw/include/adcs_params.h", "fsw/src/adcs_params.c", "fsw-rs/src/params.rs", "matlab_sils/data/igrf13.json", "fsw/include/adcs_igrf13.h", "fsw-rs/src/igrf13.rs", "fsw/pseudocode/02_igrf13.pc"]
+writes = ["fsw/include/adcs_params.h", "fsw/src/adcs_params.c", "fsw-rs/src/params.rs", "matlab_sils/+asils/+fsw/params_decode.m", "matlab_sils/data/igrf13.json", "fsw-rs/src/igrf13.rs", "fsw/pseudocode/02_igrf13.pc"]
 runs = []
 checks = "--check: every generated parameter file is its definition"
 undo = "It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
@@ -374,6 +458,334 @@ writes = ["design/ddl.sql", "design/js/tndb_schema.js"]
 runs = []
 checks = "a file's format, version, tables and columns against design/schema.toml; caps on size and pictures"
 undo = "check: nothing, unless it upgraded an older file, which keeps the original beside it (put it back by renaming). gen: It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
+
+# ---------------------------------------------------------------- the design library's command (Rust), for the MATLAB twin
+
+[[command]]
+tool = "tndb"
+name = "read"
+usage = "tndb read DESIGN.tndb [--engine-inputs | --cases]"
+what = "The MATLAB twin's inputs from a design database (docs/S7_INVENTORY.md S7.18), printed as one JSON array of {path, body}: every engine input (data/scenarios, products, parts, algorithms, the catalogue, the classes, the stated values, ...) and every case (cases/<id>.csv, its lines under the one header): the same bytes tools/from_design.py exports to matlab_sils/data and matlab_sils/cases, and the engine reads from the database. trinetra.open reads it over system() and jsondecode."
+steps = ["open the design database read-only (refused by name when it is not one, or holds no engine inputs)", "take every engine input, each held to its fingerprint (FNV-1a), and every case, line by line", "print them sorted by path as JSON"]
+reads = ["DESIGN.tndb"]
+writes = []
+runs = []
+checks = "a design database of format 2 or later; every engine input what its fingerprint says (exit 1 if not, 2 if the file is not a design database)"
+undo = "Nothing to undo: it writes nothing."
+
+[[command]]
+tool = "tndb"
+name = "health"
+usage = "tndb health DESIGN.tndb"
+what = "What a design is and how it stands, as JSON, for trinetra.open to show: its id, kind, version, toolbox and the application it needs; its content fingerprint (from_design.py's); its nodes by behaviour and the built-in count by group (tools/health.py's); its groups' releases and its signatures; its inputs by folder, each held to its fingerprint; its cases."
+steps = ["open the design database read-only", "count its nodes by their first block's behaviour, and the built-in ones by group", "read its groups, releases and signatures", "hold every engine input to its fingerprint", "print it as JSON"]
+reads = ["DESIGN.tndb"]
+writes = []
+runs = []
+checks = "a design database of format 2 or later"
+undo = "Nothing to undo: it writes nothing."
+
+[[command]]
+tool = "tndb"
+name = "build-matlab"
+usage = "tndb build-matlab DESIGN.tndb OUTDIR [--groups DIR]"
+what = "Every MATLAB function the twin flies, from a design, in one call (docs/S7_INVENTORY.md S7.18; what trinetra.build runs): the engine's models (every method block an engine target names, with what its code.uses names, in turn; the toolbox compiled in) as +asils/+models, the relations (the design's library and the groups' wiring DIR, each relation once) as +asils/+relations, the flight software's algorithms (the toolbox and the design's fsw/pseudocode 02-09) as +asils/+alg with their identity (alg_id.m: sha256 over their C and Rust translations), and the language's runtime as +asils/+pc; byte for byte what tools/engine_build.py and tools/flight_build.py write into matlab_sils/+asils, by the same translator (trinetra-pcode). Every file is read-only; OUTDIR/index.json names each file's node, its group's release, the revision its text carries and the design text it came from (trinetra.which). Without --groups the relations are not built, and the index says so."
+steps = ["open the design database read-only", "take the texts it keeps whole by the paths their nodes' origins name", "collect each engine target's modules and translate them all to MATLAB (asils.models)", "with --groups: the library's relations and each group's module without what the library holds, translated (asils.relations)", "the flight algorithms translated to MATLAB (asils.alg), and to C and Rust for their identity", "the runtime (asils.pc)", "empty OUTDIR when it is one this command made (anything else in it is refused, never deleted), write every file read-only and the index", "print what it made as JSON"]
+reads = ["DESIGN.tndb", "DIR (design/groups: the groups' wiring, tools/groupcode.py wire)"]
+writes = ["OUTDIR/+asils/+models, +relations, +alg, +pc", "OUTDIR/index.json"]
+runs = []
+checks = "the design's modules compile (the translator's checks); OUTDIR holds nothing it did not make"
+undo = "Delete OUTDIR (its files are read-only: chmod -R u+w first on POSIX)."
+
+# ---------------------------------------------------------------- the MATLAB twin opens the design itself (+trinetra)
+
+[[command]]
+tool = "+trinetra"
+name = "open"
+usage = "tn = trinetra.open('path/design.tndb')   (MATLAB or GNU Octave >= 8, after startup_asils)"
+what = "Open a design database for the MATLAB twin and show its health: its version and toolbox, its nodes by behaviour and the built-in count, its groups' releases and signatures, its inputs (each held to its fingerprint) and whether its generated code is built and is this design's. Reads it through the library's command (tndb health, tndb read: JSON over system(), no toolbox)."
+steps = ["tndb health DESIGN", "tndb read DESIGN: the twin's inputs, by path", "list its scenarios, campaigns, trades and cases", "show its health (trinetra.health)"]
+reads = ["DESIGN.tndb", "DESIGN's folder/generated/index.json (when built)"]
+writes = []
+runs = ["tndb health", "tndb read"]
+checks = "a design database; every input what its fingerprint says (shown)"
+undo = "Nothing to undo: it writes nothing."
+
+[[command]]
+tool = "+trinetra"
+name = "build"
+usage = "trinetra.build(tn [, 'groups', DIR])"
+what = "Generate every MATLAB function the twin flies from the opened design into generated/ beside the user's copy (tndb build-matlab: +asils/+models, +relations, +alg, +pc, read-only, with index.json), and put it on the path ahead of the install's own copies. The groups' wiring is the repository's design/groups when the twin sits in one."
+steps = ["tndb build-matlab DESIGN generated [--groups DIR]", "addpath generated (first on the path)", "say what it made, and what it did not"]
+reads = ["DESIGN.tndb", "design/groups/ (when the twin sits in the repository)"]
+writes = ["DESIGN's folder/generated/"]
+runs = ["tndb build-matlab"]
+checks = "as tndb build-matlab"
+undo = "Delete the generated folder (chmod -R u+w first) and rmpath it."
+
+[[command]]
+tool = "+trinetra"
+name = "run"
+usage = "rec = trinetra.run(tn, SCENARIO [, 'case', ID, 'seed', N, 'set', struct(...), 'quiet', true, 'save', true, 'figures', true, 'report', true])"
+what = "Fly one scenario of the opened design with its generated code: the twin's runner (asils.run) over the design's inputs and code (trinetra.use: the generated folder first on the path, the design's inputs in place of matlab_sils/data and cases, the engine's blob from the same design), and file it in the user's copy, results/<scenario>/: channels, manifest (naming the design it was flown from), rec.mat, the case, its figures and report (adcs figures, adcs report)."
+steps = ["check the code is built from this design (generated/index.json's fingerprint)", "put the generated code first on the path (from the user's copy when the current folder is the install's) and refuse an install copy that holds a function the design does not give", "use the design's inputs; read the scenario and its case from them", "fly asils.run (the blob: TRINETRA_DESIGN=DESIGN adcs params)", "file the run in results/<scenario>/; draw its figures and report", "put back the path, the folder and the inputs in use"]
+reads = ["DESIGN.tndb (through tn)", "DESIGN's folder/generated/", "matlab_sils/+asils (the runner)", "matlab_sils/pop"]
+writes = ["DESIGN's folder/results/<scenario>/: channels.csv, manifest.json, rec.mat, case.csv, figures/, report.html, report.pdf"]
+runs = ["adcs params", "adcs figures", "adcs report"]
+checks = "the scenario and case are the design's; the code flown is the design's (which asils.pc.clamp); the engine's refusals of the configuration, by name"
+undo = "Delete results/<scenario>/."
+
+[[command]]
+tool = "+trinetra"
+name = "campaign"
+usage = "res = trinetra.campaign(tn, CAMPAIGN [, 'runs', 1:N, 'set', struct(...), 'figures', true, 'quiet', true])"
+what = "Fly a campaign of the opened design (Monte Carlo or edge cases) with its generated code, as trinetra.run flies a scenario: asils.campaign.run over the design's inputs and code, its runs, summary and figures in results/<campaign>/. A run already filed is not flown again."
+steps = ["as trinetra.run: the design's code first on the path, its inputs in use", "draw and fly each run (asils.campaign.run; parfor in MATLAB when the Parallel Computing Toolbox is there)", "collect, print and write the summary (summary.json, runs.csv) and the figures", "put back the path, the folder and the inputs in use"]
+reads = ["DESIGN.tndb (through tn)", "DESIGN's folder/generated/"]
+writes = ["DESIGN's folder/results/<campaign>/: run_NNNN.mat, summary.json, runs.csv, figures"]
+runs = ["adcs params"]
+checks = "the campaign is the design's; as trinetra.run"
+undo = "Delete results/<campaign>/."
+
+[[command]]
+tool = "+trinetra"
+name = "which"
+usage = "trinetra.which(NAME [, tn])"
+what = "Name the node a generated function came from: its node, its group's release, the revision its text carries and the design text it was translated from (generated/index.json); or that it is the runtime, the toolbox or the translator's dispatcher (code)."
+steps = ["find the generated folder: tn's, the design in use, else every one on the path", "match NAME (a function, module.function or its full package name) in its index", "print or return each match"]
+reads = ["generated/index.json"]
+writes = []
+runs = []
+checks = "nothing: it reads"
+undo = "Nothing to undo: it writes nothing."
+
+[[command]]
+tool = "convert_2_0.py"
+name = "convert-2-0"
+usage = "python3 tools/convert_2_0.py --out DIR [--check]"
+what = "The design leaves the repository (docs/PLAN_2_0.md S3): the one conversion of the 1.0.0 design (the seeded and carried node and group files) and the repository's library data (catalogue, KPIs, units, the flight software's algorithms, parameters and IGRF table, the cases, scenarios, campaigns and trades) into the 2.0.0 layout of the shared drive: 21 group folders with their nodes and a baseline release 0.1 each, the cases, and readable copies with Conversion.csv placing every field. Writes a new folder only; the same inputs give the same bytes."
+steps = ["seed and carry the 1.0.0 design into a temporary folder", "place every node in its 2.0.0 group, add its block, ports, closures and loop", "add the tree's branches, the flight software's modules and parameters, the IGRF table and the library data as blocks", "write the 21 group files with their mounts, and the case files", "apply the developer's revisions (design/revisions_2_0.toml): each moves the nodes it names to another behaviour, writes itself into their history and its reason into their release", "seal each group's baseline release 0.1, unconfirmed: converted, not yet signed by a person", "write readable/ (Groups, Nodes, Ports, Wires, Closures, BuiltIn, Conversion)", "with --check, check every file, every release and the tree's shape"]
+reads = ["design/tree_2_0.toml", "design/groups.toml", "design/revisions_2_0.toml", "spec/plan/", "catalogue/", "scenarios/", "campaigns/", "trades/", "matlab_sils/cases/", "fsw/pseudocode/", "fsw/params/params.toml", "fsw/tests/pcode_vectors.txt", "matlab_sils/data/igrf13coeffs.txt"]
+writes = ["DIR/groups/", "DIR/cases/", "DIR/readable/", "DIR/design/, daily/, integration/, issues/, results/ (empty)"]
+runs = []
+checks = "every file against the schema; every baseline release (tools/release.py); one tree, every parent and mount a block, every group file listing exactly its folder's nodes"
+undo = "Delete the folder it wrote. It refuses a folder that is not empty and changes nothing in the repository."
+
+[[command]]
+tool = "design_build.py"
+name = "design-build"
+usage = "python3 tools/design_build.py DRIVE --out design.tndb [--export DIR] [--at ISO-TIME]"
+what = "Today's design (docs/PLAN_2_0.md S4): the one database every program reads, built from every group's newest sealed release that passes its checks on the shared drive (or a converted folder). Holds the releases used, every node as released, the wires, the catalogue of outputs, the cases the engine flies line by line and every engine input file, each generated from the design's own blocks and case files; names its toolbox and the application it needs. With --export, writes the same inputs as a data folder for the MATLAB twin and the Python tools."
+steps = ["pick each group's newest release that tools/release.py finds sound; a refused one keeps the last good release and is named", "read every node, wire and contract of the releases used", "generate the engine's input files from the lookup blocks, and the scenarios, campaigns and trades from their case files", "read the cases the engine flies (meta flown), line by line", "write design.tndb (format 3, kind today) with its inputs fingerprint, toolbox and application", "with --export, write data/ and cases/*.csv"]
+reads = ["DRIVE/groups/*/releases/*.tnrel", "DRIVE/cases/*.tncase", "VERSION"]
+writes = ["the --out database", "the --export folder (data/, cases/)"]
+runs = []
+checks = "every release it uses passes tools/release.py; tests/test_design_build.py holds every generated input to the repository's files byte for byte"
+undo = "Delete the database (and the export folder) it wrote. It changes nothing on the drive or in the repository."
+
+[[command]]
+tool = "health.py"
+name = "health"
+usage = "python3 tools/health.py DIR [CASE ...] [--out DIR] [--built-in]"
+what = "The health map of a design for a case (docs/OPERATING_2_0.md §6): every node's health with why (fails, refused, blocked, open, unproven, tight, closes; worst first), rolled up group by group to the ADCS; each closure's answer, its range verdict (closes for the whole range, for part of it, or fails for all of it) and its tornado from the case's edge campaigns; and trace to cause for every closure that does not close; and the built-in count, the nodes whose relation is still compiled code, by group (docs/PLAN_2_0.md S7 lowers it to zero; --built-in prints only that). Every value comes from tools/evaluate.py on the design; nothing here computes one of its own."
+steps = ["read the design (DIR/design.tndb) and evaluate every row and closure for the case", "hold each computed row to its own range", "mark open, blocked and unsigned nodes", "judge each answered closure over the edge campaigns' and the Monte Carlo's runs; rank the dispersions by how far each moves the margin", "walk each blocked closure down to the nodes that cause it", "roll up by group and to the ADCS; count the built-in nodes by group; write results/HEALTH.md and health.json"]
+reads = ["DIR/design.tndb", "matlab_sils/store/pipeline/<case>/mc/summary.json", "matlab_sils/store/results_engine/campaigns/*/summary.json", "matlab_sils/data/campaigns/"]
+writes = ["results/HEALTH.md", "results/health.json"]
+runs = ["node design/js/pcode_cli.mjs run (through tools/evaluate.py)"]
+checks = "tests/test_design_build.py: every group as bad as its worst node and the ADCS as its worst group; no computed row outside its range; every blocked closure names its cause; tests/test_built_in.py: the built-in count of the regression copy and its list"
+undo = "It writes generated files only: `git checkout -- results/HEALTH.md results/health.json`."
+
+[[command]]
+tool = "boundary.py"
+name = "boundary"
+usage = "python3 tools/boundary.py [--list] [--root DIR] [--registry FILE]"
+what = "The database/code boundary (docs/PLAN_2_0.md S7 done-when, docs/CODE_ARCHITECTURE.md §1): every source file of the code is either generated from the design (and says so) or classified in tools/boundary.toml as toolbox, reader, core, runtime, rig, translator, library, application, cli, tools, test or vendored, with no class for a relation or a published model; every classified file but a test is searched for the marks of a relation or a published model (published constants, the shapes of a gravity or drag law, a coefficient table), and a find passes only by an allowance with its reason. A relation still in code is a declared exception with what removes it, printed on every run."
+steps = ["walk the code's folders (tools/boundary.toml scope) for source files", "hold every file of a generated folder to its generated header", "classify every other file by the first matching part; refuse an unclassified file and a class for design", "search every classified file but a test for the marks of a relation or a published model (a Rust file up to its #[cfg(test)])", "pass a find only by an allowance; refuse a stale part or allowance", "print the counts by class and every declared exception"]
+reads = ["tools/boundary.toml", "engine/crates/", "fsw/", "fsw-rs/", "matlab_sils/", "tools/", "python/trinetra_adcs/", "design/js/"]
+writes = []
+runs = []
+checks = "tests/test_boundary.py: the repository holds the boundary; a published constant and a gravity law planted in the engine's core, a table in a tool, a hand-written file in a generated folder, an unclassified file, a class for design and a stale allowance are each found by name"
+undo = "It writes nothing."
+
+[[command]]
+tool = "fsw_firmware.py"
+name = "fsw-firmware"
+usage = "python3 tools/fsw_firmware.py [NAME ...]"
+what = "Hold the virtual OBC's firmware under fsw/build (default obc_qemu.elf and insn_count.so) to its sources and to the parameter-blob layout (fsw/include/adcs_params.h): rebuild what is older, or refuse by name. A firmware older than the blob the engine writes would refuse it as a bad size or CRC. The parity gate calls it before it flies the firmware (--oils), and the tests that fly it refuse by name."
+steps = ["ask make -C fsw -q whether each named firmware file is current", "rebuild the ones that are not (make -C fsw build/NAME)", "name the file and the cause when it cannot be rebuilt"]
+reads = ["fsw/"]
+writes = ["fsw/build/"]
+runs = ["make -C fsw"]
+checks = "tests/test_fsw_firmware.py: a current firmware is accepted, one older than a header or missing is refused by name, ensure rebuilds it, the gate refuses before flying, and the real Makefile rebuilds on a change of the parameter table"
+undo = "It writes the untracked build folder only: `make -C fsw clean`."
+
+[[command]]
+tool = "engine_fresh.py"
+name = "engine-fresh"
+usage = "python3 tools/engine_fresh.py"
+what = "Hold the engine binary engine/target/release/adcs to its sources: refuse by name, giving the rebuild command, when it is missing or older than a source it is built from (the crates adcs-cli depends on, the flight software's sources, the files the crates include, Cargo.lock; the design reaches it through the generated sources). A stale binary answers with the old code's rules and fails tests with errors that are not the change. The tools that call the binary (engine.py, golden.py, design_call.py, catalogue.py, flight_build.py, oils_gate.py, parity_2_0.py, pointing_budget.py, report_base.py, floquet.py) call it before the first call."
+steps = ["follow adcs-cli's path dependencies to the crates the binary is built from", "compare the binary's time with each source's", "name the newest source it is older than and the rebuild command, or say it is current"]
+reads = ["engine/", "fsw/", "fsw-rs/", "design/"]
+writes = []
+runs = []
+checks = "tests/test_engine_fresh.py: a current binary is accepted, a newer dependency source, included file or lock is refused by name with the rebuild command, a crate it does not depend on is not counted, a missing binary is refused, and a tool stops before calling the binary"
+undo = "It writes nothing."
+
+[[command]]
+tool = "device_map.py"
+name = "device-map"
+usage = "python3 tools/device_map.py [map.toml ...]"
+what = "Hold the rig's device map (default fsw/devices/example_3u.toml) equal to the HAL header fsw/include/adcs_devices.h, which is the truth (design/decisions/DR-oils-001.toml): every bus, address, chip select, UART and CAN identifier in the map is the header's number."
+steps = ["read the integer definitions of the header", "read the map's devices", "compare each device's port with its header definition", "name every difference and every part missing on either side"]
+reads = ["fsw/include/adcs_devices.h", "fsw/devices/example_3u.toml"]
+writes = []
+runs = []
+checks = "tests/test_device_map.py: the rig's map has no difference, the archived 1.0 map is found different on the magnetometer bus and more, a changed port is found"
+undo = "It writes nothing."
+
+[[command]]
+tool = "oils_gate.py"
+name = "oils-gate"
+usage = "python3 tools/oils_gate.py [--set]"
+what = "The soft-OILS deadline gate: fly the scenarios named in results/oils_deadline_min.json for its duration on the firmware in QEMU with --oils, and fail when a worst-case deadline margin is below its stored minimum, a run overran, or a run was not timed by the instruction-count plugin. With --set, measure and store the minima, recording how."
+steps = ["fly each stored scenario with adcs run --fsw qemu --oils", "read the worst-case margin, overruns and time base from each run's manifest", "compare with the stored minimum", "with --set, store 90 % of the measured margins and how they were set"]
+reads = ["results/oils_deadline_min.json", "matlab_sils/data/scenarios/"]
+writes = ["results/oils_deadline_min.json (with --set only)"]
+runs = ["engine/target/release/adcs run --fsw qemu --oils"]
+checks = "tests/test_oils_gate.py: a margin below its minimum, an overrun, a scenario not flown and a wrong time base each fail by name; the CI job oils-deadline runs it"
+undo = "Without --set it writes nothing; with it, `git checkout -- results/oils_deadline_min.json` puts back the committed minima."
+
+[[command]]
+tool = "parity_2_0.py"
+name = "parity-2-0"
+usage = "python3 tools/parity_2_0.py DESIGN.tndb [--quick] [--oils SCENARIO ...] [--twin SCENARIO ...] [--jobs N]"
+what = "The parity gate (docs/PLAN_2_0.md S4): today's design, read alone by the engine (an empty data folder), gives the repository's own inputs, flight parameter table, parameter blobs, stored scenario runs, stored campaign runs and evaluation; optionally soft OILS on QEMU and the MATLAB twin flown from the design's export."
+steps = ["compare the design's engine inputs and case lines with the data folder", "rebuild the parameter table from its nodes and write the C and Rust from it", "write every scenario's parameter blob from the files and from the design", "fly every stored scenario run again from the design", "draw and fly every stored campaign run again from the design (not with --quick)", "evaluate every row and closure from the design", "with --oils, fly soft OILS both ways; with --twin, fly the twin from the export", "write results/PARITY_2_0.md and parity_2_0.json"]
+reads = ["DESIGN.tndb", "matlab_sils/data/", "matlab_sils/cases/", "fsw/params/params.toml", "matlab_sils/store/results_engine/", "matlab_sils/store/results/", "results/evaluation.json"]
+writes = ["results/PARITY_2_0.md", "results/parity_2_0.json"]
+runs = ["engine/target/release/adcs run, params", "tools/evaluate.py", "octave-cli (--twin)"]
+checks = "exit 1 when anything differs; each difference named"
+undo = "It writes generated files only: `git checkout -- results/PARITY_2_0.md results/parity_2_0.json`."
+
+[[command]]
+tool = "from_design.py"
+name = "from-design"
+usage = "python3 tools/from_design.py [--check | --list]"
+what = "The design in the repository (docs/PLAN_2_0.md S4): the repository holds no design data of its own, only the regression copy (tests/regression/design.tndb). Every file the code still reads that is design is generated from it and never edited: the engine's input files and cases (matlab_sils/data, matlab_sils/cases), the flight parameter table (fsw/params/params.toml) and the flight algorithms (fsw/pseudocode/03-09). Tools read the rest of 1.0.0's plan from the design by its 1.0.0 path (from_design.text)."
+steps = ["open the regression copy", "write every generated file it gives (or, with --check, compare; with --list, name them)", "with --check, name any file under a generated folder that the design does not give"]
+reads = ["tests/regression/design.tndb"]
+writes = ["matlab_sils/data/", "matlab_sils/cases/", "fsw/params/params.toml", "fsw/pseudocode/03-09"]
+runs = []
+checks = "--check: every generated file is the design's, byte for byte; tests/test_from_design.py"
+undo = "It writes generated files only: `git checkout -- matlab_sils/data matlab_sils/cases fsw/params fsw/pseudocode`."
+
+[[command]]
+tool = "drive.py"
+name = "drive"
+usage = "python3 tools/drive.py pack OUT [--zip] | verify FOLDER [--first-upload] | listing LISTING.json [--manifest MANIFEST.json]"
+what = "The shared drive, Trinetra Database (docs/OPERATING_2_0.md §15, docs/PLAN_2_0.md S4): pack zip 1 (the design converted into the 2.0.0 layout: groups with their baseline releases, cases, readable copies, the empty folders with a note each, the guides, START HERE, and MANIFEST.json with every file's size, SHA-256 and MD5), and check a drive's folder, or a listing of it, against that manifest."
+steps = ["convert 1.0.0's design (tools/convert_2_0.py) and check the folder", "add the notes, the guides and START HERE", "write MANIFEST.json and, with --zip, the zip (fixed timestamps: the same bytes every time)", "verify: name every file missing, of another size or MD5, or not in the manifest; with --first-upload, refuse 1.0.0's Apps/, Design/ and Guides/"]
+reads = ["archive/design-1.0/ (through the conversion)", "docs/SYSTEM_MODEL.md", "docs/OPERATING_2_0.md", "docs/PLAN_2_0.md", "docs/CODE_ARCHITECTURE.md", "the engineering documents in docs/"]
+writes = ["OUT/Trinetra Database/", "OUT/Trinetra_Database_zip1.zip"]
+runs = ["tools/convert_2_0.py"]
+checks = "tests/test_drive.py: the layout; a changed byte, a missing file, a second copy and the old layout each named; the same zip twice"
+undo = "pack writes a new folder only; verify and listing change nothing."
+
+[[command]]
+tool = "translators.py"
+name = "translators"
+usage = "python3 tools/translators.py [--lang rust c matlab] [--package physics selftest fsw groups] [--out DIR] [--keep DIR]"
+what = "The translators held to the interpreter (docs/PLAN_2_0.md S5): every package of pseudocode (the relations, the language's self-test, the flight software's algorithms, each group's code) translated to Rust, C and MATLAB, built, and run on every vector the interpreter drew; an exact function (no transcendental) bit for bit, any other within 1e-12 relative."
+steps = ["draw each package's vectors with the interpreter (exact bits; a proc's as runs of calls, its state carried)", "translate it to each language", "build it (rustc; gcc with the flight software's flags and every warning an error; Octave) with a harness that reads the calls", "compare every value", "write results/TRANSLATORS.md and translators.json"]
+reads = ["the design's spec/physics (tools/from_design.py)", "design/pcode_selftest/", "fsw/pseudocode/", "design/groups/"]
+writes = ["results/TRANSLATORS.md", "results/translators.json"]
+runs = ["node design/js/pcode_cli.mjs vectors, outkinds, rust, c, matlab", "rustc", "gcc", "octave-cli"]
+checks = "every value of every function in every language; each failure named"
+undo = "It writes generated files only: `git checkout -- results/TRANSLATORS.md results/translators.json`."
+
+[[command]]
+tool = "engine_build.py"
+name = "engine-build"
+usage = "python3 tools/engine_build.py gen [--check] [--design FILE] | modules [--design FILE]"
+what = "The engine build (docs/PLAN_2_0.md S7; docs/S7_INVENTORY.md S7.3-S7.16): the time engine's published models and relations written from the design (time, frames, the field; the atmosphere and space weather, DE440, gravity, the tides, relativity; the disturbance torques, the fast Sun, Moon and shadow, the eclipse fraction; the plant's rate and momentum; the fast orbit's forces and start, the precision orbit's spacecraft force models, force set and sum; the actuators; the sensors and what they see of the sky, the rotors' telemetry, the star tracker and its image chain; the truth plant, the case's orbit and epoch and the plant's state at the start of a run; the device emulators' scaling, from the flight software's drivers; the flight software's parameters, the values of its configuration blob; the power system, the rotors' jitter and the pointing budget; the metrics; the sizing, the catalogue's derive rule and the design loop's rules; the Floquet certificate). Every method block whose code.generate names a target (adcs-sim-core, adcs-pop, adcs-sim, adcs-design), with the modules its code.uses names in turn (env's data tables, env's onboard frames and field, the physics' tables, the toolbox), (a bare name, as the flight algorithms name theirs, beside its user) is translated by the library's translator (tndb translate rust; the JavaScript one when it is not built) into a module of the crate: engine/crates/adcs-sim-core/src/gen (maths from crate::pm, no_std), engine/crates/adcs-pop/src/gen, engine/crates/adcs-sim/src/gen and engine/crates/adcs-design/src/gen (std maths; the sizing's and the set-up's with the translator's dispatcher, which `adcs design call` serves to the tools). The engine's core (step order, recorder, integrators, the file readers) stays code and calls them. It writes, too, the relations crate (S7.16): the design's relations (spec/physics, its lib_spec_physics nodes) and every group's computing rows (design/groups, tools/groupcode.py wire), each relation once (a group's item the library holds word for word is the library's), as one generated crate, engine/crates/adcs-relations (with the translator's dispatcher, its WebAssembly face for the groups' test apps and its tests: the interpreter's vectors of both packages and the nodes' own test vectors), and one MATLAB package, +asils/+relations. `modules` lists what each target takes."
+steps = ["collect the design's method blocks naming each target, and what they use", "translate each target's modules to Rust (crate::gen, its maths module; a dispatcher for adcs-design only)", "the relations: the library's modules and each group's without what the library holds, translated to Rust (with the dispatcher) and MATLAB; each package's vectors drawn by the interpreter from its own files", "write them (or, with --check, compare), removing any file the design no longer gives"]
+reads = ["tests/regression/design.tndb (or --design FILE)", "fsw/pseudocode/01_math.pc (the toolbox)", "design/groups/ (the groups' wiring)"]
+writes = ["engine/crates/adcs-sim-core/src/gen/", "engine/crates/adcs-pop/src/gen/", "engine/crates/adcs-sim/src/gen/", "engine/crates/adcs-design/src/gen/", "matlab_sils/+asils/+models/", "engine/crates/adcs-relations/", "matlab_sils/+asils/+relations/", "matlab_sils/data/physics_vectors.json", "matlab_sils/data/groups_vectors.json"]
+runs = ["engine/target/release/tndb translate (or node design/js/pcode_cli.mjs)", "node design/js/pcode_cli.mjs vectors, signatures"]
+checks = "--check: every generated engine model and the relations crate are what the design gives, and nothing else sits in the generated folders; cargo test -p adcs-relations holds the relations to the interpreter"
+undo = "It writes generated files only: `git checkout -- engine/crates/adcs-sim-core/src/gen engine/crates/adcs-pop/src/gen engine/crates/adcs-sim/src/gen engine/crates/adcs-design/src/gen matlab_sils/+asils/+models engine/crates/adcs-relations matlab_sils/+asils/+relations matlab_sils/data`."
+
+[[command]]
+tool = "readers.py"
+name = "readers"
+usage = "python3 tools/readers.py igrf13|matlab_matrix|matlab_cell|xys06|text_table|solfsmy|dtcfile|fes_bin FILE | de440_slice FILE JD0 JD1"
+what = "The readers of published data (the boundary: code reads files' formats and loads published data into the design, never a model of its own). Each reads one format and gives its tables as the pseudocode's data items: igrf13 (IAGA's igrf13coeffs.txt: the epochs and Gauss coefficients), matlab_matrix (the numeric matrices and numbers a MATLAB file assigns: the Octave POP's leap-second, IERS tidal, Kp-ap and default-field tables), matlab_cell (the rows of a MATLAB cell array: the ocean tides' main lines), xys06 (the IAU 2006/2000A series exported from xys06_tables.mat), text_table (refgen's DTM2020 coefficient exports), solfsmy and dtcfile (Space Environment Technologies' JB2008 index files), fes_bin (refgen's FES2004 export), de440_slice (a DAF/SPK kernel's Sun, Earth-Moon barycentre, Earth and Moon records over a span of TDB dates). The developer's revisions (design/revisions_2_0.toml, [[revision.data]]) name the reader, the file and the publication; tools/convert_2_0.py runs it. On the command line it prints what a reader reads from a file."
+steps = ["read FILE with the reader", "print its tables as a pseudocode module"]
+reads = ["FILE"]
+writes = []
+runs = []
+checks = "a file the reader cannot read whole, or a value that is not a finite number, is refused by name"
+undo = "It writes nothing."
+
+[[command]]
+tool = "flight_build.py"
+name = "flight-build"
+usage = "python3 tools/flight_build.py gen [--check] [--design FILE] [--out DIR]"
+what = "The flight build (docs/PLAN_2_0.md S6): the flight software's algorithms written from the design (the flight algorithm blocks, fsw/pseudocode/03-09, with the toolbox 01 and env's published models 02, all but 01 written from the design by tools/from_design.py) by the library's translators (tndb translate; the JavaScript ones when it is not built): C99 into fsw/alg/ and Rust, a module of the no_std flight crate, into fsw-rs/src/alg/; beside them the algorithms' identity (sha256 over those sources, 16 hex), which both build ids end with (`... alg <id>`), and the translators' vector dispatchers for the vector tests (test code, never in an image); and MATLAB into matlab_sils/+asils/+alg/, the flight software the twin flies (outside the identity and the seal, with the identity beside it in alg_id.m). The runtime (the tick, the HAL, the C interface, the parameter blob, the targets) stays code. --design writes from another design's flight algorithm blocks and --out under another folder (a test's)."
+steps = ["translate the flight algorithms to C (adcs_alg, no dispatcher)", "translate them to Rust (crate::alg, maths from crate::m, no dispatcher)", "hash the C and Rust sources into the algorithms' identity (fsw/alg/include/adcs_alg_id.h, fsw-rs/src/alg/alg_id.rs)", "translate them again with the dispatcher and keep the dispatcher alone (fsw/tests/alg_dispatch.c, fsw-rs/tests/alg/dispatch.rs)", "translate them to MATLAB for the twin (package asils.alg)", "write them (or, with --check, compare), removing any file the design no longer gives"]
+reads = ["fsw/pseudocode/*.pc", "with --design: the design's flight algorithm blocks"]
+writes = ["fsw/alg/", "fsw-rs/src/alg/", "fsw/tests/alg_dispatch.c", "fsw-rs/tests/alg/dispatch.rs", "matlab_sils/+asils/+alg/", "with --out: the same under DIR"]
+runs = ["engine/target/release/tndb translate (or node design/js/pcode_cli.mjs)"]
+checks = "--check: every generated algorithm source is what the design gives"
+undo = "It writes generated files only: `git checkout -- fsw/alg fsw-rs/src/alg fsw/tests/alg_dispatch.c fsw-rs/tests/alg matlab_sils/+asils/+alg`."
+
+[[command]]
+tool = "flight_build.py"
+name = "flight-seal"
+usage = "python3 tools/flight_build.py seal --target posix|posix-rs|qemu|qemu-rs [--out DIR]"
+what = "Seal one target's build of the flight software as a flight image (design/schema.toml formats.flight_image, design-<design version>.<target>.tnfsw): the design it came from (version, content hash), the runtime version (the build id the binary carries), the toolchain, every generated source, the binary and the configuration blob of every scenario (made by the engine from the design), each with its sha256, and the checks made on it. Unsigned: the developer's build."
+steps = ["check the generated sources against the design (flight_build gen --check, from_design)", "C targets: the flight flags (make check); the vectors on the host build of the same sources (fsw test_pcode, or cargo test --test pcode for Rust)", "qemu: the deepest stack against the reserved stack (tools/fsw_stack.py); qemu-rs: recorded as not run", "build the target (make build/libadcs_fsw.a | cargo build --features cabi [--target thumbv7em-none-eabihf] | make build/obc_qemu.elf | build/obc_qemu_rs.elf)", "read the build id from the binary and check it names today's algorithms", "make every scenario's adcs-fswcfg/1 blob from the design (adcs params, TRINETRA_DESIGN)", "write the .tnfsw whole (tools/tndb.py create), then results/flight_images/index.json and results/FLIGHT_IMAGES.md"]
+reads = ["tests/regression/design.tndb", "fsw/", "fsw-rs/"]
+writes = ["results/flight_images/design-<version>.<target>.tnfsw (not in git)", "results/flight_images/index.json", "results/FLIGHT_IMAGES.md", "fsw/build/, fsw-rs/target/ (the builds)"]
+runs = ["make", "cargo", "gcc / arm-none-eabi-gcc", "engine/target/release/adcs params", "python3 tools/fsw_stack.py"]
+checks = "each check is a row of the image with its result; a check that could not run on the target is recorded as not run; exit 1 when one that ran did not pass"
+undo = "Delete the .tnfsw (git ignores it) and `git checkout -- results/flight_images/index.json results/FLIGHT_IMAGES.md`."
+
+[[command]]
+tool = "flight_build.py"
+name = "flight-verify"
+usage = "python3 tools/flight_build.py verify FILE.tnfsw [--no-blobs]"
+what = "Reopen a sealed flight image, recheck the hash of every file it holds and of its image, and say whether today's tree is it: the generated sources, the binary in the build folder and (with the engine built) every scenario's blob made again from the design."
+steps = ["check the file against design/schema.toml", "recheck each file's sha256 and the image's own", "compare each source and the binary with the tree's", "make the blobs again from the design and compare them (unless --no-blobs)"]
+reads = ["FILE.tnfsw", "fsw/, fsw-rs/, the build folders", "tests/regression/design.tndb"]
+writes = []
+runs = ["engine/target/release/adcs params"]
+checks = "exit 1 when a hash in the file does not hold (the file is damaged); whether today's build is the sealed one is said, not judged"
+undo = "It writes nothing."
+
+[[command]]
+tool = "flight_build.py"
+name = "flight-which"
+usage = "python3 tools/flight_build.py which RUN [--dir DIR]"
+what = "The sealed flight image a result flew: its manifest's fsw.build_id (which ends with the algorithms' identity) against each image's runtime version, the target from fsw.impl (in-process C and Rust: the same sources the engine compiles into itself; QEMU: the firmware, and whether the one the engine loads today is the sealed one). A result flown before the build ids named their algorithms names no image, and is said so."
+steps = ["read the run's manifest.json", "match its build id and flight software to the sealed images in DIR (default results/flight_images)"]
+reads = ["RUN/manifest.json", "results/flight_images/*.tnfsw"]
+writes = []
+runs = []
+checks = "exit 1 when no sealed image has the run's build id"
+undo = "It writes nothing."
+
+[[command]]
+tool = "flight_parity.py"
+name = "flight-parity"
+usage = "python3 tools/flight_parity.py BASELINE [--label NAME] [--pair LABEL BASE CURRENT ...] [--why TEXT ...] [--no-write]"
+what = "The flight build's parity (docs/PLAN_2_0.md S6): the stored campaign summaries and soft-OILS runs of the flight software built from the design against those of the software it replaces, flown with the same commands; it flies nothing. Campaigns and SILS must be identical (1e-12 relative) with the same verdicts; soft OILS must keep every deadline and verdict, its instruction counts and metric differences shown."
+steps = ["read each campaign summary and soft-OILS manifest, before and now", "compare every value, verdict, run count, overrun and deadline margin", "write the ledger and name each regression"]
+reads = ["BASELINE/matlab_sils/store/results_engine/campaigns/*/summary.json", "BASELINE/matlab_sils/store/results_engine/soft_oils/*/{sils,oils}/manifest.json", "the same in the tree (or each --pair folder)"]
+writes = ["results/FLIGHT_PARITY.md", "results/flight_parity.json"]
+runs = []
+checks = "every campaign value and SILS metric identical, no verdict changed, no overrun, no negative worst-case margin; exit 1 naming each regression"
+undo = "It writes generated files only: `git checkout -- results/FLIGHT_PARITY.md results/flight_parity.json`."
 
 [[command]]
 tool = "seed_design.py"
@@ -427,9 +839,9 @@ undo = "It writes generated files only: `git checkout -- <file>` puts back the c
 tool = "pointing_budget.py"
 name = "pointing-budget"
 usage = "python3 tools/pointing_budget.py"
-what = "The absolute pointing error budget (SPEC rows gp_0 to gp_5) of each fine-pointing scenario: knowledge and control from one flight on today's engine, payload alignment from the product, thermal distortion from the case, rotor jitter from the engine, their root-sum-square against req.ape, and the room req.ape leaves for alignment and thermal. A term nobody states keeps the budget incomplete."
-steps = ["fly each fine-pointing scenario once with the jitter term added", "read the product's payload alignment and the case's thermal distortion", "add the terms in quadrature and judge against req.ape", "write the budget page"]
-reads = ["matlab_sils/data/scenarios/", "matlab_sils/cases/", "catalogue/products/"]
+what = "The absolute pointing error budget (SPEC rows gp_0 to gp_5) of each fine-pointing scenario: knowledge and control from the scenario's Monte Carlo campaign where one flew it (its stored summary, by the interpretation the requirement is read by), else from one flight on today's engine, payload alignment from the product, thermal distortion from the case, rotor jitter from the engine, added by their error classes against req.ape (biases linearly, random terms in quadrature, periodic terms at their peak; S13.6, DR-pnt-001), the room req.ape leaves for alignment and thermal, and the RPE row where the case states req.rpe and its window. A term nobody states keeps the budget incomplete and is named with what would state it (DR-pnt-002)."
+steps = ["fly each fine-pointing scenario once with the jitter term added (and the RPE over the case's window, when the case states req.rpe and meta.window.req.rpe)", "find the scenario's Monte Carlo campaign, if one flew it, and its flown APE and AKE", "ask the engine for each run's budget (adcs results budget): pnt's methods over the flown values, the product's payload alignment, the case's thermal distortion and req.ape: the terms by their classes, the room, the verdict and the RPE row", "write the budget page"]
+reads = ["matlab_sils/data/scenarios/", "matlab_sils/cases/", "matlab_sils/data/products/", "matlab_sils/store/results_engine/campaigns/*/summary.json"]
 writes = ["results/POINTING_BUDGET.md", "results/pointing_budget.json"]
 runs = ["engine/target/release/adcs"]
 checks = "the budget's total against the required pointing error"
@@ -474,13 +886,13 @@ undo = "It writes generated files only: `git checkout -- <file>` puts back the c
 [[command]]
 tool = "catalogue.py"
 name = "catalogue"
-usage = "python3 tools/catalogue.py"
-what = "Re-derive each bought wheel's and CMG's modelling block from its datasheet numbers (never guessed), then the catalogue document."
-steps = ["derive every model's engine parameters by rule", "mark a model not selectable when its datasheet lacks a number the selection needs"]
+usage = "python3 tools/catalogue.py [--check]"
+what = "Re-derive each bought wheel's and CMG's modelling block from its datasheet numbers (never guessed), by the catalogue's method through the engine (adcs design derive), then the catalogue document. --check says which file's block is not what its datasheet gives, and writes nothing."
+steps = ["ask the engine for every model's derivation (catalogue_datasheet_derive's method)", "write each file's derived block, its selectable flag and what it misses, and say in words what was assumed (or, with --check, compare)", "write docs/NODES.md and docs/CATALOGUE.md"]
 reads = ["matlab_sils/data/catalogue/"]
 writes = ["matlab_sils/data/catalogue/*.json", "docs/CATALOGUE.md"]
 runs = []
-checks = "each modelling block re-derived from its datasheet numbers, never guessed"
+checks = "each modelling block re-derived from its datasheet numbers, never guessed; --check: every file is what its datasheet gives"
 undo = "It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
 
 # ---------------------------------------------------------------- checks and analysis
@@ -513,13 +925,73 @@ undo = "--dry-run changes nothing. Otherwise run it again against the earlier ca
 tool = "floquet.py"
 name = "floquet"
 usage = "python3 tools/floquet.py <case>"
-what = "Floquet multipliers of the coils-only nadir loop: the certificate that the periodic magnetic control is stable."
-steps = ["linearise the closed loop about the nadir reference along one orbit", "integrate the monodromy matrix", "write the multipliers and the verdict"]
-reads = ["matlab_sils/cases/<case>.csv", "the flight-software parameters"]
-writes = ["matlab_sils/store/pipeline/<case>/floquet.json"]
-runs = []
+what = "Floquet multipliers of the coils-only nadir loop: the certificate that the periodic magnetic control is stable. The certificate is ctl's method (ctl_floquet_certificate, docs/S7_INVENTORY.md S7.15b), which the tool asks the engine for: it reads the inputs and writes the answers."
+steps = ["build each law's flight parameters (adcs params) and read the selected family's nadir channels", "ask the design's method for the reference frame and each law's multipliers and verdict (adcs design call floquet::fq_frame, floquet::fq_certify)", "write the multipliers and the verdict"]
+reads = ["matlab_sils/cases/<case>.csv", "matlab_sils/store/pipeline/<case>/families.json, selection.json", "the selected family's mission channels", "the flight-software parameters"]
+writes = ["matlab_sils/store/pipeline/<case>/floquet.json", "matlab_sils/store/pipeline/<case>/floquet/ (each law's scenario and blob)"]
+runs = ["adcs params", "adcs design call"]
 checks = "the multipliers lie inside the unit circle (the periodic loop is stable)"
 undo = "Delete the floquet.json it wrote."
+
+[[command]]
+tool = "margins.py"
+name = "margins"
+usage = "python3 tools/margins.py [scenario ...]"
+what = "The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned."
+steps = ["build each scenario's flight parameters (adcs params) and decode them", "ask the design's methods for each mode's loop gains, delay and margins (adcs design call margins::mg_attitude_gains, mg_detumble_loop, mg_rotor_delay, mg_margins)", "write the margins, or with scenario names print them only"]
+reads = ["matlab_sils/data/scenarios/", "matlab_sils/cases/<case>.csv", "matlab_sils/store/pipeline/<case>/floquet.json", "the flight-software parameters"]
+writes = ["results/MARGINS.json", "results/MARGINS.md (not when scenarios are named)"]
+runs = ["adcs params", "adcs design call"]
+checks = "a mode with no phase margin says 'no margin', a law with no linear loop is refused by name, never given a number"
+undo = "Delete results/MARGINS.json and results/MARGINS.md."
+
+[[command]]
+tool = "sensitivity.py"
+name = "sensitivity"
+usage = "python3 tools/sensitivity.py [CAMPAIGN ...] [--jobs N] [--sobol] [--out DIR]"
+what = "Which dispersions drive each requirement an edge campaign judges, and the corner of the dispersions' box most adverse to it (S13.9, T2 then A9, DR-vv-006, the developer's proposal, unsigned). Morris screening (r trajectories on p levels), the Sobol indices when Morris ranks more than the stated number of factors (flown only with --sobol), and a seeded search within a budget of runs from a sign table, each flown on the campaign's own adverse run; the sample sizes are the design's stated parameters (vv_param_*) and the statistics its method (vv_sensitivity_search). The corners found are stated in the edge campaigns by a design revision, never written by the tool. Reported, never tuned."
+steps = ["read the sample sizes the design states (matlab_sils/data/stated.json)", "draw the Morris trajectories from the campaign's search seed and fly them on its first adverse run", "ask the design for mu*, mu and sigma of each factor per judged metric (adcs design call sensitivity::sa_morris) and whether Sobol is owed (sa_screen)", "for each judged metric, search the corners on its own adverse run from the sign table (sa_adverse_side, sa_worst)", "write the report"]
+reads = ["matlab_sils/data/campaigns/edge_*.json", "matlab_sils/data/scenarios/", "matlab_sils/data/stated.json", "matlab_sils/cases/<case>.csv"]
+writes = ["results/sensitivity.json", "results/SENSITIVITY.md", "build/sensitivity/ (each run's folder, removed when read)"]
+runs = ["adcs run", "adcs design call"]
+checks = "tests/test_s13_9_sensitivity.py: Morris ranks y = x1 + 10 x2 + 0 x3 by its coefficients, the Ishigami indices, the adverse corner of y = 3 - x1 + x2 is (lo, hi), the same seed finds the same corner within the budget"
+undo = "Delete results/sensitivity.json and results/SENSITIVITY.md."
+
+[[command]]
+tool = "attribution.py"
+name = "attribution"
+usage = "python3 tools/attribution.py [CAMPAIGN ...] [--jobs N] [--runs K,K,..] [--no-control]"
+what = "The failing runs of the Monte Carlo campaigns, attributed (S13.10, S1). Each failing run of a stored campaign is flown again as drawn, once with each dispersion at nominal (its settings dropped, the run's stream and every other draw unmoved) and once with every dispersion at nominal; the named driver of a requirement the run fails is the dispersion whose reset makes it pass, else 'no single driver', or 'fails at nominal' when the nominal run fails it too. A seeded control run (mc_slew_cmg run 1 with its residual dipole forced) is attributed first and must name its forced cause. Reported, never tuned."
+steps = ["attribute the seeded control run", "read each campaign's failing runs from its stored summary", "fly the campaign's nominal run (every dispersion at nominal, run 1's stream)", "fly each failing run as drawn, with each dispersion at nominal and with every one at nominal", "name the drivers and write the report after every batch"]
+reads = ["matlab_sils/data/campaigns/mc_*.json", "matlab_sils/store/results_engine/campaigns/*/summary.json", "matlab_sils/data/scenarios/", "matlab_sils/cases/<case>.csv"]
+writes = ["results/attribution.json", "results/ATTRIBUTION.md", "build/attribution/ (each run's folder, removed when read)"]
+runs = ["adcs run"]
+checks = "tests/test_s13_10_attribution.py: a reset drops exactly that dispersion's settings, the reset that makes a run pass is its driver, a stand-in flight names its driver, the engine's control run with a forced residual dipole names it"
+undo = "Delete results/attribution.json and results/ATTRIBUTION.md."
+
+[[command]]
+tool = "stat_regression.py"
+name = "stat-regression"
+usage = "python3 tools/stat_regression.py baseline|check|reduced|convergence [CAMPAIGN ...] [--runs N] [--jobs J]"
+what = "Statistical regression and convergence of the Monte Carlo campaigns (S13.10, TS10). baseline persists every stored Monte Carlo campaign's per-run values of each judged metric with its percentiles and Clopper-Pearson bounds; check holds the stored campaigns to it by the two-sample Kolmogorov-Smirnov and Anderson-Darling tests at the stated level (a move fails unless declared in the baseline); reduced is the nightly reduced Monte Carlo (the first vv_param_reduced_runs runs of each campaign flown on this engine against the baseline); convergence shows the running 99.73rd percentile against the exact bootstrap interval of the percentile. Every statistic is the design's (vv_statistical_regression)."
+steps = ["read the level and the reduced size the design states (matlab_sils/data/stated.json)", "baseline: take each stored campaign's values, percentiles and bounds", "check or reduced: compare each judged metric with the baseline (adcs design call statreg::sr_ks_2samp, sr_ad_2samp)", "convergence: the running percentile and its bootstrap interval (statreg::sr_running, sr_quantile_interval)", "write the report (reduced, convergence)"]
+reads = ["matlab_sils/store/results_engine/campaigns/*/summary.json", "matlab_sils/data/campaigns/mc_*.json", "matlab_sils/data/stated.json", "results/stat_baseline.json"]
+writes = ["results/stat_baseline.json (baseline)", "results/stat_regression.json", "results/STAT_REGRESSION.md", "build/stat_regression/ (reduced: each run's folder, removed when read)"]
+runs = ["adcs run", "adcs design call"]
+checks = "tests/test_s13_10_statistics.py: KS and Anderson-Darling equal SciPy's, a re-fly's p above 0.01 and a dispersion scaled 1.5x below it, the exact bootstrap interval against SciPy's binomial and a NumPy bootstrap, the running p99.73 of 1,109 lognormal draws inside its interval"
+undo = "Delete results/stat_regression.json and results/STAT_REGRESSION.md; results/stat_baseline.json is taken again with baseline."
+
+[[command]]
+tool = "credibility.py"
+name = "credibility"
+usage = "python3 tools/credibility.py [--check]"
+what = "The credibility of each model the simulator flies (S13.13, T3/A13, DR-vv-007, the developer's proposal, unsigned), in the manner of NASA-STD-7009B: verification, validation, input pedigree, uncertainty and robustness, each a level from 0 to 4 read from the repository's evidence only, the overall level the minimum. No validation above 1 without an independent referent (results/referents.json); a comparison that fails its bound lifts nothing; a level whose evidence file is missing, or whose model names a row the file does not have, is refused by name. Every level is the design's (vv_credibility); which evidence belongs to which model is the tool's stated table (MODELS). --check holds the committed table to the evidence and writes nothing. Flies nothing."
+steps = ["read the evidence files (the outside-reference ledger, the referents, the twin's parity, the campaigns, parts, products, cases and decision records, the pointing budget, the campaigns' convergence, the sensitivity screening, the attribution)", "count, model by model, what each factor's rule takes", "ask the design for each level and the overall (adcs design call credibility::cred_*)", "write the table and the page, or (--check) compare them with the committed ones"]
+reads = ["docs/references.toml", "results/referents.json", "results/engine_parity.json", "matlab_sils/data/campaigns/*.json", "matlab_sils/data/scenarios/", "matlab_sils/data/products/", "matlab_sils/data/parts/", "matlab_sils/cases/<case>.csv", "design/decisions/DR-*.toml", "results/pointing_budget.json", "results/stat_regression.json", "results/sensitivity.json", "results/attribution.json", "matlab_sils/data/stated.json"]
+writes = ["results/CREDIBILITY.json", "results/CREDIBILITY.md"]
+runs = ["adcs design call"]
+checks = "tests/test_s13_13_credibility.py: every model has five factors and the overall is the minimum; a model with no passing independent referent reads validation 0 or 1, the failing drag comparison lifts nothing, with no referent at all every model reads 1; removing the propagator's Orekit referents drops its validation to 1 and its overall to the minimum factor (2 to 1 when every input is sourced), each level read from the evidence files by the stated rule"
+undo = "Delete results/CREDIBILITY.json and results/CREDIBILITY.md."
 
 [[command]]
 tool = "run_matrix.py"
@@ -532,6 +1004,42 @@ writes = ["matlab_sils/store/results/", "matlab_sils/store/trades/", "matlab_sil
 runs = ["octave-cli"]
 checks = "every job of the twin's matrix finishes and passes"
 undo = "Delete the store folders it wrote."
+
+[[command]]
+tool = "twin_refly.py"
+name = "twin-refly"
+usage = "python3 tools/twin_refly.py status | run [--workers N] [--only ID ...] [--singles | --campaigns]"
+what = "The MATLAB twin's stored runs flown again by the twin of today (docs/S7_INVENTORY.md S7.17): every scenario and every campaign the store holds, each staged and then put in place of the old one (never two full copies). Resumable: a run already swapped in or staged is skipped, a run cut short goes on from its checkpoint. status says what is flown, staged, running and left."
+steps = ["list the scenarios and the campaigns the store holds, less those the twin of today flew (its manifest's engine, a campaign's refly.json)", "fly each in GNU Octave, N at a time, shortest first, into matlab_sils/store/refly/<id> with a checkpoint", "put each whole run in place of the old one; collect a campaign's runs (summary, runs table, figures) when every run is in"]
+reads = ["matlab_sils/data/scenarios/", "matlab_sils/data/campaigns/", "matlab_sils/store/results/"]
+writes = ["matlab_sils/store/results/<id>/ (each run, in place of the old one)", "matlab_sils/store/refly/ (staging, logs, checkpoints, progress.log)"]
+runs = ["octave-cli"]
+checks = "a run that fails is named in progress.log and left to fly again"
+undo = "The old runs are replaced, not kept: `git checkout -- matlab_sils/store/results` puts back the committed manifests and summaries; rm -r matlab_sils/store/refly drops the staging."
+
+[[command]]
+tool = "tokens.py"
+name = "tokens"
+usage = "python3 tools/tokens.py report | record [--stage SN] | ledger [--stage SN] | checked AGENT ok|failed"
+what = "The token ledger (docs/PLAN_2_0.md \"Working economy\"): what each piece of work cost, on which model tier, and whether it ran on the tier .claude/model_policy.toml gives its kind of work. report reads this project's Claude Code transcripts: the main session by tier and day, its context size and cold wakes, and every agent; record keeps the agents in the committed ledger, since transcripts go with the container."
+steps = ["read the transcripts: each reply's usage in the main session, each agent's description, model and total tokens", "classify each agent's work by its description against the policy's kinds, and weigh its tokens by the tier's weight", "report, or add the agents not yet in results/token_ledger.csv, or sum the ledger by stage, kind and tier"]
+reads = ["~/.claude/projects/<this folder>/*.jsonl", ".claude/model_policy.toml", "results/token_ledger.csv"]
+writes = ["results/token_ledger.csv (record, checked)"]
+runs = []
+checks = "tests/test_model_policy.py holds the policy, the agents' tiers and the transcript reading"
+undo = "git checkout -- results/token_ledger.csv"
+
+[[command]]
+tool = "verify_work.py"
+name = "verify-work"
+usage = "python3 tools/verify_work.py --since REV [--kind KIND] [--list] [--agent ID]"
+what = "A piece of work checked by the files it changed (docs/PLAN_2_0.md \"Working economy\"): the checks .claude/model_policy.toml [[paths]] gives each changed file, the checks of its kind of work, and the parity gate when the design, a generator or the engine moved. How a light or standard agent's work is proven before anyone reads it."
+steps = ["list the files changed since REV (and the untracked ones)", "pick each file's checks by the first glob that matches it, and the kind's checks", "run them through tools/check_all.py and the policy's own checks; with --agent, mark the agent in the token ledger"]
+reads = [".claude/model_policy.toml", "git"]
+writes = ["results/token_ledger.csv (with --agent)"]
+runs = ["the checks it picks"]
+checks = "exit status 1 when a check fails"
+undo = "nothing to undo but the ledger mark: git checkout -- results/token_ledger.csv"
 
 [[command]]
 tool = "fswcfg.py"
@@ -645,10 +1153,10 @@ undo = "It writes generated files only: `git checkout -- <file>` puts back the c
 tool = "pcode.py"
 name = "pcode"
 usage = "python3 tools/pcode.py check FILE... | run FILE... --fn NAME --args JSON | gen [--check] | fixtures"
-what = "Pseudocode v2 (docs/PSEUDOCODE_V2.md): check a file (units, types, every output set, no recursion), run a function in the interpreter, and write or check everything it makes: the physics (spec/physics/*.pc) as a Rust crate and a MATLAB package with test vectors from the interpreter, the language's self-test the same way, the flight algorithms (fsw/pseudocode/*.pc) as test vectors for the C and Rust flight software, the MATLAB runtime, and the browser checker page. gen --check also holds the physics to spec/plan/physics.toml; fixtures runs the seeded, sourced test vectors of the physics rows."
+what = "Pseudocode v2 (docs/PSEUDOCODE_V2.md): check a file (units, types, every output set, no recursion), run a function in the interpreter, and write or check everything it makes of itself: the language's self-test as a Rust crate and a MATLAB package with test vectors from the interpreter, the flight algorithms (fsw/pseudocode/*.pc) as test vectors for the C and Rust flight software, the MATLAB runtime, and the browser checker page. gen --check also holds the physics (spec/physics/*.pc, whose code tools/engine_build.py writes into adcs-relations) to spec/plan/physics.toml; fixtures runs the seeded, sourced test vectors of the physics rows."
 steps = ["check the pseudocode", "translate it to Rust and MATLAB", "draw test vectors from the interpreter", "write or compare every generated file"]
 reads = ["spec/physics/", "design/pcode_selftest/", "fsw/pseudocode/", "design/js/pcode.js", "design/js/pcode_gen.js", "design/js/pcode_check.template.html", "spec/plan/physics.toml", "spec/plan/seed_content.toml"]
-writes = ["engine/crates/adcs-physics/", "engine/crates/pcode-selftest/", "matlab_sils/+asils/+physics/", "matlab_sils/+asils/+pcselftest/", "matlab_sils/+asils/+pc/", "matlab_sils/data/physics_vectors.json", "matlab_sils/data/pcselftest_vectors.json", "fsw/tests/pcode_vectors.txt", "design/pcode_checker.html"]
+writes = ["engine/crates/pcode-selftest/", "matlab_sils/+asils/+pcselftest/", "matlab_sils/+asils/+pc/", "matlab_sils/data/pcselftest_vectors.json", "fsw/tests/pcode_vectors.txt", "design/pcode_checker.html"]
 runs = ["node"]
 checks = "units, types, every output set, no recursion; gen --check: everything generated is current; fixtures: every seeded test vector within its tolerance"
 undo = "check and run: nothing. gen: It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
@@ -658,7 +1166,7 @@ undo = "check and run: nothing. gen: It writes generated files only: `git checko
 tool = "pages.py"
 name = "pages"
 usage = "python3 tools/pages.py build [--out DIR] | check"
-what = "The offline pages (TRI-NETRA Files today; the node and group apps next): each one HTML file that runs from disk, with SQLite in WebAssembly, the fonts and the component set inside it and nothing loaded from anywhere. check builds them into a scratch folder and refuses a vendored file that is not the pinned one, a page that makes its own controls or styles, and anything that would load from an outside host."
+what = "The offline page: the application as a page (apps/TRI-NETRA.html, the shell; the 1.0 pages TRI-NETRA Files, Node and Group were removed in S8.16b), one HTML file that runs from disk, with SQLite in WebAssembly, the fonts and the component set inside it and nothing loaded from anywhere. check builds it into a scratch folder and refuses a vendored file that is not the pinned one, a page that makes its own controls or styles, and anything that would load from an outside host."
 steps = ["check the vendored files against design/vendor/VENDOR.toml", "inline the stylesheet with its fonts, SQLite with its WebAssembly, and the page's modules", "hold the page to the rules", "write it (build) or throw it away (check)"]
 reads = ["design/pages/", "design/js/", "design/css/", "design/vendor/"]
 writes = ["build/pages/"]
@@ -669,45 +1177,57 @@ undo = "Delete build/pages/."
 [[command]]
 tool = "groupcode.py"
 name = "groupcode"
-usage = "python3 tools/groupcode.py wire [--design DIR] [--check] | gen [--check] | test | deliver [--out DIR]"
-what = "Each group's code, generated from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from the merged releases or from the design as seeded and carried; gen translates them to Rust (engine/crates/adcs-groups), WebAssembly (adcs-groups-wasm) and MATLAB (+asils/+groups) with the interpreter's vectors; test runs the Rust against the vectors and the nodes' own test vectors; deliver builds a test app per group."
-steps = ["wire: read the design's nodes, group their pseudocode, refuse a function written two ways", "gen: translate with the pseudocode's translators, draw vectors in the interpreter", "test: cargo test -p adcs-groups", "deliver: build the WebAssembly module and one offline test app per group"]
-reads = ["DIR/design.tndb or the seeded and carried design", "design/groups/", "design/js/pcode.js, pcode_gen.js"]
-writes = ["design/groups/", "engine/crates/adcs-groups/", "engine/crates/adcs-groups-wasm/", "matlab_sils/+asils/+groups/", "matlab_sils/data/groups_vectors.json", "dist/test-apps/ (deliver)"]
-runs = ["node", "cargo"]
-checks = "wire --check and gen --check: everything generated is current; test: translator = interpreter on every drawn vector, and every node's own test vectors within their tolerance"
-undo = "wire and gen write generated files only: `git checkout -- <file>` puts back the committed one, or run them again. deliver: delete dist/test-apps/."
+usage = "python3 tools/groupcode.py wire [--design DIR] [--check]"
+what = "Each group's code, wired from its nodes (docs/RELEASE_PLAN.md P10, docs/GENERATORS.md): wire puts every computing row's pseudocode into a module per group (design/groups/, with shared.pc for what several groups call alike, and a wire file naming each row's function and its own test vectors), from a design folder's design.tndb or from the design as seeded and carried (the test apps that deliver built were removed in S8.16). The code itself is generated from the wiring by tools/engine_build.py gen (engine/crates/adcs-relations and +asils/+relations, folded with the design's relations, each relation once; S7.16) and tested by cargo test -p adcs-relations."
+steps = ["wire: read the design's nodes, group their pseudocode, refuse a function written two ways"]
+reads = ["DIR/design.tndb or the seeded and carried design", "design/groups/"]
+writes = ["design/groups/"]
+runs = ["node"]
+checks = "wire --check: the wiring is current (tools/engine_build.py gen --check holds the code generated from it)"
+undo = "wire writes generated files only: `git checkout -- design/groups` puts back the committed ones, or run it again."
+
+[[command]]
+tool = "engine_wasm.py"
+name = "engine-wasm"
+usage = "python3 tools/engine_wasm.py build [--out FILE] | page [--out DIR]"
+what = "The engine in the page (docs/S8_INVENTORY.md S8.14, decision D2): the time engine with the Rust flight software (engine/crates/adcs-web) built for wasm32-unknown-unknown, with the same toolchain as the relations crate's WebAssembly (cargo and rustup's target; a missing target is refused by name); page writes every offline page (tools/pages.py build) with the engine in the shell, apps/TRI-NETRA.html, gzip-compressed and base64-encoded in its place (<script id=\"tn-engine-wasm\">), so the page flies a case of the design it has open from disk, with no installed application. The installed application's copy of the shell keeps the place empty (it flies the native engine). What the page flies is held to the native engine by tests/test_engine_wasm.py (DR-vv-003: a run on another libm)."
+steps = ["cargo build --locked --release --target wasm32-unknown-unknown -p adcs-web --lib", "page: build every offline page (tools/pages.py)", "page: put the engine (gzip, base64) in the shell's place for it, hold the page to no outside hosts and its size"]
+reads = ["engine/crates/adcs-web, adcs-sim, adcs-sim-core, adcs-pop, adcs-fsw-abi, fsw-rs (the engine's sources)", "design/pages/, design/js/, design/vendor/ (the pages)"]
+writes = ["engine/target/wasm32-unknown-unknown/release/adcs_web.wasm", "build: FILE (--out)", "page: DIR/*.html and DIR/apps/TRI-NETRA.html (default build/pages)"]
+runs = ["cargo build --target wasm32-unknown-unknown -p adcs-web"]
+checks = "the shell has one place for the engine; the page with it loads nothing from outside and is at most 6 MB"
+undo = "It writes build outputs only: delete build/pages (or DIR) and engine/target/wasm32-unknown-unknown."
+
+[[command]]
+tool = "done_when.py"
+name = "done-when"
+usage = "python3 tools/done_when.py check [--strict] | list | run [--only TEXT...]"
+what = "S8's done-when, line by line (docs/S8_INVENTORY.md S8.15): docs/S8_DONE_WHEN.toml names, for every done-when line of the plan (S8), every workflow W1-W16, every row of bringing data in (section 7), every ease-of-use point (section 8), every workspace (section 4) and every capability step S8.3-S8.14, the tests that drive it installed (through trinetra-app) and as a page (apps/TRI-NETRA.html, file://) and on which data. check refuses, by name, a source line the ledger lacks, a line no source holds, a test that does not exist, a mode with no test and no reason (D2's page refusals name their test), a line on one data alone without why; a line owed is said by name (--strict fails on it). run runs every Python test the ledger names and fails one that is skipped (CI's done-when job)."
+steps = ["read the sources (docs/PLAN_2_0.md, docs/OPERATING_2_0.md, docs/S8_INVENTORY.md) and the ledger", "find each named test in its file (Python by its class and method, a browser test by its title)", "run: python -m unittest of every named test, TRINETRA_REQUIRE_OILS=1"]
+reads = ["docs/S8_DONE_WHEN.toml", "docs/PLAN_2_0.md, docs/OPERATING_2_0.md, docs/S8_INVENTORY.md", "tests/*.py, tests/browser/*.test.mjs"]
+writes = ["nothing (check, list); run: what the tests write, in temporary folders"]
+runs = ["run: the named tests (the browser tests need Node.js, Playwright with Chromium, and the release trinetra-app, adcs and tndb)"]
+checks = "every source line in the ledger, every named test found, every mode driven or its reason given"
+undo = "It writes nothing."
 
 [[command]]
 tool = "group.py"
 name = "group"
-usage = "python3 tools/group.py check DIR | list DIR | verify DIR | merge DIR [--require-all] | impact DIR NODE"
-what = "The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; merge takes every latest release into design.tndb with the catalogue of every output (the contract at every group boundary); impact lists who reads a node, across groups."
-steps = ["read every group file", "read every node file and compare it with its group", "list every problem", "verify: check every group's latest release with tools/release.py and against the folder", "merge: write every latest release into design.tndb with the catalogue of outputs, keeping the previous one as design.tndb.prev", "impact: follow the edges from a node across groups"]
+usage = "python3 tools/group.py check DIR | list DIR | verify DIR | impact DIR NODE"
+what = "The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; impact lists who reads a node, across groups."
+steps = ["read every group file", "read every node file and compare it with its group", "list every problem", "verify: check every group's latest release with tools/release.py and against the folder", "impact: follow the edges from a node across groups"]
 reads = ["DIR/structure/", "DIR/nodes/", "DIR/releases/"]
-writes = ["DIR/design.tndb (merge only)", "DIR/design.tndb.prev (merge only)"]
+writes = []
 runs = []
-checks = "the structure rules over a design folder; verify: a release against its group; merge: every group's latest release"
-undo = "check, list, verify, impact: nothing. merge: delete or restore the design.tndb it wrote (it keeps the previous one as design.tndb.prev)."
-
-[[command]]
-tool = "delivery.py"
-name = "delivery"
-usage = "python3 tools/delivery.py deliver DIR [GROUP ...] [--wave A..E] [--no-test] [--out-of-order REASON] | status DIR [--json] | ship DIR [--out FILE] [--require-accepted]"
-what = "Test, deliver, accept, ship (docs/RELEASE_PLAN.md P12, docs/DELIVERY.md): a group's sealed release delivered in its wave's order, with its generated code checked to be the release's, its tests run, its test app and a note; its lead accepts it in the group app; the shipping record says, group by group, who accepted which version, and which group ships visibly UNCONFIRMED and why."
-steps = ["deliver: verify the releases (tools/group.py verify) and the wave order", "merge every release into design.tndb", "check the generated code is the release's wiring (tools/groupcode.py)", "run the group's tests (cargo test -p adcs-groups)", "build its test app", "write deliveries/<group>-<version>.delivery.json and .md", "status: released, delivered, accepted, wave by wave", "ship: the shipping record (JSON and Markdown)"]
-reads = ["DIR/structure/", "DIR/releases/", "DIR/deliveries/", "design/groups/", "design/groups.toml"]
-writes = ["DIR/design.tndb (deliver)", "DIR/deliveries/<group>-<version>.delivery.json, .md, .test-app.html (deliver)", "FILE and FILE.md (ship --out)"]
-runs = ["cargo test -p adcs-groups", "cargo build --target wasm32-unknown-unknown -p adcs-groups-wasm"]
-checks = "the release passes verify; earlier waves delivered first; the generated code is the release's; the tests pass (recorded); an acceptance is by the lead and names the release's and the delivery's fingerprints"
-undo = "deliver: delete the delivery's three files from deliveries/ (and restore design.tndb.prev). status: nothing. ship: delete the files it wrote. An acceptance is a signature in the group file; a later release needs its own."
+checks = "the structure rules over a design folder; verify: a release against its group"
+undo = "It writes nothing."
 
 [[command]]
 tool = "evaluate.py"
 name = "evaluate"
 usage = "python3 tools/evaluate.py DIR [CASE ...] [--out DIR] [--check]"
-what = "Every row of the design evaluated for a case, or shown as not computed and why; every KPI closure answered or blocked by name (docs/RELEASE_PLAN.md P13). A row's value is stated by the case (from design.tndb, in SI), computed by its pseudocode in the interpreter from the rows its inputs name, or supplied as evidence by the selected design's Monte Carlo; a closure compares its requirement with its evidence or its analysis row in the requirement's sense."
-steps = ["read the design (merged releases, else the node files) and the case from design.tndb", "state the case's values on the rows that declare them, in SI", "run every row's pseudocode once its inputs have values", "take each KPI's evidence from the design loop's Monte Carlo", "answer or block every closure", "write results/EVALUATION.md and evaluation.json"]
+what = "Every row of the design evaluated for a case, or shown as not computed and why; every KPI closure answered or blocked by name (docs/RELEASE_PLAN.md P13). A row's value is stated by the case (from design.tndb, in SI) or by the design (a stated block's value.number in its output's unit, or value.list), computed by its pseudocode in the interpreter (with the modules it uses) from the rows its inputs name (an element of an array, one output of a supplier's function, in the unit the function takes), or supplied as evidence by the selected design's Monte Carlo; a row computed during a run (its inputs the run's, code.run_inputs) says so; a closure compares its requirement with its evidence or its analysis row in the requirement's sense."
+steps = ["read the design (merged releases, else the node files) and the case from design.tndb", "state the case's values on the rows that declare them, in SI, then the design's own stated values", "take each KPI's evidence from the design loop's Monte Carlo", "run each method's function (code.function, else the one its id or symbol names) on the rows its inputs name, each supplier in turn", "answer or block every closure", "write results/EVALUATION.md and evaluation.json"]
 reads = ["DIR/design.tndb", "DIR/nodes/", "spec/plan/kpis.toml", "spec/plan/case_inputs.toml", "matlab_sils/store/pipeline/<case>/mc/summary.json"]
 writes = ["results/EVALUATION.md", "results/evaluation.json"]
 runs = ["node design/js/pcode_cli.mjs run"]
@@ -729,22 +1249,22 @@ undo = "It re-flies stored runs: `git checkout -- matlab_sils/store results` put
 [[command]]
 tool = "release_notes.py"
 name = "release-notes"
-usage = "python3 tools/release_notes.py [--design DIR] [--check]"
-what = "The release notes' generated part (docs/RELEASE_PLAN.md P14): what ships, group by group, from the shipping record (tools/delivery.py ship), and every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers."
-steps = ["make the shipping record of the design that ships (default: seeded and carried over)", "read the gap register", "write the part between the markers"]
-reads = ["docs/ADCS_GAPS.md", "DIR (a design folder)"]
+usage = "python3 tools/release_notes.py [--check]"
+what = "The release notes' generated part (docs/RELEASE_PLAN.md P14): every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.)"
+steps = ["read the gap register", "write the part between the markers"]
+reads = ["docs/ADCS_GAPS.md"]
 writes = ["docs/RELEASE_NOTES.md"]
 runs = []
-checks = "--check: the notes are what the records make; every group named accepted or UNCONFIRMED with why"
+checks = "--check: the notes are what the records make"
 undo = "It writes a generated part only: `git checkout -- docs/RELEASE_NOTES.md`."
 
 [[command]]
 tool = "manual.py"
 name = "manual"
 usage = "python3 tools/manual.py [--check]"
-what = "The apps' manual (design/manual/: a guide per role, the journey of a node, the glossary, the guide to TRI-NETRA Files, and the tours in tours.toml) written as design/js/manual.js, which every app opens in place with Help, and the journey diagram as design/manual/journey.svg. --check says whether both are current and holds the rules: every page starts with its one line (the explanation standard), every tour target is in its app, every field, choice and set of checks in the apps has help beside it."
+what = "The application's manual (design/manual/: the journey of a node, the guides for developers and users, the glossary, the guide to the application and to bringing data in, and the tours in tours.toml) written as design/js/manual.js, which the application opens in place with Help, and the journey diagram as design/manual/journey.svg. --check says whether both are current and holds the rules: every page starts with its one line (the explanation standard), every tour target is in its app, every field, choice and set of checks in the apps has help beside it."
 steps = ["read the manual pages and the tours", "draw the journey", "write design/js/manual.js and design/manual/journey.svg (or, with --check, compare)", "check the rules"]
-reads = ["design/manual/", "design/js/*_app.js", "design/js/node_model.js"]
+reads = ["design/manual/", "design/js/shell_app.js", "the modules of its screens (tools/manual.py APPS)", "design/js/node_model.js"]
 writes = ["design/js/manual.js", "design/manual/journey.svg"]
 runs = []
 checks = "--check: the manual's pages, tours and field help (see what)"
@@ -763,6 +1283,30 @@ checks = "--check: the committed catalogue is current"
 undo = "It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
 
 [[command]]
+tool = "evidence_files.py"
+name = "evidence"
+usage = "python3 tools/evidence_files.py bundle CASE... [--out FILE]"
+what = "The evidence files the closures and the health map read outside the design database, for the cases, as one JSON ({files: {path: JSON}}): the design loop's Monte Carlo and its selection, the campaigns' summaries and the definition of each edge campaign, the metric kinds, and the sensitivity studies. The page computes from this as tools/evaluate.py and tools/health.py do from the same files; the installed app serves the same at /v1/evidence. A file that is not there is not in it."
+steps = ["find the evidence files of each case in the results store, the campaigns' data and results/sensitivity.json", "write them as one JSON, to FILE or to standard output"]
+reads = ["matlab_sils/store/", "matlab_sils/data/campaigns/", "matlab_sils/data/scenario_schema.json", "results/sensitivity.json"]
+writes = ["FILE"]
+runs = []
+checks = ""
+undo = "It writes only the file you name: delete it."
+
+[[command]]
+tool = "evidence_files.py"
+name = "toolbox"
+usage = "python3 tools/evidence_files.py toolbox [--check]"
+what = "The toolbox's pseudocode (fsw/pseudocode/01_*.pc) as design/js/toolbox.js, which the page carries so that it runs the methods that use it as the tools do. --check says whether the committed file is current."
+steps = ["read the toolbox's pseudocode", "write design/js/toolbox.js (or, with --check, compare)"]
+reads = ["fsw/pseudocode/"]
+writes = ["design/js/toolbox.js"]
+runs = []
+checks = "--check: the committed toolbox is current"
+undo = "It writes a generated file only: `git checkout -- <file>` puts back the committed one, or run it again."
+
+[[command]]
 tool = "release.py"
 name = "release"
 usage = "python3 tools/release.py check PATH... | list DIR"
@@ -777,11 +1321,47 @@ undo = "Nothing to undo: it writes nothing."
 [[command]]
 tool = "drive_pack.py"
 name = "drive-pack"
-usage = "python3 tools/drive_pack.py [--out DIR] [--rev REV]"
-what = "The Drive pack: the two offline apps (TRI-NETRA Files, TRI-NETRA Group) and the design seeded from the spec (20 group files, 734 node files), in the layout the shared Drive folder of the design takes, with a README. CI builds it on every push as the trinetra-drive-pack artifact."
-steps = ["build the offline pages", "seed the design", "check every design file", "write the README"]
-reads = ["design/", "spec/plan/"]
+usage = "python3 tools/drive_pack.py [--out DIR] [--rev REV] | --verify DIR [--pack MANIFEST.json] [--first-upload]"
+what = "The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact."
+steps = ["build the engine for WebAssembly and the page with it", "convert the design and check the conversion", "build today's design from its releases and check it", "write START HERE and the manifest"]
+reads = ["design/", "spec/plan/", "engine/crates/adcs-web/"]
 writes = ["dist/trinetra-drive-pack/"]
-runs = []
-checks = "the seeded and carried design checks"
+runs = ["cargo build --target wasm32-unknown-unknown -p adcs-web"]
+checks = "the conversion checks (tools/convert_2_0.py check_folder); today's design builds with no group left out and checks; tests/test_drive_pack.py; the packed page opens the packed drive in Chromium (tests/test_pages.py ShellBrowser)"
 undo = "Delete dist/trinetra-drive-pack/."
+
+[[command]]
+tool = "golden.py"
+name = "golden write"
+usage = "python3 tools/golden.py write [--jobs N] [--only scenario ...]"
+what = "Re-fly the scenarios on the engine (C flight software, the stored seed) and write the golden table: every metric's value and verdict, the algorithms each run names, the toolchain fingerprint and a relative tolerance per metric. A tolerance already in the table is kept."
+steps = ["one `adcs run` per scenario, on --jobs processes", "read each run's metrics, verdicts and algorithms", "write the table with the toolchain fingerprint"]
+reads = ["matlab_sils/data/scenarios/"]
+writes = ["results/golden.json"]
+runs = ["adcs run", "rustc"]
+checks = "every scenario flies"
+undo = "`git checkout -- results/golden.json` puts back the committed table."
+
+[[command]]
+tool = "golden.py"
+name = "golden check"
+usage = "python3 tools/golden.py check [--jobs N] [--only scenario ...]"
+what = "Re-fly the scenarios and compare with results/golden.json: bit for bit when the toolchain fingerprint is the table's, otherwise each metric within its relative tolerance; a verdict or the algorithms named never has a tolerance. A difference names the scenario, the metric, the stored value and the new one; exit 1 on any."
+steps = ["one `adcs run` per scenario, on --jobs processes", "compare each metric, verdict and the algorithms with the table", "name every difference"]
+reads = ["matlab_sils/data/scenarios/", "results/golden.json"]
+writes = []
+runs = ["adcs run", "rustc"]
+checks = "no scenario differs from the table (DR-vv-003)"
+undo = "It writes nothing."
+
+[[command]]
+tool = "example_group.py"
+name = "example-group"
+usage = "python3 tools/example_group.py gen | check | keys"
+what = "The example group (docs/S8_INVENTORY.md D5): the small drive in tests/fixtures/example_group/ that CI drives the editing workflows on, cut from the converted design: one branch (the group fdir with its frame, mount and three nodes with methods), the flight software's parameter-table block, the case ais_3u, a baseline release sealed by tools/convert_2_0.py, and three TEST keys (an owner, a node engineer, a second person) registered as member keys, their passphrases in the fixture's README. gen writes it, check says whether the committed folder is what gen would make, keys makes the keys that are missing."
+steps = ["convert the design into a temporary folder", "cut the groups fdir and fsw to the nodes kept and reseal their baseline releases", "register the three test keys in fdir's group file and set its subsystem engineer", "copy the case, the empty folders with their notes and the keys; write the README", "check every file against the schema"]
+reads = ["design/tree_2_0.toml", "design/revisions_2_0.toml", "tests/fixtures/example_group/keys/"]
+writes = ["tests/fixtures/example_group/"]
+runs = ["tools/convert_2_0.py", "node design/js/tnkeys_cli.mjs make-key"]
+checks = "tests/test_example_group.py: every file and release sound, design_build builds it, the keys open with the README's passphrases, the committed folder equals gen's"
+undo = "git checkout tests/fixtures/example_group. gen replaces the folder; the keys are kept once made."

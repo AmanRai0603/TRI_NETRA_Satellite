@@ -46,8 +46,8 @@ from pipeline_base import (
     BIN, CACHE, CANDIDATES, DOWN, FAMILIES, FLOW_SIGMA_MIN,
     GYRO_MIN, IMPROVE, LAMBDA_MAX, LAMBDA_MIN, MS, NODES,
     OUT, P, PIPE, ROOT, SCALE_MAX, SCALE_MIN,
-    SLOT, TUNE, UP, auth_part, case_bytes, cls,
-    fam_violation, jl_, rate_violation, sha, split_alg, tune_grid,
+    SLOT, TUNE, UP, case_bytes, cls,
+    jl_, sha, split_alg, tune_grid,
     usable, write,
 )
 from pipeline_design import (
@@ -55,7 +55,7 @@ from pipeline_design import (
     run_job,
 )
 from pipeline_verify import (
-    node_certify, node_dispatch, node_family_missions, node_faults, node_mc, node_robust, node_select,
+    node_certify, node_dispatch, node_family_missions, node_faults, node_mc, node_robust, node_robust_check, node_select,
     node_soft_oils, select_pick,
 )
 from pipeline_ledger import (
@@ -67,11 +67,11 @@ __all__ = [
     'BIN', 'CACHE', 'CANDIDATES', 'DOWN', 'FAMILIES', 'FLOW_SIGMA_MIN',
     'GYRO_MIN', 'IMPROVE', 'LAMBDA_MAX', 'LAMBDA_MIN', 'MS', 'NODES',
     'OUT', 'P', 'PAPER', 'PIPE', 'ROOT', 'SCALE_MAX',
-    'SCALE_MIN', 'SLOT', 'TUNE', 'UP', 'auth_part', 'case_bytes',
-    'cls', 'fam_violation', 'jl_', 'ledger', 'literature_table', 'node_assess',
+    'SCALE_MIN', 'SLOT', 'TUNE', 'UP', 'case_bytes',
+    'cls', 'jl_', 'ledger', 'literature_table', 'node_assess',
     'node_certify', 'node_converge', 'node_dispatch', 'node_family_missions', 'node_faults', 'node_key', 'node_matrix',
     'node_mc', 'node_robust', 'node_select', 'node_size', 'node_soft_oils', 'product_blob',
-    'rate_violation', 'run_job', 'select_pick', 'sha', 'split_alg', 'tune_grid', 'usable',
+    'run_job', 'select_pick', 'sha', 'split_alg', 'tune_grid', 'usable',
     'write',
 ]
 
@@ -82,15 +82,48 @@ def run_case(case, a, modes, families, build):
     S = Steps("pipeline.py", "pipeline")
     state = PIPE / case
     state.mkdir(parents=True, exist_ok=True)
-    for old in state.glob("iter_*"):                    # a new loop starts from the laws as written
-        shutil.rmtree(old)
+    # A new loop starts from the laws as written, but the old iterations are only set aside until the
+    # first sizing succeeds: a case the sizing refuses leaves the store as it was.
+    held = state / ".held_iterations"
+    if held.exists():
+        shutil.rmtree(held)
+    olds = sorted(state.glob("iter_*"))
+    if olds:
+        held.mkdir()
+        for old in olds:
+            old.rename(held / old.name)
+    try:
+        node_size(case, 1, {"scale": {}})
+    except BaseException:
+        for f in state.glob("iter_*"):
+            shutil.rmtree(f)
+        if held.exists():
+            for old in held.iterdir():
+                old.rename(state / old.name)
+            held.rmdir()
+        raise
+    if held.exists():
+        shutil.rmtree(held)
     knobs, variants_on, history, log = {"scale": {}}, set(), {}, []
-    it, robust, first = 0, [], 1
-    for rpass in range(P("mc")["robustness_passes"] + 1):
+    it, robust, first, moves, refusal = 0, [], 1, 0, None
+    # the robustness passes: each move of node robust is flown and checked at the next pass (Y6); a move that did not help is
+    # undone and the loop flies the knobs it undid to again, which is not a move
+    while True:
       for it in range(first, a.max_iter + 1):
           print(f" iteration {it}: knobs {json.dumps(knobs)}")
           S(1, f"{case}, iteration {it}")
-          sized, sizing = node_size(case, it, knobs)
+          try:
+              sized, sizing = node_size(case, it, knobs)
+          except SystemExit as e:
+              # a node that refuses by name (no feasible design for the knobs the loop proposed) ends the loop as blocked: the
+              # iterations it has are written, with the refusal's text, and the steps that can run do
+              if not log:
+                  raise
+              refusal = f"iteration {it}: {e}"
+              log[-1]["blocked"] = list(log[-1]["blocked"]) + [f"refused: {refusal}"]
+              it, knobs = log[-1]["iteration"], log[-1]["knobs"]
+              print(f"  blocked: {refusal}")
+              break
           S(2, f"{case}, iteration {it}")
           tests = node_matrix(case, it, sized, modes, variants_on, [int(s) for s in a.seeds.split(",")], a.jobs, build, history.get("_tuned", []))
           S(3, f"{case}, iteration {it}")
@@ -98,7 +131,8 @@ def run_case(case, a, modes, families, build):
           S(4, f"{case}, iteration {it}")
           sel = node_select(case, res, sizing, modes, families)
           S(5, f"{case}, iteration {it}")
-          knobs2, variants2, changes, blocked = node_converge(case, res, knobs, variants_on, history, sizing["class"] == "fine", modes, sel)
+          knobs2, variants2, changes, blocked = node_converge(case, res, knobs, variants_on, history, sizing["class"] == "fine", modes, sel, sizing["demand"]["k_h"],
+                                                           size=lambda kn: node_size(case, "probe", kn)[1])
           entry = {"iteration": it, "knobs": knobs, "class": sizing["class"], "selected": sel["selected"], "status": sel["status"],
                    "feasible_options": sum(r["feasible"] for r in res.values()), "options": len(res), "changes": changes, "blocked": blocked,
                    "families": {f: {"feasible": v["feasible"], "gaps": v["gaps"], "budget": v["budget"]} for f, v in sel["families"].items()},
@@ -114,8 +148,10 @@ def run_case(case, a, modes, families, build):
           if not changes:
               break
           knobs, variants_on = knobs2, variants2
-      converged = not log[-1]["changes"]
+      converged = not log[-1]["changes"] and refusal is None
       sel["converged"], sel["iterations"], sel["knobs"] = converged, it, knobs
+      if refusal:
+          sel["refusal"] = refusal
       sel["class"] = sizing["class"]
       sel["sensors"] = [f["slot"] for f in json.loads((sized / "products" / f"SZ-{case}-{sel['selected']}.json").read_text())["fill"]
                         if f["slot"] not in ("coils", "wheels", "rings", "cmg", "vscmg", "rcs")]
@@ -126,7 +162,7 @@ def run_case(case, a, modes, families, build):
       print(f"  -> {sel['selected']} ({sel['status']}) with the fault campaign counted ({sel['fault_policy']})")
       # redundancy: a fluid-ring family that does not survive losing a ring gets the spare ring, and the
       # loop sizes, flies and converges again (its mass levers then work against the case budget)
-      knobs2, changes = node_redundancy(sel, knobs)
+      knobs2, changes = node_redundancy(sel, knobs, size=lambda kn: node_size(case, "probe", kn)[1]) if refusal is None else (knobs, [])
       if changes:
           robust.append({"after_iteration": it, "family": sel["selected"], "fault_gaps": sel["families"][sel["selected"]].get("fault_gaps", []),
                          "changes": changes, "blocked": []})
@@ -139,16 +175,27 @@ def run_case(case, a, modes, families, build):
       mc = node_mc(case, disp, sized, a.mc_runs, a.jobs) if a.mc_runs else None
       # robustness: a requirement the Monte Carlo breaks is a failure the loop must fix (node mc)
       fails = [x for x in (mc or {}).get("stats", []) if x["pass"] is False]
-      if not fails or not converged:
+      # Y6: did the last robustness move help? One that did not is undone, its lever closed, and its knobs flown again
+      if mc and history.get("_robust_last"):
+          knobs2, undone = node_robust_check(sel, fails, knobs, history)
+          if undone:
+              robust.append({"after_iteration": it, "family": sel["selected"], "mc_failing": {x["id"]: x["pass_rate"] for x in fails},
+                             "changes": undone, "blocked": [], "undone": undone})
+              print("  robustness: " + "; ".join(undone))
+              knobs, first = knobs2, it + 1
+              continue
+      if not fails or not converged or moves >= P("mc")["robustness_passes"]:
           break
       S(9, case)
-      knobs2, changes, blocked = node_robust(sel, fails, knobs, history)
+      # each move is sized first: one that breaks the mass budget is blocked and the family reported infeasible (DR-design-006)
+      knobs2, changes, blocked = node_robust(sel, fails, knobs, history, size=lambda kn: node_size(case, "robust", kn)[1])
       robust.append({"after_iteration": it, "family": sel["selected"], "mc_failing": {x["id"]: x["pass_rate"] for x in fails},
                      "changes": changes, "blocked": blocked})
       fl = ", ".join(f"{x['id']} ({100 * x['pass_rate']:.0f} % pass)" for x in fails)
       print(f"  robustness: Monte Carlo fails {fl}" + "".join(f"; change: {c}" for c in changes) + "".join(f"; blocked: {x}" for x in blocked))
       if not changes:
           break
+      moves += 1
       knobs, first = knobs2, it + 1
     sel["robustness"] = robust
     write(state / "selection.json", sel)

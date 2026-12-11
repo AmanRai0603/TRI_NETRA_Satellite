@@ -4,33 +4,55 @@
  * asils.fsw.step (the MATLAB twin) and fsw-rs (Rust). The shell owns the tick, the state and
  * the HAL; guidance is adcs_guid.c, the mode manager adcs_modes.c, FDIR adcs_fdir.c.
  * All state is in one static struct (adcs_fsw_int.h); adcs_fsw_init resets every field.
+ * The helpers of the step (adcs_ctl_*, adcs_alloc_*, adcs_orbit_acc) delegate to their translation of
+ * 06_step_laws.pc (fsw/alg/src/steplaws.c) on the records CtlState and CtlParams.
  * Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
  */
 #include <string.h>
 #include "adcs_fsw.h"
 #include "adcs_fsw_int.h"
+#include "adcs_alg_glue.h"
+#include "adcs_alg_id.h"          /* the algorithms' identity (tools/flight_build.py): the build id ends with it */
 
 /* bang-bang B-dot boundary layer: proportional gain inside it = BDOT_BL_GAIN x the B-dot gain */
 #define BDOT_BL_GAIN 4.0
 
 static fsw_t S;
 
-#define GNSS_R_MIN (0.9*ADCS_RE)                        /* a fix below this radius is refused */
-/* A star-tracker quaternion further than ST_NORM_TOL from unit length is not a reading. (Its
- * innovation is not gated: after a slew or a coast the filter's covariance is too small, and a
- * gate rejects the very updates that correct it; gating waits on a consistent filter.) */
-#define ST_NORM_TOL 1e-3
+/* the field model's refresh: at most once in this many seconds (a whole number of ticks, rounded up) */
+#define BREF_REFRESH_S 0.999
 
-/* two-body + J2 acceleration in J2000 (the pole of date is 0.4 deg off: second order on J2) */
-void adcs_orbit_acc(const adcs_real r[3], adcs_real mu, adcs_real a[3])
+/* a period in whole ticks (at least one): the rate groups count ticks, they do not compare times */
+static int ticks_of(double seconds, double dt) { int n = (int)floor(seconds/dt + 0.5); return n < 1 ? 1 : n; }
+
+/* A star-tracker quaternion further than fsw_param_st_norm_tol from unit length is not a reading: the filter's start and its updates both
+ * ask the design's estimation::st_plausible (F4). The tracker's update is gated on its own innovation (S6, DR-nav-002: fsw_param_mekf_gate_st,
+ * chi-square of 3 dof), as the vector updates are on their two (fsw_param_mekf_gate); the filter was shown consistent (TS2, fsw-rs/tests/consistency.rs),
+ * so a refusal is the measurement's fault, and mekf_rej_max refusals in a row are the filter's: it starts again. */
+
+/* two-body + J2 acceleration in J2000 (the pole of date is 0.4 deg off: second order on J2); no orbit to
+ * speak of, no acceleration (not a division by zero) */
+/* written from the design: steplaws::orbit_acc (fsw/alg) */
+void adcs_orbit_acc(const adcs_real r[3], adcs_real mu, adcs_real a[3]) { gl_o3(steplaws_orbit_acc(gl_v3(r), mu), a); }
+
+/* the star tracker's attitude with the aberration of starlight taken out (E2, DR-nav-001): estimation::st_corrected, the head's
+ * boresight bs (body), the onboard orbit's velocity when it holds one, the Earth's from the Sun model's derivative, per
+ * the flight parameter aberration_source (0: the attitude as it came) */
+/* written from the design: estimation::st_corrected (fsw/alg) */
+static void st_corrected(const adcs_real q[4], const adcs_real bs[3], double jd, int have_v, const adcs_real v[3], int source, adcs_real qc[4])
 {
-    adcs_real rn = adcs_norm3(r), r2, zr, k, f;
-    if (!(rn > 1.0)) { adcs_zero3(a); return; }         /* no orbit to speak of: no acceleration, not a division by zero */
-    r2 = rn*rn; zr = r[2]*r[2]/r2; k = -mu/(r2*rn);
-    f = -1.5*ADCS_J2*mu*ADCS_RE*ADCS_RE/(r2*r2*rn);
-    a[0] = k*r[0] + f*r[0]*(1 - 5*zr);
-    a[1] = k*r[1] + f*r[1]*(1 - 5*zr);
-    a[2] = k*r[2] + f*r[2]*(3 - 5*zr);
+    gl_o4(estimation_st_corrected(gl_v4(q), gl_v3(bs), jd, have_v != 0, gl_v3(v), (int64_t)source), qc);
+}
+
+/* nav's onboard orbit after the tick's step 1: the receiver's fix taken in (its gate, its frame, its age), else the orbit
+ * held carried one tick dt (two-body + J2 by velocity Verlet), else none */
+/* written from the design: navorbit::onboard_orbit (fsw/alg) */
+void adcs_onboard_orbit(const adcs_real r0[3], const adcs_real v0[3], int have, int ok, const adcs_real r_fix[3], const adcs_real v_fix[3],
+                        int ecef, double lat, double jd, double dt, double mu, const adcs_real eop[3], adcs_real r[3], adcs_real v[3], int *have_r)
+{
+    navorbit_onboard_orbit_out o = navorbit_onboard_orbit(gl_v3(r0), gl_v3(v0), have != 0, ok != 0, gl_v3(r_fix), gl_v3(v_fix), ecef != 0,
+                                                          lat, jd, dt, mu, gl_v3(eop));
+    gl_o3(o.r, r); gl_o3(o.v, v); *have_r = o.have_r ? 1 : 0;
 }
 
 static void set_gains(adcs_gains_t *g, int law, const double Kp[3], const double Kd[3], const double Ki[3], double Klqr[3][3],
@@ -58,8 +80,12 @@ int32_t adcs_fsw_init(const adcs_fsw_init_t *init)
     if (!adcs_modes_feasible(&S.p, S.p.start_mode) || (S.p.auto_next != ADCS_MODE_NONE && !adcs_modes_feasible(&S.p, S.p.auto_next))) return -13;
     for (i = 0; i < S.p.n_sched; i++) if (!adcs_modes_feasible(&S.p, S.p.sched_mode[i])) return -13;
     p = &S.p;
-    S.start_ns = init->start_ns;
-    S.mode = p->start_mode; S.t_st = -1e9; S.t_Bref = -1e9; S.last_ctrl = -1e9; S.es_t = -1e9;
+    S.start_ns = init->start_ns; S.last_ns = init->start_ns;
+    S.dt_ns = (int64_t)(p->dt*1e9 + 0.5); S.max_ns = (int64_t)(p->clock_step_max_s*1e9 + 0.5);
+    S.mode = p->start_mode; S.t_st = -1e9; S.k_bref = -1; S.k_ctrl = -1; S.k_es = -1;
+    S.n_mtq = ticks_of(p->mtq_period, p->dt); S.n_rcs = ticks_of(p->rcsd_period_s, p->dt); S.n_rw = ticks_of(p->rw_dt, p->dt);
+    S.meas_i = (int)floor(p->mtq_meas/p->dt + 0.5); S.meas_c = (int)ceil(p->mtq_meas/p->dt - 1e-9);
+    S.n_bref = ticks_of(BREF_REFRESH_S, p->dt); if (S.n_bref*p->dt < BREF_REFRESH_S - 1e-9) S.n_bref++;
     S.sigma = p->ss_sigma0; S.clean = 1;
     for (i = 0; i < 4; i++) { S.q_ref[i] = 0; S.gd.q_off[i] = p->gd_q_off[i]; S.gd.q_inertial[i] = p->gd_q_inertial[i]; }
     for (i = 0; i < 3; i++) {
@@ -99,128 +125,78 @@ int32_t adcs_fsw_init(const adcs_fsw_init_t *init)
 }
 
 /* ---------------- helpers of the step ---------------- */
-void adcs_ctl_mtq(fsw_t *st)
+/* the records of 06_step_laws.pc onto the flight software's state, field by field */
+static CtlState ctl_state(const fsw_t *st)
+{
+    CtlState c;
+    c.q = gl_v4(st->K.q); c.w_est = gl_v3(st->w_est); c.q_ref = gl_v4(st->q_ref); c.w_ref = gl_v3(st->w_ref);
+    c.i_q = gl_v3(st->I_q); c.tau_req = gl_v3(st->tau_req); c.mode = st->mode; c.s_prop = gl_v3(st->s_prop);
+    c.s_prop_ok = st->s_prop_ok != 0; c.cap = gl_v3(st->cap); c.hcap = gl_v3(st->hcap);
+    return c;
+}
+
+static void put_ctl_state(CtlState c, fsw_t *st)
+{
+    gl_o4(c.q, st->K.q); gl_o3(c.w_est, st->w_est); gl_o4(c.q_ref, st->q_ref); gl_o3(c.w_ref, st->w_ref);
+    gl_o3(c.i_q, st->I_q); gl_o3(c.tau_req, st->tau_req); st->mode = (uint8_t)c.mode; gl_o3(c.s_prop, st->s_prop);
+    st->s_prop_ok = c.s_prop_ok; gl_o3(c.cap, st->cap); gl_o3(c.hcap, st->hcap);
+}
+
+/* the parameters the laws read, the magnetic gains g_mtq among them */
+static CtlParams ctl_params(const fsw_t *st)
 {
     const adcs_params_t *p = &st->p;
-    adcs_real zero[3] = {0, 0, 0};
-    if (p->mtq_law == 0) {
-        adcs_mtq_pd(st->K.q, st->w_est, st->q_ref, st->w_ref, &st->g_mtq, st->tau_req);
-    } else if (p->mtq_law == 3) {             /* rate damping relative to the reference */
-        adcs_real qc[4], qe[4], A[3][3], wr[3]; int i;
-        adcs_qconj(st->q_ref, qc); adcs_qmult(qc, st->K.q, qe);
-        adcs_dcm(qe, A); adcs_mat3_vec(A, st->w_ref, wr);
-        for (i = 0; i < 3; i++) st->tau_req[i] = -st->g_mtq.Kd[i]*(st->w_est[i] - wr[i]);
-    } else if (p->mtq_law == 4) {             /* P1 Lovera & Astolfi 2004 */
-        adcs_mtq_lovera(st->K.q, st->w_est, st->q_ref, st->w_ref, st->p.J, p->mtq_eps, p->mtq_k1, p->mtq_k2, st->tau_req);
-    } else if (p->mtq_law == 5 ||             /* P4 Celani 2015; also P16 when the reference does not rotate */
-               (p->mtq_law == 6 && !adcs_mtq_avanzini(st->K.q, st->w_est, st->q_ref, st->w_ref, st->p.J, p->mtq_k16, p->mtq_lam16, st->tau_req))) {
-        adcs_mtq_celani(st->K.q, st->w_est, st->q_ref, st->w_ref, p->mtq_eps, p->mtq_k1, p->mtq_k2, st->tau_req);
-    } else if (p->mtq_law == 6) {             /* P16 Avanzini 2021: tau set by the call above */
-    } else if (p->mtq_law == 7) {             /* P8 Celani 2026 boresight */
-        adcs_real qc[4], qe[4], A[3][3], wr[3], we[3], e3[3], a[3]; int i;
-        adcs_qconj(st->q_ref, qc); adcs_qmult(qc, st->K.q, qe);
-        adcs_dcm(qe, A); adcs_mat3_vec(A, st->w_ref, wr);
-        for (i = 0; i < 3; i++) we[i] = st->w_est[i] - wr[i];
-        adcs_copy3(st->mode == ADCS_MODE_SUN_MTQ ? p->sun_axis : p->roll_axis, e3);
-        if (st->mode == ADCS_MODE_SUN_MTQ && st->s_prop_ok) adcs_unit(st->s_prop, a);
-        else adcs_mat3_vec(A, e3, a);
-        adcs_mtq_boresight(e3, a, we, p->sb_kp, p->sb_kd, st->tau_req);
-        if (st->mode == ADCS_MODE_NADIR_MTQ && p->sb_kroll > 0 && adcs_dot(e3, a) > p->sb_roll_gate) {
-            /* weak roll about the boresight: the power face p (made normal to e3) to its reference dcm(q_e) p */
-            adcs_real pa[3], pd[3], c[3], d, r;
-            d = adcs_dot(p->sun_axis, e3);
-            for (i = 0; i < 3; i++) pa[i] = p->sun_axis[i] - d*e3[i];
-            if (adcs_norm3(pa) > 1e-6) {
-                adcs_unit(pa, pa); adcs_mat3_vec(A, pa, pd); adcs_cross(pa, pd, c);
-                /* the roll angle itself (atan2): a sine form gives no torque near 180 deg, where the face starts */
-                r = p->sb_kroll*atan2(adcs_dot(c, e3), adcs_dot(pa, pd)) - p->sb_kdroll*adcs_dot(we, e3);
-                for (i = 0; i < 3; i++) st->tau_req[i] += r*e3[i];
-            }
-        }
-    } else if (p->mtq_law == 8) {             /* P3 TANGO frozen-Riccati LQR */
-        adcs_mtq_tango(st->K.q, st->w_est, st->q_ref, st->w_ref, st->p.mtq_Pth, st->p.mtq_Pw, st->tau_req);
-    } else {
-        adcs_control_law(st->K.q, st->w_est, st->q_ref, st->w_ref, st->I_q, p->mtq_period, &st->g_mtq, st->p.J, zero, zero, st->tau_req);
-    }
+    const adcs_gains_t *g = &st->g_mtq;
+    CtlParams c;
+    c.mtq_law = p->mtq_law; c.mtq_eps = p->mtq_eps; c.mtq_k1 = p->mtq_k1; c.mtq_k2 = p->mtq_k2; c.mtq_k16 = p->mtq_k16;
+    c.mtq_lam16 = p->mtq_lam16; c.sb_kp = p->sb_kp; c.sb_kd = p->sb_kd; c.sb_kroll = p->sb_kroll; c.sb_kdroll = p->sb_kdroll;
+    c.sb_roll_gate = p->sb_roll_gate; c.sun_axis = gl_v3(p->sun_axis); c.roll_axis = gl_v3(p->roll_axis);
+    c.mtq_pth = gl_m33(&p->mtq_Pth[0][0]); c.mtq_pw = gl_m33(&p->mtq_Pw[0][0]); c.mtq_period = p->mtq_period;
+    c.j = gl_m33(&p->J[0][0]); c.capture_deg = p->capture_deg; c.capture_rate_deg_s = p->capture_rate_deg_s;
+    c.sa_w_max_deg_s = p->sa_w_max_deg_s; c.sa_kd = p->sa_kd;
+    c.g_law = g->law; c.g_kp = gl_v3(g->Kp); c.g_kd = gl_v3(g->Kd); c.g_ki = gl_v3(g->Ki); c.g_klqr = gl_m33(&g->Klqr[0][0]);
+    c.g_lambda = g->lambda; c.g_phi = g->phi; c.g_gs = gl_v3(g->Gs); c.g_err_max = g->err_max; c.g_int_max = g->int_max;
+    return c;
 }
 
+/* the magnetic pointing law the registry selected (mtq_law) */
+/* written from the design: steplaws::ctl_mtq (fsw/alg) */
+void adcs_ctl_mtq(fsw_t *st) { put_ctl_state(steplaws_ctl_mtq(ctl_state(st), ctl_params(st)), st); }
+
+/* the large-error capture of the fine states; 1 when it ran */
+/* written from the design: steplaws::ctl_capture (fsw/alg) */
 int adcs_ctl_capture(fsw_t *st, const adcs_real Hdev[3])
 {
-    adcs_params_t *p = &st->p;
-    adcs_real qe[4], th, e[3], Jm, alpha, wmax, wref[3], wc[3], A[3][3], Jw[3], H[3], gy[3], x[3], kr, mincap, minh, sp;
-    int i;
-    if (st->mode == ADCS_MODE_SLEW_FINE || p->capture_deg <= 0) return 0;
-    adcs_qerr(st->q_ref, st->K.q, qe);
-    th = 2*acos(qe[3] > 1 ? 1 : qe[3]);
-    if (th < p->capture_deg*ADCS_D2R) return 0;
-    { adcs_real n = adcs_norm3(qe); if (n < 1e-12) n = 1e-12; adcs_scale3(qe, 1.0/n, e); }
-    Jm = p->J[0][0]; if (p->J[1][1] > Jm) Jm = p->J[1][1]; if (p->J[2][2] > Jm) Jm = p->J[2][2];
-    mincap = st->cap[0]; minh = st->hcap[0];
-    for (i = 1; i < 3; i++) { if (st->cap[i] < mincap) mincap = st->cap[i]; if (st->hcap[i] < minh) minh = st->hcap[i]; }
-    alpha = 0.5*mincap/Jm;
-    wmax = p->capture_rate_deg_s*ADCS_D2R; if (0.5*minh/Jm < wmax) wmax = 0.5*minh/Jm;
-    adcs_dcm(qe, A); adcs_mat3_vec(A, st->w_ref, wref);
-    sp = sqrt(2*alpha*th); if (wmax < sp) sp = wmax;
-    for (i = 0; i < 3; i++) wc[i] = wref[i] - e[i]*sp;
-    kr = 4*alpha/(wmax > 1e-6 ? wmax : 1e-6); if (kr > 0.5) kr = 0.5;
-    adcs_mat3_vec(p->J, st->w_est, Jw); adcs_add3(Jw, Hdev, H); adcs_cross(st->w_est, H, gy);
-    for (i = 0; i < 3; i++) x[i] = kr*(wc[i] - st->w_est[i]);
-    adcs_mat3_vec(p->J, x, st->tau_req);
-    adcs_add3(st->tau_req, gy, st->tau_req);
-    return 1;
+    steplaws_ctl_capture_out o = steplaws_ctl_capture(ctl_state(st), ctl_params(st), gl_v3(Hdev));
+    put_ctl_state(o.s, st);
+    return o.on ? 1 : 0;
 }
 
-void adcs_ctl_sun_acq(fsw_t *st, const adcs_real Hdev[3])
-{
-    adcs_params_t *p = &st->p;
-    adcs_real wmax = p->sa_w_max_deg_s*ADCS_D2R, wc[3] = {0, 0, 0}, s[3], c[3], a[3], Jw[3], H[3], gy[3], x[3], n;
-    int i;
-    adcs_copy3(p->sun_axis, a);
-    if (st->s_prop_ok) {
-        adcs_unit(st->s_prop, s);
-        adcs_cross(a, s, c);
-        if (adcs_dot(s, a) < -0.95) {
-            adcs_real ex[3] = {1, 0, 0}, ey[3] = {0, 1, 0};
-            adcs_cross(a, ex, c); if (adcs_norm3(c) < 0.1) adcs_cross(a, ey, c);
-            adcs_unit(c, c);
-        }
-        adcs_scale3(c, wmax/0.5, wc);
-        n = adcs_norm3(wc); if (n > wmax) adcs_scale3(wc, wmax/n, wc);
-    }
-    adcs_mat3_vec(p->J, st->w_est, Jw); adcs_add3(Jw, Hdev, H); adcs_cross(st->w_est, H, gy);
-    for (i = 0; i < 3; i++) x[i] = p->sa_kd*(wc[i] - st->w_est[i]);
-    adcs_mat3_vec(p->J, x, st->tau_req);
-    adcs_add3(st->tau_req, gy, st->tau_req);
-}
+/* the rotor Sun acquisition */
+/* written from the design: steplaws::ctl_sun_acq (fsw/alg) */
+void adcs_ctl_sun_acq(fsw_t *st, const adcs_real Hdev[3]) { put_ctl_state(steplaws_ctl_sun_acq(ctl_state(st), ctl_params(st), gl_v3(Hdev)), st); }
 
+/* the rotor commands for a torque (commands of rotors not set keep their value) */
+/* written from the design: steplaws::alloc_rotors (fsw/alg) */
 void adcs_alloc_rotors(fsw_t *st, const adcs_real tau_rot[3], adcs_real A[3][8], adcs_real cmd_r[NR], adcs_real cmd_g[NG])
 {
     const adcs_params_t *p = &st->p;
-    adcs_real Af[3][8], Pi[8][3];
-    int fixed[NR], nf = 0, i, k;
-    for (i = 0; i < p->nr; i++) if (p->rot_gi[i] == 0 && !st->rot_failed[i]) fixed[nf++] = i;
-    if (nf > 0) {
-        for (i = 0; i < nf; i++) for (k = 0; k < 3; k++) Af[k][i] = A[k][fixed[i]];
-        adcs_pinv_rows(Af, nf, Pi);
-        for (i = 0; i < nf; i++) cmd_r[fixed[i]] = -(Pi[i][0]*tau_rot[0] + Pi[i][1]*tau_rot[1] + Pi[i][2]*tau_rot[2]);
-    }
-    if (p->ng > 0) {
-        adcs_real hdot[NR];
-        int wheels = 0;
-        for (i = 0; i < p->nr; i++) if (p->rot_kind[i] == 3) wheels = 1;
-        adcs_steer_sr(tau_rot, A, st->z.h, p, wheels, cmd_g, hdot);
-        if (wheels)
-            for (i = 0; i < p->nr; i++) if (p->rot_gi[i] > 0) cmd_r[i] = hdot[i] - p->cmg_k_null*(st->z.h[i] - p->rot_h0[i]);
-    }
+    pc_a3a8f a = {{{{0}}}};
+    steplaws_alloc_rotors_out o;
+    int i, k;
+    for (k = 0; k < 3; k++) for (i = 0; i < p->nr && i < NR; i++) a.v[k].v[i] = A[k][i];
+    o = steplaws_alloc_rotors(gl_v3(tau_rot), a, gl_v8(cmd_r), gl_v4(cmd_g), p->nr, p->ng, gl_u8(p->rot_gi), gl_u8(p->rot_kind),
+                              gl_b8(st->rot_failed), gl_v8(st->z.h), gl_m43(&p->gim_axis[0][0]), p->gim_rate_max, p->cmg_lam0,
+                              p->cmg_mu, p->cmg_k_null, gl_v8(p->rot_h0), gl_v8(p->rot_tmax), gl_v8(p->rot_hmax));
+    gl_o8(o.cmd_r, cmd_r); gl_o4(o.cmd_g, cmd_g);
 }
 
+/* the rotor command outside the fine states */
+/* written from the design: steplaws::alloc_idle (fsw/alg) */
 void adcs_alloc_idle(fsw_t *st, adcs_real cmd_r[NR], int zero_cmg)
 {
-    int i;
-    for (i = 0; i < st->p.nr; i++) {
-        cmd_r[i] = -0.2*(st->z.h[i] - st->h_t_rot[i]);
-        if (zero_cmg && st->p.rot_gi[i] > 0 && st->p.rot_kind[i] == 2) cmd_r[i] = 0;
-    }
+    gl_o8(steplaws_alloc_idle(gl_v8(cmd_r), st->p.nr, gl_v8(st->z.h), gl_v8(st->h_t_rot), gl_u8(st->p.rot_gi), gl_u8(st->p.rot_kind),
+                              zero_cmg != 0), cmd_r);
 }
 
 /* ---------------- one tick ---------------- */
@@ -228,111 +204,135 @@ int32_t adcs_fsw_step(uint64_t now_ns)
 {
     adcs_params_t *p = &S.p;
     adcs_meas_t *z = &S.z;
-    double dt, phase;
-    int first, i, nr, ng;
-    adcs_real m_body[3], cmd_r[NR], cmd_g[NG], duty[NC];
+    double dt;
+    int mi, first, i, nr, ng;
+    adcs_real m_body[3], cmd_r[NR], cmd_g[NG], duty[NC], eop[3];
     if (!S.ready) return -1;
     dt = p->dt; nr = p->nr; ng = p->ng;
-    S.t = (double)(now_ns - S.start_ns)*1e-9;
-    S.jd = p->jd0 + S.t/86400.0;
+    eop[0] = p->eop_dut1; eop[1] = p->eop_xp; eop[2] = p->eop_yp;       /* the Earth orientation the ground uplinked (TC 0x02), at this tick */
     adcs_drv_read(p, z);
+    /* 0 the onboard clock (clocktime): the time since the blob's date is the clock's step, held when it goes back and refused when
+     * it jumps past the bound (the first reading is the baseline, taken as it comes), then the fix's date when it holds one; the
+     * schedule entries a restored date has passed are done */
+    {
+        clocktime_clock_advance_out a = clocktime_clock_advance((int64_t)(now_ns - S.last_ns), S.dt_ns, S.have_clk ? S.max_ns : INT64_MAX);
+        clocktime_clock_adopt_out ad;
+        S.last_ns = now_ns; S.have_clk = 1;
+        if (a.kind == 1) S.clk_held++; else if (a.kind == 2) S.clk_refused++;
+        S.clk_ns += a.adv_ns;
+        ad = clocktime_clock_adopt(S.clk_ns, z->gps_t_ok != 0, z->gps_jd, p->jd0);
+        if (ad.adopted) {
+            int forward = ad.t_new_ns > S.clk_ns;
+            S.clk_ns = ad.t_new_ns; S.clk_adopted++;
+            if (forward) S.sched_i = (int)clocktime_clock_sched_skip((double)S.clk_ns*1e-9, S.sched_i, p->n_sched, gl_v8(p->sched_t));
+        }
+    }
+    S.t = (double)S.clk_ns*1e-9;
+    S.jd = p->jd0 + S.t/86400.0;
     adcs_fdir_sensors(&S, dt);
 
-    /* 1 onboard orbit (02): the GNSS fix, else two-body + J2 by velocity Verlet */
-    /* a fix inside the Earth is not a fix: it is dropped and the orbit is propagated as without one */
-    if (z->gps_ok && adcs_norm3(z->r) > GNSS_R_MIN) {
-        double L = p->gps_latency;   /* the fix is the state L seconds ago */
-        if (p->gnss_ecef) {          /* receiver fix in ECEF: r = C' r_e, v = C' (v_e + w_E x r_e), C at the fix's epoch */
-            adcs_real C[3][3], wr[3], ve[3], we[3] = {0, 0, ADCS_OMEGA_E};
-            adcs_eci2ecef(S.jd - L/86400.0, C);
-            adcs_cross(we, z->r, wr); adcs_add3(z->v, wr, ve);
-            adcs_mat3t_vec(C, z->r, S.r); adcs_mat3t_vec(C, ve, S.v);
-        } else { adcs_copy3(z->r, S.r); adcs_copy3(z->v, S.v); }
-        if (L > 0) {                 /* carried forward to now: one Verlet step of L */
-            adcs_real a0[3], a1[3];
-            adcs_orbit_acc(S.r, p->mu, a0);
-            for (i = 0; i < 3; i++) S.r[i] += S.v[i]*L + 0.5*a0[i]*L*L;
-            adcs_orbit_acc(S.r, p->mu, a1);
-            for (i = 0; i < 3; i++) S.v[i] += 0.5*(a0[i] + a1[i])*L;
-        }
-        S.have_r = 1;
-    } else if (S.have_r) {
-        adcs_real a0[3], a1[3];
-        adcs_orbit_acc(S.r, p->mu, a0);
-        for (i = 0; i < 3; i++) S.r[i] += S.v[i]*dt + 0.5*a0[i]*dt*dt;
-        adcs_orbit_acc(S.r, p->mu, a1);
-        for (i = 0; i < 3; i++) S.v[i] += 0.5*(a0[i] + a1[i])*dt;
-    }
+    /* 1 onboard orbit (02): nav's (navorbit::onboard_orbit): the GNSS fix (a fix inside the Earth is none; one in ECEF
+     * taken to J2000 at its epoch; a late one carried forward by its age), else two-body + J2 by velocity Verlet */
+    adcs_onboard_orbit(S.r, S.v, S.have_r, z->gps_ok, z->r, z->v, p->gnss_ecef, p->gps_latency, S.jd, dt, p->mu, eop, S.r, S.v, &S.have_r);
 
     /* 2 estimation */
     adcs_sun_model(S.jd, S.gd.sun_eci);
     if (p->gd_yaw_flip && S.have_r) adcs_yaw_flip(&S.gd, S.r, S.v, p->gd_flip_hyst);
-    phase = fmod(S.t + 1e-9, p->mtq_period);
-    first = phase < dt - 1e-9;
+    mi = (int)(S.tick % (uint64_t)S.n_mtq);               /* the tick's place in the coil cycle: an integer, whatever the clock says */
+    first = mi == 0;
     if (first) S.mag_done = 0;
-    if (z->es_ok) { adcs_copy3(z->nadir, S.es_n); S.es_t = S.t; }
-    if (first && S.have_r && (S.t - S.t_Bref) >= 0.999) {
+    if (z->es_ok) { adcs_copy3(z->nadir, S.es_n); S.k_es = (int64_t)S.tick; }
+    if (first && S.have_r && (S.k_bref < 0 || (int64_t)S.tick - S.k_bref >= S.n_bref)) {
         if (!S.gh_ok || fabs(S.jd - S.gh_jd) > 1.0) { adcs_igrf_gh(adcs_decyear(S.jd), S.gh); S.gh_ok = 1; S.gh_jd = S.jd; }
-        adcs_field_eci(S.r, S.jd, S.gh, p->igrf_nmax, S.Bref); S.bref_ok = 1; S.t_Bref = S.t;
+        adcs_field_eci(S.r, S.jd, eop, S.gh, p->igrf_nmax, S.Bref); S.bref_ok = 1; S.k_bref = (int64_t)S.tick;
     }
     if (!(S.mode == ADCS_MODE_DETUMBLE || S.mode == ADCS_MODE_DETUMBLE_RCS || S.mode == ADCS_MODE_SPINUP || S.mode == ADCS_MODE_SUN_SPIN)) {
         if (!S.ad_ok) {
+            int h = 0, refused = 0, found = 0;
             if (p->has_st && z->st_ok) {
-                adcs_real q0[4]; int h = 0;
-                while (h < p->n_heads && !z->st_valid[h]) h++;
-                adcs_latency(z->q_st[h], z->w, p->st_latency, q0);
+                {   /* estimation::st_head (fsw/alg): the first configured head whose reading is plausible, and how many valid frames were not */
+                    pc_a2a4f qh = {{{{0}}}}; pc_a2b vh = {{0}}; estimation_st_head_out sh; int hh;
+                    for (hh = 0; hh < 2; hh++) { qh.v[hh] = gl_v4(z->q_st[hh]); vh.v[hh] = z->st_valid[hh] != 0; }
+                    sh = estimation_st_head(qh, vh, p->n_heads, p->st_norm_tol);
+                    h = (int)sh.h; refused = (int)sh.refused; found = sh.found ? 1 : 0;
+                }
+                S.st_refused += (uint32_t)refused;
+            }
+            S.rej[0] = S.rej[1] = S.rej[2] = S.rej[3] = 0;
+            if (found) {
+                adcs_real q0[4], qa[4];
+                st_corrected(z->q_st[h], p->st_bs[h], S.jd, S.have_r, S.v, p->aberration_source, qa);
+                adcs_latency(qa, z->w, p->st_latency, q0);
                 adcs_mekf_init(&S.K, q0, 1e-3, 2e-4, p->gyro_arw, p->gyro_rrw);
                 S.ad_ok = 1; S.t_st = S.t;
             } else if (z->sun_ok && z->mag_ok && S.clean && S.bref_ok) {
                 adcs_real q0[4];
-                if (adcs_triad(z->sun, z->B, S.gd.sun_eci, S.Bref, q0) == 0) {       /* Sun and field not parallel */
-                    adcs_mekf_init(&S.K, q0, 0.05, 2e-4, p->gyro_arw, p->gyro_rrw);
+                if (adcs_triad(z->sun, z->B, S.gd.sun_eci, S.Bref, p->triad_sin_min, q0) == 0) {       /* the Sun and the field far enough apart */
+                    /* the start's covariance is the geometry's (Shuster and Oh 1981): the Sun's noise and the field's, as the updates use them */
+                    adcs_real Bn = adcs_norm3(z->B), e = p->mekf_mag_err_T/(Bn > 1e-9 ? Bn : 1e-9);
+                    pc_a3a3f pa = estimation_triad_cov(gl_v3(z->sun), gl_v3(z->B), p->mekf_sig_sun, sqrt(p->mekf_sig_mag*p->mekf_sig_mag + e*e));
+                    estimation_mekf_init_cov_out ic = estimation_mekf_init_cov(gl_v4(q0), pa, 2e-4);
+                    gl_o4(ic.q, S.K.q); gl_o3(ic.b, S.K.b); gl_om66(ic.p, &S.K.P[0][0]); S.K.arw = p->gyro_arw; S.K.rrw = p->gyro_rrw;
                     S.ad_ok = 1;
                 }
             }
         } else {
-            adcs_mekf_predict(&S.K, z->w, dt);
+            adcs_mekf_predict(&S.K, z->w, dt, S.gyro_quiet);
             if (p->has_st && z->st_ok) {
-                int h;
+                int h, ok;
                 for (h = 0; h < p->n_heads; h++) {
-                    const adcs_real *qs = z->q_st[h];
-                    adcs_real qn = sqrt(qs[0]*qs[0] + qs[1]*qs[1] + qs[2]*qs[2] + qs[3]*qs[3]);
-                    if (z->st_valid[h] && fabs(qn - 1.0) < ST_NORM_TOL) {         /* a unit quaternion, or no reading */
-                        adcs_real wb[3], ql[4], bs[3];
+                    int plausible = estimation_st_plausible(gl_v4(z->q_st[h]), z->st_valid[h] != 0, h, p->n_heads, p->st_norm_tol);
+                    if (z->st_valid[h] && !plausible) S.st_refused++;                  /* counted, not taken */
+                    if (plausible) {                                                    /* a unit quaternion, or no reading */
+                        adcs_real wb[3], ql[4], bs[3], qa[4];
                         adcs_sub3(z->w, S.K.b, wb);
-                        adcs_latency(z->q_st[h], wb, p->st_latency, ql);
                         for (i = 0; i < 3; i++) bs[i] = p->st_bs[h][i];
-                        (void)adcs_mekf_quat(&S.K, ql, p->st_noise_cross*p->mekf_meas_scale, p->st_noise_roll*p->mekf_meas_scale, bs, 0.0);
+                        st_corrected(z->q_st[h], bs, S.jd, S.have_r, S.v, p->aberration_source, qa);
+                        adcs_latency(qa, wb, p->st_latency, ql);
+                        /* S6 (DR-nav-002): the update is gated on its own innovation, chi-square of 3 dof; a refused frame is counted, and
+                         * mekf_rej_max in a row mean the filter, not the tracker, has diverged: it starts again (from the tracker) */
+                        ok = adcs_mekf_quat(&S.K, ql, p->st_noise_cross*p->mekf_meas_scale, p->st_noise_roll*p->mekf_meas_scale, bs, p->mekf_gate_st);
+                        S.rej[3] = ok ? 0 : S.rej[3] + 1;
                     }
                 }
+                if (p->mekf_rej_max > 0 && S.rej[3] >= p->mekf_rej_max) { S.ad_ok = 0; S.rej[3] = 0; S.reinits++; }
                 S.t_st = S.t;
-            } else if (p->has_st && S.t - S.t_st < p->st_coast_s) {
-                /* short star-tracker outage: coast on the gyro */
+            } else if (p->has_st && estimation_st_coasting(S.t, S.t_st, p->st_coast_s, S.gyro_quiet != 0)) {
+                /* short star-tracker outage: coast on the gyro (a quiet gyro ends it: estimation::st_coasting) */
             } else {
                 /* vector updates once per coil cycle; the field on the first clean tick of the cycle (the
                  * coils are off from the cycle start, and the magnetometer sees the previous tick's dipole) */
-                int tried = 0, took = 0;
-                if (z->sun_ok && first) { tried++; took += adcs_mekf_vector(&S.K, z->sun, S.gd.sun_eci, p->mekf_sig_sun, p->mekf_gate); }
+                int tried = 0, took = 0, ok;
+                if (z->sun_ok && first) { tried++; ok = adcs_mekf_vector(&S.K, z->sun, S.gd.sun_eci, p->mekf_sig_sun, p->mekf_gate); took += ok; S.rej[0] = ok ? 0 : S.rej[0] + 1; }
                 if (S.clean && !S.mag_done && S.bref_ok && z->mag_ok) {
                     adcs_real Bn = adcs_norm3(z->B), e = p->mekf_mag_err_T/(Bn > 1e-9 ? Bn : 1e-9);
                     S.mag_done = 1; tried++;
-                    took += adcs_mekf_vector(&S.K, z->B, S.Bref, sqrt(p->mekf_sig_mag*p->mekf_sig_mag + e*e), p->mekf_gate);
+                    ok = adcs_mekf_vector(&S.K, z->B, S.Bref, sqrt(p->mekf_sig_mag*p->mekf_sig_mag + e*e), p->mekf_gate); took += ok; S.rej[1] = ok ? 0 : S.rej[1] + 1;
                 }
-                if (first && S.have_r && S.t - S.es_t < p->mtq_period) {    /* latest Earth-sensor sample of the cycle */
+                if (first && S.have_r && S.k_es >= 0 && (int64_t)S.tick - S.k_es < S.n_mtq) {    /* latest Earth-sensor sample of the cycle */
                     adcs_real nr_[3], sg = p->es_noise > 1e-3 ? p->es_noise : 1e-3;
                     adcs_scale3(S.r, -1.0, nr_);
-                    tried++; took += adcs_mekf_vector(&S.K, S.es_n, nr_, 2*sg, p->mekf_gate);
-                    S.es_t = -1e9;
+                    tried++; ok = adcs_mekf_vector(&S.K, S.es_n, nr_, 2*sg, p->mekf_gate); took += ok; S.rej[2] = ok ? 0 : S.rej[2] + 1;
+                    S.k_es = -1;
                 }
-                /* every update gated for mekf_rej_max in a row: the estimate has diverged, re-initialise */
+                /* every update gated for mekf_rej_max in a row, or one sensor's alone (G1: each sensor counts its own rejections, and
+                 * another sensor's accepted update does not reset them): the estimate has diverged, re-initialise */
                 if (tried) { if (took) S.n_rej = 0; else S.n_rej += tried; }
-                if (p->mekf_rej_max > 0 && S.n_rej >= p->mekf_rej_max) { S.ad_ok = 0; S.n_rej = 0; }
+                if (p->mekf_rej_max > 0 && (S.n_rej >= p->mekf_rej_max || S.rej[0] >= p->mekf_rej_max || S.rej[1] >= p->mekf_rej_max || S.rej[2] >= p->mekf_rej_max)) {
+                    S.ad_ok = 0; S.n_rej = 0; S.reinits++;
+                }
             }
         }
     }
     {   /* rate for the controllers: bias removed, first-order low-pass */
         adcs_real wr[3], a = dt/(p->rate_lpf_s + dt);
-        if (S.ad_ok) adcs_sub3(z->w, S.K.b, wr); else adcs_copy3(z->w, wr);
+        if (S.ad_ok) {
+            adcs_sub3(z->w, S.K.b, wr);
+            /* a quiet gyro gives no rate: the attitude's change does (estimation::att_rate), the loops need a damping term */
+            if (S.gyro_quiet && S.qp_ok) gl_o3(estimation_att_rate(gl_v4(S.q_prev), gl_v4(S.K.q), dt), wr);
+            for (i = 0; i < 4; i++) S.q_prev[i] = S.K.q[i];
+            S.qp_ok = 1;
+        } else { adcs_copy3(z->w, wr); S.qp_ok = 0; }
         if (p->rate_lpf_s <= 0) adcs_copy3(wr, S.w_est);
         else for (i = 0; i < 3; i++) S.w_est[i] += a*(wr[i] - S.w_est[i]);
     }
@@ -349,12 +349,12 @@ int32_t adcs_fsw_step(uint64_t now_ns)
     for (i = 0; i < NC; i++) duty[i] = 0;
     switch (S.mode) {
     case ADCS_MODE_DETUMBLE:
-        if (phase < p->mtq_meas + dt/2) {
+        if (mi <= S.meas_i) {
             adcs_zero3(m_body);
             if (first) { adcs_zero3(S.bsum); adcs_zero3(S.bsum_raw); S.bn = 0; }
             if (z->mag_ok) { adcs_real u[3]; adcs_unit(z->B, u); adcs_add3(S.bsum, u, S.bsum); adcs_add3(S.bsum_raw, z->B, S.bsum_raw); S.bn++; }
-            if (fabs(phase - p->mtq_meas) < dt/2 && S.bn == 0) { S.b1_ok = 0; S.B1raw_ok = 0; }   /* no field this cycle: no dipole, no rate across the gap */
-            else if (fabs(phase - p->mtq_meas) < dt/2) {
+            if (mi == S.meas_i && S.bn == 0) { S.b1_ok = 0; S.B1raw_ok = 0; S.wbd_ok = 0; }   /* no field this cycle: no dipole, no rate across the gap */
+            else if (mi == S.meas_i) {
                 adcs_real b[3];
                 int law = p->bdot_law;
                 adcs_scale3(S.bsum, 1.0/S.bn, b); adcs_unit(b, b);
@@ -389,6 +389,8 @@ int32_t adcs_fsw_step(uint64_t now_ns)
                 if (m_body[0] != 0 || m_body[1] != 0 || m_body[2] != 0) {
                     adcs_sub3(m_body, p->m_res_est, m_body); adcs_sat_dipole(m_body, p->m_max);
                 }
+                /* the B-dot rate estimate of the cycle, the detumble exit's rate without a healthy gyro (DR-gdn-003: modes::bdot_rate) */
+                S.wbd_ok = S.b1_ok; if (S.b1_ok) S.wbd = modes_bdot_rate(gl_v3(b), gl_v3(S.b1), p->mtq_period);
                 adcs_copy3(b, S.b1); S.b1_ok = 1;
             }
         }
@@ -397,7 +399,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
 
     case ADCS_MODE_DETUMBLE_RCS: {
         double Tc = p->rcsd_period_s;
-        if (p->nc > 0 && (!S.rcs_left_ok || fmod(S.t + 1e-9, Tc) < dt - 1e-9)) {
+        if (p->nc > 0 && (!S.rcs_left_ok || S.tick % (uint64_t)S.n_rcs == 0)) {
             for (i = 0; i < NC; i++) S.rcs_left[i] = 0;
             S.rcs_left_ok = 1;
             if (adcs_norm3(S.w_est) > p->rcsd_deadband_deg_s*ADCS_D2R) {
@@ -419,7 +421,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
     case ADCS_MODE_NADIR_MTQ:
     case ADCS_MODE_SUN_MTQ:
         if (first) adcs_zero3(m_body);
-        else if (fabs(phase - p->mtq_meas) < dt/2 && S.ad_ok && S.have_r) {
+        else if (mi == S.meas_i && S.ad_ok && S.have_r) {
             adcs_real wd[3], qc[4], qe[4], A[3][3], wr[3], we[3], wen;
             adcs_guidance(adcs_guid_kind(S.mode), S.r, S.v, S.t, &S.gd, S.q_ref, S.w_ref, wd);
             /* hand-over (05_control.md): from a spinning body the rate error is damped first with the
@@ -452,25 +454,32 @@ int32_t adcs_fsw_step(uint64_t now_ns)
                 adcs_torque2dipole(S.tau_req, z->B, p->m_max, m_body);
             }
             adcs_sub3(m_body, p->m_res_est, m_body); adcs_sat_dipole(m_body, p->m_max);
-        } else if (phase < p->mtq_meas) adcs_zero3(m_body);
+        } else if (mi == S.meas_i && !S.ad_ok) {
+            /* no attitude: damp the rate (DR-fdir-002, G4: steplaws::damp_dipole) */
+            gl_o3(steplaws_damp_dipole(gl_v3(S.w_est), gl_v3(z->B), p->bdot_k), m_body);
+            adcs_sub3(m_body, p->m_res_est, m_body); adcs_sat_dipole(m_body, p->m_max);
+        } else if (mi < S.meas_c) adcs_zero3(m_body);
         break;
 
     case ADCS_MODE_NADIR_FINE: case ADCS_MODE_TARGET_FINE: case ADCS_MODE_SLEW_FINE:
     case ADCS_MODE_SUN_FINE: case ADCS_MODE_SUN_ACQ_ROTOR: {
-        int acq = S.mode == ADCS_MODE_SUN_ACQ_ROTOR, ctl_ok = S.ad_ok || acq;
+        int acq = S.mode == ADCS_MODE_SUN_ACQ_ROTOR, damp = !acq && !S.ad_ok, ctl_ok = S.ad_ok || acq || damp;   /* damp: no attitude, the rate is damped (G4) */
         adcs_real A[3][8], Hdev[3] = {0, 0, 0}, dH[3], tau_rcs[3] = {0, 0, 0}, tau_coil[3] = {0, 0, 0}, tr[3];
         adcs_rotor_axes(p, z->delta, A);
         for (i = 0; i < nr; i++) { Hdev[0] += A[0][i]*z->h[i]; Hdev[1] += A[1][i]*z->h[i]; Hdev[2] += A[2][i]*z->h[i]; }
         adcs_fdir_rotors(&S, dt);
         /* control law at the control rate */
-        if (acq && S.t - S.last_ctrl >= p->rw_dt - 1e-9) { adcs_ctl_sun_acq(&S, Hdev); S.last_ctrl = S.t; }
-        else if (!acq && S.ad_ok && S.have_r && S.t - S.last_ctrl >= p->rw_dt - 1e-9) {
+        if (acq && (S.k_ctrl < 0 || (int64_t)S.tick - S.k_ctrl >= S.n_rw)) { adcs_ctl_sun_acq(&S, Hdev); S.k_ctrl = (int64_t)S.tick; }
+        else if (!acq && S.ad_ok && S.have_r && (S.k_ctrl < 0 || (int64_t)S.tick - S.k_ctrl >= S.n_rw)) {
             adcs_real wd[3];
             adcs_guidance(adcs_guid_kind(S.mode), S.r, S.v, S.t, &S.gd, S.q_ref, S.w_ref, wd);
             S.capturing = adcs_ctl_capture(&S, Hdev);
             if (S.capturing) adcs_zero3(S.I_q);
             else adcs_control_law(S.K.q, S.w_est, S.q_ref, S.w_ref, S.I_q, p->rw_dt, &S.g_rw, p->J, Hdev, wd, S.tau_req);
-            S.last_ctrl = S.t;
+            S.k_ctrl = (int64_t)S.tick;
+        } else if (damp && (S.k_ctrl < 0 || (int64_t)S.tick - S.k_ctrl >= S.n_rw)) {
+            gl_o3(steplaws_damp_torque(gl_v3(S.g_rw.Kd), gl_v3(S.w_est)), S.tau_req);      /* DR-fdir-002, G4 */
+            adcs_zero3(S.I_q); S.k_ctrl = (int64_t)S.tick;
         }
         /* momentum management */
         adcs_sub3(Hdev, S.H_t, dH);
@@ -479,7 +488,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
             else if (adcs_norm3(dH) < S.dump_lo) S.rcs_dumping = 0;
         }
         if (first) adcs_zero3(m_body);
-        else if (fabs(phase - p->mtq_meas) < dt/2) {
+        else if (mi == S.meas_i) {
             adcs_real m[3] = {0, 0, 0}, mi[3];
             if (!S.has_rcs_dump) adcs_dump(Hdev, S.H_t, z->B, p->dump_k, p->m_max, m);
             if (p->alloc == 1 && ctl_ok) { adcs_torque2dipole(S.tau_req, z->B, p->m_max, mi); adcs_add3(m, mi, m); }
@@ -501,7 +510,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
             }
             adcs_sub3(m, p->m_res_est, m_body); adcs_sat_dipole(m_body, p->m_max);
             adcs_copy3(z->B, S.B_dump);
-        } else if (phase < p->mtq_meas) adcs_zero3(m_body);
+        } else if (mi < S.meas_c) adcs_zero3(m_body);
         /* thrusters: assist and dumping */
         if (p->nc > 0 && ctl_ok) {
             adcs_real req[3] = {0, 0, 0};
@@ -519,7 +528,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
         if (m_body[0] != 0 || m_body[1] != 0 || m_body[2] != 0) {
             adcs_real mm[3]; adcs_add3(m_body, p->m_res_est, mm); adcs_cross(mm, S.B_dump, tau_coil);
         }
-        if (ctl_ok && (S.have_r || acq) && nr > 0) {
+        if (ctl_ok && (S.have_r || acq || damp) && nr > 0) {
             for (i = 0; i < 3; i++) tr[i] = S.tau_req[i] - tau_coil[i] - tau_rcs[i];
             adcs_alloc_rotors(&S, tr, A, cmd_r, cmd_g);
         }
@@ -529,12 +538,12 @@ int32_t adcs_fsw_step(uint64_t now_ns)
 
     case ADCS_MODE_SPINUP:
     case ADCS_MODE_SUN_SPIN:
-        if (phase < p->mtq_meas + dt/2) {
+        if (mi <= S.meas_i) {
             adcs_zero3(m_body);
             if (first) { adcs_zero3(S.bsum_raw); S.bn = 0; }
             if (z->mag_ok) { adcs_add3(S.bsum_raw, z->B, S.bsum_raw); S.bn++; }
-            if (fabs(phase - p->mtq_meas) < dt/2 && S.bn == 0) S.B1raw_ok = 0;
-            else if (fabs(phase - p->mtq_meas) < dt/2) {
+            if (mi == S.meas_i && S.bn == 0) S.B1raw_ok = 0;
+            else if (mi == S.meas_i) {
                 adcs_real Bav[3], m0[3];
                 adcs_scale3(S.bsum_raw, 1.0/S.bn, Bav);
                 if (S.mode == ADCS_MODE_SPINUP) {
@@ -578,6 +587,7 @@ int32_t adcs_fsw_step(uint64_t now_ns)
     for (i = 0; i < NG; i++) S.out_g[i] = cmd_g[i];
     for (i = 0; i < NC; i++) S.out_duty[i] = duty[i];
     (void)ng;
+    S.tick++;
     return 0;
 }
 
@@ -586,6 +596,18 @@ int32_t adcs_fsw_command(const uint8_t *tc, size_t len)
     /* TC 0x01: set controller state (tc[1]) */
     if (!S.ready || !tc || len < 2) return -1;
     if (tc[0] == 0x01 && tc[1] < ADCS_MODE_COUNT) { if (!adcs_modes_feasible(&S.p, tc[1])) return -3; adcs_modes_enter(&S, tc[1]); return 0; }
+    /* TC 0x02: the Earth orientation (UT1 - UTC [s], xp ["], yp ["]) of the onboard frame, three little-endian IEEE doubles after the
+     * id; each inside the rule of its parameter in params.toml (adcs_params_validate) or the whole command is refused (-4) and the
+     * parameters stay as they were */
+    if (tc[0] == 0x02) {
+        double e[3], o[3]; int i;
+        if (len < 1 + 3*sizeof(double)) return -1;
+        for (i = 0; i < 3; i++) memcpy(&e[i], tc + 1 + i*sizeof(double), sizeof(double));      /* the OBC is little-endian */
+        o[0] = S.p.eop_dut1; o[1] = S.p.eop_xp; o[2] = S.p.eop_yp;
+        S.p.eop_dut1 = e[0]; S.p.eop_xp = e[1]; S.p.eop_yp = e[2];
+        if (adcs_params_validate(&S.p) != 0) { S.p.eop_dut1 = o[0]; S.p.eop_xp = o[1]; S.p.eop_yp = o[2]; return -4; }
+        return 0;
+    }
     return -2;
 }
 
@@ -605,12 +627,17 @@ int32_t adcs_fsw_peek(adcs_fsw_state_t *o)
     return 0;
 }
 
-const char *adcs_fsw_build_id(void) { return "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1)"; }
+/* the onboard clock's counts: steps held, steps refused, GNSS dates adopted (for the tests and the SILS) */
+void adcs_fsw_clock_counts(uint32_t out[3]) { out[0] = S.clk_held; out[1] = S.clk_refused; out[2] = S.clk_adopted; }
+/* the estimator's counts: star-tracker readings refused as implausible, re-starts of the filter after a sensor was rejected for good */
+void adcs_fsw_est_counts(uint32_t out[2]) { out[0] = S.st_refused; out[1] = S.reinits; }
+
+const char *adcs_fsw_build_id(void) { return "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg " ADCS_ALG_ID; }
 
 /* ---- extension for the SILS and the parity ledger (not part of adcs_fsw.h) ---- */
 int32_t adcs_fsw_debug(double *out, int n)
 {
-    /* t, mode, ad_ok, q[4], b[3], w_est[3], q_ref[4], tau_req[3], m[3], cmd_r[8], cmd_g[4], duty[6] */
+    /* t, mode, ad_ok, q[4], b[3], w_est[3], q_ref[4], tau_req[3], m[3], cmd_r[8], cmd_g[4], duty[6], faults (the fault word: it is not otherwise on the link) */
     double v[48]; int i, k = 0;
     v[k++] = S.t; v[k++] = S.mode; v[k++] = S.ad_ok;
     for (i = 0; i < 4; i++) v[k++] = S.K.q[i];
@@ -622,6 +649,7 @@ int32_t adcs_fsw_debug(double *out, int n)
     for (i = 0; i < 8; i++) v[k++] = S.out_r[i];
     for (i = 0; i < 4; i++) v[k++] = S.out_g[i];
     for (i = 0; i < 6; i++) v[k++] = S.out_duty[i];
+    v[k++] = S.faults;
     for (i = 0; i < n && i < k; i++) out[i] = v[i];
     return k;
 }

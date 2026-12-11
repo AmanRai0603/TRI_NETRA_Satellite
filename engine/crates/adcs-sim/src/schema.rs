@@ -35,20 +35,24 @@ pub enum T {
 
 pub const ALGORITHM_SLOTS: [&str; 8] = ["detumble", "attitude", "pointing", "mtq_pointing", "sun_acquisition", "allocation", "thrusters",
     "sun_spin" /* the old name of sun_acquisition */];
-pub const METRIC_KINDS: [&str; 31] = ["time_to_rate", "ape", "ape_los", "ake", "ake_los", "rate_stability", "time_to_threshold",
+pub const METRIC_KINDS: [&str; 35] = ["time_to_rate", "ape", "ape_los", "ake", "ake_los", "rate_stability", "time_to_threshold",
     "wheel_momentum_peak", "time_to_mode", "sun_angle", "spin_rate_error", "mode_fraction", "propellant", "power_mean", "power_peak",
     "jitter", "rpe", "rpe_los", "mpe", "mpe_los", "pde", "pde_los", "rke", "rke_los", "mke", "mke_los", "kde", "kde_los",
-    "power_margin", "battery_dod", "soc_min"];
+    "power_margin", "battery_dod", "soc_min", "fine_law_fraction", "date_error", "schedule_replays", "fault_raised"];
 pub const WINDOWS: [&str; 4] = ["all", "last_orbit", "last_half_orbit", "pointing"];
 pub const STATISTICS: [&str; 5] = ["max", "rms", "mean", "p95", "p99.73"];
 pub const CHANNELS: [&str; 10] = ["ape_3ax", "ape_los", "ake_3ax", "ake_los", "rate", "rks", "sun_angle", "sun_angle_geo", "spin_z", "rate_err"];
-pub const FAULTS: [&str; 8] = ["rotor_fail", "gimbal_stuck", "st_head_fail", "coil_fail", "gyro_bias_step", "gps_outage", "rcs_valve_fail", "mag_fail"];
+pub const FAULTS: [&str; 18] = ["rotor_fail", "gimbal_stuck", "st_head_fail", "coil_fail", "gyro_bias_step", "gps_outage", "rcs_valve_fail", "mag_fail",
+    "gyro_fail", "fsw_reset", "clock_step", "clock_jitter",
+    "bus_nack", "bus_crc", "bus_stuck", "bus_delay", "bus_brownout", "bus_can_error"];
 /// Metric kinds the engine accepts in a file but does not compute yet: refused with the reason.
 pub const NOT_COMPUTED: [(&str, &str); 0] = [];
 
 pub const SCENARIO: &[(&str, T)] = &[
     ("schema", T::OneOf(&["adcs-scenario/1"])), ("id", T::Str), ("label", T::Str), ("case", T::Str), ("product", T::Str),
-    ("time.dt_s", T::Num), ("time.duration_s", T::Num), ("time.record_dt_s", T::Num),
+    ("environment.epoch", T::Num), ("environment.ltan", T::Num), ("environment.f107", T::Num), ("environment.f107a", T::Num),
+    ("environment.kp", T::Num), ("environment.ap", T::Num),
+    ("time.dt_s", T::Num), ("time.duration_s", T::Num), ("time.record_dt_s", T::Num), ("time.fsw_boot_age_s", T::Num),
     ("initial.arg_lat_deg", T::Num), ("initial.wheel_momentum_Nms", T::Num),
     ("initial.attitude.kind", T::OneOf(&["nadir", "random", "error_from_target", "error_from_guidance"])),
     ("initial.attitude.angle_deg", T::Num), ("initial.attitude.axis_body", T::Vec3),
@@ -68,12 +72,13 @@ pub const SCENARIO: &[(&str, T)] = &[
     ("fsw.rw_damping", T::Num), ("fsw.rw_rate_hz", T::Num), ("fsw.spin_rate_dps", T::Num), ("fsw.ss_gain", T::Num),
     ("fsw.sun_acq_rate_deg_s", T::Num), ("fsw.sun_spin_dwell_out_s", T::Num), ("fsw.sun_spin_perp_out_dps", T::Num), ("fsw.wheel_bias_Nms", T::Num),
     ("faults", T::List), ("faults[].t_s", T::Num), ("faults[].kind", T::OneOf(&FAULTS)), ("faults[].index", T::Num), ("faults[].value", T::NumOrVec3), ("faults[].end_s", T::Num),
+    ("faults[].device", T::OneOf(&crate::busfault::DEVICES)),
     ("metrics", T::List), ("metrics[].id", T::Str), ("metrics[].kind", T::OneOf(&METRIC_KINDS)), ("metrics[].window", T::Str),
     ("metrics[].statistic", T::OneOf(&STATISTICS)), ("metrics[].channel", T::OneOf(&CHANNELS)), ("metrics[].mode", T::Mode),
     ("metrics[].from_s", T::Num), ("metrics[].hold_s", T::Num), ("metrics[].rate_threshold_deg_s", T::Num), ("metrics[].threshold_deg", T::Num),
     ("metrics[].requirement", T::Str), ("metrics[].limit", T::Num), ("metrics[].sense", T::OneOf(&["max", "min"])),
     ("metrics[].unit_min", T::Flag), ("metrics[].end_at_mode_exit", T::Flag), ("metrics[].diagnostic", T::Str),
-    ("metrics[].delta_s", T::Num), ("metrics[].separation_s", T::Num),
+    ("metrics[].mask", T::Num), ("metrics[].delta_s", T::Num), ("metrics[].separation_s", T::Num),
 ];
 
 /// The schedule entries the flight software holds (fsw/params/params.toml max_schedule).
@@ -94,7 +99,7 @@ fn check_value(path: &str, t: T, v: &Value, case: &Case, bad: &mut Vec<String>) 
     let ok = match t {
         T::Num => is_num(v),
         T::NumOrCase => is_num(v) || v.as_str().and_then(|s| s.strip_prefix("case:")).map(|k| {
-            if case.v.get(k).map(|x| x.is_finite()).unwrap_or(false) { true } else { bad.push(format!("{path} = {v}: the case does not state {k}")); true }
+            if case.flown(k).is_some() { true } else { bad.push(format!("{path} = {v}: the case neither states {k} nor proposes a value for it (a proposal is flown, marked unconfirmed; a blank is refused)")); true }
         }).unwrap_or(false),
         T::Str => v.is_string(),
         T::Bool => v.is_boolean(),
@@ -166,8 +171,9 @@ pub fn check_scenario(s: &Value, case: &Case) -> Result<(), Error> {
             }
         } else { bad.push(format!("metrics[{i}] ({id}): has no kind")); }
         if let Some(w) = m.get("window").and_then(Value::as_str) {
-            let ok = WINDOWS.contains(&w) || w.strip_prefix("after_s:").map(|x| x.parse::<f64>().map(f64::is_finite).unwrap_or(false)).unwrap_or(false);
-            if !ok { bad.push(format!("metrics[{i}] ({id}).window = {w:?}: one of {} or after_s:<seconds>", WINDOWS.join(", "))); }
+            let timed = |p: &str| w.strip_prefix(p).map(|x| x.parse::<f64>().map(f64::is_finite).unwrap_or(false)).unwrap_or(false);
+            let ok = WINDOWS.contains(&w) || timed("after_s:") || timed("eclipse_s:");
+            if !ok { bad.push(format!("metrics[{i}] ({id}).window = {w:?}: one of {}, after_s:<seconds> or eclipse_s:<half width, seconds>", WINDOWS.join(", "))); }
         }
         if let Some(r) = m.get("requirement").and_then(Value::as_str) {
             if !r.starts_with("req.") || !case.v.contains_key(r) {

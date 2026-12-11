@@ -1,5 +1,7 @@
 # Design files in the browser
 
+> **Retired in S8.16b** (docs/S8_INVENTORY.md D7, D8): TRI-NETRA Files, its page, its module and its browser test were removed when the Drive pack moved to 2.0. The application (`apps/TRI-NETRA.html`) opens a 2.0 drive with the same file layer (`design/js/tnfile.js`: the editing marker, the journal, conflict copies, caps), described in docs/OPERATING_2_0.md. This page is kept as the record of 1.0.0.
+
 How the offline pages (TRI-NETRA Files today; the node app and the group app are built on it) open,
 change and save the design files of `design/schema.toml` on a Drive folder. This is the work of
 `docs/RELEASE_PLAN.md` P3.

@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-env-012"
+decisions = []
+title = "OEM export"
+group = "env"
+parent = "m2"
+owner_team = "env"
+status = "proposed"
+owner_question = 17
+owner_question_stage = "S13"
+items = ["OEM"]
+context = "No CCSDS OEM or OPM exists anywhere (ORBIT_PROPAGATOR_AUDIT.md:38)."
+current = "none"
+choice = "Export first, with the frame written as ICRF; import and OPM later. S13.1 (the developer's proposal, unsigned)."
+rationale = "An export is what a reviewer needs to hand an arc to another tool; import brings parsing and trust questions."
+consequences = "A 1-hour arc written as OEM is parsed by Orekit's OemParser and equals CCSDS 502.0-B-3's annex example in epochs, frame, time system and states to the printed digits."
+sets = ["adcs-pop/src/oem.rs and an adcs-cli subcommand, and a design statement of the frame, to be stated in S13.11 (OEM); the change lands in its S13 step, none is made by this record"]
+revisit_when = "an arc must be imported"
+signature = {}
+
+[[option]]
+name = "export first, ICRF; import and OPM later"
+evidence = "CCSDS 502.0-B-3; docs/S13_INVENTORY.md section 3 decision 17"
+rejected_because = ""
+
+[[option]]
+name = "export and import together"
+evidence = "CCSDS 502.0-B-3"
+rejected_because = "doubles the step before any consumer needs the import"

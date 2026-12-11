@@ -1,0 +1,13 @@
+# The outside referents of S13.12 (docs/S13_INVENTORY.md TS12-BSK, TS12-OREKIT, VAL; DR-vv-009), pinned as installed and run on
+# 5 Dec 2026. Optional: without them tests/test_referents.py skips by name and the engine's Rust tests still read the committed
+# fixtures (tests/data/basilisk_reference.txt, tests/data/orekit_reference.txt), which these packages wrote.
+#   python3 -m pip install -r tools/requirements-referents.txt
+# bsk pins numpy <= 2.4.6 (tools/requirements-ci.txt's 2.4.6) and sgp4 == 2.25; it was run here with numpy 2.5.3 imported (the
+# machine's), and the fixture --check holds either way. orekit-jpype needs a Java 21 runtime (it carries the Orekit 13.1.9 and
+# Hipparchus 4.0.3 jars); orekit-data is not on a registry, so Orekit's data are composed from astropy-iers-data (the version
+# below fixes the IERS files' contents) and the repository's EGM2008 file.
+bsk==2.12.2
+sgp4==2.25
+orekit-jpype==13.1.9.0
+JPype1==1.8.1
+astropy-iers-data==0.2026.11.30.0.36.9

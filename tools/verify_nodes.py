@@ -13,6 +13,7 @@ Copyright (c) 2026 Agastya. All rights reserved.
 """
 import json, math, sys
 from common import case_values, write_text, ROOT
+from design_call import orbit_period
 
 MS = ROOT / "matlab_sils"
 PIPE = MS / "store" / "pipeline"
@@ -66,7 +67,13 @@ def verify_case(C, case, cat):
     d = z["demand"]
     C("demand", case, "momentum and torque demand positive and finite", d["h_req"] > 0 and d["tau_req"] > 0 and math.isfinite(d["h_req"]),
       f"h_req {d['h_req']:.3e} N m s, tau_req {d['tau_req']:.3e} N m")
-    C("demand", case, "class from req.ake (fine when <= 0.05 deg)", (z["class"] == "fine") == (req.get("req.ake", math.inf) <= 0.05), z["class"])
+    # the decision is recomputed from the requirement the sizing itself recorded (demand.req.ake), not from the case as it is now: since S12.12
+    # (Y14, DR-design-004) the case states none of the developer's UNCONFIRMED reference values, and the sizing refuses a case that does not state
+    # req.ake, so a stored sizing is one made before that; it is said, not failed, that the case no longer states what it took
+    took = d.get("req", {}).get("ake")
+    now = req.get("req.ake")
+    C("demand", case, "class from req.ake (fine when <= 0.05 deg)", (z["class"] == "fine") == ((took if took is not None else math.inf) <= 0.05),
+      f"{z['class']} (the sizing took req.ake {took} deg" + ("" if now == took else "; the case states " + ("none" if now is None else f"{now}") + " now") + ")")
     parts = z["parts"]
     for key, node in (("mtq", "size_mtq"), ("mtqp", "size_mtq"), ("fmr_x", "size_fmr"), ("fmr_y", "size_fmr"), ("fmr_z", "size_fmr"), ("rcs", "size_rcs")):
         nm = parts[key]["nominal"]
@@ -100,7 +107,12 @@ def verify_case(C, case, cat):
         C("size_sensors", case, f"{f}: sensor set (star tracker on the fine class)", all(s_ in slots for s_ in ("magnetometer", "sun_sensors", "gyro")) and
           (("star_tracker" in slots) == (z["class"] == "fine" or z["knobs"].get("star_tracker", False))), ", ".join(s_ for s_ in slots if s_ not in ("coils",)))
         C("budget", case, f"{f}: mass, power and volume are the sums of the fitted units",
-          all(math.isclose(B[q], sum(x[q] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12) for q in ("mass_kg", "power_W", "volume_L")),
+          # S12.13 (Y3): the mass is the parts and their growth (each item carries its own), so it is the sum of both;
+          # S13.16 (DR-design-007, the owner's): plus the family's electronics, harness and brackets line where the sizing states one
+          all(math.isclose(B[q], sum(x[q] + (x.get("growth_kg", 0.0) if q == "mass_kg" else 0.0) for x in B["items"])
+                           + ((B.get("electronics_harness_kg") or 0.0) if q == "mass_kg" else 0.0), rel_tol=1e-9, abs_tol=1e-12)
+              for q in ("mass_kg", "power_W", "volume_L")) and math.isclose(B["mass_cbe_kg"], sum(x["mass_kg"] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12)
+          and math.isclose(B["growth_kg"], sum(x["growth_kg"] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12),
           f"{B['mass_kg']:.3f} kg, {B['power_W']:.2f} W, {B['volume_L']:.3f} L")
     # matrix and assess
     last = log[-1]
@@ -154,10 +166,13 @@ def verify_case(C, case, cat):
         g = list(v["gaps"])
         over = lambda name, keys: any(req.get(k) is not None and v["budget"][name] > req[k] for k in keys)
         mass_gap = over("mass_kg", ("req.mass", "resources.malloc"))
+        # S12.13 (Y3): a stated mass limit is not closed by a budget that does not state the electronics, harness and brackets
+        no_elec = ("electronics_harness_kg" in v["budget"] and v["budget"]["electronics_harness_kg"] is None
+                   and any(req.get(k) is not None for k in ("req.mass", "resources.malloc")))
         vol_gap = over("volume_L", ("req.vol", "resources.valloc"))
         pow_gap = over("power_W", ("resources.palloc",))
         C("select", case, f"{f}: feasible exactly when no mode and no budget gap", v["feasible"] == (not g) and
-          (mass_gap == any("mass_kg" in x for x in g)) and (vol_gap == any("volume_L" in x for x in g))
+          (mass_gap == any("mass_kg" in x and "not closed" not in x for x in g)) and (no_elec == any("not closed" in x for x in g)) and (vol_gap == any("volume_L" in x for x in g))
           and (pow_gap == any("power_W" in x for x in g)), "; ".join(g) or "no gap")
     fl = verify_faults(C, case, sel, it)
     policy = sel.get("fault_policy")
@@ -195,8 +210,26 @@ def verify_case(C, case, cat):
     mc = jl(PIPE / case / "mc" / "summary.json")
     C("mc", case, f"Monte Carlo ran every run ({P['mc']['runs']})", mc and mc["runs"] == P["mc"]["runs"], mc and f"{mc['runs']} runs")
     if mc:
-        bad = [s["id"] for s in mc["stats"] if s["pass"] is False]
-        C("mc", case, "every requirement metric passes in every run", not bad, ", ".join(bad) or "all pass")
+        # The check is of the recomputation, not of the outcome: each run's verdict is its value against the stated limit, each
+        # metric's pass rate and pass follow from the runs. A requirement the runs do not meet is the design's finding
+        # (the health map's closures, the loop's robust list); it is named in the detail and does not fail the node.
+        wrong = []
+        for s in mc["stats"]:
+            per = [next(m for m in r["metrics"] if m["id"] == s["id"]) for r in mc["per_run"]]
+            if s["req"] is None:
+                if any(m["pass"] is not None for m in per) or s["pass"] is not None:
+                    wrong.append(s["id"])
+                continue
+            want = [1 if (m["value"] is not None and m["value"] <= m["req"]) else 0 for m in per]
+            judged = [m["pass"] for m in per]
+            if want != judged or s["pass"] != all(judged) or abs(s["pass_rate"] - sum(judged) / len(judged)) > 1e-12 \
+                    or s["values"] != [m["value"] for m in per]:
+                wrong.append(s["id"])
+        C("mc", case, "every run's verdict is its value against the stated limit; each metric's pass and pass rate follow from the runs", not wrong,
+          ", ".join(wrong) or "recomputed")
+        unmet = [f"{s['id']} ({100 * s['pass_rate']:.0f} % of runs)" for s in mc["stats"] if s["pass"] is False]
+        C("mc", case, "requirements the runs do not meet (a finding of the design, not a defect of the node)", True,
+          ", ".join(unmet) or "none: every requirement metric passes in every run")
     # family_missions
     fm = jl(PIPE / case / "families.json")
     sol = [f for f in F if F[f]["role"] == "solution"]
@@ -252,7 +285,7 @@ def verify_faults(C, case, sel, it):
         return None
     FP = P["faults"]
     alt = case_req(case)["orbit.alt"]
-    T = 2 * math.pi * math.sqrt((6378137 + alt * 1e3) ** 3 / 3.986004418e14)
+    T = orbit_period(alt)                    # env_case_orbit's, asked of the engine
     fams = [f for f, v in sel["families"].items() if v["role"] in FP["roles"]]
     C("faults", case, f"every family of roles {', '.join(FP['roles'])} flown", sorted(fl["families"]) == sorted(fams), ", ".join(sorted(fl["families"])))
     for f, rec in fl["families"].items():

@@ -1,11 +1,13 @@
 # The group app: structure and releases
 
+> **Retired in S8.16b** (docs/S8_INVENTORY.md D7, D8): TRI-NETRA Group, its page and module and its browser tests were removed when the Drive pack moved to 2.0; a group's frame, people, contracts and seal are the application's System workspace (docs/OPERATING_2_0.md). `design/js/structure.js` and `design/js/release.js` stay, for the shell's Compare and as the 1.0 writer that `tools/group.py`, `tools/release.py` and the library's checks are held to (`tests/test_structure.py`, `tests/test_release.py`). This page is kept as the record of 1.0.0.
+
 TRI-NETRA Group (`pages/group.html` in the kit; `design/js/group_app.js`) is the group lead's app.
 It has two sides. The structure of a group (`docs/RELEASE_PLAN.md` P4): its nodes, what reads what,
 its stages and who signs them, its people and who authors which node, its contracts with other
 groups, and change requests both ways. And its releases (P6): every node's progress, the group
-assembled and checked across its nodes, stages signed, releases sealed, compared and re-issued from,
-node forms imported.
+assembled and checked across its nodes, stages signed, releases sealed, compared and re-issued from.
+(Importing node forms was removed in S8.16 with the rest of the 1.0 node-form intake.)
 
 It works on the files of `docs/FILES_IN_THE_BROWSER.md`, with the same rules: Chrome or Edge, a
 Drive folder, nothing sent anywhere, someone else's open file refused by name, saves read back and
@@ -36,7 +38,7 @@ Open the design folder, then click your group. Its tabs:
 | **Requests** | Change requests to your group (accept or decline) and from it (with their state) |
 | **Progress** | Every node: its author, where its work stands (shell, draft, ready, checked), its signatures and whether they still stand, its problems, its evidence debt, what changed since the last release |
 | **Assemble** | The checks across the nodes (an input from a node that is gone or archived, a quantity or unit that does not match, a contract that disagrees with its node, a missing arrow); each stage and its owner's signature; every node as it would be sealed, with why it is not confirmed. Click a node to see it as the main application will show it, and to comment on it |
-| **Release** | The group's releases (version, when, who, how many confirmed, whether the fingerprints still hold); **Seal**, **Compare**, **Re-issue a node**, **Import node forms** |
+| **Release** | The group's releases (version, when, who, how many confirmed, whether the fingerprints still hold); **Seal**, **Compare**, **Re-issue a node** |
 | **History** | Every change to the group: who, when, what, how many files |
 
 **Every change shows its impact first.** Each line of the impact check is one of three things:
@@ -113,12 +115,6 @@ removed or changed, and which fields changed.
 **Comments**: on a node (Map → **Comment…**, or from its view in Progress and Assemble). The comment is
 written into the node file; its author sees it on the node's Home in the node app.
 
-**Import node forms** takes today's node forms (`adcs-node-form/1` HTML files, from the node
-library or filled by a team member) into the node files. Each form names its node; it must be one of
-this group's and not sealed. The form's answers fill the node's fields (marked as the form's, with
-its requester), its inputs when the node has none, its test vectors and attachments. A field the
-author has typed is kept, and the impact check lists it. A form that names nobody as its requester
-is refused.
 
 ## Help
 
@@ -135,7 +131,7 @@ prints alone with **Print**.
 | A save in two halves (prepare, commit), for actions across files | `FileSession.prepare` / `commit` in `design/js/tnfile.js` |
 | The page | `design/js/group_app.js`, `design/pages/group.template.html`; the tabs, map and impact list are components of `design/js/tn_ui.js` |
 | The same rules from Python | `tools/group.py check DIR` (written separately, so neither checker is the only judge of the other) |
-| The group assembled, the checks across nodes, seal, re-issue, stage signatures, comments, node forms, compare | `design/js/release.js` (`assemble`, `crossChecks`, `verdict`, `Releases`, `compare`, `parseForm`); its actions go through the same `Workspace` (`EXTRA` in `structure.js`) |
+| The group assembled, the checks across nodes, seal, re-issue, stage signatures, comments, compare | `design/js/release.js` (`assemble`, `crossChecks`, `verdict`, `Releases`, `compare`); its actions go through the same `Workspace` (`EXTRA` in `structure.js`) |
 | Releases checked from Python | `tools/release.py check PATH` (fingerprints, the confirmed rule, the seal), `tools/release.py list DIR` |
 
 **How it is proven** (`check_all` runs these as `structure`, `release` and `offline-pages`):
@@ -165,13 +161,13 @@ prints alone with **Print**.
   - a node is re-issued, changed and checked again, and act seals 1.1; comparing 1.0 with 1.1 names
     that node and the fields that changed;
   - a damaged node file stops the seal and is made again from a release;
-  - a node form is imported, with the author's own field kept.
+  - a sealed node opens read-only for its author until the lead re-issues it, and then it is changed.
 
   Then `tools/release.py` checks every release it wrote, and is given releases broken on purpose (a
   node changed, a node dropped, a computing node confirmed without an outside answer, a node checked
   by its own author): it must find each.
 - `tests/browser/release.test.mjs` does it through the page: progress and assemble for act, the
   stage signed by its owner, the seal refused to someone else and done by the lead, a node re-issued,
-  commented on and renamed, 1.1 sealed and compared, a node form imported into env, catalogue
+  commented on and renamed, 1.1 sealed and compared, env sealed, catalogue
   sealed; in the node app a sealed node opens read-only. The folder it leaves passes
   `tools/tndb.py`, `tools/group.py` and `tools/release.py`.

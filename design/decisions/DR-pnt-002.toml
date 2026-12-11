@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-pnt-002"
+decisions = []
+title = "Pointing allocations"
+group = "pnt"
+parent = "gp"
+owner_team = "pnt"
+status = "proposed"
+owner_question = 11
+owner_question_stage = "S13"
+items = ["D2"]
+context = "The budget reads 'incomplete: gp_2, gp_3 not stated' on every row: no product states payload alignment, no case states thermal distortion (pointing.et blank), req.rpe is blank, CMG/VSCMG imbalance is not stated, and target_img has no room (flown APE 0.01207 against 0.01)."
+current = "all five blank; the budget reports them as not stated"
+choice = "Refused by name until the owner states the values; the developer proposes none. The five allocations are: the payload alignment, the thermal distortion, the RPE value, the RPE window, and the CMG/VSCMG imbalance. No value is invented here. S13.1 (the developer's proposal, unsigned)."
+rationale = "These are physical allocations of the mission and its payload; a number from the developer would be a guess presented as a budget."
+consequences = "The code for the RPE row and for the imbalance refusal lands in S13.6; with no value stated, each row stays 'not stated' by name and nothing closes. When the owner states them the fine_hold_img budget closes linearly (the inventory's example: alignment 0.002 and thermal 0.0015 deg leave 0.0037 deg)."
+sets = ["case and product fields (payload alignment, pointing.et, req.rpe and its window, the imbalance), stated by the owner; the code for the RPE row and the refusal lands in S13.6 (D2); no design change is made by this record"]
+revisit_when = "the owner states the values"
+signature = {}
+
+[[option]]
+name = "refused by name until the owner states them"
+evidence = "TECHNICAL_ROADMAP D2; docs/S13_INVENTORY.md section 3 decision 11"
+rejected_because = ""
+
+[[option]]
+name = "a developer default for each"
+evidence = "the developer's usual rule"
+rejected_because = "no source for any value; they are the owner's, not the developer's"

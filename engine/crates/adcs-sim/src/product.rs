@@ -17,6 +17,10 @@ pub struct Dev {
     /// each rotor's imbalance as its part states it (static [kg m], dynamic [kg m^2]), in rotor order;
     /// None where the part does not state both (jitter is then not computed); a fluid ring has none
     pub imbalance: Vec<Option<(f64, f64)>>, pub rotor_part: Vec<String>,
+    /// the rotors' telemetry noises, one sigma: momentum [N m s] and gimbal angle [rad] (act's stated values)
+    pub rotor_tlm_noise: f64, pub gimbal_tlm_noise: f64,
+    /// each sensor's whole steady power [W], every unit of its fill line, in the order of sensorpower's Sensor (sens_power)
+    pub sens_w: [f64; 7],
     /// the product and part files it was read from (their fingerprint goes in the run's provenance)
     pub files: Vec<PathBuf>,
 }
@@ -81,7 +85,15 @@ fn capacity(id: &str, part: &str, slot: &str, f: &Value, pt: &Part, x: &MexDesc)
         "coils" => over("magnetorquer coils", count("axes_body"), NS),
         "wheels" | "rings" => over("rotors", x.n + count("axes_body"), NR),
         "cmg" | "vscmg" => { over("rotors", x.n + count("spin_axes_body"), NR)?; over("gimbals", x.ng + count("gimbal_axes_body"), NG) }
-        "star_tracker" => over("star-tracker heads", count("boresights_body").max(count("boresight_body")), NH),
+        "star_tracker" => {
+            over("star-tracker heads", count("boresights_body").max(count("boresight_body")), NH)?;
+            // sens_star_tracker's attitude history reaches back a stated span; a longer latency is refused, never flown as none (M9)
+            let lat = json::f(&pt.nm, "latency_s", 0.0);
+            if lat.is_finite() && !adcs_sim_core::gen::sttracker::st_latency_held(lat) {
+                return Err(Error::refused(format!("part {part}: latency_s = {lat} s; the star tracker's attitude history reaches back only {} s (sens_star_tracker, ST_HIST_SPAN)", adcs_sim_core::gen::sttracker::ST_HIST_SPAN)));
+            }
+            Ok(())
+        }
         "sun_sensors" | "coarse_sun_sensors" => over("Sun sensor heads", count("normals_body"), NS),
         "rcs" => {
             let t = json::f(&pt.nm, "thrusters", f64::NAN);
@@ -119,10 +131,12 @@ fn add_rotor(x: &mut MexDesc, kind: Kind, a: [f64; 3], gi: usize, hmax: f64, tma
 fn fit_actuator(d: &mut Dev, x: &mut MexDesc, slot: &str, pt: &Part) -> bool {
     let n0 = x.n;
     let fitted = fit_actuator_(d, x, slot, pt);
-    // the imbalance of every rotor this slot added (jitter): stated, or none for a fluid ring
-    let stated = (json::get(&pt.nm, "static_imbalance_kgm").and_then(|v| v.as_f64()), json::get(&pt.nm, "dynamic_imbalance_kgm2").and_then(|v| v.as_f64()));
+    // the imbalance of every rotor this slot added, as the jitter takes it (gp_4's rotor_imbalance): the part's
+    // values, nan where it states none
+    let stated = |k: &str| json::get(&pt.nm, k).and_then(|v| v.as_f64()).unwrap_or(f64::NAN);
+    let (us, ud, known) = crate::gen::jitter::rotor_imbalance(slot == "rings", stated("static_imbalance_kgm"), stated("dynamic_imbalance_kgm2"));
     for _ in n0..x.n {
-        d.imbalance.push(match (slot, stated) { ("rings", _) => Some((0.0, 0.0)), (_, (Some(a), Some(b))) => Some((a, b)), _ => None });
+        d.imbalance.push(known.then_some((us, ud)));
         d.rotor_part.push(json::s(pt.f, "part", "?").to_string());
     }
     fitted
@@ -147,25 +161,26 @@ fn fit_actuator_(d: &mut Dev, x: &mut MexDesc, slot: &str, pt: &Part) -> bool {
             for a in pt.axes("axes_body") {
                 add_rotor(x, Kind::Rw, a, 0, n("h_max_Nms"), n("torque_max_Nm"), n("rotor_inertia_kgm2"), n("friction_coulomb_Nm"), n("friction_viscous_Nms"), n("power_steady_W"), pt.sig("torque_scale"), flo, fhi, pt.sig("axis_misalignment_rad"));
                 let i = x.n - 1;
-                x.speed_max[i] = wmax; x.t_stall[i] = kt*vb/rw; x.w_nl[i] = vb/kt; x.f_static[i] = fst; x.w_stribeck[i] = wst;
+                // act's l3_rw_row_01: the motor's stall torque and no-load speed
+                let (ts, wn) = adcs_sim_core::gen::wheelmotor::motor_constants(kt, rw, vb);
+                x.speed_max[i] = wmax; x.t_stall[i] = ts; x.w_nl[i] = wn; x.f_static[i] = fst; x.w_stribeck[i] = wst;
             }
         }
         "rings" => {
-            let ac = std::f64::consts::PI*n("bore_m").powi(2)/4.0;
+            // act's l3_fmr_row_12: the bore's area, the momentum per flow speed, the spin-down time, the capacity
             let s = n("enclosed_area_m2");
-            let k_hv = n("fluid_density_kg_m3")*ac*2.0*s;
-            let tsd = n("fluid_density_kg_m3")*n("bore_m").powi(2)/(32.0*n("fluid_viscosity_Pa_s"));
-            let hmax = k_hv*n("v_max_m_s");
+            let (ac, k_hv, tsd, hmax) = adcs_sim_core::gen::ringlimits::ring_constants(n("bore_m"), s, n("fluid_density_kg_m3"), n("fluid_viscosity_Pa_s"), n("v_max_m_s"));
             let (flo, fhi) = lohi(ds, "friction_scale", 1.0);
             let (elo, ehi) = lohi(ds, "pump_efficiency", 1.0);
             let fp = json::f(&pt.nm, "field_power_W", 0.0);
             for a in pt.axes("axes_body") {
                 // an electromagnetic pump designed by adcs-design states its pressure-limited torque
                 let tq = json::f(&pt.nm, "pump_torque_max_Nm", f64::NAN);
-                add_rotor(x, Kind::Fmr, a, 0, hmax, if tq.is_finite() && tq > 0.0 { tq } else { 2.0*hmax/tsd }, k_hv, 0.0, 0.0, 0.0, 0.0, flo, fhi, pt.sig("axis_misalignment_rad"));
+                add_rotor(x, Kind::Fmr, a, 0, hmax, adcs_sim_core::gen::ringlimits::ring_pump_max(tq, hmax, tsd), k_hv, 0.0, 0.0, 0.0, 0.0, flo, fhi, pt.sig("axis_misalignment_rad"));
                 let i = x.n - 1;
                 x.t_sd[i] = tsd; x.k_hv[i] = k_hv; x.ac[i] = ac; x.s[i] = s; x.l[i] = n("channel_length_m");
-                x.flow_noise_h[i] = k_hv*pt.sig("flow_sensor_noise_m_s");
+                // act's l3_fmr_row_10: the flow sensor's noise in momentum
+                x.flow_noise_h[i] = adcs_sim_core::gen::ringnoise::ring_flow_noise(k_hv, pt.sig("flow_sensor_noise_m_s"));
                 x.field_power[i] = if fp.is_nan() { 0.0 } else { fp };
                 x.eta_lo[i] = elo; x.eta_hi[i] = ehi;
             }
@@ -184,21 +199,46 @@ fn fit_actuator_(d: &mut Dev, x: &mut MexDesc, slot: &str, pt: &Part) -> bool {
                     add_rotor(x, Kind::Vscmg, *v, g0 + k + 1, n("h_max_Nms"), n("rotor_torque_max_Nm"), n("rotor_inertia_kgm2"), n("friction_coulomb_Nm"), n("friction_viscous_Nms"), n("power_steady_W"), pt.sig("torque_scale"), flo, fhi, pt.sig("axis_misalignment_rad"));
                 }
                 x.h0[x.n - 1] = n("rotor_momentum_Nms");
+                // a VSCMG rotor whose part states its motor has the stall torque and no-load speed of a wheel's (act's l3_rw_row_01), for the copper loss of its power
+                if slot == "vscmg" {
+                    let m = |k: &str| json::get(&pt.nm, k).and_then(|v| v.as_f64()).filter(|v| *v > 0.0);
+                    if let (Some(kt), Some(rw), Some(vb)) = (m("motor_kt_Nm_per_A"), m("motor_resistance_ohm"), m("bus_voltage_V")) {
+                        let i = x.n - 1;
+                        (x.t_stall[i], x.w_nl[i]) = adcs_sim_core::gen::wheelmotor::motor_constants(kt, rw, vb);
+                    }
+                }
             }
             x.gimbal_rate_max = n("gimbal_rate_max_rad_s");
             x.gimbal_power = n("gimbal_power_W");
         }
         "rcs" => {
             let fth = n("thrust_N");
-            let arm = [n("arm_short_m"), n("arm_long_m"), n("arm_long_m")];
+            let arm = adcs_sim_core::gen::rcstorque::couple_arms(n("arm_short_m"), n("arm_long_m"));   // act's l3_rcs_row_01
             let mut r = RcsDesc { fitted: true, nc: 6, thrust: fth, isp: n("isp_s"), mib: n("mib_s"), res: n("valve_res_s"), prop_kg: n("propellant_kg"), valve_power: n("valve_power_W"), thrust_sigma: pt.sig("thrust_scale"), misalign: pt.sig("axis_misalignment_rad"), ..Default::default() };
             (r.isp_lo, r.isp_hi) = lohi(ds, "isp_s", n("isp_s"));
-            for ax in 0..3 { r.tau[2*ax][ax] = 2.0*fth*arm[ax]; r.tau[2*ax + 1][ax] = -2.0*fth*arm[ax]; }
+            r.tau = adcs_sim_core::gen::rcstorque::couple_torques(fth, arm);   // act's l3_rcs_row_01: +-2 F arm about each axis
             d.rcs = r;
         }
         _ => return false,
     }
     true
+}
+
+/// A sensor fill line's place in sensorpower's Sensor and its whole steady power: the units the line lists (the normals,
+/// boresights) at the part's steady power, else its power (sizebudget's budget_line, the budget's own rule).
+fn sensor_whole_power(slot: &str, f: &Value, pt: &Part) -> Option<(usize, f64)> {
+    use crate::gen::{sensorpower as sp, sizebudget as gb};
+    let (sensor, bslot) = match slot {
+        "gyro" => (sp::SENSOR_GYRO, gb::SLOT_GYRO), "magnetometer" => (sp::SENSOR_MAGNETOMETER, gb::SLOT_MAGNETOMETER),
+        "sun_sensors" => (sp::SENSOR_SUN_SENSORS, gb::SLOT_SUN_SENSORS), "coarse_sun_sensors" => (sp::SENSOR_COARSE_SUN_SENSORS, gb::SLOT_COARSE_SUN_SENSORS),
+        "star_tracker" => (sp::SENSOR_STAR_TRACKER, gb::SLOT_STAR_TRACKER), "earth_sensor" => (sp::SENSOR_EARTH_SENSOR, gb::SLOT_EARTH_SENSOR),
+        "gnss" => (sp::SENSOR_GNSS, gb::SLOT_GNSS), _ => return None,
+    };
+    let count = |key: &str| f.get(key).and_then(|x| x.as_array()).map(|a| a.len() as i64).unwrap_or(-1);
+    let num = |key: &str| json::f(&pt.nm, key, f64::NAN);
+    let (_n, _m, p, _pk, _v) = gb::budget_line(bslot, count("axes_body"), count("spin_axes_body"), count("boresights_body"), count("normals_body"),
+        num("mass_kg"), num("power_steady_W"), num("power_W"), num("power_at_max_W"), num("power_peak_W"), num("volume_L"));
+    Some((sensor as usize, p))
 }
 
 /// The sensor slots. False when `slot` is not one.
@@ -213,7 +253,9 @@ fn fit_sensor(d: &mut Dev, slot: &str, pt: &Part) -> bool {
                 bias_sigma: pt.sig("bias_rad"), misalign_sigma: pt.sig("axis_misalignment_rad"),
                 moon_excl: pt.nonneg("moon_exclusion_rad"), blind_s: pt.nonneg("blind_recovery_s"), noise_rate_ref: pt.pos("noise_doubling_rate_rad_s"), ..Default::default() };
             for h in 0..s.nh { s.bs[h] = bs[h]; }
-            if let Some(c) = get(f, "calibrated_residual_rad").and_then(|v| v.as_f64()) { s.bias_sigma = c; s.misalign_sigma = 0.0; }
+            // sens_star_tracker: a tracker calibrated on ground flies its residual as its bias, and no misalignment
+            let cal = get(f, "calibrated_residual_rad").and_then(|v| v.as_f64());
+            (s.bias_sigma, s.misalign_sigma) = adcs_sim_core::gen::sttracker::st_calibrated(s.bias_sigma, s.misalign_sigma, cal.is_some(), cal.unwrap_or(0.0));
             if s.model == 2 {
                 // the rendered-frame chain: the camera and the onboard chain's settings, from the part
                 let whole = |k: &str, lo: f64, hi: f64| {
@@ -249,10 +291,12 @@ fn fit_sensor(d: &mut Dev, slot: &str, pt: &Part) -> bool {
         }
         "gyro" => d.gyro = GyroDesc { fitted: true, arw: n("arw_rad_per_sqrt_s"), rrw: n("rrw_rad_per_s_sqrt_s"), range: n("range_rad_s"), bias_sigma: pt.sig("bias_rad_s"), sf_sigma: pt.sig("scale_factor"), misalign: pt.sig("axis_misalignment_rad") },
         "earth_sensor" => {
-            let bs = get(f, "boresight_body").and_then(json::v3).map(json::unit).unwrap_or(d.boresight);
+            // l3_sens_row_13: the boresight the product states, else the payload's
+            let stated = get(f, "boresight_body").and_then(json::v3).map(json::unit);
+            let bs = adcs_sim_core::gen::earthsensor::es_boresight(stated.is_some(), stated.unwrap_or([0.0; 3]), d.boresight);
             d.es = EsDesc { fitted: true, bs, noise: n("accuracy_rad"), fov: n("fov_half_angle_rad"), rate_hz: n("rate_Hz"), bias_sigma: pt.sig("bias_rad") };
         }
-        "gnss" => d.gps = GpsDesc { fitted: true, pos_sigma: n("pos_sigma_m"), vel_sigma: n("vel_sigma_m_s"), rate_hz: n("rate_Hz"), latency: pt.nonneg("latency_s") },
+        "gnss" => d.gps = GpsDesc { fitted: true, pos_sigma: n("pos_sigma_m"), vel_sigma: n("vel_sigma_m_s"), rate_hz: pt.pos("rate_Hz"), latency: pt.nonneg("latency_s") },
         _ => return false,
     }
     true
@@ -262,15 +306,20 @@ impl Dev {
     pub fn load(root: &Path, id: &str) -> Result<Dev, Error> {
         let pf = find(root, "products", id)?;
         let pr = json::read(&pf)?;
+        // the values a product leaves to the design: gdn's axes, act's device defaults and telemetry noises
+        let st = crate::stated::Stated::load(root)?;
         let mut d = Dev {
             id: json::s(&pr, "id", id).into(), label: json::s(&pr, "label", "").into(), family: json::s(&pr, "family", "").into(),
             algorithms: pr.get("algorithms").and_then(|a| a.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default(),
-            selected: pr.get("selected").cloned(), boresight: [0.0, 1.0, 0.0], sun_axis: [0.0, 0.0, -1.0], ..Default::default()
+            selected: pr.get("selected").cloned(), boresight: st.v3("gdn_payload_boresight")?, sun_axis: st.v3("gdn_sun_axis")?,
+            rotor_tlm_noise: st.get("act_rotor_tlm_noise")?, gimbal_tlm_noise: st.get("act_gimbal_tlm_noise")?, ..Default::default()
         };
         if let Some(b) = get(&pr, "payload_boresight_body").and_then(json::v3) { d.boresight = json::unit(b); }
         if let Some(b) = get(&pr, "sun_axis_body").and_then(json::v3) { d.sun_axis = json::unit(b); }
         let fills: Vec<Value> = match pr.get("fill") { Some(Value::Array(a)) => a.clone(), Some(x) => vec![x.clone()], None => vec![] };
-        let mut x = MexDesc { torque_noise: 0.001, friction_comp: 0.95, eta: 0.8, k_speed: 1.0, k_flow: 2.0, flow_tau: 0.3, ..Default::default() };
+        let cmg_fric = st.list::<2>("act_cmg_bearing_friction")?;
+        let mut x = MexDesc { cmg_kc: cmg_fric[0], cmg_kv: cmg_fric[1], torque_noise: st.get("act_rw_torque_noise")?, friction_comp: st.get("act_rw_friction_comp")?, eta: st.get("act_rw_drive_efficiency")?,
+            k_speed: st.get("act_cmg_speed_gain")?, k_flow: st.get("act_fmr_flow_gain")?, flow_tau: st.get("act_fmr_flow_tau")?, ..Default::default() };
         let mut files = vec![pf];
         for f in &fills {
             let part = json::s(f, "part", "");
@@ -280,6 +329,7 @@ impl Dev {
             let slot = json::s(f, "slot", "");
             capacity(id, part, slot, f, &pt, &x)?;
             selector(id, slot, f)?;
+            if let Some((i, w)) = sensor_whole_power(slot, f, &pt) { d.sens_w[i] = w; }
             if !fit_actuator(&mut d, &mut x, slot, &pt) && !fit_sensor(&mut d, slot, &pt) {
                 return Err(Error::refused(format!("product {id}: unknown slot {slot}")));
             }

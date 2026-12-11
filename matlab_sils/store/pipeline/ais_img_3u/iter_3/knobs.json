@@ -1,4 +1,6 @@
 {
  "scale": {},
- "gyro_grade": 0.3
+ "fmr_lambda": 0.30000000000000004,
+ "gyro_grade": 0.3,
+ "fmr_flow_sigma": 0.0005
 }
