@@ -115,12 +115,26 @@ function m = t_requirements()
 %T_REQUIREMENTS  S12.12 (Y14, Y15, Y17; DR-design-004, DR-gdn-002, DR-design-005): a developer's reference value is a proposal row, not a stated
 %   value; the sizing refuses every blank it needs by name; the slew is cycloidal; the campaign draws the tip-off within the case's range.
     root = asils.util.root();
-    c = asils.case.read(fullfile(root, 'cases', 'ais_3u.csv'));
+    % S13.16: the owner has since stated mission.w0 (10, 1..30), req.ake and req.detumble in ais_3u.csv, so the rules are held on
+    % a copy of the case with the nine keys blank and the tip-off as a proposal row, as the engine's requirements_case.rs does
+    blanks = {'req.dump', 'req.ake', 'req.detumble', 'req.slew', 'req.wmax', 'mission.sangle', 'mission.spd', 'mission.life', 'mission.w0'};
+    src = fileread(fullfile(root, 'cases', 'ais_3u.csv')); lines = strsplit(src, "\n"); keep = {};
+    for i = 1:numel(lines)
+        parts = strsplit(lines{i}, ','); key = ''; if numel(parts) >= 2, key = parts{2}; end
+        if isempty(lines{i}) || any(strcmp(key, blanks)) || any(strcmp(key, strcat('proposal.', blanks))), continue; end
+        keep{end + 1} = lines{i};
+    end
+    for k = 1:numel(blanks)
+        keep{end + 1} = sprintf('%s,%s,%s,,,,,,not stated', strtok(blanks{k}, '.'), blanks{k}, blanks{k});
+    end
+    keep{end + 1} = 'proposal,proposal.mission.w0,Tip-off proposed,DegreePerSecond,10.0,0,30,,the developer''s';
+    f = [tempname '.csv']; fid = fopen(f, 'w'); fprintf(fid, '%s\n', keep{:}); fclose(fid); cleanup = onCleanup(@() delete(f));
+    c = asils.case.read(f);
     assert(isnan(c.v.mission_w0) && ~isfield(c.v, 'proposal_mission_w0'), 'a proposal is not a stated value');
     [x, u] = asils.case.flown(c, 'mission.w0'); assert(x == 10 && u, 'the proposal is flown, marked unconfirmed');
     [x, u] = asils.case.flown(c, 'req.ape'); assert(x == 10 && ~u, 'a stated value is flown as stated');
     assert(c.proposals.mission_w0.lo == 0 && c.proposals.mission_w0.hi == 30, 'the tip-off proposal is the range 0 to 30');
-    msg = ''; try, asils.sizing.demand(fullfile(root, 'cases', 'ais_3u.csv')); catch e, msg = e.message; end
+    msg = ''; try, asils.sizing.demand(f); catch e, msg = e.message; end
     for key = {'req.dump', 'req.ake', 'req.detumble', 'req.slew', 'req.wmax', 'mission.sangle', 'mission.spd', 'mission.life', 'mission.w0'}
         assert(~isempty(strfind(msg, key{1})), 'the sizing does not name %s: %s', key{1}, msg);
     end
@@ -495,7 +509,7 @@ end
 function m = t_blob_decode()
 %T_BLOB_DECODE  The engine's blob (adcs params) decodes field by field; a changed byte fails its CRC.
     P = asils.config('fine_hold_img', 'cases/ais_img_3u.csv', struct()); b = P.blob; p = P.fsw;
-    assert(numel(b) == 2299 && p.dt == 0.1 && p.nr == 3 && abs(p.jd0 - P.jd0) < 1e-9 && isequal(p.rot_a0(1:3, :), eye(3)), 'fields');
+    assert(numel(b) == 2307 && p.dt == 0.1 && p.nr == 3 && abs(p.jd0 - P.jd0) < 1e-9 && isequal(p.rot_a0(1:3, :), eye(3)), 'fields');
     b(100) = bitxor(b(100), 1); refused = false;
     try, asils.fsw.params_decode(b); catch e, refused = ~isempty(strfind(e.message, 'CRC')); end
     assert(refused, 'a changed byte was not refused');
