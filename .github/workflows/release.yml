@@ -33,7 +33,7 @@ env:
 
 jobs:
   prove:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: Playwright 1.56.1 has no Chromium for ubuntu-latest (26.04)
     timeout-minutes: 40
     outputs:
       version: ${{ steps.v.outputs.version }}

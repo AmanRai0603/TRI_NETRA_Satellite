@@ -21,7 +21,7 @@ env:
 jobs:
   checks:
     name: every check (tools/check_all.py)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: Playwright 1.56.1 has no Chromium for ubuntu-latest (26.04)
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -51,7 +51,7 @@ jobs:
   # named tests are dealt into three shards, whole classes each, run in parallel; the ledger itself is checked in `checks`.
   done-when:
     name: S8's done-when, installed and as a page (tools/done_when.py run, shard ${{ matrix.shard }} of 3)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: Playwright 1.56.1 has no Chromium for ubuntu-latest (26.04)
     timeout-minutes: 120
     strategy:
       fail-fast: false
