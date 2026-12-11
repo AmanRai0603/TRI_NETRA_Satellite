@@ -44,9 +44,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from common import write_text  # noqa: E402
 
-PAGES = {"files": "design/pages/files.template.html", "group": "design/pages/group.template.html",
-         "node": "design/pages/node.template.html", "shell": "design/pages/shell.template.html"}
-# where a built page is written under the output folder: the shell is apps/TRI-NETRA.html (S8.2), the rest by name
+# the one page: the application's shell (S8.2). The 1.0 pages (TRI-NETRA Files, Node and Group) were removed in S8.16b, when the
+# Drive pack moved to 2.0 (tools/drive_pack.py ships this page with a 2.0 drive)
+PAGES = {"shell": "design/pages/shell.template.html"}
+# where a built page is written under the output folder: the shell is apps/TRI-NETRA.html (S8.2), any other by name
 OUT_NAMES = {"shell": "apps/TRI-NETRA.html"}
 # the installed app serves the shell, the one application's page, from inside the program (at /): built into the crate,
 # and checked to be current (its earlier screens, /legacy, were removed in S8.16)

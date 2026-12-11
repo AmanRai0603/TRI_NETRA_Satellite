@@ -1,5 +1,7 @@
 # The usability session
 
+> **Written for the 1.0 apps** (TRI-NETRA Node and Group, and the walkthrough `tests/browser/help.test.mjs`), which were removed in S8.16b (docs/S8_INVENTORY.md D7). The Drive pack is now the application with a 2.0 drive; a session for the application is to be written from `design/manual/07_application.md`. This page is kept as the record of 1.0.0's session plan.
+
 **In one line:** two or three real members, each alone with the apps for about an hour, try to complete a node and a release without help while one person watches and writes down every place they stop; what they stumble on becomes fixes before 1.0.0 (`docs/RELEASE_PLAN.md` P7).
 
 ## Say it simply

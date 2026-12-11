@@ -6,6 +6,10 @@
 // on a node. They are structure actions
 // (structure.js EXTRA): their impact is shown first, and each changes every file it touches or none.
 //
+// The 1.0 group page that drove them was removed in S8.16b. What stays: compare() and its body diff, which the shell's
+// Compare uses (design/js/compare.js); and the seal and re-issue, which tests/test_release.py runs under Node to write the
+// releases that tools/release.py and the library's check-release, verify-releases and check-folder are held to.
+//
 // A release file, releases/<group>-<version>.tnrel, keeps every node as it was sealed: its body
 // (the node file's rows but its status and history, as JSON text), whether it was sealed as
 // confirmed and why not, and fingerprints (SHA-256) that tools/release.py checks again:

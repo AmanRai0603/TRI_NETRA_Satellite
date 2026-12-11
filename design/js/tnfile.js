@@ -17,7 +17,7 @@
 //     revision (who, when, what), and Drive keeps every saved version.
 //   - Size caps: a file over its format's max_bytes, a picture over max_attachment_bytes, refused.
 //
-// Nothing here touches the page: the app (design/js/files_app.js) shows what it reports.
+// Nothing here touches the page: the application (design/js/shell_app.js and its screens) shows what it reports.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { TNDB_SCHEMA } from "./tndb_schema.js";
 

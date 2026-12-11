@@ -1,5 +1,7 @@
 # The group app: structure and releases
 
+> **Retired in S8.16b** (docs/S8_INVENTORY.md D7, D8): TRI-NETRA Group, its page and module and its browser tests were removed when the Drive pack moved to 2.0; a group's frame, people, contracts and seal are the application's System workspace (docs/OPERATING_2_0.md). `design/js/structure.js` and `design/js/release.js` stay, for the shell's Compare and as the 1.0 writer that `tools/group.py`, `tools/release.py` and the library's checks are held to (`tests/test_structure.py`, `tests/test_release.py`). This page is kept as the record of 1.0.0.
+
 TRI-NETRA Group (`pages/group.html` in the kit; `design/js/group_app.js`) is the group lead's app.
 It has two sides. The structure of a group (`docs/RELEASE_PLAN.md` P4): its nodes, what reads what,
 its stages and who signs them, its people and who authors which node, its contracts with other

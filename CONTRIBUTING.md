@@ -12,12 +12,12 @@ Two workshops share one building. In the drawing office, engineers draw and sign
 
 | You are | You change | Where | How it is checked |
 |---|---|---|---|
-| A node's author | the node's content: question, relation, value, test vectors, explanation, belief record | TRI-NETRA Node (`docs/NODE_APP.md`) | the live checks on Review; a second engineer signs it as checked |
-| A stage owner | the signature on your stage | TRI-NETRA Group, Assemble | the signature covers the stage as it is |
-| A group lead | the group's structure, its people and contracts; its releases | TRI-NETRA Group (`docs/GROUP_APP.md`) | every action's impact check; `tools/group.py check`; the seal |
+| A node's author | the node's content: question, relation, value, test vectors, explanation, belief record | the application, Node: *Write this node* (`design/manual/07_application.md`) | the checks as you type; a second engineer signs it as checked |
+| A stage owner | the signature on your stage | the application | the signature covers the stage as it is |
+| A group lead | the group's structure, its people and contracts; its releases | the application, System | every change's impact check; the seal; `tools/release.py check` |
 | The developer team | the code, the tools, the data, the apps, the manuals | this repository, by pull request | `python3 tools/check_all.py` and CI |
 
-A team member who has no node or group to write in asks for a change with a node form (`spec/manual/user/04_asking_for_changes.md`); the group app imports node forms into node files.
+A team member who has no node or group to write in asks the group lead who owns the node for a change (`spec/manual/user/04_asking_for_changes.md`).
 
 ## In the repository
 

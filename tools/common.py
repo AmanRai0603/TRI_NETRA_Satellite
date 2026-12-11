@@ -252,7 +252,7 @@ def sh(cmd, cwd=ROOT, check=True, **kw):
 
 def design_folder(d):
     """The design folder a tool was given, as a Path: DIR itself when it holds design.tndb or node
-    files, else DIR/Design (the Drive pack's root). Anything else is refused by name."""
+    files, else DIR/Design (the 1.0 Drive pack's root). Anything else is refused by name."""
     import pathlib
     d = pathlib.Path(d)
     if not d.exists():

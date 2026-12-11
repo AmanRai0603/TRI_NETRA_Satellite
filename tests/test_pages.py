@@ -1,7 +1,7 @@
-"""The offline pages (tools/pages.py) and TRI-NETRA Files in a real browser (docs/RELEASE_PLAN.md P3).
+"""The offline page (tools/pages.py): the application, apps/TRI-NETRA.html, in a real browser, from file:// and installed.
 
-The browser test (tests/browser/files.test.mjs) needs Node.js, Playwright and Chromium; without
-them it is skipped, and says so. Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
+The browser tests (tests/browser/*.test.mjs) need Node.js, Playwright and Chromium; without them they are skipped, and say
+so. (TRI-NETRA Files, Node and Group, the 1.0 pages, and their tests were removed in S8.16b.) Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
 import os
 import pathlib
@@ -19,12 +19,11 @@ import urllib.error
 import urllib.request
 
 import _path  # puts tools/ on the import path
+import drive_pack
 import engine_fresh
 import engine_wasm
 import golden
-import group
 import pages
-import seed_design
 import tndb
 
 _ = _path  # imported for its effect: tools/ on sys.path
@@ -77,75 +76,6 @@ class Rules(unittest.TestCase):
             with self.assertRaises(pages.PageError) as e:
                 pages.vendored(v)
             self.assertIn("VENDOR.toml pins", str(e.exception))
-
-
-@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
-class Browser(unittest.TestCase):
-    def test_files_in_the_browser(self):
-        with tempfile.TemporaryDirectory() as d:
-            d = pathlib.Path(d)
-            page = pages.build(d / "pages")["files"][0]
-            node_file(d / "n1.node.tndb")
-            node_file(d / "newer.node.tndb", version=tndb.schema()["formats"]["node"]["version"] + 1)
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "files.test.mjs"), str(page), str(d)],
-                               capture_output=True, text=True, timeout=600, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
-            sys.stdout.write(r.stdout[-4000:])
-            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-            # what the page wrote is a design file tools/tndb.py accepts, with the change and its revision
-            saved = d / "saved.node.tndb"
-            self.assertEqual(tndb.check(saved), [])
-            with sqlite3.connect(saved) as c:
-                self.assertEqual(c.execute("SELECT value FROM content WHERE field = 'value'").fetchone()[0], "0.25")
-                self.assertEqual(c.execute("SELECT by FROM revision").fetchall(), [("Asha",)])
-
-    def test_the_group_app(self):
-        with tempfile.TemporaryDirectory() as d:
-            d = pathlib.Path(d)
-            page = pages.build(d / "pages")["group"][0]
-            seed_design.seed(d / "design", sync=False)
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "group.test.mjs"), str(page), str(d / "design"), str(d / "out")],
-                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
-            sys.stdout.write(r.stdout[-4000:])
-            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-            # the folder as the page left it: every file sound, every structure rule kept (tools/group.py, not the page's code)
-            self.assertEqual([e for f in sorted((d / "out").rglob("*.tndb")) for e in tndb.check(f)], [])
-            self.assertEqual(group.check(d / "out"), [])
-            groups, _ = group.load(d / "out")
-            self.assertIn("act_friction_model", groups["ctl"]["nodes"])
-
-    def test_the_node_app(self):
-        with tempfile.TemporaryDirectory() as d:
-            d = pathlib.Path(d)
-            page = pages.build(d / "pages")["node"][0]
-            seed_design.seed(d / "design", sync=False)
-            # gm_0 issued to Asha, a contract from ctl on it, and a comment from the lead of act
-            with sqlite3.connect(d / "design" / "structure" / "act.group.tndb") as c:
-                c.execute("INSERT INTO member VALUES ('Asha', 'author')")
-                c.execute("INSERT INTO member_node VALUES ('gm_0', 'Asha', '2026-10-03T08:00:00Z')")
-                c.execute("INSERT INTO contract VALUES ('gm_0', 'm_av', 'AmpereSquareMetre', 2, 'ctl')")
-            with sqlite3.connect(d / "design" / "nodes" / "gm_0.node.tndb") as c:
-                c.execute("UPDATE node SET author = 'Asha'")
-                c.execute("INSERT INTO comment VALUES ('c1', '2026-10-03T09:00:00Z', 'Lead of act', 'gm_0', NULL, "
-                          "'Check the value against the datasheet, please.', 0)")
-            self.assertEqual(group.check(d / "design"), [])
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "node.test.mjs"), str(page), str(d / "design"), str(d / "out")],
-                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
-            sys.stdout.write(r.stdout[-4000:])
-            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-            self.assertEqual([e for f in sorted((d / "out").rglob("*.tndb")) for e in tndb.check(f)], [])
-            self.assertEqual(group.check(d / "out"), [])
-            with sqlite3.connect(d / "out" / "nodes" / "m2_4.node.tndb") as c:
-                self.assertTrue(c.execute("SELECT count(*) FROM signature").fetchone()[0] >= 1)
-
-    def test_help_tours_and_printing(self):
-        with tempfile.TemporaryDirectory() as d:
-            d = pathlib.Path(d)
-            built = pages.build(d / "pages")
-            seed_design.seed(d / "design", sync=False)
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "help.test.mjs"), str(built["files"][0]), str(built["node"][0]), str(built["group"][0]), str(d / "design")],
-                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
-            sys.stdout.write(r.stdout[-3000:])
-            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
 
 
 APP = ROOT / "engine" / "target" / "release" / "trinetra-app"
@@ -247,6 +177,21 @@ class ShellBrowser(unittest.TestCase):
                                capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             sys.stdout.write(r.stdout[-4000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+
+    @unittest.skipUnless(engine_wasm.WASM.is_file(), "the engine for WebAssembly is not built (python3 tools/engine_wasm.py build)")
+    def test_the_drive_packs_application_opens_the_drive_packs_drive(self):
+        """The Drive pack (tools/drive_pack.py) as CI builds it: its page, with the engine, opens its converted drive from file://."""
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            out, nodes = drive_pack.build(d / "pack", "test", wasm=engine_wasm.WASM.read_bytes())
+            facts = design_facts(out / "design.tndb")
+            self.assertEqual((facts["groups"], facts["nodes"]), (21, nodes))
+            (d / "expect.json").write_text(json.dumps({"pack": {"dir": str(out), **facts}}))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "shell.test.mjs"), str(out / "apps" / "TRI-NETRA.html"), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-4000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+            self.assertIn("shell: 2 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")

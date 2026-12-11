@@ -1,10 +1,11 @@
-"""Group releases (docs/RELEASE_PLAN.md P6): the group app's release side (design/js/release.js) on
-the whole seeded design under Node (all 20 groups sealed 1.0, a node of each re-issued and changed and each sealed 1.1,
-a damaged node file made again from a release, a lead's comment), then through the page in
-Chromium; and every release it wrote held by tools/release.py, a separate checker, which must also
-find each release broken on purpose.
+"""Group releases (docs/RELEASE_PLAN.md P6): the 1.0 release side (design/js/release.js) on the whole seeded design under
+Node (all 20 groups sealed 1.0, a node of each re-issued and changed and each sealed 1.1, a damaged node file made again
+from a release, a lead's comment); and every release it wrote held by tools/release.py, a separate checker, which must
+also find each release broken on purpose, and by the one library's command (tndb check-release, verify-releases,
+check-folder). The group page that drove it in Chromium was removed in S8.16b; release.js stays as the writer these
+checkers are held to.
 
-Needs Node.js; the browser test also Playwright with its Chromium (skipped, and says so, without).
+Needs Node.js; the library's tests also engine/target/release/tndb (skipped, and say so, without).
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
 import json
@@ -21,7 +22,6 @@ import unittest
 import _path  # puts tools/ on the import path
 import group
 import node_catalog
-import pages
 import release
 import seed_design
 import tndb
@@ -31,8 +31,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
 TNDB = ROOT / "engine" / "target" / "release" / "tndb"
 HAVE_TNDB = TNDB.is_file() and os.access(TNDB, os.X_OK)
-PLAYWRIGHT = next((pathlib.Path(p) for p in (os.environ.get("PLAYWRIGHT_MODULE"), "/opt/node22/lib/node_modules/playwright/index.mjs")
-                   if p and pathlib.Path(p).is_file()), None)
 
 
 @unittest.skipUnless(NODE, "Node.js is needed")
@@ -228,26 +226,6 @@ class Releases(unittest.TestCase):
         with sqlite3.connect(w / "structure" / f"{dst}.group.tndb") as b:
             b.execute("INSERT INTO group_node VALUES (" + ", ".join("?" * len(row)) + ")", row)
 
-
-
-@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
-class Browser(unittest.TestCase):
-    def test_the_release_side_of_the_group_app(self):
-        with tempfile.TemporaryDirectory() as d:
-            d = pathlib.Path(d)
-            built = pages.build(d / "pages")
-            seed_design.seed(d / "design", sync=False)
-            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "release.test.mjs"), str(built["group"][0]), str(built["node"][0]),
-                                str(d / "design"), str(d / "out")],
-                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
-            sys.stdout.write(r.stdout[-3000:])
-            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-            out = d / "out"
-            self.assertEqual([e for f in sorted(out.rglob("*.tndb")) for e in tndb.check(f)], [])
-            self.assertEqual(group.check(out), [])
-            fs = release.files([out])
-            self.assertEqual(sorted(f.name for f in fs), ["act-1.0.tnrel", "act-1.1.tnrel", "catalogue-1.0.tnrel", "env-1.0.tnrel"])
-            self.assertEqual([p for f in fs for p in release.check(f)], [])
 
 
 if __name__ == "__main__":

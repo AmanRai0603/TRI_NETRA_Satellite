@@ -14,8 +14,7 @@ A kit holds:
   VERSION                         the release and the version of each part; its presence is
                                   what tells the programs they run from a kit, so results go
                                   to ~/.trinetra/store and never into the kit
-  pages/apps/TRI-NETRA.html, pages/files.html, group.html, node.html  the application as a page and the 1.0 offline
-                                  pages (tools/pages.py): open them from disk in Chrome or Edge
+  pages/apps/TRI-NETRA.html       the application as a page (tools/pages.py): open it from disk in Chrome or Edge
   START_HERE.md, FIRST_RUN.md, COMMANDS.md, ENVIRONMENT.md
 No git history, no generators, no build files. Zip the folder and share it.
 

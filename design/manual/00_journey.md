@@ -1,7 +1,7 @@
 # The journey of a node
 <!-- role: everyone; id: journey -->
 
-**In one line:** an author writes a node in the node app, a second engineer checks it, the stage owner signs the stage, the group lead seals the group's release, and the developer team turns sealed releases into tested software that the lead accepts before it reaches everyone.
+**In one line:** an author writes a node in the application, a second engineer checks it, the stage owner signs the stage, the group lead seals the group's release, and the developer team turns sealed releases into tested software that the lead accepts before it reaches everyone.
 
 ![The journey](journey)
 
@@ -15,10 +15,10 @@ Think of a chapter of a reference book. One person writes a section, a colleague
 
 | Step | Who | Where | What leaves it |
 |---|---|---|---|
-| 1 Write | the node's author | node app | a node marked ready, with no problem left on Review |
-| 2 Check | a second engineer (never the author) | node app, Review | a "checked by" signature over the node's content |
-| 3 Sign the stage | the stage's owner | group app, Assemble | a stage signature over all its nodes as they are |
-| 4 Seal | the group lead | group app, Release | a frozen release, `releases/<group>-<version>.tnrel`; every node file sealed |
+| 1 Write | the node's author | the application, Node | a node marked ready, with no problem left on Review |
+| 2 Check | a second engineer (never the author) | the application, Node | a "checked by" signature over the node's content |
+| 3 Sign the stage | the stage's owner | the application | a stage signature over all its nodes as they are |
+| 4 Seal | the group lead | the application, System | a frozen release, `releases/<group>-<version>.tnrel`; every node file sealed |
 | 5 Build | the developer team | the repository | the group's code generated from its pseudocode, tested against its test vectors, or the release sent back with what is wrong |
 | 6 Release | the owner | `main` | a release of the software everyone uses, naming each group's release |
 
@@ -28,7 +28,6 @@ Every step can be undone by the one before it: an edit takes a signature off, a 
 
 ## Where to go next
 
-- If you write nodes: **Guide for authors**.
-- If you lead a group or own a stage: **Guide for group leads**.
+- If you write nodes, lead a group or own a stage: **The application** (its workspaces, and the tour of each screen).
 - If you build the software: **Guide for developers**.
 - If you use the software's results: **Guide for users**.
