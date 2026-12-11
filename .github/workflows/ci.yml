@@ -21,7 +21,7 @@ env:
 jobs:
   checks:
     name: every check (tools/check_all.py)
-    runs-on: ubuntu-24.04   # pinned: Playwright 1.56.1 has no Chromium for ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -51,7 +51,7 @@ jobs:
   # named tests are dealt into three shards, whole classes each, run in parallel; the ledger itself is checked in `checks`.
   done-when:
     name: S8's done-when, installed and as a page (tools/done_when.py run, shard ${{ matrix.shard }} of 3)
-    runs-on: ubuntu-24.04   # pinned: Playwright 1.56.1 has no Chromium for ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -90,7 +90,7 @@ jobs:
 
   golden:
     name: every scenario re-flown against results/golden.json (tools/golden.py)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -109,7 +109,7 @@ jobs:
 
   firmware:
     name: the flight software on a virtual Cortex-M4 (QEMU)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -138,7 +138,7 @@ jobs:
 
   oils-deadline:
     name: soft OILS deadline margins (six scenarios on the firmware in QEMU, against results/oils_deadline_min.json)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -163,7 +163,7 @@ jobs:
 
   twin:
     name: the MATLAB twin in GNU Octave
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -177,7 +177,7 @@ jobs:
 
   drive-pack:
     name: the Drive pack (the apps and the seeded design, to drop into the Drive folder)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -194,7 +194,7 @@ jobs:
 
   api-docs:
     name: the API documentation (the engine's crates and the Python package)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
