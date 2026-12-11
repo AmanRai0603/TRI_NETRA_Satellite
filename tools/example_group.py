@@ -193,8 +193,18 @@ def _same(a, b, problems, rel=""):
     problems += [f"only in the committed fixture: {rel}{n}" for n in cmp.left_only]
     problems += [f"only in what the script makes: {rel}{n}" for n in cmp.right_only]
     for n in cmp.common_files:
-        if (a / n).read_bytes() != (b / n).read_bytes():
-            problems.append(f"differs: {rel}{n}")
+        x, y = (a / n).read_bytes(), (b / n).read_bytes()
+        if x == y:
+            continue
+        # a design file is held by its content: SQLite records the library that last wrote it in the header (bytes 96-99),
+        # so CI's Python (another SQLite) writes the same rows as other bytes
+        if x.startswith(b"SQLite format 3\0") and y.startswith(b"SQLite format 3\0"):
+            try:
+                if tndb.dump(a / n) == tndb.dump(b / n):
+                    continue
+            except tndb.FormatError:
+                pass
+        problems.append(f"differs: {rel}{n}")
     for n in cmp.common_dirs:
         _same(a / n, b / n, problems, f"{rel}{n}/")
 

@@ -82,6 +82,24 @@ class TheGenerator(unittest.TestCase):
     def test_the_committed_fixture_is_what_the_script_makes(self):
         self.assertEqual(EG.check(), [])
 
+    def test_a_database_is_compared_by_its_content_not_by_the_sqlite_library_that_wrote_it(self):
+        # CI's Python carries another SQLite than a developer's: the header records the library that last wrote the file
+        # (bytes 96-99), so the same rows are other bytes. The fixture is held by content; a changed row still differs.
+        with tempfile.TemporaryDirectory() as d:
+            a, b = pathlib.Path(d) / "a", pathlib.Path(d) / "b"
+            shutil.copytree(FIX / "groups" / "fsw", a)
+            shutil.copytree(FIX / "groups" / "fsw", b)
+            f = b / "fsw.group.tndb"
+            raw = bytearray(f.read_bytes()); raw[96:100] = (3045001).to_bytes(4, "big"); f.write_bytes(bytes(raw))
+            problems = []
+            EG._same(a, b, problems)
+            self.assertEqual(problems, [], "the same rows written by another SQLite")
+            with sqlite3.connect(f) as c:
+                c.execute("UPDATE meta SET value = value || ' (changed)' WHERE key = 'id'")
+            problems = []
+            EG._same(a, b, problems)
+            self.assertEqual(problems, ["differs: fsw.group.tndb"])
+
 
 if __name__ == "__main__":
     unittest.main()
