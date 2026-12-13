@@ -21,13 +21,13 @@ Seed 20260933, a stream of its own (A16). Dispersions of edge_fine_img with no s
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_p9973 (deg) | 0.01 | 0.00502 ± 0.000217 [0.004744, 0.005484] | 100 % | 0.006472 ± 0.00405 [0.00479, 0.02091] | 90 % |
+| ape_los_p9973 (deg) | 0.01 | 0.00502 ± 0.000217 [0.004744, 0.005484] | 100 % | 0.006472 ± 0.00405 [0.00479, 0.02091] | 90.0 % |
 | ape_los_eclipse_60s_p9973 (deg) | 0.01 | — | — | 0.004888 ± 0.000448 [0.003963, 0.005664] | 100 % |
-| ake_los_p9973 (deg) | 0.005 | 0.002652 ± 0.000441 [0.002288, 0.004083] | 100 % | 0.004331 ± 0.00481 [0.002318, 0.02143] | 87 % |
+| ake_los_p9973 (deg) | 0.005 | 0.002652 ± 0.000441 [0.002288, 0.004083] | 100 % | 0.004331 ± 0.00481 [0.002318, 0.02143] | 86.6 % |
 | rate_stability_p9973 (deg/s) | 0.005 | 0.00372 ± 5.97e-05 [0.00359, 0.003804] | 100 % | 0.003746 ± 0.000101 [0.003511, 0.003975] | 100 % |
 | wheel_momentum_peak (N m s) | — | 0.002747 ± 0.000175 [0.002609, 0.003189] | — | 0.002728 ± 0.000104 [0.002598, 0.003056] | — |
-| power_mean (W) | 6 | 5.065 ± 0.0011 [5.064, 5.069] | 0 % | 5.066 ± 0.00108 [5.064, 5.069] | 100 % |
-| power_margin_last_orbit (W) | 0 | -1.866 ± 0.000753 [-1.869, -1.865] | 100 % | -1.746 ± 0.275 [-2.4, -1.273] | 0 % |
+| power_mean (W) | 6 | 5.065 ± 0.0011 [5.064, 5.069] | 0.0 % | 5.066 ± 0.00108 [5.064, 5.069] | 100 % |
+| power_margin_last_orbit (W) | 0 | -1.866 ± 0.000753 [-1.869, -1.865] | 100 % | -1.746 ± 0.275 [-2.4, -1.273] | 0.0 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
@@ -83,10 +83,10 @@ Seed 20260934, a stream of its own (A16). Dispersions of edge_nadir_ais with no 
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_last_orbit (deg) | 10 | 21.47 ± 23.7 [5.719, 80.15] | 35 % | 28.53 ± 39.1 [6.074, 177.6] | 26 % |
+| ape_los_last_orbit (deg) | 10 | 21.47 ± 23.7 [5.719, 80.15] | 35.2 % | 28.53 ± 39.1 [6.074, 177.6] | 25.8 % |
 | ake_los_last_orbit (deg) | 5 | 1.929 ± 0.975 [0.4543, 3.836] | 100 % | 2.04 ± 0.765 [0.6437, 3.761] | 100 % |
-| power_mean (W) | 2 | 1.511 ± 0.00136 [1.506, 1.513] | 0 % | 1.511 ± 0.00213 [1.506, 1.516] | 100 % |
-| power_margin_last_orbit (W) | 0 | 5.056 ± 0.427 [4.109, 5.651] | 0 % | 4.926 ± 0.9 [1.485, 5.779] | 100 % |
+| power_mean (W) | 2 | 1.511 ± 0.00136 [1.506, 1.513] | 0.0 % | 1.511 ± 0.00213 [1.506, 1.516] | 100 % |
+| power_margin_last_orbit (W) | 0 | 5.056 ± 0.427 [4.109, 5.651] | 0.0 % | 4.926 ± 0.9 [1.485, 5.779] | 100 % |
 | body_rate_max (deg/s) | 2 | — | — | 0.3007 ± 0.232 [0.1324, 1.042] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
@@ -142,7 +142,7 @@ Seed 20260930, a stream of its own (A16). Dispersions of mc_agile_rw_rcs with no
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_on_target_p9973 (deg) | 0.01 | 0.01159 ± 0.0235 [0.005566, 0.1114] | 95 % | 0.00757 ± 0.00993 [0.004687, 0.1978] | 98 % |
+| ape_los_on_target_p9973 (deg) | 0.01 | 0.01159 ± 0.0235 [0.005566, 0.1114] | 95.0 % | 0.00757 ± 0.00993 [0.004687, 0.1978] | 98.4 % |
 | wheel_momentum_peak (N m s) | — | 0.003548 ± 5.21e-05 [0.00345, 0.003647] | — | 0.003586 ± 9.18e-05 [0.00338, 0.003955] | — |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
@@ -161,8 +161,8 @@ Seed 20260927, a stream of its own (A16). Dispersions of mc_detumble_ais with no
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
 | detumble_time (min) | 284 | 56.64 ± 12.5 [31.17, 74.86] | 100 % | 63.18 ± 23.8 [20.82, 95.69] | 100 % |
-| power_mean (W) | 2 | 1.527 ± 0.00791 [1.516, 1.547] | 0 % | 1.531 ± 0.014 [1.51, 1.55] | 100 % |
-| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0 % | 1.943 ± 0.219 [1.564, 2.153] | 0 % |
+| power_mean (W) | 2 | 1.527 ± 0.00791 [1.516, 1.547] | 0.0 % | 1.531 ± 0.014 [1.51, 1.55] | 100 % |
+| power_peak (W) | 1.5 | 1.861 ± 0.139 [1.669, 2.124] | 0.0 % | 1.943 ± 0.219 [1.564, 2.153] | 0.0 % |
 
 ## mc_fine_img — fine_hold_img on ais_img_3u (montecarlo, 1109 runs)
 
@@ -172,13 +172,13 @@ Seed 20260929, a stream of its own (A16). Dispersions of mc_fine_img with no sta
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_p9973 (deg) | 0.01 | 0.006315 ± 0.00593 [0.004784, 0.03413] | 96 % | 0.007061 ± 0.00783 [0.004566, 0.07057] | 92 % |
-| ape_los_eclipse_60s_p9973 (deg) | 0.01 | — | — | 0.01849 ± 0.111 [0.003771, 1.38] | 97 % |
-| ake_los_p9973 (deg) | 0.005 | 0.004011 ± 0.00642 [0.002236, 0.03409] | 96 % | 0.00485 ± 0.00834 [0.002101, 0.07064] | 91 % |
+| ape_los_p9973 (deg) | 0.01 | 0.006315 ± 0.00593 [0.004784, 0.03413] | 95.8 % | 0.007061 ± 0.00783 [0.004566, 0.07057] | 91.7 % |
+| ape_los_eclipse_60s_p9973 (deg) | 0.01 | — | — | 0.01849 ± 0.111 [0.003771, 1.38] | 97.0 % |
+| ake_los_p9973 (deg) | 0.005 | 0.004011 ± 0.00642 [0.002236, 0.03409] | 95.8 % | 0.00485 ± 0.00834 [0.002101, 0.07064] | 90.9 % |
 | rate_stability_p9973 (deg/s) | 0.005 | 0.003774 ± 0.000103 [0.003585, 0.004059] | 100 % | 0.003747 ± 8.76e-05 [0.003512, 0.004163] | 100 % |
 | wheel_momentum_peak (N m s) | — | 0.002856 ± 0.000266 [0.002455, 0.003359] | — | 0.002837 ± 0.000243 [0.00234, 0.003515] | — |
-| power_mean (W) | 6 | 5.066 ± 0.00529 [5.057, 5.073] | 0 % | 5.066 ± 0.00459 [5.056, 5.078] | 100 % |
-| power_margin_last_orbit (W) | 0 | -1.586 ± 0.405 [-2.39, -0.894] | 100 % | -1.485 ± 0.436 [-2.649, -0.5993] | 0 % |
+| power_mean (W) | 6 | 5.066 ± 0.00529 [5.057, 5.073] | 0.0 % | 5.066 ± 0.00459 [5.056, 5.078] | 100 % |
+| power_margin_last_orbit (W) | 0 | -1.586 ± 0.405 [-2.39, -0.894] | 100 % | -1.485 ± 0.436 [-2.649, -0.5993] | 0.0 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
@@ -199,10 +199,10 @@ Seed 20260928, a stream of its own (A16). Dispersions of mc_nadir_ais with no st
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_last_orbit (deg) | 10 | 101.7 ± 47 [16.59, 163.8] | 0 % | 76.77 ± 39.8 [5.794, 178] | 1 % |
+| ape_los_last_orbit (deg) | 10 | 101.7 ± 47 [16.59, 163.8] | 0.0 % | 76.77 ± 39.8 [5.794, 178] | 0.5 % |
 | ake_los_last_orbit (deg) | 5 | 1.449 ± 0.675 [0.4562, 3.076] | 100 % | 1.592 ± 0.708 [0.3678, 4.673] | 100 % |
-| power_mean (W) | 2 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.511 ± 0.00283 [1.505, 1.518] | 100 % |
-| power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0 % | 6.24 ± 1.63 [0.7726, 9.217] | 100 % |
+| power_mean (W) | 2 | 1.512 ± 0.00285 [1.506, 1.516] | 0.0 % | 1.511 ± 0.00283 [1.505, 1.518] | 100 % |
+| power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0.0 % | 6.24 ± 1.63 [0.7726, 9.217] | 100 % |
 | body_rate_max (deg/s) | 2 | — | — | 0.3708 ± 0.176 [0.07968, 1.123] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
@@ -222,10 +222,10 @@ Seed 20260931, a stream of its own (A16). Dispersions of mc_slew_cmg with no sta
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| settle_time_after_slew (s) | 20 | 6.42 ± 0.984 [5, 8.7] | 100 % | 11.79 ± 36.2 [0, 301.6] | 94 % |
-| ape_los_on_target_p9973 (deg) | 0.01 | 0.003431 ± 0.000386 [0.002746, 0.004268] | 100 % | 0.06623 ± 0.41 [0.002567, 7.124] | 92 % |
+| settle_time_after_slew (s) | 20 | 6.42 ± 0.984 [5, 8.7] | 100 % | 11.79 ± 36.2 [0, 301.6] | 94.2 % |
+| ape_los_on_target_p9973 (deg) | 0.01 | 0.003431 ± 0.000386 [0.002746, 0.004268] | 100 % | 0.06623 ± 0.41 [0.002567, 7.124] | 91.8 % |
 | wheel_momentum_peak (N m s) | — | 0.004 ± 0 [0.004, 0.004] | — | 0.004 ± 0 [0.004, 0.004] | — |
-| body_rate_max (deg/s) | 2 | — | — | 1.033 ± 0.137 [0.9928, 3.694] | 100 % |
+| body_rate_max (deg/s) | 2 | — | — | 1.033 ± 0.137 [0.9928, 3.694] | 99.7 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
@@ -242,10 +242,10 @@ Seed 20260932, a stream of its own (A16). Dispersions of mc_slew_img with no sta
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| settle_time_after_slew (s) | 20 | 6.88 ± 1.54 [3.9, 9.9] | 100 % | 9.979 ± 24.6 [0, 294.9] | 96 % |
-| ape_los_on_target_p9973 (deg) | 0.01 | 0.006286 ± 0.00116 [0.005216, 0.01145] | 98 % | 0.05254 ± 0.331 [0.004566, 4.854] | 93 % |
+| settle_time_after_slew (s) | 20 | 6.88 ± 1.54 [3.9, 9.9] | 100 % | 9.979 ± 24.6 [0, 294.9] | 95.8 % |
+| ape_los_on_target_p9973 (deg) | 0.01 | 0.006286 ± 0.00116 [0.005216, 0.01145] | 97.5 % | 0.05254 ± 0.331 [0.004566, 4.854] | 93.0 % |
 | wheel_momentum_peak (N m s) | — | 0.002567 ± 0.000142 [0.002285, 0.002847] | — | 0.002588 ± 0.000143 [0.002242, 0.003062] | — |
-| body_rate_max (deg/s) | 2 | — | — | 1.026 ± 0.0749 [0.9949, 2.246] | 100 % |
+| body_rate_max (deg/s) | 2 | — | — | 1.026 ± 0.0749 [0.9949, 2.246] | 99.8 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.

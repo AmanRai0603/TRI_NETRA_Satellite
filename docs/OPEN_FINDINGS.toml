@@ -79,10 +79,10 @@ id = "F4"
 title = "ais_3u body rate in the Sun-spin safe mode"
 check = "trace"
 case = "ais_3u"
-covers = "ais_3u req.wmax: not met (1 of 3)"
-requirement = "ais_3u req.wmax (largest body rate), judged by body_rate_max on nadir_hold_ais, mission_ais and sun_spin_ais"
+covers = "ais_3u req.wmax: not met (1 of 2)"
+requirement = "ais_3u req.wmax (largest body rate), judged by body_rate_max on nadir_hold_ais, mission_ais and sun_spin_ais, and over the Monte Carlo campaign mc_nadir_ais (which flies nadir_hold_ais, so trace counts that scenario by the campaign: 1 of 2)"
 stated = "2 deg/s"
-measured = "sun_spin_ais 6.18 deg/s (fails); nadir_hold_ais 0.212 deg/s, mission_ais 0.255 deg/s (pass)"
+measured = "sun_spin_ais 6.18 deg/s (fails); nadir_hold_ais 0.212 deg/s, mission_ais 0.255 deg/s, mc_nadir_ais 1109 of 1109 runs, largest 1.12 deg/s (pass)"
 diagnosis = """The Sun-spin safe mode spins the body at fsw_param_ss_spin_dps = 6 deg/s by design, three times the stated \
 limit. Open question: whether req.wmax bounds the safe-mode spin at all. A verdict, not a failure of the trace check: noted \
 here so it is released by name and held against going stale."""
@@ -92,3 +92,20 @@ words = "Currently keep all open and go for release it's open area for improveme
 improve = ["state whether req.wmax applies in safe mode",
            "if it does: a safe-mode spin rate within it, checked for power-positive Sun pointing"]
 gaps = ["D13"]
+
+[[finding]]
+id = "F5"
+title = "ais_img_3u body rate in the dispersed slews"
+check = "trace"
+case = "ais_img_3u"
+covers = "ais_img_3u req.wmax: not met (mc_slew_cmg / body_rate_max: 1106 of 1109 runs, fail; mc_slew_img / body_rate_max: 1107 of 1109 runs, fail)"
+requirement = "ais_img_3u req.wmax (largest body rate), judged by body_rate_max on the reference slews, mission_img and sun_acq_rotor_img, and over the Monte Carlo campaigns mc_slew_cmg and mc_slew_img (each run, level 0)"
+stated = "2 deg/s"
+measured = "mc_slew_cmg 1106 of 1109 runs pass (3 fail, largest 3.694 deg/s); mc_slew_img 1107 of 1109 (2 fail, largest 2.246 deg/s); the single reference slews all pass (largest 1.17 deg/s)"
+diagnosis = """Found when the four campaigns over S13.17's scenarios were re-flown for body_rate_max (13 Dec 2026). Each campaign's summary reads pass = False; trace reads the requirement not met over the campaigns' runs. Which dispersions drive the five runs is not traced. A verdict, not a failure of the trace check: noted here so it is released by name and held against going stale."""
+owner = "Agastya (the owner); the gdn and ctl groups once owners are named (S18)"
+decided = "2026-12-13"
+words = "Currently keep all open and go for release it's open area for improvement so that we can focus on that directly"
+improve = ["attribute the five failing runs to their dispersions (tools/attribution.py, as S13.10 does for the other metrics)",
+           "a slew profile or rate limit in guidance that holds req.wmax under the dispersions"]
+gaps = ["S1"]

@@ -4,8 +4,8 @@
 > found so far and what has to be studied or decided to close it. None of these gates a release (that is
 > [`RELEASE_PLAN.md`](RELEASE_PLAN.md) and, for 2.0.0, [`PLAN_2_0.md`](PLAN_2_0.md) S17); they are the work after it.
 > The release notes list this register as the release's known gaps. The failures a check finds that the owner keeps
-> open by name at 2.0.0 (13 Dec 2026) are in [`OPEN_FINDINGS.toml`](OPEN_FINDINGS.toml) (F1-F4), each with its exact
-> check, its values and its diagnosis; the rows below that they belong to say so (D7, D13, D15).
+> open by name at 2.0.0 (13 Dec 2026) are in [`OPEN_FINDINGS.toml`](OPEN_FINDINGS.toml) (F1-F5), each with its exact
+> check, its values and its diagnosis; the rows below that they belong to say so (D7, D13, D15, S1).
 >
 > **Kind:** register · **For:** the owner (Agastya) and whoever studies the ADCS · **Status:** open
 > (2 Oct 2026; the open findings of 2.0.0 added 13 Dec 2026)
@@ -38,10 +38,10 @@ brackets point to the evidence in [`UPGRADE_PLAN.md`](UPGRADE_PLAN.md).
 
 | id | gap | what is known | study or decide |
 |---|---|---|---|
-| S1 | Monte Carlo claims | Four campaigns fly 1109 runs each; none shows its 99.73 % claim: `mc_fine_img` 95.0 %, `mc_agile_rw_rcs` 91.5 %, `mc_slew_cmg` 91.2 %, `mc_slew_img` 85.8 % (see D3) [B3.3] | **Study**: the failure causes per campaign |
+| S1 | Monte Carlo claims | Four campaigns fly 1109 runs each; none shows its 99.73 % claim: `mc_fine_img` 95.0 %, `mc_agile_rw_rcs` 91.5 %, `mc_slew_cmg` 91.2 %, `mc_slew_img` 85.8 % (see D3) [B3.3]. **F5, open at 2.0.0 by the owner's word (13 Dec 2026, `OPEN_FINDINGS.toml`):** `ais_img_3u` `req.wmax` (2°/s) in the dispersed slews: `mc_slew_cmg` 1106 of 1109 runs pass `body_rate_max` (3 fail, largest 3.694°/s), `mc_slew_img` 1107 of 1109 (2 fail, largest 2.246°/s); both summaries read pass = False and trace reads not met; the single reference slews all pass (largest 1.17°/s) | **Study**: the failure causes per campaign; F5's five runs attributed to their dispersions |
 | S2 | Device fidelity left | Coil hysteresis and eddy currents (air-core today), Dahl pre-sliding, outgassing, self-shadowing; the VSCMG rotor keeps the wheel model; no latency compensation in the flight software [B3.5] | **Study**: each, against a stated part |
 | S3 | Eclipse transitions | Every orbit-long scenario crosses eclipse; none judges the transition [B3.6] | **Study**: a scenario that judges it |
-| S4 | Engine vs twin | Sun-spin hemisphere manoeuvre (3 of 12 seeds miss 95 min); SMC tuning (0.0126–0.0292° vs 0.01°); RCS thrust-scale calibration tried and not shipped (estimates 0.52–0.81 vs ~1.0) [B3.7] | **Study**: each at its traced cause |
+| S4 | Engine vs twin | Sun-spin hemisphere manoeuvre (3 of 12 seeds miss 95 min); SMC tuning (0.0126–0.0292° vs 0.01°); RCS thrust-scale calibration tried and not shipped (estimates 0.52–0.81 vs ~1.0) [B3.7]. **At 2.0.0** the twin's stored runs and campaigns were not re-flown after S13.17, so the twin's store has no `body_rate_max` (engine = twin for the metric kind is held by tests only) | **Study**: each at its traced cause |
 | S5 | Twin-only chains | The image and Sun-sensor chains are ported; no shipped part carries their values; the image model costs about 30 ms a frame per head; the earth-sensor chain is not wired into the twin's device [B3.8] | **Study**: characterise a head |
 | S6 | Filter consistency | No MEKF consistency (NEES) test; the star-tracker innovation gate was tried and left out (it rejected the corrections after a slew) [B1.6, B8.3] | **Study**: NEES test, then the gate |
 
