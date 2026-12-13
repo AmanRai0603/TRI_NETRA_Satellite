@@ -270,7 +270,9 @@ await test("(d) soft OILS: the run with its CPU load and deadline margin, or the
     const pct = (x) => `${Number((100 * x).toPrecision(3))} %`;
     ok(t.includes(pct(m.oils.cpu_load_mean)) && t.includes(pct(m.oils.cpu_load_max)), `CPU load mean ${pct(m.oils.cpu_load_mean)}, max ${pct(m.oils.cpu_load_max)} on the screen: ${t}`);
     ok(t.includes(`${Number((1e3 * m.oils.worst_case_margin_s).toPrecision(4))} ms`), `the worst-case deadline margin ${1e3 * m.oils.worst_case_margin_s} ms: ${t}`);
-    await page.locator('[data-testid="runs-table"] tbody tr', { hasText: "detumble_ais" }).first().click();
+    // the soft-OILS run's own row: the sweep's detumble_ais runs of (c) can carry the same whole-second stamp, so the
+    // newest-first order alone does not single it out; its flight software (the emulated OBC) does
+    await page.locator('[data-testid="runs-table"] tbody tr', { hasText: "detumble_ais" }).filter({ hasText: m.fsw.impl }).first().click();
     await page.waitForSelector('[data-testid="run-metrics"] tbody tr');
     const shown = await cells(page, '[data-testid="run-metrics"]');
     ok(shown.some((r) => r[0] === "oils_worst_case_margin"), "the run lists its deadline verdict like any metric");
