@@ -189,7 +189,7 @@
     "achieved": "p1a_0",
     "by": "evidence",
     "verdict": "part",
-    "range": "closes for part of it: 20 of 42 runs hold; it fails at edge_nadir_ais run 1, edge_nadir_ais run 3, edge_nadir_ais run 4, edge_nadir_ais run 6, edge_nadir_ais run 8, edge_nadir_ais run 10, \u2026",
+    "range": "closes for part of it: 20 of 43 runs hold; it fails at edge_nadir_ais run 1, edge_nadir_ais run 3, edge_nadir_ais run 4, edge_nadir_ais run 6, edge_nadir_ais run 8, edge_nadir_ais run 10, \u2026",
     "tornado": [
      {
       "dispersion": "residual_dipole",
@@ -336,123 +336,123 @@
      }
     ],
     "range_from": [
-     "edge_nadir_ais (30 runs)",
+     "edge_nadir_ais (31 runs)",
      "the design loop's Monte Carlo mc_dispatch_ais_3u (12 runs)"
     ],
     "drivers": [
      {
       "factor": "residual_dipole",
-      "mu_star": 60.13937480932615,
-      "mu": 55.204773459148456,
-      "sigma": 42.95193910477793,
+      "mu_star": 60.1388646421092,
+      "mu": 55.204263294698706,
+      "sigma": 42.95189170728356,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "epoch_days",
-      "mu_star": 48.05526697371204,
-      "mu": 10.181254484765693,
-      "sigma": 70.59605655650087,
+      "mu_star": 48.061768219570766,
+      "mu": 10.188122299707917,
+      "sigma": 70.59858235669157,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "arg_lat_deg",
-      "mu_star": 37.79365690518712,
-      "mu": 6.776455746638585,
-      "sigma": 52.355444688183404,
+      "mu_star": 37.80070607218099,
+      "mu": 6.783807441330718,
+      "sigma": 52.35588040814168,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "cm_offset",
-      "mu_star": 37.65295821090371,
-      "mu": 29.621612664115975,
-      "sigma": 46.28091464076946,
+      "mu_star": 37.66272104208009,
+      "mu": 29.63137549532492,
+      "sigma": 46.29437323845555,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "initial_error_deg",
-      "mu_star": 36.16094412516303,
-      "mu": -18.307383240907285,
-      "sigma": 42.18976345611248,
+      "mu_star": 36.171078945930276,
+      "mu": -18.31700086612642,
+      "sigma": 42.2020697650808,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "solar_flux",
-      "mu_star": 32.12169166467921,
-      "mu": 22.678625359920286,
-      "sigma": 34.499462411711804,
+      "mu_star": 32.121550264734054,
+      "mu": 22.678839755729296,
+      "sigma": 34.499337183976564,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "inertia",
-      "mu_star": 29.173501033019154,
-      "mu": -20.110600699284536,
-      "sigma": 30.161262300065736,
+      "mu_star": 29.157751994568155,
+      "mu": -20.095001251388204,
+      "sigma": 30.146664401365868,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "ltan_h",
-      "mu_star": 28.80195348759119,
-      "mu": 18.945788743042957,
-      "sigma": 38.225320300984976,
+      "mu_star": 28.801638217217942,
+      "mu": 18.945491579085925,
+      "sigma": 38.2253983485136,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "inertia_products",
-      "mu_star": 28.733102619160242,
-      "mu": -9.33891647985097,
-      "sigma": 39.408621829521614,
+      "mu_star": 28.731290848212304,
+      "mu": -9.340306526161594,
+      "sigma": 39.407979384797834,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "alt_km",
-      "mu_star": 26.9045556161094,
-      "mu": 0.8501375801874914,
-      "sigma": 42.56791459572198,
+      "mu_star": 26.904407783599584,
+      "mu": 0.8499897408198229,
+      "sigma": 42.56786232533198,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "kp",
-      "mu_star": 22.660256920061563,
-      "mu": 0.9662556550230154,
-      "sigma": 33.42117810545147,
+      "mu_star": 22.660217840984895,
+      "mu": 0.9659828292598369,
+      "sigma": 33.42134046043985,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "accommodation",
-      "mu_star": 20.18006888164009,
-      "mu": 0.7241481403846283,
-      "sigma": 35.80299969432106,
+      "mu_star": 20.180370415346097,
+      "mu": 0.7244496717113387,
+      "sigma": 35.80301304846157,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
      },
      {
       "factor": "reflectivity",
-      "mu_star": 11.51898400872706,
-      "mu": -5.75095684234192,
-      "sigma": 25.553240628768975,
+      "mu_star": 11.51937824235756,
+      "mu": -5.750596329899112,
+      "sigma": 25.553453566158204,
       "unit": "deg",
       "campaign": "edge_nadir_ais",
       "metric": "ape_los_last_orbit"
@@ -523,7 +523,7 @@
     "achieved": "p1a_1",
     "by": "evidence",
     "verdict": "whole",
-    "range": "closes for the whole range: all 42 runs hold (least margin 0.02163)",
+    "range": "closes for the whole range: all 43 runs hold (least margin 0.02163)",
     "tornado": [
      {
       "dispersion": "ltan_h",
@@ -670,7 +670,7 @@
      }
     ],
     "range_from": [
-     "edge_nadir_ais (30 runs)",
+     "edge_nadir_ais (31 runs)",
      "the design loop's Monte Carlo mc_dispatch_ais_3u (12 runs)"
     ]
    },
@@ -1200,7 +1200,7 @@
     "achieved": "p4a_1",
     "by": "evidence",
     "verdict": "whole",
-    "range": "closes for the whole range: all 42 runs hold (least margin 0.06954)",
+    "range": "closes for the whole range: all 43 runs hold (least margin 0.06954)",
     "tornado": [
      {
       "dispersion": "residual_dipole",
@@ -1347,123 +1347,123 @@
      }
     ],
     "range_from": [
-     "edge_nadir_ais (30 runs)",
+     "edge_nadir_ais (31 runs)",
      "the design loop's Monte Carlo mc_dispatch_ais_3u (12 runs)"
     ],
     "drivers": [
      {
       "factor": "residual_dipole",
-      "mu_star": 0.006994595417785465,
-      "mu": 0.006994595417785465,
-      "sigma": 0.0019574978774768536,
+      "mu_star": 0.006994598670793728,
+      "mu": 0.006994598670793728,
+      "sigma": 0.0019575017643674525,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "initial_error_deg",
-      "mu_star": 0.0009980815796456987,
-      "mu": -0.0001159011880044913,
-      "sigma": 0.001419949398050966,
+      "mu_star": 0.0009982985919053777,
+      "mu": -0.00011610308175985513,
+      "sigma": 0.0014199810198581473,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "inertia",
-      "mu_star": 0.0009381348109170296,
-      "mu": -0.0003504668764781893,
-      "sigma": 0.0012620930367904586,
+      "mu_star": 0.0009382171328422894,
+      "mu": -0.0003505564227250235,
+      "sigma": 0.0012621207201154359,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "cm_offset",
-      "mu_star": 0.0009145936393273046,
-      "mu": 0.0003887079897122836,
-      "sigma": 0.0012713648325896518,
+      "mu_star": 0.0009148068238148344,
+      "mu": 0.0003889231849773911,
+      "sigma": 0.0012713448871199706,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "inertia_products",
-      "mu_star": 0.000867543825935202,
-      "mu": 8.060678208869907e-05,
-      "sigma": 0.0012115648732371634,
+      "mu_star": 0.0008675193524162572,
+      "mu": 8.058460523291397e-05,
+      "sigma": 0.0012115542353782053,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "arg_lat_deg",
-      "mu_star": 0.0008649510795958604,
-      "mu": -0.00027569698091526874,
-      "sigma": 0.0010714218637187564,
+      "mu_star": 0.0008640908586480866,
+      "mu": -0.0002763374440744426,
+      "sigma": 0.0010705387115710061,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "ltan_h",
-      "mu_star": 0.0008559247867354625,
-      "mu": -0.00018402194076024835,
-      "sigma": 0.0011236553611093571,
+      "mu_star": 0.000855906197219819,
+      "mu": -0.00018401162939953307,
+      "sigma": 0.0011236312800326927,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "solar_flux",
-      "mu_star": 0.0008457736455711962,
-      "mu": -0.0002194458653271447,
-      "sigma": 0.0010701536187705562,
+      "mu_star": 0.0008457746982085068,
+      "mu": -0.00021944376005125776,
+      "sigma": 0.0010701565464012416,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "epoch_days",
-      "mu_star": 0.0007455097599475879,
-      "mu": -3.1023137473773065e-06,
-      "sigma": 0.0008500885724174702,
+      "mu_star": 0.000746115007601883,
+      "mu": -3.715266587228606e-06,
+      "sigma": 0.0008501848478842704,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "kp",
-      "mu_star": 0.0006174339208290802,
-      "mu": -0.00029830726579243015,
-      "sigma": 0.0007372486382580018,
+      "mu_star": 0.0006174312650135627,
+      "mu": -0.00029830891622090736,
+      "sigma": 0.0007372454022840816,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "alt_km",
-      "mu_star": 0.0004173895308298258,
-      "mu": 6.537362817732317e-05,
-      "sigma": 0.0005498173972028173,
+      "mu_star": 0.00041741067867431803,
+      "mu": 6.535286310994093e-05,
+      "sigma": 0.0005498320394998789,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "reflectivity",
-      "mu_star": 0.00027788090831980526,
-      "mu": -0.00015913183411216946,
-      "sigma": 0.0005271407136578411,
+      "mu_star": 0.0002778809325425458,
+      "mu": -0.00015913836554761195,
+      "sigma": 0.000527143091256739,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
      },
      {
       "factor": "accommodation",
-      "mu_star": 0.00014619503854357285,
-      "mu": -3.534740560025007e-05,
-      "sigma": 0.00020118664983275207,
+      "mu_star": 0.0001461943202380578,
+      "mu": -3.535041937261507e-05,
+      "sigma": 0.00020118428947596797,
       "unit": "W",
       "campaign": "edge_nadir_ais",
       "metric": "power_mean"
@@ -8445,7 +8445,7 @@
     "label": "Each metric's value, unit and verdict",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.14b (2026-10-08), not yet signed by a person: added, method: how each metric is measured and judged, until now adcs-sim metrics.rs (evaluate), which had no node (docs/S7_INVENTORY.md \u00a72, S7.14b); the developer's revision S7.14b (2026-10-08), not yet signed by a person: method pseudocode: how each metric is measured and judged, as a method of kpi, generated into the engine's metrics; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: power_mean, power_peak and power_margin are of the whole ADCS (Y1); the developer's revision S13.2 (2026-12-05), not yet signed by a person: method pseudocode: power_peak over an empty or unread series gave the least double, a value a limit passed; a requirement of a pointing or knowledge kind is read temporal at 99.73 % and every other each run unless the case states otherwise"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.14b (2026-10-08), not yet signed by a person: added, method: how each metric is measured and judged, until now adcs-sim metrics.rs (evaluate), which had no node (docs/S7_INVENTORY.md \u00a72, S7.14b); the developer's revision S7.14b (2026-10-08), not yet signed by a person: method pseudocode: how each metric is measured and judged, as a method of kpi, generated into the engine's metrics; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: power_mean, power_peak and power_margin are of the whole ADCS (Y1); the developer's revision S13.2 (2026-12-05), not yet signed by a person: method pseudocode: power_peak over an empty or unread series gave the least double, a value a limit passed; a requirement of a pointing or knowledge kind is read temporal at 99.73 % and every other each run unless the case states otherwise; the developer's revision S13.17 (2026-12-13), not yet signed by a person: method pseudocode: a stated requirement nothing measures is owed (tools/trace.py): the largest body rate and how long the stored momentum may build between dumps had no kind of metric"
     ],
     "value": "",
     "cause": []
@@ -25706,7 +25706,7 @@
     "label": "Each metric's value, unit and verdict",
     "health": "unproven",
     "why": [
-     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.14b (2026-10-08), not yet signed by a person: added, method: how each metric is measured and judged, until now adcs-sim metrics.rs (evaluate), which had no node (docs/S7_INVENTORY.md \u00a72, S7.14b); the developer's revision S7.14b (2026-10-08), not yet signed by a person: method pseudocode: how each metric is measured and judged, as a method of kpi, generated into the engine's metrics; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: power_mean, power_peak and power_margin are of the whole ADCS (Y1); the developer's revision S13.2 (2026-12-05), not yet signed by a person: method pseudocode: power_peak over an empty or unread series gave the least double, a value a limit passed; a requirement of a pointing or knowledge kind is read temporal at 99.73 % and every other each run unless the case states otherwise"
+     "unproven: converted from 1.0.0, not yet signed by a person; the developer's revision S7.14b (2026-10-08), not yet signed by a person: added, method: how each metric is measured and judged, until now adcs-sim metrics.rs (evaluate), which had no node (docs/S7_INVENTORY.md \u00a72, S7.14b); the developer's revision S7.14b (2026-10-08), not yet signed by a person: method pseudocode: how each metric is measured and judged, as a method of kpi, generated into the engine's metrics; the developer's revision S7.19 (2026-10-09), not yet signed by a person: wired: no input; the run's: *: a module of models the engine or the flight software calls during a run (code.generate): its functions take the run's state and the product it flies, which the step order hands over; no node of the design holds them, so it has no one value; the developer's revision S11.8 (2026-11-07), not yet signed by a person: method pseudocode: power_mean, power_peak and power_margin are of the whole ADCS (Y1); the developer's revision S13.2 (2026-12-05), not yet signed by a person: method pseudocode: power_peak over an empty or unread series gave the least double, a value a limit passed; a requirement of a pointing or knowledge kind is read temporal at 99.73 % and every other each run unless the case states otherwise; the developer's revision S13.17 (2026-12-13), not yet signed by a person: method pseudocode: a stated requirement nothing measures is owed (tools/trace.py): the largest body rate and how long the stored momentum may build between dumps had no kind of metric"
     ],
     "value": "",
     "cause": []
