@@ -203,6 +203,7 @@ Seed 20260928, a stream of its own (A16). Dispersions of mc_nadir_ais with no st
 | ake_los_last_orbit (deg) | 5 | 1.449 ± 0.675 [0.4562, 3.076] | 100 % | 1.592 ± 0.708 [0.3678, 4.673] | 100 % |
 | power_mean (W) | 2 | 1.512 ± 0.00285 [1.506, 1.516] | 0 % | 1.511 ± 0.00283 [1.505, 1.518] | 100 % |
 | power_margin_last_orbit (W) | 0 | 6.825 ± 1.64 [4.261, 8.951] | 0 % | 6.24 ± 1.63 [0.7726, 9.217] | 100 % |
+| body_rate_max (deg/s) | 2 | — | — | 0.3708 ± 0.176 [0.07968, 1.123] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
@@ -224,6 +225,7 @@ Seed 20260931, a stream of its own (A16). Dispersions of mc_slew_cmg with no sta
 | settle_time_after_slew (s) | 20 | 6.42 ± 0.984 [5, 8.7] | 100 % | 11.79 ± 36.2 [0, 301.6] | 94 % |
 | ape_los_on_target_p9973 (deg) | 0.01 | 0.003431 ± 0.000386 [0.002746, 0.004268] | 100 % | 0.06623 ± 0.41 [0.002567, 7.124] | 92 % |
 | wheel_momentum_peak (N m s) | — | 0.004 ± 0 [0.004, 0.004] | — | 0.004 ± 0 [0.004, 0.004] | — |
+| body_rate_max (deg/s) | 2 | — | — | 1.033 ± 0.137 [0.9928, 3.694] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
@@ -243,6 +245,7 @@ Seed 20260932, a stream of its own (A16). Dispersions of mc_slew_img with no sta
 | settle_time_after_slew (s) | 20 | 6.88 ± 1.54 [3.9, 9.9] | 100 % | 9.979 ± 24.6 [0, 294.9] | 96 % |
 | ape_los_on_target_p9973 (deg) | 0.01 | 0.006286 ± 0.00116 [0.005216, 0.01145] | 98 % | 0.05254 ± 0.331 [0.004566, 4.854] | 93 % |
 | wheel_momentum_peak (N m s) | — | 0.002567 ± 0.000142 [0.002285, 0.002847] | — | 0.002588 ± 0.000143 [0.002242, 0.003062] | — |
+| body_rate_max (deg/s) | 2 | — | — | 1.026 ± 0.0749 [0.9949, 2.246] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
