@@ -95,52 +95,65 @@
   "metric": "ape_los_last_orbit",
   "req": 10.0,
   "matlab_runs": 17,
-  "engine_runs": 30,
+  "engine_runs": 31,
   "matlab_pass_rate": 0.35294117647058826,
-  "engine_pass_rate": 0.26666666666666666,
+  "engine_pass_rate": 0.25806451612903225,
   "matlab_mean": 21.471230791766647,
-  "engine_mean": 26.766769498058505,
+  "engine_mean": 28.528879430932253,
   "matlab_std": 23.72266974666114,
-  "engine_std": 38.52842894431326
+  "engine_std": 39.13073578277394
  },
  {
   "campaign": "edge_nadir_ais",
   "metric": "ake_los_last_orbit",
   "req": 5.0,
   "matlab_runs": 17,
-  "engine_runs": 30,
+  "engine_runs": 31,
   "matlab_pass_rate": 1,
   "engine_pass_rate": 1.0,
   "matlab_mean": 1.9285525030444968,
-  "engine_mean": 2.0419708071237728,
+  "engine_mean": 2.0404945212475796,
   "matlab_std": 0.9754310791998606,
-  "engine_std": 0.7778988319519476
+  "engine_std": 0.7648681378817963
  },
  {
   "campaign": "edge_nadir_ais",
   "metric": "power_mean",
   "req": 2.0,
   "matlab_runs": 17,
-  "engine_runs": 30,
+  "engine_runs": 31,
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 1.510707455481975,
-  "engine_mean": 1.5109029665477125,
+  "engine_mean": 1.5110694376833935,
   "matlab_std": 0.0013615680150856654,
-  "engine_std": 0.0019493112174381994
+  "engine_std": 0.0021289071275680483
  },
  {
   "campaign": "edge_nadir_ais",
   "metric": "power_margin_last_orbit",
   "req": 0.0,
   "matlab_runs": 17,
-  "engine_runs": 30,
+  "engine_runs": 31,
   "matlab_pass_rate": 0,
   "engine_pass_rate": 1.0,
   "matlab_mean": 5.056200113665057,
-  "engine_mean": 4.925836114865136,
+  "engine_mean": 4.925651516463864,
   "matlab_std": 0.42737750955730053,
-  "engine_std": 0.9150220070375144
+  "engine_std": 0.8996429776812529
+ },
+ {
+  "campaign": "edge_nadir_ais",
+  "metric": "body_rate_max",
+  "req": 2.0,
+  "matlab_runs": null,
+  "engine_runs": 31,
+  "matlab_pass_rate": null,
+  "engine_pass_rate": 1.0,
+  "matlab_mean": null,
+  "engine_mean": 0.3007397885711066,
+  "matlab_std": null,
+  "engine_std": 0.23239765266227572
  },
  {
   "campaign": "mc_agile_rw_rcs",

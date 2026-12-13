@@ -155,10 +155,33 @@ class Scenarios(unittest.TestCase):
         revs = {r["id"]: r for r in tomllib.loads((ROOT / "design" / "revisions_2_0.toml").read_text(encoding="utf-8"))["revision"]}
         r = revs["S13.17"]
         files = {pathlib.Path(x["file"]).stem: x for x in r["case"]}
-        self.assertEqual(set(files), set(WMAX) | set(DUMP))
+        self.assertEqual(set(files), set(WMAX) | set(DUMP) | {"edge_nadir_ais"})
+        self.assertEqual((files["edge_nadir_ais"]["kind"], files["edge_nadir_ais"].get("replaces")), ("campaign", True))
         self.assertTrue(all(files[s].get("replaces") for s in WMAX))
         self.assertFalse(any(files[s].get("replaces") for s in DUMP))
         self.assertEqual([m["pseudocode"] for m in r["method"]], ["design/revisions/S13.17/kpimetrics.pc"])
+
+
+class EdgeCampaign(unittest.TestCase):
+    """body_rate_max is judged on nadir_hold_ais, so the edge campaign edge_nadir_ais flies one more searched corner for it
+    (A9: run 2n + j for the j-th judged metric), the corner tools/sensitivity.py found; its four S13.9 corners are kept."""
+
+    def test_the_fifth_corner_is_the_search_s_and_the_four_stated_are_kept(self):
+        E = json.loads((ROOT / "matlab_sils" / "data" / "campaigns" / "edge_nadir_ais.json").read_text())
+        old = toml(ROOT / "design" / "revisions" / "S13.9" / "edge_nadir_ais.toml")
+        self.assertEqual(E["adverse"][:4], old["adverse"])
+        self.assertEqual(E["adverse"][4]["metric"], "body_rate_max")
+        self.assertEqual(E["runs"], 2 * len(E["dispersions"]) + 5)
+        S = json.loads((ROOT / "results" / "sensitivity.json").read_text())
+        st = next(s for s in S["studies"] if s["campaign"] == "edge_nadir_ais")
+        self.assertEqual(st["search"]["body_rate_max"]["corner"], E["adverse"][4]["corner"])
+        self.assertEqual(st["search"]["body_rate_max"]["run"], 31)
+
+    def test_the_flown_campaign_judges_it(self):
+        s = json.loads((ROOT / "matlab_sils" / "store" / "results_engine" / "campaigns" / "edge_nadir_ais" / "summary.json").read_text())
+        self.assertEqual(s["runs"], 31)
+        r31 = {m["id"]: m for m in s["per_run"][30]["metrics"]}
+        self.assertEqual(r31["body_rate_max"]["req"], case_value("ais_3u", "req.wmax"))
 
 
 class Trace(unittest.TestCase):

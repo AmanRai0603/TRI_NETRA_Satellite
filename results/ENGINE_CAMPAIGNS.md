@@ -10,7 +10,7 @@ SplitMix64 / Python) so MC realisations differ and only distributions compare; a
 on the engine keeps the NOMINAL (ground-calibrated) inertia while the plant is dispersed, whereas the
 MATLAB twin's control laws read the dispersed inertia.
 
-The run counts are not the same on both sides (edge_fine_img: MATLAB twin 15, engine 30; edge_nadir_ais: MATLAB twin 17, engine 30; mc_agile_rw_rcs: MATLAB twin 20, engine 1109; mc_fine_img: MATLAB twin 24, engine 1109; mc_nadir_ais: MATLAB twin 24, engine 1109; mc_slew_cmg: MATLAB twin 20, engine 1109; mc_slew_img: MATLAB twin 40, engine 1109), so pass rates and spreads compare samples of different size.
+The run counts are not the same on both sides (edge_fine_img: MATLAB twin 15, engine 30; edge_nadir_ais: MATLAB twin 17, engine 31; mc_agile_rw_rcs: MATLAB twin 20, engine 1109; mc_fine_img: MATLAB twin 24, engine 1109; mc_nadir_ais: MATLAB twin 24, engine 1109; mc_slew_cmg: MATLAB twin 20, engine 1109; mc_slew_img: MATLAB twin 40, engine 1109), so pass rates and spreads compare samples of different size.
 Of the 26 judged metrics that both sides report, the engine's pass rate is lower than the twin's on 11 (the engine the more conservative there), higher on 9 (the MATLAB twin the more conservative there), equal on 6.
 
 ## edge_fine_img — fine_hold_img on ais_img_3u (edge, 30 runs)
@@ -75,7 +75,7 @@ Edge runs (requirement metrics; run 2j-1 low / 2j high bound of dispersion j, ru
 | 29 | adverse for power_mean | — / 0.00504 | — / 0.004833 | — / 0.002473 | — / 0.003723 | — / 5.067 | — / -1.278 |
 | 30 | adverse for power_margin_last_orbit | — / 0.00479 | — / 0.004785 | — / 0.002375 | — / 0.003676 | — / 5.067 | — / -2.4 |
 
-## edge_nadir_ais — nadir_hold_ais on ais_3u (edge, 30 runs)
+## edge_nadir_ais — nadir_hold_ais on ais_3u (edge, 31 runs)
 
 every dispersion of the AIS nadir hold (the Monte Carlo's, none left out) at its low and high bound, one at a time, then, for each judged requirement, every dispersion at the corner the seeded search found adverse for it (S13.9, A9, DR-vv-006)
 
@@ -83,54 +83,56 @@ Seed 20260934, a stream of its own (A16). Dispersions of edge_nadir_ais with no 
 
 | metric | req | MATLAB mean ± std [min, max] | MATLAB pass | engine mean ± std [min, max] | engine pass |
 |---|---:|---|---:|---|---:|
-| ape_los_last_orbit (deg) | 10 | 21.47 ± 23.7 [5.719, 80.15] | 35 % | 26.77 ± 38.5 [6.074, 177.6] | 27 % |
-| ake_los_last_orbit (deg) | 5 | 1.929 ± 0.975 [0.4543, 3.836] | 100 % | 2.042 ± 0.778 [0.6437, 3.761] | 100 % |
-| power_mean (W) | 2 | 1.511 ± 0.00136 [1.506, 1.513] | 0 % | 1.511 ± 0.00195 [1.506, 1.516] | 100 % |
-| power_margin_last_orbit (W) | 0 | 5.056 ± 0.427 [4.109, 5.651] | 0 % | 4.926 ± 0.915 [1.485, 5.779] | 100 % |
+| ape_los_last_orbit (deg) | 10 | 21.47 ± 23.7 [5.719, 80.15] | 35 % | 28.53 ± 39.1 [6.074, 177.6] | 26 % |
+| ake_los_last_orbit (deg) | 5 | 1.929 ± 0.975 [0.4543, 3.836] | 100 % | 2.04 ± 0.765 [0.6437, 3.761] | 100 % |
+| power_mean (W) | 2 | 1.511 ± 0.00136 [1.506, 1.513] | 0 % | 1.511 ± 0.00213 [1.506, 1.516] | 100 % |
+| power_margin_last_orbit (W) | 0 | 5.056 ± 0.427 [4.109, 5.651] | 0 % | 4.926 ± 0.9 [1.485, 5.779] | 100 % |
+| body_rate_max (deg/s) | 2 | — | — | 0.3007 ± 0.232 [0.1324, 1.042] | 100 % |
 
 ECSS-E-ST-60-10C interpretations of the error metrics (engine): temporal = the statistic in each run, worst run;
 ensemble = the quantile across runs at each instant, worst instant; mixed = the quantile of every sample pooled.
 
 | metric | statistic | runs | temporal | ensemble | mixed |
 |---|---|---:|---:|---:|---:|
-| ape_3axis_last_orbit | max | 30 | 180 | 180 | 180 |
-| ape_los_last_orbit | max | 30 | 177.6 | 177.6 | 177.6 |
-| ake_los_last_orbit | max | 30 | 3.761 | 3.761 | 3.761 |
+| ape_3axis_last_orbit | max | 31 | 180 | 180 | 180 |
+| ape_los_last_orbit | max | 31 | 177.6 | 177.6 | 177.6 |
+| ake_los_last_orbit | max | 31 | 3.761 | 3.761 | 3.761 |
 
 Edge runs (requirement metrics; run 2j-1 low / 2j high bound of dispersion j, run 2n + j the searched adverse corner of the j-th judged requirement):
 
-| run | case | ape_los_last_orbit MATLAB / engine | ake_los_last_orbit MATLAB / engine | power_mean MATLAB / engine | power_margin_last_orbit MATLAB / engine |
-|---|---|---|---|---|---|
-| 1 | inertia low | 11.93 / 16.49 | 2.556 / 1.737 | 1.511 / 1.511 | 5.011 / 5.779 |
-| 2 | inertia high | 5.739 / 9.502 | 3.122 / 1.907 | 1.511 / 1.511 | 5.228 / 5.258 |
-| 3 | residual_dipole low | 59.57 / 47.8 | 1.69 / 1.753 | 1.506 / 1.506 | 4.394 / 4.748 |
-| 4 | residual_dipole high | 70.47 / 71.03 | 1.627 / 0.9656 | 1.513 / 1.513 | 4.109 / 2.152 |
-| 5 | cm_offset low | 8.489 / 8.695 | 0.8134 / 3.083 | 1.511 / 1.511 | 5.424 / 5.229 |
-| 6 | cm_offset high | 10.68 / 10.21 | 2.59 / 3.312 | 1.511 / 1.511 | 5.651 / 5.278 |
-| 7 | solar_flux low | 9.984 / 6.707 | 1.45 / 2.109 | 1.511 / 1.511 | 4.234 / 5.204 |
-| 8 | solar_flux high | 20.7 / 19.35 | 3.836 / 0.8106 | 1.511 / 1.511 | 5.083 / 5.539 |
-| 9 | kp low | 9.854 / 6.074 | 1.788 / 0.9863 | 1.511 / 1.511 | 5.052 / 5.301 |
-| 10 | kp high | 13.98 / 13.09 | 0.4543 / 1.707 | 1.511 / 1.511 | 5.239 / 4.745 |
-| 11 | accommodation low | 5.719 / 8.942 | 0.7351 / 2.217 | 1.511 / 1.511 | 5.471 / 5.005 |
-| 12 | accommodation high | 12.3 / 11.28 | 2.977 / 2.229 | 1.511 / 1.511 | 5.26 / 5.288 |
-| 13 | reflectivity low | 11.79 / 18.35 | 0.6963 / 0.6437 | 1.511 / 1.511 | 5.19 / 5.728 |
-| 14 | reflectivity high | 10.25 / 11.21 | 1.821 / 1.431 | 1.511 / 1.51 | 5.129 / 5.184 |
-| 15 | initial_error_deg low | 8.651 / 15.52 | 1.579 / 2.243 | 1.511 / 1.511 | 4.933 / 4.482 |
-| 16 | initial_error_deg high | 14.74 / 6.449 | 3.086 / 3.221 | 1.51 / 1.511 | 5.351 / 5.248 |
-| 17 | arg_lat_deg low | 80.15 / 11.43 | 1.963 / 2.805 | 1.513 / 1.511 | 5.196 / 5.085 |
-| 18 | arg_lat_deg high | — / 10.42 | — / 1.839 | — / 1.511 | — / 5.523 |
-| 19 | inertia_products low | — / 10.07 | — / 2.56 | — / 1.511 | — / 5.332 |
-| 20 | inertia_products high | — / 11.86 | — / 1.883 | — / 1.511 | — / 5.369 |
-| 21 | epoch_days low | — / 11.7 | — / 1.855 | — / 1.511 | — / 5.314 |
-| 22 | epoch_days high | — / 9.122 | — / 2.835 | — / 1.511 | — / 4.872 |
-| 23 | ltan_h low | — / 12.85 | — / 1.163 | — / 1.511 | — / 5.514 |
-| 24 | ltan_h high | — / 10.77 | — / 2.535 | — / 1.511 | — / 4.814 |
-| 25 | alt_km low | — / 12.12 | — / 2.24 | — / 1.511 | — / 5.084 |
-| 26 | alt_km high | — / 9.324 | — / 1.644 | — / 1.511 | — / 5.216 |
-| 27 | adverse for ape_los_last_orbit | — / 177.6 | — / 3.761 | — / 1.514 | — / 4.386 |
-| 28 | adverse for ake_los_last_orbit | — / 32.84 | — / 2.718 | — / 1.506 | — / 5.126 |
-| 29 | adverse for power_mean | — / 121.3 | — / 1.852 | — / 1.516 | — / 4.486 |
-| 30 | adverse for power_margin_last_orbit | — / 80.98 | — / 1.215 | — / 1.515 | — / 1.485 |
+| run | case | ape_los_last_orbit MATLAB / engine | ake_los_last_orbit MATLAB / engine | power_mean MATLAB / engine | power_margin_last_orbit MATLAB / engine | body_rate_max MATLAB / engine |
+|---|---|---|---|---|---|---|
+| 1 | inertia low | 11.93 / 16.49 | 2.556 / 1.737 | 1.511 / 1.511 | 5.011 / 5.779 | — / 0.2115 |
+| 2 | inertia high | 5.739 / 9.502 | 3.122 / 1.907 | 1.511 / 1.511 | 5.228 / 5.258 | — / 0.2343 |
+| 3 | residual_dipole low | 59.57 / 47.8 | 1.69 / 1.753 | 1.506 / 1.506 | 4.394 / 4.748 | — / 0.2671 |
+| 4 | residual_dipole high | 70.47 / 71.03 | 1.627 / 0.9656 | 1.513 / 1.513 | 4.109 / 2.152 | — / 0.4051 |
+| 5 | cm_offset low | 8.489 / 8.695 | 0.8134 / 3.083 | 1.511 / 1.511 | 5.424 / 5.229 | — / 0.2271 |
+| 6 | cm_offset high | 10.68 / 10.21 | 2.59 / 3.312 | 1.511 / 1.511 | 5.651 / 5.278 | — / 0.2102 |
+| 7 | solar_flux low | 9.984 / 6.707 | 1.45 / 2.109 | 1.511 / 1.511 | 4.234 / 5.204 | — / 0.2069 |
+| 8 | solar_flux high | 20.7 / 19.35 | 3.836 / 0.8106 | 1.511 / 1.511 | 5.083 / 5.539 | — / 0.2728 |
+| 9 | kp low | 9.854 / 6.074 | 1.788 / 0.9863 | 1.511 / 1.511 | 5.052 / 5.301 | — / 0.2056 |
+| 10 | kp high | 13.98 / 13.09 | 0.4543 / 1.707 | 1.511 / 1.511 | 5.239 / 4.745 | — / 0.2394 |
+| 11 | accommodation low | 5.719 / 8.942 | 0.7351 / 2.217 | 1.511 / 1.511 | 5.471 / 5.005 | — / 0.233 |
+| 12 | accommodation high | 12.3 / 11.28 | 2.977 / 2.229 | 1.511 / 1.511 | 5.26 / 5.288 | — / 0.2203 |
+| 13 | reflectivity low | 11.79 / 18.35 | 0.6963 / 0.6437 | 1.511 / 1.511 | 5.19 / 5.728 | — / 0.2213 |
+| 14 | reflectivity high | 10.25 / 11.21 | 1.821 / 1.431 | 1.511 / 1.51 | 5.129 / 5.184 | — / 0.2248 |
+| 15 | initial_error_deg low | 8.651 / 15.52 | 1.579 / 2.243 | 1.511 / 1.511 | 4.933 / 4.482 | — / 0.1802 |
+| 16 | initial_error_deg high | 14.74 / 6.449 | 3.086 / 3.221 | 1.51 / 1.511 | 5.351 / 5.248 | — / 0.1324 |
+| 17 | arg_lat_deg low | 80.15 / 11.43 | 1.963 / 2.805 | 1.513 / 1.511 | 5.196 / 5.085 | — / 0.2337 |
+| 18 | arg_lat_deg high | — / 10.42 | — / 1.839 | — / 1.511 | — / 5.523 | — / 0.2197 |
+| 19 | inertia_products low | — / 10.07 | — / 2.56 | — / 1.511 | — / 5.332 | — / 0.225 |
+| 20 | inertia_products high | — / 11.86 | — / 1.883 | — / 1.511 | — / 5.369 | — / 0.2235 |
+| 21 | epoch_days low | — / 11.7 | — / 1.855 | — / 1.511 | — / 5.314 | — / 0.22 |
+| 22 | epoch_days high | — / 9.122 | — / 2.835 | — / 1.511 | — / 4.872 | — / 0.2363 |
+| 23 | ltan_h low | — / 12.85 | — / 1.163 | — / 1.511 | — / 5.514 | — / 0.2148 |
+| 24 | ltan_h high | — / 10.77 | — / 2.535 | — / 1.511 | — / 4.814 | — / 0.2272 |
+| 25 | alt_km low | — / 12.12 | — / 2.24 | — / 1.511 | — / 5.084 | — / 0.2205 |
+| 26 | alt_km high | — / 9.324 | — / 1.644 | — / 1.511 | — / 5.216 | — / 0.2247 |
+| 27 | adverse for ape_los_last_orbit | — / 177.6 | — / 3.761 | — / 1.514 | — / 4.386 | — / 0.9005 |
+| 28 | adverse for ake_los_last_orbit | — / 32.84 | — / 2.718 | — / 1.506 | — / 5.126 | — / 0.1495 |
+| 29 | adverse for power_mean | — / 121.3 | — / 1.852 | — / 1.516 | — / 4.486 | — / 1.042 |
+| 30 | adverse for power_margin_last_orbit | — / 80.98 | — / 1.215 | — / 1.515 | — / 1.485 | — / 0.2833 |
+| 31 | adverse for body_rate_max | — / 81.39 | — / 1.996 | — / 1.516 | — / 4.92 | — / 1.01 |
 
 ## mc_agile_rw_rcs — agile_slew_rw_rcs on ais_img_3u (montecarlo, 1109 runs)
 
