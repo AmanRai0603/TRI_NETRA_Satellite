@@ -5,8 +5,8 @@
  "fsw": "c",
  "fingerprint": {
   "rustc": "rustc 1.94.1 (e408947bf 2026-03-25)",
-  "engine": "adcs-engine-rs/1.0.0 (adcs-case/1, POP v51 port in-loop, adcs-design, soft OILS)",
-  "fsw": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
+  "engine": "adcs-engine-rs/2.0.0 (adcs-case/1, POP v51 port in-loop, adcs-design, soft OILS)",
+  "fsw": "trinetra-fsw-c/2.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
   "machine": "x86_64"
  },
  "campaign_relative_tolerance": 0.05,
