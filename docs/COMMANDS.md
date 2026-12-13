@@ -109,7 +109,7 @@
 | [`group.py group`](#grouppy-group) | The structure of a design folder (structure/ and nodes/, as tools/seed_design.py writes it and the group app changes it), checked from Python: every node in exactly one group with its node file saying the same group, stage, label and state; every edge kept by the group of the node that reads, from a node that exists and is not archived; every author, contract and stage owner about the group's own nodes and people; no structure action left unfinished. The same rules as the group app's own check (design/js/structure.js), written a second time. verify checks every group's latest sealed release (tools/release.py) and that it is still the group's; impact lists who reads a node, across groups. |
 | [`evaluate.py evaluate`](#evaluatepy-evaluate) | Every row of the design evaluated for a case, or shown as not computed and why; every KPI closure answered or blocked by name (docs/RELEASE_PLAN.md P13). A row's value is stated by the case (from design.tndb, in SI) or by the design (a stated block's value.number in its output's unit, or value.list), computed by its pseudocode in the interpreter (with the modules it uses) from the rows its inputs name (an element of an array, one output of a supplier's function, in the unit the function takes), or supplied as evidence by the selected design's Monte Carlo; a row computed during a run (its inputs the run's, code.run_inputs) says so; a closure compares its requirement with its evidence or its analysis row in the requirement's sense. |
 | [`end_to_end.py end-to-end`](#end_to_endpy-end-to-end) | Both cases through everything from the design database (docs/RELEASE_PLAN.md P13, docs/END_TO_END.md): the design loop and the case's campaigns with every engine run reading its inputs from design.tndb alone (TRINETRA_DESIGN), every number held to the one stored before, every row and closure evaluated, the traceability. |
-| [`release_notes.py release-notes`](#release_notespy-release-notes) | The release notes' generated part (docs/RELEASE_PLAN.md P14): every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.) |
+| [`release_notes.py release-notes`](#release_notespy-release-notes) | The release notes' generated part (docs/RELEASE_PLAN.md P14): every finding the owner keeps open at the release, from docs/OPEN_FINDINGS.toml, and every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.) |
 | [`manual.py manual`](#manualpy-manual) | The application's manual (design/manual/: the journey of a node, the guides for developers and users, the glossary, the guide to the application and to bringing data in, and the tours in tours.toml) written as design/js/manual.js, which the application opens in place with Help, and the journey diagram as design/manual/journey.svg. --check says whether both are current and holds the rules: every page starts with its one line (the explanation standard), every tour target is in its app, every field, choice and set of checks in the apps has help beside it. |
 | [`node_catalog.py node_catalog`](#node_catalogpy-node_catalog) | The node app's catalogue (design/js/node_catalog.js), written from the spec: the units and the quantities each measures, the physics relations, the sources, the evidence metrics and rungs, the provenance and belief words, the tags and every row of the tree with its label, kind, quantity, unit and layer. The node app offers these as its choices, so they are never typed by hand. --check says whether the committed file is current. |
 | [`evidence_files.py evidence`](#evidence_filespy-evidence) | The evidence files the closures and the health map read outside the design database, for the cases, as one JSON ({files: {path: JSON}}): the design loop's Monte Carlo and its selection, the campaigns' summaries and the definition of each edge campaign, the metric kinds, and the sensitivity studies. The page computes from this as tools/evaluate.py and tools/health.py do from the same files; the installed app serves the same at /v1/evidence. A file that is not there is not in it. |
@@ -2154,16 +2154,16 @@ Both cases through everything from the design database (docs/RELEASE_PLAN.md P13
 
 ## release_notes.py release-notes
 
-The release notes' generated part (docs/RELEASE_PLAN.md P14): every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.)
+The release notes' generated part (docs/RELEASE_PLAN.md P14): every finding the owner keeps open at the release, from docs/OPEN_FINDINGS.toml, and every known gap from docs/ADCS_GAPS.md, written into docs/RELEASE_NOTES.md between its markers. (The 1.0 shipping table, from tools/delivery.py ship, is no longer made: the delivery path was removed in S8.16.)
 
     python3 tools/release_notes.py [--check]
 
 **Steps**
 
-1. read the gap register
+1. read the open-findings register and the gap register
 2. write the part between the markers
 
-- **Reads:** `docs/ADCS_GAPS.md`
+- **Reads:** `docs/OPEN_FINDINGS.toml`; `docs/ADCS_GAPS.md`
 - **Writes:** `docs/RELEASE_NOTES.md`
 - **Starts:** nothing
 - **Checks:** --check: the notes are what the records make
