@@ -364,6 +364,19 @@
   "engine_std": 1.6289238812025455
  },
  {
+  "campaign": "mc_nadir_ais",
+  "metric": "body_rate_max",
+  "req": 2.0,
+  "matlab_runs": null,
+  "engine_runs": 1109,
+  "matlab_pass_rate": null,
+  "engine_pass_rate": 1.0,
+  "matlab_mean": null,
+  "engine_mean": 0.37084209865783657,
+  "matlab_std": null,
+  "engine_std": 0.17615805218130862
+ },
+ {
   "campaign": "mc_slew_cmg",
   "metric": "settle_time_after_slew",
   "req": 20.0,
@@ -403,6 +416,19 @@
   "engine_std": 0.0
  },
  {
+  "campaign": "mc_slew_cmg",
+  "metric": "body_rate_max",
+  "req": 2.0,
+  "matlab_runs": null,
+  "engine_runs": 1109,
+  "matlab_pass_rate": null,
+  "engine_pass_rate": 0.9972948602344455,
+  "matlab_mean": null,
+  "engine_mean": 1.0331402322168461,
+  "matlab_std": null,
+  "engine_std": 0.13718814812924984
+ },
+ {
   "campaign": "mc_slew_img",
   "metric": "settle_time_after_slew",
   "req": 20.0,
@@ -440,5 +466,18 @@
   "engine_mean": 0.0025875329733476226,
   "matlab_std": 0.00014203840226713875,
   "engine_std": 0.0001426045331014407
+ },
+ {
+  "campaign": "mc_slew_img",
+  "metric": "body_rate_max",
+  "req": 2.0,
+  "matlab_runs": null,
+  "engine_runs": 1109,
+  "matlab_pass_rate": null,
+  "engine_pass_rate": 0.9981965734896303,
+  "matlab_mean": null,
+  "engine_mean": 1.0262074393461436,
+  "matlab_std": null,
+  "engine_std": 0.07487395991084404
  }
 ]
