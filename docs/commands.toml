@@ -827,9 +827,9 @@ undo = "It writes generated files only: `git checkout -- <file>` puts back the c
 tool = "trace.py"
 name = "trace"
 usage = "python3 tools/trace.py [--check]"
-what = "The requirements traceability matrix: every requirement a case states, what checks it (a flown scenario's metric, the design loop's budget or mode flights, the reference slew's profile) and what the latest stored result says. --check refuses a metric that neither judges nor says why it only reports, a requirement key the case lacks, and a stated requirement nothing checks; it writes nothing."
+what = "The requirements traceability matrix: every requirement a case states, what checks it (a flown scenario's metric, the design loop's budget or mode flights, the reference slew's profile) and what the latest stored result says. --check refuses a metric that neither judges nor says why it only reports, a requirement key the case lacks, and a stated requirement nothing checks; it writes nothing. A refusal or a requirement not met that the owner keeps open by name (docs/OPEN_FINDINGS.toml) still reads REFUSED or not met, with the entry beside it, and does not fail --check; an entry that names nothing trace finds (stale) does."
 steps = ["read the cases, the scenarios and the mode catalogue", "map each stated requirement to its checks and their latest stored verdicts", "write the matrix (or, with --check, refuse what is undecided or unchecked)"]
-reads = ["matlab_sils/cases/", "matlab_sils/data/scenarios/", "matlab_sils/data/modes/", "matlab_sils/store/results_engine/", "matlab_sils/store/pipeline/"]
+reads = ["matlab_sils/cases/", "matlab_sils/data/scenarios/", "matlab_sils/data/modes/", "matlab_sils/store/results_engine/", "matlab_sils/store/pipeline/", "docs/OPEN_FINDINGS.toml"]
 writes = ["results/TRACEABILITY.md", "results/traceability.json"]
 runs = []
 checks = "every stated requirement is checked by a metric or says why not"
@@ -901,13 +901,25 @@ undo = "It writes generated files only: `git checkout -- <file>` puts back the c
 tool = "verify_nodes.py"
 name = "verify-nodes"
 usage = "python3 tools/verify_nodes.py [case ...]"
-what = "Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict."
-steps = ["read every node's outputs per case", "recompute each decision and compare", "exit non-zero when a check fails"]
-reads = ["matlab_sils/data/pipeline/nodes.json", "matlab_sils/store/pipeline/"]
+what = "Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict. A failing check the owner keeps open by name (docs/OPEN_FINDINGS.toml) still reads FAIL, with the entry beside it, and does not fail the run; an entry that names no failing check (stale) does."
+steps = ["read every node's outputs per case", "recompute each decision and compare", "hold the failures against the open-findings register", "exit non-zero when a check fails that no entry keeps open, or an entry is stale"]
+reads = ["matlab_sils/data/pipeline/nodes.json", "matlab_sils/store/pipeline/", "docs/OPEN_FINDINGS.toml"]
 writes = ["results/NODE_VERIFICATION.md", "results/node_verification.json"]
 runs = []
 checks = "each design-loop decision recomputed from its stored inputs"
 undo = "It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it."
+
+[[command]]
+tool = "open_findings.py"
+name = "open-findings"
+usage = "python3 tools/open_findings.py [--check]"
+what = "The open-findings register (docs/OPEN_FINDINGS.toml): the failures the owner has decided to release with, each named exactly by its check and text, with the requirement, the stated and measured values, the diagnosis, the owner, the date and words of the decision and the ways to improve it. Lists the register; --check refuses an entry that is not well formed. trace and verify-nodes read it."
+steps = ["read the register", "refuse an entry missing a field, naming an unknown check, with a date that is not one, or named twice", "list the entries"]
+reads = ["docs/OPEN_FINDINGS.toml"]
+writes = []
+runs = []
+checks = "every entry well formed; trace --check and verify-nodes hold each entry to a failure that is still there"
+undo = "It writes nothing."
 
 [[command]]
 tool = "rescore.py"

@@ -1,7 +1,8 @@
 """The design-loop verifier (tools/verify_nodes.py) refuses what it exists to refuse.
 
 A copy of one case's stored design loop (only the files the verifier reads) is checked whole,
-where every check must pass, and then broken one rule at a time: a selection that is not the
+where every check must pass but those the owner keeps open by name (docs/OPEN_FINDINGS.toml: each still
+fails, and no entry for the case may name a failure that is gone), and then broken one rule at a time: a selection that is not the
 rule's, a budget that is not the sum of its units, a feasibility that contradicts its failing
 list, a certificate that contradicts its multipliers, a short Monte Carlo, a bought wheel that
 is not the lightest that meets the need, a firmware overrun. Each break must fail the check
@@ -16,6 +17,7 @@ import tempfile
 import unittest
 
 import _path  # puts tools/ on the import path
+import open_findings as OF
 import verify_nodes as V
 from pipeline_verify import shortfall
 
@@ -63,12 +65,21 @@ class Verifier(unittest.TestCase):
         V.verify_case(C, CASE, self.cat)
         return [(r["node"], r["check"]) for r in C.rows if not r["ok"]]
 
+    def assertWholeButOpen(self):
+        """Every check passes but the failures the owner keeps open by name (docs/OPEN_FINDINGS.toml, check design-loop): each
+        still fails (its verdict unchanged), none is unregistered, and no entry for this case names a failure that is gone."""
+        bad = [f"{n} [{CASE}] {c}" for n, c in self.failed()]
+        j = OF.judge("design-loop", bad, OF.load(), cases=[CASE])
+        self.assertEqual(j["failing"], [], "failures the register does not keep open")
+        self.assertEqual([e["id"] for e in j["stale"]], [], "register entries that name no failure (stale)")
+        self.assertEqual(sorted(j["open"]), sorted(bad))
+
     def assertCaught(self, node, words):
         bad = self.failed()
         self.assertTrue(any(n == node and words in c for n, c in bad), f"the break was not caught by {node}: {words!r}; failed: {bad}")
 
     def test_the_stored_loop_passes_whole(self):
-        self.assertEqual(self.failed(), [])
+        self.assertWholeButOpen()
 
     def test_a_selection_that_is_not_the_rules_is_caught(self):
         s = load(self.dir / "selection.json")
@@ -167,7 +178,7 @@ class Verifier(unittest.TestCase):
     def test_a_counted_fault_campaign_passes_whole(self):
         sel, _ = self.campaign()
         self.assertEqual(sel["families"]["mtq"]["fault_gaps"], ["fault: coil_fail: ape_los_p9973"])
-        self.assertEqual(self.failed(), [])
+        self.assertWholeButOpen()
 
     def test_a_selection_that_predates_the_campaign_is_noted_not_failed(self):
         # a selection made before node faults existed: no fault policy, no fault gaps, no campaign

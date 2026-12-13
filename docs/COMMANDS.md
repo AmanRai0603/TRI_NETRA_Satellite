@@ -73,13 +73,14 @@
 | [`seed_design.py seed-design`](#seed_designpy-seed-design) | Seeds the design files from the spec: a group file for each of the 20 groups, a node file for each of the 734 rows (the 82 the spec seeds with their content, the rest as shells), and the starting design database. Never overwrites; --check seeds into a temporary folder and checks every file. |
 | [`version.py version`](#versionpy-version) | One version for the repository: VERSION is the source, and the engine's Cargo workspace, the Rust flight software's Cargo package and the C flight software's build id follow it; the Rust build ids are built from their Cargo version. --check fails on any drift; --set writes a new version everywhere. |
 | [`mutation.py mutation`](#mutationpy-mutation) | Mutation testing of the flight software's guidance, control and estimation (fsw-rs/src/guid.rs, ctl.rs, est.rs) with cargo-mutants: each small deliberate fault in turn, and whether the Rust flight software's tests catch it. Writes the kill rate per function and the missed mutants; --check fails under the floor the tool states. |
-| [`trace.py trace`](#tracepy-trace) | The requirements traceability matrix: every requirement a case states, what checks it (a flown scenario's metric, the design loop's budget or mode flights, the reference slew's profile) and what the latest stored result says. --check refuses a metric that neither judges nor says why it only reports, a requirement key the case lacks, and a stated requirement nothing checks; it writes nothing. |
+| [`trace.py trace`](#tracepy-trace) | The requirements traceability matrix: every requirement a case states, what checks it (a flown scenario's metric, the design loop's budget or mode flights, the reference slew's profile) and what the latest stored result says. --check refuses a metric that neither judges nor says why it only reports, a requirement key the case lacks, and a stated requirement nothing checks; it writes nothing. A refusal or a requirement not met that the owner keeps open by name (docs/OPEN_FINDINGS.toml) still reads REFUSED or not met, with the entry beside it, and does not fail --check; an entry that names nothing trace finds (stale) does. |
 | [`pointing_budget.py pointing-budget`](#pointing_budgetpy-pointing-budget) | The absolute pointing error budget (SPEC rows gp_0 to gp_5) of each fine-pointing scenario: knowledge and control from the scenario's Monte Carlo campaign where one flew it (its stored summary, by the interpretation the requirement is read by), else from one flight on today's engine, payload alignment from the product, thermal distortion from the case, rotor jitter from the engine, added by their error classes against req.ape (biases linearly, random terms in quadrature, periodic terms at their peak; S13.6, DR-pnt-001), the room req.ape leaves for alignment and thermal, and the RPE row where the case states req.rpe and its window. A term nobody states keeps the budget incomplete and is named with what would state it (DR-pnt-002). |
 | [`export_catalogue.py export-catalogue`](#export_cataloguepy-export-catalogue) | The catalogue, scenarios, campaigns and trades from TOML to the JSON the MATLAB twin and the engine read. --check says which JSON has drifted from its TOML, and changes nothing. |
 | [`nodes_doc.py nodes-doc`](#nodes_docpy-nodes-doc) | docs/NODES.md and docs/CATALOGUE.md from the node registry and the datasheet catalogue. |
 | [`components_doc.py components-doc`](#components_docpy-components-doc) | docs/COMPONENTS.md: every sensor and actuator, the model the SILS flies, and its processing chain. |
 | [`catalogue.py catalogue`](#cataloguepy-catalogue) | Re-derive each bought wheel's and CMG's modelling block from its datasheet numbers (never guessed), by the catalogue's method through the engine (adcs design derive), then the catalogue document. --check says which file's block is not what its datasheet gives, and writes nothing. |
-| [`verify_nodes.py verify-nodes`](#verify_nodespy-verify-nodes) | Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict. |
+| [`verify_nodes.py verify-nodes`](#verify_nodespy-verify-nodes) | Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict. A failing check the owner keeps open by name (docs/OPEN_FINDINGS.toml) still reads FAIL, with the entry beside it, and does not fail the run; an entry that names no failing check (stale) does. |
+| [`open_findings.py open-findings`](#open_findingspy-open-findings) | The open-findings register (docs/OPEN_FINDINGS.toml): the failures the owner has decided to release with, each named exactly by its check and text, with the requirement, the stated and measured values, the diagnosis, the owner, the date and words of the decision and the ways to improve it. Lists the register; --check refuses an entry that is not well formed. trace and verify-nodes read it. |
 | [`rescore.py rescore`](#rescorepy-rescore) | Re-judge stored runs against the case files as they are now: a changed requirement changes a verdict, not a trajectory. |
 | [`floquet.py floquet`](#floquetpy-floquet) | Floquet multipliers of the coils-only nadir loop: the certificate that the periodic magnetic control is stable. The certificate is ctl's method (ctl_floquet_certificate, docs/S7_INVENTORY.md S7.15b), which the tool asks the engine for: it reads the inputs and writes the answers. |
 | [`margins.py margins`](#marginspy-margins) | The gain, phase, modulus and delay margins of each mode's closed loop (detumble, nadir hold, fine hold, slew), axis by axis, from the loop's linearisation with the flight software's gains, its rate filter and its sampling delay (S13.7, T1, DR-ctl-002, the developer's proposal, unsigned). The margins are ctl's method (ctl_margin_loops), which the tool asks the engine for; a mode with no linear loop is refused by name; the magnetic pointing loops are the Floquet certificate's. Reported, never judged or tuned. |
@@ -1455,7 +1456,7 @@ Mutation testing of the flight software's guidance, control and estimation (fsw-
 
 ## trace.py trace
 
-The requirements traceability matrix: every requirement a case states, what checks it (a flown scenario's metric, the design loop's budget or mode flights, the reference slew's profile) and what the latest stored result says. --check refuses a metric that neither judges nor says why it only reports, a requirement key the case lacks, and a stated requirement nothing checks; it writes nothing.
+The requirements traceability matrix: every requirement a case states, what checks it (a flown scenario's metric, the design loop's budget or mode flights, the reference slew's profile) and what the latest stored result says. --check refuses a metric that neither judges nor says why it only reports, a requirement key the case lacks, and a stated requirement nothing checks; it writes nothing. A refusal or a requirement not met that the owner keeps open by name (docs/OPEN_FINDINGS.toml) still reads REFUSED or not met, with the entry beside it, and does not fail --check; an entry that names nothing trace finds (stale) does.
 
     python3 tools/trace.py [--check]
 
@@ -1465,7 +1466,7 @@ The requirements traceability matrix: every requirement a case states, what chec
 2. map each stated requirement to its checks and their latest stored verdicts
 3. write the matrix (or, with --check, refuse what is undecided or unchecked)
 
-- **Reads:** `matlab_sils/cases/`; `matlab_sils/data/scenarios/`; `matlab_sils/data/modes/`; `matlab_sils/store/results_engine/`; `matlab_sils/store/pipeline/`
+- **Reads:** `matlab_sils/cases/`; `matlab_sils/data/scenarios/`; `matlab_sils/data/modes/`; `matlab_sils/store/results_engine/`; `matlab_sils/store/pipeline/`; `docs/OPEN_FINDINGS.toml`
 - **Writes:** `results/TRACEABILITY.md`; `results/traceability.json`
 - **Starts:** nothing
 - **Checks:** every stated requirement is checked by a metric or says why not
@@ -1567,7 +1568,7 @@ Re-derive each bought wheel's and CMG's modelling block from its datasheet numbe
 
 ## verify_nodes.py verify-nodes
 
-Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict.
+Node-by-node verification of the design loop: each decision recomputed from the node's stored inputs, not trusted from its verdict. A failing check the owner keeps open by name (docs/OPEN_FINDINGS.toml) still reads FAIL, with the entry beside it, and does not fail the run; an entry that names no failing check (stale) does.
 
     python3 tools/verify_nodes.py [case ...]
 
@@ -1575,14 +1576,34 @@ Node-by-node verification of the design loop: each decision recomputed from the 
 
 1. read every node's outputs per case
 2. recompute each decision and compare
-3. exit non-zero when a check fails
+3. hold the failures against the open-findings register
+4. exit non-zero when a check fails that no entry keeps open, or an entry is stale
 
-- **Reads:** `matlab_sils/data/pipeline/nodes.json`; `matlab_sils/store/pipeline/`
+- **Reads:** `matlab_sils/data/pipeline/nodes.json`; `matlab_sils/store/pipeline/`; `docs/OPEN_FINDINGS.toml`
 - **Writes:** `results/NODE_VERIFICATION.md`; `results/node_verification.json`
 - **Starts:** nothing
 - **Checks:** each design-loop decision recomputed from its stored inputs
 - **Undo:** It writes generated files only: `git checkout -- <file>` puts back the committed one, or run it again once its source is as you want it.
 - **Code:** `tools/verify_nodes.py`
+
+## open_findings.py open-findings
+
+The open-findings register (docs/OPEN_FINDINGS.toml): the failures the owner has decided to release with, each named exactly by its check and text, with the requirement, the stated and measured values, the diagnosis, the owner, the date and words of the decision and the ways to improve it. Lists the register; --check refuses an entry that is not well formed. trace and verify-nodes read it.
+
+    python3 tools/open_findings.py [--check]
+
+**Steps**
+
+1. read the register
+2. refuse an entry missing a field, naming an unknown check, with a date that is not one, or named twice
+3. list the entries
+
+- **Reads:** `docs/OPEN_FINDINGS.toml`
+- **Writes:** nothing
+- **Starts:** nothing
+- **Checks:** every entry well formed; trace --check and verify-nodes hold each entry to a failure that is still there
+- **Undo:** It writes nothing.
+- **Code:** `tools/open_findings.py`
 
 ## rescore.py rescore
 

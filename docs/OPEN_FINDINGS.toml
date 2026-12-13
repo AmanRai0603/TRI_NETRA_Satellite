@@ -1,0 +1,94 @@
+# The open-findings register: the failures the owner has decided to release with, by name, and why.
+#
+# Kind: register (data) · Read by: tools/open_findings.py, tools/trace.py --check, tools/verify_nodes.py,
+# tests/test_verify_nodes.py, tools/release_notes.py · For: the owner and whoever studies the ADCS
+#
+# Each entry names one failure exactly: its check ("trace" or "design-loop") and, in `covers`, the text that check prints
+# for it, word for word (trace: the refusal after "REFUSED ", or "<case> <key>: <status>" of a requirement not met;
+# design-loop: "<node> [<case>] <check>"). Then that check does not fail on it, and the verdict is still printed as it is
+# (FAIL, REFUSED, not met) with "(open: <id>, the owner's word <date>)" beside it. A failure no entry names still fails
+# its check; an entry whose text the check no longer finds is stale and fails its check, so a fixed finding leaves this
+# register in the same change. Nothing here changes a requirement, a stated value, a limit, a tolerance (the 5 % rule
+# included) or how a verdict is computed.
+#
+# The owner's decision (13 Dec 2026, their words): "Currently keep all open and go for release it's open area for
+# improvement so that we can focus on that directly".
+#
+# Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
+
+[[finding]]
+id = "F1"
+title = "ais_3u mean power in the Rust soft-OILS flight"
+check = "design-loop"
+case = "ais_3u"
+covers = "soft_oils [ais_3u] oils_rs: every requirement verdict equals SILS"
+requirement = "ais_3u req.pavg (orbit-average power), judged by power_mean in the design loop's soft-OILS flights (store/pipeline/ais_3u/soft_oils.json)"
+stated = "2.0 W"
+measured = "Rust soft OILS 2.01 W (fails); SILS 1.74 W (passes); C soft OILS 1.99 W (passes)"
+diagnosis = """Not a code defect. The soft-OILS latency pattern shortens the detumble's coils-off window (about 191 ms against \
+200 ms), so the detumble ends earlier (45.2 min against 50.9 min); the ring momentum then crosses the 2 % field-on threshold \
+and a ring field (1.217 W) stays on for about an hour. It moved from 1.84 W when S13.16's hard mass limit removed the spare \
+ring. The verdict is as computed; the 5 % rule and req.pavg are unchanged."""
+owner = "Agastya (the owner); the design and fdir groups once owners are named (S18)"
+decided = "2026-12-13"
+words = "Currently keep all open and go for release it's open area for improvement so that we can focus on that directly"
+improve = ["hysteresis on the ring field's 2 % field-on threshold",
+           "ring momentum management in sun_acq_rotor",
+           "the spare ring back, if the mass allows"]
+gaps = ["D15", "D4"]
+
+[[finding]]
+id = "F2"
+title = "ais_3u slew: nothing checks it"
+check = "trace"
+case = "ais_3u"
+covers = "stated requirement nothing checks: ais_3u req.slew"
+requirement = "ais_3u req.slew (10 slews a day of mission.sangle 30 deg)"
+stated = "30 deg in 60 s"
+measured = "not flown: the coils-only product TRN-P-3U-AIS has no slew mode (the flight software refuses slew_fine on it, -13 'a mode ... needs hardware the configuration does not fit'; nadir_mtq flies nadir guidance only)"
+diagnosis = """Refused by trace, by name: no scenario on ais_3u slews, because the product the case flies carries coils only. \
+The design loop's selected family (mtq_fmr) could slew but is infeasible on mass (10.7 kg against 1.6 kg) and has no stored \
+product to fly (S13.17)."""
+owner = "Agastya (the owner): whether the AIS mission slews, and with which product"
+decided = "2026-12-13"
+words = "Currently keep all open and go for release it's open area for improvement so that we can focus on that directly"
+improve = ["state whether ais_3u slews at all (and blank req.slew if it does not)",
+           "a product with stored momentum within the mass limit, then a slew scenario on it"]
+gaps = ["D13"]
+
+[[finding]]
+id = "F3"
+title = "ais_3u momentum dump: nothing checks it"
+check = "trace"
+case = "ais_3u"
+covers = "stated requirement nothing checks: ais_3u req.dump"
+requirement = "ais_3u req.dump (momentum dump interval)"
+stated = "6 h"
+measured = "not flown: TRN-P-3U-AIS stores no momentum, so it has none to dump"
+diagnosis = """Refused by trace, by name: the coils-only design stores no momentum. The selected family mtq_fmr stores it (fluid \
+rings) but is infeasible on mass and has no stored product to fly (S13.17)."""
+owner = "Agastya (the owner): whether req.dump applies to a coils-only design"
+decided = "2026-12-13"
+words = "Currently keep all open and go for release it's open area for improvement so that we can focus on that directly"
+improve = ["state whether req.dump applies to ais_3u",
+           "fly the hold-time metric (momentum_hold_time) on a product that stores momentum, once one fits the mass"]
+gaps = ["D13", "D7"]
+
+[[finding]]
+id = "F4"
+title = "ais_3u body rate in the Sun-spin safe mode"
+check = "trace"
+case = "ais_3u"
+covers = "ais_3u req.wmax: not met (1 of 3)"
+requirement = "ais_3u req.wmax (largest body rate), judged by body_rate_max on nadir_hold_ais, mission_ais and sun_spin_ais"
+stated = "2 deg/s"
+measured = "sun_spin_ais 6.18 deg/s (fails); nadir_hold_ais 0.212 deg/s, mission_ais 0.255 deg/s (pass)"
+diagnosis = """The Sun-spin safe mode spins the body at fsw_param_ss_spin_dps = 6 deg/s by design, three times the stated \
+limit. Open question: whether req.wmax bounds the safe-mode spin at all. A verdict, not a failure of the trace check: noted \
+here so it is released by name and held against going stale."""
+owner = "Agastya (the owner): whether req.wmax bounds the safe-mode spin"
+decided = "2026-12-13"
+words = "Currently keep all open and go for release it's open area for improvement so that we can focus on that directly"
+improve = ["state whether req.wmax applies in safe mode",
+           "if it does: a safe-mode spin rate within it, checked for power-positive Sun pointing"]
+gaps = ["D13"]
