@@ -39,6 +39,12 @@
    "what": "every row and closure of results/evaluation.json (a node of the dissolved group `case` names its new group)",
    "total": 2714,
    "differ": []
+  },
+  {
+   "check": "oils",
+   "what": "soft OILS on QEMU (Cortex-M4F firmware), from the files and from the design: metrics and timing",
+   "total": 2,
+   "differ": []
   }
  ]
 }
