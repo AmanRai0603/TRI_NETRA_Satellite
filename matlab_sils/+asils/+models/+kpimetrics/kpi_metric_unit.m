@@ -8,8 +8,10 @@ function [u] = kpi_metric_unit(kind, unit_min)
     u = 0;
     if ((kind == 0) || (kind == 8))
         u = 1;
-    elseif ((kind == 5) || (kind == 10))
+    elseif (((kind == 5) || (kind == 10)) || (kind == 35))
         u = 3;
+    elseif (kind == 36)
+        u = 10;
     elseif (kind == 6)
         u = 2;
         if unit_min

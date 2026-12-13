@@ -125,59 +125,59 @@ The searched corners (run 2n + j of the campaign flies the j-th):
 
 ## edge_nadir_ais (ais_3u, nadir_hold_ais)
 
-13 factors; seed 20260936; Morris r = 20 on 4 levels (280 runs on run 27); search budget 200 runs a requirement; 1084 runs flown in 1439 s wall.
+13 factors; seed 20260936; Morris r = 20 on 4 levels (280 runs on run 27); search budget 200 runs a requirement; 1285 runs flown in 1456 s wall.
 
 **ape_los_last_orbit** (against req.ape, <=; 13 of 13 factors ranked, Sobol owed):
 
 | factor | mu* [deg] | mu | sigma |
 |---|---|---|---|
 | residual_dipole | 60.14 | 55.2 | 42.95 |
-| epoch_days | 48.06 | 10.18 | 70.6 |
-| arg_lat_deg | 37.79 | 6.776 | 52.36 |
-| cm_offset | 37.65 | 29.62 | 46.28 |
-| initial_error_deg | 36.16 | -18.31 | 42.19 |
+| epoch_days | 48.06 | 10.19 | 70.6 |
+| arg_lat_deg | 37.8 | 6.784 | 52.36 |
+| cm_offset | 37.66 | 29.63 | 46.29 |
+| initial_error_deg | 36.17 | -18.32 | 42.2 |
 | solar_flux | 32.12 | 22.68 | 34.5 |
-| inertia | 29.17 | -20.11 | 30.16 |
+| inertia | 29.16 | -20.1 | 30.15 |
 | ltan_h | 28.8 | 18.95 | 38.23 |
-| inertia_products | 28.73 | -9.339 | 39.41 |
-| alt_km | 26.9 | 0.8501 | 42.57 |
-| kp | 22.66 | 0.9663 | 33.42 |
-| accommodation | 20.18 | 0.7241 | 35.8 |
+| inertia_products | 28.73 | -9.34 | 39.41 |
+| alt_km | 26.9 | 0.85 | 42.57 |
+| kp | 22.66 | 0.966 | 33.42 |
+| accommodation | 20.18 | 0.7244 | 35.8 |
 | reflectivity | 11.52 | -5.751 | 25.55 |
 
 **ake_los_last_orbit** (against req.ake, <=; 13 of 13 factors ranked, Sobol owed):
 
 | factor | mu* [deg] | mu | sigma |
 |---|---|---|---|
-| arg_lat_deg | 0.9107 | -0.0732 | 1.171 |
-| residual_dipole | 0.8373 | -0.5313 | 0.911 |
-| cm_offset | 0.8331 | -0.02256 | 1.197 |
-| epoch_days | 0.811 | 0.09411 | 0.9806 |
+| arg_lat_deg | 0.9107 | -0.07321 | 1.171 |
+| residual_dipole | 0.8373 | -0.5313 | 0.9109 |
+| cm_offset | 0.8332 | -0.02255 | 1.197 |
+| epoch_days | 0.8109 | 0.09409 | 0.9806 |
 | solar_flux | 0.7364 | 0.2407 | 1.01 |
-| ltan_h | 0.715 | 0.4191 | 0.8594 |
+| ltan_h | 0.7148 | 0.4193 | 0.8592 |
 | initial_error_deg | 0.6777 | 0.2105 | 0.8255 |
-| inertia | 0.6161 | 0.35 | 0.7085 |
-| inertia_products | 0.6017 | -0.1589 | 0.7955 |
+| inertia | 0.6158 | 0.3497 | 0.7084 |
+| inertia_products | 0.6017 | -0.159 | 0.7955 |
 | kp | 0.5559 | -0.3729 | 0.5767 |
 | alt_km | 0.4959 | -0.05841 | 0.7239 |
 | accommodation | 0.2802 | -0.1772 | 0.6004 |
-| reflectivity | 0.184 | 0.08145 | 0.3511 |
+| reflectivity | 0.184 | 0.08147 | 0.3511 |
 
 **power_mean** (against req.pavg, <=; 13 of 13 factors ranked, Sobol owed):
 
 | factor | mu* [W] | mu | sigma |
 |---|---|---|---|
-| residual_dipole | 0.006995 | 0.006995 | 0.001957 |
-| initial_error_deg | 0.0009981 | -0.0001159 | 0.00142 |
-| inertia | 0.0009381 | -0.0003505 | 0.001262 |
-| cm_offset | 0.0009146 | 0.0003887 | 0.001271 |
-| inertia_products | 0.0008675 | 8.061e-05 | 0.001212 |
-| arg_lat_deg | 0.000865 | -0.0002757 | 0.001071 |
+| residual_dipole | 0.006995 | 0.006995 | 0.001958 |
+| initial_error_deg | 0.0009983 | -0.0001161 | 0.00142 |
+| inertia | 0.0009382 | -0.0003506 | 0.001262 |
+| cm_offset | 0.0009148 | 0.0003889 | 0.001271 |
+| inertia_products | 0.0008675 | 8.058e-05 | 0.001212 |
+| arg_lat_deg | 0.0008641 | -0.0002763 | 0.001071 |
 | ltan_h | 0.0008559 | -0.000184 | 0.001124 |
 | solar_flux | 0.0008458 | -0.0002194 | 0.00107 |
-| epoch_days | 0.0007455 | -3.102e-06 | 0.0008501 |
+| epoch_days | 0.0007461 | -3.715e-06 | 0.0008502 |
 | kp | 0.0006174 | -0.0002983 | 0.0007372 |
-| alt_km | 0.0004174 | 6.537e-05 | 0.0005498 |
+| alt_km | 0.0004174 | 6.535e-05 | 0.0005498 |
 | reflectivity | 0.0002779 | -0.0001591 | 0.0005271 |
 | accommodation | 0.0001462 | -3.535e-05 | 0.0002012 |
 
@@ -185,19 +185,37 @@ The searched corners (run 2n + j of the campaign flies the j-th):
 
 | factor | mu* [W] | mu | sigma |
 |---|---|---|---|
-| epoch_days | 4.396 | 0.9461 | 4.868 |
+| epoch_days | 4.395 | 0.9467 | 4.868 |
 | residual_dipole | 2.669 | -1.664 | 2.598 |
-| initial_error_deg | 1.998 | 0.8216 | 2.351 |
-| cm_offset | 1.837 | 0.01057 | 2.294 |
-| inertia | 1.81 | -0.4198 | 2.324 |
-| arg_lat_deg | 1.776 | -0.01794 | 2.144 |
+| initial_error_deg | 1.998 | 0.8214 | 2.351 |
+| cm_offset | 1.837 | 0.01075 | 2.294 |
+| inertia | 1.81 | -0.4195 | 2.324 |
+| arg_lat_deg | 1.777 | -0.01734 | 2.144 |
 | inertia_products | 1.494 | 0.3475 | 1.844 |
-| ltan_h | 1.476 | -0.9156 | 1.833 |
+| ltan_h | 1.476 | -0.9157 | 1.833 |
 | solar_flux | 1.472 | 0.2936 | 2.062 |
-| alt_km | 1.284 | 0.3391 | 1.708 |
+| alt_km | 1.284 | 0.339 | 1.708 |
 | kp | 1.237 | 0.1214 | 1.753 |
 | reflectivity | 0.7367 | -0.1279 | 1.407 |
 | accommodation | 0.6301 | 0.1452 | 1.063 |
+
+**body_rate_max** (against req.wmax, <=; 13 of 13 factors ranked, Sobol owed):
+
+| factor | mu* [deg/s] | mu | sigma |
+|---|---|---|---|
+| arg_lat_deg | 0.2468 | 0.06273 | 0.3393 |
+| epoch_days | 0.2275 | 0.1062 | 0.2745 |
+| residual_dipole | 0.1731 | 0.06248 | 0.2749 |
+| cm_offset | 0.1699 | -0.02575 | 0.2725 |
+| initial_error_deg | 0.1646 | -0.04694 | 0.245 |
+| solar_flux | 0.1296 | 0.02347 | 0.1674 |
+| inertia | 0.1249 | -0.01984 | 0.2371 |
+| ltan_h | 0.1183 | -0.02911 | 0.1675 |
+| kp | 0.1111 | -0.04994 | 0.1589 |
+| inertia_products | 0.1052 | 0.001353 | 0.1293 |
+| alt_km | 0.04786 | -0.03507 | 0.07319 |
+| accommodation | 0.04764 | 0.009718 | 0.0835 |
+| reflectivity | 0.0379 | -0.02104 | 0.05745 |
 
 Sobol indices: owed (Morris ranks more than the stated number of factors), **not flown in this step**: n = 1024 needs 15360 runs.
 
@@ -205,8 +223,9 @@ The searched corners (run 2n + j of the campaign flies the j-th):
 
 | run | metric | requirement | searched value | all upper | runs | how | starting from | corner (high bound) |
 |---|---|---|---|---|---|---|---|---|
-| 27 | ape_los_last_orbit | <= 10 deg | 177.6 | 118.6 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | residual_dipole, cm_offset, solar_flux, kp, accommodation, initial_error_deg, arg_lat_deg, inertia_products, epoch_days |
-| 28 | ake_los_last_orbit | <= 5 deg | 2.718 | 0.9583 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, solar_flux, arg_lat_deg, inertia_products, epoch_days, alt_km |
+| 27 | ape_los_last_orbit | <= 10 deg | 174 | 118.6 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | residual_dipole, cm_offset, kp, accommodation, inertia_products, alt_km |
+| 28 | ake_los_last_orbit | <= 5 deg | 2.718 | 0.9583 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | inertia, solar_flux, inertia_products, epoch_days, alt_km |
 | 29 | power_mean | <= 2 W | 1.516 | 1.514 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | residual_dipole, cm_offset, solar_flux, accommodation, initial_error_deg, ltan_h, alt_km |
-| 30 | power_margin_last_orbit | >= 0 W | 1.485 | 5.628 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | residual_dipole, cm_offset, kp, accommodation, arg_lat_deg, inertia_products |
+| 30 | power_margin_last_orbit | >= 0 W | 1.485 | 5.628 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | residual_dipole, cm_offset, kp, accommodation, inertia_products |
+| 31 | body_rate_max | <= 2 deg/s | 1.01 | 0.5775 | 200 | seeded climbs | Morris's mean effects (sa_adverse_side) | residual_dipole, cm_offset, kp, accommodation, arg_lat_deg, inertia_products, ltan_h |
 

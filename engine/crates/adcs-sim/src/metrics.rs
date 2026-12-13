@@ -86,7 +86,7 @@ pub const ECSS_KINDS: [&str; 12] = ["rpe", "rpe_los", "mpe", "mpe_los", "pde", "
 /// kpistats, kpiecss, kpimetrics). Their choices' options are the scenario's words, in the schema's order: a kind
 /// (schema::METRIC_KINDS, then none), a window (schema::WINDOWS, then after_s), a statistic (schema::STATISTICS, then
 /// none), a channel (schema::CHANNELS); a unit's option is shown as its label (UNITS).
-const UNITS: [&str; 10] = ["deg", "min", "s", "deg/s", "N m s", "%", "g", "W", "arcsec", "count"];
+const UNITS: [&str; 11] = ["deg", "min", "s", "deg/s", "N m s", "%", "g", "W", "arcsec", "count", "h"];
 
 /// The option of a choice the word names: its place in `words`, else `other`.
 fn option(words: &[&str], word: &str, other: i64) -> i64 { words.iter().position(|w| *w == word).map(|i| i as i64).unwrap_or(other) }
@@ -238,6 +238,11 @@ pub fn evaluate(c: &Config, rec: &Record, d: &Derived) -> Vec<Value> {
                     json::f(m, "hold_s", thr_hold), unit_min, &mut tt, &mut xx)
             }
             km::METRICKIND_WHEEL_MOMENTUM_PEAK => km::kpi_wheel_peak(&mut h, rec.nr as i64, &mut ix, ni),
+            // S13.17: how long the stored momentum stays within the rotors' capacity (the devices' h_max), for req.dump
+            km::METRICKIND_MOMENTUM_HOLD_TIME => {
+                let mut hmax: Vec<f64> = c.dev.mex.h_max[..rec.nr].to_vec();
+                km::kpi_momentum_hold(&mut h, rec.nr as i64, &mut hmax, &mut t, &mut ix, ni)
+            }
             km::METRICKIND_TIME_TO_MODE => km::kpi_time_to_mode(&mut t, &mut mode, n as i64, mode_named()),
             km::METRICKIND_SUN_ANGLE => {
                 let by = json::get(m, "mode").and_then(|x| x.as_str());

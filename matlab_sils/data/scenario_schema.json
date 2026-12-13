@@ -458,7 +458,9 @@
         "fine_law_fraction",
         "date_error",
         "schedule_replays",
-        "fault_raised"
+        "fault_raised",
+        "body_rate",
+        "momentum_hold_time"
       ]
     },
     {

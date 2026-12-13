@@ -134,7 +134,7 @@ class Control(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             out = A().attribute_run(C, 1, A().engine_flight(C, Path(t)), force={"residual_dipole": ["engine.m_res=[1.5,1.5,1.5]"]})
         mm = out["metrics"]
-        self.assertEqual(set(mm), {"ape_los_on_target_p9973", "settle_time_after_slew"})
+        self.assertEqual(set(mm), {"ape_los_on_target_p9973", "settle_time_after_slew", "body_rate_max"})      # S13.17: body_rate_max (req.wmax) is judged on slew_cmg too
         for i in mm:
             self.assertEqual(mm[i]["verdict"], "driver", i)
             self.assertEqual(mm[i]["drivers"], ["residual_dipole"], i)

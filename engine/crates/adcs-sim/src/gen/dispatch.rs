@@ -1127,6 +1127,42 @@ pub fn call(name: &str, x: &[f64]) -> Option<Vec<f64>> {
             out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
             out.push(io2.len() as f64); for v in io2.iter() { let v = *v; out.push(v as f64); }
         }
+        "kpimetrics::kpi_momentum_hold" => {
+            let mut at: usize = 0;
+            if x.len() < at + 1 { return None; }
+            let n0 = x[at] as usize;
+            if x.len() < at + 1 + n0 { return None; }
+            let mut io0 = x[at + 1..at + 1 + n0].to_vec();
+            at += 1 + n0;
+            if x.len() < at + 1 { return None; }
+            let a1 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() < at + 1 { return None; }
+            let n2 = x[at] as usize;
+            if x.len() < at + 1 + n2 { return None; }
+            let mut io2 = x[at + 1..at + 1 + n2].to_vec();
+            at += 1 + n2;
+            if x.len() < at + 1 { return None; }
+            let n3 = x[at] as usize;
+            if x.len() < at + 1 + n3 { return None; }
+            let mut io3 = x[at + 1..at + 1 + n3].to_vec();
+            at += 1 + n3;
+            if x.len() < at + 1 { return None; }
+            let n4 = x[at] as usize;
+            if x.len() < at + 1 + n4 { return None; }
+            let mut io4 = x[at + 1..at + 1 + n4].iter().map(|v| *v as i64).collect::<Vec<i64>>();
+            at += 1 + n4;
+            if x.len() < at + 1 { return None; }
+            let a5 = { let x = &x[at..]; x[0] as i64 };
+            at += 1;
+            if x.len() != at { return None; }
+            let r = crate::kpimetrics::kpi_momentum_hold(&mut io0, a1, &mut io2, &mut io3, &mut io4, a5);
+            out.push(r);
+            out.push(io0.len() as f64); for v in io0.iter() { let v = *v; out.push(v); }
+            out.push(io2.len() as f64); for v in io2.iter() { let v = *v; out.push(v); }
+            out.push(io3.len() as f64); for v in io3.iter() { let v = *v; out.push(v); }
+            out.push(io4.len() as f64); for v in io4.iter() { let v = *v; out.push(v as f64); }
+        }
         "kpimetrics::kpi_time_to_mode" => {
             let mut at: usize = 0;
             if x.len() < at + 1 { return None; }

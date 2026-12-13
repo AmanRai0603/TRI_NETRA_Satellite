@@ -81,9 +81,9 @@ pub fn pointing_combine(n: i64, e: [f64; 8], cls: [i64; 8]) -> f64 {
     let mut p: f64 = 0.0;
     let mut unknown: bool = false;
     {
-        let __end97: i64 = n;
+        let __end99: i64 = n;
         let mut i: i64 = 0;
-        while i < __end97 {
+        while i < __end99 {
             if (e[(i) as usize]).is_nan() {
                 unknown = true;
             } else if (cls[(i) as usize] == crate::gen::pntbudget::ERRORCLASS_BIAS) {

@@ -1,0 +1,52 @@
+{
+ "case": "ais_img_3u",
+ "fsw": {
+  "dump_gain": 0.0,
+  "guidance": {
+   "kind": "nadir"
+  },
+  "rcs_dump": 0,
+  "rw_bandwidth": 0.9,
+  "rw_damping": 2.0,
+  "rw_rate_hz": 10.0,
+  "start_mode": "nadir_fine"
+ },
+ "id": "dump_hold_fmr_rcs",
+ "initial": {
+  "attitude": {
+   "angle_deg": 2.0,
+   "axis_body": [
+    0.577,
+    0.577,
+    0.577
+   ],
+   "kind": "error_from_target"
+  },
+  "rate": {
+   "kind": "lvlh"
+  }
+ },
+ "label": "3U imaging \u2014 7 h fine nadir hold with the dump laws off, coils + fluid rings + cold-gas RCS (momentum dump interval)",
+ "metrics": [
+  {
+   "id": "momentum_hold_time",
+   "kind": "momentum_hold_time",
+   "requirement": "req.dump",
+   "sense": "min",
+   "window": "all"
+  },
+  {
+   "diagnostic": "the largest stored momentum with no dump, beside the hold time: the case does not state the margin req.hsat",
+   "id": "wheel_momentum_peak",
+   "kind": "wheel_momentum_peak",
+   "window": "all"
+  }
+ ],
+ "product": "TRN-P-3U-FMR-RCS",
+ "schema": "adcs-scenario/1",
+ "time": {
+  "dt_s": 0.1,
+  "duration_s": 25200.0,
+  "record_dt_s": 1.0
+ }
+}

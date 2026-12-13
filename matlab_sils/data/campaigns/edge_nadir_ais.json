@@ -75,6 +75,25 @@
    },
    "metric": "power_margin_last_orbit",
    "source": "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260936, 200 runs of run 30, 1.4855 W against 5.62766 at every upper bound; results/SENSITIVITY.md)"
+  },
+  {
+   "corner": {
+    "accommodation": "hi",
+    "alt_km": "lo",
+    "arg_lat_deg": "hi",
+    "cm_offset": "hi",
+    "epoch_days": "lo",
+    "inertia": "lo",
+    "inertia_products": "hi",
+    "initial_error_deg": "lo",
+    "kp": "hi",
+    "ltan_h": "hi",
+    "reflectivity": "lo",
+    "residual_dipole": "hi",
+    "solar_flux": "lo"
+   },
+   "metric": "body_rate_max",
+   "source": "the corner the seeded search found (tools/sensitivity.py, S13.17: seed 20260936, 200 runs of run 31, 1.01009 deg/s against 0.577479 at every upper bound; results/SENSITIVITY.md)"
   }
  ],
  "case": "ais_3u",
@@ -144,7 +163,7 @@
  ],
  "duration_s": 11480.0,
  "id": "edge_nadir_ais",
- "runs": 30,
+ "runs": 31,
  "scenario": "nadir_hold_ais",
  "schema": "adcs-campaign/1",
  "search": {

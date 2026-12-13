@@ -9,11 +9,11 @@ function M = evaluate(rec)
     KINDS = {'time_to_rate', 'ape', 'ape_los', 'ake', 'ake_los', 'rate_stability', 'time_to_threshold', 'wheel_momentum_peak', ...
              'time_to_mode', 'sun_angle', 'spin_rate_error', 'mode_fraction', 'propellant', 'power_mean', 'power_peak', 'jitter', ...
              'rpe', 'rpe_los', 'mpe', 'mpe_los', 'pde', 'pde_los', 'rke', 'rke_los', 'mke', 'mke_los', 'kde', 'kde_los', ...
-             'power_margin', 'battery_dod', 'soc_min', 'fine_law_fraction', 'date_error', 'schedule_replays', 'fault_raised'};
+             'power_margin', 'battery_dod', 'soc_min', 'fine_law_fraction', 'date_error', 'schedule_replays', 'fault_raised', 'body_rate', 'momentum_hold_time'};
     WINDOWS = {'all', 'last_orbit', 'last_half_orbit', 'pointing'};
     STATS = {'max', 'rms', 'mean', 'p95', 'p99.73'};
     CHANNELS = {'ape_3ax', 'ape_los', 'ake_3ax', 'ake_los', 'rate', 'rks', 'sun_angle', 'sun_angle_geo', 'spin_z', 'rate_err'};
-    UNITS = {'deg', 'min', 's', 'deg/s', 'N m s', '%', 'g', 'W', 'arcsec', 'count'};
+    UNITS = {'deg', 'min', 's', 'deg/s', 'N m s', '%', 'g', 'W', 'arcsec', 'count', 'h'};
     P = rec.P; S = P.scenario; C = P.case.v;
     ms = asils.util.getf(S, 'metrics', {}); if isstruct(ms), ms = num2cell(ms); end
     M = struct('id', {}, 'kind', {}, 'value', {}, 'unit', {}, 'req', {}, 'req_key', {}, 'pass', {}, 'unconfirmed', {});
@@ -36,7 +36,7 @@ function M = evaluate(rec)
         stw = asils.util.getf(m, 'statistic', '');
         if isempty(stw), st = dst; else, st = opt_(STATS, stw, 5); end
         kind = asils.util.getf(m, 'kind', '');
-        k = opt_(KINDS, kind, 35);
+        k = opt_(KINDS, kind, numel(KINDS));      % none: the kind after the last
         unit_min = flag_(m, 'unit_min', dunit_min);
         mode_named = opt_(MT.state, asils.util.getf(m, 'mode', ''), -1);
         switch k
@@ -53,6 +53,9 @@ function M = evaluate(rec)
                 val = asils.models.kpimetrics.kpi_time_to_threshold(t, ch{c}, n, asils.util.getf(m, 'from_s', from_s), ...
                     asils.util.getf(m, 'threshold_deg', thr), asils.util.getf(m, 'hold_s', thr_hold), unit_min, tt, xx);
             case 7, val = asils.models.kpimetrics.kpi_wheel_peak(h, nr, idx, ni);
+            case 36     % S13.17: how long the stored momentum stays within the rotors' capacity (the devices' h_max), for req.dump
+                hmax = zeros(max(nr, 1), 1); if nr > 0, hmax(1:nr) = P.dev.mex.rec.h_max(1:nr); end
+                val = asils.models.kpimetrics.kpi_momentum_hold(h, nr, hmax, t, idx, ni);
             case 8, val = asils.models.kpimetrics.kpi_time_to_mode(t, mode, n, mode_named);
             case 9
                 by = isfield(m, 'mode');

@@ -1001,7 +1001,15 @@ function m = t_metrics_evaluate()
     assert(abs(M(2).value - 5) < 1e-9, 'mean of a uniform ramp is its middle');
     assert(abs(M(3).value - sqrt(mean(rec.ape_3ax.^2))) < 1e-12, 'rms');
     assert(M(1).req == req && M(1).pass == double(10 <= req), 'the verdict is value <= requirement');
-    m = sprintf('max/mean/rms on a 0..10 deg ramp, verdict against req.ape = %g', req);
+    % S13.17: the body's rate (the rate channel's largest sample, deg/s) against req.wmax; the momentum hold time [h] of a
+    % coils-only run is no value (nothing is stored), judged not met
+    rec.rate = linspace(0, 3, n);
+    rec.P.scenario.metrics = {struct('id', 'w', 'kind', 'body_rate', 'window', 'all', 'statistic', 'max', 'requirement', 'req.wmax'), ...
+                              struct('id', 'd', 'kind', 'momentum_hold_time', 'window', 'all', 'requirement', 'req.dump', 'sense', 'min')};
+    M2 = asils.metrics.evaluate(rec);
+    assert(abs(M2(1).value - 3) < 1e-12 && strcmp(M2(1).unit, 'deg/s') && M2(1).pass == double(3 <= rec.P.case.v.req_wmax), 'body_rate');
+    assert(isnan(M2(2).value) && strcmp(M2(2).unit, 'h') && M2(2).pass == 0, 'momentum_hold_time with no rotor');
+    m = sprintf('max/mean/rms on a 0..10 deg ramp, verdict against req.ape = %g; body_rate, momentum_hold_time', req);
 end
 
 function m = t_flex_plant()

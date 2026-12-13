@@ -5955,3 +5955,97 @@ source = "the owner's rule, stated in session, 7 Dec 2026: a lever change whose 
 generate = ["adcs-design"]
 uses = ["design/sizedemand.pc"]
 why = "the mass budget was a limit only of the robustness node: the converge loop raised the pump's copper, the authority and the spare ring with no mass check (ais_3u's mtq_fmr reached 14.8 kg against req.mass 1.6 kg)"
+
+[[revision]]
+id = "S13.17"
+at = "2026-12-13T12:00:00Z"
+by = "the developer"
+about = "The requirements the owner stated on 4 Dec 2026 that nothing checked (tools/trace.py --check: ais_3u req.slew, req.wmax and req.dump; ais_img_3u req.wmax and req.dump), the owner's decision of 13 Dec 2026 'fix both': each is measured, or named with the owner's question. Two kinds of metric (kpi's kpimetrics, the developer's, unsigned): body_rate, a statistic of the rate channel (the body's inertial rate [deg/s], the channel the time to a rate reads), and momentum_hold_time, the time the rotors' stored momentum stays within their capacity [h] (kpi_momentum_hold: to the first sample a rotor's |h| reaches its h_max, or to the window's end, a lower bound, when none does; nan with no rotor), with the unit h. req.wmax is judged by the largest body rate in 13 scenarios of the two cases: ais_3u's nadir hold (the whole run), its integrated chain and its Sun-spin safe mode (every sample after the B-dot detumble, window pointing: the tip-off is not a rate the ADCS sets); ais_img_3u's eight reference slews (30 deg in 60 s, the whole run), its integrated chain (after the detumble) and its Sun acquisition on wheels (the whole run); the scenarios are otherwise unchanged (replaced). req.dump is judged in two new scenarios of ais_img_3u, the fine nadir hold of fine_hold_img (reaction wheels) and of fine_hold_fmr_rcs (the design loop's selected family, mtq_fmr_rcs) flown for 7 h with the dump laws off (fsw.dump_gain 0, no thruster dump): the hold time, at least req.dump. Not built, each with the owner's question (docs/S13_PROGRESS.md S13.17): ais_3u req.slew (the coils-only product TRN-P-3U-AIS has no slew mode: the flight software refuses slew_fine on it, -13, and nadir_mtq flies nadir guidance only) and ais_3u req.dump (it stores no momentum, so it has none to dump). The edge campaign edge_nadir_ais (replaced) flies one more searched corner, for body_rate_max, the corner tools/sensitivity.py found (run 31); its four stated corners are kept. No relation the run flies, no parameter, no stated value, no limit and no requirement changes; the verdicts are the runs'."
+
+[[revision.method]]
+node = "kpi_metric_evaluate"
+pseudocode = "design/revisions/S13.17/kpimetrics.pc"
+path = "kpi/kpimetrics.pc"
+transcribes = "design/revisions/S13.2/kpimetrics.pc as it stands, with the kinds body_rate (kpi_kind_channel: the rate channel; unit deg/s) and momentum_hold_time (kpi_momentum_hold; unit h, the new MetricUnit h)"
+source = "the case's req.wmax and req.dump (stated by the user in session, 4 Dec 2026, DR-design-004); the owner's decision of 13 Dec 2026 to check them; the rotors' capacity h_max (the parts' h_max_Nms, a ring's ring_constants), as the engine's devices state it"
+generate = ["adcs-sim"]
+uses = ["kpi/kpistats.pc", "kpi/kpiecss.pc"]
+why = "a stated requirement nothing measures is owed (tools/trace.py): the largest body rate and how long the stored momentum may build between dumps had no kind of metric"
+
+[[revision.case]]
+file = "design/revisions/S13.17/nadir_hold_ais.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/mission_ais.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/sun_spin_ais.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_img.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_img_lqr.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_img_smc.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_cmg.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_fmr.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_fmr_rcs.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_rw_rcs.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/slew_vscmg.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/mission_img.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/sun_acq_rotor_img.toml"
+kind = "scenario"
+replaces = true
+
+[[revision.case]]
+file = "design/revisions/S13.17/dump_hold_img.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.17/dump_hold_fmr_rcs.toml"
+kind = "scenario"
+
+[[revision.case]]
+file = "design/revisions/S13.17/edge_nadir_ais.toml"
+kind = "campaign"
+replaces = true
