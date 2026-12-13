@@ -712,13 +712,24 @@ def comparison_sentence(rows):
     return out
 
 
+def pass_pct(p):
+    """A pass rate as the ledger prints it: floored at one decimal, so a campaign any run failed never reads 100 %
+    (1106 of 1109 is 99.7 %, not "100 %"); 100 % only when every run passed."""
+    if p is None:
+        return "—"
+    if p >= 1:
+        return "100 %"
+    tenths = min(math.floor(round(1000 * p, 6)), 999)
+    return f"{tenths / 10:.1f} %"
+
+
 def campaign_ledger(announce=False):
     """results/ENGINE_CAMPAIGNS.md: every campaign, engine vs MATLAB twin, requirement metrics.
     `announce`: say its own steps (when it is the command, not the last step of `campaign`)."""
     S = Steps("engine.py", "campaign-ledger", show=announce)
     S(1)
     fmt = lambda x: "—" if x is None else (f"{x:.4g}" if isinstance(x, (int, float)) else str(x))
-    pr = lambda p: "—" if p is None else f"{100 * p:.0f} %"
+    pr = pass_pct
     L = ["# Monte Carlo and edge-case campaigns: Rust engine vs MATLAB twin", "",
          "Owner: Agastya. `tools/engine.py campaign` flies every campaign of `campaigns/*.toml` on the Rust engine",
          "(POP in the loop, C flight software behind the byte HAL) with the draws of `asils.campaign.draw`:",
