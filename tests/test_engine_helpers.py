@@ -180,6 +180,24 @@ class Small(unittest.TestCase):
         self.assertEqual(n[0], 2, "an unchanged requirement is not counted")
 
 
+class LedgerPassRate(unittest.TestCase):
+    """The campaign ledger never prints 100 % for a campaign some run failed (a failure hidden by rounding): the pass rate is
+    floored at one decimal, and 100 % means every run passed."""
+
+    def test_a_failing_campaign_never_reads_100(self):
+        self.assertEqual(C.pass_pct(1106 / 1109), "99.7 %")
+        self.assertEqual(C.pass_pct(1108 / 1109), "99.9 %")
+        self.assertEqual(C.pass_pct(1108.9 / 1109), "99.9 %")
+
+    def test_every_run_passing_reads_100(self):
+        self.assertEqual(C.pass_pct(1.0), "100 %")
+
+    def test_exact_tenths_are_not_floored_below_themselves(self):
+        self.assertEqual(C.pass_pct(0.29), "29.0 %")
+        self.assertEqual(C.pass_pct(0.0), "0.0 %")
+        self.assertEqual(C.pass_pct(None), "—")
+
+
 if __name__ == "__main__":
     unittest.main()
 

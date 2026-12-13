@@ -2340,7 +2340,8 @@
    "case": "ais_3u",
    "check": "oils_rs: every requirement verdict equals SILS",
    "ok": false,
-   "detail": ""
+   "detail": "",
+   "open": "F1"
   },
   {
    "node": "soft_oils",

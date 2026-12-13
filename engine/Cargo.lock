@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "adcs-campaign"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-design",
  "adcs-fsw-abi",
@@ -15,7 +15,7 @@ dependencies = [
 
 [[package]]
 name = "adcs-cli"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-campaign",
  "adcs-design",
@@ -32,7 +32,7 @@ dependencies = [
 
 [[package]]
 name = "adcs-design"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-fsw",
  "adcs-pop",
@@ -43,14 +43,14 @@ dependencies = [
 
 [[package]]
 name = "adcs-fsw"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "libm",
 ]
 
 [[package]]
 name = "adcs-fsw-abi"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-fsw",
  "cc",
@@ -58,28 +58,28 @@ dependencies = [
 
 [[package]]
 name = "adcs-plot"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "adcs-pop"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "adcs-relations"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "adcs-sim"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-fsw",
  "adcs-fsw-abi",
@@ -91,14 +91,14 @@ dependencies = [
 
 [[package]]
 name = "adcs-sim-core"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "libm",
 ]
 
 [[package]]
 name = "adcs-web"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-fsw-abi",
  "adcs-plot",
@@ -626,7 +626,7 @@ dependencies = [
 
 [[package]]
 name = "pcode-selftest"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "serde_json",
 ]
@@ -984,7 +984,7 @@ checksum = "7d56353a2a665ad0f41a421187180aab746c8c325620617ad883a99a1cbe66d2"
 
 [[package]]
 name = "trinetra-app"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-campaign",
  "adcs-fsw-abi",
@@ -998,7 +998,7 @@ dependencies = [
 
 [[package]]
 name = "trinetra-design"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "aes-gcm",
  "base64",
@@ -1015,7 +1015,7 @@ dependencies = [
 
 [[package]]
 name = "trinetra-pcode"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "adcs-sim-core",
  "libm",

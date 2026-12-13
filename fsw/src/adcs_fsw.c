@@ -632,7 +632,7 @@ void adcs_fsw_clock_counts(uint32_t out[3]) { out[0] = S.clk_held; out[1] = S.cl
 /* the estimator's counts: star-tracker readings refused as implausible, re-starts of the filter after a sensor was rejected for good */
 void adcs_fsw_est_counts(uint32_t out[2]) { out[0] = S.st_refused; out[1] = S.reinits; }
 
-const char *adcs_fsw_build_id(void) { return "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg " ADCS_ALG_ID; }
+const char *adcs_fsw_build_id(void) { return "trinetra-fsw-c/2.0.0 (adcs-fswcfg/1) alg " ADCS_ALG_ID; }
 
 /* ---- extension for the SILS and the parity ledger (not part of adcs_fsw.h) ---- */
 int32_t adcs_fsw_debug(double *out, int n)

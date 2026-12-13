@@ -20,6 +20,10 @@ it judges (a requirement or a scenario limit) or says why it only reports (diagn
     python3 tools/trace.py --check   refuse (exit 1) an undecided metric, a requirement key the case
                                      does not have, or a stated requirement nothing checks
 
+A refusal the owner keeps open by name (docs/OPEN_FINDINGS.toml, check "trace", tools/open_findings.py) is still printed
+as REFUSED, with the entry beside it, and does not fail --check; a requirement not met that an entry names is still
+"not met" in the matrix, with the entry beside it. An entry that names nothing trace finds (stale) fails --check.
+
 Copyright (c) 2026 Agastya. All rights reserved.
 """
 import argparse
@@ -27,6 +31,7 @@ import json
 import math
 import sys
 
+import open_findings
 import verdict
 from common import ROOT, case_rows, write_json, write_text
 
@@ -220,8 +225,22 @@ def fmt(v):
     return "—" if v is None else (f"{v:.4g}" if isinstance(v, float) else str(v))
 
 
-def markdown(t):
+def verdict_text(r):
+    """The words a register entry names a requirement's verdict by: "<case> <key>: <status>"."""
+    return f"{r['case']} {r['key']}: {r['status']}"
+
+
+def judged(t, register=None):
+    """The problems and the not-met verdicts against the open-findings register (open_findings.judge)."""
+    nm = [verdict_text(r) for r in t["rows"] if r["status"].startswith("not met")]
+    return open_findings.judge("trace", problems(t), register, verdicts=nm)
+
+
+def markdown(t, register=None):
     c = t["counts"]
+    opened = judged(t, register)["open"]
+    by_row = {(r["case"], r["key"]): opened.get(verdict_text(r)) or opened.get(f"stated requirement nothing checks: {r['case']} {r['key']}")
+              for r in t["rows"]}
     stated_rows = [r for r in t["rows"] if r["status"] != "not stated"]
     owed = [r for r in stated_rows if r["status"].startswith("owed")]
     L = ["# Requirements traceability", "",
@@ -231,7 +250,9 @@ def markdown(t):
          f"{sum(1 for r in stated_rows if r['status'] == 'not yet flown')} not yet flown, {len(owed)} with nothing checking them. "
          f"Of {c['metrics']} shipped metrics, {c['judged']} judge and {c['diagnostic']} report with a stated reason.", "",
          "> **Kind:** generated (`python3 tools/trace.py`) · **Source:** the cases, the scenarios, the latest stored runs, the design loop's selection", "",
-         "A requirement marked † is UNCONFIRMED in its case (a plan value a person has not confirmed).", ""]
+         "A requirement marked † is UNCONFIRMED in its case (a plan value a person has not confirmed). "
+         "A status followed by *(open: …)* is a verdict the owner keeps open by name at a release (`docs/OPEN_FINDINGS.toml`); "
+         "the verdict is as computed.", ""]
     for case in cases():
         L += [f"## {case}", "", "| requirement | value | checked by | latest | status |", "|---|---|---|---|---|"]
         for r in [r for r in t["rows"] if r["case"] == case]:
@@ -255,7 +276,8 @@ def markdown(t):
                 by.append(f"profile `{p['scenario']}`: {fmt(p['angle_deg'])}° in {fmt(p['T_s'])} s")
                 got.append("✅" if p["pass"] == 1 else "❌")
             L.append(f"| {r['label']} (`{r['key']}`){' †' if r['unconfirmed'] else ''} | {fmt(r['value'])} {r['unit']} | "
-                     f"{'<br>'.join(by) or '—'} | {'<br>'.join(got) or '—'} | {r['status']} |")
+                     f"{'<br>'.join(by) or '—'} | {'<br>'.join(got) or '—'} | {r['status']}"
+                     + (f" ({open_findings.note(by_row[(r['case'], r['key'])])})" if by_row.get((r["case"], r["key"])) else "") + " |")
         blank = [r["key"] for r in t["rows"] if r["case"] == case and r["status"] == "not stated"]
         L += ["", f"Not stated by the case (nothing to check): {', '.join(f'`{k}`' for k in blank) or 'none'}.", ""]
     L += ["## Metrics that report without judging", "", "| scenario | metric | why |", "|---|---|---|"]
@@ -270,6 +292,20 @@ def problems(t):
     return bad
 
 
+def check(t, register=None):
+    """--check's lines and exit status: every problem printed REFUSED (with the entry that keeps it open, if one does), every
+    stale entry named; 1 when a problem is not kept open or an entry is stale."""
+    j = judged(t, register)
+    bad = problems(t)
+    lines = [f"REFUSED {b}" + (f" ({open_findings.note(j['open'][b])})" if b in j["open"] else "") for b in bad]
+    lines += [f"NOTED {v} ({open_findings.note(e)})" for v, e in j["open"].items() if v not in bad]
+    lines += [open_findings.stale_line(e) for e in j["stale"]]
+    kept = sum(1 for b in bad if b in j["open"])
+    lines.append(f"trace: {len(t['rows'])} requirement rows, {t['counts']['metrics']} metrics, {len(bad)} problem(s)"
+                 + (f", {kept} kept open by the owner's word" if kept else "") + (f", {len(j['stale'])} stale open finding(s)" if j["stale"] else ""))
+    return lines, 0 if j["ok"] else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="refuse undecided metrics and unchecked requirements; write nothing")
@@ -277,10 +313,9 @@ def main(argv=None):
     t = build()
     bad = problems(t)
     if a.check:
-        for b in bad:
-            print("REFUSED", b)
-        print(f"trace: {len(t['rows'])} requirement rows, {t['counts']['metrics']} metrics, {len(bad)} problem(s)")
-        return 1 if bad else 0
+        lines, status = check(t)
+        print("\n".join(lines))
+        return status
     write_text(ROOT / "results" / "TRACEABILITY.md", markdown(t))
     write_json(ROOT / "results" / "traceability.json", t, indent=1)
     for b in bad:
