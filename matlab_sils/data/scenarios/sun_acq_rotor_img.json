@@ -40,6 +40,13 @@
    "id": "battery_dod_orbit",
    "kind": "battery_dod",
    "window": "all"
+  },
+  {
+   "id": "body_rate_max",
+   "kind": "body_rate",
+   "requirement": "req.wmax",
+   "statistic": "max",
+   "window": "all"
   }
  ],
  "product": "TRN-P-3U-IMG",

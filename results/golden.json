@@ -304,6 +304,56 @@
     }
    }
   },
+  "dump_hold_fmr_rcs": {
+   "algorithms": {
+    "allocation": "idmas_split",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": "rcs_pwm"
+   },
+   "metrics": {
+    "momentum_hold_time": {
+     "kind": "momentum_hold_time",
+     "value": 6.9998611111111115,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.00027526405989384113,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
+  "dump_hold_img": {
+   "algorithms": {
+    "allocation": "rotor_pinv",
+    "attitude": "mekf",
+    "detumble": "bdot_gyro",
+    "mtq_pointing": "mtq_pd",
+    "pointing": "pid",
+    "sun_acquisition": "sunspin_l1l2",
+    "thrusters": ""
+   },
+   "metrics": {
+    "momentum_hold_time": {
+     "kind": "momentum_hold_time",
+     "value": 6.9998611111111115,
+     "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "wheel_momentum_peak": {
+     "kind": "wheel_momentum_peak",
+     "value": 0.002821366242249591,
+     "pass": null,
+     "rel_tol": 1e-06
+    }
+   }
+  },
   "env_activity_high_ais": {
    "algorithms": {
     "allocation": "",
@@ -3543,6 +3593,12 @@
      "value": 4.680848349721211,
      "pass": null,
      "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 0.2549018602727571,
+     "pass": 1,
+     "rel_tol": 1e-06
     }
    }
   },
@@ -3655,6 +3711,12 @@
      "value": 31.800062967141095,
      "pass": null,
      "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 0.973059557720061,
+     "pass": 1,
+     "rel_tol": 1e-06
     }
    }
   },
@@ -3753,6 +3815,12 @@
      "kind": "battery_dod",
      "value": 4.678745190853261,
      "pass": null,
+     "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 0.21234533405105327,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3853,6 +3921,12 @@
      "value": 0.004,
      "pass": null,
      "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.1245410949610695,
+     "pass": 1,
+     "rel_tol": 1e-06
     }
    }
   },
@@ -3883,6 +3957,12 @@
      "kind": "wheel_momentum_peak",
      "value": 0.00011866197231538348,
      "pass": null,
+     "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.114923740024245,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3915,6 +3995,12 @@
      "value": 0.00011866197231538348,
      "pass": null,
      "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.114923740024245,
+     "pass": 1,
+     "rel_tol": 1e-06
     }
    }
   },
@@ -3945,6 +4031,12 @@
      "kind": "wheel_momentum_peak",
      "value": 0.00276017737428116,
      "pass": null,
+     "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.1227901738124852,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -3977,6 +4069,12 @@
      "value": 0.002760268976431152,
      "pass": null,
      "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.1653670610341098,
+     "pass": 1,
+     "rel_tol": 1e-06
     }
    }
   },
@@ -4007,6 +4105,12 @@
      "kind": "wheel_momentum_peak",
      "value": 0.002760106614037982,
      "pass": null,
+     "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.0349568456719755,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -4039,6 +4143,12 @@
      "value": 0.0027954493461219017,
      "pass": null,
      "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.1227742834032133,
+     "pass": 1,
+     "rel_tol": 1e-06
     }
    }
   },
@@ -4070,6 +4180,12 @@
      "value": 0.004122791548918162,
      "pass": null,
      "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.1228459435496778,
+     "pass": 1,
+     "rel_tol": 1e-06
     }
    }
   },
@@ -4100,6 +4216,12 @@
      "kind": "battery_dod",
      "value": 10.49770803492035,
      "pass": null,
+     "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 1.0662407780823069,
+     "pass": 1,
      "rel_tol": 1e-06
     }
    }
@@ -4205,6 +4327,12 @@
      "kind": "power_mean",
      "value": 1.9553701684373392,
      "pass": 1,
+     "rel_tol": 1e-06
+    },
+    "body_rate_max": {
+     "kind": "body_rate",
+     "value": 6.176774894809364,
+     "pass": 0,
      "rel_tol": 1e-06
     }
    }

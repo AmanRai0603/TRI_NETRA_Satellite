@@ -90,14 +90,14 @@
      "metric": "ape_los_last_orbit",
      "value": 10.883410388573887,
      "pass": 0,
-     "run": "2026-12-07T04:27:05Z"
+     "run": "2026-12-13T05:13:25Z"
     },
     {
      "scenario": "nadir_hold_ais",
      "metric": "ape_los_last_orbit",
      "value": 10.80054589756479,
      "pass": 0,
-     "run": "2026-12-07T04:27:29Z",
+     "run": "2026-12-13T05:13:20Z",
      "campaign": "mc_nadir_ais"
     },
     {
@@ -348,14 +348,14 @@
      "metric": "ake_los_last_orbit",
      "value": 0.9019611441371226,
      "pass": 1,
-     "run": "2026-12-07T04:27:05Z"
+     "run": "2026-12-13T05:13:25Z"
     },
     {
      "scenario": "nadir_hold_ais",
      "metric": "ake_los_last_orbit",
      "value": 1.134195776809267,
      "pass": 1,
-     "run": "2026-12-07T04:27:29Z",
+     "run": "2026-12-13T05:13:20Z",
      "campaign": "mc_nadir_ais"
     },
     {
@@ -600,12 +600,44 @@
    "unit": "DegreePerSecond",
    "value": 2.0,
    "unconfirmed": false,
-   "flight": [],
+   "flight": [
+    {
+     "scenario": "mission_ais",
+     "metric": "body_rate_max",
+     "value": 0.2549018602727571,
+     "pass": 1,
+     "run": "2026-12-13T05:13:25Z"
+    },
+    {
+     "scenario": "nadir_hold_ais",
+     "metric": "body_rate_max",
+     "value": 0.21234533405105327,
+     "pass": 1,
+     "run": "2026-12-13T05:13:20Z"
+    },
+    {
+     "scenario": "sun_spin_ais",
+     "metric": "body_rate_max",
+     "value": 6.176774894809364,
+     "pass": 0,
+     "run": "2026-12-13T05:13:19Z"
+    }
+   ],
    "design": null,
    "modes": [],
    "profile": [],
    "campaigns": [],
-   "status": "owed: nothing checks it"
+   "status": "not met (1 of 3)",
+   "verdict": {
+    "answer": "fail",
+    "text": "fail",
+    "lower": 0.6666666666666666,
+    "upper": 0.6666666666666666,
+    "n": 3,
+    "k": 2,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_3u",
@@ -656,7 +688,7 @@
      "metric": "detumble_time",
      "value": 38.156666666666666,
      "pass": 1,
-     "run": "2026-12-07T04:27:05Z"
+     "run": "2026-12-13T05:13:25Z"
     },
     {
      "scenario": "tipoff_ais_intermediate_02",
@@ -978,7 +1010,7 @@
      "metric": "power_mean",
      "value": 1.510748901205623,
      "pass": 1,
-     "run": "2026-12-07T04:27:29Z",
+     "run": "2026-12-13T05:13:20Z",
      "campaign": "mc_nadir_ais"
     },
     {
@@ -1000,7 +1032,7 @@
      "metric": "power_mean",
      "value": 1.9553701684373392,
      "pass": 1,
-     "run": "2026-12-07T04:27:41Z"
+     "run": "2026-12-13T05:13:19Z"
     }
    ],
    "design": null,
@@ -1431,7 +1463,7 @@
      "metric": "ape_los_last_half_orbit_p9973",
      "value": 0.005369796369350185,
      "pass": 1,
-     "run": "2026-12-07T04:27:24Z"
+     "run": "2026-12-13T05:13:29Z"
     },
     {
      "scenario": "mission_rw_rcs",
@@ -1452,7 +1484,7 @@
      "metric": "ape_los_on_target_p9973",
      "value": 0.003634511805452845,
      "pass": 1,
-     "run": "2026-12-07T04:27:30Z",
+     "run": "2026-12-13T05:13:15Z",
      "campaign": "mc_slew_cmg"
     },
     {
@@ -1460,21 +1492,21 @@
      "metric": "ape_los_on_target_p9973",
      "value": 0.006017566008703913,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z"
+     "run": "2026-12-13T05:13:16Z"
     },
     {
      "scenario": "slew_fmr_rcs",
      "metric": "ape_los_on_target_p9973",
      "value": 0.006017566008703913,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z"
+     "run": "2026-12-13T05:13:17Z"
     },
     {
      "scenario": "slew_img",
      "metric": "ape_los_on_target_p9973",
      "value": 0.006371266374654446,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z",
+     "run": "2026-12-13T05:13:13Z",
      "campaign": "mc_slew_img"
     },
     {
@@ -1482,28 +1514,28 @@
      "metric": "ape_los_on_target_p9973",
      "value": 0.0046667262831096975,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z"
+     "run": "2026-12-13T05:13:14Z"
     },
     {
      "scenario": "slew_img_smc",
      "metric": "ape_los_on_target_p9973",
      "value": 0.009949042299160158,
      "pass": 1,
-     "run": "2026-12-07T04:27:32Z"
+     "run": "2026-12-13T05:13:14Z"
     },
     {
      "scenario": "slew_rw_rcs",
      "metric": "ape_los_on_target_p9973",
      "value": 0.006384097966556647,
      "pass": 1,
-     "run": "2026-12-07T04:27:32Z"
+     "run": "2026-12-13T05:13:18Z"
     },
     {
      "scenario": "slew_vscmg",
      "metric": "ape_los_on_target_p9973",
      "value": 0.007262646791972181,
      "pass": 1,
-     "run": "2026-12-07T04:27:33Z"
+     "run": "2026-12-13T05:13:19Z"
     },
     {
      "scenario": "target_img",
@@ -2218,7 +2250,7 @@
      "metric": "settle_time_after_slew",
      "value": 5.300000000000011,
      "pass": 1,
-     "run": "2026-12-07T04:27:30Z",
+     "run": "2026-12-13T05:13:15Z",
      "campaign": "mc_slew_cmg"
     },
     {
@@ -2226,21 +2258,21 @@
      "metric": "settle_time_after_slew",
      "value": 3.900000000000034,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z"
+     "run": "2026-12-13T05:13:16Z"
     },
     {
      "scenario": "slew_fmr_rcs",
      "metric": "settle_time_after_slew",
      "value": 3.900000000000034,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z"
+     "run": "2026-12-13T05:13:17Z"
     },
     {
      "scenario": "slew_img",
      "metric": "settle_time_after_slew",
      "value": 8.800000000000011,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z",
+     "run": "2026-12-13T05:13:13Z",
      "campaign": "mc_slew_img"
     },
     {
@@ -2248,28 +2280,28 @@
      "metric": "settle_time_after_slew",
      "value": 0.0,
      "pass": 1,
-     "run": "2026-12-07T04:27:31Z"
+     "run": "2026-12-13T05:13:14Z"
     },
     {
      "scenario": "slew_img_smc",
      "metric": "settle_time_after_slew",
      "value": 0.30000000000001137,
      "pass": 1,
-     "run": "2026-12-07T04:27:32Z"
+     "run": "2026-12-13T05:13:14Z"
     },
     {
      "scenario": "slew_rw_rcs",
      "metric": "settle_time_after_slew",
      "value": 8.800000000000011,
      "pass": 1,
-     "run": "2026-12-07T04:27:32Z"
+     "run": "2026-12-13T05:13:18Z"
     },
     {
      "scenario": "slew_vscmg",
      "metric": "settle_time_after_slew",
      "value": 8.800000000000011,
      "pass": 1,
-     "run": "2026-12-07T04:27:33Z"
+     "run": "2026-12-13T05:13:19Z"
     }
    ],
    "design": null,
@@ -2350,12 +2382,93 @@
    "unit": "DegreePerSecond",
    "value": 2.0,
    "unconfirmed": false,
-   "flight": [],
+   "flight": [
+    {
+     "scenario": "mission_img",
+     "metric": "body_rate_max",
+     "value": 0.973059557720061,
+     "pass": 1,
+     "run": "2026-12-13T05:13:29Z"
+    },
+    {
+     "scenario": "slew_cmg",
+     "metric": "body_rate_max",
+     "value": 1.1245410949610695,
+     "pass": 1,
+     "run": "2026-12-13T05:13:15Z"
+    },
+    {
+     "scenario": "slew_fmr",
+     "metric": "body_rate_max",
+     "value": 1.114923740024245,
+     "pass": 1,
+     "run": "2026-12-13T05:13:16Z"
+    },
+    {
+     "scenario": "slew_fmr_rcs",
+     "metric": "body_rate_max",
+     "value": 1.114923740024245,
+     "pass": 1,
+     "run": "2026-12-13T05:13:17Z"
+    },
+    {
+     "scenario": "slew_img",
+     "metric": "body_rate_max",
+     "value": 1.1227901738124852,
+     "pass": 1,
+     "run": "2026-12-13T05:13:13Z"
+    },
+    {
+     "scenario": "slew_img_lqr",
+     "metric": "body_rate_max",
+     "value": 1.1653670610341098,
+     "pass": 1,
+     "run": "2026-12-13T05:13:14Z"
+    },
+    {
+     "scenario": "slew_img_smc",
+     "metric": "body_rate_max",
+     "value": 1.0349568456719755,
+     "pass": 1,
+     "run": "2026-12-13T05:13:14Z"
+    },
+    {
+     "scenario": "slew_rw_rcs",
+     "metric": "body_rate_max",
+     "value": 1.1227742834032133,
+     "pass": 1,
+     "run": "2026-12-13T05:13:18Z"
+    },
+    {
+     "scenario": "slew_vscmg",
+     "metric": "body_rate_max",
+     "value": 1.1228459435496778,
+     "pass": 1,
+     "run": "2026-12-13T05:13:19Z"
+    },
+    {
+     "scenario": "sun_acq_rotor_img",
+     "metric": "body_rate_max",
+     "value": 1.0662407780823069,
+     "pass": 1,
+     "run": "2026-12-13T05:13:24Z"
+    }
+   ],
    "design": null,
    "modes": [],
    "profile": [],
    "campaigns": [],
-   "status": "owed: nothing checks it"
+   "status": "met",
+   "verdict": {
+    "answer": "pass",
+    "text": "pass",
+    "lower": 1.0,
+    "upper": 1.0,
+    "n": 10,
+    "k": 10,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
@@ -2412,7 +2525,7 @@
      "metric": "detumble_time",
      "value": 49.791666666666664,
      "pass": 1,
-     "run": "2026-12-07T04:27:24Z"
+     "run": "2026-12-13T05:13:29Z"
     },
     {
      "scenario": "mission_rw_rcs",
@@ -2595,12 +2708,37 @@
    "unit": "Hour",
    "value": 6.0,
    "unconfirmed": false,
-   "flight": [],
+   "flight": [
+    {
+     "scenario": "dump_hold_fmr_rcs",
+     "metric": "momentum_hold_time",
+     "value": 6.9998611111111115,
+     "pass": 1,
+     "run": "2026-12-13T05:13:35Z"
+    },
+    {
+     "scenario": "dump_hold_img",
+     "metric": "momentum_hold_time",
+     "value": 6.9998611111111115,
+     "pass": 1,
+     "run": "2026-12-13T05:13:33Z"
+    }
+   ],
    "design": null,
    "modes": [],
    "profile": [],
    "campaigns": [],
-   "status": "owed: nothing checks it"
+   "status": "met",
+   "verdict": {
+    "answer": "pass",
+    "text": "pass",
+    "lower": 1.0,
+    "upper": 1.0,
+    "n": 2,
+    "k": 2,
+    "level": 0.0,
+    "confidence": 0.95
+   }
   },
   {
    "case": "ais_img_3u",
@@ -3017,6 +3155,16 @@
    "scenario": "detumble_rcs",
    "metric": "propellant",
    "why": "the propellant a thruster detumble costs: the case states no propellant budget (req.prop)"
+  },
+  {
+   "scenario": "dump_hold_fmr_rcs",
+   "metric": "wheel_momentum_peak",
+   "why": "the largest stored momentum with no dump, beside the hold time: the case does not state the margin req.hsat"
+  },
+  {
+   "scenario": "dump_hold_img",
+   "metric": "wheel_momentum_peak",
+   "why": "the largest stored momentum with no dump, beside the hold time: the case does not state the margin req.hsat"
   },
   {
    "scenario": "env_activity_high_ais",
@@ -4405,8 +4553,8 @@
   }
  ],
  "counts": {
-  "metrics": 632,
-  "judged": 344,
-  "diagnostic": 288
+  "metrics": 649,
+  "judged": 359,
+  "diagnostic": 290
  }
 }

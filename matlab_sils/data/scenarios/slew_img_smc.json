@@ -52,6 +52,13 @@
    "id": "wheel_momentum_peak",
    "kind": "wheel_momentum_peak",
    "window": "all"
+  },
+  {
+   "id": "body_rate_max",
+   "kind": "body_rate",
+   "requirement": "req.wmax",
+   "statistic": "max",
+   "window": "all"
   }
  ],
  "product": "TRN-P-3U-IMG",

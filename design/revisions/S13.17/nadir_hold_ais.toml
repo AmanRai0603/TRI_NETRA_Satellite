@@ -1,0 +1,62 @@
+# S13.17 (the developer's, unsigned): req.wmax, the maximum body rate the owner stated (2 deg/s, 4 Dec 2026), is judged
+# here by the body's rate (kind body_rate: the largest inertial body rate [deg/s]) over the whole hold, from its 30 deg start.
+# Nothing else is changed (the scenario as archive/design-1.0/scenarios/nadir_hold_ais.toml states it). The verdict is the run's, not predicted here.
+# AIS 3U: magnetic-only nadir hold from a 30 deg error, three orbits;
+# APE / AKE judged over the last orbit against the case's 10 deg / 5 deg.
+schema = "adcs-scenario/1"
+id = "nadir_hold_ais"
+label = "3U AIS — nadir hold with magnetorquers only (10 deg requirement)"
+case = "ais_3u"
+product = "TRN-P-3U-AIS"
+[time]
+duration_s = 17220.0
+dt_s = 0.2                    # magnetic control is slow; the 1 s coil duty still resolves
+record_dt_s = 1.0
+[initial]
+attitude = { kind = "error_from_target", angle_deg = 30.0, axis_body = [0.577, 0.577, 0.577] }
+rate = { kind = "lvlh" }
+[fsw]
+start_mode = "nadir_mtq"
+guidance = { kind = "nadir" }
+mtq_wn = 0.005
+mtq_zeta = 2.0
+[[metrics]]
+id = "ape_3axis_last_orbit"
+kind = "ape"
+window = "last_orbit"
+statistic = "max"
+diagnostic = "yaw about the antenna axis is not required: the line of sight is judged (ape_los_last_orbit)"
+[[metrics]]
+id = "ape_los_last_orbit"
+kind = "ape_los"
+window = "last_orbit"
+statistic = "max"
+requirement = "req.ape"
+[[metrics]]
+id = "ake_los_last_orbit"
+kind = "ake_los"
+window = "last_orbit"
+statistic = "max"
+requirement = "req.ake"
+[[metrics]]
+id = "power_mean"
+kind = "power_mean"
+window = "all"
+requirement = "req.pavg"
+[[metrics]]
+id = "power_margin_last_orbit"
+kind = "power_margin"
+window = "last_orbit"
+limit = 0.0
+sense = "min"                # energy-positive: over an orbit the arrays give at least what everything draws
+[[metrics]]
+id = "battery_dod_last_orbit"
+kind = "battery_dod"
+window = "last_orbit"
+diagnostic = "the deepest battery discharge over the orbit: the case does not state a depth-of-discharge limit"
+[[metrics]]
+id = "body_rate_max"
+kind = "body_rate"
+window = "all"
+statistic = "max"
+requirement = "req.wmax"

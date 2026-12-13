@@ -35,10 +35,10 @@ pub enum T {
 
 pub const ALGORITHM_SLOTS: [&str; 8] = ["detumble", "attitude", "pointing", "mtq_pointing", "sun_acquisition", "allocation", "thrusters",
     "sun_spin" /* the old name of sun_acquisition */];
-pub const METRIC_KINDS: [&str; 35] = ["time_to_rate", "ape", "ape_los", "ake", "ake_los", "rate_stability", "time_to_threshold",
+pub const METRIC_KINDS: [&str; 37] = ["time_to_rate", "ape", "ape_los", "ake", "ake_los", "rate_stability", "time_to_threshold",
     "wheel_momentum_peak", "time_to_mode", "sun_angle", "spin_rate_error", "mode_fraction", "propellant", "power_mean", "power_peak",
     "jitter", "rpe", "rpe_los", "mpe", "mpe_los", "pde", "pde_los", "rke", "rke_los", "mke", "mke_los", "kde", "kde_los",
-    "power_margin", "battery_dod", "soc_min", "fine_law_fraction", "date_error", "schedule_replays", "fault_raised"];
+    "power_margin", "battery_dod", "soc_min", "fine_law_fraction", "date_error", "schedule_replays", "fault_raised", "body_rate", "momentum_hold_time"];
 pub const WINDOWS: [&str; 4] = ["all", "last_orbit", "last_half_orbit", "pointing"];
 pub const STATISTICS: [&str; 5] = ["max", "rms", "mean", "p95", "p99.73"];
 pub const CHANNELS: [&str; 10] = ["ape_3ax", "ape_los", "ake_3ax", "ake_los", "rate", "rks", "sun_angle", "sun_angle_geo", "spin_z", "rate_err"];
