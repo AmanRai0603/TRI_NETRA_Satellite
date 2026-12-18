@@ -111,6 +111,10 @@ jobs:
           python-version: "3.12"
       - name: GNU Octave, with the gnuplot and the font its figures need (Octave recommends both)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave gnuplot-nox fonts-freefont-otf
+      - name: the pinned Rust toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - name: the engine (the twin flies the flight-software blob `adcs params` builds) and tndb (test_trinetra_open)
+        run: cargo build --locked --release --manifest-path engine/Cargo.toml -p adcs-cli -p trinetra-design
       - name: the twin's suite and the propagator's regression suite
         run: python3 tools/check_all.py --only twin propagator
 
@@ -218,7 +222,7 @@ jobs:
 
   macos:
     needs: prove
-    runs-on: macos-14
+    runs-on: macos-15   # macos-14 is retired: GitHub refuses the configuration
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
