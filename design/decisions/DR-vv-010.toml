@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-vv-010"
+decisions = []
+title = "The validation readers and the campaign's scope"
+group = "vv"
+parent = "v1"
+owner_team = "vv"
+status = "proposed"
+owner_question = [15, 16]
+owner_question_stage = "S13"
+items = ["P13", "VAL"]
+context = "The MATLAB validation tooling (matlab_sils/pop/06_validation: SP3, ITSG metrics, RTN, TLE) is not ported. The orbit validation campaign (ORBIT_PROPAGATOR_AUDIT.md section 3) has items 5-7 partly done in S12; items 1 (GRACE-FO and Swarm arcs) and 2 (TU Delft densities) and DTM2020's Fortran outputs need hosts off the registries."
+current = "no validation readers in Python or Rust; the campaign partly done"
+choice = "The validation readers live in Python in tools/ for the campaign; Rust only for the OEM export (DR-env-012). This release's scope is items 3, 4 and 7 and the reachable parts of 5 and 6; items 1, 2 and DTM2020's outputs are stated as open with the hosts they need. S13.1 (the developer's proposal, unsigned)."
+rationale = "A reader is test tooling, not flight or engine code; the blocked items stay visible rather than silently dropped."
+consequences = "An SP3-c reader on the format's own example; a 100 m along-track offset projects to R 0, T 100 m, N 0 exactly."
+sets = ["tools/ and tests/ (S13.11 for P13, S13.12 for VAL); the open items are named in the references ledger then; none is made by this record"]
+revisit_when = "a host for items 1 or 2 is reachable"
+signature = {}
+
+[[option]]
+name = "Python readers in tools/; items 3, 4, 7 and the reachable parts of 5 and 6"
+evidence = "ORBIT_PROPAGATOR_AUDIT.md section 3; docs/S13_INVENTORY.md section 3 decision 15 and 16"
+rejected_because = ""
+
+[[option]]
+name = "port the readers to Rust in the engine"
+evidence = "docs/CODE_ARCHITECTURE.md"
+rejected_because = "adds engine code for tooling that runs once"

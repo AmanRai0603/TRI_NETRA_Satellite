@@ -129,7 +129,7 @@ fn synth_field(degree: usize) -> Field {
 fn fields_and_loader() {
     let g = load("gravity_tides_grav.json");
     let d = &g["default"];
-    let fd = Field::default_field();
+    let fd = Field::zonal_default_field(); // the Octave reference's "default" is grav.defaultField, the zonal J2-J6 field
     assert_eq!(fd.gm, f(&d["mu"]));
     assert_eq!(fd.re, f(&d["re"]));
     assert_eq!(fd.nmax as f64, f(&d["nmax"]));
@@ -157,7 +157,10 @@ fn fields_and_loader() {
 
     // op.gravLoad
     let dl = gravity::grav_load(&GravityFieldCfg { field: "DEFAULT".into(), degree: Some(20) }, &[]).unwrap();
-    assert_eq!(dl.cbar, fd.cbar);
+    let eg = Field::default_field(); // since S12.8 (DR-env-006) the engine's default is EGM2008 to degree and order 20, not the zonal field
+    assert_eq!(dl.cbar, eg.cbar);
+    assert_eq!(eg.nmax, 20);
+    assert_ne!(eg.cbar, fd.cbar);
     let sl = gravity::grav_load(&GravityFieldCfg { field: "gravity_tides_synth.gfc".into(), degree: Some(70) }, &[data_dir()]).unwrap();
     assert_eq!(sl.cbar, fs.cbar);
     assert!(gravity::grav_load(&GravityFieldCfg { field: "EGM2008".into(), degree: Some(70) }, &[data_dir()]).is_err());
@@ -169,7 +172,7 @@ fn fields_and_loader() {
 fn spherical_harmonic_potential_zonal() {
     let g = load("gravity_tides_grav.json");
     let pos = rows3(&g["positions"]);
-    let fd = Field::default_field();
+    let fd = Field::zonal_default_field(); // the Octave reference's "default" is grav.defaultField, the zonal J2-J6 field
     let fs = synth_field(70);
     let mut wd = SphHarm::new(&fd);
     let mut ws = SphHarm::new(&fs);
@@ -222,7 +225,7 @@ fn spherical_harmonic_potential_zonal() {
 #[test]
 fn forces_gravity_eci() {
     let g = load("gravity_tides_grav.json");
-    let fd = Field::default_field();
+    let fd = Field::zonal_default_field(); // the Octave reference's "default" is grav.defaultField, the zonal J2-J6 field
     let fs = synth_field(70);
     let mut e = 0.0f64;
     let mut n = 0;
@@ -363,7 +366,7 @@ fn recorded_16u_run() {
     };
     let (st, gr) = (parse(&st), parse(&gr));
     assert_eq!(st.len(), gr.len());
-    let fd = Field::default_field();
+    let fd = Field::zonal_default_field(); // the Octave reference's "default" is grav.defaultField, the zonal J2-J6 field
     let mut g = gravity::Gravity::new(fd, GravityForceCfg { model: GravityModel::SphHarm, degree: 20, order: None }).unwrap();
     let mut e = 0.0f64;
     let mut e_mag = 0.0f64;
@@ -379,7 +382,7 @@ fn recorded_16u_run() {
 
 #[test]
 fn speed_report() {
-    let fd = Field::default_field();
+    let fd = Field::zonal_default_field(); // the Octave reference's "default" is grav.defaultField, the zonal J2-J6 field
     let fs = synth_field(70);
     let r = [4021987.416987214, -2474343.167990451, -4722155.958392787];
     // central term only at 70x70: the V/W recursion without the accumulation

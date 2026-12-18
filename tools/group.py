@@ -8,9 +8,6 @@ neither implementation is the only judge of the other.
     python3 tools/group.py verify DIR      every group's latest release (releases/) against tools/release.py
                                            and against the folder: its nodes are the group's, what they read
                                            exists, its contracts' readers are groups (docs/RELEASE_PLAN.md P9)
-    python3 tools/group.py merge DIR       every group's latest release into DIR/design.tndb, with the
-                                           catalogue of every output (the contract at every group boundary);
-                                           the previous design.tndb is kept as design.tndb.prev
     python3 tools/group.py impact DIR NODE who reads NODE, in its group and across groups (transitively),
                                            and the contracts on it
 
@@ -34,7 +31,6 @@ import re
 import sqlite3
 import sys
 
-import design_inputs
 import tndb
 
 
@@ -144,7 +140,7 @@ def check(root):
     return problems
 
 
-# ------------------------------------------------------------------ releases into the design
+# ------------------------------------------------------------------ the releases, verified
 
 def latest_releases(root):
     """{group: path} of each group's newest release in DIR/releases/."""
@@ -196,49 +192,6 @@ def verify(root):
     return out
 
 
-def merge(root, *, require_all=False):
-    """Every group's latest release into DIR/design.tndb; returns (summary, problems)."""
-    root = pathlib.Path(root)
-    v = verify(root)
-    problems = [x for gid, ps in v.items() for x in ps if not (x.endswith("no release yet (the group app seals one)") and not require_all)]
-    if problems:
-        return None, problems
-    groups, _ = load(root)
-    rels = latest_releases(root)
-    readers = {}      # node -> {groups that read it}
-    for gid, g in groups.items():
-        for e in g["edges"]:
-            readers.setdefault(e["from_node"], set()).add(gid)
-    design_rows, edges, catalogue, dgroups = [], [], [], []
-    for gid in sorted(rels):
-        rel, nodes, gnodes, gedges, contracts = _release(rels[gid])
-        dgroups.append((gid, rel["version"], rel["fingerprint"], rel["sealed_at"]))
-        row = {r["id"]: r for r in gnodes}
-        cver = {(c["node"], c["output"]): c for c in contracts}
-        for nid, x in sorted(nodes.items()):
-            r = row[nid]
-            design_rows.append((nid, gid, r["stage"], r["layer"], r["kind"], r["label"], json.dumps({"body": json.loads(x["body"]), "sealed_as": x["sealed_as"], "why": x.get("why", [])}, sort_keys=True), f"{gid} {rel['version']}"))
-            outs = json.loads(x["body"]).get("output", [])
-            for o in outs:
-                c = cver.get((nid, o[0])) or cver.get((nid, "*"))
-                rd = sorted(readers.get(nid, set()) - {gid})
-                catalogue.append((nid, o[0], o[1], c["version"] if c else 0, ",".join(rd)))
-        edges += [(e["from_node"], e["to_node"], e["kind"], e["label"]) for e in gedges]
-    db = root / "design.tndb"
-    if db.exists():
-        db.replace(root / "design.tndb.prev")
-
-    def fill(c):
-        c.executemany("INSERT INTO design_group VALUES (?, ?, ?, ?)", dgroups)
-        c.executemany("INSERT INTO design_node VALUES (?, ?, ?, ?, ?, ?, ?, ?)", design_rows)
-        c.executemany("INSERT INTO edge VALUES (?, ?, ?, ?)", edges)
-        c.executemany("INSERT INTO catalogue_output VALUES (?, ?, ?, ?, ?)", catalogue)
-        design_inputs.fill(c)        # the engine's inputs, so the engine and the app fly from this file
-    tndb.create(db, "design", "design", fill=fill, sync=False)
-    return {"groups": len(dgroups), "nodes": len(design_rows), "edges": len(edges), "outputs": len(catalogue),
-            "not_released": sorted(set(groups) - set(rels))}, []
-
-
 def impact(root, node):
     """Who reads `node`: [(depth, group, reader)], and the contracts on it."""
     groups, _ = load(root)
@@ -266,11 +219,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, help_ in (("check", "every rule over the folder"), ("list", "the groups at a glance"),
-                        ("verify", "every group's latest release against the folder"), ("merge", "every latest release into design.tndb")):
+                        ("verify", "every group's latest release against the folder")):
         p = sub.add_parser(name, help=help_)
         p.add_argument("dir")
-        if name == "merge":
-            p.add_argument("--require-all", action="store_true", help="refuse unless every group has a release")
     p = sub.add_parser("impact", help="who reads a node, across groups")
     p.add_argument("dir")
     p.add_argument("node")
@@ -281,15 +232,6 @@ def main(argv=None):
             print(f"{gid:10} " + ("ok" if not ps else "; ".join(ps)))
             bad += len(ps)
         return 1 if bad else 0
-    if a.cmd == "merge":
-        summary, problems = merge(a.dir, require_all=a.require_all)
-        for p_ in problems:
-            print("group: " + p_, file=sys.stderr)
-        if problems:
-            return 1
-        print(f"group: merged {summary['groups']} group release(s), {summary['nodes']} nodes, {summary['edges']} edges, {summary['outputs']} outputs in the catalogue into {a.dir}/design.tndb"
-              + (f"; not released yet: {', '.join(summary['not_released'])}" if summary["not_released"] else ""))
-        return 0
     if a.cmd == "impact":
         g, rs, cs = impact(a.dir, a.node)
         print(f"{a.node} (group {g}): read by {len(rs)} node(s), {len({x[1] for x in rs} - {g})} other group(s)")

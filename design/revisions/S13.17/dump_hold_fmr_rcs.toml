@@ -1,0 +1,38 @@
+# S13.17 (the developer's, unsigned): req.dump, the momentum dump interval the owner stated (6 h, 4 Dec 2026), is judged
+# here: the fine nadir hold of fine_hold_fmr_rcs flown with the dump laws off for 7 h (25,200 s, past the 6 h the case
+# states), and the time the rotors' stored momentum stays within their capacity (kind momentum_hold_time, kpi_momentum_hold:
+# to the first sample a rotor's |h| reaches its h_max, or the run's end, a lower bound, when none does), at least req.dump.
+# The coils' dump gain is 0 and the thrusters do not dump (rcs_dump 0, as in fine_hold_fmr_rcs); the coils still take their share of the
+# control torque (the allocation idmas_split), which is the design's own; every other setting is fine_hold_fmr_rcs's (design/revisions/S11.10/fine_hold_fmr_rcs.toml). The verdict is the run's,
+# not predicted here.
+schema = "adcs-scenario/1"
+id = "dump_hold_fmr_rcs"
+label = "3U imaging — 7 h fine nadir hold with the dump laws off, coils + fluid rings + cold-gas RCS (momentum dump interval)"
+case = "ais_img_3u"
+product = "TRN-P-3U-FMR-RCS"
+[time]
+duration_s = 25200.0           # 7 h: past the 6 h req.dump states, so a hold to the end is a bound above it
+dt_s = 0.1
+record_dt_s = 1.0              # the hold is read to the second
+[initial]
+attitude = { kind = "error_from_target", angle_deg = 2.0, axis_body = [0.577, 0.577, 0.577] }
+rate = { kind = "lvlh" }
+[fsw]
+dump_gain = 0.0               # the dump law off: the stored momentum is left to build
+rcs_dump = 0                  # no thruster dump either (as fine_hold_fmr_rcs)
+start_mode = "nadir_fine"
+guidance = { kind = "nadir" }
+rw_bandwidth = 0.9
+rw_damping = 2.0
+rw_rate_hz = 10.0
+[[metrics]]
+id = "momentum_hold_time"
+kind = "momentum_hold_time"
+window = "all"
+requirement = "req.dump"
+sense = "min"                 # the design must hold at least req.dump hours between dumps
+[[metrics]]
+id = "wheel_momentum_peak"
+kind = "wheel_momentum_peak"
+window = "all"
+diagnostic = "the largest stored momentum with no dump, beside the hold time: the case does not state the margin req.hsat"

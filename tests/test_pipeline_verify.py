@@ -66,6 +66,21 @@ class Select(unittest.TestCase):
         g = V.node_select("c", res, sz, MODES, FAMILIES)["families"]["mtq"]["gaps"]
         self.assertEqual(g, ["budget: mass_kg 1.2 > 1 (resources.malloc)", "budget: power_W 0.3 > 0.2 (resources.palloc)"])
 
+    def test_a_mass_budget_that_lacks_the_electronics_line_does_not_close(self):
+        # S12.13 (Y3, DR-design-003, owner question 22): the electronics, harness and brackets are stated by a datasheet or "not stated";
+        # a family whose budget does not state them cannot be called inside a stated mass limit
+        res = {("detumble", "mtq"): r("detumble", "mtq", True), ("nadir_pointing", "mtq"): r("nadir_pointing", "mtq", True)}
+        sz = sizing(mtq=1.2, rw=1.2, cmg=1.5)
+        sz["families"]["mtq"]["electronics_harness_kg"] = None
+        sz["families"]["rw"]["electronics_harness_kg"] = 0.05
+        f = V.node_select("c", res, sz, MODES, FAMILIES)["families"]
+        self.assertEqual(f["mtq"]["gaps"], ["budget: mass_kg not closed: electronics, harness and brackets not stated"])
+        self.assertFalse(f["mtq"]["feasible"])
+        self.assertNotIn("budget: mass_kg not closed: electronics, harness and brackets not stated", f["rw"]["gaps"], "stated by a datasheet: it closes")
+        # no mass limit stated: nothing to close
+        sz["demand"]["req"]["mass"] = None
+        self.assertNotIn("budget: mass_kg not closed: electronics, harness and brackets not stated", V.node_select("c", res, sz, MODES, FAMILIES)["families"]["mtq"]["gaps"])
+
     def test_a_mode_with_no_usable_option_is_a_gap(self):
         res = {("detumble", "mtq"): r("detumble", "mtq", True)}
         s = V.node_select("c", res, sizing(mtq=0.9, rw=1.2, cmg=1.5), MODES, FAMILIES)

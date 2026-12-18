@@ -1,0 +1,140 @@
+{
+ "step": "S13.12",
+ "versions": {
+  "bsk": "2.12.2",
+  "orekit-jpype": "13.1.9.0",
+  "JPype1": "1.8.1",
+  "astropy-iers-data": "0.2026.11.30.0.36.9",
+  "numpy": "2.5.3"
+ },
+ "comparisons": [
+  {
+   "item": "TS12-BSK",
+   "referent": "Basilisk",
+   "test": "engine/crates/adcs-sim-core/tests/basilisk_reference.rs::a_torque_free_body_follows_basilisk",
+   "what": "torque-free asymmetric body, 1,200 s",
+   "bound": "attitude within 0.1 deg",
+   "verdict": "pass",
+   "measured": "basilisk torque_free: 121 rows to 1200 s; attitude worst 2.415e-6 deg, rate worst 8.748e-10 deg/s"
+  },
+  {
+   "item": "TS12-BSK",
+   "referent": "Basilisk",
+   "test": "engine/crates/adcs-sim-core/tests/basilisk_reference.rs::a_gravity_gradient_libration_follows_basilisk",
+   "what": "gravity-gradient libration on a 550 km circle, two orbits",
+   "bound": "attitude within 0.1 deg",
+   "verdict": "pass",
+   "measured": "basilisk gg_libration: 192 rows to 11460 s; attitude worst 1.252e-2 deg, rate worst 1.887e-5 deg/s"
+  },
+  {
+   "item": "TS12-BSK",
+   "referent": "Basilisk",
+   "test": "engine/crates/adcs-sim-core/tests/basilisk_reference.rs::a_bdot_detumble_in_a_centred_dipole_follows_basilisk",
+   "what": "B-dot detumble in IGRF-14's centred dipole, 6,000 s",
+   "bound": "attitude within 0.1 deg; field within 1 nT",
+   "verdict": "pass",
+   "measured": "basilisk bdot_dipole: 200 rows to 5970 s; attitude worst 2.010e-2 deg, rate worst 4.847e-4 deg/s, field difference worst [nT] 1.034e-7"
+  },
+  {
+   "item": "TS12-BSK",
+   "referent": "Basilisk",
+   "test": "engine/crates/adcs-sim-core/tests/basilisk_reference.rs::a_wheel_pd_hold_follows_basilisk",
+   "what": "three-wheel PD hold from 20 deg, 300 s",
+   "bound": "attitude within 0.1 deg; initial momentum equal",
+   "verdict": "pass",
+   "measured": "basilisk wheel_pd: 61 rows to 300 s; attitude worst 3.689e-3 deg, rate worst 5.023e-4 deg/s, wheel speed worst [rad/s] 8.870e-3"
+  },
+  {
+   "item": "TS12-OREKIT",
+   "referent": "Orekit",
+   "test": "engine/crates/adcs-pop/tests/orekit_reference.rs::gcrf_to_itrf_is_orekits_within_a_milliarcsecond",
+   "what": "GCRF to ITRF, IERS 2010, 18 epochs of 2025 (with and without the tidal EOP)",
+   "bound": "under 1 mas",
+   "verdict": "pass",
+   "measured": "orekit frame worst over 18 epochs: simple 0.4792 mas, tidal 0.4720 mas; EOP: UT1-UTC 3.21e-5 s, pole 0.0803 mas, dX/dY 0.0058 mas"
+  },
+  {
+   "item": "TS12-OREKIT",
+   "referent": "Orekit",
+   "test": "engine/crates/adcs-pop/tests/orekit_reference.rs::the_forces_one_at_a_time_are_orekits_to_1e_12",
+   "what": "EGM2008 20x20 at 9 points; Schwarzschild at 3 states",
+   "bound": "1e-12 relative",
+   "verdict": "pass",
+   "measured": "orekit forces: EGM2008 20x20 1.369e-15, Schwarzschild 1.367e-16 (relative, worst)"
+  },
+  {
+   "item": "TS12-OREKIT",
+   "referent": "Orekit",
+   "test": "engine/crates/adcs-pop/tests/orekit_reference.rs::the_cannonball_drag_on_a_shared_density_is_orekits_to_1e_12",
+   "what": "cannonball drag on Orekit's density at 3 states",
+   "bound": "1e-12 relative (fails: an expected failure, a finding)",
+   "verdict": "fails the bound (expected failure, a finding)",
+   "measured": "orekit drag: cannonball on a shared density 2.078e-8 relative (worst); the engine's |omega| is 2.276e-7 of itself from Orekit's"
+  },
+  {
+   "item": "TS12-OREKIT, VAL 3",
+   "referent": "Orekit",
+   "test": "engine/crates/adcs-pop/tests/orekit_reference.rs::a_seven_day_orbit_follows_orekit_within_100_m_along_track",
+   "what": "7-day orbit, the 20x20 field alone, hourly states",
+   "bound": "along-track within 100 m",
+   "verdict": "pass",
+   "measured": "orekit 7-day orbit (169 states to 604800 s): worst radial 0.0019 m, along-track 0.6200 m, cross-track 0.0003 m, 3-D 0.6200 m"
+  },
+  {
+   "item": "VAL 4",
+   "referent": "Orekit",
+   "test": "tests/test_referents.py::OemThroughOrekit.test_the_states_are_the_inputs",
+   "what": "an OEM written by `adcs oem`, read by Orekit's OemParser (header, metadata, 121 epochs and states)",
+   "bound": "the states equal the written digits",
+   "verdict": "pass",
+   "measured": "OEM through Orekit's OemParser: 121 states, worst relative difference 0.000e+00"
+  }
+ ],
+ "blocked": [
+  {
+   "item": "TS12-42",
+   "referent": "NASA 42",
+   "why": "GitHub only (github.com/nasa/42 answers 403 through the proxy); on no package registry"
+  },
+  {
+   "item": "TS12-OREKIT (third body, SRP, solid tides)",
+   "referent": "Orekit with the Sun and Moon",
+   "why": "Orekit reads JPL ephemerides only in its binary DE form (lnxp/unxp); no registry ships one and gitlab.orekit.org (orekit-data) is not reachable; the repository's DE440 (de440s.bsp, an SPK kernel) offered under its own name and as unxp2000.440 is refused: 'no JPL ephemerides binary files found' (the fixture's X lines)"
+  },
+  {
+   "item": "TS12-BSK (SPICE, the WMM field)",
+   "referent": "Basilisk's SPICE kernels and downloaded fields",
+   "why": "fetched through pooch from GitHub, not reachable; the four scenarios use none of them"
+  },
+  {
+   "item": "VAL 1",
+   "referent": "precise orbits of GRACE-FO and Swarm (ITSG kinematic orbits)",
+   "why": "the hosts (ITSG, ESA, GFZ ISDC) are off the registries"
+  },
+  {
+   "item": "VAL 2",
+   "referent": "TU Delft accelerometer densities",
+   "why": "thermosphere.tudelft.nl is off the registries"
+  },
+  {
+   "item": "VAL 5 (SGP4 set)",
+   "referent": "the SGP4 verification set (AIAA 2006-6753)",
+   "why": "not a network block: POP has no SGP4 to verify (the audit's 'once SGP4 exists'); the set itself ships in the sgp4 package"
+  },
+  {
+   "item": "VAL 5 (frame reduction)",
+   "referent": "Vallado's chapter 3 worked example",
+   "why": "the book is not reachable; the frames are held to ERFA and now Orekit"
+  },
+  {
+   "item": "VAL 6 (DTM2020)",
+   "referent": "DTM2020's Fortran test outputs",
+   "why": "the distribution site is off the registries (docs/references.toml env_dtm2020)"
+  },
+  {
+   "item": "VAL 6 (DE440 to Horizons)",
+   "referent": "JPL Horizons / NAIF",
+   "why": "ssd.jpl.nasa.gov and naif.jpl.nasa.gov are off the registries; DE440 is held to jplephem on the same kernel (env_de440)"
+  }
+ ]
+}

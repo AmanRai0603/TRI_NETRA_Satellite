@@ -1,0 +1,30 @@
+schema = "trinetra-decision/1"
+id = "DR-design-007"
+decisions = []
+title = "Owner asks found by S12.19's design loop: case mass and ADCS peak power"
+group = "design"
+parent = "gb"
+owner_team = "design"
+status = "proposed"
+owner_ask = ["S12.19-mass", "S12.19-power"]
+owner_statement = "stated by the owner in session, 7 Dec 2026: (a) the electronics, harness and brackets of each solution family are 20 % of the summed parts' mass (cbe) of that family, in both cases; (b) req.ppk was not answered and stays a developer proposal (1.5 W for ais_3u, 4.0 W for ais_img_3u). A statement in session, not a signature."
+owner_question_stage = "S13"
+items = ["S12.19"]
+context = "The design loop of S12.19 (results/DESIGN_ais_3u.md, results/DESIGN_ais_img_3u.md) found two things only the owner can state. (a) Every family's budget reports 'mass_kg not closed: electronics, harness and brackets not stated'. (b) req.ppk, the ADCS peak power, is still a developer proposal (1.5 W for ais_3u, 4.0 W for ais_img_3u); the detumble power_peak is 2.05 W in ais_3u's engine run, above its proposal."
+current = "(a) the owner's 20 % allowance of S13.16 (before it: electronics, harness and bracket mass not stated in either case); (b) req.ppk proposed at 1.5 W (ais_3u) and 4.0 W (ais_img_3u), not stated by the owner"
+choice = "(a) The electronics, harness and brackets of each solution family are 20 % of the summed parts' mass (cbe) of that family, in both cases; a part's datasheet value, where it states one, still wins; the budget says the line is the owner's allowance (stated by the owner in session, 7 Dec 2026; revision S13.16). (b) none: req.ppk stays a proposal."
+rationale = "The developer makes no choice and proposes no default: both are numbers of the mission's hardware and power budget, and a proposed value would only move the unknown. Nothing new is refused in code by this record."
+consequences = "(a) is stated: the mass budget of every family closes with the electronics line as the owner's allowance; until (b) is stated the detumble power_peak is judged against a proposal, and ais_3u's 2.05 W reads above its 1.5 W."
+sets = ["(a) the case's electronics, harness and bracket mass and (b) req.ppk of each case (design/cases), stated by the owner; no design change is made by this record, the change lands in the revision that states the values"]
+revisit_when = "the owner states either"
+signature = {}
+
+[[option]]
+name = "the owner states the electronics, harness and bracket mass of each case, and req.ppk"
+evidence = "results/DESIGN_ais_3u.md, results/DESIGN_ais_img_3u.md; docs/S12_PROGRESS.md (S12.19: req.ppk still a proposal)"
+rejected_because = ""
+
+[[option]]
+name = "the developer proposes both"
+evidence = "the developer's usual rule"
+rejected_because = "no source for either; they are the owner's mission and power budget"

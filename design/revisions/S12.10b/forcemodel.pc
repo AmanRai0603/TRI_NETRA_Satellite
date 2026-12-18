@@ -1,0 +1,221 @@
+## The precision orbit's force model, transcribed from adcs-pop accel.rs, the port of the Octave POP's op.buildWorld,
+## op.accel, op.coe2rv and asils.orbit.init: which forces the in-loop orbit sums and how (the SILS set of asils.orbit.init:
+## the degree and order 20 field (EGM2008_NMAX, env_egm2008_20x20), the Sun and the Moon in Battin's form, cannonball drag in DTM2020 turning with the
+## Earth, cannonball solar pressure in the conical shadow with Cr = 1 + the surface's reflectivity; config's default set
+## the same on the exponential atmosphere with Cr 1.3), their sum in op.accel's order (gravity, third body, drag, solar
+## and Earth radiation, relativity, solid and ocean tides, an empirical constant acceleration in the radial,
+## along-track and cross-track frame), the environment a node carries when no force needs the ephemeris, and the
+## sun-synchronous start: the mean semi-major axis from the altitude, the RAAN from the LTAN as mean solar time (the mean Sun's
+## right ascension at the epoch; S12.10b, E12), the mean elements converted to the osculating state by J2's first-order
+## short-period terms (S12.10b, P12) and then to a position and velocity. The forces
+## themselves are env's methods (gravity, third body, drag, radiation, relativity, tides); the integrator (RK4 with
+## Hermite interpolation, the context's interpolation) is the code's. Plain numbers in SI.
+## The developer's transcription (S7.6; the SILS field EGM2008 20 x 20 since S12.8; the mean start S12.10b), unsigned.
+module forcemodel
+
+## cfg.forces: the gravity model, its degree and order (none: the degree); the third body on, its model and Legendre
+## degree; drag on, its spacecraft model (and panel model), its atmosphere, its Cd when the set states one, whether the
+## air turns with the Earth, its gas-surface interaction; solar pressure on, its model, its shadow and its Cr when the
+## set states one; Earth radiation, relativity, solid and ocean tides on; an empirical acceleration when stated (radial,
+## along-track, cross-track [m/s^2]).
+record ForceSet
+    grav_model: GravityModel
+    grav_degree: int
+    has_grav_order: bool
+    grav_order: int
+    tb_on: bool
+    tb_model: ThirdBodyModel
+    tb_nmax: int
+    drag_on: bool
+    drag_model: DragModel
+    drag_panel: PanelModel
+    drag_atmos: AtmosModel
+    has_drag_cd: bool
+    drag_cd: real[1]
+    drag_corotate: bool
+    drag_gsi: Gsi
+    srp_on: bool
+    srp_model: SrpModel
+    srp_eclipse: EclipseModel
+    has_srp_cr: bool
+    srp_cr: real[1]
+    erp_on: bool
+    relativity_on: bool
+    solidtides: bool
+    oceantides: bool
+    has_empirical: bool
+    empirical: real[1][3]
+end
+
+## The SILS force set of asils.orbit.init, the solar pressure's Cr given: the degree and order 20 field (EGM2008_NMAX, env_egm2008_20x20), Battin's Sun and
+## Moon, cannonball drag in DTM2020 with the air turning with the Earth (forces.drag's gsi), cannonball solar pressure
+## in the conical shadow; no Earth radiation, relativity, tides or empirical acceleration.
+fn sils_forces(cr: real[1] in 1 .. 2) -> s: ForceSet
+    s = ForceSet()
+    s.grav_model = GravityModel.sphharm
+    s.grav_degree = int(EGM2008_NMAX[0])
+    s.has_grav_order = true
+    s.grav_order = int(EGM2008_NMAX[0])
+    s.tb_on = true
+    s.tb_model = ThirdBodyModel.battin
+    s.tb_nmax = 4
+    s.drag_on = true
+    s.drag_model = DragModel.cannonball
+    s.drag_panel = PanelModel.sentman
+    s.drag_atmos = AtmosModel.dtm2020
+    s.has_drag_cd = false
+    s.drag_corotate = true
+    s.drag_gsi = gsi_default()
+    s.srp_on = true
+    s.srp_model = SrpModel.cannonball
+    s.srp_eclipse = EclipseModel.conical
+    s.has_srp_cr = true
+    s.srp_cr = cr
+end
+
+## The solar pressure's Cr of the SILS: one plus the surface's reflectivity (asils.orbit.init).
+fn sils_cr(refl: real[1] in 0 .. 1) -> cr: real[1]
+    cr = 1.0 + refl
+end
+
+## config.defaultConfig's force set: the SILS set on the exponential atmosphere, the solar pressure's Cr 1.3.
+fn default_forces() -> s: ForceSet
+    s = sils_forces(1.3)
+    s.drag_atmos = AtmosModel.exponential
+end
+
+## An empirical constant acceleration acc (radial, along-track, cross-track [m/s^2]) in ECI at r, v.
+fn empirical_accel(r: real[1][3] in -8e6 .. 8e6, v: real[1][3] in -8000 .. 8000, acc: real[1][3] in -1e-6 .. 1e-6) -> a: real[1][3]
+    let nr = norm(r)
+    let rr: real[1][3] = [r[0]*(1.0/nr), r[1]*(1.0/nr), r[2]*(1.0/nr)]
+    let h = cross(r, v)
+    let nh = norm(h)
+    let nn: real[1][3] = [h[0]*(1.0/nh), h[1]*(1.0/nh), h[2]*(1.0/nh)]
+    let tt = cross(nn, rr)
+    a = 0
+    for i in 0 .. 3
+        a[i] = acc[0]*rr[i] + acc[1]*tt[i] + acc[2]*nn[i]
+    end
+end
+
+## op.accel's sum of the forces' accelerations, in its order.
+fn force_sum(gravity: real[1][3] in -10 .. 10, thirdbody: real[1][3] in -1e-5 .. 1e-5, drag: real[1][3] in -1e-5 .. 1e-5, \
+             srp: real[1][3] in -1e-6 .. 1e-6, erp: real[1][3] in -1e-7 .. 1e-7, relativity: real[1][3] in -1e-7 .. 1e-7, \
+             solidtides: real[1][3] in -1e-6 .. 1e-6, oceantides: real[1][3] in -1e-7 .. 1e-7, empirical: real[1][3] in -1e-6 .. 1e-6) \
+        -> a: real[1][3]
+    a = gravity
+    a = [a[0] + thirdbody[0], a[1] + thirdbody[1], a[2] + thirdbody[2]]
+    a = [a[0] + drag[0], a[1] + drag[1], a[2] + drag[2]]
+    a = [a[0] + srp[0], a[1] + srp[1], a[2] + srp[2]]
+    a = [a[0] + erp[0], a[1] + erp[1], a[2] + erp[2]]
+    a = [a[0] + relativity[0], a[1] + relativity[1], a[2] + relativity[2]]
+    a = [a[0] + solidtides[0], a[1] + solidtides[1], a[2] + solidtides[2]]
+    a = [a[0] + oceantides[0], a[1] + oceantides[1], a[2] + oceantides[2]]
+    a = [a[0] + empirical[0], a[1] + empirical[1], a[2] + empirical[2]]
+end
+
+## The environment an orbit node carries when no force needs the ephemeris (asils.orbit.node): the Sun at 1.496e11 m
+## and the Moon at 3.84e8 m along x, the solar pressure 4.56e-6 N/m^2.
+fn no_ephem_env() -> (sun: real[1][3], p_srp: real[1], moon: real[1][3])
+    sun = [1.496e11, 0.0, 0.0]
+    p_srp = 4.56e-6
+    moon = [3.84e8, 0.0, 0.0]
+end
+
+## op.coe2rv(a, e, i, RAAN, w, nu, mu): classical elements [m, rad] to an ECI position and velocity (closed orbits).
+fn pop_coe2rv(a: real[1] in 6.5e6 .. 8e6, e: real[1] in 0 .. 0.1, inc: real[1] in 0 .. 3.1, raan: real[1] in 0 .. 6.2, \
+              argp: real[1] in 0 .. 6.2, nu: real[1] in 0 .. 6.2, mu: real[1] in 3.9e14 .. 4e14) -> (r: real[1][3], v: real[1][3])
+    let p = a*(1.0 - e^2)
+    let rmag = p/(1.0 + e*cos(nu))
+    let r_pf: real[1][3] = [rmag*cos(nu), rmag*sin(nu), 0.0]
+    let k = sqrt(mu/p)
+    let v_pf: real[1][3] = [k*(-sin(nu)), k*(e + cos(nu)), 0.0]
+    let co = cos(raan)
+    let so = sin(raan)
+    let ci = cos(inc)
+    let si = sin(inc)
+    let cw = cos(argp)
+    let sw = sin(argp)
+    let q: real[1][3][3] = [[co*cw - so*sw*ci, -co*sw - so*cw*ci, so*si], [so*cw + co*sw*ci, -so*sw + co*cw*ci, -co*si], [sw*si, cw*si, ci]]
+    r = q*r_pf
+    v = q*v_pf
+end
+
+## The mean Sun's right ascension [rad] in [0, 2 pi) at J2000, at a UTC Julian date (env_ltan_convention: LTAN is mean solar
+## time, S12.10b, E12). The mean Sun is the fictitious sun of uniform motion on the equator whose hour angle is mean solar time
+## (UT): its right ascension on the mean equator and equinox of date is the Sun's mean longitude less the constant of
+## aberration, L0 - 0.0057183 deg (Meeus 1998, Astronomical Algorithms, 2nd ed., ch. 28: L0 = 280.46646 + 36000.76983 T +
+## 0.0003032 T^2 deg, T in Julian centuries from J2000, and eq. 28.1's equation of time E = L0 - 0.0057183 - RA + dpsi cos eps),
+## the same as the sidereal-time relation GMST = RA(mean Sun) + 12 h + UT of the Astronomical Almanac. It is carried to the
+## J2000 frame the orbit is in by the precession in right ascension along the equator, zeta + z (Meeus 21.2, IAU 1976:
+## 4612.4362" T + 1.39656" T^2 + 0.0362" T^3); the second order in theta (0.0004 deg in 2027) and the nutation in right
+## ascension (dpsi cos eps, 0.004 deg at most) are left out. The apparent Sun (the DE440 Sun's right ascension, what the start
+## took before S12.10b) is up to 4 deg away from it. The formulas are from memory of the cited book, which could not be read here.
+fn mean_sun_ra(jd_utc: real[1] in 2440000 .. 2470000) -> ra: real[1]
+    let t = (jd_utc - 2451545.0)/36525.0
+    let l0 = 280.46646 + 36000.76983*t + 0.0003032*t*t
+    let zz = (4612.4362*t + 1.39656*t*t + 0.0362*t*t*t)/3600.0
+    ra = omod((l0 - 0.0057183 - zz)*pi/180.0, 2.0*pi)
+end
+
+## Mean elements to the osculating state (env_mean_elements, S12.10b, P12): the first-order J2 short-period terms of a
+## near-circular orbit, added to the Keplerian state of the mean elements (a, e, i, RAAN, argument of perigee, true anomaly,
+## mu; re and j2 the field's). They are Kozai's (1959) and Brouwer's (1959) first-order terms with the eccentricity set to
+## zero, in the radial distance, the argument of latitude, the node and the inclination and in the radial and transverse
+## speeds, as Hoots and Roehrich (1980, Spacetrack Report No. 3) give them for SGP4's final step (their con41 = 3 cos^2 i - 1,
+## x1mth2 = sin^2 i, x7thm1 = 7 cos^2 i - 1): with t1 = J2 re^2/(2 p), t2 = t1/p, u the mean argument of latitude and n = sqrt(mu/a^3),
+##   r = r_k (1 - 3/2 t2 eta con41) + t1 sin^2 i cos 2u / 2,        u' = u - t2 (7 cos^2 i - 1) sin 2u / 4,
+##   RAAN' = RAAN + 3/2 t2 cos i sin 2u,                            i' = i + 3/2 t2 cos i sin i cos 2u,
+##   rdot = rdot_k - n t1 sin^2 i sin 2u,                           r du/dt = (r du/dt)_k + n t1 (sin^2 i cos 2u + 3/2 con41),
+## the mean a being Brouwer's: the time average of the osculating a, so that the node regresses at -3/2 n J2 (re/p)^2 cos i
+## with n = sqrt(mu/a^3). That is the near-circular, J2 form of what the owner's question 13 names Eckstein-Ustinov; the
+## Eckstein-Ustinov papers could not be read here, so it is not their formula as written, and the terms are held (adcs-pop
+## tests/mean_start.rs) to the closed form of Lagrange's equation and to the average of the flown osculating elements. The
+## terms are of the first order in J2 and in the eccentricity 0: good for e of a few 1e-3.
+fn mean_to_osculating(a: real[1] in 6.5e6 .. 8e6, e: real[1] in 0 .. 0.1, inc: real[1] in 0 .. 3.1, raan: real[1] in 0 .. 6.3, \
+                      argp: real[1] in 0 .. 6.3, nu: real[1] in 0 .. 6.3, mu: real[1] in 3.9e14 .. 4e14, \
+                      re: real[1] in 6.3e6 .. 6.4e6, j2: real[1] in 0 .. 2e-3) -> (r: real[1][3], v: real[1][3])
+    let p = a*(1.0 - e^2)
+    let eta = sqrt(1.0 - e^2)
+    let rk = p/(1.0 + e*cos(nu))
+    let k = sqrt(mu/p)
+    let n = sqrt(mu/(a*a*a))
+    let u = argp + nu
+    let ci = cos(inc)
+    let si = sin(inc)
+    let t1 = 0.5*j2*re*re/p
+    let t2 = t1/p
+    let con41 = 3.0*ci*ci - 1.0
+    let c2u = cos(2.0*u)
+    let s2u = sin(2.0*u)
+    let r_o = rk*(1.0 - 1.5*t2*eta*con41) + 0.5*t1*si*si*c2u
+    let u_o = u - 0.25*t2*(7.0*ci*ci - 1.0)*s2u
+    let raan_o = raan + 1.5*t2*ci*s2u
+    let inc_o = inc + 1.5*t2*ci*si*c2u
+    let rdot_o = k*e*sin(nu) - n*t1*si*si*s2u
+    let rfdot_o = k*(1.0 + e*cos(nu)) + n*t1*(si*si*c2u + 1.5*con41)
+    let cu = cos(u_o)
+    let su = sin(u_o)
+    let co = cos(raan_o)
+    let so = sin(raan_o)
+    let cio = cos(inc_o)
+    let sio = sin(inc_o)
+    let er: real[1][3] = [co*cu - so*su*cio, so*cu + co*su*cio, su*sio]
+    let et: real[1][3] = [-co*su - so*cu*cio, -so*su + co*cu*cio, cu*sio]
+    r = [r_o*er[0], r_o*er[1], r_o*er[2]]
+    v = [rdot_o*er[0] + rfdot_o*et[0], rdot_o*er[1] + rfdot_o*et[1], rdot_o*er[2] + rfdot_o*et[2]]
+end
+
+## The orbit geometry of asils.orbit.init: the MEAN elements a = Re + alt, the inclination, the RAAN from the LTAN as mean solar
+## time (the mean Sun's right ascension at the epoch, jd_utc, mean_sun_ra) and the argument of latitude u0 [deg], converted to
+## the osculating state the integrator starts from (mean_to_osculating, over the default field's J2): the state and the mean
+## RAAN [rad]. Before S12.10b the RAAN came from the DE440 Sun (the apparent Sun) and the elements were taken as osculating.
+fn sso_initial(jd_utc: real[1] in 2440000 .. 2470000, alt_km: real[1] in 150 .. 2000, ecc: real[1] in 0 .. 0.1, \
+               inc_deg: real[1] in 0 .. 180, ltan_h: real[1] in 0 .. 24, argp_deg: real[1] in 0 .. 360, u0_deg: real[1] in 0 .. 360) \
+        -> (r: real[1][3], v: real[1][3], raan: real[1])
+    let k = de440_constants()
+    let a = k.re_earth + alt_km*1e3
+    let inc = inc_deg*pi/180.0
+    raan = omod(mean_sun_ra(jd_utc) + (ltan_h - 12.0)*15.0*pi/180.0, 2.0*pi)
+    r, v = mean_to_osculating(a, ecc, inc, raan, argp_deg*pi/180.0, u0_deg*pi/180.0, k.mu_earth, EGM2008_RE[0], -EGM2008_C[42]*sqrt(5.0))
+end

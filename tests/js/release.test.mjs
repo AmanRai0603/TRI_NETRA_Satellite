@@ -3,16 +3,14 @@
 // re-issued, changed, checked again and the group seals 1.1, which compares against 1.0 node by node;
 // a computing node with no test vector from outside the code cannot be sealed as confirmed; a stage
 // is signed only by its owner and a group sealed only by its lead; a damaged node file is made again
-// from a release; a lead's comment reaches the node file; a node form (adcs-node-form/1) is imported.
+// from a release; a lead's comment reaches the node file; a sealed node re-issued to its author is changed.
 //
-//   node tests/js/release.test.mjs DESIGN_DIR FORM.html
+//   node tests/js/release.test.mjs DESIGN_DIR
 // DESIGN_DIR: a folder tools/seed_design.py wrote; changed in place (tests/test_release.py then
 // checks it, and every release file, with tools/tndb.py, tools/group.py and tools/release.py).
-// FORM.html: a filled node form for m2_4 (tests/test_release.py makes it with spec/tools/forms.py).
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
-import path from "node:path";
 import { NodeFolder, MemoryJournal } from "./node_folder.mjs";
 
 const require = createRequire(import.meta.url);
@@ -24,7 +22,7 @@ const S = await import(ROOT + "design/js/structure.js");
 const R = await import(ROOT + "design/js/release.js");
 const M = await import(ROOT + "design/js/node_model.js");
 
-const [designDir, formPath] = process.argv.slice(2);
+const [designDir] = process.argv.slice(2);
 const root = new NodeFolder(designDir);
 const timers = { setInterval: () => 0, clearInterval() {} };
 const ws = (who) => new S.Workspace({ SQL, root, who, session: who, profile: "test", journal: new MemoryJournal(), timers });
@@ -200,28 +198,17 @@ await test("the lead's comment reaches the node file", async () => {
   ok(doc.comments.some((c) => c.by === lead("act") && c.body.includes("which coil")), JSON.stringify(doc.comments));
 });
 
-await test("a node form is imported: refused while the node is sealed, then its answers fill the node, the author's own kept", async () => {
-  const form = R.parseForm(readFileSync(formPath, "utf8"));
+await test("a sealed node is re-issued by its lead; then its author changes it", async () => {
   const r = rel(lead("env"));
-  await refused(r.apply({ type: "import", group: "env", id: "m2_4", name: path.basename(formPath), form }), "blocked", "re-issue it first");
+  ok((await readNode("m2_4")).doc.node.state === "sealed", "m2_4 is sealed in env 1.0");
   await r.apply({ type: "reissue", group: "env", id: "m2_4" });
   await edit("Asha", "m2_4", "her own why", (db) => M.setField(db, "relation.why", "Asha's own words on why.", "Asha"));
-  const a = { type: "import", group: "env", id: "m2_4", name: path.basename(formPath), form: R.parseForm(readFileSync(formPath, "utf8")) };
-  const p = await r.plan(a);
-  ok(!p.blocked, p.impact.map((i) => i.text).join("; "));
-  ok(p.impact.some((i) => i.level === "warn" && i.text.includes("relation.why")), "the author's own field is kept, and the impact says so");
-  await r.apply(a);
   const { doc } = await readNode("m2_4");
-  ok(doc.content["explain.simply"] === "Add the Earth's radius to the height.", `explain.simply: ${doc.content["explain.simply"]}`);
-  ok(doc.origin["explain.simply"].startsWith("form "), doc.origin["explain.simply"]);
-  ok(doc.content["relation.why"] === "Asha's own words on why.", "Asha's words kept");
-  ok(doc.fixtures.some((f) => f.name === "book" && f.outside), JSON.stringify(doc.fixtures));
-  ok(doc.content["belief.area"] === "model", "the belief record taken in");
-  await refused(r.apply({ ...a, id: "m2_5" }), "blocked", "the form is about m2_4, not m2_5");
+  ok(doc.node.state === "issued" && doc.content["relation.why"] === "Asha's own words on why.", `m2_4 re-issued (${doc.node.state}) with Asha's words in its file`);
   await clean();
 });
 
-await test("env seals 1.1 with the imported node; every release still checks", async () => {
+await test("env seals 1.1 with the changed node; every release still checks", async () => {
   await rel(lead("env")).apply({ type: "seal", group: "env" });
   for (const g of groups) for (const r of await rel("x").releases(g)) ok(!r.problems.length, `${g} ${r.version}: ${r.problems.join("; ")}`);
   const rs = await rel("x").releases("env");

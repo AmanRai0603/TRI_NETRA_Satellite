@@ -144,7 +144,7 @@ nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
                 out.append("</table></div>")
             else:
                 summ = obj
-                kindtxt = "edge cases (each dispersion at its bounds, then all adverse)" if sid.startswith("edge") else "Monte Carlo"
+                kindtxt = "edge cases (each dispersion at its bounds, then the searched adverse corner of each requirement)" if sid.startswith("edge") else "Monte Carlo"
                 out.append(f"<p class='muted'>{kindtxt} · scenario <b>{summ['scenario']}</b> · case <b>{summ['case']}</b> · {summ['runs']} runs · dispersed: mass properties, magnetic dipole, CM offset, surface properties, space weather, initial conditions, and every part error from its descriptor.</p>")
                 out.append("<div class='scroll'><table><tr><th>metric</th><th>mean</th><th>std</th><th>ensemble percentile</th><th>required</th><th>runs passing</th><th>verdict</th></tr>")
                 for st in summ["stats"]:

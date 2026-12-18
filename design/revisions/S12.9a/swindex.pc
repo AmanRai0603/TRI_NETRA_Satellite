@@ -1,0 +1,329 @@
+## Which index each density model takes, and the manual space weather, transcribed from adcs-pop spaceweather.rs, the
+## port of the Octave POP's +atmos/spaceweather.m (kp2ap, ap2kp and the manual branch), 05_data/+data/drivers.m (which
+## model eats which index) and +data/spaceweather_forecast.m's ap2kp, over env's standard Kp-ap table. The tables a
+## run reads from files (OMNI2, GFZ, SWPC; the daily table of atmos.spaceweather, the research drivers) and their
+## parsers stay code.
+## The developer's transcription (S7.3b), unsigned.
+## S12.9a (docs/S12_INVENTORY.md P1, P3, T6/E9; decision DR-env-004, owner questions 8 and 9, the developer's proposal,
+## unsigned): where the loop's density takes its indices from (SwSource: the manual values, the default, the dated
+## CelesTrak SW-All table of env_sw_all_table, or JB2008's own SET indices of env_jb2008_indices), what DTM2020 is handed on
+## the dated path (the Kp of the 3 h before the epoch's own interval and the mean Kp of the 24 h before it in its two slots,
+## the F10.7 of the previous day: dated_window_sw) and the refusals by name (a dated epoch before the table's first usable day
+## or past SW-All's last observed day, where the file holds only predictions without Kp or Ap; JB2008's SET indices outside
+## the table). Nothing here extrapolates: an epoch the table does not hold is refused, never answered with the nearest row.
+module swindex
+
+## Which index set a density model needs (data.drivers): none (exponential), F10.7 and Kp/ap (nrlmsise, dtm2020; a
+## table or manual values), F30 and ap60 (dtm2020_research; no manual form), the SET indices (jb2008; no manual form).
+choice DriverSet = no_drivers, f107_kp, f30_ap60, set_indices
+
+## Why the manual space weather was refused: none, neither Kp nor ap given, a Kp array without its ap (MATLAB would
+## make a vector ap), an index not finite (F10.7, its mean, Kp, ap).
+## S12.9a adds the dated path's and JB2008's refusals: an epoch before the dated table's first usable day (the day before
+## it is needed: its Kp history and its previous day's F10.7), a day past the last observed one (SW-All's daily predictions
+## carry no Kp or Ap, its monthly ones only F10.7), a row of the table that is not the day's (a gap), an epoch outside the
+## SET indices of JB2008 (its F10 and S10 lag 1 day, M10 2 days and Y10 5 days behind the epoch; the DST file is hourly).
+choice SwStatus = sw_ok, manual_geomag, akp_needs_ap, nonfinite_f107, nonfinite_f107a, nonfinite_kp, nonfinite_ap, \
+    dated_before_table, dated_past_observed_end, dated_gap, jb_before_indices, jb_past_indices
+
+## Where the loop's density takes its indices from (env_sw_source): the manual values (env_f107_default and its three
+## neighbours, or the run's engine.f107 ...: the default), the dated table (SW-All, DTM2020), JB2008's SET indices (JB2008).
+choice SwSource = manual, dated, jb2008
+
+## The sw of atmos.spaceweather's manual branch: F10.7 and its 81-day mean [sfu], Kp (one value, or the four-slot
+## array; akp holds it either way: [Kp, 0, Kp, 0] for one), whether it was the array, the daily and the 3-hourly ap,
+## NRLMSISE-00's seven-slot ap and the same-day F10.7.
+record SwManual
+    f107: real[1]
+    f107a: real[1]
+    kp_is_array: bool
+    kp: real[1]
+    akp: real[1][4]
+    ap: real[1]
+    ap3: real[1]
+    aph: real[1][7]
+    f107_today: real[1]
+end
+
+## Octave's interp1(x, y, xi, 'nearest') over a table of nodes (no extrapolation: nan outside [x(1), x(n)]); the breaks
+## are the midpoints, a tie going to the upper node.
+fn kp_ap_nearest(to_ap: bool, xi: real[1] in -1 .. 450) -> y: real[1]
+    let n = len(KP_AP_KP)
+    let x0 = if to_ap then KP_AP_KP[0] else KP_AP_AP[0]
+    let xn = if to_ap then KP_AP_KP[n - 1] else KP_AP_AP[n - 1]
+    if not (xi >= x0 and xi <= xn)
+        y = nan
+    else
+        let k = 0
+        let stop = false
+        for i in 0 .. n - 1
+            let a = if to_ap then KP_AP_KP[i] else KP_AP_AP[i]
+            let b = if to_ap then KP_AP_KP[i + 1] else KP_AP_AP[i + 1]
+            if not stop
+                if (a + b)/2.0 <= xi
+                    k = i + 1
+                else
+                    stop = true
+                end
+            end
+        end
+        k = min(k, n - 1)
+        y = if to_ap then KP_AP_AP[k] else KP_AP_KP[k]
+    end
+end
+
+## kp2ap (atmos.spaceweather): the nearest node of the standard table, Kp clamped to [0, 9].
+fn kp2ap(kp: real[1] in -1 .. 10) -> ap: real[1]
+    if isnan(kp)
+        ap = nan
+    else
+        ap = kp_ap_nearest(true, max(min(kp, 9.0), 0.0))
+    end
+end
+
+## ap2kp (atmos.spaceweather): the nearest node, ap clamped to [0, 400].
+fn ap2kp(ap: real[1] in -10 .. 450) -> kp: real[1]
+    if isnan(ap)
+        kp = nan
+    else
+        kp = kp_ap_nearest(false, max(min(ap, 400.0), 0.0))
+    end
+end
+
+## ap2kp of data.spaceweather_forecast: linear with extrapolation on Kp = (0:27)/3 over the table's ap, ap clamped
+## above at 400 only (Octave's min ignores a nan, so a nan ap is 400).
+fn ap2kp_forecast(ap: real[1] in -10 .. 450) -> kp: real[1]
+    let n = len(KP_AP_AP)
+    let xi = if isnan(ap) then 400.0 else min(ap, 400.0)
+    let lo = 0
+    let hi = n
+    settle max 16 until lo >= hi
+        let mid = div(lo + hi, 2)
+        if KP_AP_AP[mid] <= xi
+            lo = mid + 1
+        else
+            hi = mid
+        end
+    end
+    let i = 0
+    if lo > 0
+        i = lo - 1
+    end
+    i = min(i, n - 2)
+    let slope = (real(i + 1)/3.0 - real(i)/3.0)/(KP_AP_AP[i + 1] - KP_AP_AP[i])
+    kp = slope*(xi - KP_AP_AP[i]) + real(i)/3.0
+end
+
+## The manual branch of atmos.spaceweather(utc, struct('manual', m)): F10.7 required; its mean defaults to it; Kp
+## (kp_kind 1: one value, 2: the four-slot array, 0: none) or ap, at least one (the other derived from the standard
+## table); ap3 defaults to ap. A nan Kp or ap counts as not given.
+fn from_manual(f107: real[1] in 60 .. 250, has_f107a: bool, f107a: real[1] in 60 .. 250, kp_kind: int in 0 .. 2, \
+               akp: real[1][4] in 0 .. 9, has_ap: bool, ap_in: real[1] in 0 .. 400, has_ap3: bool, \
+               ap3_in: real[1] in 0 .. 400) -> (st: SwStatus, sw: SwManual)
+    sw = SwManual()
+    st = SwStatus.sw_ok
+    sw.f107 = f107
+    sw.f107a = if has_f107a then f107a else f107
+    let given_kp = false
+    if kp_kind == 1
+        given_kp = not isnan(akp[0])
+    elif kp_kind == 2
+        given_kp = not (isnan(akp[0]) or isnan(akp[1]) or isnan(akp[2]) or isnan(akp[3]))
+    end
+    let given_ap = has_ap and not isnan(ap_in)
+    let ap: real[1] = 0
+    if given_kp and given_ap
+        sw.kp_is_array = kp_kind == 2
+        sw.akp = akp
+        ap = ap_in
+    elif given_kp
+        if kp_kind == 1
+            sw.kp_is_array = false
+            sw.akp = akp
+            ap = kp2ap(akp[0])
+        else
+            st = SwStatus.akp_needs_ap
+        end
+    elif given_ap
+        let k = ap2kp(ap_in)
+        sw.kp_is_array = false
+        sw.akp = [k, 0.0, k, 0.0]
+        ap = ap_in
+    else
+        st = SwStatus.manual_geomag
+    end
+    if st == SwStatus.sw_ok
+        sw.kp = sw.akp[0]
+        if not sw.kp_is_array
+            sw.akp = [sw.kp, 0.0, sw.kp, 0.0]
+        end
+        sw.ap = ap
+        sw.ap3 = if has_ap3 then ap3_in else ap
+        for i in 0 .. 7
+            sw.aph[i] = sw.ap3
+        end
+        sw.aph[0] = ap
+        sw.f107_today = f107
+        let kp_ok = isfinite(sw.akp[0]) and isfinite(sw.akp[1]) and isfinite(sw.akp[2]) and isfinite(sw.akp[3])
+        if not isfinite(sw.f107)
+            st = SwStatus.nonfinite_f107
+        elif not isfinite(sw.f107a)
+            st = SwStatus.nonfinite_f107a
+        elif not kp_ok
+            st = SwStatus.nonfinite_kp
+        elif not isfinite(sw.ap)
+            st = SwStatus.nonfinite_ap
+        end
+    end
+end
+
+## data.drivers: the index set a density model takes.
+fn drivers_for(model: AtmosModel) -> d: DriverSet
+    if model == AtmosModel.exponential
+        d = DriverSet.no_drivers
+    elif model == AtmosModel.nrlmsise or model == AtmosModel.dtm2020
+        d = DriverSet.f107_kp
+    elif model == AtmosModel.dtm2020_research
+        d = DriverSet.f30_ap60
+    else
+        d = DriverSet.set_indices
+    end
+end
+
+## S12.9a ------------------------------------------------------------------------------------------------------------------
+
+## The density model a source feeds: DTM2020 takes the manual and the dated indices, JB2008 its own SET indices.
+fn atmos_for_source(source: SwSource) -> model: AtmosModel
+    model = AtmosModel.dtm2020
+    if source == SwSource.jb2008
+        model = AtmosModel.jb2008
+    end
+end
+
+## The two Kp slots of the operational DTM2020 on the dated path (DR-env-004; the DTM2020 specification, Bruinsma and
+## Boniface 2021, as the developer remembers it, not read here): akp[0] the Kp delayed by 3 h, akp[2] the mean Kp of the 24 h,
+## akp[1] and akp[3] unused (0). At an epoch in a 3-hour interval the interval is not yet complete: its 3 h delay is the
+## interval before it, and the 24 h are the eight complete intervals before it. kp8 holds those eight, oldest first.
+fn dtm_akp(kp8: real[1][8] in 0 .. 9) -> akp: real[1][4]
+    let s: real[1] = 0.0
+    for i in 0 .. 8
+        s = s + kp8[i]
+    end
+    akp = [kp8[7], 0.0, s/8.0, 0.0]
+end
+
+## The dated indices of one epoch from a window of the table: hour is the hour of the UTC day; kp3 the 3-hourly Kp of the
+## day before and of the epoch's day (16 values, the day before first); ap3 the eight 3-hourly ap of the epoch's day, ap_daily
+## its daily ap; f107_prev the observed F10.7 of the day before, f107_day that of the epoch's day and f107a_day its 81-day
+## centred mean [sfu]. DTM2020 gets the F10.7 of the previous day (owner question 9: the previous day, the DTM2020
+## specification; the epoch's own day is kept as f107_today), its centred 81-day mean, and the two Kp slots of dtm_akp; the
+## daily ap is the ap, the epoch's interval's ap the ap3 and the seven NRLMSISE-00 slots the daily ap (the flat form).
+fn dated_window_sw(hour: real[1] in 0 .. 24, kp3: real[1][16] in 0 .. 9, ap3: real[1][8] in 0 .. 400, ap_daily: real[1] in 0 .. 400, \
+                   f107_prev: real[1] in 60 .. 250, f107_day: real[1] in 60 .. 250, f107a_day: real[1] in 60 .. 250) \
+        -> (st: SwStatus, sw: SwManual)
+    sw = SwManual()
+    st = SwStatus.sw_ok
+    let j = min(int(floor(hour/3.0)), 7)
+    let kp8: real[1][8] = 0
+    for i in 0 .. 8
+        kp8[i] = kp3[j + i]
+    end
+    sw.akp = dtm_akp(kp8)
+    sw.kp_is_array = true
+    sw.kp = sw.akp[0]
+    sw.f107 = f107_prev
+    sw.f107a = f107a_day
+    sw.f107_today = f107_day
+    sw.ap = ap_daily
+    sw.ap3 = ap3[j]
+    for i in 0 .. 7
+        sw.aph[i] = ap_daily
+    end
+    let kp_ok = isfinite(sw.akp[0]) and isfinite(sw.akp[2])
+    if not isfinite(sw.f107)
+        st = SwStatus.nonfinite_f107
+    elif not isfinite(sw.f107a)
+        st = SwStatus.nonfinite_f107a
+    elif not kp_ok
+        st = SwStatus.nonfinite_kp
+    elif not isfinite(sw.ap)
+        st = SwStatus.nonfinite_ap
+    end
+end
+
+## The datenum of the calendar day of an epoch, and of its hour.
+fn sw_day(utc: real[1][6] in 1997 .. 2030) -> d: real[1]
+    d = datenum(utc[0], utc[1], utc[2], 0.0, 0.0, 0.0)
+end
+
+## The dated space weather at a UTC epoch [Y M D h m s] from env_sw_all_table's daily rows (CelesTrak SW-All; a row a day from
+## 1 January 2020; the file's Kp are tenths of Kp, 43 is 4.3). The row of the epoch's day and the one before it give the window
+## of dated_window_sw. Refused, by name: an epoch on the table's first day (the day before it is not in the table); a day past
+## the table's observed rows (the predicted rows hold neither Kp nor ap, and are not read); a row that is not the day's.
+fn dated_sw(utc: real[1][6] in 2020 .. 2026) -> (st: SwStatus, sw: SwManual)
+    sw = SwManual()
+    st = SwStatus.sw_ok
+    let n = len(SW_DAILY)
+    let off = sw_day(utc) - datenum(SW_DAILY[0][0], SW_DAILY[0][1], SW_DAILY[0][2], 0.0, 0.0, 0.0)
+    if off < 1.0
+        st = SwStatus.dated_before_table
+    elif off >= real(n)
+        st = SwStatus.dated_past_observed_end
+    else
+        let k = int(off)
+        let day_ok = sw_day([SW_DAILY[k][0], SW_DAILY[k][1], SW_DAILY[k][2], 0.0, 0.0, 0.0]) == sw_day(utc)
+        let prev_ok = sw_day([SW_DAILY[k - 1][0], SW_DAILY[k - 1][1], SW_DAILY[k - 1][2], 0.0, 0.0, 0.0]) + 1.0 == sw_day(utc)
+        if not (day_ok and prev_ok)
+            st = SwStatus.dated_gap
+        elif SW_DAILY[k][3] != 0.0 or SW_DAILY[k - 1][3] != 0.0
+            st = SwStatus.dated_past_observed_end
+        else
+            let kp3: real[1][16] = 0
+            let ap3: real[1][8] = 0
+            for i in 0 .. 8
+                kp3[i] = SW_DAILY[k - 1][4 + i]/10.0
+                kp3[8 + i] = SW_DAILY[k][4 + i]/10.0
+                ap3[i] = SW_DAILY[k][12 + i]
+            end
+            let hour = utc[3] + utc[4]/60.0 + utc[5]/3600.0
+            st, sw = dated_window_sw(hour, kp3, ap3, SW_DAILY[k][20], SW_DAILY[k - 1][24], SW_DAILY[k][24], SW_DAILY[k][25])
+        end
+    end
+end
+
+## Whether JB2008's SET indices hold an epoch: the solar indices from the file's first day plus the 5 days of Y10's lag (the
+## longest) to its last day plus the 1 day of F10's and S10's lag (the shortest: jb2008_density reads them at t - 1 d, M10 at
+## t - 2 d, Y10 at t - 5 d), the hourly DST file from its first to its last hour. No extrapolation (the model itself extends its
+## tables linearly, silently, past either end).
+fn jb_status(utc: real[1][6] in 1997 .. 2030) -> st: SwStatus
+    st = SwStatus.sw_ok
+    let t = sw_day(utc) + (utc[3] + utc[4]/60.0 + utc[5]/3600.0)/24.0
+    let n = len(SOLFSMY)
+    let m = len(DTCFILE)*24
+    if t - 5.0 < sol_day(0) or t < dtc_hour(0)
+        st = SwStatus.jb_before_indices
+    elif t - 1.0 > sol_day(n - 1) or t > dtc_hour(m - 1)
+        st = SwStatus.jb_past_indices
+    end
+end
+
+## Whether a run's source holds its whole span, the first and the last epoch (UTC [Y M D h m s]); the manual values hold any.
+## A table without gaps (dated_gap says when it has one) holds a span if it holds both ends.
+fn sw_source_status(source: SwSource, utc0: real[1][6] in 1997 .. 2030, utc1: real[1][6] in 1997 .. 2030) -> st: SwStatus
+    st = SwStatus.sw_ok
+    if source == SwSource.dated
+        let s0, w0 = dated_sw(utc0)
+        let s1, w1 = dated_sw(utc1)
+        st = s0
+        if s0 == SwStatus.sw_ok
+            st = s1
+        end
+    elif source == SwSource.jb2008
+        let j0 = jb_status(utc0)
+        let j1 = jb_status(utc1)
+        st = j0
+        if j0 == SwStatus.sw_ok
+            st = j1
+        end
+    end
+end

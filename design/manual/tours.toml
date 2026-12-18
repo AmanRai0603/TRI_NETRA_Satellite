@@ -1,60 +1,184 @@
-# The tours of the apps (docs/RELEASE_PLAN.md P7): a few steps per screen, each pointing at one
+# The tours of the application's screens (docs/RELEASE_PLAN.md P7): a few steps per screen, each pointing at one
 # thing on it. A target is a data-testid of the app, or a CSS selector (starting with "[").
 # tools/manual.py checks that every target is in its app, and writes design/js/manual.js.
 # A tour shows by itself once, for someone opening the app for the first time; Help shows it again.
 # Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 
-[tour.files-start]
-app = "files"
+[tour.shell-start]
+app = "shell"
 steps = [
-  { target = "open-folder", title = "Open the folder", text = "Pick the folder on your computer that holds the design files (with Drive for desktop, your Drive folder is on your computer). Every file in it is listed." },
-  { target = "open-file", title = "Or open one file", text = "Open a single design file instead. You change it, undo, save, and see its history." },
+  { target = "open-file", title = "Open a design database", text = "Open a design.tndb: today's design, or a released one. Its groups and nodes are counted at the top." },
+  { target = "open-folder", title = "Or a drive folder", text = "Open the shared drive's folder (the one with groups and cases in it) and the newest built design.tndb in it is read." },
   { target = "help", title = "Help is always here", text = "Guides for every role, the glossary, the journey of a node, and this tour again." },
 ]
 
-[tour.node-start]
-app = "node"
+[tour.shell-open]
+app = "shell"
 steps = [
-  { target = "open-folder", title = "Open the design folder", text = "Pick the Design folder: the one holding structure/ and nodes/. The nodes issued to you are listed first. Your name is asked once and written beside every change." },
-  { target = "help", title = "Help is always here", text = "The guide for authors, the glossary, the journey of a node from you to a release, and this tour again." },
+  { target = "[data-tab=\"My work\"]", title = "The workspaces", text = "My work, Node, System, Programme and Explore. My work opens first: open your key there and it lists what needs you. Each of the others says which step of the build fills it; the earlier pages still do their work meanwhile." },
+  { target = "open-file", title = "Open another design", text = "Open a different design.tndb at any time; the header names the one that is open." },
 ]
 
-[tour.node-list]
-app = "node"
+[tour.see]
+app = "see"
 steps = [
-  { target = "mine", title = "Issued to you", text = "The nodes your group lead issued to you. Click one to open it." },
-  { target = "search", title = "Find any node", text = "By its id, its label, its group, or an author's name. You can open any node; only yours are yours to change." },
+  { target = "see-search", title = "Search by name or key", text = "Type part of a node's name or key. Every node of the design that has it is listed; choose one to open its page." },
+  { target = "see-group", title = "The tree, group by group", text = "Choose a group to see its nodes, each under the block it sits under, with its behaviour, owner and the release it comes from." },
+  { target = "[data-tab=\"Wires\"]", title = "Wires", text = "What reads what: every wire from the node that gives a value to the node that reads it." },
+  { target = "[data-tab=\"Closures and loops\"]", title = "Closures and loops", text = "Each requirement against the value achieved, and each loop with what it must settle." },
+  { target = "[data-tab=\"Cases\"]", title = "Cases", text = "A case the engine flies, line by line, with the node that declares each value." },
+  { target = "[data-tab=\"Groups and releases\"]", title = "Groups and releases", text = "Who owns what, the release each group's nodes come from, any release that was refused, and where groups mount on one another." },
+  { target = "[data-tab=\"Health\"]", title = "Health", text = "The health map for a case: every node's health, each closure's range verdict and tornado, and the trace from a closure that does not close to its cause." },
 ]
 
-[tour.node-open]
-app = "node"
+[tour.health]
+app = "see"
 steps = [
-  { target = "steps", title = "One tab per step", text = "Home first: where the node sits, how far it is, your lead's comments. Then one tab per step, each field with its question, why it is asked and an example." },
-  { target = "[data-tab^=\"Review\"]", title = "Review", text = "Every problem the checks find, each with a Go there button. When the list is empty, Mark ready. A colleague then signs it as checked; never you." },
-  { target = "[data-tab=\"Preview\"]", title = "Preview", text = "The node as its readers will see it, answer first. Print it from here." },
-  { target = "save", title = "Save", text = "Leaving a field keeps the change (Undo takes it back); Save writes the file, reads it back and checks it. Unsaved work survives a crash and is offered back." },
+  { target = "health-case", title = "Choose a case", text = "The health map is worked out for one case at a time: its stated values and the runs that judge it." },
+  { target = "health-evidence-file", title = "The runs that judge it", text = "The design does not hold the runs. The installed application serves them; as a page, open the evidence files. Without them each row that needs a run says so, by name." },
+  { target = "health-closures", title = "Walk a closure to its cause", text = "Choose a closure. A blocked one shows the rows it waits for, step by step, down to the cause, each a link to its node page. One that answers shows its range verdict and its tornado." },
+  { target = "health-filter", title = "Every node", text = "The nodes that fail, refuse, are blocked or are tight, worst first, or every node of one health. Each carries the word for its health as well as its colour." },
 ]
 
-[tour.group-start]
-app = "group"
+[tour.run]
+app = "run"
 steps = [
-  { target = "open-folder", title = "Open the design folder", text = "Pick the Design folder: the one holding structure/ and nodes/. Your name is asked once and written beside every change." },
-  { target = "help", title = "Help is always here", text = "The guide for group leads and stage owners, the glossary, the journey of a node to a release, and this tour again." },
+  { target = "run-case", title = "Choose a case and a scenario", text = "Any case of the open design, and any scenario of it. A scenario is what happens in the flight: the mode it starts in, the faults, how long." },
+  { target = "run-fsw", title = "C or Rust flight software", text = "Both are built from the same pseudocode. The run keeps which one flew and its build, so a result can be traced to the sealed flight image." },
+  { target = "run-go", title = "Fly it", text = "The installed app flies the C or the Rust flight software and keeps the run; a page flies the Rust one in the browser and says by name what it cannot fly. A bad seed or duration is refused by name before anything flies; a flight the engine refuses says why." },
+  { target = "runs-table", title = "Every run, and what made it", text = "Choose a run to see its metrics, figures and report (open, print or keep), its export, the design it was made on (this one or another) and the flight image it flew." },
+  { target = "oils-go", title = "Soft OILS", text = "The same flight with the flight software firmware on the emulated flight computer (QEMU). It needs QEMU and the firmware; when one is missing the refusal names it. The run shows its CPU load and its worst-case margin to the deadline." },
+  { target = "sweep-key", title = "Sweep one setting", text = "Name an engine setting, a first and a last value and how many points: one flight for each, then a table and one metric plotted against the setting. A setting the engine does not read is refused by name before anything flies." },
+  { target = "campaign-pick", title = "Campaigns", text = "Monte Carlo and edge campaigns of the open design. Fly one (or its first few runs) as a child of the app, watch the runs done, then read each metric's verdict, the failing runs and the per-run metrics. One already in the store is shown, not flown again." },
 ]
 
-[tour.group-list]
-app = "group"
+[tour.flight]
+app = "flight"
 steps = [
-  { target = "groups", title = "The groups", text = "Every group of the design, with its nodes and the change requests waiting for it. Click yours." },
-  { target = "check-all", title = "Check the whole design", text = "Holds every group and node file to the structure rules, and names anything broken." },
+  { target = "flight-target", title = "Choose a target", text = "The C or the Rust flight software, as a host library or as Cortex-M firmware. A target whose compiler is not on this computer is refused by name." },
+  { target = "flight-build", title = "Build to try", text = "Writes the open design's flight software into a scratch folder of the app's store (never the repository's), compiles the target there and makes its checks. Nothing is sealed." },
+  { target = "flight-seal", title = "Seal the image", text = "The same build, kept: the image, its generated sources and the configuration blob of every scenario, each with its hash, and the checks made on it." },
+  { target = "flight-images", title = "Every sealed image", text = "Its build id, algorithms hash, files and checks, and who signed it. Choose one to read it, and to sign it with the key you opened in My work; a key the drive does not register is refused by name." },
 ]
 
-[tour.group-open]
-app = "group"
+[tour.variation]
+app = "variation"
 steps = [
-  { target = "tabs", title = "Your group", text = "Map: the nodes, their stages and what reads what; click a node to change it or issue it. Every change shows its impact first." },
-  { target = "[data-tab=\"People\"]", title = "People", text = "Add yourself as lead, your stage owners and authors. Names must be typed as they type them in the apps." },
-  { target = "[data-tab=\"Progress\"]", title = "Progress", text = "Every node's work, signatures, problems and evidence debt, and what changed since the last release." },
-  { target = "[data-tab=\"Assemble\"]", title = "Assemble", text = "The checks across your nodes, the stage signatures, and why each node is not yet confirmed." },
-  { target = "[data-tab=\"Release\"]", title = "Release", text = "Seal the group's release (only the lead), compare releases, re-issue a node, import node forms." },
+  { target = "var-id", title = "A variation of a case", text = "Name it, choose the case it varies and the scenario to fly it in. It is kept as a case file of its own (.tncase), in your folder; the design is never changed." },
+  { target = "var-key", title = "What it changes", text = "A row of the case (a value, or its range), a stated node of the design, or a run setting such as a flight software parameter (fsw.<name>). Anything else is refused by name and not taken." },
+  { target = "var-add", title = "Its impact on the design", text = "Each change is checked against the open design when it is added. Below: where each change acts, the closures and nodes that move, and every budget line before and after, worked out here against the design as it is." },
+  { target = "var-save", title = "Keep it", text = "Saved as <name>.tncase: its base case, the design it was made on and its changes. Open it again to see its impact on a later design." },
+  { target = "var-lines", title = "Fly it beside its base", text = "Its changes are listed here. Fly it, below: the base and the variation flown the same way, both runs tagged with the variation, and each KPI of the two compared. The installed app flies C, Rust or soft OILS on the emulated flight computer; a page that carries the engine flies the Rust flight software in the browser and keeps both runs there. What cannot fly is refused here by name." },
+]
+
+[tour.compare]
+app = "compare"
+steps = [
+  { target = "rel-designs", title = "Every released design", text = "The drive's released designs: the latest in design/, every earlier one in design/archive/, each with who released it and whether its signature holds. Open one, and Explore shows it in place of today's design: its tree, health map, runs and variations." },
+  { target = "rel-open-file", title = "Or a released design's file", text = "A design-<version>.tnrel (or any design file) from your computer, opened the same way." },
+  { target = "cmp-a", title = "Two designs side by side", text = "Choose the left and the right: the open design, a released one, or a design file you add. Then the case whose closures to compare." },
+  { target = "cmp-go", title = "What differs", text = "The group releases, the values node by node, the case rows, the closures and verdicts (each design judged as Explore, Health judges one) and the rows table by table, as tndb compare counts them. Nothing is changed." },
+]
+
+
+[tour.system]
+app = "system"
+steps = [
+  { target = "system-case", title = "Choose a case", text = "The budgets are read for one case at a time. Its requirements are the limits; the design loop's choice and its runs are the values." },
+  { target = "system-scenario", title = "Choose a scenario", text = "The pointing budget and the loop margins belong to a scenario. Mass, power, volume, the flight software and the declared loop belong to the case." },
+  { target = "system-evidence-file", title = "The runs and budget files", text = "The design does not hold them. The installed application serves them; as a page, open the evidence files. Without them every value says the evidence is not in the opened design, by name." },
+  { target = "system-lines", title = "Every line says where it comes from", text = "Each line gives its value, its limit (or says no limit is stated), the margin, a verdict in words, and its source: the file and the run, with a link to the design node. A number nothing measured is shown as not measured, and why." },
+]
+
+[tour.mywork-key]
+app = "mywork"
+steps = [
+  { target = "open-key", title = "Open your key file", text = "Who you are here is your key: choose your key file (a .tnkey). It is read on this computer and goes nowhere." },
+  { target = "key-passphrase", title = "Your passphrase", text = "Type the passphrase you chose when the key was made. A wrong one is refused by name and nothing is opened. The key is held in memory for this session only." },
+  { target = "key-remember", title = "Remember it on this computer", text = "Optional. Only the sealed key file, still locked, is kept in this browser, so next time you skip choosing the file. The passphrase is always asked." },
+]
+
+[tour.mywork]
+app = "mywork"
+with = ["release", "recover"]
+steps = [
+  { target = "mywork-next-open", title = "Your next step", text = "My work opens on the one thing that needs you first, named, with a button that opens the node." },
+  { target = "who-roles", title = "Your roles", text = "From the group files of the drive: the roles your key is registered for, and where each comes from. A key registered nowhere is told so by name." },
+  { target = "mywork-behind", title = "Your nodes that are behind", text = "The nodes you own that fail, are refused, blocked, open or unproven, worst first. Each has its one next step and a link to the node." },
+  { target = "mywork-unsigned", title = "Your nodes that are unsigned", text = "The nodes you own whose release no person has signed yet, each with the step that signs it." },
+  { target = "mywork-contracts", title = "Contract requests", text = "Every contract request addressed to you, from the node files of the drive: a contract a node you write reads has changed (acknowledge it on that node's page), a node engineer asks a change of a contract your group owns (answer it in System), and the changes you asked, with where each stands." },
+  { target = "mywork-requests", title = "Requests", text = "A node asked to be broken down, in a group you answer for or asked by you." },
+  { target = "dev-kind", title = "A request for the developer", text = "When the code must do something it cannot yet (a toolbox function, a port type, a picture or a check, a flight target, or a fault): choose the node it holds up, say what is needed and give its example. It is written into that node's file; the developer builds it in an application release, and until then the node says what it waits for." },
+  { target = "mywork-valve", title = "Releases waiting at your valve", text = "For the system engineer: each group release sealed after the design released last, which joins the next release of the design when it passes the integration checks." },
+  { target = "mywork-review", title = "The released design, reviewed", text = "The design released last as each of your roles looks at it: your nodes as you wrote them, your group and its base, the integration record and the flight images." },
+  { target = "mywork-decisions", title = "Decisions due", text = "For the programme manager: a released design the programme has not decided on yet." },
+  { target = "key-close", title = "Close your key", text = "Forgets the opened key from memory. Closing the page does the same." },
+]
+
+[tour.system-edit]
+app = "work"
+with = ["seal", "release", "recover"]
+steps = [
+  { target = "sys-group", title = "The group", text = "The groups whose frame your key is registered to set: you are their subsystem engineer, or the system engineer. A key that is registered for none is told so by name." },
+  { target = "sys-mounts", title = "Mounts", text = "One per line: the block of today's design it mounts on, what passes through that contract, and its version. Under the form, a list shows what the change does before anything is written; a line marked Stops it must be put right first." },
+  { target = "sys-apply", title = "Set the frame", text = "Writes the group file with one new revision, or nothing. Today's design is built from sealed releases, so the frame shows in it from the group's next release." },
+  { target = "assign-node", title = "Give a node to an engineer", text = "Each node has one writer. Giving it writes the group file and the node file together, or neither; a node that already carries a signature is not taken from its signer." },
+  { target = "contract-node", title = "Change a contract", text = "A contract is what a node answers: its unit and its range. Choose the node and its output, state the new unit or range and say what changed and why. Under the form, the version it rises to and every node that reads it are named before anything is written." },
+  { target = "contract-apply", title = "Write the contract change", text = "Writes the group file, the node and each reader's request together, each with a revision, or none of them (a file someone has open stops it, by name). Each reader's page shows the change until the reader acknowledges it." },
+  { target = "seal-version", title = "The version to seal", text = "MAJOR.MINOR: the application proposes the next after the group's newest release. A release that exists is never replaced." },
+  { target = "seal-believed", title = "The release notes", text = "What the group believed, what it tested and what it now knows: a de-risking record that goes into the seal beside your signature." },
+  { target = "seal-apply", title = "Seal the group", text = "Writes releases/<group>-<version>.tnrel with every node as its engineer last signed it, signed with your key. It is refused by name while a node is unsigned, behind, waiting for its checker or for a reader's acknowledgement. The installed app then rebuilds today's design with it; the page says it needs the app." },
+  { target = "base-changes", title = "Its base", text = "The released design the group's work is based on. When a new design is released, what moved under the group is named, each input that changed in meaning for its node engineer, and the base is updated with one revision." },
+  { target = "issue-sheet", title = "Issue nodes", text = "The breakdown of the branch: one node a line, its id, name, the node it sits under, what it answers, its node engineer and its method (the last two optional). Each is written as its own file, every one or none; an id taken or a person not registered is refused by name." },
+  { target = "breakdown-sheet", title = "Break a node down", text = "A node asked to be broken down becomes its children: its method is kept as its estimate and its cases are run against them. Whether they reproduce it is shown case by case below. The other answer is a new group mounted on the node." },
+  { target = "release-checks", title = "The integration checks", text = "Each check of the release on today's design, with what it found: the seals, the base, every method and its cases, the ranges, the loop, the evidence, the breakdowns, the red marks and the answers. One refused refuses the release whole, by name." },
+  { target = "release-apply", title = "Release the design", text = "The system engineer releases it in the installed application: the signed file with its integration record, the flight images built from it into design/flight/, the release before it archived, NOTES.md and readable/. Every file or none." },
+  { target = "rerelease-from", title = "Release a good design again", text = "When a released design is wrong, every earlier one is in design/archive/: the system engineer chooses the last good one, gives it a new version and says why. It goes out again with its flight images, the wrong one goes to the archive, and NOTES.md says why." },
+  { target = "release-table", title = "Who sealed what", text = "Every release of the drive, checked now: who sealed it, when, which version, whether its signature holds through the group's registry, and the notes it carries. Anyone with the drive open sees it." },
+  { target = "sys-unchanged", title = "Since each signature", text = "Each signed node of the group, unchanged since its last signature or changed since. A node you expected to move that reads unchanged may have been saved by downloading: its file is in its engineer's Downloads folder, named." },
+  { target = "start-id", title = "Start a group", text = "A new group's id, name, the group it mounts under and its mount. Starting it writes groups/<id>/ in the drive's layout, with you as its subsystem engineer." },
+  { target = "start-apply", title = "Start group", text = "Writes the new folder and group file, or nothing: if any part fails, no folder is left behind." },
+]
+
+[tour.node-edit]
+app = "work"
+with = ["seal", "release", "recover"]
+steps = [
+  { target = "node-edit-open", title = "Write this node", text = "Only the node engineer the group file names writes a node. Opening it for writing takes it for you alone: a marker beside the file tells everyone else who holds it, and a second writer is stopped by your name." },
+  { target = "node-undo", title = "Undo and redo", text = "Every change is checked as you type and kept at once in this browser, so a closed page or a crash loses nothing. Undo takes back the last change, and the check it fixed comes back." },
+  { target = "node-save", title = "Save a revision", text = "Writes the node's file in place as a new revision, reads it back and checks it. If the file changed on the drive meanwhile, nothing is overwritten." },
+  { target = "contract-ask", title = "Contract changes", text = "When the owner of a node you read changes its contract, the change shows here (and on the node's page before you open it) until you acknowledge it. The group cannot be sealed while one waits; you may also ask for a change of a contract you read." },
+  { target = "breakdown-ask", title = "Ask for it to be broken down", text = "When one node is not enough, say why and into what: the request is saved in the node's file, and its subsystem engineer answers by breaking it down or mounting a new group on it." },
+  { target = "node-download", title = "Save by downloading", text = "When the drive cannot be written, the node can be saved as one file in your Downloads folder, named after it, with your changes as a revision: put it in its place on the drive when the drive is back. If the drive cannot be reached at all, a save says so by name: your changes are kept in this browser, nothing is lost, only delayed." },
+  { target = "node-sign-statement", title = "What you sign", text = "A sentence that goes into the signature beside your name. When the node's engineer is away, their deputy signs it for them, in their role." },
+  { target = "node-sign", title = "Sign the day's work", text = "Signs what is saved with your key, when its checks pass. The signature is in the node's file and is checked against the group's registry; if the node changes afterwards, it says it no longer holds." },
+  { target = "node-close", title = "Close the node", text = "Lets go of the node so the next person may write it." },
+]
+
+[tour.data-in]
+app = "datain"
+with = ["work"]
+steps = [
+  { target = "node-save", title = "One next step, named", text = "Under the toolbar, the next step for this node: Fix 3 checks, Save revision 5, Sign revision 4. Each check below it says in plain words where it is and what to do." },
+  { target = "di-formula", title = "A formula, as written", text = "Type it as it is in the paper or your notes: y = a * x^2 + b. Its inputs are found and drawn, each unit is asked, and the method is written and checked; units that do not agree are named." },
+  { target = "di-value", title = "A number with its unit", text = "550 km, 30 mN m s, 0.01 deg: converted to the node's unit. Unsure? A range, 2e-13 to 9e-12, or a spread, 0.8 ± 10%. Its source after a ;." },
+  { target = "di-table", title = "A table, or a CSV", text = "Paste the cells of a worked example, or open a CSV of your own results: each row becomes a test vector in SI, marked with where it comes from, and is tried on the method at once." },
+  { target = "di-lookup", title = "A lookup table", text = "A table of figures from a datasheet or a catalogue: a header row, a units row, one row per part. Each figure is kept in SI with its unit and its source, in the node's content; a figure without its unit, a key given twice or a cell that is not a number is refused by name." },
+  { target = "di-source-file", title = "A source beside the node", text = "A PDF, a picture, a datasheet, or the script that made your results: kept in the node's file and listed on its page." },
+  { target = "di-similar", title = "Start from something close", text = "A similar node of today's design: its method, ports and explanation are copied into the fields still empty. Never its value, its belief record or its signatures." },
+  { target = "node-live-case", title = "Live in today's design", text = "As you edit, the node's answer and every node and closure it moves are worked out in today's design. Nothing is written to the design." },
+  { target = "node-undo", title = "Nothing is lost", text = "Each thing brought in is one change: Undo takes it back. It is kept in this browser until you save a revision." },
+]
+
+[tour.programme]
+app = "release"
+with = ["recover"]
+steps = [
+  { target = "decision-table", title = "The programme's decisions", text = "Each decision on a released design: its kind, what was decided and why, who signed it, the programme release it is sealed in, and whether it is in force or was taken back." },
+  { target = "decide-kind", title = "Decide", text = "A gate, a risk, a case or KPI, a margin policy, a new case; or take back a decision in force. Each says why." },
+  { target = "decide-apply", title = "Sign and seal", text = "Writes the decision as a node of the programme's branch, signed with your key as the programme manager, and seals the branch with it; every file or none. It goes into the next design release through the main valve." },
+  { target = "programme-health", title = "Mission health", text = "Each case's KPIs, closed or not, with their margins, by analysis and by evidence, worked out on today's design. What the design does not hold yet, such as cost and price, or a case's customer, is named as absent." },
+  { target = "programme-gates", title = "Gates", text = "The gates the programme has decided, on which design. The order lifecycle's criteria are not on the drive yet, and it says so." },
+  { target = "programme-risks", title = "Risks", text = "The programme's risk decisions, and the belief each node records: what was believed, and whether a test broke it, held it, or has not been run." },
+  { target = "programme-org", title = "The organisation", text = "From the group files: each person, their group and role, their deputy, and the nodes they write." },
 ]

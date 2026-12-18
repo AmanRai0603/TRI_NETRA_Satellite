@@ -1,0 +1,124 @@
+agent,date,stage,kind,tier,policy_tier,tokens,tool_uses,minutes,checked,description
+abd1a3a477e0e99ac,2026-10-06,S6,run,deep,light,256105,169,442.3,,S6 step 5 full parity
+a2d7ab1b28607f3f9,2026-10-07,S7,transcribe,deep,standard,739214,281,168.9,,"S7.3b-e atmosphere, ephemeris, gravity"
+a3479c724f649021f,2026-10-07,S7,code,deep,standard,727283,238,118.7,,S7.2 translator groundwork
+a4c5cbc9eb5011f5f,2026-10-07,S6,code,deep,standard,287013,152,83.5,,S6 step 6 flight image
+a4d90ad2dad3feb97,2026-10-07,S7,decide,deep,deep,338511,100,38.1,,S7 inventory of code relations
+a852bdbd39715a395,2026-10-07,S7,migrate,deep,standard,0,0,0.0,,S7.8-S7.10 sensors and star tracker
+a910e13c5cac1645d,2026-10-07,S7,migrate,deep,standard,315388,163,118.7,,Resume S7.6-S7.7 after restart
+ab8cc22a58a9cdc12,2026-10-07,S7,migrate,deep,standard,266669,124,137.6,,S7.1b reclassify non-relations
+abb315627a8259961,2026-10-07,S7,migrate,deep,standard,428468,182,89.5,,S7.4-S7.5 disturbances and plant
+ac0eabcb5bcbf0c8e,2026-10-07,S7,transcribe,deep,standard,620626,266,251.0,,"S7.2b+S7.3 data, time, frames, IGRF"
+af57719e1548964d3,2026-10-07,S7,migrate,deep,standard,0,0,0.0,,S7.6-S7.7 orbit forces and actuators
+a0a81a4b009c4bc17,2026-10-08,S7,code,deep,standard,323937,204,171.9,,Resume S7.13 flight parameters
+a0ec51dc2378c75cb,2026-10-08,S7,run,deep,light,0,0,0.0,,Verify S7.8-S7.9 after restart
+a1b641d0364b8e2df,2026-10-08,S7,migrate,deep,standard,753554,349,273.2,,S7.10 star-tracker chain
+a20509db53d4e6331,2026-10-08,S7,code,deep,standard,0,0,0.0,,S7.13 flight parameters
+a2dcccbd283c78977,2026-10-08,S7,migrate,deep,standard,0,0,0.0,,"S7.15 sizing, floquet, loop rules"
+a9c9e27480bbcd816,2026-10-08,S7,migrate,deep,standard,636308,277,196.8,,S7.14 power/jitter/pointing + metrics
+a9d90c3576598c973,2026-10-08,S7,migrate,deep,standard,584906,267,299.4,,S7.11-S7.12 descriptors and codecs
+a1efe8e8fe7d84450,2026-10-09,S7,migrate,deep,standard,439699,506,275.6,,S7.17 twin flies generated code
+a26778aca90b3444f,2026-10-09,S7,unclassified,deep,,100553,34,116.3,,Finish S7.18 in its worktree
+a2bdd83f1a9be7e95,2026-10-09,S7,unclassified,deep,,256435,160,115.9,,Finish S7.15 after usage limit
+a593efe94c5250c02,2026-10-09,S7,migrate,deep,standard,0,0,0.0,,S7.18 twin opens the database
+a675c14dde030c773,2026-10-09,S7,migrate,deep,standard,678912,365,180.1,,S7.19 boundary check and wiring
+a6bd5600f6b5d8075,2026-10-09,S7,migrate,deep,standard,566896,285,168.3,,S7.15b Floquet into the design
+a8b7aaca7cbc38826,2026-10-09,S7,code,deep,standard,335316,182,108.6,,S7.16 fold generated crates
+ab313b4c7d650defa,2026-10-09,S7,migrate,deep,standard,0,0,0.0,,S7.19b clear the 20 exceptions
+ad9bf6324268e05c2,2026-10-09,S7,migrate,deep,standard,356532,204,150.9,,Finish S7.19b with twin switches
+a83169540ba192279,2026-10-10,,watch,deep,light,0,0,0.0,,Babysit the twin re-fly
+abb5bd7ff4ba25a4b,2026-10-10,,code,deep,standard,461858,276,146.3,,Speed up generated MATLAB code
+a11805d61ec083044,2026-11-06,S7,watch,light,light,79106,16,21.0,,watch: S7 twin re-fly to the end
+a25f243c96aa6fbb2,2026-11-06,S11,code,standard,standard,52496,67,63.7,,code: campaign cross-machine tolerance and the python-tests failures
+a28e4bdc8ac6c488b,2026-11-06,S11,code,standard,standard,0,0,0.0,,code: S11.4b F3 F1 F10 tick time and rate groups
+a29cd0e1b14f7c46d,2026-11-06,S11,code,standard,standard,0,0,0.0,,code: S11.7 device models
+a370ea8e05e64aad0,2026-11-06,S11,code,standard,standard,59839,45,53.2,,code: S11.3 TS11 golden table
+a8253bb44e4b09b8e,2026-11-06,S11,code,standard,standard,128569,91,72.2,,code: S11.12 P5 orbit step and S11.15 TS17 oracles
+a9578668c91eda6e3,2026-11-06,S11,decide,standard,deep,183051,100,11.7,,decide-prep: S11 inventory draft
+a9c4be999adfe11d0,2026-11-06,S11,code,standard,standard,63423,74,103.2,,code: S11 magnetic PD factor and DR-vv-003
+aa8dc41a08452d687,2026-11-06,S11,code,standard,standard,44463,25,54.0,,code: S11.2 decision records into the design
+aaa6b98a246c03e48,2026-11-06,S11,code,standard,standard,374378,11,17.6,,code: S11.5 F2/G3 F5 G4 gyro chain
+ab2d49b1a0cce6c5e,2026-11-06,S11,code,standard,standard,53997,45,63.1,,code: parity gate campaign comparison by machine fingerprint
+abca20bfc1e756bdb,2026-11-06,S11,code,standard,standard,419619,239,144.7,,code: S11.6 F4 G1 G2 G6 TS3 estimator allocation gains
+ac298b8088a1c6e76,2026-11-06,S11,code,standard,standard,131841,85,75.1,,code: S11.13 soft OILS O2 O12 O19 O20 O21
+ad03ed8402e555792,2026-11-06,S11,code,standard,standard,97202,75,91.4,,code: S11 parity differences after the tick fixes
+af06edbe2d843f0ac,2026-11-06,S11,code,standard,standard,330570,129,67.5,,code: S11.4a TS4 fault rig gyro reset clock jitter
+aff0743acce602d1a,2026-11-06,S11,code,standard,standard,338377,193,120.7,,code: S11.8 power and sizing
+a16fc5908fcd1e55c,2026-11-07,S11,run,light,light,231911,453,3621.2,,"run: S11.16 regenerate, re-fly, gates"
+a1b3a17225611683a,2026-11-07,S11,code,standard,standard,86068,2,0.4,,code: S11.10 ledger texts A3 A2
+a43ba86fdb86e636e,2026-11-07,S11,code,standard,standard,27720,19,1.0,,code: S11.11 E1 parity directions
+a64e0f70c57462461,2026-11-07,S11,code,standard,standard,326024,176,93.5,,code: S11.14 O11 bus faults
+a81b3a73271e7c42c,2026-11-07,S11,code,standard,standard,212386,5,1.9,,code: S11.10 follow-up and S11.11 E6
+aee1b16f414efcc5b,2026-11-07,S11,code,standard,standard,106470,85,117.2,,code: S11.9 inertia dispersion A5
+af2c8ad2eae275add,2026-11-07,S11,code,standard,standard,217162,33,69.5,,code: S11.10 verdicts A7 A1
+af9bdecb955abe27b,2026-11-07,S11,code,standard,standard,183805,130,71.9,,"code: pre-S11.16 loop lever, srp, guard"
+a3e2e15883b8c9f81,2026-11-09,S11,code,standard,standard,164320,139,272.0,,code: S11.16 gate failures triage and fix
+a6489f33b8de9d8f5,2026-11-10,S11,run,light,light,0,0,0.0,,run: S11.17 counts and tables
+a0bba478472d10088,2026-11-12,S12,code,standard,standard,145325,69,134.4,ok,code: S12.3 analytic oracles TS1 P4
+a0e199d570d35244c,2026-11-12,S12,code,standard,standard,575822,559,609.1,ok,code: S12.4 truth Earth frame
+a377a5e24fff2d3f8,2026-11-12,S12,page,deep,standard,169949,65,8.0,,"inventory: S12 requirements, Y3, vectors"
+a3de7132ce0945cb7,2026-11-12,S12,code,standard,standard,64302,47,135.5,ok,code: S12.11 P8a P8b propagator fixes
+a50cc7ed526502365,2026-11-12,S12,code,standard,standard,68585,16,125.2,ok,code: S12.4 E14 epoch span (split guard)
+a5cde2b694fcdd698,2026-11-12,S12,code,standard,standard,199904,163,171.7,ok,code: S12.2 data transcription
+a77d0da65232e7502,2026-11-12,S12,decide,deep,deep,192075,79,11.0,,"inventory: S12 frames, fields, env"
+aba665c396e4ae866,2026-11-12,S12,code,standard,standard,104170,62,158.4,ok,code: S12.1 decision records
+af999031910ebeb68,2026-11-12,S12,decide,deep,deep,192974,69,10.4,,"inventory: S12 propagator, V1, TS1"
+aabb589e41283e56a,2026-11-13,S12,code,standard,standard,0,0,0.0,ok,"code: S12.6 IGRF-14, E10, TS1(f)"
+acea199c4a8bf7cc0,2026-11-13,S12,code,standard,standard,628880,26,187.3,ok,code: S12.5 onboard frames and E2
+abfbf3b668bff5645,2026-11-14,S12,unclassified,standard,,275100,207,370.5,ok,S12.8 EGM2008 20x20 in POP
+af99f64131da1be1b,2026-11-14,S12,code,standard,standard,0,0,0.0,ok,"code: S12.7 E5 field error, E8 interpolation"
+aa8a6017c793a2040,2026-11-15,S12,unclassified,standard,,0,0,0.0,ok,S12.9 space weather
+a87f26b5ae41a622e,2026-11-29,S12,code,deep,standard,340324,190,305.4,,code: S12.10a E13 E11 albedo rings and fine eclipse
+ac5404842efaec458,2026-11-29,S12,code,standard,standard,232047,150,391.8,,code: S12.10b E12 P12 mean-Sun LTAN and mean-element start
+a3f888dbf86277642,2026-11-30,S12,code,standard,standard,0,0,0.0,,code: S12.13b jb2008 dtsub stated tolerance
+a894da4a85fe10e6b,2026-11-30,S12,code,standard,standard,416586,246,308.2,,code: S12.12 requirements Y14 Y15 Y17 Y18
+aa888024f09d7cd79,2026-11-30,S12,code,standard,standard,240627,136,328.2,,code: S12.13 Y3 mass coil bound growth electronics
+afbc9e096d057ff5d,2026-11-30,S12,code,standard,standard,317514,170,380.2,,code: S12.10c P10 E15 facet drag and thermospheric wind
+a0bf4146766649477,2026-12-01,S12,unclassified,standard,,264032,141,245.1,,S12.15 environment scenarios
+a0f934a6f444d8b74,2026-12-01,S12,code,standard,standard,74467,78,268.9,,S12.14b JB2008 day-of-year fix
+a44cdcacfd33ef10f,2026-12-01,S12,unclassified,standard,,252809,237,325.9,,S12.14 V1 environment references
+a48c790daf1ffc01f,2026-12-01,S12,unclassified,standard,,125869,101,331.5,,S12.14 PV physics vectors
+af58b6a7b2ff5b24d,2026-12-01,S12,watch,light,light,147697,81,243.1,,S12.16-17 re-fly and counts
+aaee5aa1b4d314308,2026-12-02,S12,watch,light,light,68348,55,230.5,,S12.16-17 finish (relaunch)
+ac043b147cc503b9f,2026-12-02,S12,run,light,light,0,0,0.0,,"S12.16-17 finish: tables, zip, gates"
+a06f4cbcddbfc32d1,2026-12-04,S13,unclassified,standard,,348179,224,261.1,,S13.5 estimator items
+a3fff9b565d710d5a,2026-12-04,S13,unclassified,standard,,88217,36,25.0,,S13.1 record 18 decisions
+a57cfb687bfb16113,2026-12-04,S13,decide,standard,deep,117415,29,4.2,,"S13 inventory A: margins, statistics"
+a600e5f6858d921c4,2026-12-04,S13,code,standard,standard,135808,41,6.6,,"S13 inventory B: referents, tests"
+aafe576323852b751,2026-12-04,S13,unclassified,standard,,285318,173,259.5,,S13.2 statistics core
+ae5f656738724aa21,2026-12-04,S12,run,standard,light,245686,190,657.9,,"S12.19 requirements stated, loop re-run"
+a06a3fe1ab2ee8781,2026-12-05,S13,unclassified,standard,,198428,98,49.2,,S13.7 margins T1
+a1282c4c2221cea61,2026-12-05,S13,code,deep,standard,122677,188,151.3,,S13.10 robustness and stats tests
+a200411e3bd3eb9ad,2026-12-05,S13,run,standard,light,141395,136,356.3,,S13.4 campaigns
+a407a1662ab79e44d,2026-12-05,S13,migrate,deep,standard,345611,160,123.5,,S13.6 pointing budget
+a5bdce79fe2766c22,2026-12-05,S13,unclassified,deep,,233886,103,66.1,,S13.8 scenarios
+a780c3db42351cbfe,2026-12-05,S13,unclassified,standard,,111512,60,76.3,,S13.3 verdict plumbing
+a8a3e8d69f061d4ed,2026-12-05,S13,watch,standard,light,75760,64,161.6,,Re-fly merged S13.2+S13.5
+a8efc32ad7aa827f1,2026-12-05,S13,code,standard,standard,140336,83,54.9,,S13.11 OEM and readers
+a95268436e1388ae6,2026-12-05,S13,unclassified,deep,,292933,91,50.4,,S13.13 credibility T3/A13
+a9cf02de993c17061,2026-12-05,S13,unclassified,deep,,362521,142,110.2,,S13.12 referents
+ae5289686631d7a50,2026-12-05,S13,unclassified,deep,,365201,197,290.2,,S13.9 sensitivity and search
+a105a207d9e4df4cb,2026-12-06,S8,decide,deep,deep,108205,23,1.9,,S8 inventory A: frontend
+aadbd72c16758f379,2026-12-06,S8,decide,deep,deep,127525,38,2.2,,S8 inventory B: backend
+a065eac901741ab45,2026-12-07,S8,run,standard,light,189972,74,46.0,,S8.6b campaigns and OILS in app
+a090569f37ee9a29f,2026-12-07,S8,unclassified,standard,,171114,86,42.3,,S8.8 System budgets view
+a2908d51d7fb147f3,2026-12-07,S8,unclassified,standard,,323691,94,134.8,,S8.11b workflows W4-W5
+a2cdcaae1dde22291,2026-12-07,S8,unclassified,standard,,109656,61,99.6,,S8.1 decisions and example group
+a3c93e357a492f9cc,2026-12-07,S8,unclassified,deep,,177810,167,55.9,,S8.13 data intake and ease of use
+a3ecc85af85ceda4b,2026-12-07,S8,page,standard,standard,128978,51,10.7,,S8.2 the application shell
+a45fff2e0d871a38a,2026-12-07,S8,run,standard,light,253357,118,74.9,,S8.6a campaigns in the engine
+a5e904570a100a391,2026-12-07,S8,unclassified,standard,,136062,59,20.6,,S8.3 the See workspace
+a6784162f88f4bbef,2026-12-07,S8,unclassified,deep,,118589,122,33.1,,S8.7 variations and impact
+a6bb52fad90f5e4b7,2026-12-07,S8,code,deep,standard,96273,200,47.6,,S8.14 engine in WebAssembly
+a81987b0c83bbf5d8,2026-12-07,S8,unclassified,deep,,290737,217,73.8,,S8.12 workflows W6-W13
+a880d52956b8c2248,2026-12-07,S8,code,standard,standard,212270,14,3.7,,S8.9 flight build in the app
+a910469878566b693,2026-12-07,S8,unclassified,standard,,158937,71,31.4,,"S8.10 keys, roles, My work"
+aab8b5f3260ffc1e6,2026-12-07,S8,run,standard,light,135170,49,13.8,,S8.5 Run a case in the app
+ab6cbcd0f5bc2529b,2026-12-07,S13,unclassified,standard,,248502,157,63.0,,S13.16 owner answers: code
+ad8e654710455eaae,2026-12-07,S8,unclassified,standard,,329439,137,54.2,,S8.11a workflows W1-W3
+af7afd9464ae70dff,2026-12-07,S8,page,standard,standard,313203,150,48.9,,S8.4 health map in the page
+a0d64e8390293cc0d,2026-12-08,S8,unclassified,deep,,92060,283,80.7,,"S8.15b owed: workflows, Programme"
+a52abf1c9ab965ced,2026-12-08,S8,run,deep,light,339849,160,170.3,,"S8.16 removals, gates, report"
+ac29ccb4d8395bd0e,2026-12-08,S8,page,deep,standard,97922,166,46.1,,"S8.15b owed: page run, Explore"
+ac454550885fd44fb,2026-12-08,S8,unclassified,deep,,279563,178,102.6,,"S8.12b workflows W8-W10, W12, W13"
+ae55e34277a3f203e,2026-12-08,S8,unclassified,deep,,142525,206,60.3,,S8.15 CI drives every done-when

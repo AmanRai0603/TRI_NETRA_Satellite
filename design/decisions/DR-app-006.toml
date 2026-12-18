@@ -1,0 +1,30 @@
+schema = "trinetra-decision/1"
+id = "DR-app-006"
+decisions = []
+title = "Installers"
+group = "design"
+parent = "gb"
+owner_team = "design"
+status = "proposed"
+owner_question = 6
+owner_question_stage = "S8"
+stated_by_owner = "stated by the owner in session, 7 Dec 2026 ('go on defaults'): the developer's default of docs/S8_INVENTORY.md section 2, D6; no key exists yet, so the signature is empty"
+items = ["S8.1", "D6"]
+context = "docs/S8_INVENTORY.md section 2, D6: Installers."
+current = "zipped kits (tools/kit.py), macOS app, wheel"
+choice = "Keep the zipped kits and the wheel for 2.0; no MSI, dmg or deb. Stated by the owner in session, 7 Dec 2026 (the developer's default; unsigned)."
+rationale = "The owner said 'go on defaults'; the default is the developer's recommendation in the inventory."
+consequences = "No OS installer is built."
+sets = ["no design change; the S8 steps build on this choice (docs/S8_INVENTORY.md section 3)"]
+revisit_when = "the owner states otherwise"
+signature = {}
+
+[[option]]
+name = "the default: Keep the zipped kits and the wheel for 2"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = ""
+
+[[option]]
+name = "an OS installer per platform"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = "cost without a user need before the first release"

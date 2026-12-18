@@ -1,0 +1,113 @@
+## The absolute pointing error budget of a flown fine-pointing scenario (ECSS-E-ST-60-10C's contributors), with each term's
+## error class and the combination rule of ECSS-E-HB-60-10A (DR-pnt-001, owner question 3, the developer's proposed
+## default, unsigned): biases add linearly, random terms add in quadrature, periodic terms add at their peak, and the three
+## are summed. The flown APE holds knowledge and control together (and what the loop flies of the star tracker's mount
+## residual and latency, the aberration of starlight, the onboard nutation and the onboard orbit), so the total adds to it
+## only what the loop does not fly: the payload's alignment (gp_2, a bias), the thermal distortion (gp_3, the case's
+## pointing.et, periodic over the orbit: at its peak it adds as a bias would) and the rotors' jitter (gp_4, periodic at the
+## rotors' speeds, its amplitude the peak). The flown term is a statistic of the whole loop at p99.73 and is classed random:
+## it is the only random term, so it adds to the rest as it is. Every angle is a plain number in degrees, as the page
+## states it, p99.73 across the boresight; a term nobody states is nan, and a budget with one is incomplete: it never closes
+## on a guess (DR-pnt-002: the developer proposes no allocation). A stated relative pointing requirement (req.rpe) with its
+## window gives the RPE row, the flown RPE over that window against it.
+## The developer's transcription (S7.14), the classes and the RPE row S13.6; unsigned.
+module pntbudget
+
+## How a budget stands against the requirement: a term not stated (incomplete), its total within req.ape (closes), or
+## not (open).
+choice BudgetVerdict = incomplete, closes, open
+
+## A term's error class (ECSS-E-HB-60-10A): a bias (constant over the judged interval: adds linearly), random (adds in
+## quadrature with the other random terms), periodic (adds at its peak, linearly).
+choice ErrorClass = bias, random, periodic
+
+## The most terms a combination takes.
+const PB_NT = 8
+
+## gp_0, the knowledge contribution: the flown absolute knowledge error across the boresight, ake [deg].
+fn pointing_knowledge(ake: real[1] in 0 .. 1) -> e_k: real[1]
+    e_k = ake
+end
+
+## gp_1, the control contribution, inferred from the flown loop: the flown APE ape [deg] with the knowledge ake [deg]
+## removed in quadrature, sqrt(max(ape^2 - ake^2, 0)). It assumes the two independent (a control error channel would
+## measure it); it is reported, never added: the flown APE holds both.
+fn pointing_control(ape: real[1] in 0 .. 1, ake: real[1] in 0 .. 1) -> e_c: real[1]
+    e_c = sqrt(max(ape*ape - ake*ake, 0))
+end
+
+## gp_2, the alignment contribution: the payload's alignment to the star tracker as the product states it
+## (payload_alignment_rad) [rad], in degrees.
+fn pointing_alignment(a: real[1] in 0 .. 0.01) -> e_a: real[1]
+    e_a = a*(180.0/pi)
+end
+
+## gp_4 as the budget takes it: the rotors' jitter metric j [arcsec] in degrees.
+fn pointing_jitter(j: real[1] in 0 .. 10) -> e_j: real[1]
+    e_j = j/3600.0
+end
+
+## The first n terms e [deg] combined by their classes cls (ECSS-E-HB-60-10A): the biases summed, the random terms' root
+## sum square, the periodic terms' peaks summed, and the three added. nan when any of the n terms is nan (a term not
+## stated); 0 for no term.
+fn pointing_combine(n: int in 0 .. 8, e: real[1][PB_NT] in 0 .. 1, cls: ErrorClass[PB_NT]) -> total: real[1]
+    let b: real[1] = 0
+    let r2: real[1] = 0
+    let p: real[1] = 0
+    let unknown = false
+    for i in 0 .. n
+        if isnan(e[i])
+            unknown = true
+        elif cls[i] == ErrorClass.bias
+            b = b + e[i]
+        elif cls[i] == ErrorClass.random
+            r2 = r2 + e[i]*e[i]
+        else
+            p = p + e[i]
+        end
+    end
+    total = b + sqrt(r2) + p
+    if unknown
+        total = nan
+    end
+end
+
+## The budget against the requirement req [deg]: the total of the flown APE ape (random), the alignment e_a (bias), the
+## thermal distortion e_t (periodic) and the jitter e_j (periodic) by their classes; the room req.ape leaves for the
+## alignment and the thermal distortion together once the flown loop and the jitter are in, req - ape - e_j (the two add
+## linearly, so the room is a difference), never below 0; and the verdict.
+fn pointing_budget(ape: real[1] in 0 .. 1, e_a: real[1] in 0 .. 0.1, e_t: real[1] in 0 .. 0.1, e_j: real[1] in 0 .. 0.01, \
+                   req: real[1] in 0.001 .. 1) -> (total: real[1], room: real[1], verdict: BudgetVerdict)
+    let e: real[1][PB_NT] = [ape, e_a, e_t, e_j, 0.0, 0.0, 0.0, 0.0]
+    let cls: ErrorClass[PB_NT] = [ErrorClass.random, ErrorClass.bias, ErrorClass.periodic, ErrorClass.periodic, \
+                                  ErrorClass.bias, ErrorClass.bias, ErrorClass.bias, ErrorClass.bias]
+    total = pointing_combine(4, e, cls)
+    room = req - ape - e_j
+    if room < 0
+        room = 0
+    end
+    verdict = BudgetVerdict.open
+    if isnan(ape) or isnan(e_a) or isnan(e_t) or isnan(e_j)
+        verdict = BudgetVerdict.incomplete
+    elif total <= req
+        verdict = BudgetVerdict.closes
+    end
+end
+
+## gp_5, the APE budget total of the design's five contributors terms [rad]: knowledge (gp_0) and control (gp_1), the
+## flown loop's, random; alignment (gp_2), a bias; thermal distortion (gp_3) and jitter (gp_4), periodic. 1.0.0 took the
+## root sum square of all five (every contributor independent and random).
+fn gp_5(terms: real[rad][5] in 0 .. 0.1) -> APE: real[rad]
+    APE = sqrt(terms[0]*terms[0] + terms[1]*terms[1]) + terms[2] + terms[3] + terms[4]
+end
+
+## The RPE row: the flown relative pointing error rpe [deg] over the stated window window_s [s] against the stated
+## requirement req [deg]: incomplete when either is not stated (or nothing was flown), closes when within it, else open.
+fn pointing_rpe(rpe: real[1] in 0 .. 1, req: real[1] in 0 .. 1, window_s: real[1] in 0.1 .. 100000) -> verdict: BudgetVerdict
+    verdict = BudgetVerdict.open
+    if isnan(rpe) or isnan(req) or isnan(window_s)
+        verdict = BudgetVerdict.incomplete
+    elif rpe <= req
+        verdict = BudgetVerdict.closes
+    end
+end

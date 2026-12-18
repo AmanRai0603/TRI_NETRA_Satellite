@@ -4,7 +4,9 @@ what the latest stored result says.
 
 A stated requirement (a `req.*` row of a case with a value) is checked in one of four ways:
   flight   a scenario flown on that case judges a metric against it (requirement = "req.x");
-           the latest stored run of that scenario gives the value and the verdict
+           the latest stored run of that scenario gives the value and the verdict, unless a Monte Carlo campaign
+           flew the scenario: then the verdict is the campaign's over its runs, at the level the requirement is
+           read by (S13.3, A10: 20 of 24 runs is not "met")
   design   the design loop's selection keeps the selected family's budget within it
            (req.mass, req.vol: store/pipeline/<case>/selection.json)
   modes    the design loop flies each mission mode with the selected family and judges the
@@ -18,6 +20,10 @@ it judges (a requirement or a scenario limit) or says why it only reports (diagn
     python3 tools/trace.py --check   refuse (exit 1) an undecided metric, a requirement key the case
                                      does not have, or a stated requirement nothing checks
 
+A refusal the owner keeps open by name (docs/OPEN_FINDINGS.toml, check "trace", tools/open_findings.py) is still printed
+as REFUSED, with the entry beside it, and does not fail --check; a requirement not met that an entry names is still
+"not met" in the matrix, with the entry beside it. An entry that names nothing trace finds (stale) fails --check.
+
 Copyright (c) 2026 Agastya. All rights reserved.
 """
 import argparse
@@ -25,6 +31,8 @@ import json
 import math
 import sys
 
+import open_findings
+import verdict
 from common import ROOT, case_rows, write_json, write_text
 
 DATA = ROOT / "matlab_sils" / "data"
@@ -61,6 +69,40 @@ def latest(scenario):
             "engine_source": m.get("engine_source")}
 
 
+CAMPAIGNS = STORE / "results_engine" / "campaigns"
+
+
+def campaigns():
+    """The stored Monte Carlo campaigns' summaries (an edge campaign flies corners, not a sample: it states no probability)."""
+    out = []
+    for f in sorted(CAMPAIGNS.glob("*/summary.json")):
+        s = json.loads(f.read_text())
+        if s.get("type") == "montecarlo" and s.get("per_run"):
+            out.append(s)
+    return out
+
+
+def campaign_verdict(s, metric_id, rows, sense="<="):
+    """The verdict of a requirement over a campaign's runs (A10), not over one nominal run: the design's (verdict.py), at the level
+    and by the interpretation the requirement is read by (engine_campaigns.level_for: the case's, else the design's default for the
+    metric's kind) and the confidence the case states, else the design's. A run with no pass for the metric (it did not fly, or
+    has no value) is a failure. {answer, text, lower, upper, n, k, level, interpretation, campaign}."""
+    import engine_campaigns as EC
+    import evaluate
+    got = [next((m for m in r.get("metrics", []) if m["id"] == metric_id), None) for r in s["per_run"]]
+    meta = next(m for m in got if m)
+    p, interp = EC.level_for(rows, {"id": metric_id, "kind": meta.get("kind", "none"), "requirement": meta.get("req_key")})
+    g = EC.confidence_for(rows, meta.get("req_key"))
+    n, k = len(got), sum(1 for m in got if m and m.get("pass") == 1)
+    if interp in ("ensemble", "mixed"):
+        row = next((i for i in s.get("interpretations", []) if i["id"] == metric_id), {})
+        v = evaluate.judge([m.get("value") if m else None for m in got], meta.get("req"), sense, p, True, interp, row.get(interp), g)
+        v = dict(v, n=n, k=k)
+    else:
+        v = verdict.verdict(n, k, 0.0 if interp == "each_run" else p, g)
+    return dict(v, level=p, interpretation=interp, campaign=s["id"])
+
+
 def modes():
     return {p.stem: json.loads(p.read_text()) for p in sorted((DATA / "modes").glob("*.json"))}
 
@@ -93,8 +135,11 @@ def build():
             if not judges and not str(m.get("diagnostic", "")).strip():
                 undecided.append(f"{s['id']}/{m['id']}")
     rows = []
+    camps = campaigns()
     for case in cases():
         reqs = stated(case)
+        rows_of_case = case_rows(case)
+        levels = {r["key"]: r.get("level") for r in case_rows(case) if r.get("section") == "req"}
         on = [s for s in scen if s.get("case") == case]
         for s in on:
             for m in s.get("metrics", []):
@@ -131,15 +176,44 @@ def build():
                     g = s.get("fsw", {}).get("guidance", {})
                     if g.get("kind") == "slew" and ang is not None and g.get("roll_deg") == ang:
                         row["profile"].append({"scenario": s["id"], "angle_deg": ang, "T_s": g.get("T_s"), "pass": int(g.get("T_s", math.inf) <= value)})
-            verdicts = [f["pass"] for f in row["flight"]] + ([row["design"]["pass"]] if row["design"] else []) + [m["pass"] for m in row["modes"]] + [p["pass"] for p in row["profile"]]
-            if not verdicts:
+            # a requirement a campaign samples is judged over the campaign's runs, at its level (A10); a scenario with no campaign is
+            # judged by its one stored run. A flown run whose metric has no value is a failure (A1), not a run still to fly
+            row["campaigns"] = []
+            for f in row["flight"]:
+                sc = next(x for x in on if x["id"] == f["scenario"])
+                sense = ">=" if next(m for m in sc["metrics"] if m["id"] == f["metric"]).get("sense") == "min" else "<="
+                for c in camps:
+                    if c.get("scenario") == f["scenario"] and c.get("case") == case and any(
+                            m["id"] == f["metric"] for r in c["per_run"] for m in r.get("metrics", [])):
+                        v = campaign_verdict(c, f["metric"], rows_of_case, sense)
+                        row["campaigns"].append({"scenario": f["scenario"], "metric": f["metric"], **v})
+                        f["campaign"] = c["id"]
+            runs = [0 if f["pass"] is None and f["run"] else f["pass"] for f in row["flight"] if "campaign" not in f]
+            fixed = ([row["design"]["pass"]] if row["design"] else []) + [m["pass"] for m in row["modes"]] + [p["pass"] for p in row["profile"]]
+            verdicts = runs + fixed
+            if not verdicts and not row["campaigns"]:
                 row["status"] = "owed: nothing checks it"
             elif any(v is None for v in verdicts):
                 row["status"] = "not yet flown"
-            elif all(v == 1 for v in verdicts):
-                row["status"] = "met"
             else:
-                row["status"] = f"not met ({sum(1 for v in verdicts if v != 1)} of {len(verdicts)})"
+                # the design's verdict (tools/verdict.py) of the runs flown against the level the case states; a budget, a mode's
+                # metric and a profile are each one value, held to the limit
+                v = verdict.verdict(len(runs), sum(1 for r in runs if r == 1), verdict.level(None, levels.get(key))) if runs else None
+                cf = [c for c in row["campaigns"] if c["answer"] == "fail"]
+                cn = [c for c in row["campaigns"] if c["answer"] not in ("pass", "fail")]
+                single_bad = (v is not None and v["answer"] == "fail") or any(x != 1 for x in fixed)
+                single_nd = v is not None and v["answer"] == "not demonstrated"
+
+                def said(c):
+                    return f"{c['campaign']} / {c['metric']}: {c['k']} of {c['n']} runs, {c['text']}"
+                if cf or single_bad:
+                    parts = [said(c) for c in cf] + ([f"{sum(1 for x in verdicts if x != 1)} of {len(verdicts)}"] if single_bad else [])
+                    row["status"] = f"not met ({'; '.join(parts)})"
+                elif cn or single_nd:
+                    row["status"] = "not demonstrated (" + "; ".join([said(c) for c in cn] + ([v["text"]] if single_nd else [])) + ")"
+                else:
+                    row["status"] = "met"
+                row["verdict"] = v
             rows.append(row)
     diag = [{"scenario": s["id"], "metric": m["id"], "why": m["diagnostic"]} for s in scen for m in s.get("metrics", []) if "diagnostic" in m]
     return {"rows": rows, "undecided": undecided, "unknown_key": unknown_key, "diagnostics": diag,
@@ -151,8 +225,22 @@ def fmt(v):
     return "—" if v is None else (f"{v:.4g}" if isinstance(v, float) else str(v))
 
 
-def markdown(t):
+def verdict_text(r):
+    """The words a register entry names a requirement's verdict by: "<case> <key>: <status>"."""
+    return f"{r['case']} {r['key']}: {r['status']}"
+
+
+def judged(t, register=None):
+    """The problems and the not-met verdicts against the open-findings register (open_findings.judge)."""
+    nm = [verdict_text(r) for r in t["rows"] if r["status"].startswith("not met")]
+    return open_findings.judge("trace", problems(t), register, verdicts=nm)
+
+
+def markdown(t, register=None):
     c = t["counts"]
+    opened = judged(t, register)["open"]
+    by_row = {(r["case"], r["key"]): opened.get(verdict_text(r)) or opened.get(f"stated requirement nothing checks: {r['case']} {r['key']}")
+              for r in t["rows"]}
     stated_rows = [r for r in t["rows"] if r["status"] != "not stated"]
     owed = [r for r in stated_rows if r["status"].startswith("owed")]
     L = ["# Requirements traceability", "",
@@ -162,7 +250,9 @@ def markdown(t):
          f"{sum(1 for r in stated_rows if r['status'] == 'not yet flown')} not yet flown, {len(owed)} with nothing checking them. "
          f"Of {c['metrics']} shipped metrics, {c['judged']} judge and {c['diagnostic']} report with a stated reason.", "",
          "> **Kind:** generated (`python3 tools/trace.py`) · **Source:** the cases, the scenarios, the latest stored runs, the design loop's selection", "",
-         "A requirement marked † is UNCONFIRMED in its case (a plan value a person has not confirmed).", ""]
+         "A requirement marked † is UNCONFIRMED in its case (a plan value a person has not confirmed). "
+         "A status followed by *(open: …)* is a verdict the owner keeps open by name at a release (`docs/OPEN_FINDINGS.toml`); "
+         "the verdict is as computed.", ""]
     for case in cases():
         L += [f"## {case}", "", "| requirement | value | checked by | latest | status |", "|---|---|---|---|---|"]
         for r in [r for r in t["rows"] if r["case"] == case]:
@@ -179,11 +269,15 @@ def markdown(t):
             for m in r["modes"]:
                 by.append(f"design loop: {m['mode']} / {m['metric']}")
                 got.append(f"{fmt(m['value'])} {'✅' if m['pass'] == 1 else '❌' if m['pass'] == 0 else '·'}")
+            for c in r.get("campaigns", []):
+                by.append(f"campaign `{c['campaign']}` / {c['metric']} ({c['interpretation']}, level {fmt(c['level'])})")
+                got.append(f"{c['k']} of {c['n']} runs {'✅' if c['answer'] == 'pass' else '❌' if c['answer'] == 'fail' else '·'}")
             for p in r["profile"]:
                 by.append(f"profile `{p['scenario']}`: {fmt(p['angle_deg'])}° in {fmt(p['T_s'])} s")
                 got.append("✅" if p["pass"] == 1 else "❌")
             L.append(f"| {r['label']} (`{r['key']}`){' †' if r['unconfirmed'] else ''} | {fmt(r['value'])} {r['unit']} | "
-                     f"{'<br>'.join(by) or '—'} | {'<br>'.join(got) or '—'} | {r['status']} |")
+                     f"{'<br>'.join(by) or '—'} | {'<br>'.join(got) or '—'} | {r['status']}"
+                     + (f" ({open_findings.note(by_row[(r['case'], r['key'])])})" if by_row.get((r["case"], r["key"])) else "") + " |")
         blank = [r["key"] for r in t["rows"] if r["case"] == case and r["status"] == "not stated"]
         L += ["", f"Not stated by the case (nothing to check): {', '.join(f'`{k}`' for k in blank) or 'none'}.", ""]
     L += ["## Metrics that report without judging", "", "| scenario | metric | why |", "|---|---|---|"]
@@ -198,6 +292,20 @@ def problems(t):
     return bad
 
 
+def check(t, register=None):
+    """--check's lines and exit status: every problem printed REFUSED (with the entry that keeps it open, if one does), every
+    stale entry named; 1 when a problem is not kept open or an entry is stale."""
+    j = judged(t, register)
+    bad = problems(t)
+    lines = [f"REFUSED {b}" + (f" ({open_findings.note(j['open'][b])})" if b in j["open"] else "") for b in bad]
+    lines += [f"NOTED {v} ({open_findings.note(e)})" for v, e in j["open"].items() if v not in bad]
+    lines += [open_findings.stale_line(e) for e in j["stale"]]
+    kept = sum(1 for b in bad if b in j["open"])
+    lines.append(f"trace: {len(t['rows'])} requirement rows, {t['counts']['metrics']} metrics, {len(bad)} problem(s)"
+                 + (f", {kept} kept open by the owner's word" if kept else "") + (f", {len(j['stale'])} stale open finding(s)" if j["stale"] else ""))
+    return lines, 0 if j["ok"] else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="refuse undecided metrics and unchecked requirements; write nothing")
@@ -205,10 +313,9 @@ def main(argv=None):
     t = build()
     bad = problems(t)
     if a.check:
-        for b in bad:
-            print("REFUSED", b)
-        print(f"trace: {len(t['rows'])} requirement rows, {t['counts']['metrics']} metrics, {len(bad)} problem(s)")
-        return 1 if bad else 0
+        lines, status = check(t)
+        print("\n".join(lines))
+        return status
     write_text(ROOT / "results" / "TRACEABILITY.md", markdown(t))
     write_json(ROOT / "results" / "traceability.json", t, indent=1)
     for b in bad:

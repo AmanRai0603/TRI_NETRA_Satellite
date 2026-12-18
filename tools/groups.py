@@ -71,13 +71,10 @@ def stage_of(r, grp):
     return None
 
 
-# The waves of test, delivery and acceptance (docs/RELEASE_PLAN.md P12), in order.
+# The waves of test, delivery and acceptance of 1.0.0 (docs/RELEASE_PLAN.md P12), in order. The delivery that ran
+# them was removed in S8.16; the waves stay checked because tools/convert_2_0.py carries each group's wave into the
+# converted design (the programme's block programme_delivery_waves).
 WAVES = {"A": "inputs", "B": "hardware", "C": "GNC", "D": "system", "E": "verification and business"}
-
-
-def wave_of(g):
-    """{group: wave} of the group map."""
-    return {grp["id"]: grp["wave"] for grp in g["group"]}
 
 
 def check(rows, g):

@@ -1,0 +1,30 @@
+schema = "trinetra-decision/1"
+id = "DR-app-005"
+decisions = []
+title = "The example group"
+group = "design"
+parent = "gb"
+owner_team = "design"
+status = "proposed"
+owner_question = 5
+owner_question_stage = "S8"
+stated_by_owner = "stated by the owner in session, 7 Dec 2026 ('go on defaults'): the developer's default of docs/S8_INVENTORY.md section 2, D5; no key exists yet, so the signature is empty"
+items = ["S8.1", "D5"]
+context = "docs/S8_INVENTORY.md section 2, D5: The example group."
+current = "tests/fixtures/ does not exist"
+choice = "A small group cut from the converted design (one branch, a few nodes with methods, a case), with test keys whose passphrases are in the fixture; never a real key. Used by CI for W1-W13. Stated by the owner in session, 7 Dec 2026 (the developer's default; unsigned)."
+rationale = "The owner said 'go on defaults'; the default is the developer's recommendation in the inventory."
+consequences = "CI has a drive to write on."
+sets = ["no design change; the S8 steps build on this choice (docs/S8_INVENTORY.md section 3)"]
+revisit_when = "the owner states otherwise"
+signature = {}
+
+[[option]]
+name = "the default: A small group cut from the converted design (one branch, a few nodes with method"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = ""
+
+[[option]]
+name = "CI writes on the real drive"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = "W1-W13 edit and sign; they must not touch the real design or keys"

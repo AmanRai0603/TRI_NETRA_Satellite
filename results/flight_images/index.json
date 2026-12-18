@@ -1,0 +1,169 @@
+{
+ "schema": "trinetra-flight-images/1",
+ "images": [
+  {
+   "file": "design-today-2026-10-06.posix.tnfsw",
+   "bytes": 1306624,
+   "target": "posix",
+   "design_version": "today 2026-10-06",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
+   "toolchain": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; GNU ar (GNU Binutils for Ubuntu) 2.42",
+   "built_at": "2026-12-05T01:08:15Z",
+   "built_by": "root",
+   "image_sha256": "7f569ca3911fec25edc109f12e0bc7f186f5c279e95cd4fee4c56ecfa989eaa6",
+   "files": 129,
+   "signed": false,
+   "checks": [
+    {
+     "name": "flight_build gen --check",
+     "passed": true,
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
+    },
+    {
+     "name": "from_design: the flight algorithm blocks",
+     "passed": true,
+     "note": "fsw/pseudocode/03-09 and fsw/params/params.toml are what the design gives"
+    },
+    {
+     "name": "C flight flags",
+     "passed": true,
+     "note": "every warning an error, no malloc/time/rand (make check)"
+    },
+    {
+     "name": "vectors",
+     "passed": true,
+     "note": "pcode: 101 functions (32 by name through the dispatcher), 3430 calls, 50113 values, 50027 bit for bit, worst relative difference 5.7e-14; 0 failure(s); on the host build of these sources (fsw/build/test_pcode, the library posix seals)"
+    },
+    {
+     "name": "build id",
+     "passed": true,
+     "note": "the image carries 'trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
+    }
+   ]
+  },
+  {
+   "file": "design-today-2026-10-06.posix-rs.tnfsw",
+   "bytes": 9089024,
+   "target": "posix-rs",
+   "design_version": "today 2026-10-06",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
+   "toolchain": "rustc 1.94.1 (e408947bf 2026-03-25); cargo 1.94.1 (29ea6fb6a 2026-03-24)",
+   "built_at": "2026-12-05T01:08:16Z",
+   "built_by": "root",
+   "image_sha256": "46d197c4eb3d87c8d06f26983c3c418e0e421ddac643ccbdcd081abf2593e502",
+   "files": 129,
+   "signed": false,
+   "checks": [
+    {
+     "name": "flight_build gen --check",
+     "passed": true,
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
+    },
+    {
+     "name": "from_design: the flight algorithm blocks",
+     "passed": true,
+     "note": "fsw/pseudocode/03-09 and fsw/params/params.toml are what the design gives"
+    },
+    {
+     "name": "vectors",
+     "passed": true,
+     "note": "101 functions (47 by name through the dispatcher), 3430 calls, 50113 values, 50027 bit for bit, worst relative difference 5.6630434964908815e-14; on the host build of these sources (cargo test --test pcode, std)"
+    },
+    {
+     "name": "build id",
+     "passed": true,
+     "note": "the image carries 'trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
+    }
+   ]
+  },
+  {
+   "file": "design-today-2026-10-06.qemu.tnfsw",
+   "bytes": 1273856,
+   "target": "qemu",
+   "design_version": "today 2026-10-06",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
+   "toolchain": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+   "built_at": "2026-12-05T01:08:26Z",
+   "built_by": "root",
+   "image_sha256": "9957a5e13014285438d67b13af3e6fad31f76fe2a9b6a0eb9c0722c49886be92",
+   "files": 129,
+   "signed": false,
+   "checks": [
+    {
+     "name": "flight_build gen --check",
+     "passed": true,
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
+    },
+    {
+     "name": "from_design: the flight algorithm blocks",
+     "passed": true,
+     "note": "fsw/pseudocode/03-09 and fsw/params/params.toml are what the design gives"
+    },
+    {
+     "name": "C flight flags",
+     "passed": true,
+     "note": "every warning an error, no malloc/time/rand (make check)"
+    },
+    {
+     "name": "vectors",
+     "passed": true,
+     "note": "pcode: 101 functions (32 by name through the dispatcher), 3430 calls, 50113 values, 50027 bit for bit, worst relative difference 5.7e-14; 0 failure(s); on the host build of these sources (fsw/build/test_pcode, the library posix seals); the Cortex-M image is not run on its vectors here"
+    },
+    {
+     "name": "stack",
+     "passed": true,
+     "note": "deepest stack 13584 bytes of the 32768 reserved (41 %) (tools/fsw_stack.py)"
+    },
+    {
+     "name": "build id",
+     "passed": true,
+     "note": "the image carries 'trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
+    }
+   ]
+  },
+  {
+   "file": "design-today-2026-10-06.qemu-rs.tnfsw",
+   "bytes": 1990656,
+   "target": "qemu-rs",
+   "design_version": "today 2026-10-06",
+   "design_fingerprint": "84f0df7be94b2354e807664b8339ddf6edeafca8fbee3b41247a1f2a8eaef13d",
+   "runtime_version": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
+   "toolchain": "rustc 1.94.1 (e408947bf 2026-03-25); arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+   "built_at": "2026-12-05T01:08:28Z",
+   "built_by": "root",
+   "image_sha256": "895293cb991edb877a896ace32ebb147d41d43b8f709c1b01543c5cdc4d44225",
+   "files": 129,
+   "signed": false,
+   "checks": [
+    {
+     "name": "flight_build gen --check",
+     "passed": true,
+     "note": "every generated source is what the design gives (algorithms 44124c720e6d1b6e)"
+    },
+    {
+     "name": "from_design: the flight algorithm blocks",
+     "passed": true,
+     "note": "fsw/pseudocode/03-09 and fsw/params/params.toml are what the design gives"
+    },
+    {
+     "name": "vectors",
+     "passed": true,
+     "note": "101 functions (47 by name through the dispatcher), 3430 calls, 50113 values, 50027 bit for bit, worst relative difference 5.6630434964908815e-14; on the host build of these sources (cargo test --test pcode, std); the Cortex-M image is not run on its vectors here"
+    },
+    {
+     "name": "stack",
+     "passed": false,
+     "note": "NOT RUN: tools/fsw_stack.py reads GCC's call graph of the C firmware; the Rust firmware has no stack analysis here"
+    },
+    {
+     "name": "build id",
+     "passed": true,
+     "note": "the image carries 'trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e'"
+    }
+   ]
+  }
+ ]
+}

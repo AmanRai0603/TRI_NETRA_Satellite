@@ -1,0 +1,107 @@
+## The radiation-pressure torque on the faces, transcribed from adcs-sim-core torques.rs (radiation, torques: srp; the
+## twin's asils.env.torques): light of pressure p arriving from a body direction on each face it reaches, absorbed,
+## specularly and diffusely reflected (Wertz 1978, eq. 17-6: -p A cos(theta) ((1 - rho_s) s + 2 (rho_s cos(theta) +
+## rho_d/3) n)); the Sun's light, scaled by the sunlit fraction; and the Earth's reflected and emitted light (S12.10a, E13):
+## by Knocke, Ries and Tapley (1988)'s zonal albedo and emissivity (albedo.pc, earthir.pc) over the visible Earth, each
+## element a Lambertian source whose beam reaches the faces from its own direction, as env_erp_force's rings
+## (S7.6/erp.pc) press the orbit. The torques cut the visible Earth into rings of equal width in the nadir angle seen from
+## the satellite, eta from 0 to asin(Re/r), each of equal segments in azimuth: an element of solid angle dOmega =
+## sin(eta) d(eta) d(az) seen from the satellite sends the irradiance M dOmega/pi along its line of sight, M its exitance
+## (a S cos(z) reflected, e S/4 emitted, S the Sun's flux). This is env_erp_force's model by another quadrature: in the
+## nadir angle the integrand has no edge at the horizon, so 6 rings of 16 segments (96 elements) are within 0.8 % of
+## env_erp_force's rings refined to 64 of 192 on a plate facing the nadir, as its own 16 rings of 48 (768 elements) are,
+## and the torque on a box within 0.5 % of the one env_erp_force's 768 elements give (measured at 550 km, adcs-sim
+## tests/earth_light.rs). The point at the nadir (source 0) is the form the rings are held to.
+## The developer's transcription (S7.4) and revision (S12.10a, E13; DR-env-010, owner question 14, the default), unsigned.
+module radiation
+
+## The torques' rings: the rings in the nadir angle, and the segments of each.
+const EARTH_LIGHT_NETA = 6
+const EARTH_LIGHT_NAZ = 16
+
+## Where the torques take the Earth's light from (env_erp_torque_source): a point at the nadir, or Knocke's rings.
+choice EarthLightSource = point, rings
+
+## The torque [N m] of light of pressure p arriving from the body direction sb (unit, towards the source) on the faces.
+fn radiation_torque(g: Facets, sb: vec3[1] in -1 .. 1, p: real[Pa] in 0 .. 1e-5) -> tau: vec3[N m]
+    tau = [0, 0, 0]
+    for j in 0 .. 6
+        let c = dot(sb, g.n[j])
+        if not (c <= 0.0)
+            let f: vec3[N] = [0, 0, 0]
+            for k in 0 .. 3
+                f[k] = -p*g.a[j]*c*((1.0 - g.rho_spec)*sb[k] + 2.0*(g.rho_spec*c + g.rho_diff/3.0)*g.n[j][k])
+            end
+            tau = tau + cross(g.rho[j], f)
+        end
+    end
+end
+
+## The Sun's radiation torque [N m], body axes: the Sun at sun_rel from the satellite, nu its sunlit fraction, p_srp its
+## pressure at the satellite, rm the inertial-to-body matrix.
+fn sun_light_torque(rm: mat3[1] in -1 .. 1, sun_rel: vec3[m] in -1.5e11 .. 1.5e11, nu: real[1] in 0 .. 1, \
+                    p_srp: real[Pa] in 4e-6 .. 5e-6, g: Facets) -> tau: vec3[N m]
+    tau = [0, 0, 0]
+    if nu > 0.0
+        tau = radiation_torque(g, unit_or_zero((rm*sun_rel)*(1.0 [1/m])), nu*p_srp)
+    end
+end
+
+## The rings' frame at the inertial position r: the zenith z and two directions across it (env_erp_force's cap_frame).
+fn earth_light_frame(r: vec3[m] in 4e6 .. 6e6) -> (z: vec3[1], e1: vec3[1], e2: vec3[1])
+    z = unit_or_zero(r*(1.0 [1/m]))
+    let t: vec3[1] = [1.0, 0.0, 0.0]
+    if abs(z[0]) > 0.9
+        t = [0.0, 1.0, 0.0]
+    end
+    e1 = unit_or_zero(cross(z, t))
+    e2 = cross(z, e1)
+end
+
+## Element (ir, js) of the rings (from 0) seen from the inertial position r, in the frame z, e1, e2, the Sun along shat
+## from the Earth's centre, p_sun its pressure at the satellite, on the UTC Julian date jd: the unit vector u from the
+## satellite to the element and the pressures its reflected and emitted light bring along it.
+fn earth_light_element(r: vec3[m] in 4e6 .. 6e6, z: vec3[1] in -1 .. 1, e1: vec3[1] in -1 .. 1, e2: vec3[1] in -1 .. 1, \
+                       shat: vec3[1] in -1 .. 1, p_sun: real[Pa] in 4e-6 .. 5e-6, jd: real[1] in 2440000 .. 2480000, \
+                       ir: int in 0 .. 5, js: int in 0 .. 15) -> (u: vec3[1], p_sw: real[Pa], p_lw: real[Pa])
+    let q = r*(1.0/R_E)
+    let qn = norm(q)
+    let deta = asin(clamp(1.0/qn, -1.0, 1.0))/real(EARTH_LIGHT_NETA)
+    let eta = (real(ir) + 0.5)*deta
+    let daz = 2.0*pi/real(EARTH_LIGHT_NAZ)
+    let az = (real(js) + 0.5)*daz
+    let se = sin(eta)
+    u = z*(-cos(eta)) + (e1*cos(az) + e2*sin(az))*se
+    let b = dot(q, u)
+    let disc = b*b - (qn*qn - 1.0)
+    let s = -b - sqrt(if disc > 0.0 then disc else 0.0)
+    let n_el = q + u*s
+    let lat = asin(clamp(n_el[2], -1.0, 1.0))
+    let w = se*deta*daz/pi
+    let cz = dot(n_el, shat)
+    let a = if cz > 0.0 then knocke_albedo(lat, jd)*cz else 0.0
+    p_sw = a*p_sun*w
+    p_lw = knocke_emissivity(lat, jd)/4.0*p_sun*w
+end
+
+## The Earth's radiation torque [N m], body axes, at the inertial position r, the Sun at sun_rel from the satellite, p_sun
+## its pressure at the satellite, on the UTC Julian date jd, rm the inertial-to-body matrix: from src, the point at the
+## nadir or Knocke's rings, each element's beam on the faces.
+fn earth_light_torque(rm: mat3[1] in -1 .. 1, r: vec3[m] in 4e6 .. 6e6, sun_rel: vec3[m] in -1.5e11 .. 1.5e11, \
+                      p_sun: real[Pa] in 4e-6 .. 5e-6, jd: real[1] in 2440000 .. 2480000, g: Facets, src: EarthLightSource) \
+        -> tau: vec3[N m]
+    if src == EarthLightSource.point
+        let p_earth = albedo_pressure(r, sun_rel, p_sun, jd) + earth_ir_pressure(r, p_sun, jd)
+        tau = radiation_torque(g, unit_or_zero((rm*r)*(-1.0 [1/m])), p_earth)
+    else
+        let z, e1, e2 = earth_light_frame(r)
+        let shat = unit_or_zero((sun_rel + r)*(1.0 [1/m]))
+        tau = [0, 0, 0]
+        for ir in 0 .. EARTH_LIGHT_NETA
+            for js in 0 .. EARTH_LIGHT_NAZ
+                let u, p_sw, p_lw = earth_light_element(r, z, e1, e2, shat, p_sun, jd, ir, js)
+                tau = tau + radiation_torque(g, rm*u, p_sw + p_lw)
+            end
+        end
+    end
+end

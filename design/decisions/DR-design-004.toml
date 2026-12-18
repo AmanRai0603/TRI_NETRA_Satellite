@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-design-004"
+decisions = ["DD10", "DD5"]
+title = "Blank requirements, and the developer's reference values"
+group = "design"
+parent = "ct3"
+owner_team = "design"
+status = "proposed"
+owner_question = [18, 24]
+owner_question_stage = "S12"
+items = ["Y14"]
+context = "The sizing fills blanks (S11.8/sizedemand.pc:228-238 demand_defaults: req.slew 60 s, req.dump 0.25 orbit, mission.life 3 yr, w0, spd, sangle); adcs-design/src/lib.rs:224-228 notes 'blank: ... taken' and goes on; tau_slew 3.8e-5 against tau_dist 4.4-5.6e-7. Some case values come from the developer's reference adcs_ref_c1 and are UNCONFIRMED."
+current = "blanks are taken; reference values are requirements"
+choice = "Refuse by name every blank the sizing or a closure needs: the closure reads 'not stated'; no slew is sized unless req.slew and req.wmax are stated. The developer's reference values (UNCONFIRMED, adcs_ref_c1) are refused as requirements: each is kept in a record as the developer's proposal for the owner to state, and the run still reports the metric against it, marked unconfirmed. S12.1 (the developer's proposal, unsigned)."
+rationale = "A requirement the owner has not stated is not a requirement; the refusal makes that visible."
+consequences = "STATED BY THE USER (S12.19, in session, 4 Dec 2026, on the owner's behalf; the developer's proposed values adopted; not signed): both shipped cases state req.ake (ais_3u 5 deg; ais_img_3u 0.005 deg at 99.73 %), req.detumble 284 min, req.slew 60 s, req.wmax 2 deg/s, req.dump 6 h, mission.life 3 y, mission.spd 10, mission.sangle 30 deg, mission.w0 (value 10, range 1 to 30 deg/s) and, for ais_img_3u, req.settle 20 s; mission.epoch 27.0 is confirmed; their proposal.<key> rows are removed. req.pavg is stated too, by the user to match the design's draw with margin (worst scenario 1.96 W / 5.51 W), 4 Dec 2026: ais_3u 2.0 W, ais_img_3u 6.0 W (the first answer left it a proposal at 0.5 W and 2 W because the design draws more; the later word states it; power_margin_last_orbit, the EPS margin, is a separate metric, not touched). req.sunacq and req.ppk stay proposals. The values marked from memory, unverified, are accepted as they are for now and stay marked. The refusal remains for any case with a blank (the fixtures). Before: ais_3u with req.slew, req.dump or mission.life blank returns an error naming each; the case template gains req.temp_op, req.cleanliness, req.leop_energy, req.avail, req.data."
+sets = ["sizedemand.pc demand_blanks (S12.12: the lines the sizing needs) with adcs-design/src/lib.rs check_stated and the twin's asils.sizing.demand, which refuse each by name; the cases' proposal.<key> rows (S12.12: the developer's UNCONFIRMED reference values, kept as proposals, read by a run and a metric as flown and marked unconfirmed, by nothing that sizes)"]
+revisit_when = "the owner signs the stated lines, or states req.sunacq and req.ppk"
+signature = {}
+
+[[option]]
+name = "refuse by name; reference values kept as proposals"
+evidence = "docs/S12_INVENTORY.md section 5 questions 18 and 24; SPEC 8.3.2"
+rejected_because = ""
+
+[[option]]
+name = "case-wide stated defaults in a decision record"
+evidence = "the present demand_defaults"
+rejected_because = "a default in a record is a requirement no one signed"

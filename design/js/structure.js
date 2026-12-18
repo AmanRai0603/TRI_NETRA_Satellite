@@ -15,6 +15,10 @@
 //
 // Another group's file is changed only when that group agreed: a change request to it, accepted
 // by its lead in its own file (moving a node into it, archiving or merging a node it reads).
+//
+// The 1.0 group page that drove these actions was removed in S8.16b (the application reads a 2.0 drive). This module stays
+// for what still reads it: release.js (below the shell's Compare), and tests/test_structure.py, which holds tools/group.py
+// and the library's check-folder to it.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { checkBytes, openFile, newFileBytes, sha256, FileRefused } from "./tnfile.js";
 

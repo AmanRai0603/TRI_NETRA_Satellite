@@ -9,8 +9,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 import json, math, os, shutil, subprocess, time
 import engine as E
 from common import write_bytes, write_text
+from design_call import Buf, call, orbit_period as design_period, take
 from pipeline_base import BIN, LAMBDA_MAX, MS, P, PIPE, ROOT, SCALE_MAX, SLOT, UP, cls, jl_, split_alg, usable, write
-from pipeline_design import node_key
+from pipeline_design import EVENT_BUFS, PARTS, events, node_key
+
+
+MASS_LIMITS = ("mass", "malloc")
+NO_ELECTRONICS = "budget: mass_kg not closed: electronics, harness and brackets not stated"
 
 
 def node_select(case, res, sizing, modes, families, faults=None):
@@ -32,13 +37,17 @@ def node_select(case, res, sizing, modes, families, faults=None):
             if not best or not best["feasible"]:
                 gaps.append(f"{M['id']}: " + (", ".join(f"{a} ({b})" for a, b in best["failing"].items()) if best else "no option"))
         # the case's requirements, then what the platform allocates (resources.*), each when stated
-        for key, name in (("mass", "mass_kg"), ("vol", "volume_L"), ("malloc", "mass_kg"), ("valloc", "volume_L"), ("palloc", "power_W")):
+        for key, name in (("mass", "mass_kg"), ("vol", "volume_L"), ("malloc", "mass_kg"), ("valloc", "volume_L"), ("palloc", "power_W"), ("ppk", "power_peak_W")):
             lim = req.get(key)
             if lim is not None and bud[name] > lim:
                 over.append(bud[name] / lim - 1 if lim > 0 else 10.0)
                 gaps.append(f"budget: {name} {bud[name]:.3g} > {lim:g}" + (f" (resources.{key})" if key.endswith("alloc") else ""))
+        # S12.13 (Y3): the mass budget closes only with the electronics, harness and brackets stated by a datasheet; a sizing that
+        # says "not stated" (null) cannot be called inside a stated mass limit (a stored sizing from before S12.13 has no such key)
+        if "electronics_harness_kg" in bud and bud["electronics_harness_kg"] is None and any(req.get(k) is not None for k in MASS_LIMITS):
+            gaps.append(NO_ELECTRONICS)
         out[fa["id"]] = {"role": fa["role"], "simplicity": fa.get("simplicity", 9), "label": fa["label"], "feasible": not gaps, "gaps": gaps,
-                         "modes": per_mode, "budget": {k: bud[k] for k in ("mass_kg", "power_W", "volume_L")}, "product": bud["product"],
+                         "modes": per_mode, "budget": {k: bud[k] for k in ("mass_kg", "power_W", "volume_L") + (("electronics_harness_kg",) if "electronics_harness_kg" in bud else ())}, "product": bud["product"],
                          "budget_over": over}
     return select_pick(case, out, faults)
 
@@ -213,8 +222,8 @@ def fault_gaps(rec):
 
 
 def orbit_period(case):
-    a_ = 6378137 + E.case_value(case, "orbit.alt") * 1e3
-    return 2 * math.pi * math.sqrt(a_ ** 3 / 3.986004418e14)
+    """The case's orbit period: env_case_orbit's, asked of the engine (design_call.orbit_period)."""
+    return design_period(E.case_value(case, "orbit.alt"))
 
 
 def node_faults(case, sel, sized, modes, build, jobs, seeds=None, base=None):
@@ -386,7 +395,8 @@ def case_dispersions(case, defaults=None):
     use is refused by name."""
     import tomllib
     from common import case_values
-    D = defaults or tomllib.loads((ROOT / "catalogue" / "dispersions.toml").read_text())
+    import from_design
+    D = defaults or tomllib.loads(from_design.text("catalogue/dispersions.toml"))
     cv = case_values(case)
     for k in ("orbit.ltan", "orbit.alt", "magnetic.dres"):
         if k not in cv:
@@ -413,8 +423,8 @@ def node_mc(case, disp, sized, runs, jobs, base=None):
     C = {"id": f"mc_dispatch_{case}", "case": case, "seed": MC_SEED, "runs": runs, "type": "montecarlo",
          "dispersions": case_dispersions(case)}
     base = base or PIPE / case / "mc"
-    if base.exists():                   # a Monte Carlo starts empty: no earlier run is read as this one's
-        shutil.rmtree(base)
+    # a Monte Carlo starts empty: no earlier run is read as this one's; the earlier pass's failing runs are kept beside it (Y6)
+    keep_previous_pass(base)
     env_dir = str(sized)
     jobs_ = []
     draws = {}
@@ -453,36 +463,199 @@ def node_mc(case, disp, sized, runs, jobs, base=None):
     return res
 
 
-def node_robust(sel, fails, knobs, history):
+CAPTURE = "fsw_param_capture_deg"       # the fine loop's capture angle: the fine class's gross boundary (S13.10, Y6)
+
+
+def gross_boundary(klass):
+    """The value [deg] beyond which a failing run of a performance requirement in degrees is gross, not an authority shortfall
+    (S13.10, Y6; looprules' loop_robust_gross): for the fine class the fine loop's capture angle, which the design states
+    (beyond it the guidance has left the fine states). The coarse class states none: None, its failures not classed (the
+    loop says so; no boundary is invented)."""
+    if klass != "fine":
+        return None
+    v = json.loads((MS / "data" / "stated.json").read_text())["value"].get(CAPTURE)
+    if not isinstance(v, (int, float)):
+        raise SystemExit(f"robustness: the design states no {CAPTURE}, the fine class's gross boundary (Y6)")
+    return float(v)
+
+
+def failing_values(x):
+    """The values of a Monte Carlo row's failing runs (over the requirement, or no number); None when the row carries no
+    values to class (every performance requirement is an upper limit)."""
+    req, vals = x.get("req"), x.get("values")
+    if req is None or vals is None:
+        return None
+    return [v if isinstance(v, (int, float)) else float("nan") for v in vals
+            if not (isinstance(v, (int, float)) and math.isfinite(v) and v <= req)]
+
+
+def worst_rate(fails, klass):
+    """The worst pass rate of the failing requirements of a class (1.0 when none of the class fails)."""
+    r = [x["pass_rate"] for x in fails if cls(x["id"]) == klass and isinstance(x.get("pass_rate"), (int, float))]
+    return min(r) if r else 1.0
+
+
+def classify(fails, boundary):
+    """(perf_marginal, gross runs, worst gross value, a note): a performance failure in degrees is classed run by run against
+    the boundary by the design (loop_robust_gross); one with no values, or in another unit, is not an angle and counts as
+    marginal."""
+    marginal, gross, worst, note = False, 0, None, ""
+    perf = [x for x in fails if cls(x["id"]) == "performance"]
+    for x in perf:
+        fv = failing_values(x)
+        if fv is None or x.get("unit") != "deg":
+            marginal = True
+            continue
+        if boundary is None:
+            marginal = True
+            note = " (no gross boundary stated for this class: its failures are not classed, Y6)"
+            continue
+        for v in fv:
+            if call("looprules::loop_robust_gross", v, boundary)[0] == 1.0:
+                gross += 1
+                if worst is None or not math.isfinite(v) or (math.isfinite(worst) and v > worst):
+                    worst = v
+            else:
+                marginal = True
+    if not perf:
+        marginal = True
+    return marginal, gross, worst, note
+
+
+def node_robust(sel, fails, knobs, history, size=None):
     """Node mc's feedback: the Monte Carlo of the dispatched mission fails a requirement in some
     dispersed run. The selected family's lever for that failure class is moved and the lever that
-    works against it is closed, then the loop runs on from these knobs."""
+    works against it is closed, then the loop runs on from these knobs (design_loop_robustness,
+    design/looprules.pc, asked through the engine). S13.10 (Y6): a performance failure whose every failing run is gross
+    (beyond the class's boundary, gross_boundary) raises no authority; a lever an earlier move closed (node_robust_check) is
+    not moved again; with `size` (knobs -> the sizing), each move is sized and one that takes the family over a stated mass
+    limit (req.mass, resources.malloc) is blocked and the family reported infeasible with that cause (DR-design-006). The
+    moves made are kept in history['_robust_last'] with the worst pass rate of their class, for the next pass's check."""
     k = json.loads(json.dumps(knobs))
     f = sel["selected"]
     changes, blocked = [], []
     kinds = {cls(x["id"]) for x in fails}
-    if "power" in kinds:
-        lam = k.get("fmr_lambda", 0.1)
-        if "fmr" in f and lam < LAMBDA_MAX:
-            k["fmr_lambda"] = min(LAMBDA_MAX, lam * 3)
-            history["_lam_up"] = True; history["_closed_fmr_lambda"] = True
-            changes.append(f"robustness ({f}): mean power fails in dispersed runs -> pump with more copper (lambda {lam:g} -> {k['fmr_lambda']:g} kg/W); lighter-pump lever closed")
-        else:
+    sc = k.get("scale", {})
+    num = lambda x: (True, float(x)) if isinstance(x, (int, float)) else (False, float("nan"))
+    lam, fs, ms = num(k.get("fmr_lambda")), num(sc.get("fmr")), num(sc.get("mtqp"))
+    boundary = gross_boundary(sel.get("class"))
+    marginal, n_gross, worst, note = classify(fails, boundary)
+    closed = lambda lever: bool(history.get(f"_robust_closed.{lever}"))
+    args = ("power" in kinds, "performance" in kinds, "knowledge" in kinds, "fmr" in f, f == "mtq", sel["class"] == "fine",
+            lam[0], lam[1], fs[0], fs[1], ms[0], ms[1], bool(k.get("star_tracker")), LAMBDA_MAX, SCALE_MAX, UP,
+            marginal, closed("fmr_lambda"), closed("scale.fmr"), closed("scale.mtqp"), closed("star_tracker"),
+            *[Buf([0] * 8) for _ in range(EVENT_BUFS)])
+    out = take(call("looprules::loop_robust", *args), 1, *["buf"] * EVENT_BUFS)
+    moves = []                  # (lever, old value or None, new value, class, the change in words)
+    for kind, _i, p, a, b, _c, _f in events(out[1:], int(out[0])):
+        part = PARTS[p] if p >= 0 else None
+        if kind == "robust_lambda":
+            lam0 = k.get("fmr_lambda")
+            moves.append(("fmr_lambda", lam0, b, "power",
+                          f"robustness ({f}): mean power fails in dispersed runs -> pump with more copper (lambda {(lam0 if lam0 is not None else a):g} -> {b:g} kg/W); lighter-pump lever closed"))
+        elif kind == "robust_power":
             blocked.append(f"robustness ({f}): power fails in dispersed runs and no power lever is left")
-    if "performance" in kinds:
-        part = "fmr" if "fmr" in f else "mtqp" if f == "mtq" else None
-        s0 = k.setdefault("scale", {}).get(part, 1.0) if part else None
-        if part and s0 < SCALE_MAX:
-            k["scale"][part] = min(SCALE_MAX, s0 * UP); history[f"_closed_scale.{part}"] = True
-            changes.append(f"robustness ({f}): performance fails in dispersed runs -> {part} authority x{s0:g} -> x{k['scale'][part]:g}")
-        else:
+        elif kind == "robust_authority":
+            s0 = k.get("scale", {}).get(part)
+            g = f"; {n_gross} gross run(s) beyond {boundary:g} deg named apart, not an authority shortfall (Y6)" if n_gross else ""
+            moves.append((f"scale.{part}", s0, b, "performance",
+                          f"robustness ({f}): performance fails in dispersed runs -> {part} authority x{(s0 if s0 is not None else 1.0):g} -> x{b:g}{g}{note}"))
+        elif kind == "robust_performance":
+            if part:
+                k.setdefault("scale", {})
             blocked.append(f"robustness ({f}): performance fails in dispersed runs and no authority is left")
-    if "knowledge" in kinds:
-        if not k.get("star_tracker") and sel["class"] != "fine":
-            k["star_tracker"] = True; changes.append(f"robustness ({f}): knowledge fails in dispersed runs -> fit the star tracker")
+        elif kind == "robust_star_tracker":
+            moves.append(("star_tracker", k.get("star_tracker"), True, "knowledge", f"robustness ({f}): knowledge fails in dispersed runs -> fit the star tracker"))
+        elif kind == "robust_gross":
+            blocked.append(f"robustness ({f}): performance fails in dispersed runs only beyond {boundary:g} deg ({n_gross} gross run(s), worst "
+                           f"{worst:.4g} deg): a gross failure, not an authority shortfall; no authority asked (Y6)")
+        elif kind == "robust_closed_lambda":
+            blocked.append(f"robustness ({f}): power fails in dispersed runs and the pump's copper lever was closed when its move did not help (Y6)")
+        elif kind == "robust_closed_authority":
+            blocked.append(f"robustness ({f}): performance fails in dispersed runs and the {part} authority lever was closed when its move did not help (Y6)")
+        elif kind == "robust_closed_star_tracker":
+            blocked.append(f"robustness ({f}): knowledge fails in dispersed runs and the star-tracker lever was closed when its move did not help (Y6)")
         else:
             blocked.append(f"robustness ({f}): knowledge fails in dispersed runs with the star tracker fitted")
+    req = (sel.get("demand") or {}).get("req") or {}
+    limits = [(key, req[key]) for key in ("mass", "malloc") if isinstance(req.get(key), (int, float))]
+    done = []
+    for lever, old, new, klass, text in moves:
+        trial = json.loads(json.dumps(k))
+        put(trial, lever, new)
+        if size is not None and limits:
+            mass = size(trial)["families"][f]["mass_kg"]
+            m = mass if isinstance(mass, (int, float)) else float("nan")
+            over = [(key, lim) for key, lim in limits if call("looprules::loop_robust_budget", m, lim)[0] == 1.0]
+            if over:
+                why = "; ".join(f"mass_kg {m:.3g} > {lim:g} ({'req.mass' if key == 'mass' else 'resources.malloc'})" for key, lim in over)
+                blocked.append(f"{text}: blocked, it breaks the mass budget ({why}); the family is infeasible with this cause (DR-design-006)")
+                fam = (sel.get("families") or {}).get(f)
+                if fam is not None:
+                    fam["feasible"] = False
+                    fam.setdefault("gaps", []).append(f"robustness: the move its Monte Carlo asks ({lever} -> {new}) breaks the mass budget ({why}) (DR-design-006)")
+                continue
+        k = trial
+        changes.append(text)
+        if lever == "fmr_lambda":
+            history["_lam_up"] = True
+            history["_closed_fmr_lambda"] = True
+        elif lever.startswith("scale."):
+            history[f"_closed_{lever}"] = True
+        done.append({"lever": lever, "old": old, "new": new, "class": klass, "rate": worst_rate(fails, klass)})
+    if done:
+        history["_robust_last"] = done
     return k, changes, blocked
+
+
+def put(k, lever, value):
+    """Set (or, with None, remove) a knob by its lever's name: 'scale.<part>', 'fmr_lambda', 'star_tracker'."""
+    if lever.startswith("scale."):
+        d, key = k.setdefault("scale", {}), lever.split(".", 1)[1]
+    else:
+        d, key = k, lever
+    if value is None:
+        d.pop(key, None)
+    else:
+        d[key] = value
+
+
+def node_robust_check(sel, fails, knobs, history):
+    """S13.10 (Y6): did the last robustness move help? Each move of history['_robust_last'] is held to the worst pass rate of
+    its class's failing requirements now (1.0 when none of the class fails) against the rate before it, by the design's
+    loop_robust_helped (no gain is no help); a move that did not help is undone and its lever closed
+    (history['_robust_closed.<lever>']). Returns (knobs, the undone moves in words)."""
+    last = history.pop("_robust_last", None)
+    k = json.loads(json.dumps(knobs))
+    undone = []
+    for mv in last or []:
+        after = worst_rate(fails, mv["class"])
+        if call("looprules::loop_robust_helped", mv["rate"], after)[0] == 1.0:
+            continue
+        put(k, mv["lever"], mv["old"])
+        history[f"_robust_closed.{mv['lever']}"] = True
+        was = mv["old"] if mv["old"] is not None else "unset"
+        undone.append(f"robustness ({sel['selected']}): {mv['lever']} {was} -> {mv['new']} did not help (the worst {mv['class']} "
+                      f"pass rate {100 * mv['rate']:.0f} % -> {100 * after:.0f} %): undone, lever closed (Y6)")
+    return k, undone
+
+
+def keep_previous_pass(base):
+    """S13.10 (Y6): the previous pass's Monte Carlo is set aside as <name>_pass_<n> beside it before the next pass flies,
+    its summary and every failing run kept (with run_0001, its provenance: engine_campaigns.prune_runs), the passing runs'
+    folders removed. Returns the folder it was kept in, or None when there was none."""
+    if not base.exists():
+        return None
+    n = 1
+    while (base.parent / f"{base.name}_pass_{n}").exists():
+        n += 1
+    dest = base.parent / f"{base.name}_pass_{n}"
+    s = base / "summary.json"
+    runs = json.loads(s.read_text()).get("per_run", []) if s.exists() else []
+    base.rename(dest)
+    from engine_campaigns import prune_runs
+    prune_runs(dest, runs)
+    return dest
 
 
 def node_certify(case):

@@ -29,6 +29,9 @@ pub struct Bus {
     pub can_tx: Vec<CanFrame>,
     pub pwm: [i16; 8],
     pub tm: Vec<(u16, Vec<u8>)>,
+    /// Bus faults of the rig on the output and CAN side (O11): the PWM writes and the CAN sends fail with Status::Bus (the word is
+    /// not stored, not sent), and the CAN controller sees an error frame: nothing is received, a receive returns Status::Bus.
+    pub pwm_fail: bool, pub can_tx_fail: bool, pub can_error: bool,
 }
 
 impl Bus {
@@ -62,9 +65,16 @@ impl Hal for Bus {
         if bus != proto::GYRO_BUS || cs != proto::GYRO_CS { return Status::Arg; }
         match self.gyro { Some(g) => { let n = rx.len().min(13); rx[..n].copy_from_slice(&g[..n]); Status::Ok } None => Status::NoDev }
     }
-    fn can_send(&mut self, _: u8, f: &CanFrame) -> Status { self.can_tx.push(*f); Status::Ok }
-    fn can_recv(&mut self, _: u8) -> Result<CanFrame, Status> { self.can_rx.pop_front().ok_or(Status::Timeout) }
-    fn pwm_set(&mut self, ch: u8, d: i16) -> Status { if (ch as usize) < 8 { self.pwm[ch as usize] = d; Status::Ok } else { Status::Arg } }
+    fn can_send(&mut self, _: u8, f: &CanFrame) -> Status { if self.can_tx_fail { return Status::Bus; } self.can_tx.push(*f); Status::Ok }
+    fn can_recv(&mut self, _: u8) -> Result<CanFrame, Status> {
+        if self.can_error { return Err(Status::Bus); }
+        self.can_rx.pop_front().ok_or(Status::Timeout)
+    }
+    fn pwm_set(&mut self, ch: u8, d: i16) -> Status {
+        if (ch as usize) >= 8 { return Status::Arg; }
+        if self.pwm_fail { return Status::Bus; }
+        self.pwm[ch as usize] = d; Status::Ok
+    }
     fn tm_emit(&mut self, apid: u16, p: &[u8]) -> Status { self.tm.push((apid, p.to_vec())); Status::Ok }
 }
 
@@ -109,6 +119,7 @@ fn code(s: Status) -> i32 { s as i32 }
 #[repr(C)]
 struct CInit { abi_version: u32, config_blob: *const u8, config_len: usize, start_ns: u64 }
 
+#[cfg(not(target_arch = "wasm32"))]
 extern "C" {
     fn adcs_fsw_init(init: *const CInit) -> i32;
     fn adcs_fsw_step(now_ns: u64) -> i32;
@@ -117,6 +128,25 @@ extern "C" {
     fn adcs_fsw_build_id() -> *const std::os::raw::c_char;
     fn adcs_fsw_debug(out: *mut f64, n: i32) -> i32;
 }
+
+/// Built for WebAssembly (the page's engine, engine/crates/adcs-web; S8.14) the C flight software is not compiled in (build.rs):
+/// a C instance is refused by name at init, so these are never called.
+#[cfg(target_arch = "wasm32")]
+#[allow(clippy::missing_safety_doc)]
+mod c_absent {
+    pub unsafe fn adcs_fsw_init(_: *const super::CInit) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_step(_: u64) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_command(_: *const u8, _: usize) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_peek(_: *mut adcs_fsw::State) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_build_id() -> *const std::os::raw::c_char { unreachable!("{}", super::C_NOT_IN_WASM) }
+    pub unsafe fn adcs_fsw_debug(_: *mut f64, _: i32) -> i32 { unreachable!("{}", super::C_NOT_IN_WASM) }
+}
+#[cfg(target_arch = "wasm32")]
+use c_absent::*;
+
+/// Why the C flight software does not fly in the engine built for WebAssembly.
+pub const C_NOT_IN_WASM: &str = "the C flight software is compiled C and is not in the engine built for WebAssembly: in a page only the Rust \
+    flight software flies; fly the C one in the installed application (TRI-NETRA)";
 
 /// The flight-software layer's error. `Refused`: the flight software, or this layer, will not take
 /// what it was given (a configuration outside its rules, a mode the hardware cannot fly, an
@@ -153,6 +183,31 @@ pub fn repo_root() -> std::path::PathBuf {
     loop {
         if d.join("fsw/include/adcs_fsw.h").is_file() { return d; }
         if !d.pop() { return ".".into(); }
+    }
+}
+
+impl Impl {
+    /// Where soft OILS takes a step's execution time from: the QEMU plugin's exact instruction
+    /// count, the host's clock (a process OBC), or nowhere (in-process builds).
+    pub fn time_base(&self) -> &'static str {
+        match self {
+            Impl::Obc(link::Target::Spawn(c)) if c.first().map(|a| a.contains("qemu")).unwrap_or(false) =>
+                if c.iter().any(|a| a == "-plugin") { "qemu insn_count plugin (exact guest instructions)" } else { "qemu without the instruction-count plugin" },
+            Impl::Obc(link::Target::Spawn(_)) => "host clock of a process OBC",
+            Impl::Obc(link::Target::Tcp(_)) => "the OBC's own counter (link timing trailer)",
+            _ => "none (in-process)",
+        }
+    }
+
+    /// Soft OILS on QEMU is judged on the plugin's instruction count. Without the plugin the
+    /// time base would silently change (exec max 0.69 ms instead of 5.13 ms, still passing), so
+    /// the run is refused, naming the missing file.
+    pub fn require_insn_counter(&self) -> Result<(), FswError> {
+        if self.time_base().starts_with("qemu without") {
+            return Err(FswError::Refused(format!("soft OILS on QEMU needs the instruction-count plugin {}; it is missing: run `make -C fsw obc`",
+                repo_root().join("fsw/build/insn_count.so").display())));
+        }
+        Ok(())
     }
 }
 
@@ -209,12 +264,13 @@ pub enum Fsw {
 
 static C_LOCK: Mutex<()> = Mutex::new(());
 
-pub const DEBUG_LEN: usize = 41;
+pub const DEBUG_LEN: usize = 42;
 
 impl Fsw {
     pub fn init(which: Impl, blob: &[u8], start_ns: u64, bus: &mut Bus) -> Result<Fsw, FswError> {
         match which {
             Impl::C => {
+                if cfg!(target_arch = "wasm32") { return Err(FswError::Refused(C_NOT_IN_WASM.into())); }
                 let g = C_LOCK.lock().unwrap_or_else(|e| e.into_inner());
                 let a = CInit { abi_version: adcs_fsw::ABI_VERSION, config_blob: blob.as_ptr(), config_len: blob.len(), start_ns };
                 let rc = Self::with(bus, || unsafe { adcs_fsw_init(&a) });
@@ -233,6 +289,23 @@ impl Fsw {
                 Ok(Fsw::Obc(l))
             }
         }
+    }
+    /// A warm reset: the flight software's state is initialised again from the same blob, its start at `start_ns` of the clock it
+    /// reads (which goes on). The same instance, so the C build keeps its one lock.
+    pub fn reinit(&mut self, blob: &[u8], start_ns: u64, bus: &mut Bus) -> Result<(), FswError> {
+        match self {
+            Fsw::C(_) => {
+                let a = CInit { abi_version: adcs_fsw::ABI_VERSION, config_blob: blob.as_ptr(), config_len: blob.len(), start_ns };
+                let rc = Self::with(bus, || unsafe { adcs_fsw_init(&a) });
+                if rc != 0 { return Err(FswError::Refused(format!("adcs_fsw_init (C) refused the configuration at the reset: {rc} ({})", init_refusal(rc)))); }
+            }
+            Fsw::Rust(f) => f.init(adcs_fsw::ABI_VERSION, blob, start_ns).map_err(|e| FswError::Refused(format!("adcs-fsw (Rust) refused the configuration at the reset: {e:?}")))?,
+            Fsw::Obc(l) => {
+                let rc = l.config(blob, start_ns)?;
+                if rc != 0 { return Err(FswError::Refused(format!("the OBC refused the configuration at the reset: {rc} ({})", init_refusal(rc)))); }
+            }
+        }
+        Ok(())
     }
     fn with<R>(bus: &mut Bus, f: impl FnOnce() -> R) -> R {
         CUR.with(|c| c.set(bus as *mut Bus));
@@ -259,10 +332,11 @@ impl Fsw {
             Fsw::C(_) => { let mut s = adcs_fsw::State::default(); (unsafe { adcs_fsw_peek(&mut s) } == 0).then_some(s) }
             Fsw::Rust(f) => f.peek(),
             Fsw::Obc(l) => {
-                // faults are not on the link; report what the debug vector carries
+                // the faults and the attitude are what the debug vector carries (its last value is the fault word)
                 let d = &l.debug;
                 if d.len() < 7 { return None; }
-                Some(adcs_fsw::State { mode: d[1] as u16, q_est: [d[6] as f32, d[3] as f32, d[4] as f32, d[5] as f32], ..Default::default() })
+                Some(adcs_fsw::State { mode: d[1] as u16, q_est: [d[6] as f32, d[3] as f32, d[4] as f32, d[5] as f32],
+                    faults: d.get(DEBUG_LEN - 1).map(|x| *x as u16).unwrap_or(0), ..Default::default() })
             }
         }
     }
@@ -286,5 +360,21 @@ impl Fsw {
             Fsw::Rust(_) => adcs_fsw::BUILD_ID.to_string(),
             Fsw::Obc(l) => format!("{} via adcs-link/1", l.build_id),
         }
+    }
+}
+
+#[cfg(test)]
+mod time_base_tests {
+    use super::*;
+
+    #[test]
+    fn oils_on_qemu_without_the_plugin_is_refused_by_name() {
+        let bare = Impl::Obc(link::Target::Spawn(vec!["qemu-system-arm".into(), "-kernel".into(), "x.elf".into()]));
+        let e = bare.require_insn_counter().unwrap_err().to_string();
+        assert!(e.contains("insn_count.so"), "{e}");
+        let with = Impl::Obc(link::Target::Spawn(vec!["qemu-system-arm".into(), "-plugin".into(), "p.so,out=f".into()]));
+        assert!(with.require_insn_counter().is_ok());
+        assert!(with.time_base().contains("insn_count"));
+        assert!(Impl::Obc(link::Target::Spawn(vec!["fsw/build/obc_posix".into()])).require_insn_counter().is_ok());
     }
 }

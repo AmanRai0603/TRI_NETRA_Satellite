@@ -1,0 +1,30 @@
+schema = "trinetra-decision/1"
+id = "DR-app-003"
+decisions = []
+title = "Campaigns and soft OILS in the installed app, where Python is not in the kit"
+group = "design"
+parent = "gb"
+owner_team = "design"
+status = "proposed"
+owner_question = 3
+owner_question_stage = "S8"
+stated_by_owner = "stated by the owner in session, 7 Dec 2026 ('go on defaults'): the developer's default of docs/S8_INVENTORY.md section 2, D3; no key exists yet, so the signature is empty"
+items = ["S8.1", "D3"]
+context = "docs/S8_INVENTORY.md section 2, D3: Campaigns and soft OILS in the installed app, where Python is not in the kit."
+current = "campaigns and soft OILS are Python tools reading the data folder"
+choice = "Move the campaign draw and summary into the engine (adcs campaign), held bit-exact against engine_campaigns.py on the stored campaigns; soft OILS through adcs run --fsw qemu with the QEMU the kit carries. Until moved, the app refuses a campaign by name when no Python is found. Stated by the owner in session, 7 Dec 2026 (the developer's default; unsigned)."
+rationale = "The owner said 'go on defaults'; the default is the developer's recommendation in the inventory."
+consequences = "Campaigns come from the design, in the engine."
+sets = ["no design change; the S8 steps build on this choice (docs/S8_INVENTORY.md section 3)"]
+revisit_when = "the owner states otherwise"
+signature = {}
+
+[[option]]
+name = "the default: Move the campaign draw and summary into the engine (adcs campaign), held bit-exa"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = ""
+
+[[option]]
+name = "carry Python in the kit"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = "the kit is Python-free by design"

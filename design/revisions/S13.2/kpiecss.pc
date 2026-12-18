@@ -1,0 +1,120 @@
+## The ECSS-E-ST-60-10C error indices over a metric's window, transcribed from adcs-sim metrics.rs (ecss), on the
+## performance error (rpe, mpe, pde) or the knowledge error (rke, mke, kde), three-axis or across the boresight (_los,
+## the error vector less its part along the boresight). The window of delta_s [s] slides: it ends at each sample, and
+## its mean e_w(t) is the mean of e over the samples after t - delta_s up to t (a sample on the edge, a nanosecond's
+## tolerance, is outside), kept when the window lies in the judged samples (t - delta_s is not before the first):
+##   rpe, rke   |e(t) - e_w(t)|, every sample whose window is complete          (relative error)
+##   mpe, mke   |e_w(t)|, every sample whose window is complete                  (mean error)
+##   pde, kde   |e_w(t) - e_w(t - separation_s)|, both windows complete, the second at the sample separation_s earlier
+##              (within a microsecond: a grid that has no sample there gives no drift at t)   (drift)
+## in degrees; the metric's statistic is taken over them. The error vectors are a buffer of three numbers a sample [rad];
+## times in seconds, plain numbers.
+## The developer's transcription (S7.14b), unsigned. S13.2 (A8): S7.14b cut the window into consecutive blocks from its
+## first sample, so a step that fell inside a block was averaged into it (a step of h showed a drift of h/2) and a short
+## last block was compared with whole ones (a ramp of 0.001 deg/s showed a drift of 0.008 deg over 10 s where it has
+## 0.01). The window that ends at each sample is the developer's choice (ECSS-E-ST-60-10C names the window's length and
+## the separation, not where the window sits), unsigned. A window over samples with a gap in time (the eclipse window)
+## takes the samples there are: the gap is not refused.
+module kpiecss
+
+## The index: the relative error (rpe, rke), the mean error (mpe, mke), the drift (pde, kde).
+choice EcssIndex = relative, mean, drift
+
+## The boresight made unit as the toolbox makes it (la::unit: a times 1/|a|, a zero vector below 1e-300).
+fn kpi_unit_bs(a: vec3[1] in -1 .. 1) -> u: vec3[1]
+    let n = sqrt(a[0]*a[0] + a[1]*a[1] + a[2]*a[2])
+    if n < 1e-300
+        u = [0, 0, 0]
+    else
+        let k = 1.0/n
+        u = [a[0]*k, a[1]*k, a[2]*k]
+    end
+end
+
+## The error vector of sample j [rad] (e holds three numbers a sample), across the boresight b (unit) when los: less
+## its part along b.
+## length: 96
+fn kpi_ecss_vec(e: inout real[1][*] in -0.1 .. 0.1, j: int in 0 .. 31, los: bool, b: vec3[1] in -1 .. 1) -> v: vec3[1]
+    v = [e[3*j], e[3*j + 1], e[3*j + 2]]
+    if los
+        let d = v[0]*b[0] + v[1]*b[1] + v[2]*b[2]
+        v = [v[0] - b[0]*d, v[1] - b[1]*d, v[2] - b[2]*d]
+    end
+end
+
+## The values of an index (k) over the window's samples idx[0..ni] (times t [s], error vectors e [rad], across the
+## boresight bs when los), over sliding windows of delta [s] (a drift over sep [s]): in out, in degrees; how many. sums
+## (three numbers a sample) and cnt (a sample's count) hold each sample's window mean and how many finite samples it
+## has (none: no mean there), ni of each. None when delta or, for a drift, sep is not above zero.
+## length: 32
+fn kpi_ecss(k: EcssIndex, los: bool, e: inout real[1][*] in -0.1 .. 0.1, bs: vec3[1] in -1 .. 1, t: inout real[1][*] in 0 .. 100, \
+            idx: inout int[*] in 0 .. 9, ni: int in 0 .. 10, delta: real[1] in 0.1 .. 10, sep: real[1] in 0.1 .. 20, \
+            sums: inout real[1][*] in 0 .. 1, cnt: inout int[*] in 0 .. 1, out: inout real[1][*] in 0 .. 1) -> nout: int
+    nout = 0
+    let sepok = sep > 0
+    if k != EcssIndex.drift
+        sepok = true
+    end
+    if ni > 0 and delta > 0 and sepok
+        let b = kpi_unit_bs(bs)
+        let t0 = t[idx[0]]
+        let lo = 0
+        for j in 0 .. ni
+            let tj = t[idx[j]]
+            for q in lo .. j + 1
+                if t[idx[q]] <= tj - delta + 1e-9
+                    lo = q + 1
+                end
+            end
+            sums[3*j] = 0
+            sums[3*j + 1] = 0
+            sums[3*j + 2] = 0
+            cnt[j] = 0
+            if tj - delta >= t0 - 1e-9
+                for q in lo .. j + 1
+                    let v = kpi_ecss_vec(e, idx[q], los, b)
+                    if isfinite(v[0]) and isfinite(v[1]) and isfinite(v[2])
+                        sums[3*j] = sums[3*j] + v[0]
+                        sums[3*j + 1] = sums[3*j + 1] + v[1]
+                        sums[3*j + 2] = sums[3*j + 2] + v[2]
+                        cnt[j] = cnt[j] + 1
+                    end
+                end
+                if cnt[j] > 0
+                    let r = 1.0/real(cnt[j])
+                    sums[3*j] = sums[3*j]*r
+                    sums[3*j + 1] = sums[3*j + 1]*r
+                    sums[3*j + 2] = sums[3*j + 2]*r
+                end
+            end
+        end
+        let pj = 0
+        for j in 0 .. ni
+            if cnt[j] > 0
+                let m: vec3[1] = [sums[3*j], sums[3*j + 1], sums[3*j + 2]]
+                if k == EcssIndex.relative
+                    let v = kpi_ecss_vec(e, idx[j], los, b)
+                    if isfinite(v[0]) and isfinite(v[1]) and isfinite(v[2])
+                        out[nout] = norm(v - m)*(180.0/pi)
+                        nout = nout + 1
+                    end
+                elif k == EcssIndex.mean
+                    out[nout] = norm(m)*(180.0/pi)
+                    nout = nout + 1
+                else
+                    let want = t[idx[j]] - sep
+                    for q in pj .. j + 1
+                        if t[idx[q]] <= want + 1e-6
+                            pj = q
+                        end
+                    end
+                    if abs(t[idx[pj]] - want) <= 1e-6 and cnt[pj] > 0
+                        let ma: vec3[1] = [sums[3*pj], sums[3*pj + 1], sums[3*pj + 2]]
+                        out[nout] = norm(m - ma)*(180.0/pi)
+                        nout = nout + 1
+                    end
+                end
+            end
+        end
+    end
+end

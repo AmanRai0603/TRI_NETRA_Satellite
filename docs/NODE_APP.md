@@ -1,5 +1,7 @@
 # The node app
 
+> **Retired in S8.16b** (docs/S8_INVENTORY.md D7, D8): TRI-NETRA Node, its page, its preview module (`node_view.js`) and its browser tests were removed when the Drive pack moved to 2.0; a node is written in the application's Node workspace (*Write this node*), with the same rules (`design/js/node_model.js`). This page is kept as the record of 1.0.0.
+
 TRI-NETRA Node (`pages/node.html` in the kit, `Apps/TRI-NETRA Node.html` in the Drive pack;
 `design/js/node_app.js`) is the node author's app (`docs/RELEASE_PLAN.md` P5). An author fills a
 node step by step, sees what is still missing as they type, previews the node as a reader will see

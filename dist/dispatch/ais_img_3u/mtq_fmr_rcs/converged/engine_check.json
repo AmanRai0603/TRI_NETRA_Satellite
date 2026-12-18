@@ -1,0 +1,151 @@
+{
+ "c": {
+  "rc": 0,
+  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
+  "metrics": [
+   {
+    "id": "detumble_time",
+    "kind": "time_to_rate",
+    "value": 2.0416666666666665,
+    "unit": "min",
+    "req": 284.0,
+    "req_key": "req.detumble",
+    "pass": 1
+   },
+   {
+    "id": "ape_los_p9973",
+    "kind": "ape_los",
+    "value": 0.0038627608030119905,
+    "unit": "deg",
+    "req": 0.01,
+    "req_key": "req.ape",
+    "pass": 1
+   },
+   {
+    "id": "ake_los_p9973",
+    "kind": "ake_los",
+    "value": 0.0014584750588551942,
+    "unit": "deg",
+    "req": 0.005,
+    "req_key": "req.ake",
+    "pass": 1
+   },
+   {
+    "id": "power_mean",
+    "kind": "power_mean",
+    "value": 5.0466312122566395,
+    "unit": "W",
+    "req": 6.0,
+    "req_key": "req.pavg",
+    "pass": 1
+   },
+   {
+    "id": "power_peak",
+    "kind": "power_peak",
+    "value": 8.084056611655935,
+    "unit": "W",
+    "req": null,
+    "req_key": "",
+    "pass": null
+   },
+   {
+    "id": "propellant",
+    "kind": "propellant",
+    "value": 0.08031468515089542,
+    "unit": "g",
+    "req": null,
+    "req_key": "",
+    "pass": null
+   }
+  ],
+  "mode_log": [
+   {
+    "t": 0.0,
+    "mode": "detumble_rcs"
+   },
+   {
+    "t": 122.0,
+    "mode": "sun_acq_rotor"
+   },
+   {
+    "t": 11478.0,
+    "mode": "nadir_fine"
+   }
+  ]
+ },
+ "rust": {
+  "rc": 0,
+  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
+  "metrics": [
+   {
+    "id": "detumble_time",
+    "kind": "time_to_rate",
+    "value": 2.0416666666666665,
+    "unit": "min",
+    "req": 284.0,
+    "req_key": "req.detumble",
+    "pass": 1
+   },
+   {
+    "id": "ape_los_p9973",
+    "kind": "ape_los",
+    "value": 0.0038627608030119905,
+    "unit": "deg",
+    "req": 0.01,
+    "req_key": "req.ape",
+    "pass": 1
+   },
+   {
+    "id": "ake_los_p9973",
+    "kind": "ake_los",
+    "value": 0.0014584750588551942,
+    "unit": "deg",
+    "req": 0.005,
+    "req_key": "req.ake",
+    "pass": 1
+   },
+   {
+    "id": "power_mean",
+    "kind": "power_mean",
+    "value": 5.0466312122566395,
+    "unit": "W",
+    "req": 6.0,
+    "req_key": "req.pavg",
+    "pass": 1
+   },
+   {
+    "id": "power_peak",
+    "kind": "power_peak",
+    "value": 8.084056611655935,
+    "unit": "W",
+    "req": null,
+    "req_key": "",
+    "pass": null
+   },
+   {
+    "id": "propellant",
+    "kind": "propellant",
+    "value": 0.08031468515089542,
+    "unit": "g",
+    "req": null,
+    "req_key": "",
+    "pass": null
+   }
+  ],
+  "mode_log": [
+   {
+    "t": 0.0,
+    "mode": "detumble_rcs"
+   },
+   {
+    "t": 122.0,
+    "mode": "sun_acq_rotor"
+   },
+   {
+    "t": 11478.0,
+    "mode": "nadir_fine"
+   }
+  ]
+ },
+ "c_equals_rust_bitwise": true
+}

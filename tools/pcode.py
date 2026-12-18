@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """The pseudocode v2 tools (docs/PSEUDOCODE_V2.md): check a file, run a function, and make (or check)
-everything generated from the physics relations (spec/physics/*.pc).
+what the language makes of itself: its self-test, its MATLAB runtime, the flight algorithms' vectors and the checker.
 
     python3 tools/pcode.py check FILE...                  units, types, every output set, no recursion
     python3 tools/pcode.py run FILE... --fn NAME --args JSON   the interpreter's outputs (SI)
-    python3 tools/pcode.py gen [--check]                  write (or check) everything the pseudocode makes:
-        engine/crates/adcs-physics/                       the physics (spec/physics/*.pc) in Rust: a crate,
-                                                          with test vectors drawn from the interpreter
-        matlab_sils/+asils/+physics/                      the physics in MATLAB, and the same vectors in
-                                                          matlab_sils/data/physics_vectors.json
-        engine/crates/pcode-selftest/, +asils/+pcselftest the language's own test (design/pcode_selftest)
+    python3 tools/pcode.py gen [--check]                  write (or check) everything the language makes:
+        engine/crates/pcode-selftest/, +asils/+pcselftest the language's own test (design/pcode_selftest), in Rust
+                                                          and MATLAB, with its vectors drawn from the interpreter
         fsw/tests/pcode_vectors.txt                       the flight algorithms' vectors (fsw/pseudocode/*.pc),
                                                           which the C and Rust tests both read
-        matlab_sils/+asils/+pc/*.m                        the MATLAB runtime they share
+        matlab_sils/+asils/+pc/*.m                        the MATLAB runtime every package shares
         design/pcode_checker.html                         the checker in the browser: one offline page
     python3 tools/pcode.py fixtures                       every seeded test vector (spec/plan/seed_content.toml)
                                                           of a physics row, run in the interpreter
 
+The design's relations (spec/physics/*.pc, as the design holds them: tools/from_design.py) are generated with the groups'
+code by tools/engine_build.py into one crate and one MATLAB package (engine/crates/adcs-relations,
+matlab_sils/+asils/+relations; S7.16).
 `gen --check` also holds the relations to the registry: spec/plan/physics.toml names each function
 with its module and arguments, and the pseudocode defines exactly those, in that order.
 
@@ -34,10 +34,12 @@ import sys
 import tomllib
 
 from common import ROOT, write_text
+import from_design
 
 CLI = ROOT / "design" / "js" / "pcode_cli.mjs"
-REGISTRY = ROOT / "spec" / "plan" / "physics.toml"
-SEED = ROOT / "spec" / "plan" / "seed_content.toml"
+# the relations and their registry and worked examples are design: read from the regression copy
+# (tools/from_design.py), the .pc files written under build/from_design/ for the translators
+REGISTRY_PATH, SEED_PATH = "spec/plan/physics.toml", "spec/plan/seed_content.toml"
 MATLAB_RT = ROOT / "matlab_sils" / "+asils" / "+pc"
 CHECKER_TEMPLATE = ROOT / "design" / "js" / "pcode_check.template.html"
 CHECKER = ROOT / "design" / "pcode_checker.html"
@@ -46,14 +48,11 @@ N_FSW_VECTORS, FSW_BUDGET = 32, 2000   # the flight algorithms branch more; a fu
 
 # What the pseudocode makes: each package's sources, its Rust crate, its MATLAB package, its vectors.
 PACKAGES = [
-    {"name": "physics", "src": ROOT / "spec" / "physics", "crate": ROOT / "engine" / "crates" / "adcs-physics", "crate_name": "adcs-physics",
-     "about": "TRI-NETRA physics: the relations of spec/plan/physics.toml, translated from the pseudocode (spec/physics/*.pc) by tools/pcode.py",
-     "mpkg": "asils.physics", "vectors": ROOT / "matlab_sils" / "data" / "physics_vectors.json", "registry": True},
     {"name": "selftest", "src": ROOT / "design" / "pcode_selftest", "crate": ROOT / "engine" / "crates" / "pcode-selftest", "crate_name": "pcode-selftest",
      "about": "The pseudocode's own test: every feature of the language, translated by tools/pcode.py and held to the interpreter",
      "mpkg": "asils.pcselftest", "vectors": ROOT / "matlab_sils" / "data" / "pcselftest_vectors.json", "registry": False},
 ]
-PHYSICS = PACKAGES[0]["src"]
+PHYSICS = from_design.folder("spec/physics/")      # the relations: their registry and fixtures held here, their code engine_build's
 
 # The flight software's algorithms (fsw/pseudocode/*.pc) are not translated: the hand-written C
 # (fsw/src) and Rust (fsw-rs/src) are held to the interpreter on its vectors, written here as
@@ -90,7 +89,7 @@ def mdir(pkg):
 
 def registry_problems(sigs):
     """spec/plan/physics.toml against the pseudocode's functions: the same set, the same arguments."""
-    reg = {f"{f['module']}::{f['name']}": f["args"] for f in tomllib.loads(REGISTRY.read_text())["function"]}
+    reg = {f"{f['module']}::{f['name']}": f["args"] for f in tomllib.loads(from_design.text(REGISTRY_PATH))["function"]}
     have = {f"{s['module']}::{s['name']}": [i["name"] for i in s["inputs"]] for s in sigs}
     errs = [f"physics.toml names {k}, which spec/physics does not define" for k in sorted(set(reg) - set(have))]
     for k in sorted(set(reg) & set(have)):
@@ -260,28 +259,29 @@ def gen(check_only):
 
 
 def fixtures():
-    """Every seeded fixture of a physics row, through the interpreter: (label, ok, line)."""
-    rows = tomllib.loads(SEED.read_text())["row"]
+    """Every sourced fixture of a physics relation, through the interpreter: (label, ok, line). Those of the seed content's
+    rows (spec/plan/seed_content.toml) and those of tests/data/physics_sourced.toml (S12.14, written by physics_sourced_make.py)."""
+    rows = tomllib.loads(from_design.text(SEED_PATH))["row"]
     sigs = {f"{s['module']}::{s['name']}": s for s in cli("signatures", *map(str, sources()))}
+    todo = [(r["tree_id"], r["physics"], fx) for r in rows if "physics" in r for fx in r.get("fixture", [])]
+    extra = ROOT / "tests" / "data" / "physics_sourced.toml"
+    if extra.is_file():
+        todo += [("sourced", fx["relation"], fx) for fx in tomllib.loads(extra.read_text(encoding="utf-8")).get("fixture", [])]
     out = []
-    for r in rows:
-        if "physics" not in r:
+    for tid, rel, fx in todo:
+        s = sigs.get(rel)
+        if s is None:
+            out.append((fx["label"], False, f"{tid}: {rel} is not defined"))
             continue
-        for fx in r.get("fixture", []):
-            s = sigs.get(r["physics"])
-            if s is None:
-                out.append((fx["label"], False, f"{r['tree_id']}: {r['physics']} is not defined"))
-                continue
-            names = [i["name"] for i in s["inputs"]]
-            if set(names) != set(fx["inputs"]):
-                out.append((fx["label"], False, f"{r['tree_id']}: the fixture's inputs {sorted(fx['inputs'])} are not {names}"))
-                continue
-            args = [round(fx["inputs"][n]) if s["inputs"][k]["type"] == "int" else fx["inputs"][n] for k, n in enumerate(names)]
-            got = cli("run", *map(str, sources()), "--fn", s["name"], "--args", json.dumps(args))[0]
-            rel = abs(got - fx["expect"]) / abs(fx["expect"])
-            ok = rel <= fx["tolerance"]
-            out.append((fx["label"], ok, f"{r['tree_id']} {r['physics']}: {got:.6g} against {fx['expect']:.6g} "
-                        f"({rel*100:.2f} % of {fx['tolerance']*100:.0f} %), {fx['source']}"))
+        names = [i["name"] for i in s["inputs"]]
+        if set(names) != set(fx["inputs"]):
+            out.append((fx["label"], False, f"{tid}: the fixture's inputs {sorted(fx['inputs'])} are not {names}"))
+            continue
+        args = [round(fx["inputs"][n]) if s["inputs"][k]["type"] == "int" else fx["inputs"][n] for k, n in enumerate(names)]
+        got = cli("run", *map(str, sources()), "--fn", s["name"], "--args", json.dumps(args))[0]
+        err = abs(got - fx["expect"]) / abs(fx["expect"])
+        out.append((fx["label"], err <= fx["tolerance"], f"{tid} {rel}: {got:.6g} against {fx['expect']:.6g} "
+                    f"({err*100:.4g} % of {fx['tolerance']*100:.4g} %), {fx['source']}"))
     return out
 
 
@@ -318,7 +318,7 @@ def main(argv=None):
     errs = gen(a.check)
     for e in errs:
         print("pcode: " + e, file=sys.stderr)
-    print(f"pcode: {len(PACKAGES)} packages ({', '.join(p['name'] for p in PACKAGES)}) {'checked' if a.check else 'generated'}, {len(errs)} problem(s)")
+    print(f"pcode: {len(PACKAGES)} package(s) ({', '.join(p['name'] for p in PACKAGES)}) {'checked' if a.check else 'generated'}, {len(errs)} problem(s)")
     return 1 if errs else 0
 
 

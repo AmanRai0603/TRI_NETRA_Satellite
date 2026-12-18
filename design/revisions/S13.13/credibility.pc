@@ -1,0 +1,94 @@
+## The credibility of a model the simulator flies (docs/S13_INVENTORY.md T3/A13; decision DR-vv-007, owner question 6, the
+## developer's proposed default, unsigned), in the manner of NASA-STD-7009B: five factors (verification, validation, input
+## pedigree, uncertainty, robustness), each a level from 0 to 4, read from the repository's evidence only; the overall
+## level is the minimum factor. The levels are the developer's reading of the standard's credibility assessment scale
+## (NASA-STD-7009A, appendix: 0 insufficient evidence, rising to 4 the real system in its operating environment), unsigned.
+## Each method takes counts the tool reads from the evidence files (tools/credibility.py) and names nothing of its own; a
+## level the evidence cannot show is never given: no method here reaches 4, and validation above 1 needs an independent
+## referent (a comparison with another author's code or with measured data that passed its bound). A comparison that
+## fails its bound lifts no level (it is a finding, reported beside the level). A factor whose evidence file is missing is
+## refused by the tool, by name, before any method is asked.
+module credibility
+
+## Verification: checked and owed are the model's rows of the outside-reference ledger (docs/references.toml: a published
+## test vector, an independent implementation or a closed form, its test named) that are checked and that are owed; parity
+## that the engine agrees with the twin (results/engine_parity.json), the same author's second implementation. 3 when every
+## row is checked (none owed, at least one) and the twin agrees; 2 when at least one row is checked; 1 when none is but
+## the twin agrees; 0 otherwise. 4 (numerical error bounded for the use) is never read: no evidence of the kind exists.
+fn cred_verification(checked: int in 0 .. 64, owed: int in 0 .. 64, parity: bool) -> lvl: int
+    lvl = 0
+    if checked > 0 and owed == 0 and parity
+        lvl = 3
+    elif checked > 0
+        lvl = 2
+    elif parity
+        lvl = 1
+    end
+end
+
+## Validation: agree counts the model's comparisons with an independent referent (another author's code: results/
+## referents.json, verdict pass) and measured those with measured data of the real system (precise orbits, measured
+## densities: VAL 1, VAL 2) that passed; twin that only the same author's twin agrees. 3 measured data agree; 2 an
+## independent referent agrees; 1 the twin alone (agreement with oneself is no validation); 0 nothing. Never above 1
+## without an independent referent.
+fn cred_validation(agree: int in 0 .. 64, measured: int in 0 .. 64, twin: bool) -> lvl: int
+    lvl = 0
+    if measured > 0
+        lvl = 3
+    elif agree > 0
+        lvl = 2
+    elif twin
+        lvl = 1
+    end
+end
+
+## Input pedigree: sourced counts the model's inputs traceable to a source (a published data set whose ledger row is
+## checked, a case value stated by a person, a signed decision); unsourced those with no source (a dispersion that states
+## none, DR-vv-008); unconfirmed those marked unconfirmed (a case value marked UNCONFIRMED, a synthetic part, a data set
+## whose ledger row is owed) or unsigned (a decision record not signed). 2 every input sourced; 1 any input unsourced or
+## unconfirmed; 0 no input known. 3 (inputs agree with measured data) is never read: no evidence of the kind exists.
+fn cred_pedigree(sourced: int in 0 .. 64, unsourced: int in 0 .. 64, unconfirmed: int in 0 .. 64) -> lvl: int
+    lvl = 0
+    if unsourced > 0 or unconfirmed > 0
+        lvl = 1
+    elif sourced > 0
+        lvl = 2
+    end
+end
+
+## Uncertainty: dispersed counts the model's inputs drawn in a Monte Carlo campaign (a campaign's dispersion, a fitted
+## part's); budgeted that the model's error is a quantified term of the pointing budget (results/pointing_budget.json);
+## converged that the claimed percentiles of the campaigns that disperse it all settled inside their bootstrap intervals
+## (results/stat_regression.json); measured that a referent measured the model's error (pass or fail). 3 dispersed and
+## converged; 2 dispersed, or budgeted; 1 only measured; 0 nothing. 4 (numerical and model-form uncertainty propagated
+## together) is never read.
+fn cred_uncertainty(dispersed: int in 0 .. 64, budgeted: bool, converged: bool, measured: bool) -> lvl: int
+    lvl = 0
+    if dispersed > 0 and converged
+        lvl = 3
+    elif dispersed > 0 or budgeted
+        lvl = 2
+    elif measured
+        lvl = 1
+    end
+end
+
+## Robustness: ranked counts the model's inputs Morris screening ranked (results/sensitivity.json: a mu* above zero for a
+## judged metric); sobol the variance-based (Sobol) indices flown for them; attributed the model's inputs named as the
+## driver of a failing run (results/attribution.json). 3 ranked and Sobol flown; 2 ranked; 1 only attributed; 0 nothing.
+fn cred_robustness(ranked: int in 0 .. 64, sobol: int in 0 .. 64, attributed: int in 0 .. 64) -> lvl: int
+    lvl = 0
+    if ranked > 0 and sobol > 0
+        lvl = 3
+    elif ranked > 0
+        lvl = 2
+    elif attributed > 0
+        lvl = 1
+    end
+end
+
+## The overall level: the minimum of the five factors (DR-vv-007).
+fn cred_overall(verification: int in 0 .. 4, validation: int in 0 .. 4, pedigree: int in 0 .. 4, uncertainty: int in 0 .. 4, \
+                robustness: int in 0 .. 4) -> lvl: int
+    lvl = min(min(min(verification, validation), min(pedigree, uncertainty)), robustness)
+end

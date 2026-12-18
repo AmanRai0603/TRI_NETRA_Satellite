@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""The apps' manual (docs/RELEASE_PLAN.md P7), from its one source, design/manual/: a guide per role
-(author, lead, developer, user), the journey of a node, the glossary, the guide to TRI-NETRA Files,
-and the tours of the apps (tours.toml). Every app opens it in place (Help), prints any page of it,
-and shows a screen's tour once to someone opening it for the first time.
+"""The application's manual (docs/RELEASE_PLAN.md P7), from its one source, design/manual/: the journey of a node,
+the guides for developers and users, the glossary, the guide to the application and to bringing data in, and the
+tours of its screens (tours.toml). The application opens it in place (Help), prints any page of it, and shows a
+screen's tour once to someone opening it for the first time. (The guides for authors and group leads, the guide to
+TRI-NETRA Files and the tours of the 1.0 pages went with those pages in S8.16b.)
 
     python3 tools/manual.py            write design/js/manual.js and design/manual/journey.svg
     python3 tools/manual.py --check    say whether they are current, and hold the manual and the
@@ -12,9 +13,8 @@ The rules:
   - every page says itself in one line first (**In one line:**), as the explanation standard asks,
     and names its role and id;
   - every tour target is in its app (a data-testid, or a tab by its name);
-  - every field, choice and set of checks an app makes carries help beside it, except the node
-    app's step fields, whose question, reason and example come from design/js/node_model.js; and
-    every one of those has a question and a reason.
+  - every field, choice and set of checks a screen makes carries help beside it; and every step field of
+    design/js/node_model.js has a question and a reason.
 
 Pages are written in a small part of Markdown: headings, paragraphs, lists, tables, **bold**, *italic*,
 `code`, and an image line naming a picture the generator draws (only `journey`).
@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "design" / "manual"
 OUT_JS = ROOT / "design" / "js" / "manual.js"
 OUT_SVG = SRC / "journey.svg"
-APPS = {"files": "files_app.js", "node": "node_app.js", "group": "group_app.js"}
+APPS = {"shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "mywork.js", "work": "work.js", "system": "system.js", "seal": "seal_work.js", "variation": "variation_view.js", "compare": "compare_view.js", "datain": "data_in_view.js", "flight": "flight.js", "integrate": "integrate_work.js", "release": "release_work.js", "recover": "recover_work.js"}
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)]+\))")
 
@@ -148,8 +148,8 @@ def tours():
 
 # ------------------------------------------------------------------ the journey, drawn
 
-STEPS = [("Write", "author", "node app"), ("Check", "second engineer", "node app"), ("Sign stage", "stage owner", "group app"),
-         ("Seal", "group lead", "group app"), ("Build", "developer team", "repository"), ("Accept", "group lead", "test app"),
+STEPS = [("Write", "author", "application"), ("Check", "second engineer", "application"), ("Sign stage", "stage owner", "application"),
+         ("Seal", "group lead", "application"), ("Build", "developer team", "repository"),
          ("Release", "owner", "main")]
 
 
@@ -162,7 +162,7 @@ def journey_svg():
          f'<text x="{w / 2}" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">From an author to a release</text>']
     for k, (step, who, where) in enumerate(STEPS):
         x = x0 + k * (bw + gap)
-        fill = "#e0f2fe" if where == "node app" else "#ede9fe" if where == "group app" else "#f1f5f9"
+        fill = "#e0f2fe" if where == "application" else "#f1f5f9"
         p.append(f'<rect x="{x:.0f}" y="{top}" width="{bw}" height="{bh}" rx="10" fill="{fill}" stroke="#334155" stroke-width="1.2"/>')
         p.append(f'<text x="{x + bw / 2:.0f}" y="{top + 30}" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">{k + 1} {step}</text>')
         p.append(f'<text x="{x + bw / 2:.0f}" y="{top + 54}" text-anchor="middle" font-size="12" fill="#334155">{who}</text>')
@@ -178,7 +178,7 @@ def journey_svg():
         p.append(f'<text x="{(xa + xb) / 2:.0f}" y="{y - 6}" text-anchor="middle" font-size="12" fill="#475569">{label}</text>')
     back(1, 0, top + bh + 34, "an edit takes the signature off")
     back(3, 0, top + bh + 70, "re-issue opens a sealed node again")
-    back(5, 3, top + bh + 34, "not accepted: back with reasons")
+    back(4, 3, top + bh + 34, "fails its checks: back with reasons")
     p.append("</svg>")
     return "\n".join(p) + "\n"
 
@@ -236,6 +236,8 @@ def problems():
     tn_ui = (ROOT / "design" / "js" / "tn_ui.js").read_text(encoding="utf-8")
     for name, t in tours().items():
         src = srcs.get(t.get("app"))
+        if src is not None:                       # a tour may reach into other modules of its screen (design/js/seal_work.js is part of System and Node)
+            src += "".join(srcs.get(x, "") for x in t.get("with", []))
         if src is None:
             out.append(f"tours.toml: {name}: no app {t.get('app')!r}")
             continue
@@ -255,8 +257,6 @@ def problems():
                 continue
             args = call_args(src, m.end() - 1)
             if "help:" in args:
-                continue
-            if app == "node" and args.lstrip().startswith("fd.label"):
                 continue
             line = src.count("\n", 0, m.start()) + 1
             out.append(f"design/js/{APPS[app]}:{line}: a {m.group(1)} without help beside it")

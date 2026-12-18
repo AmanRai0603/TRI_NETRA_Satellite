@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-nav-002"
+decisions = []
+title = "The estimator's two gates"
+group = "nav"
+parent = "ge"
+owner_team = "nav"
+status = "proposed"
+owner_question = [9, 10]
+owner_question_stage = "S13"
+items = ["S6", "G10"]
+context = "The star-tracker update is ungated (fsw/src/adcs_fsw.c:291 passes gate 0); the vector-update gate counts 3 degrees of freedom for a rank-2 measurement (estimation.pc:127-161, 225-242), where 16.27 is 99.9 % at 3 dof and the false-refusal rate at 2 dof is exp(-g/2) = 2.9e-4, not the 1e-3 stated."
+current = "tracker update ungated; vector gate 16.27 on a rank-2 measurement"
+choice = "The tracker gate is chi-square 99.9 % at 3 dof (16.27), with reinitialisation after 30 consecutive refusals. The vector gate uses the tangent plane's 2 dof: 13.8155 (2 ln 1000) at 99.9 %. S13.1 (the developer's proposal, unsigned)."
+rationale = "A gate must count the measurement's own rank; 30 refusals in a row says the filter, not the tracker, is wrong."
+consequences = "A tracker quaternion 5 deg off a converged filter is refused; a 3.9-sigma in-plane error (chi-square 15.2) is refused only by the corrected vector gate."
+sets = ["estimation.pc's tracker gate and vector gate (fsw_estimation), to be stated in S13.5 (S6, G10) as flight parameters; the change lands in its S13 step, none is made by this record"]
+revisit_when = "the NEES/NIS consistency tests (TS2) show the bands are wrong"
+signature = {}
+
+[[option]]
+name = "tracker 16.27 at 3 dof, reinitialise after 30 refusals; vector 13.8155 at 2 dof"
+evidence = "TECHNICAL_ROADMAP S6, G10; docs/S13_INVENTORY.md section 3 decision 9 and 10"
+rejected_because = ""
+
+[[option]]
+name = "leave both gates as they are"
+evidence = "today"
+rejected_because = "the vector gate's stated 1e-3 is really 2.9e-4 and the tracker is never gated"

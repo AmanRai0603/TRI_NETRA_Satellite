@@ -25,6 +25,12 @@ pub fn g9(x: f64) -> String {
 
 pub fn write(dir: &Path, c: &Config, rec: &Record, d: &Derived, metrics: &[Value]) -> Result<(), crate::Error> {
     std::fs::create_dir_all(dir).map_err(|e| crate::Error::io(dir, e))?;
+    crate::fsio::write(&dir.join("channels.csv"), channels_csv(&channels(rec, d)))?;
+    manifest(dir, c, rec, metrics)
+}
+
+/// The recorded channels of a run, by name, in the order channels.csv holds them (the columns of asils.rec.write).
+pub fn channels(rec: &Record, d: &Derived) -> Vec<(String, Vec<f64>)> {
     let rows = &rec.rows;
     let mut cols: Vec<(String, Vec<f64>)> = vec![];
     let mut col = |name: &str, f: &dyn Fn(usize) -> f64| cols.push((name.to_string(), (0..rows.len()).map(f).collect()));
@@ -53,33 +59,47 @@ pub fn write(dir: &Path, c: &Config, rec: &Record, d: &Derived, metrics: &[Value
     for (i, a) in ["x", "y", "z"].iter().enumerate() { col(&format!("tau_rcs_{a}_Nm"), &|j| rows[j].tau_rcs[i]); }
     col("prop_kg", &|j| rows[j].prop_kg);
     col("P_rcs_W", &|j| rows[j].p_rcs);
+    col("P_sens_W", &|j| rows[j].p_sens);
     col("n_rotors_isolated", &|j| if nr > 0 { rows[j].n_failed as f64 } else { f64::NAN });
     for (i, a) in ["x", "y", "z"].iter().enumerate() { col(&format!("sun_body_{a}"), &|j| rows[j].sun_body[i]); }
     col("P_mtq_W", &|j| rows[j].p_mtq); col("P_rw_W", &|j| rows[j].p_rw);
     col("rho_kgm3", &|j| rows[j].rho); col("shadow_nu", &|j| rows[j].nu);
     col("P_gen_W", &|j| d.p_gen[j]); col("soc", &|j| d.soc[j]);
     col("sun_ok", &|j| rows[j].sun_ok as u8 as f64); col("st_ok", &|j| rows[j].st_ok as u8 as f64); col("ad_ok", &|j| rows[j].ad_ok as u8 as f64);
+    cols
+}
 
-    let mut s = String::with_capacity(rows.len()*cols.len()*12);
+/// channels.csv's text: the names, then a row per record step, each value as C's "%.9g".
+pub fn channels_csv(cols: &[(String, Vec<f64>)]) -> String {
+    let n = cols.first().map(|c| c.1.len()).unwrap_or(0);
+    let mut s = String::with_capacity(n*cols.len()*12);
     s.push_str(&cols.iter().map(|c| c.0.as_str()).collect::<Vec<_>>().join(","));
     s.push('\n');
-    for j in 0..rows.len() {
+    for j in 0..n {
         for (i, c) in cols.iter().enumerate() { if i > 0 { s.push(','); } let _ = write!(s, "{}", g9(c.1[j])); }
         s.push('\n');
     }
-    crate::fsio::write(&dir.join("channels.csv"), s)?;
+    s
+}
 
+/// The run's manifest as manifest.json holds it, but for its provenance (`store::provenance`: the result id, the time it was
+/// made, the inputs' fingerprints): what a run's figures and report read. The page's engine (adcs-web) draws a run flown in a
+/// page from it, as `adcs report` draws one from manifest.json.
+pub fn manifest_value(c: &Config, rec: &Record, metrics: &[Value]) -> Value {
     let mut alg = serde_json::Map::new();
     for (k, v) in &c.alg { alg.insert(k.clone(), json!(v)); }
-    let mut man = json!({
+    json!({
         "schema": "adcs-rec/1", "engine": crate::ENGINE, "owner": "Agastya",
         "scenario": c.id, "case": c.case.id, "case_title": c.case.title, "product": c.dev.id, "family": c.dev.family,
         "label": crate::json::s(&c.scenario, "label", ""), "algorithms": alg, "seed": c.seed, "epoch_utc": c.epoch_utc,
         "duration_s": c.duration_s, "dt_s": c.dt, "wall_s": rec.wall_s,
         "fsw": {"impl": impl_label(&rec.fsw_impl), "build_id": rec.fsw_build},
         "orbit": {"alt_km": c.alt_km, "inc_deg": c.inc_deg, "ltan_h": c.ltan_h, "raan_deg": rec.raan_rad.to_degrees(), "period_s": c.period_s,
-                  "atmosphere": if c.orbit_model == "pop" { format!("dtm2020 (F10.7 {}, Kp {})", c.f107, c.kp) } else { format!("exponential x{}", c.density_scale) },
-                  "propagator": if c.orbit_model == "pop" { "POP v51 port (adcs-pop): degree-6 field, DE440 Sun/Moon (Battin), DTM2020 drag, conical SRP, RK4 10 s + Hermite" } else { "analytic (adcs-sim-core): J2-J6, Montenbruck-Gill Sun/Moon, exponential drag, SRP" }},
+                  "atmosphere": if c.orbit_model == "pop" { match c.sw_source {
+                      adcs_pop::gen::swindex::SWSOURCE_DATED => "dtm2020 (dated CelesTrak SW-All indices: previous-day F10.7, 3-hourly Kp)".to_string(),
+                      adcs_pop::gen::swindex::SWSOURCE_JB2008 => "jb2008 (SET indices)".to_string(),
+                      _ => format!("dtm2020 (F10.7 {}, Kp {})", c.f107, c.kp) } } else { format!("exponential x{}", c.density_scale) },
+                  "propagator": if c.orbit_model == "pop" { "POP v51 port (adcs-pop): EGM2008 degree-20 field, DE440 Sun/Moon (Battin), DTM2020 drag, conical SRP, RK4 10 s + Hermite" } else { "analytic (adcs-sim-core): J2-J6, Montenbruck-Gill Sun/Moon, exponential drag, SRP" }},
         "boresight_body": c.dev.boresight, "metrics": metrics,
         // values the engine uses that no case or part states yet (docs/UPGRADE_PLAN.md B2.7): named, not hidden
         "assumptions": {"body_box_m": c.box_m, "cm_offset_m": c.cm_offset_m, "accommodation_normal": c.sigma_n, "accommodation_tangential": c.sigma_t,
@@ -87,7 +107,13 @@ pub fn write(dir: &Path, c: &Config, rec: &Record, d: &Derived, metrics: &[Value
                         "note": "fixed in the engine for a 3U body; to come from the case and the parts"},
         "mode_log": rec.mode_log.iter().map(|(t, m)| json!({"t": t, "mode": m})).collect::<Vec<_>>(),
         "oils": rec.oils.as_ref().map(|s| s.json(c.dt)),
-    });
+        // the Earth frame and whether the EOP and leap-second snapshot was valid to the end of the run (S12.4a, DR-env-002)
+        "frame": rec.frame.as_ref().map(|f| f.json()),
+    })
+}
+
+fn manifest(dir: &Path, c: &Config, rec: &Record, metrics: &[Value]) -> Result<(), crate::Error> {
+    let mut man = manifest_value(c, rec, metrics);
     if let (Some(o), Value::Object(p)) = (man.as_object_mut(), crate::store::provenance(c, &impl_label(&rec.fsw_impl), &impl_id(&rec.fsw_impl))) { o.extend(p); }
     // the inputs it flew, kept once by fingerprint, so it can be flown again exactly
     let inputs = crate::store::inputs_dir(dir);

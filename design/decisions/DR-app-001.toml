@@ -1,0 +1,30 @@
+schema = "trinetra-decision/1"
+id = "DR-app-001"
+decisions = []
+title = "Where closures, health and trace run, for the installed app and the page"
+group = "design"
+parent = "gb"
+owner_team = "design"
+status = "proposed"
+owner_question = 1
+owner_question_stage = "S8"
+stated_by_owner = "stated by the owner in session, 7 Dec 2026 ('go on defaults'): the developer's default of docs/S8_INVENTORY.md section 2, D1; no key exists yet, so the signature is empty"
+items = ["S8.1", "D1"]
+context = "docs/S8_INVENTORY.md section 2, D1: Where closures, health and trace run, for the installed app and the page."
+current = "closures, health and trace run in Python (evaluate.py, health.py) and in the engine"
+choice = "In the page, in JavaScript, with the pseudocode interpreter (pcode.js); held equal to evaluate.py and health.py on the regression design by test. The installed app serves the database and runs the engine; one code path for both ways of opening it. Stated by the owner in session, 7 Dec 2026 (the developer's default; unsigned)."
+rationale = "The owner said 'go on defaults'; the default is the developer's recommendation in the inventory."
+consequences = "The page and the installed app compute the same."
+sets = ["no design change; the S8 steps build on this choice (docs/S8_INVENTORY.md section 3)"]
+revisit_when = "the owner states otherwise"
+signature = {}
+
+[[option]]
+name = "the default: In the page, in JavaScript, with the pseudocode interpreter (pcode"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = ""
+
+[[option]]
+name = "Python in the installed app"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = "Python is not in the kit and the page has none"

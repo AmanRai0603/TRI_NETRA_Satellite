@@ -70,7 +70,11 @@ static void on_tb(qemu_plugin_id_t id, struct qemu_plugin_tb *tb)
         struct qemu_plugin_insn *in = qemu_plugin_tb_get_insn(tb, i);
         const uint8_t *d = qemu_plugin_insn_data(in);
         uint16_t op;
-        if (qemu_plugin_insn_size(in) != 2) continue;
+        /* a marker is a 16-bit instruction, but QEMU 8.2 hands the plugin 4 bytes for a 16-bit instruction whose successor is the last
+         * halfword of a 1 KB page (it reads that halfword ahead to see whether it begins a 32-bit one): the marker's own first halfword is
+         * still the first two bytes, and no 32-bit Thumb instruction begins with 0x46xx, so the size is not tested for equality (S13.5:
+         * the stop marker landed there, no count was written, and the gate could not run) */
+        if (qemu_plugin_insn_size(in) < 2) continue;
         op = (uint16_t)(d[0] | (d[1] << 8));
         if (op == 0x46C9u || op == 0x46D2u) {
             uint64_t after = (uint64_t)(n - 1 - i);

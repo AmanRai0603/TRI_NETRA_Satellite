@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-vv-007"
+decisions = []
+title = "Credibility levels"
+group = "vv"
+parent = "v1"
+owner_team = "vv"
+status = "proposed"
+owner_question = 6
+owner_question_stage = "S13"
+items = ["T3"]
+context = "No credibility assessment exists (NASA-STD-7009B): engine-against-twin parity is verification by one author, not validation."
+current = "none"
+choice = "Credibility levels are taken from the repository's evidence only, per model and per factor (verification, validation, input pedigree, uncertainty, robustness); no validation level above 1 without an independent referent; the overall level is the minimum factor. S13.1 (the developer's proposal, unsigned)."
+rationale = "A level the repository cannot show is not a level; an independent referent is the only thing that lifts validation."
+consequences = "Models with no referent read level 0 or 1 for validation; removing the propagator's referent drops the overall level."
+sets = ["a vv node and rule, to be stated in S13.13 (T3/A13), last of the phase because it reads every other step's evidence; the change lands in its S13 step, none is made by this record"]
+revisit_when = "an independent referent is added"
+signature = {}
+
+[[option]]
+name = "levels from the repository's evidence; validation at most 1 without a referent"
+evidence = "NASA-STD-7009B; docs/S13_INVENTORY.md section 3 decision 6"
+rejected_because = ""
+
+[[option]]
+name = "levels by the owner's assessment"
+evidence = "NASA-STD-7009B"
+rejected_because = "a level the repository does not show cannot be checked by a test"

@@ -14,7 +14,7 @@
 //! Like MATLAB, every call returns `(C, Ct)` with `r_ecef = C r_eci` and
 //! `Ct = C'` (the ECEF->ECI matrix; *not* a time derivative -- use
 //! [`earth_rate_eci`] for the rotation rate, as POP does).
-use crate::la::{mm, r3, transpose, M3, V3};
+use crate::la::{transpose, M3, V3};
 use crate::time::convert_utc;
 
 pub mod iau2006;
@@ -50,7 +50,7 @@ impl Build {
 }
 
 /// Errors where MATLAB's builds `error(...)`.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FrameError {
     /// Build A/B/C with no EOP loaded (MATLAB: "could not obtain <file>" when the
     /// cache is empty and the download fails).
@@ -59,6 +59,9 @@ pub enum FrameError {
     NoC04,
     /// `Eop::at` asked for the gmst build (it uses no EOP table).
     GmstHasNoEop,
+    /// A published-vector case (`FrameOpt::refuse_beyond_validity`) asked for an instant past the data's validity: the EOP
+    /// table was extrapolated (`eop_flag` 1) or the leap-second table's expiry had passed (`leap_status` 1) (DR-env-002).
+    BeyondValidity { eop_flag: i32, leap_status: i32 },
 }
 
 impl std::fmt::Display for FrameError {
@@ -67,6 +70,8 @@ impl std::fmt::Display for FrameError {
             FrameError::NoEop => write!(f, "eci2ecef: could not obtain finals2000A.all (no EOP loaded; set FrameOpt.eop or use build gmst)"),
             FrameError::NoC04 => write!(f, "eci2ecef: could not obtain eopc04_20.1962-now (build B/C need EOP 20 C04)"),
             FrameError::GmstHasNoEop => write!(f, "eci2ecef: build gmst uses no EOP table"),
+            FrameError::BeyondValidity { eop_flag, leap_status } => write!(f, "eci2ecef: the instant is beyond the EOP snapshot's validity \
+                (eop_flag {eop_flag}: the table is extrapolated; leap_status {leap_status}: the leap-second table has expired), which a published-vector case refuses"),
         }
     }
 }
@@ -89,11 +94,15 @@ pub struct FrameOpt {
     pub tidal: bool,
     /// `opt.eop_override = [dUT1 xp yp dX dY dAT]` (s, rad, rad, rad, rad, s), builds A/B/C.
     pub eop_override: Option<[f64; 6]>,
+    /// A published-vector case (DR-env-002): refuse an instant beyond the EOP snapshot's validity (the table extrapolated,
+    /// the leap-second table expired) with `FrameError::BeyondValidity`. A run leaves it false: it warns and records
+    /// `FrameInfo::eop_flag` and `leap_status` instead. Builds A/B/C only.
+    pub refuse_beyond_validity: bool,
 }
 
 impl Default for FrameOpt {
     fn default() -> Self {
-        FrameOpt { dut1: 0.0, xp: 0.0, yp: 0.0, gmst_rad: None, eop: None, tidal: false, eop_override: None }
+        FrameOpt { dut1: 0.0, xp: 0.0, yp: 0.0, gmst_rad: None, eop: None, tidal: false, eop_override: None, refuse_beyond_validity: false }
     }
 }
 
@@ -128,6 +137,8 @@ pub struct FrameInfo {
     pub era: f64,
     /// `info.eop_flag`: 0 interpolated, 1 extrapolated, 2 eop_override
     pub eop_flag: i32,
+    /// 1 when the instant is after the leap-second table's expiry (S12.4a), else 0 (A/B/C)
+    pub leap_status: i32,
 }
 
 /// `frames.utcvec(utc)`: normalise a numeric UTC input to `[Y Mo D H Mi S]`.
@@ -138,33 +149,26 @@ pub fn utcvec(utc: &[f64]) -> [f64; 6] {
 }
 
 /// `frames.eci2ecefGMST(gmst_rad, xp, yp)`: `C = W * R3(gmst)` with the small-angle
-/// polar-motion matrix `W = [1 0 xp; 0 1 -yp; -xp yp 1]` (only when xp or yp != 0).
-pub fn eci2ecef_gmst(gmst_rad: f64, xp: f64, yp: f64) -> (M3, M3) {
-    let rz = r3(gmst_rad);
-    let c = if xp != 0.0 || yp != 0.0 {
-        let w = [[1.0, 0.0, xp], [0.0, 1.0, -yp], [-xp, yp, 1.0]];
-        mm(&w, &rz)
-    } else {
-        rz
-    };
-    (c, transpose(&c))
-}
+/// polar-motion matrix `W = [1 0 xp; 0 1 -yp; -xp yp 1]` (only when xp or yp != 0):
+/// env's method env_earth_frames (`gen::earthframes`).
+pub fn eci2ecef_gmst(gmst_rad: f64, xp: f64, yp: f64) -> (M3, M3) { crate::gen::earthframes::eci2ecef_gmst(gmst_rad, xp, yp) }
 
 /// Body of `frames.eci2ecef_A/B/C` for one epoch (the builds differ only in EOP):
 /// EOP from `opt.eop_override` (flag 2) or `eop_interp`, then the CIO chain.
 pub fn eci2ecef_cio(utc: [f64; 6], build: Build, opt: &FrameOpt) -> Result<(M3, M3, FrameInfo), FrameError> {
     let mjd = iau2006::mjd_of(&utc);
-    let (dut1, xp, yp, dx, dy, dat, ef) = if let Some(eo) = opt.eop_override {
+    let (dut1, xp, yp, dx, dy, dat, ef, ls) = if let Some(eo) = opt.eop_override {
         // MATLAB still loads the EOP files first (and errors offline); the override
         // itself does not use them, so the port accepts it without an EOP set.
-        (eo[0], eo[1], eo[2], eo[3], eo[4], eo[5], 2)
+        (eo[0], eo[1], eo[2], eo[3], eo[4], eo[5], 2, 0)
     } else {
         let eop = opt.eop.as_ref().ok_or(FrameError::NoEop)?;
         let e = eop.at(mjd, build, opt.tidal)?;
-        (e.dut1, e.xp, e.yp, e.dx, e.dy, e.dat, e.flag)
+        (e.dut1, e.xp, e.yp, e.dx, e.dy, e.dat, e.flag, e.leap_status)
     };
+    if opt.refuse_beyond_validity && (ef == 1 || ls == 1) { return Err(FrameError::BeyondValidity { eop_flag: ef, leap_status: ls }); }
     let (c, p) = cio_c2t(&utc, dut1, xp, yp, dx, dy, dat);
-    let info = FrameInfo { build, gmst_rad: 0.0, mjd_utc: mjd, dut1, xp, yp, dx, dy, dat, x: p.x, y: p.y, s: p.s, era: p.era, eop_flag: ef };
+    let info = FrameInfo { build, gmst_rad: 0.0, mjd_utc: mjd, dut1, xp, yp, dx, dy, dat, x: p.x, y: p.y, s: p.s, era: p.era, eop_flag: ef, leap_status: ls };
     Ok((c, transpose(&c), info))
 }
 
@@ -196,29 +200,26 @@ pub fn eci2ecef(utc: [f64; 6], build: Build, opt: &FrameOpt) -> (M3, M3) {
     }
 }
 
-/// Earth mean rotation rate `de440.constants().omega_earth` (rad/s).
-pub const OMEGA_EARTH: f64 = 7.2921150e-5;
+/// Earth mean rotation rate `de440.constants().omega_earth` (rad/s): env_de440's constant, generated from the design
+/// (`gen::de440`), not a copy of it.
+pub fn omega_earth() -> f64 {
+    crate::gen::de440::de440_constants().omega_earth
+}
 
 /// `earthRateECI(epoch, build, fopt)` (local function of `op.buildWorld`): the true
 /// Earth angular-velocity vector in ECI (rad/s), from a +-15 s central difference of
 /// `Ct` (`[omega]x = Cdot*C0`). As MATLAB: the gmst build's GMST comes from
-/// `convertUTC(...,0)` (dUT1 = 0), and any frame error falls back to `[0,0,omega]`.
-pub fn earth_rate_eci(epoch: [f64; 6], build: Build, opt: &FrameOpt) -> V3 {
+/// `convertUTC(...,0)` (dUT1 = 0). A frame error is the caller's: it is returned, never replaced by `[0,0,omega]`, which
+/// would fly a build-A run on an Earth rate that ignores the CIP (P8c).
+pub fn earth_rate_eci(epoch: [f64; 6], build: Build, opt: &FrameOpt) -> Result<V3, FrameError> {
     let d = 15.0;
     let up = crate::time::addsec(epoch, d);
     let um = crate::time::addsec(epoch, -d);
     let tp = convert_utc(up[0], up[1], up[2], up[3], up[4], up[5], 0.0);
     let tm = convert_utc(um[0], um[1], um[2], um[3], um[4], um[5], 0.0);
-    let t0 = convert_utc(epoch[0], epoch[1], epoch[2], epoch[3], epoch[4], epoch[5], 0.0);
-    let r = (|| -> Result<V3, FrameError> {
+    {
         let (_, ctp, _) = eci2ecef_impl(up, build, opt, Some(tp.gmst_rad))?;
         let (_, ctm, _) = eci2ecef_impl(um, build, opt, Some(tm.gmst_rad))?;
-        let (c0, _, _) = eci2ecef_impl(epoch, build, opt, Some(t0.gmst_rad))?;
-        let mut cdot = [[0.0; 3]; 3];
-        for i in 0..3 { for j in 0..3 { cdot[i][j] = (ctp[i][j] - ctm[i][j]) / (2.0 * d); } }
-        let m = mm(&cdot, &c0);
-        Ok([m[2][1], m[0][2], m[1][0]])
-    })();
-    // MATLAB warns ('op:buildWorld:earthRate') and falls back
-    r.unwrap_or([0.0, 0.0, OMEGA_EARTH])
+        Ok(crate::gen::earthframes::earth_rate_from(ctp, ctm, d))
+    }
 }

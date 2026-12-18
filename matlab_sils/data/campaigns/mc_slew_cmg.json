@@ -49,7 +49,7 @@
  "runs": 20,
  "scenario": "slew_cmg",
  "schema": "adcs-campaign/1",
- "seed": 20260930,
+ "seed": 20260931,
  "type": "montecarlo",
  "what": "30 deg slew with the 4-SGCMG pyramid across inertia and disturbance dispersions and part errors"
 }

@@ -1,12 +1,12 @@
 {
  "c": {
   "rc": 0,
-  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1)",
+  "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 52.291666666666664,
+    "value": 50.94166666666667,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -15,7 +15,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.1538490070367234,
+    "value": 0.1575691726230569,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -24,7 +24,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.1494049948133427,
+    "value": 0.15820904115670245,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -33,16 +33,16 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 0.1222025768547082,
+    "value": 1.7379008513347458,
     "unit": "W",
-    "req": 0.5,
+    "req": 2.0,
     "req_key": "req.pavg",
     "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 0.849531003739949,
+    "value": 3.788582382218059,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -64,7 +64,7 @@
     "mode": "detumble"
    },
    {
-    "t": 3137.3,
+    "t": 3055.7000000000003,
     "mode": "sun_acq_rotor"
    },
    {
@@ -75,12 +75,12 @@
  },
  "rust": {
   "rc": 0,
-  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1)",
+  "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e",
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 52.291666666666664,
+    "value": 50.94166666666667,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -89,7 +89,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.1538490070367234,
+    "value": 0.1575691726230569,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -98,7 +98,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.1494049948133427,
+    "value": 0.15820904115670245,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -107,16 +107,16 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 0.1222025768547082,
+    "value": 1.7379008513347458,
     "unit": "W",
-    "req": 0.5,
+    "req": 2.0,
     "req_key": "req.pavg",
     "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 0.849531003739949,
+    "value": 3.788582382218059,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -138,7 +138,7 @@
     "mode": "detumble"
    },
    {
-    "t": 3137.3,
+    "t": 3055.7000000000003,
     "mode": "sun_acq_rotor"
    },
    {

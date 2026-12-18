@@ -423,11 +423,26 @@ fn spaceweather_manual_and_table() {
     };
     let mut e = Err::new("atmos.spaceweather table");
     for c in data()["sw_table"].as_array().unwrap() {
-        let o = SwOpts { lag_f107: c["lag"].as_bool().unwrap(), aph_history: c["history"].as_bool().unwrap() };
-        let sw = spaceweather::from_table(&t, &utc6(&c["utc"]), o).unwrap();
-        e.chk(sw.f107, f(&c["F107"]), "F107");
+        // the Octave POP's `lag` option and its daily-mean scalar Kp are not the dated path any more (S12.9a, P3; owner question 9):
+        // the table gives DTM2020 the previous day's F10.7 and the two Kp slots of the 3-hourly Kp, by the rule the decision states
+        // (written out here, not read from the design); every other index is still the Octave POP's
+        let utc = utc6(&c["utc"]);
+        let o = SwOpts { aph_history: c["history"].as_bool().unwrap() };
+        let day = (adcs_pop::atmos::octave::datenum(utc[0], utc[1], utc[2], 0.0, 0.0, 0.0) - 678942.0).floor();
+        let k = t.mjd.iter().position(|&m| m == day).unwrap();
+        if k == 0 {
+            // the table's first day has no day before it: the Octave POP fell back to the same day's F10.7 (its "SAME DAY" message);
+            // the dated path refuses it by name
+            assert_eq!(spaceweather::from_table(&t, &utc, o), Err(spaceweather::SwError::NoData(day - 1.0)));
+            continue;
+        }
+        let sw = spaceweather::from_table(&t, &utc, o).unwrap();
+        e.chk(sw.f107, t.f107obs[k - 1], "F107 of the previous day");
+        let j = ((utc[3] + utc[4] / 60.0 + utc[5] / 3600.0) / 3.0).floor() as usize;
+        let kp3: Vec<f64> = t.ap[k - 1].iter().chain(t.ap[k].iter()).map(|&a| spaceweather::ap2kp(a)).collect();
+        let akp = [kp3[j + 7], 0.0, kp3[j..j + 8].iter().sum::<f64>() / 8.0, 0.0];
+        assert_eq!(sw.kp, KpIn::Akp(akp), "{utc:?}");
         e.chk(sw.f107a, f(&c["F107a"]), "F107a");
-        e.chk(sw.kp_scalar(), f(&c["Kp"]), "Kp");
         e.chk(sw.ap, f(&c["ap"]), "ap");
         e.chk(sw.ap3, f(&c["ap3"]), "ap3");
         e.chk(sw.f107_today, f(&c["F107_today"]), "F107_today");
@@ -561,7 +576,7 @@ fn forces_drag_chain() {
         };
         let man = manual(&c["manual"]);
         let inp = DragInput {
-            r_eci: v3(&c["r"]),
+            r_eci: v3(&c["r"]), wind: [0.0; 3],
             v_eci: v3(&c["v"]),
             lat_rad: f(&c["lat"]),
             lon_rad: f(&c["lon"]),
@@ -590,9 +605,9 @@ fn forces_drag_chain() {
     // cost of the SILS path (cannonball + DTM2020 + manual indices), allocation-free
     let c = &data()["chain"][0];
     let man = ManualIndices::SILS;
-    let cfg = DragConfig::SILS;
+    let cfg = DragConfig::sils();
     let mut inp = DragInput {
-        r_eci: v3(&c["r"]),
+        r_eci: v3(&c["r"]), wind: [0.0; 3],
         v_eci: v3(&c["v"]),
         lat_rad: f(&c["lat"]),
         lon_rad: f(&c["lon"]),
@@ -659,7 +674,7 @@ fn golden_16u_dria_dtm2020() {
     let mut worst = [0.0f64; 7]; // a, rho, T, nO, Cd, A_proj, |a| vs golden CSV
     for row in g["rows"].as_array().unwrap() {
         let mk = |omega: V3, r_bi: M3| DragInput {
-            r_eci: v3(&row["r"]),
+            r_eci: v3(&row["r"]), wind: [0.0; 3],
             v_eci: v3(&row["v"]),
             lat_rad: f(&row["lat"]),
             lon_rad: f(&row["lon"]),
@@ -686,7 +701,7 @@ fn golden_16u_dria_dtm2020() {
         // faces lie exactly along the flow, and whether their shear counts hangs on the
         // sign of a ~1e-17 dot product -- a knife edge of the MATLAB model, reproduced
         // bit for bit in (1).)
-        let omz = [0.0, 0.0, drag::OMEGA_EARTH];
+        let omz = [0.0, 0.0, drag::omega_earth()];
         let (a, info) = drag::accel(&mk(omz, m3(&row["R_bi"]))).unwrap();
         let gd = &row["golden"];
         let ga = vecn(&gd["a"]);

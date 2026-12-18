@@ -1,5 +1,7 @@
 # Test, deliver, accept, ship
 
+> **Retired in S8.16** (docs/PLAN_2_0.md §S8 "It replaces", decision D7): `tools/delivery.py`, its test, the test apps and the lead's acceptance in the group app were removed. In 2.0 the integration record inside each released design takes the place of `deliveries/` and the five waves (docs/OPERATING_2_0.md). This page is kept as the record of 1.0.0.
+
 **In one line:** each group's sealed release is tested and delivered by the developer side, in five waves in dependency order; its lead accepts the delivery in the group app; what ships says, group by group, who accepted which version, and which group goes visibly UNCONFIRMED and why (`tools/delivery.py`, `docs/RELEASE_PLAN.md` P12).
 
 ## Say it simply
@@ -17,7 +19,7 @@ A kitchen sends each dish to the table it was ordered by. The waiter brings it w
 | Accept | the lead | group app, **Release → Deliveries → Accept** | a signature `accepted` in the group file, naming the release's fingerprint and the delivery's |
 | Ship | the developer side | `python3 tools/delivery.py ship DIR --out shipping.json` | the shipping record, JSON and Markdown |
 
-**Delivering checks, in order:** the release passes `tools/group.py verify`; every group of an earlier wave that has a release is delivered first; the merged design (`design.tndb`) holds it; the repository's generated code is this release's wiring (the functions its nodes state, and every computing row's function, inputs and test vectors, are those of `design/groups/`), else it says to wire, generate and test first (`tools/groupcode.py`, the coordinator skill); the group's tests are run (`cargo test -p adcs-groups`: the generated Rust reproduces the interpreter and every node's own test vectors) and recorded pass or fail; the group's test app is built.
+**Delivering checks, in order:** the release passes `tools/group.py verify`; every group of an earlier wave that has a release is delivered first; the merged design (`design.tndb`) holds it; the repository's generated code is this release's wiring (the functions its nodes state, and every computing row's function, inputs and test vectors, are those of `design/groups/`), else it says to wire, generate and test first (`tools/groupcode.py wire`, `tools/engine_build.py gen`, `cargo test -p adcs-relations`); the group's tests are run (`cargo test -p adcs-relations`: the generated Rust reproduces the interpreter and every node's own test vectors) and recorded pass or fail; the group's test app is built.
 
 **Accepting is refused** to anyone but the lead, for a version not sealed or not delivered, for a delivery whose tests failed, and twice for the same version. An acceptance that names another delivery than the one now in `deliveries/` (delivered again since) does not count.
 

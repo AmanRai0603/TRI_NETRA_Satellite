@@ -13,13 +13,13 @@ status = "checked"
 note = "to ERFA's tolerances (1e-12 and finer), except c2t06a to 1e-11: ERFA takes X, Y from the full matrix, the kernel from the xy06 series (documented ~1 microarcsecond apart)"
 
 [[ref]]
-id = "igrf13"
-what = "geomagnetic field, IGRF-13 to degree 13 (flight software and truth)"
-where = "fsw/src/adcs_env.c, fsw-rs/src/env.rs, engine/crates/adcs-sim-core/src/field.rs, matlab_sils/+asils/+env"
-reference = "pyIGRF 0.3.3 (independent Python implementation of IAGA igrf13syn); coefficients from the IAGA file igrf13coeffs.txt"
-test = "fsw-rs/tests/igrf.rs"
+id = "igrf14"
+what = "geomagnetic field, IGRF-14 (IAGA V-MOD, 2024): onboard to degree 10 and truth to degree 13 (flight software in C and Rust, the engine's truth field, the twin); IGRF-13 retired (S12.6a)"
+where = "fsw/src/adcs_env.c, fsw-rs/src/env.rs, engine/crates/adcs-sim-core/src/field.rs, matlab_sils/+asils/+alg/+frames and +models/+frames, the table env_igrf14_coefficients"
+reference = "ppigrf 2.1.0 and pyIGRF14 1.0.4 (PyPI, MIT; two independent implementations of IGRF-14: ppigrf reads IGRF14.shc with its own Legendre recursion and its own WGS-84 conversion, pyIGRF14 is the IAGA synthesis routine with its own coefficient file; neither shares code with the other or with this repository); 50 points in tests/data/igrf14_reference.txt (2025.0-2030.0, 300-800 km, poles included; the grid and the date convention are in tests/data/igrf14_reference_make.py), at degree 13 and cut to degree 10; the design's coefficients are the IAGA file igrf14coeffs.txt, equal to ppigrf's IGRF14.shc (tests/test_igrf14.py)"
+test = "engine/crates/adcs-sim-core/tests/igrf14_reference.rs, fsw-rs/tests/igrf.rs, fsw/tests/test_igrf.c, matlab_sils/tests/run_all_tests.m, tests/test_igrf14_flown.py, tests/test_igrf14.py"
 status = "checked"
-note = "agree to under 0.01 nT at 8 points 1985-2025. This check found the table ported from the Standard Code wrong by up to 75 nT (rounded, partly IGRF-12); replaced by the IAGA file (tools/gen_fsw_params.py)"
+note = "the engine's truth field (degree 13 and 10), the flight software in Rust and in C (degree 13 and the onboard degree 10, against the references cut to degree 10) and the twin (its truth and flight packages) are each within 1 nT of both packages on all 50 points (the worst is 0.0079 nT, the same at both degrees); the packages agree with each other to 0.0079 nT (their WGS-84 constants differ in the seventh digit: pyIGRF14's b^2 is the rounded 40408296.0). Degree 10 against the degree-13 values would be up to 35.9 nT off, so the references are cut, not the limit widened. Nine more points 1985-2027 at degree 13 in fsw-rs/tests/igrf.rs; g(1,0) at 2025.0 is the file's -29350.0; every generated table hashes equal to the design's. IGRF-13 extrapolated was 111 nT from the references at 2027.0, 45 N 105 E, 500 km"
 
 [[ref]]
 id = "lqr"
@@ -93,11 +93,11 @@ where = "engine/crates/adcs-pop"
 reference = "a precise orbit of a real satellite (CHAMP or GRACE, ITSG kinematic orbits) as a ledger of position error over a day"
 test = ""
 status = "owed"
-note = "today checked only against its own MATLAB original (pop/08_test) and a circular two-body orbit; the orbit products could not be fetched from this environment"
+note = "owed for a real satellite: the orbit products (ITSG kinematic orbits of GRACE-FO and Swarm, VAL item 1) could not be fetched from this environment. Against an independent propagator it is now checked in part (S13.12, row orbit_orekit): a 7-day orbit on the 20x20 field alone is within 0.62 m of Orekit's along track; the third body, SRP, drag over days and the tides are not compared (Orekit has no Sun or Moon here)"
 
 [[ref]]
 id = "atmosphere"
-what = "thermosphere density: JB2008, DTM2020"
+what = "thermosphere density: JB2008, DTM2020 (S12.14 holds each in its own row, env_jb2008 and env_dtm2020; this row stays for the models' own published test outputs)"
 where = "engine/crates/adcs-pop/src/atmos"
 reference = "the models' published test outputs (JB2008 distribution test cases; DTM2020 reference values)"
 test = ""
@@ -121,3 +121,232 @@ reference = "the datasheet page each number is on"
 test = ""
 status = "owed"
 note = "the 14 synthetic parts have no datasheet; replacing them with real units is the owner's choice (B8.4, B8.6)"
+
+[[ref]]
+id = "eig"
+what = "eigenvalues of a real square matrix: the toolbox's eig (trinetra-toolbox/6), the Floquet certificate's multipliers"
+where = "design/js/pcode.js (rt.eig) and every translation of it: engine/crates/trinetra-pcode (interp.rs; gen/rust.rs RUST_RT_EIG, gen/c.rs C_EIG, gen/matlab.rs eig_)"
+reference = "EISPACK (Smith et al. 1976, Matrix Eigensystem Routines - EISPACK Guide): balanc (Parlett and Reinsch 1969), orthes (Martin and Wilkinson 1968), hqr (Martin, Peters and Wilkinson 1970, the 1983 revision); checked against numpy 2.4 linalg.eigvals (LAPACK dgeev) and closed forms"
+test = "tests/test_eig.py, tests/test_floquet.py"
+status = "checked"
+note = "132 random matrices of order 1 to 10 (a third badly scaled, a quarter triangular) within 1e-12 of dgeev relative to the largest; a diagonal, a rotation, a companion matrix and a Jordan block's neighbour exactly or within 1e-15; the 14 Floquet monodromy matrices within 6.6e-14 of dgeev. The translations are held to the interpreter bit for bit (selftest::eigen, tools/translators.py)"
+
+[[ref]]
+id = "integrators"
+what = "the six orbit integrators (RK4, Dormand-Prince 5(4) and 8(7), Luther RK6, Nystrom 4, Gauss-Jackson 8) and the cubic Hermite dense output"
+where = "engine/crates/adcs-pop/src/integ.rs"
+reference = "closed-form Kepler motion (Vallado, Fundamentals of Astrodynamics and Applications, 4th ed., Algorithm 2) and the J2 acceleration (Vallado Eq. 8-30); the order of a Runge-Kutta method (Hairer, Norsett, Wanner, Solving ODEs I, Section II.3); the Hermite error bound (Burden and Faires, Section 3.4)"
+test = "engine/crates/adcs-pop/tests/integ.rs"
+status = "checked"
+note = "RK78 within 1 mm of the closed form over one period (2e-6 m measured); RK4 error ratio 16 per halving; orders 5, 6, 8 measured; Gauss-Jackson 8 against RK78 on a J2 day 2 mm; energy drift 2e-13 (RK78) and 5e-12 (GJ8) over ten orbits; a B8 coefficient changed by 1e-6 fails four of the tests"
+
+[[ref]]
+id = "egm2008"
+what = "Earth gravity field, EGM2008 to degree and order 20, the precision orbit's default field (DR-env-006, S12.8); the fast orbit stays zonal J2-J6"
+where = "engine/crates/adcs-pop/src/gravity (field.rs default_field; gravity.pc's default_field), the table env_egm2008_20x20 (engine/crates/adcs-pop/data/gravity_tides/EGM2008_n20.gfc), the twin's +asils/+orbit/world.m"
+reference = "Pavlis, Holmes, Kenyon and Factor (2012), The development and evaluation of the Earth Gravitational Model 2008 (EGM2008), J. Geophys. Res. 117, B04406, doi:10.1029/2011JB008916: the authors, the year, the title, the journal, the volume and the article number B04406 and the DOI are as ICGEM's model table (https://icgem.gfz.de/tom_longtime, read 2026-11-14) gives them; the data are ICGEM's EGM2008.gfc (fetched 2026-11-14 from icgem.gfz.de, 252,140,870 bytes, sha256 ab5b524da073e63b5bdceb7ca47a0de07a26dd44a1c5798f39fc98dc80af70fd; header modelname EGM2008, earth_gravity_constant 0.3986004415E+15, radius 0.63781363E+07, max_degree 2190, norm fully_normalized, tide_system tide_free). The paper itself was not read: its content (the model's construction, its accuracy) is not what this row rests on, the file's numbers are. An independent evaluation of the potential's gradient (tests/data/egm2008_reference_make.py: the Python standard library, 60-digit decimals, unnormalised Legendre functions from their closed recurrence with exact factorial normalisation, a central-difference gradient; none of the engine's recursion) at nine Earth-fixed points"
+test = "engine/crates/adcs-pop/tests/egm2008.rs, tests/test_egm2008.py, tests/data/egm2008_reference_make.py"
+status = "checked"
+note = "the acceleration at the nine points agrees with the independent sum to 1.3e-15 of the acceleration (9.6e-13 of its non-central part; limit 1e-12 of the acceleration); the shipped C22 = 2.43938357e-6 and S22 = -1.40027370e-6 are the file's own numbers; ICGEM's own calculation service was not used (not tried: as I remember it, it returns functionals such as the potential, geoid height and gravity disturbance on a point or a grid, not a Cartesian acceleration, so the independent sum above is the referent). The former zonal table (the Octave POP's defaultField) was not EGM2008's: J2 differs by 4.7e-7, J3 to J6 by 1e-4 to 2e-3 of themselves. The audit's 12 km a day between tesserals and zonals is not reproduced for the mission's start (0.70 km after a day at 550 km, 97.593 deg, 06:00 LTAN; 0.08 to 9.4 km over 24 starts of the argument of latitude and the node): it depends on where the osculating elements are taken, because the difference is a drift along the track. The model is tide-free and flown without the solid-Earth tides. The model's own accuracy and the 20x20 truncation's are not measured here"
+
+# ---- S12.14 (V1): one row per environment model of docs/S12_INVENTORY.md section 2a; tests/test_env_sources.py holds them ----
+
+[[ref]]
+id = "env_dipole"
+what = "the dipole relations of the field (env.pc dipole, dipole_field_equator, dipole_field_max, the tilt; m3_0, m3_1)"
+where = "design/groups env (spec/physics dipole.pc, igrf14dipole.pc), generated into engine/crates/adcs-relations/src/gen and the twin's +asils/+relations"
+reference = "the closed form of a centred dipole, B = B0 (a/r)^3 sqrt(1 + 3 sin^2 lat), with B0 = sqrt(g10^2 + g11^2 + h11^2) and the tilt from g10, g11, h11 of the IAGA file igrf14coeffs.txt at 2025.0 (parsed in tests/test_igrf14.py from the file, not from the design's table), a = 6371.2 km, IGRF's reference radius"
+test = "tests/test_dipole_radius.py"
+status = "checked"
+note = "interpreter, generated Rust (through the vectors it reproduces) and generated MATLAB agree with the closed form to 1e-12 relative; the test fails (3.3e-3) with the WGS-84 radius the relation had before E10. The referent is the closed form and the published coefficients, not a second implementation of the model; ppigrf and pyIGRF14 (row igrf14) are the independent implementations of the full field"
+
+[[ref]]
+id = "env_static_density"
+what = "the static exponential density the early sizing answers with (l3_dist_row_07, m3_3): Vallado's table"
+where = "design/groups env (truthdensity.pc, expatmos.pc), engine/crates/adcs-pop/src/atmos/exponential.rs"
+reference = "Vallado (2013), Fundamentals of Astrodynamics and Applications, table 8-4 (the exponential atmosphere: 6.967e-13 kg/m^3 at 500 km, scale height 63.822 km, as the design states them)"
+test = "tests/test_density_bundle.py"
+status = "owed"
+note = "owed: the book is not reachable from this environment and no package on a registry carries Vallado's table (pymsis is NRLMSIS 2, a different model). The one test (tests/test_density_bundle.py: the 550 km value from the 500 km row and its scale height) takes the row as the design transcribed it, so it holds the arithmetic, not the table. To close: the page, or a published reproduction of the table"
+
+[[ref]]
+id = "env_dtm2020"
+what = "DTM2020 operational and research, the thermosphere density the engine flies (env_dtm2020_operational, env_dtm2020_research, the coefficient tables)"
+where = "engine/crates/adcs-pop/src/atmos/dtm2020.rs, dtm2020_research.rs, the generated gen/dtm2020*.rs, the twin's +atmos"
+reference = "Bruinsma (2021), DTM-2020 (the model as env_dtm2020_operational names it); its own test outputs, which come with the model's distribution"
+test = "engine/crates/adcs-pop/tests/atmos_drag.rs"
+status = "owed"
+note = "owed: no outside implementation or test output is reachable. The registries carry no DTM2020 package (a PyPI search for dtm2020 finds none; pymsis is NRLMSIS 2.x, not DTM2020, so it is not a referent), and the distribution site is not reachable. What exists is parity with the Octave POP's own port (tests/atmos_drag.rs, to 1e-12), which is the same transcription, not an outside check. To close: the model's test outputs from its distribution"
+
+[[ref]]
+id = "env_jb2008"
+what = "JB2008, the second thermosphere density (env_jb2008: the core, the SET indices, the Sun's place and GMST)"
+where = "engine/crates/adcs-pop/src/atmos/jb2008.rs, gen/jb2008.rs, the twin's +atmos/jb2008.m"
+reference = "pyatmos 1.2.7 (PyPI, MIT), its port of Bowman et al. (2008), AIAA 2008-6438, JB2008_subfunc.JB2008, called on the same inputs (another port of the model's Fortran, so a second reader of the same source: it checks the transcription, not the model against the sky)"
+test = "tests/test_env_referents.py"
+status = "owed"
+note = "owed, a finding sent back to env: the core agrees with pyatmos exactly in the temperatures and to 5e-8 relative in density at 12 random states when both take the same day of the year (test_the_core_is_pyatmos_given_the_same_day_of_the_year, run when pyatmos and numba import), but the design's day of the year for the semiannual term (tmoutd, the Octave POP's, which hands invjday a Julian date where it takes a modified one) is not the calendar's, and on the calendar's day the density differs by 5 to 11 per cent at 500 km with mid-range indices (up to 50 per cent at 1000 to 1400 km with indices drawn at random): kept as an expected failure (test_the_core_is_pyatmos_on_the_calendars_day_of_the_year) until env decides. The node env_jb2008 is its group's; its pseudocode is not changed here. The distribution's published JB2008 test cases were not reachable"
+
+[[ref]]
+id = "env_sun_moon_fast"
+what = "the fast orbit's Sun and Moon (l3_dist_row_09 sunfast.pc; env_moon_fast moonfast.pc): the low-precision series"
+where = "design/groups env (sunfast.pc, moonfast.pc), adcs-sim-core/src/ephem.rs, the twin's +asils/+orbit"
+reference = "pyerfa 2.0.1.5 (the BSD release of the IAU SOFA library): epv00 (the Earth's heliocentric position, so the Sun's) and moon98 (the Moon, Chapront's theory), geocentric, ICRS/GCRS, at 12 epochs 2025-2030"
+test = "tests/test_env_referents.py"
+status = "checked"
+note = "the fast Sun is within 0.099 deg and 7.3e-5 of its distance of ERFA's, the fast Moon within 0.049 deg and 224 km of its distance; the bounds are the measured worst cases, not published accuracies (the series are low-precision on purpose; Montenbruck and Gill 2000 section 3.3.2 is the source the nodes name). The fast Sun's 0.1 deg is the largest error of the models checked here"
+
+[[ref]]
+id = "env_sun_onboard"
+what = "the onboard Sun direction (env_time_frames sun_model, the flight software's Sun, and the Earth's velocity for the aberration, earth_velocity)"
+where = "fsw/pseudocode/02_time_frames_models.pc (generated into fsw/src, fsw-rs/src, the twin's +asils/+alg)"
+reference = "pyerfa 2.0.1.5: epv00 (the Earth's heliocentric position, so the Sun's direction, and its barycentric velocity), at 12 epochs 2025-2030, UTC as the flight has it, plus 69.184 s to TT"
+test = "tests/test_env_referents.py"
+status = "checked"
+note = "sun_model (Vallado algorithm 29, precessed to J2000) within 0.0112 deg of ERFA's; earth_velocity (the Sun model's derivative, E2) within 0.51 km/s of epv00's barycentric velocity (its own comment says 0.5 km/s: the radial part and the eccentricity). Bounds 0.02 deg and 1 km/s"
+
+[[ref]]
+id = "env_de440"
+what = "DE440: the Sun, Earth-Moon barycentre, Earth and Moon segments, the design's slice (1 Dec 2026 to 1 Feb 2028 TDB) and the kernel behind it"
+where = "engine/crates/adcs-pop/src/spk.rs, ephem.rs, gen/de440*.rs; the table env_de440_slice; the twin's +asils/+orbit"
+reference = "jplephem 2.24 (PyPI, MIT, Brandon Rhodes), an independent reader and Chebyshev evaluator of JPL SPK files, on the kernel the repository ships (matlab_sils/pop/03_frames_time/ephemeris/data/de440s.bsp, whose comment area names JPL's DE440, Park et al., AJ 161, 105, 2021); 11 epochs from 2000 to 2050, inside and outside the slice, in tests/data/de440_reference.txt (tests/data/de440_reference_make.py)"
+test = "engine/crates/adcs-pop/tests/de440_reference.rs, tests/data/de440_reference_make.py"
+status = "checked"
+note = "segment positions within 1.1e-5 km and velocities within 2e-12 km/s of jplephem's (the time argument's few ulp); the geocentric Sun and Moon from the design's slice and from the kernel equal the composition SSB-Sun - SSB-EMB - EMB-Earth to the same. This holds the reader and the slice to an independent reader of the same file: the kernel's numbers are JPL's and are not checked against the sky or against Horizons (not reachable)"
+
+[[ref]]
+id = "env_gravity_zonal"
+what = "the fast orbit's zonal harmonics J2 to J6 (env_orbit_fast, EGM96's unnormalised values) and the point-mass constants"
+where = "design/groups env (orbitfast.pc), adcs-sim-core/src/orbit.rs, the twin"
+reference = "EGM96 (Lemoine et al. 1998, NASA/TP-1998-206861), as orbitfast.pc names it"
+test = ""
+status = "owed"
+note = "owed: no EGM96 file or package is reachable, and the EGM2008 file the repository holds (row egm2008) is a different model: its zonals differ from the fast orbit's (J2 by 4.7e-7 of itself, J3 to J6 by 1e-4 to 2e-3, from that row's note), so it cannot stand for EGM96. To close: the EGM96 coefficient file, or the NASA report's table"
+
+[[ref]]
+id = "env_srp"
+what = "solar radiation pressure (env_srp_force; l3_dist_row_03): the cannonball and facet forms, the 4.56e-6 N/m^2 constant, the inverse square"
+where = "design/groups env (srp.pc, sunfast.pc, radiation.pc), adcs-pop/src/srp.rs, adcs-sim-core"
+reference = "Montenbruck and Gill (2000), Satellite Orbits, eq. 3.73 and 3.75; Wertz (1978), 17-6"
+test = ""
+status = "owed"
+note = "owed: neither book is reachable and no registry package implements the force on a body (a published worked example with its numbers would close it). Held today by its own closed forms (the generated code to the interpreter, the tolerance of tests/test_srp_tolerance.py), which are the same formula"
+
+[[ref]]
+id = "env_albedo_ir"
+what = "Earth albedo and infrared radiation (l3_dist_row_04, _05; env_erp_force): the point form of Knocke"
+where = "design/groups env (albedo.pc, earthir.pc, erp.pc), adcs-pop/src/erp.rs"
+reference = "Knocke (1988), AIAA 88-4292, in the form Orekit 12.2 transcribes (KnockeRediffusedForceModel.java), as DR-env-010 states; the paper itself was not read"
+test = ""
+status = "owed"
+note = "owed: the paper is not reachable. S13.12 installed Orekit (orekit-jpype 13.1.9.0 from PyPI, Java 21) and runs it on composed data (row orbit_orekit), but its KnockeRediffusedForceModel takes the Sun as a CelestialBody and Orekit builds the Sun only from JPL ephemerides in its binary DE form, which no registry ships (the repository's DE440 SPK kernel is refused: tests/data/orekit_reference.txt, X lines), so Orekit is not yet the referent here. Held today by its own formula"
+
+[[ref]]
+id = "env_eclipse"
+what = "the Earth's shadow: the conical sunlit fraction (l3_dist_row_10 shadow.pc; m2_7), oblate Earth with a 12 km atmosphere"
+where = "design/groups env (shadow.pc), adcs-pop/src/srp.rs, adcs-sim-core, the twin"
+reference = "Montenbruck and Gill (2000), Satellite Orbits, section 3.4.2"
+test = ""
+status = "owed"
+note = "owed: no published numeric example is reachable, and a closed-form geometric check written for this ledger would be this project's own derivation of the same cone, not an outside referent. Held today by the interpreter's vectors, the twin's three points and the cylinder's closed form at the engine's beta (engine/crates/adcs-sim/tests/environment.rs, S12.15)"
+
+[[ref]]
+id = "env_frames_flown"
+what = "the frames the engine and the flight software fly: the truth GCRF to ITRF chain (env_time_frames, env_calendar_time, env_earth_frame_build) and the onboard eci2ecef"
+where = "adcs-sim Truth::Pop's context, adcs-sim-core/src/time.rs, fsw/pseudocode/02_time_frames_models.pc and its translations, the twin"
+reference = "pyerfa 2.0.1.5 (ERFA): c2t06a and its pieces (nut00b, gmst06, pom00, era00, xy06, s06, c2ixys, sp00, pfw06, obl06), given the same finals2000A values read independently; gmst82 and cal2jd for the engine's calendar"
+test = "tests/test_earth_frame_oracle.py, tests/test_onboard_frame_oracle.py, tests/test_env_referents.py"
+status = "checked"
+note = "the truth frame against ERFA's chain with the same EOP and the onboard frame (IAU 2006 precession with the 2000B nutation) within 4 mas of c2t06a (2.6 measured), the bounds being those of the two oracle tests' docstrings; the engine's calendar and GMST (IAU 1982) within the Julian date's rounding and 1.3e-11 rad of ERFA's. The old GMST-by-precession frame is more than 5 arcseconds off, so the oracle tests can fail"
+
+[[ref]]
+id = "env_earth_frames"
+what = "the POP GMST build (env_earth_frames: eci2ecef_gmst, IAU 1982 GMST with first-order polar motion) and its turning rate"
+where = "engine/crates/adcs-pop/src/frames/mod.rs, la.rs; gen/earthframes.rs; the twin's +asils/+frames"
+reference = "pyerfa 2.0.1.5: gmst82 (Aoki 1982), pom00 and rz (the exact polar-motion matrix and the sidereal rotation)"
+test = "tests/test_env_referents.py"
+status = "checked"
+note = "gmst82 within 1.3e-11 rad of ERFA's; W R3(gmst) within 1e-12 of pom00 R3 (the first-order W drops xp yp). The turning rate (earth_rate_from) is a difference of these matrices and is not separately referenced"
+
+[[ref]]
+id = "env_eop"
+what = "the Earth orientation parameters the truth frame takes (env_eop, env_eop_snapshot: UT1-UTC, polar motion, dX, dY from finals2000A)"
+where = "engine/crates/adcs-pop/src/eop.rs, gen/eop*.rs, the table env_eop_snapshot"
+reference = "IERS finals2000A.all as shipped in astropy-iers-data (the design's table, tests/test_eop_snapshot.py), read in the oracle by its fixed columns by a reader that is not the repository's, linearly interpolated, through ERFA (pyerfa 2.0.1.5)"
+test = "tests/test_earth_frame_oracle.py, tests/test_eop_snapshot.py"
+status = "checked"
+note = "the engine's rotation equals ERFA's chain built from values the oracle reads itself (row env_frames_flown); the snapshot equals the file. The file's numbers are the IERS's and are not checked against another product"
+
+[[ref]]
+id = "env_tidal_eop"
+what = "the tidal variations of UT1 and polar motion added to the EOP (env_tidal_eop, env_tidal_eop_terms, IERS 2010 ortho_eop and the libration terms)"
+where = "engine/crates/adcs-pop/src/eop.rs, gen/tidaleop.rs, gen/tidaleopterms.rs"
+reference = "Orekit 13.1.9 (orekit-jpype 13.1.9.0, PyPI, Apache 2.0): its IERS 2010 tidal EOP corrections (FramesFactory.getEOPHistory(IERS_2010, false) against the simple history), an implementation of IERS Conventions (2010), TN36, chapter 8, independent of this repository; at 18 epochs of 2025 in tests/data/orekit_reference.txt (tests/data/orekit_reference_make.py). The IERS routines ORTHO_EOP and PMSDNUT2 themselves were not reachable"
+test = "engine/crates/adcs-pop/tests/orekit_reference.rs, tests/data/orekit_reference_make.py"
+status = "checked"
+note = "S13.12: the tidal part alone (each side's tidal EOP less its own simple EOP) differs from Orekit's by at most 2.4e-6 s in UT1 (Orekit's tidal UT1 is up to 3.8e-5 s at these epochs, so about 6 per cent of it; the engine's is lower by about 1.5e-6 s at 16 of 18 epochs) and 0.028 mas in the pole; the GCRF to ITRF rotation with the tidal EOP is within 0.47 mas of Orekit's (0.02 to 0.04 mas at the tabulated midnights, where the two EOP interpolations meet), under the inventory's 1 mas. Which side's terms make the 1.5e-6 s offset is not known: neither is adjusted, and the IERS routine's published test case would decide it"
+
+[[ref]]
+id = "env_time_scales"
+what = "the time scales (env_time_scales: the calendar, UTC, TAI, TT, TDB, UT1, GPS, GMST; env_leap_seconds)"
+where = "engine/crates/adcs-pop/src/time.rs, gen/timescales.rs, gen/leapsec.rs, the twin's +asils/+util"
+reference = "pyerfa 2.0.1.5: dat (the IERS leap-second table inside ERFA), cal2jd, utctai, taitt, dtdb (the Fairhead-Bretagnon series), gmst82; and ERFA's own published vectors (row time_frames: cal2jd, dat)"
+test = "tests/test_env_referents.py, engine/crates/adcs-pop/tests/published.rs"
+status = "checked"
+note = "TAI - UTC equals erfa.dat at all 28 steps of the table, 1972 to 2017, and the day before every fourth; UTC to TAI and TAI to TT within the Julian date's rounding (4e-5 s); TDB - TT (the design's two terms) within 3.1e-5 s of dtdb; GMST (IAU 1982) within 1.3e-11 rad. Not tested: leap-second days (the Julian date has no 61st second)"
+
+[[ref]]
+id = "env_space_weather"
+what = "the space-weather drivers (env_space_weather, env_kp_ap_table, env_sw_all_table, the activity table): Kp to ap, the F10.7 and Ap histories"
+where = "engine/crates/adcs-pop/src/spaceweather.rs, gen/kpap.rs, gen/swall.rs"
+reference = "Bartels (1957), the Kp to ap conversion; the CelesTrak SW-All file (as shipped in the PyPI package spaceweather 0.4.2); the ECSS-E-ST-10-04C activity levels"
+test = "tests/test_sw_all.py, tests/test_kp2ap.py"
+status = "owed"
+note = "owed: the Kp to ap table is the standard's and no outside copy of it was compared (no registry package was searched for one independent of the standard); the SW-All rows are held to the committed file by a second parser (tests/test_sw_all.py), the same data, not another product; the ECSS activity levels are from memory, unverified (docs/S12_PROGRESS.md S12.9b) and checked by no one. To close: the standard's page, and the table in an independent package"
+
+[[ref]]
+id = "env_drag"
+what = "the gas-surface drag (env_gas_surface, env_drag_force): Sentman's free-molecular coefficients, the facets, the wind"
+where = "engine/crates/adcs-pop/src/drag.rs, drag/, gen/drag.rs, gen/windmodel.rs"
+reference = "Sentman (1961), Free molecule flow theory and its application to the determination of aerodynamic forces; Moe (2005)"
+test = ""
+status = "owed"
+note = "owed: Sentman's report and Moe's paper are not reachable, and no registry package implements the coefficients; the closed limits (a flat plate at normal incidence, a sphere) could be derived but would be this project's own derivation of the same theory. Held today by facet-sum invariants (adcs-pop/tests/facet_drag.rs) and the interpreter"
+
+# ---- S13.12 (TS12-BSK, TS12-OREKIT, VAL; DR-vv-009, DR-vv-010): Basilisk and Orekit as referents; results/REFERENTS.md (tools/referents.py) ----
+
+[[ref]]
+id = "att_basilisk"
+what = "the attitude plant (rigid body, RK4 at 0.1 s), the gravity-gradient torque, the truth field cut to degree 1, the dipole torque and the wheels' momentum exchange"
+where = "engine/crates/adcs-sim-core/src/plant.rs, gen/rigidbody.rs, gen/gravgrad.rs, field.rs (gen/frames.rs, gen/truthfield.rs), gen/dipoletorque.rs"
+reference = "Basilisk 2.12.2 (bsk 2.12.2, PyPI, ISC; AVS Lab, University of Colorado Boulder): Spacecraft with RKF78, point-mass gravity, GravityGradientEffector, MagneticFieldCenteredDipole (IGRF-14's g10, g11, h11 at 2025.0 read from the IAGA file), MtbEffector, ReactionWheelStateEffector (balanced wheels) and MRP2C, on four scenarios that need no SPICE or downloaded field: torque-free body, gravity-gradient libration, B-dot detumble, wheel PD hold (tests/data/basilisk_reference.txt, written by tests/data/basilisk_reference_make.py; the two control laws are the test's, the same on both sides)"
+test = "engine/crates/adcs-sim-core/tests/basilisk_reference.rs, tests/data/basilisk_reference_make.py, tests/test_referents.py"
+status = "checked"
+note = "S13.12, within the inventory's 0.1 deg: torque-free 2.4e-6 deg over 1,200 s; libration 0.0125 deg over two orbits; B-dot 0.020 deg over 6,000 s (the field at the referent's positions within 1.0e-7 nT of Basilisk's dipole); wheel PD 0.0037 deg over 300 s, the initial momentum equal to Basilisk's totRotAngMomPntC_N to 8e-20 N m s. The wheel speeds differ by up to 8.9e-3 rad/s: the engine's rotor input is the rate of the wheel's relative momentum and Basilisk's is the motor torque, so the engine's wheel ends lower by the body's rate change along its axis (w0 is 0.01, -0.005, 0.008 rad/s here). NASA 42, the second referent of TS12, is not reachable (GitHub only, 403)"
+
+[[ref]]
+id = "orbit_orekit"
+what = "POP against Orekit: GCRF to ITRF on build A (with and without the tidal EOP), the EGM2008 20x20 field, the Schwarzschild term, a 7-day orbit on the 20x20 field (VAL item 3)"
+where = "engine/crates/adcs-pop/src/frames, eop.rs, gravity, relativity.rs, accel.rs, integ.rs"
+reference = "Orekit 13.1.9 (orekit-jpype 13.1.9.0, PyPI, Apache 2.0; Hipparchus 4.0.3; Java 21 through JPype1 1.8.1) on data composed as DR-vv-009 says: IERS finals2000A.all and Leap_Second.dat from astropy-iers-data 0.2026.11.30.0.36.9 and the repository's EGM2008_n20.gfc; FramesFactory.getITRF(IERS_2010), HolmesFeatherstoneAttractionModel plus NewtonianAttraction, Relativity, NumericalPropagator with Dormand-Prince 8(5,3) (tests/data/orekit_reference.txt, written by tests/data/orekit_reference_make.py)"
+test = "engine/crates/adcs-pop/tests/orekit_reference.rs, tests/data/orekit_reference_make.py, tests/test_referents.py"
+status = "checked"
+note = "S13.12: GCRF to ITRF within 0.48 mas of Orekit's at 18 epochs of 2025 (0.002 to 0.005 mas at midnight, where both take the tabulated EOP; the rest is the EOP interpolation, linear here and of higher order in Orekit: UT1 - UTC up to 3.2e-5 s apart); the EGM2008 20x20 field within 1.4e-15 of its acceleration at 9 points; the Schwarzschild term within 1.4e-16; the 7-day orbit within 0.62 m along track, 0.002 m radial, 0.0003 m cross track (bound 100 m). The engine's EOP snapshot and Orekit's file agree at the epochs' table rows. Not compared: the third body, SRP, Earth radiation and the solid tides (Orekit has no Sun or Moon: see env_albedo_ir), drag over days and the densities"
+
+[[ref]]
+id = "orbit_drag_earth_rate"
+what = "the co-rotating atmosphere's velocity in the drag (drag::cannonball's omega x r with frames::earth_rate_eci)"
+where = "engine/crates/adcs-pop/src/frames/mod.rs (earth_rate_eci), drag.rs, gen/drag.rs"
+reference = "Orekit 13.1.9's DragForce with IsotropicDrag on its SimpleExponentialAtmosphere, the density at the point handed to the engine (the shared density of the audit's item 3), and the rate of Orekit's GCRF to ITRF transform"
+test = "engine/crates/adcs-pop/tests/orekit_reference.rs"
+status = "owed"
+note = "S13.12 found it, S13.16 reduced it, an expected failure still (the_cannonball_drag_on_a_shared_density_is_orekits_to_1e_12): the drag differed from Orekit's by up to 2.1e-8 of itself at three states against the inventory's 1e-12, the engine's Earth rate (a +-15 s central difference of the frame) being 1.9e-7 to 2.3e-7 of itself short; S13.16 (the owner's approval, 7 Dec 2026) takes the rate from the frame's exact rotation (design/revisions/S13.16/earthframes.pc; engine/crates/adcs-pop/tests/earth_rate_exact.rs holds it to a known rotation), and the drag now differs by 1.9e-9, |omega| from Orekit's transform's by up to 2.8e-8. The rest is not the formula: the Earth orientation data the rate is read from (the EOP interpolation: UT1 - UTC, linear here, of higher order in Orekit); not diagnosed further, the bound not moved"
+
+[[ref]]
+id = "orbit_oem_orekit"
+what = "the CCSDS OEM export (adcs oem, S13.11; VAL item 4) read by an independent parser"
+where = "engine/crates/adcs-pop/src/oem.rs, engine/crates/adcs-cli/src/oem.rs"
+reference = "Orekit 13.1.9's OemParser (ParserBuilder().buildOemParser(), orekit-jpype 13.1.9.0), given stand-in Earth and barycentre bodies without an ephemeris (their frames' transforms raise, so no invented value can enter); CCSDS 502.0-B-3's annex example is still not reachable"
+test = "tests/test_referents.py, tests/test_oem.py"
+status = "checked"
+note = "S13.12: a 121-state, 1-hour arc written by adcs oem reads back in Orekit with version 3.0, ORIGINATOR, CREATION_DATE, REF_FRAME ICRF, TIME_SYSTEM UTC, CENTER_NAME EARTH, OBJECT_ID, START_TIME and STOP_TIME as written, every epoch equal and every state equal to the written digits (relative difference 0)"

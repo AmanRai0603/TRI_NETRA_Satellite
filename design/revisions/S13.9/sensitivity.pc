@@ -1,0 +1,184 @@
+## Sensitivity and the worst-case search of a campaign's factors (docs/S13_INVENTORY.md T2, then A9; decision DR-vv-006,
+## owner questions 2 and 5, the developer's proposed defaults, unsigned).
+## The factors are a campaign's dispersions, each scaled to [0, 1] between its low and high bound; the model is one run of
+## the campaign (a scenario's metric), every other draw of the run held (the run's own random stream), so a difference
+## between two points is the factors' alone.
+## Morris screening (Morris 1991, Technometrics 33(2); Campolongo, Cariboni and Saltelli 2007 for mu*): r trajectories
+## of k + 1 points on a grid of p levels, each step moving one factor by delta = p / (2 (p - 1)); the elementary effect
+## of factor j is (y(x + e_j d) - y(x)) / d; mu* the mean of their magnitudes ranks the factors, mu their mean (its sign
+## the direction of the factor's effect), sigma their standard deviation (n - 1; interaction and curvature).
+## Sobol indices (Saltelli et al. 2010, Computer Physics Communications 181, table 2: the first-order estimator (b); Jansen
+## 1999 for the total, (f)) over n base points of two independent matrices A and B and the k matrices A_B^(i) (A with
+## column i from B): n (k + 2) runs, flown only when Morris ranks more than the stated number of factors (DR-vv-006).
+## The search for the adverse corner (A9): corners of the factors' box only (each factor at its low or high bound); when
+## the 2^k corners fit in the budget every corner is flown and the worst is the answer; otherwise the search starts at
+## the corner of a stated sign table (each factor at the bound its sign says is adverse: by default Morris's mu, through
+## sa_adverse_side) and climbs: of the corners one flip away from where it stands that are not yet flown it flies them
+## all and moves to the worst, when that is worse than where it stands; at a corner none of whose neighbours is worse it
+## starts again from a corner drawn from the search's seed among those not yet flown; it stops when the budget's runs are
+## flown or every corner is. The answer is the worst corner flown (the first in the order flown on a tie). The order of
+## the draws and of the flips (the factors in their order) is the tool's (tools/sensitivity.py), seeded, so the same seed
+## and budget give the same corner. The developer's proposal (S13.9), unsigned.
+module sensitivity
+
+## The step of a Morris trajectory on a grid of p levels: p / (2 (p - 1)) (Morris 1991; p even, so every level reached).
+fn sa_morris_delta(p: int in 2 .. 100) -> delta: real[1]
+    delta = real(p)/(2.0*real(p - 1))
+end
+
+## Morris's statistics of k factors from r trajectories: x the points (trajectory t, point i, factor j at
+## x[(t (k + 1) + i) k + j]), y their values (y[t (k + 1) + i]); ee the elementary effects (ee[t k + j]), mu_star, mu and
+## sigma (sample, n - 1; 0 for one trajectory) of each factor. status 0; 1 a value that is not a number (a run that gave
+## no value: refused, never left out); 2 points that are not trajectories (a step that moves no factor or more than one,
+## or a factor moved twice in a trajectory). On a refusal the statistics are nan.
+## length: 64
+fn sa_morris(k: int in 1 .. 4, r: int in 1 .. 4, x: inout real[1][*] in 0 .. 1, y: inout real[1][*] in -10 .. 10, \
+             ee: inout real[1][*] in -10 .. 10, mu_star: inout real[1][*] in 0 .. 10, mu: inout real[1][*] in -10 .. 10, \
+             sigma: inout real[1][*] in 0 .. 10) -> status: int
+    status = 0
+    for i in 0 .. r*(k + 1)
+        if not isfinite(y[i])
+            status = 1
+        end
+    end
+    for i in 0 .. r*k
+        ee[i] = nan
+    end
+    if status == 0
+        for t in 0 .. r
+            for i in 0 .. k
+                let a = (t*(k + 1) + i)*k
+                let b = a + k
+                let moved = 0
+                let jm = 0
+                for j in 0 .. k
+                    if x[b + j] != x[a + j]
+                        moved = moved + 1
+                        jm = j
+                    end
+                end
+                if moved != 1
+                    status = 2
+                elif isfinite(ee[t*k + jm])
+                    status = 2
+                else
+                    ee[t*k + jm] = (y[t*(k + 1) + i + 1] - y[t*(k + 1) + i])/(x[b + jm] - x[a + jm])
+                end
+            end
+        end
+    end
+    for j in 0 .. k
+        mu_star[j] = nan
+        mu[j] = nan
+        sigma[j] = nan
+        if status == 0
+            let s: real[1] = 0.0
+            let sa: real[1] = 0.0
+            for t in 0 .. r
+                s = s + ee[t*k + j]
+                sa = sa + |ee[t*k + j]|
+            end
+            mu[j] = s/real(r)
+            mu_star[j] = sa/real(r)
+            let ss: real[1] = 0.0
+            for t in 0 .. r
+                ss = ss + (ee[t*k + j] - mu[j])*(ee[t*k + j] - mu[j])
+            end
+            sigma[j] = if r > 1 then sqrt(ss/real(r - 1)) else 0.0
+        end
+    end
+end
+
+## The first-order (s1) and total (st) Sobol indices of k factors from n base points: ya and yb the values at the rows
+## of A and B, yab[i n + m] the value at row m of A_B^(i); v the variance of the 2 n values of A and B (population).
+## S_i = (1/n) sum yb (yab_i - ya) / v (Saltelli 2010), ST_i = (1/(2n)) sum (ya - yab_i)^2 / v (Jansen 1999). status 0;
+## 1 a value that is not a number; 2 no variance (every value the same): the indices are nan.
+## length: 64
+fn sa_sobol(k: int in 1 .. 4, n: int in 1 .. 8, ya: inout real[1][*] in -10 .. 10, yb: inout real[1][*] in -10 .. 10, \
+            yab: inout real[1][*] in -10 .. 10, s1: inout real[1][*] in -10 .. 10, st: inout real[1][*] in -10 .. 10) \
+        -> (status: int, v: real[1])
+    status = 0
+    let f0: real[1] = 0.0
+    for m in 0 .. n
+        if not (isfinite(ya[m]) and isfinite(yb[m]))
+            status = 1
+        end
+        f0 = f0 + ya[m] + yb[m]
+    end
+    for i in 0 .. n*k
+        if not isfinite(yab[i])
+            status = 1
+        end
+    end
+    f0 = f0/real(2*n)
+    v = 0.0
+    for m in 0 .. n
+        v = v + (ya[m] - f0)*(ya[m] - f0) + (yb[m] - f0)*(yb[m] - f0)
+    end
+    v = v/real(2*n)
+    if status == 0 and not (v > 0.0)
+        status = 2
+    end
+    for i in 0 .. k
+        s1[i] = nan
+        st[i] = nan
+        if status == 0
+            let a: real[1] = 0.0
+            let b: real[1] = 0.0
+            for m in 0 .. n
+                let yi = yab[i*n + m]
+                a = a + yb[m]*(yi - ya[m])
+                b = b + (ya[m] - yi)*(ya[m] - yi)
+            end
+            s1[i] = a/(real(n)*v)
+            st[i] = b/(2.0*real(n)*v)
+        end
+    end
+    if status != 0
+        v = nan
+    end
+end
+
+## How many of k factors Morris ranks (a mu* that is a number above zero: the factor moves the value at all) and whether
+## that is more than the stated limit (vv_param_sobol_factors), when the Sobol indices are flown (DR-vv-006).
+## length: 64
+fn sa_screen(k: int in 0 .. 64, mu_star: inout real[1][*] in 0 .. 10, limit: int in 0 .. 64) -> (ranked: int, sobol: bool)
+    ranked = 0
+    for j in 0 .. k
+        if isfinite(mu_star[j]) and mu_star[j] > 0.0
+            ranked = ranked + 1
+        end
+    end
+    sobol = ranked > limit
+end
+
+## The index of the worst of n values for a requirement of the sense sense_min (false: the value must not exceed the
+## requirement, so the largest is the worst; true: it must not fall below it, so the smallest): a value that is not a
+## number (a run that gave none) is worse than any number; the first on a tie; -1 for none.
+## length: 64
+fn sa_worst(sense_min: bool, v: inout real[1][*] in -10 .. 10, n: int in 0 .. 64) -> ix: int
+    ix = -1
+    for i in 0 .. n
+        if ix < 0
+            ix = i
+        elif isfinite(v[ix])
+            if not isfinite(v[i])
+                ix = i
+            elif (not sense_min and v[i] > v[ix]) or (sense_min and v[i] < v[ix])
+                ix = i
+            end
+        end
+    end
+end
+
+## The side a factor's sign table puts it on, from its Morris mean effect mu, for a requirement of the sense sense_min:
+## 1 its high bound, 0 its low; the side that moves the value towards failing (up for an upper limit, down for a lower).
+## A factor with no mean effect (mu 0, or no number) starts at its high bound (the search flips it in any case).
+fn sa_adverse_side(mu: real[1] in -10 .. 10, sense_min: bool) -> side: int
+    side = 1
+    if isfinite(mu)
+        if (not sense_min and mu < 0.0) or (sense_min and mu > 0.0)
+            side = 0
+        end
+    end
+end

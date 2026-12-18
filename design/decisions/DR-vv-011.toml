@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-vv-011"
+decisions = []
+title = "The tip-off envelope and LEOP"
+group = "vv"
+parent = "v2"
+owner_team = "vv"
+status = "proposed"
+owner_question = 18
+owner_question_stage = "S13"
+items = ["TS9"]
+context = "No tip-off envelope to 30 deg/s about the major, minor and intermediate axes, no LEOP day, no eclipse transition scenarios. DR-gdn-002 refuses the launch provider's tip-off until it is stated; this is the envelope the design is judged against, not a statement of the provider's."
+current = "no tip-off envelope scenario; no LEOP scenario"
+choice = "The tip-off envelope is 2, 10, 20 and 30 deg/s on each of the three principal axes; LEOP is one day; the dated storm stays with S12's decision 8 (DR-env-004). S13.1 (the developer's proposal, unsigned)."
+rationale = "30 deg/s is the roadmap's bound; the intermediate axis is the unstable one; one day covers the first orbits' decisions."
+consequences = "A 30 deg/s intermediate-axis tip-off reaches nadir within the case's 17,040 s or degrades within a stated bound; a one-day LEOP scenario flies."
+sets = ["scenarios, to be stated in S13.8 (TS9); the change lands in its S13 step, none is made by this record"]
+revisit_when = "the launch provider states its tip-off (DR-gdn-002)"
+signature = {}
+
+[[option]]
+name = "2/10/20/30 deg/s on three axes; one day of LEOP"
+evidence = "TECHNICAL_ROADMAP TS9; docs/S13_INVENTORY.md section 3 decision 18"
+rejected_because = ""
+
+[[option]]
+name = "30 deg/s on the major axis only"
+evidence = "the typical case"
+rejected_because = "leaves the unstable intermediate-axis case unflown"

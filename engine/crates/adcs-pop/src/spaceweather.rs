@@ -6,12 +6,11 @@
 //! Downloads are out of scope: every parser takes the file TEXT.
 //!
 //! What the density models receive:
-//! * DTM2020 operational (`atmos.dtm2020`): `F107` (the table's F10.7 of the epoch's
-//!   day -- same-day by default, t-24 h with `lag_f107`), `F107a` (81-day centred
-//!   mean), and a SCALAR `Kp` (daily mean of the 3-hourly Kp for a table; the manual
-//!   value for manual input), which `dtm2020_oper_density` expands to
-//!   `akp = [Kp; 0; Kp; 0]` (the same Kp in the 3 h-delayed and 24 h-mean slots).
-//!   With the SILS manual set F10.7 = F10.7a = 130, Kp = 2, ap = 7 that is exactly
+//! * DTM2020 operational (`atmos.dtm2020`): `F107` (a table's F10.7 of the PREVIOUS day, the DTM2020 specification:
+//!   env's `dated_window_sw`, S12.9a), `F107a` (81-day centred mean), and `Kp`: for a table the two slots
+//!   `akp = [Kp delayed by 3 h; 0; mean Kp of the 24 h; 0]` of env's `dtm_akp` (the 3-hourly Kp of the intervals before the
+//!   epoch's own); for manual input the manual value, which `dtm2020_oper_density` expands to `akp = [Kp; 0; Kp; 0]` (the same Kp in both
+//!   slots). With the SILS manual set F10.7 = F10.7a = 130, Kp = 2, ap = 7 that is exactly
 //!   `dtm3(doy, [130;0], [130;0], [2;0;2;0], ...)`; `ap` is carried but unused.
 //! * DTM2020 research (`atmos.dtm2020_research`): `F30`, `F30_bar` (rescaled to the
 //!   F10.7 scale unless the F30 was itself derived from F10.7) and ONE `ap60` value
@@ -22,46 +21,14 @@
 #![deny(missing_docs)]
 #![allow(rustdoc::broken_intra_doc_links)] // unit brackets like [K], [m/s] in the docs
 use crate::atmos::dtm2020::KpIn;
-use crate::atmos::octave::{datenum, interp1_linear_extrap, interp1_nearest};
+use crate::atmos::octave::{datenum, interp1_linear_extrap};
+use crate::gen::swindex as swi;
 
-/// Kp nodes of the standard Kp <-> ap table (`kp2ap`/`ap2kp` of atmos.spaceweather).
-const KPV: [f64; 28] = [
-    0.0, 0.33, 0.67, 1.0, 1.33, 1.67, 2.0, 2.33, 2.67, 3.0, 3.33, 3.67, 4.0, 4.33, 4.67, 5.0, 5.33, 5.67, 6.0, 6.33, 6.67, 7.0, 7.33,
-    7.67, 8.0, 8.33, 8.67, 9.0,
-];
-/// ap nodes of the same table.
-const APV: [f64; 28] = [
-    0.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 9.0, 12.0, 15.0, 18.0, 22.0, 27.0, 32.0, 39.0, 48.0, 56.0, 67.0, 80.0, 94.0, 111.0, 132.0,
-    154.0, 179.0, 207.0, 236.0, 300.0, 400.0,
-];
-
-/// `kp2ap` (atmos.spaceweather): nearest node of the standard table, Kp clamped to [0, 9].
-#[allow(clippy::manual_clamp)] // min/max, not clamp: MATLAB max(0,min(9,x)) semantics
-pub fn kp2ap(kp: f64) -> f64 {
-    if kp.is_nan() {
-        return f64::NAN;
-    }
-    interp1_nearest(&KPV, &APV, kp.min(9.0).max(0.0))
-}
-
-/// `ap2kp` (atmos.spaceweather): nearest node, ap clamped to [0, 400].
-#[allow(clippy::manual_clamp)]
-pub fn ap2kp(ap: f64) -> f64 {
-    if ap.is_nan() {
-        return f64::NAN;
-    }
-    interp1_nearest(&APV, &KPV, ap.min(400.0).max(0.0))
-}
-
-/// `ap2kp` of data.spaceweather_forecast: LINEAR with extrapolation on
-/// Kp = (0:27)/3, ap clamped above at 400 only.
-pub fn ap2kp_forecast(ap: f64) -> f64 {
-    let mut kpv = [0.0f64; 28];
-    for (i, k) in kpv.iter_mut().enumerate() {
-        *k = i as f64 / 3.0;
-    }
-    interp1_linear_extrap(&APV, &kpv, ap.min(400.0))
-}
+/// `kp2ap` (atmos.spaceweather): nearest node of the standard table, Kp clamped to [0, 9]. `ap2kp`: the inverse,
+/// nearest node, ap clamped to [0, 400]. `ap2kp_forecast` (data.spaceweather_forecast): LINEAR with extrapolation on
+/// Kp = (0:27)/3, ap clamped above at 400 only. env's method env_space_weather over env's Kp-ap table, generated
+/// from the design into `gen::swindex`.
+pub use crate::gen::swindex::{ap2kp, ap2kp_forecast, kp2ap};
 
 /// Manual space weather (`opts.manual` / `cfg.spaceweather.manual`). `F107` is
 /// required; `F107a` defaults to `F107`; at least one of `Kp`/`ap` is required (the
@@ -148,68 +115,61 @@ pub enum SwError {
     ResearchCoverage(&'static str),
     /// parse error of a cached source file
     Parse(String),
+    /// a refusal by name of env's dated path or of JB2008's SET indices (S12.9a): the design's `SwStatus`, never an answer
+    /// from the nearest row
+    Refused(&'static str),
 }
 
-fn assert_finite(sw: &SpaceWeather) -> Result<(), SwError> {
-    if !sw.f107.is_finite() {
-        return Err(SwError::NonFinite("F107"));
-    }
-    if !sw.f107a.is_finite() {
-        return Err(SwError::NonFinite("F107a"));
-    }
-    let kp_ok = match sw.kp {
-        KpIn::Scalar(k) => k.is_finite(),
-        KpIn::Akp(a) => a.iter().all(|x| x.is_finite()),
-    };
-    if !kp_ok {
-        return Err(SwError::NonFinite("Kp"));
-    }
-    if !sw.ap.is_finite() {
-        return Err(SwError::NonFinite("ap"));
-    }
-    Ok(())
+/// The refusal a `SwStatus` of env_space_weather names (the dated path's and JB2008's; `None` for ok).
+pub fn refusal(st: i64) -> Option<SwError> {
+    Some(SwError::Refused(match st {
+        swi::SWSTATUS_SW_OK => return None,
+        swi::SWSTATUS_DATED_BEFORE_TABLE => "dated_before_table: the epoch is before the dated table's first usable day (the table's first day needs the day before it)",
+        swi::SWSTATUS_DATED_PAST_OBSERVED_END => "dated_past_observed_end: the epoch is past the dated table's last observed day (the file's later rows are predictions with no Kp or Ap)",
+        swi::SWSTATUS_DATED_GAP => "dated_gap: the dated table has no row for the epoch's day or the day before it",
+        swi::SWSTATUS_JB_BEFORE_INDICES => "jb_before_indices: the epoch is before JB2008's SET indices (their first day plus the 5 days of Y10's lag)",
+        swi::SWSTATUS_JB_PAST_INDICES => "jb_past_indices: the epoch is past the last day of JB2008's SET indices",
+        swi::SWSTATUS_NONFINITE_F107 => "nonfinite F107",
+        swi::SWSTATUS_NONFINITE_F107A => "nonfinite F107a",
+        swi::SWSTATUS_NONFINITE_KP => "nonfinite Kp",
+        _ => "nonfinite ap",
+    }))
 }
 
-/// The manual branch of `atmos.spaceweather(utc, struct('manual', m))`.
+/// The indices of a `SwManual` the design hands the density (the manual relation's and the dated one's).
+fn sw_of(w: &swi::SwManual, origin: SwOrigin, aph_source: &'static str, f107_lag: Option<&'static str>) -> SpaceWeather {
+    SpaceWeather {
+        f107: w.f107,
+        f107a: w.f107a,
+        kp: if w.kp_is_array { KpIn::Akp(w.akp) } else { KpIn::Scalar(w.kp) },
+        ap: w.ap,
+        ap3: w.ap3,
+        aph: w.aph,
+        f107_today: w.f107_today,
+        origin,
+        aph_source,
+        f107_lag,
+    }
+}
+
+/// The manual branch of `atmos.spaceweather(utc, struct('manual', m))`: env's method (`gen::swindex::from_manual`).
 pub fn from_manual(m: &ManualIndices) -> Result<SpaceWeather, SwError> {
-    let f107 = m.f107;
-    let f107a = m.f107a.unwrap_or(f107);
-    let has_kp = match m.kp {
-        Some(KpIn::Scalar(k)) => !k.is_nan(),
-        Some(KpIn::Akp(a)) => !a.iter().any(|x| x.is_nan()),
-        None => false,
+    let (kind, akp) = match m.kp {
+        None => (0, [f64::NAN; 4]),
+        Some(KpIn::Scalar(k)) => (1, [k, 0.0, k, 0.0]),
+        Some(KpIn::Akp(a)) => (2, a),
     };
-    let has_ap = matches!(m.ap, Some(a) if !a.is_nan());
-    let (kp, ap) = if has_kp && has_ap {
-        (m.kp.unwrap(), m.ap.unwrap())
-    } else if has_kp {
-        match m.kp.unwrap() {
-            KpIn::Scalar(k) => (KpIn::Scalar(k), kp2ap(k)),
-            KpIn::Akp(_) => return Err(SwError::AkpNeedsAp),
-        }
-    } else if has_ap {
-        let ap = m.ap.unwrap();
-        (KpIn::Scalar(ap2kp(ap)), ap)
-    } else {
-        return Err(SwError::ManualGeomag);
-    };
-    let ap3 = m.ap3.unwrap_or(ap);
-    let mut aph = [ap3; 7];
-    aph[0] = ap;
-    let sw = SpaceWeather {
-        f107,
-        f107a,
-        kp,
-        ap,
-        ap3,
-        aph,
-        f107_today: f107,
-        origin: SwOrigin::Manual,
-        aph_source: "manual-flat (no storm history)",
-        f107_lag: None,
-    };
-    assert_finite(&sw)?;
-    Ok(sw)
+    let (st, w) = swi::from_manual(m.f107, m.f107a.is_some(), m.f107a.unwrap_or(f64::NAN), kind, akp, m.ap.is_some(), m.ap.unwrap_or(f64::NAN),
+                                   m.ap3.is_some(), m.ap3.unwrap_or(f64::NAN));
+    match st {
+        swi::SWSTATUS_SW_OK => Ok(sw_of(&w, SwOrigin::Manual, "manual-flat (no storm history)", None)),
+        swi::SWSTATUS_MANUAL_GEOMAG => Err(SwError::ManualGeomag),
+        swi::SWSTATUS_AKP_NEEDS_AP => Err(SwError::AkpNeedsAp),
+        swi::SWSTATUS_NONFINITE_F107 => Err(SwError::NonFinite("F107")),
+        swi::SWSTATUS_NONFINITE_F107A => Err(SwError::NonFinite("F107a")),
+        swi::SWSTATUS_NONFINITE_KP => Err(SwError::NonFinite("Kp")),
+        _ => Err(SwError::NonFinite("ap")),
+    }
 }
 
 /// The uniform daily space-weather table of `data.spaceweather` /
@@ -232,57 +192,55 @@ pub struct SwTable {
     pub source: String,
 }
 
-/// Options of the table branch of `atmos.spaceweather`.
+/// Options of the table branch of `atmos.spaceweather`. The F10.7 lag is not an option since S12.9a: the table's F10.7 is the
+/// previous day's, as the DTM2020 specification says (owner question 9), by env's `dated_window_sw`.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct SwOpts {
-    /// `opts.lag_f107` (default false = same-day F10.7, the GOCE-validated convention)
-    pub lag_f107: bool,
     /// `opts.aph_mode = 'history'` (default 'flat')
     pub aph_history: bool,
 }
 
-/// The table branch of `atmos.spaceweather(utc, struct('table', T, ...))`.
+const DATED_F107_LAG: &str = "previous day (t-24h, the DTM2020 specification)";
+const DATED_AKP: &str = "akp = [Kp delayed 3 h, 0, mean Kp of the 24 h, 0] from the 3-hourly Kp (env's dtm_akp)";
+
+/// The dated indices of one epoch from a table the code holds (`SwTable`): the rule is env's `dated_window_sw` (S12.9a, P3):
+/// DTM2020 gets the Kp of the 3-hour interval before the epoch's own in its 3 h-delayed slot and the mean Kp of the eight
+/// before it in its 24 h slot (the 3-hourly Kp from the table's 3-hourly ap by the standard Kp-ap table), and the F10.7 of
+/// the previous day. The day before the epoch's must be in the table.
 pub fn from_table(t: &SwTable, utc: &[f64; 6], opts: SwOpts) -> Result<SpaceWeather, SwError> {
     let mjd = (datenum(utc[0], utc[1], utc[2], 0.0, 0.0, 0.0) - 678942.0).floor();
     let k = match t.mjd.iter().position(|&m| m == mjd) {
         Some(k) => k,
         None => return Err(SwError::NoData(mjd)),
     };
-    let hourbin = 8.0f64.min(((utc[3] + utc[4] / 60.0) / 3.0).floor() + 1.0) as usize;
-    let kprev = t.mjd.iter().position(|&m| m == mjd - 1.0);
-    let f107_today = t.f107obs[k];
-    let (f107, lag) = match kprev {
-        Some(kp) if opts.lag_f107 && t.f107obs[kp].is_finite() => (t.f107obs[kp], "previous day (t-24h, per model spec)"),
-        _ => {
-            let msg = if opts.lag_f107 {
-                "SAME DAY (lag requested but no t-24h record -- extend padDays)"
-            } else {
-                "same day ('previous' sample -- matches align_drivers_to_track)"
-            };
-            (t.f107obs[k], msg)
-        }
+    let kprev = match t.mjd.iter().position(|&m| m == mjd - 1.0) {
+        Some(kp) => kp,
+        None => return Err(SwError::NoData(mjd - 1.0)),
     };
-    let ap = t.ap_daily[k];
-    let ap3 = t.ap[k][hourbin - 1];
-    let (aph, src) = if opts.aph_history {
-        (build_aph(t, k, hourbin), "history (real 57 h, spec form; needs flags(9)=-1)")
-    } else {
-        ([ap; 7], "flat (matches run_comparison_study.m -- the validated convention)")
-    };
-    let sw = SpaceWeather {
-        f107,
-        f107a: t.f107c81[k],
-        kp: KpIn::Scalar(t.kp[k]),
-        ap,
-        ap3,
-        aph,
-        f107_today,
-        origin: SwOrigin::Table,
-        aph_source: src,
-        f107_lag: Some(lag),
-    };
-    assert_finite(&sw)?;
-    Ok(sw)
+    let hour = utc[3] + utc[4] / 60.0 + utc[5] / 3600.0;
+    let hourbin = 8.0f64.min((hour / 3.0).floor() + 1.0) as usize;
+    let mut kp3 = [0.0f64; 16];
+    for i in 0..8 {
+        kp3[i] = swi::ap2kp(t.ap[kprev][i]);
+        kp3[8 + i] = swi::ap2kp(t.ap[k][i]);
+    }
+    let (st, w) = swi::dated_window_sw(hour, kp3, t.ap[k], t.ap_daily[k], t.f107obs[kprev], t.f107obs[k], t.f107c81[k]);
+    if let Some(e) = refusal(st) {
+        return Err(e);
+    }
+    let aph = if opts.aph_history { build_aph(t, k, hourbin) } else { w.aph };
+    let src = if opts.aph_history { "history (real 57 h, spec form; needs flags(9)=-1)" } else { "flat (matches run_comparison_study.m -- the validated convention)" };
+    Ok(SpaceWeather { aph, ..sw_of(&w, SwOrigin::Table, src, Some(DATED_F107_LAG)) })
+}
+
+/// The dated indices of the design's own table (env_sw_all_table, CelesTrak SW-All): env's `dated_sw`. Refused by name
+/// (`SwError::Refused`) outside the table's observed days.
+pub fn dated(utc: &[f64; 6]) -> Result<SpaceWeather, SwError> {
+    let (st, w) = swi::dated_sw(*utc);
+    match refusal(st) {
+        Some(e) => Err(e),
+        None => Ok(sw_of(&w, SwOrigin::Table, DATED_AKP, Some(DATED_F107_LAG))),
+    }
 }
 
 /// `buildAph`: NRLMSISE-00's 7-slot ap history from the 3-hourly table.
@@ -415,15 +373,16 @@ pub enum DriverSet {
     Set,
 }
 
-/// `data.drivers(model, ..)` segmentation; `None` for an unknown model name.
+/// `data.drivers(model, ..)` segmentation (env's method, `gen::swindex::drivers_for`); `None` for an unknown model
+/// name.
 pub fn drivers_for(model: &str) -> Option<DriverSet> {
-    match model.to_ascii_lowercase().as_str() {
-        "exponential" => Some(DriverSet::None),
-        "nrlmsise" | "dtm2020" => Some(DriverSet::F107Kp),
-        "dtm2020_research" | "dtm2020_res" => Some(DriverSet::F30Ap60),
-        "jb2008" => Some(DriverSet::Set),
-        _ => None,
-    }
+    let m = crate::atmos::AtmosModel::from_name(model)?;
+    Some(match swi::drivers_for(m.choice()) {
+        swi::DRIVERSET_NO_DRIVERS => DriverSet::None,
+        swi::DRIVERSET_F107_KP => DriverSet::F107Kp,
+        swi::DRIVERSET_F30_AP60 => DriverSet::F30Ap60,
+        _ => DriverSet::Set,
+    })
 }
 
 // ---------------------------------------------------------------------------------

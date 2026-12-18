@@ -49,7 +49,7 @@
  "runs": 40,
  "scenario": "slew_img",
  "schema": "adcs-campaign/1",
- "seed": 20260930,
+ "seed": 20260932,
  "type": "montecarlo",
  "what": "30 deg target slew in 60 s and settle, imaging 3U, across inertia and disturbance dispersions and part errors"
 }

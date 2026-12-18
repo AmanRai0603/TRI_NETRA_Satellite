@@ -1,0 +1,57 @@
+## The thermospheric wind of the truth: the air's velocity relative to the Earth-fixed frame at the satellite, in the local
+## horizontal plane, by geodetic latitude and the Kp index (E15; DR-env-008, owner question 11, the default, the developer's
+## proposal, unsigned). The truth only: the flight software and the models it carries know no wind.
+##
+## THE MAGNITUDES ARE THE DEVELOPER'S AND ARE NOT SOURCED. HWM14 (Drob et al. 2015, Earth and Space Science 2:301) is what a
+## thermospheric wind comes from, and its coefficient file is not in the repository; the paper could not be read here either
+## (the host was not reachable), and TECHNICAL_ROADMAP E15 states no magnitude (it says only "no thermospheric wind"). What
+## the stated numbers claim is the order of a quiet-time wind of tens of metres a second near the equator and of a disturbed
+## high-latitude wind of up to a few hundred (the order DR-env-008 names, 100-200 m/s, itself from memory of HWM14's range,
+## not from a page read), and that it grows with latitude and with Kp. They are numbers to be dispersed, not a model of the
+## thermosphere: a campaign scales them (the wind scale) and a case that needs the real wind replaces this node by HWM14.
+##   speed [m/s] = WIND_QUIET + WIND_LATITUDE sin^2(latitude) + WIND_PER_KP Kp
+## directed WIND_EQUATORWARD of it towards the equator (the meridional flow the high-latitude heating drives) and WIND_EAST
+## of it to the east; the two shares are the cosine and sine of one angle (0.8^2 + 0.6^2 = 1), so the speed is the speed.
+## Horizontal: no vertical wind. Plain numbers in SI; ECI by the Earth frame the caller holds.
+## The developer's (S12.10c), unsigned.
+module windmodel
+
+## The wind at the equator in quiet conditions (Kp 0) [m/s]: the developer's.
+const WIND_QUIET = 30.0 [m/s]
+## What the wind gains from the equator to the pole in sin^2(latitude) [m/s]: the developer's.
+const WIND_LATITUDE = 70.0 [m/s]
+## What each unit of Kp adds [m/s]: the developer's.
+const WIND_PER_KP = 15.0 [m/s]
+## The share of the speed that flows towards the equator; the rest (WIND_EAST) flows east.
+const WIND_EQUATORWARD = 0.8
+const WIND_EAST = 0.6
+
+## The wind's speed [m/s] at the geodetic latitude lat [rad] and the index kp (0 to 9).
+fn thermo_wind_speed(lat: real[1] in -1.6 .. 1.6, kp: real[1] in 0 .. 9) -> w: real[m/s]
+    let s = sin(lat)
+    w = WIND_QUIET + WIND_LATITUDE*s*s + WIND_PER_KP*kp
+end
+
+## The wind in the local horizontal frame [m/s]: east and north, the speed scaled by scale (1 the stated wind, 0 none, a
+## campaign's draw in between).
+fn thermo_wind_enu(lat: real[1] in -1.6 .. 1.6, kp: real[1] in 0 .. 9, scale: real[1] in 0 .. 10) -> (east: real[m/s], north: real[m/s])
+    let w = scale*thermo_wind_speed(lat, kp)
+    let toward = if lat >= 0.0 then -1.0 else 1.0
+    east = WIND_EAST*w
+    north = toward*WIND_EQUATORWARD*w
+end
+
+## The wind in the inertial frame [m/s] at a point of geodetic latitude lat and longitude lon [rad], c the matrix taking an
+## inertial vector to the Earth-fixed one (r_ecef = c r): the east and north unit vectors of the point, in the Earth-fixed
+## frame, turned back by the transpose of c. The wind relative to the turning Earth is a vector: its inertial components are
+## its Earth-fixed ones rotated, with no term from the frame's rate.
+fn wind_eci(c: real[1][3][3] in -1 .. 1, lat: real[1] in -1.6 .. 1.6, lon: real[1] in -3.2 .. 3.2, kp: real[1] in 0 .. 9, \
+            scale: real[1] in 0 .. 10) -> w: vec3[m/s]
+    let east, north = thermo_wind_enu(lat, kp, scale)
+    let sl = sin(lat)
+    let cl = cos(lat)
+    let so = sin(lon)
+    let co = cos(lon)
+    let we: vec3[m/s] = [-east*so - north*sl*co, east*co - north*sl*so, north*cl]
+    w = transpose(c)*we
+end

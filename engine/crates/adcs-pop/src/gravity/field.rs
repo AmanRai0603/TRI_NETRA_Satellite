@@ -1,5 +1,6 @@
 //! Gravity-field containers and loaders: `grav.defaultField`, `grav.loadGFC`,
-//! `op.gravLoad` and the local-file part of `data.gravity`.
+//! `op.gravLoad` and the local-file part of `data.gravity`. The default field and the zonals are the design's
+//! (`gen::gravity`); the ICGEM `.gfc` reader is code.
 //!
 //! Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 use std::path::{Path, PathBuf};
@@ -45,22 +46,25 @@ impl Field {
         self.sbar[n * (self.nmax + 1) + m]
     }
 
-    /// Port of `grav.defaultField` (zonal J2..J6, EGM2008 GM and radius), with the
-    /// `.J` vector attached exactly as `op.gravLoad` derives it from `Cbar`.
+    /// The default field: EGM2008 to degree and order 20, the design's (`gen::gravity::default_field` over env_egm2008_20x20,
+    /// DR-env-006, S12.8), with the `.J` vector attached exactly as `op.gravLoad` derives it from `Cbar`. The field is
+    /// tide-free (ICGEM's header): its C20 holds the permanent tide, so it is flown without the solid-Earth tides (the SILS
+    /// force set has them off). The tesserals turn with the Earth-fixed frame of `env_earth_frame_build` (S12.4).
     pub fn default_field() -> Field {
-        let gm = 3.986004415e14;
-        let re = 6378136.3;
-        let jz = [1.08262668355e-3, -2.53265648533e-6, -1.61962159137e-6, -2.27296082869e-7, 5.40681239107e-7];
-        let nmax = jz.len() + 1;
-        let st = nmax + 1;
-        let mut cbar = vec![0.0; st * st];
-        let sbar = vec![0.0; st * st];
-        cbar[0] = 1.0;
-        for (k, &jk) in jz.iter().enumerate() {
-            let n = k + 2;
-            cbar[n * st] = -jk / ((2 * n + 1) as f64).sqrt();
-        }
-        let mut f = Field { gm, re, nmax, cbar, sbar, name: "zonal J2-J6 (EGM-consistent)".into(), j: Vec::new() };
+        let (gm, re, c, s) = crate::gen::gravity::default_field();
+        let nmax = (crate::gen::egm2008::DATA_EGM2008_NMAX[0]) as usize;
+        let mut f = Field { gm, re, nmax, cbar: c.to_vec(), sbar: s.to_vec(), name: "EGM2008 20x20 (ICGEM, tide-free)".into(), j: Vec::new() };
+        f.expose_j();
+        f
+    }
+
+    /// Port of the Octave POP's `grav.defaultField`: the zonal J2..J6 field (the design's `gen::gravity::zonal_default_field`
+    /// over env_gravity_default_field), the precision orbit's default before S12.8. The engine flies [`Field::default_field`];
+    /// this is the referent of the Octave reference data the port tests compare to, and of the test that its J2..J6 are
+    /// EGM2008's own.
+    pub fn zonal_default_field() -> Field {
+        let (gm, re, c) = crate::gen::gravity::zonal_default_field();
+        let mut f = Field { gm, re, nmax: 6, cbar: c.to_vec(), sbar: vec![0.0; 49], name: "zonal J2-J6 (EGM-consistent)".into(), j: Vec::new() };
         f.expose_j();
         f
     }
@@ -177,10 +181,11 @@ impl Field {
         Ok(f)
     }
 
-    /// The `.J` step of `op.gravLoad`: `nz = min(nmax,6)`, `J(n-1) = -Cbar(n+1,1)*sqrt(2n+1)`.
+    /// The `.J` step of `op.gravLoad`: `nz = min(nmax,6)`, `J(n-1) = -Cbar(n+1,1)*sqrt(2n+1)` (the design's,
+    /// `gen::gravity::zonal_j`).
     pub fn expose_j(&mut self) {
         let nz = self.nmax.min(6);
-        self.j = (2..=nz).map(|n| -self.c(n, 0) * ((2 * n + 1) as f64).sqrt()).collect();
+        self.j = (2..=nz).map(|n| crate::gen::gravity::zonal_j(self.c(n, 0), n as i64)).collect();
     }
 }
 

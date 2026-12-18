@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-kpi-002"
+decisions = []
+title = "The default interpretation and confidence of a claim"
+group = "kpi"
+parent = "p1k"
+owner_team = "kpi"
+status = "proposed"
+owner_question = 4
+owner_question_stage = "S13"
+items = ["A6"]
+context = "The claim interpretation (ECSS ensemble, temporal, mixed) is computed (engine_campaigns.py:282-340) but nothing judges by it; tools/evaluate.py:239-285 uses the temporal statistic; cases carry only a level, no interpretation or confidence; the Clopper-Pearson lower bound is not shown. DR-kpi-001 fixed the mixed form and 95 %; this record fixes the default per requirement kind."
+current = "temporal statistic for every requirement; no interpretation or confidence on a case"
+choice = "Pointing and knowledge requirements are judged as the temporal p99.73 (ECSS-E-ST-60-10C) at 95 % confidence; every other requirement is judged 'each run'; a case may override by stating its interpretation and confidence. S13.1 (the developer's proposal, unsigned)."
+rationale = "It is the standard's reading for pointing, the strict one elsewhere, and a case can still say otherwise in one place."
+consequences = "A requirement stated 'ensemble' is judged by the ensemble; the lower bound is shown with the verdict."
+sets = ["kpi rows (DR-kpi-001's group), to be stated in S13.2 (A6: an interpretation and a confidence on the case, the default here); the change lands in its S13 step, none is made by this record"]
+revisit_when = "a requirement kind needs a different reading"
+signature = {}
+
+[[option]]
+name = "temporal p99.73 at 95 % for pointing and knowledge; each run elsewhere; a case may override"
+evidence = "ECSS-E-ST-60-10C; docs/S13_INVENTORY.md section 3 decision 4"
+rejected_because = ""
+
+[[option]]
+name = "ensemble for every requirement"
+evidence = "ECSS-E-ST-60-10C"
+rejected_because = "hides a run that fails for one instant behind runs that pass"

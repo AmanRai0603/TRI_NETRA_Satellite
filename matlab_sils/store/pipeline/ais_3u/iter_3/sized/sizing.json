@@ -13,57 +13,57 @@
       "sun"
     ],
     "tau_peak": [
-      4.533762642792044e-7,
-      4.299552723043574e-7,
-      4.5836716279710874e-7,
-      5.658232382243399e-7
+      4.5160222882283753e-7,
+      4.2806348245824235e-7,
+      4.5418327559236707e-7,
+      5.625208428381983e-7
     ],
     "h_cyclic": [
-      0.0007269011862998994,
-      0.0007172148496267077,
-      0.0007207036426395883,
-      0.0003774136005577949
+      0.0005363418359257057,
+      0.0005404392211002992,
+      0.0005454623104646554,
+      0.0003734571270503996
     ],
     "h_secular_orbit": [
-      0.0005190435736555543,
-      0.0002961570065766445,
-      0.00043627808983579057,
-      0.0007630557317062136
+      0.00048021354597959937,
+      0.00046695379121129216,
+      0.0004887241270755719,
+      0.0007475934382158667
     ],
     "tau_axis_peak": [
       [
-        2.5825427658482503e-7,
-        3.0879628996624664e-7,
-        3.1611512989121235e-7,
-        3.0566368642923413e-7
+        2.4952410765681475e-7,
+        3.060489293431381e-7,
+        3.141972965941192e-7,
+        3.099043492174687e-7
       ],
       [
-        3.064371955986349e-7,
-        1.9571790334493122e-7,
-        3.533899115458353e-7,
-        4.30248193476209e-7
+        3.0384230700024575e-7,
+        1.9517152117951027e-7,
+        3.495129782170185e-7,
+        4.3006482371072004e-7
       ],
       [
-        3.466534531469247e-7,
-        3.363000512010567e-7,
-        1.9591333724110927e-7,
-        4.3550249942181496e-7
+        3.4659140617888325e-7,
+        3.346583331520507e-7,
+        1.93713046098216e-7,
+        4.5073373558984453e-7
       ]
     ],
-    "tau_dist": 5.658232382243399e-7,
+    "tau_dist": 5.625208428381983e-7,
     "worst_attitude": "sun",
-    "h_dist": 0.000856662079713788,
-    "h_secular": 0.0007630557317062136,
-    "B_min": 0.00001814741070774876,
-    "B_mean": 0.00003453387321771033,
+    "h_dist": 0.00318719444751106,
+    "h_secular": 0.0007475934382158667,
+    "B_min": 0.000017983052158288773,
+    "B_mean": 0.00003438327571165898,
     "eclipse_frac": 0.2229965156794425,
-    "w0_deg_s": 10.0,
+    "w0_deg_s": 30.0,
     "J": [
       0.0067,
       0.042,
       0.042
     ],
-    "h_detumble": 0.007330382858376184,
+    "h_detumble": 0.02199114857512855,
     "slew_deg": 30.0,
     "slew_s": 60.0,
     "w_slew": 0.017453292519943295,
@@ -74,7 +74,7 @@
     "slews_per_day": 10.0,
     "k_h": 2.0,
     "k_tau": 1.5,
-    "h_req": 0.001713324159427576,
+    "h_req": 0.007840465466697356,
     "tau_req": 0.000057572692339687917,
     "req": {
       "ake": 5.0,
@@ -83,18 +83,14 @@
       "malloc": null,
       "mass": 1.6,
       "palloc": null,
-      "pavg": 0.5,
-      "ppk": 1.5,
+      "pavg": 2.0,
+      "ppk": null,
       "rks": null,
-      "sunacq": 95.0,
+      "sunacq": null,
       "valloc": null,
       "vol": 1.0
     },
-    "notes": [
-      "req.dump blank: a quarter orbit of secular momentum held between dumps taken",
-      "req.slew blank: 60 s taken for the reference slew",
-      "mission.life blank: 3 years taken"
-    ],
+    "notes": [],
     "class": "coarse",
     "body_class": "cubesat_3u",
     "box_m": [
@@ -105,144 +101,170 @@
     "survey_sweep": [
       {
         "epoch_days": 0.0,
-        "f107": 65.0,
+        "f107": 70.0,
+        "f107a": 70.0,
+        "kp": 0.0,
+        "ap": 0.0,
         "tau_peak": [
-          4.105481351183431e-7,
-          4.299552723043574e-7,
-          4.4758125021202354e-7,
-          5.658232382243399e-7
+          4.085412089278916e-7,
+          4.2806348245824235e-7,
+          4.447268576905245e-7,
+          5.625208428381983e-7
         ],
         "h_secular_orbit": [
-          0.00007623310519684657,
-          0.0000732135642632491,
-          0.00006229187238926311,
-          0.0007370976317624294
+          0.00031256759540573484,
+          0.0003107754564749146,
+          0.0003970912421836755,
+          0.0007370894916043728
         ],
         "eclipse_frac": 0.2229965156794425
       },
       {
         "epoch_days": 0.0,
         "f107": 250.0,
+        "f107a": 250.0,
+        "kp": 5.0,
+        "ap": 45.0,
         "tau_peak": [
-          4.272898932548849e-7,
-          4.207429810103849e-7,
-          4.5836716279710874e-7,
-          5.568662196466963e-7
+          4.24259136518834e-7,
+          4.200144688869575e-7,
+          4.5418327559236707e-7,
+          5.53858563342269e-7
         ],
         "h_secular_orbit": [
-          0.00022370621100334457,
-          0.00007431862096443535,
-          0.00011313223391678008,
-          0.0007228100285476237
+          0.00030699430264115806,
+          0.0003051873921972078,
+          0.00041273631587452703,
+          0.0007252394032073012
         ],
         "eclipse_frac": 0.2229965156794425
       },
       {
         "epoch_days": 91.3,
-        "f107": 65.0,
+        "f107": 70.0,
+        "f107a": 70.0,
+        "kp": 0.0,
+        "ap": 0.0,
         "tau_peak": [
-          4.1456901169144697e-7,
-          3.716771524863581e-7,
-          4.017159379465286e-7,
-          4.841277873722859e-7
+          4.119020859531483e-7,
+          3.702002802681749e-7,
+          4.002243500139856e-7,
+          4.542872936391215e-7
         ],
         "h_secular_orbit": [
-          0.0003164476237946838,
-          0.0002961570065766445,
-          0.00043627808983579057,
-          0.0007630557317062136
+          0.00048021354597959937,
+          0.00045005491510138825,
+          0.0003260501792223881,
+          0.0007475934382158667
         ],
         "eclipse_frac": 0.0
       },
       {
         "epoch_days": 91.3,
         "f107": 250.0,
+        "f107a": 250.0,
+        "kp": 5.0,
+        "ap": 45.0,
         "tau_peak": [
-          4.1093839807054166e-7,
-          3.773008557445089e-7,
-          3.962867434180895e-7,
-          4.853820254296077e-7
+          4.0811932140496227e-7,
+          3.7764224348531306e-7,
+          3.9324463398212387e-7,
+          4.600267183710182e-7
         ],
         "h_secular_orbit": [
-          0.0005190435736555543,
-          0.00028956125943165083,
-          0.0003809491778154005,
-          0.0007526672747781641
+          0.0004188863235461717,
+          0.00046695379121129216,
+          0.0003202009221198835,
+          0.0007297877760179373
         ],
         "eclipse_frac": 0.0
       },
       {
         "epoch_days": 182.6,
-        "f107": 65.0,
+        "f107": 70.0,
+        "f107a": 70.0,
+        "kp": 0.0,
+        "ap": 0.0,
         "tau_peak": [
-          4.5129996868124024e-7,
-          4.2412156036396763e-7,
-          4.175065711453809e-7,
-          4.187570380990498e-7
+          4.4864707876028245e-7,
+          4.2105791902952027e-7,
+          4.1653699195139147e-7,
+          4.195478837117842e-7
         ],
         "h_secular_orbit": [
-          0.0002023371296607652,
-          0.00019824668531891974,
-          0.00016287614425752615,
-          0.00042618106446422934
+          0.0003244377842056693,
+          0.00039192523902838573,
+          0.00036903385424206316,
+          0.0004504684805695593
         ],
         "eclipse_frac": 0.0
       },
       {
         "epoch_days": 182.6,
         "f107": 250.0,
+        "f107a": 250.0,
+        "kp": 5.0,
+        "ap": 45.0,
         "tau_peak": [
-          4.533762642792044e-7,
-          4.22053831380481e-7,
-          4.191386931255307e-7,
-          4.2190185405647925e-7
+          4.5160222882283753e-7,
+          4.185331863009488e-7,
+          4.183767216073935e-7,
+          4.1947379015539504e-7
         ],
         "h_secular_orbit": [
-          0.0002969700666666563,
-          0.00018083983018258592,
-          0.00014251636150579026,
-          0.00043814359621072467
+          0.0003052418810029255,
+          0.00038637617792544105,
+          0.0003775442775020397,
+          0.00045926656706286314
         ],
         "eclipse_frac": 0.0
       },
       {
         "epoch_days": 273.9,
-        "f107": 65.0,
+        "f107": 70.0,
+        "f107a": 70.0,
+        "kp": 0.0,
+        "ap": 0.0,
         "tau_peak": [
-          3.92361539629361e-7,
-          3.984342391931147e-7,
-          4.3431605504058524e-7,
-          5.178365178401469e-7
+          3.909052670037864e-7,
+          3.9352908788070253e-7,
+          4.3029683678870355e-7,
+          5.27442674263532e-7
         ],
         "h_secular_orbit": [
-          0.000027706194187664743,
-          0.000025994529657694323,
-          0.00004546591904020884,
-          0.0006008645046081821
+          0.0003254429113612511,
+          0.0002509888643315592,
+          0.00047333065233380703,
+          0.0006379748197365164
         ],
         "eclipse_frac": 0.0
       },
       {
         "epoch_days": 273.9,
         "f107": 250.0,
+        "f107a": 250.0,
+        "kp": 5.0,
+        "ap": 45.0,
         "tau_peak": [
-          3.8659160967127545e-7,
-          3.876648918855201e-7,
-          4.479086506731801e-7,
-          5.243574945893844e-7
+          3.8519328728527803e-7,
+          3.8317597955231767e-7,
+          4.4384720883443786e-7,
+          5.377891502432854e-7
         ],
         "h_secular_orbit": [
-          0.0002391026646013025,
-          0.00012366877643504908,
-          0.0001214070805609477,
-          0.0005979287451280671
+          0.00029321527928477184,
+          0.0002590950538235383,
+          0.0004887241270755719,
+          0.0006400965282138853
         ],
         "eclipse_frac": 0.0
       }
     ]
   },
   "knobs": {
-    "scale": {},
+    "scale": {
+      "mtqp": 0.5625
+    },
     "k_h": null,
     "k_tau": 1.5,
     "fmr_lambda": 0.9000000000000001,
@@ -257,24 +279,35 @@
       "product": "SZ-ais_3u-mtq",
       "role": "solution",
       "label": "Magnetorquers only",
-      "mass_kg": 0.23988685139375737,
-      "power_W": 2.098868513937574,
-      "volume_L": 0.01995474055750296,
+      "mass_kg": 0.5271801314413569,
+      "mass_cbe_kg": 0.3781200876275712,
+      "growth_kg": 0.07343602628827138,
+      "electronics_harness_kg": 0.07562401752551426,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 1.8815254908333392,
+      "power_peak_W": 1.8815254908333392,
+      "volume_L": 0.011261019633333565,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQP",
           "n": 3.0,
-          "mass_kg": 0.04988685139375739,
-          "power_W": 0.49886851393757387,
-          "volume_L": 0.01995474055750296
+          "mass_kg": 0.18812008762757126,
+          "growth_kg": 0.05643602628827138,
+          "maturity": "new_design",
+          "power_W": 0.2815254908333391,
+          "power_peak_W": 0.2815254908333391,
+          "volume_L": 0.011261019633333565
         },
         {
           "slot": "magnetometer",
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -282,7 +315,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -290,7 +326,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -298,7 +337,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -306,7 +348,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -315,40 +360,57 @@
       "product": "SZ-ais_3u-mtq_fmr",
       "role": "solution",
       "label": "Magnetorquers + fluid momentum loop",
-      "mass_kg": 1.6738758838931198,
-      "power_W": 2.278244023841809,
-      "volume_L": 0.5379773702787515,
+      "mass_kg": 10.696173550983577,
+      "mass_cbe_kg": 7.157449033989051,
+      "growth_kg": 2.1072347101967153,
+      "electronics_harness_kg": 1.4314898067978106,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 4.731146540697776,
+      "power_peak_W": 4.781920887117498,
+      "volume_L": 0.5480184201678037,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "rings",
           "part": "SZ-ais_3u-FMR-X",
           "n": 1.0,
-          "mass_kg": 0.6283746843701437,
-          "power_W": 0.19468810836382852,
+          "mass_kg": 3.0417550410752945,
+          "growth_kg": 0.9125265123225883,
+          "maturity": "new_design",
+          "power_W": 1.220486994008235,
+          "power_peak_W": 1.2395036577315623,
           "volume_L": 0.08000000000000002
         },
         {
           "slot": "rings",
           "part": "SZ-ais_3u-FMR-Y",
           "n": 1.0,
-          "mass_kg": 0.41527888691304865,
-          "power_W": 0.1170608292545967,
+          "mass_kg": 1.7956389158943746,
+          "growth_kg": 0.5386916747683124,
+          "maturity": "new_design",
+          "power_W": 0.7050995212472261,
+          "power_peak_W": 0.720978362595423,
           "volume_L": 0.224
         },
         {
           "slot": "rings",
           "part": "SZ-ais_3u-FMR-Z",
           "n": 1.0,
-          "mass_kg": 0.41527888691304865,
-          "power_W": 0.1170608292545967,
+          "mass_kg": 1.7956389158943746,
+          "growth_kg": 0.5386916747683124,
+          "maturity": "new_design",
+          "power_W": 0.7050995212472261,
+          "power_peak_W": 0.720978362595423,
           "volume_L": 0.224
         },
         {
@@ -356,7 +418,10 @@
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -364,7 +429,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -372,7 +440,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -380,7 +451,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -388,7 +462,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -397,56 +474,79 @@
       "product": "SZ-ais_3u-mtq_fmr_rcs",
       "role": "solution",
       "label": "Magnetorquers + fluid loop + N2O cold-gas RCS",
-      "mass_kg": 2.2061237499008484,
-      "power_W": 2.328244023841809,
-      "volume_L": 1.5569172627123642,
+      "mass_kg": 11.39572503558293,
+      "mass_cbe_kg": 7.683207808109658,
+      "growth_kg": 2.1758756658513385,
+      "electronics_harness_kg": 1.5366415616219318,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 4.781146540697776,
+      "power_peak_W": 4.831920887117498,
+      "volume_L": 1.54960130215331,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "rings",
           "part": "SZ-ais_3u-FMR-X",
           "n": 1.0,
-          "mass_kg": 0.6283746843701437,
-          "power_W": 0.19468810836382852,
+          "mass_kg": 3.0417550410752945,
+          "growth_kg": 0.9125265123225883,
+          "maturity": "new_design",
+          "power_W": 1.220486994008235,
+          "power_peak_W": 1.2395036577315623,
           "volume_L": 0.08000000000000002
         },
         {
           "slot": "rings",
           "part": "SZ-ais_3u-FMR-Y",
           "n": 1.0,
-          "mass_kg": 0.41527888691304865,
-          "power_W": 0.1170608292545967,
+          "mass_kg": 1.7956389158943746,
+          "growth_kg": 0.5386916747683124,
+          "maturity": "new_design",
+          "power_W": 0.7050995212472261,
+          "power_peak_W": 0.720978362595423,
           "volume_L": 0.224
         },
         {
           "slot": "rings",
           "part": "SZ-ais_3u-FMR-Z",
           "n": 1.0,
-          "mass_kg": 0.41527888691304865,
-          "power_W": 0.1170608292545967,
+          "mass_kg": 1.7956389158943746,
+          "growth_kg": 0.5386916747683124,
+          "maturity": "new_design",
+          "power_W": 0.7050995212472261,
+          "power_peak_W": 0.720978362595423,
           "volume_L": 0.224
         },
         {
           "slot": "rcs",
           "part": "SZ-ais_3u-RCS",
           "n": 1.0,
-          "mass_kg": 0.5322478660077291,
+          "mass_kg": 0.5257587741206063,
+          "growth_kg": 0.06864095565462339,
+          "maturity": "new_design",
           "power_W": 0.05,
-          "volume_L": 1.0189398924336128
+          "power_peak_W": 0.05,
+          "volume_L": 1.0015828819855062
         },
         {
           "slot": "magnetometer",
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -454,7 +554,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -462,7 +565,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -470,7 +576,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -478,7 +587,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -487,32 +599,46 @@
       "product": "SZ-ais_3u-mtq_rw",
       "role": "benchmark",
       "label": "Magnetorquers + reaction wheels",
-      "mass_kg": 0.3949434256968787,
-      "power_W": 2.749434256968787,
-      "volume_L": 0.07112937027875148,
+      "mass_kg": 1.1966242416875117,
+      "mass_cbe_kg": 0.8844161611250079,
+      "growth_kg": 0.1353248483375023,
+      "electronics_harness_kg": 0.17688323222500157,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 2.43046050419509,
+      "power_peak_W": 5.25046050419509,
+      "volume_L": 0.24501842016780356,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "wheels",
-          "part": "CAT-CUBESPACE-CUBEWHEEL-CW0017",
+          "part": "CAT-ROCKET-LAB-RW-0-01",
           "n": 3.0,
-          "mass_kg": 0.18,
-          "power_W": 0.8999999999999999,
-          "volume_L": 0.061152
+          "mass_kg": 0.36,
+          "growth_kg": 0.018,
+          "maturity": "existing",
+          "power_W": 0.33,
+          "power_peak_W": 3.1500000000000004,
+          "volume_L": 0.22499999999999998
         },
         {
           "slot": "magnetometer",
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -520,7 +646,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -528,7 +657,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -536,7 +668,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -544,7 +679,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -553,40 +691,57 @@
       "product": "SZ-ais_3u-mtq_rw_rcs",
       "role": "benchmark",
       "label": "Magnetorquers + reaction wheels + N2O cold-gas RCS",
-      "mass_kg": 0.9271912917046079,
-      "power_W": 2.799434256968787,
-      "volume_L": 1.0900692627123643,
+      "mass_kg": 1.8961757262868626,
+      "mass_cbe_kg": 1.410174935245614,
+      "growth_kg": 0.20396580399212572,
+      "electronics_harness_kg": 0.28203498704912283,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 2.48046050419509,
+      "power_peak_W": 5.300460504195089,
+      "volume_L": 1.2466013021533098,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "wheels",
-          "part": "CAT-CUBESPACE-CUBEWHEEL-CW0017",
+          "part": "CAT-ROCKET-LAB-RW-0-01",
           "n": 3.0,
-          "mass_kg": 0.18,
-          "power_W": 0.8999999999999999,
-          "volume_L": 0.061152
+          "mass_kg": 0.36,
+          "growth_kg": 0.018,
+          "maturity": "existing",
+          "power_W": 0.33,
+          "power_peak_W": 3.1500000000000004,
+          "volume_L": 0.22499999999999998
         },
         {
           "slot": "rcs",
           "part": "SZ-ais_3u-RCS",
           "n": 1.0,
-          "mass_kg": 0.5322478660077291,
+          "mass_kg": 0.5257587741206063,
+          "growth_kg": 0.06864095565462339,
+          "maturity": "new_design",
           "power_W": 0.05,
-          "volume_L": 1.0189398924336128
+          "power_peak_W": 0.05,
+          "volume_L": 1.0015828819855062
         },
         {
           "slot": "magnetometer",
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -594,7 +749,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -602,7 +760,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -610,7 +771,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -618,7 +782,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -627,24 +794,35 @@
       "product": "SZ-ais_3u-mtq_cmg",
       "role": "benchmark",
       "label": "Magnetorquers + 4 single-gimbal CMG (pyramid)",
-      "mass_kg": 1.414943425696879,
-      "power_W": 5.849434256968785,
-      "volume_L": 0.8099773702787515,
+      "mass_kg": 2.2466242416875115,
+      "mass_cbe_kg": 1.7244161611250077,
+      "growth_kg": 0.1773248483375023,
+      "electronics_harness_kg": 0.34488323222500156,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 6.100460504195088,
+      "power_peak_W": 6.100460504195088,
+      "volume_L": 0.8200184201678037,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "cmg",
           "part": "CAT-TENSOR-TECH-ADCS400",
           "n": 4.0,
           "mass_kg": 1.2,
+          "growth_kg": 0.06,
+          "maturity": "existing",
           "power_W": 4.0,
+          "power_peak_W": 4.0,
           "volume_L": 0.8
         },
         {
@@ -652,7 +830,10 @@
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -660,7 +841,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -668,7 +852,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -676,7 +863,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -684,7 +874,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -693,40 +886,57 @@
       "product": "SZ-ais_3u-mtq_cmg_rcs",
       "role": "benchmark",
       "label": "Magnetorquers + 4 CMG + N2O cold-gas RCS",
-      "mass_kg": 1.947191291704608,
-      "power_W": 5.899434256968785,
-      "volume_L": 1.8289172627123644,
+      "mass_kg": 2.946175726286862,
+      "mass_cbe_kg": 2.2501749352456133,
+      "growth_kg": 0.2459658039921257,
+      "electronics_harness_kg": 0.4500349870491228,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 6.150460504195088,
+      "power_peak_W": 6.150460504195088,
+      "volume_L": 1.8216013021533097,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "cmg",
           "part": "CAT-TENSOR-TECH-ADCS400",
           "n": 4.0,
           "mass_kg": 1.2,
+          "growth_kg": 0.06,
+          "maturity": "existing",
           "power_W": 4.0,
+          "power_peak_W": 4.0,
           "volume_L": 0.8
         },
         {
           "slot": "rcs",
           "part": "SZ-ais_3u-RCS",
           "n": 1.0,
-          "mass_kg": 0.5322478660077291,
+          "mass_kg": 0.5257587741206063,
+          "growth_kg": 0.06864095565462339,
+          "maturity": "new_design",
           "power_W": 0.05,
-          "volume_L": 1.0189398924336128
+          "power_peak_W": 0.05,
+          "volume_L": 1.0015828819855062
         },
         {
           "slot": "magnetometer",
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -734,7 +944,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -742,7 +955,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -750,7 +966,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -758,7 +977,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -767,24 +989,35 @@
       "product": "SZ-ais_3u-mtq_vscmg",
       "role": "benchmark",
       "label": "Magnetorquers + 4 variable-speed CMG (pyramid)",
-      "mass_kg": 1.414943425696879,
-      "power_W": 5.849434256968785,
-      "volume_L": 0.8099773702787515,
+      "mass_kg": 2.2466242416875115,
+      "mass_cbe_kg": 1.7244161611250077,
+      "growth_kg": 0.1773248483375023,
+      "electronics_harness_kg": 0.34488323222500156,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 6.100460504195088,
+      "power_peak_W": 6.100460504195088,
+      "volume_L": 0.8200184201678037,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "vscmg",
           "part": "CAT-TENSOR-TECH-ADCS400-VSCMG",
           "n": 4.0,
           "mass_kg": 1.2,
+          "growth_kg": 0.06,
+          "maturity": "existing",
           "power_W": 4.0,
+          "power_peak_W": 4.0,
           "volume_L": 0.8
         },
         {
@@ -792,7 +1025,10 @@
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -800,7 +1036,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -808,7 +1047,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -816,7 +1058,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -824,7 +1069,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -833,40 +1081,57 @@
       "product": "SZ-ais_3u-mtq_vscmg_rcs",
       "role": "benchmark",
       "label": "Magnetorquers + 4 VSCMG + N2O cold-gas RCS",
-      "mass_kg": 1.947191291704608,
-      "power_W": 5.899434256968785,
-      "volume_L": 1.8289172627123644,
+      "mass_kg": 2.946175726286862,
+      "mass_cbe_kg": 2.2501749352456133,
+      "growth_kg": 0.2459658039921257,
+      "electronics_harness_kg": 0.4500349870491228,
+      "electronics_harness": "the owner's allowance: 20 % of the parts' mass where no datasheet states the electronics, harness and brackets (electronics_harness_mass_kg; stated by the owner in session, 7 Dec 2026, DR-design-007); a datasheet's own value stands where a part states one",
+      "power_W": 6.150460504195088,
+      "power_peak_W": 6.150460504195088,
+      "volume_L": 1.8216013021533097,
       "items": [
         {
           "slot": "coils",
           "part": "SZ-ais_3u-MTQ",
           "n": 3.0,
-          "mass_kg": 0.024943425696878695,
-          "power_W": 0.24943425696878693,
-          "volume_L": 0.00997737027875148
+          "mass_kg": 0.33441616112500766,
+          "growth_kg": 0.1003248483375023,
+          "maturity": "new_design",
+          "power_W": 0.5004605041950899,
+          "power_peak_W": 0.5004605041950899,
+          "volume_L": 0.0200184201678036
         },
         {
           "slot": "vscmg",
           "part": "CAT-TENSOR-TECH-ADCS400-VSCMG",
           "n": 4.0,
           "mass_kg": 1.2,
+          "growth_kg": 0.06,
+          "maturity": "existing",
           "power_W": 4.0,
+          "power_peak_W": 4.0,
           "volume_L": 0.8
         },
         {
           "slot": "rcs",
           "part": "SZ-ais_3u-RCS",
           "n": 1.0,
-          "mass_kg": 0.5322478660077291,
+          "mass_kg": 0.5257587741206063,
+          "growth_kg": 0.06864095565462339,
+          "maturity": "new_design",
           "power_W": 0.05,
-          "volume_L": 1.0189398924336128
+          "power_peak_W": 0.05,
+          "volume_L": 1.0015828819855062
         },
         {
           "slot": "magnetometer",
           "part": "SYN-MAG-1",
           "n": 1.0,
           "mass_kg": 0.02,
+          "growth_kg": 0.001,
+          "maturity": "existing",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         },
         {
@@ -874,7 +1139,10 @@
           "part": "SYN-SUN-1",
           "n": 6.0,
           "mass_kg": 0.06,
+          "growth_kg": 0.003,
+          "maturity": "existing",
           "power_W": 0.30000000000000004,
+          "power_peak_W": 0.30000000000000004,
           "volume_L": 0.0
         },
         {
@@ -882,7 +1150,10 @@
           "part": "SYN-GYRO-1",
           "n": 1.0,
           "mass_kg": 0.05,
+          "growth_kg": 0.0025000000000000005,
+          "maturity": "existing",
           "power_W": 0.3,
+          "power_peak_W": 0.3,
           "volume_L": 0.0
         },
         {
@@ -890,7 +1161,10 @@
           "part": "TRN-GPS-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.0015,
+          "maturity": "existing",
           "power_W": 0.8,
+          "power_peak_W": 0.8,
           "volume_L": 0.0
         },
         {
@@ -898,7 +1172,10 @@
           "part": "SYN-ES-1",
           "n": 1.0,
           "mass_kg": 0.03,
+          "growth_kg": 0.009,
+          "maturity": "new_design",
           "power_W": 0.1,
+          "power_peak_W": 0.1,
           "volume_L": 0.0
         }
       ]
@@ -914,14 +1191,14 @@
       "made": "in-house",
       "descriptor_version": 1,
       "nominal": {
-        "dipole_max_Am2": 0.12471712848439347,
+        "dipole_max_Am2": 0.25023025209754496,
         "dipole_per_amp_Am2_per_A": 4.5,
-        "current_max_A": 0.027714917440976327,
+        "current_max_A": 0.055606722688343324,
         "resistance_ohm": 30,
         "time_constant_s": 0.005,
-        "mass_kg": 0.008314475232292898,
-        "power_at_max_W": 0.08314475232292898,
-        "volume_L": 0.0033257900929171596
+        "mass_kg": 0.11147205370833589,
+        "power_at_max_W": 0.16682016806502997,
+        "volume_L": 0.006672806722601199
       },
       "dispersion": {
         "dipole_scale": {
@@ -936,11 +1213,12 @@
         }
       },
       "sizing": {
-        "m_dump_Am2": 0.12471712848439347,
-        "m_momentum_Am2": 0.025667527060151837,
-        "m_detumble_Am2": 0.08304634404436943,
+        "m_dump_Am2": 0.12512244037037293,
+        "m_momentum_Am2": 0.025257554046607206,
+        "m_detumble_Am2": 0.25023025209754496,
         "scale": 1.0,
-        "law": "max(dumping, momentum, detumble) dipole; mass and power linear in the dipole (SYN-CT-1 anchor)"
+        "law": "max(dumping, momentum, detumble) dipole; power and volume linear in the dipole (SYN-CT-1 anchor); mass the copper bound of an air-core coil of side 0.9 of the box's shortest (S12.13)",
+        "coil_side_m": 0.09000000000000001
       }
     },
     "mtqp": {
@@ -952,14 +1230,14 @@
       "made": "in-house",
       "descriptor_version": 1,
       "nominal": {
-        "dipole_max_Am2": 0.24943425696878693,
+        "dipole_max_Am2": 0.14076274541666955,
         "dipole_per_amp_Am2_per_A": 4.5,
-        "current_max_A": 0.055429834881952654,
+        "current_max_A": 0.03128061009259323,
         "resistance_ohm": 30,
         "time_constant_s": 0.005,
-        "mass_kg": 0.016628950464585797,
-        "power_at_max_W": 0.16628950464585796,
-        "volume_L": 0.006651580185834319
+        "mass_kg": 0.06270669587585709,
+        "power_at_max_W": 0.0938418302777797,
+        "volume_L": 0.0037536732111111883
       },
       "dispersion": {
         "dipole_scale": {
@@ -974,49 +1252,51 @@
         }
       },
       "sizing": {
-        "m_dump_Am2": 0.12471712848439347,
-        "m_momentum_Am2": 0.025667527060151837,
-        "m_detumble_Am2": 0.08304634404436943,
-        "scale": 1.0,
-        "law": "max(dumping, momentum, detumble) dipole; mass and power linear in the dipole (SYN-CT-1 anchor)"
+        "m_dump_Am2": 0.12512244037037293,
+        "m_momentum_Am2": 0.025257554046607206,
+        "m_detumble_Am2": 0.25023025209754496,
+        "scale": 0.5625,
+        "law": "max(dumping, momentum, detumble) dipole; power and volume linear in the dipole (SYN-CT-1 anchor); mass the copper bound of an air-core coil of side 0.9 of the box's shortest (S12.13)",
+        "coil_side_m": 0.09000000000000001
       }
     },
     "rw": {
-      "part_number": "CAT-CUBESPACE-CUBEWHEEL-CW0017",
+      "part_number": "CAT-ROCKET-LAB-RW-0-01",
       "kind": "reaction_wheel",
-      "name": "CubeSpace CubeWheel CW0017 (Gen2) (RW, one of 3)",
+      "name": "Rocket Lab RW-0.01 (RW, one of 3)",
       "status": "catalogue",
-      "source": "https://satcatalog.s3.amazonaws.com/components/1404/SatCatalog_-_CubeSpace_-_Gen2_CubeTorquer_Range_-_Datasheet.pdf?lastmod=20260129005456",
+      "source": "https://satcatalog.s3.amazonaws.com/components/248/SatCatalog_-_Sinclair_Interplanetary_-_RW-0.01_-_Datasheet.pdf?lastmod=20211207040022",
       "made": "bought",
       "descriptor_version": 1,
-      "vendor": "CubeSpace",
-      "model": "CubeWheel CW0017 (Gen2)",
+      "vendor": "Rocket Lab",
+      "model": "RW-0.01",
       "verification": "verified",
       "assumptions": [
+        "speed at the nominal momentum: 6000 rpm (not stated)",
         "rotor mass 0.4 x unit mass, balance ISO 1940 G2.5 (imbalance model)",
         "friction: Coulomb 1e-5 sqrt(h / 0.01 Nms) N m, viscous 1e-8 N m s (not on datasheets)",
         "motor: no-load speed 1.25 x the top stated speed, the line through the stated torque there (k_t = V / w_nl, R = k_t V / stall torque, V = the lowest stated supply)",
         "breakaway friction 1.5 x Coulomb, Stribeck speed 1 rad/s (Bialke 1998; not on datasheets)"
       ],
       "nominal": {
-        "h_max_Nms": 0.00177,
-        "torque_max_Nm": 0.00023,
+        "h_max_Nms": 0.01,
+        "torque_max_Nm": 0.001,
         "speed_max_rad_s": 628.3185307179587,
-        "rotor_inertia_kgm2": 2.8170424927265475e-6,
-        "rotor_radius_m": 0.011420097807047247,
-        "rotor_mass_kg": 0.024,
-        "friction_coulomb_Nm": 4.2071367935925265e-6,
+        "rotor_inertia_kgm2": 0.000015915494309189534,
+        "rotor_radius_m": 0.019194119415074193,
+        "rotor_mass_kg": 0.048,
+        "friction_coulomb_Nm": 0.00001,
         "friction_viscous_Nms": 1e-8,
-        "static_imbalance_kgm": 9.54929658551372e-8,
-        "dynamic_imbalance_kgm2": 5.45269504975345e-10,
-        "power_steady_W": 0.3,
-        "power_peak_W": 0.85,
-        "mass_kg": 0.06,
-        "volume_L": 0.020384,
-        "motor_kt_Nm_per_A": 0.006111549814728781,
-        "motor_resistance_ohm": 42.51512914593934,
-        "bus_voltage_V": 8.0,
-        "friction_static_Nm": 6.31070519038879e-6,
+        "static_imbalance_kgm": 1.909859317102744e-7,
+        "dynamic_imbalance_kgm2": 1.8329033899231059e-9,
+        "power_steady_W": 0.11,
+        "power_peak_W": 1.05,
+        "mass_kg": 0.12,
+        "volume_L": 0.075,
+        "motor_kt_Nm_per_A": 0.004329014452099553,
+        "motor_resistance_ohm": 2.943729827427697,
+        "bus_voltage_V": 3.4,
+        "friction_static_Nm": 0.000015000000000000002,
         "stribeck_speed_rad_s": 1.0
       },
       "dispersion": {
@@ -1038,15 +1318,17 @@
       },
       "sizing": {
         "node": "select_rotor",
-        "h_req_Nms": 0.001713324159427576,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
         "scale": 1.0,
         "units": 3,
         "need_per_unit": {
-          "h_Nms": 0.001713324159427576,
+          "h_Nms": 0.007840465466697356,
           "tau_Nm": 0.000057572692339687917
         },
         "gap": null,
+        "margin_stated": 2.0,
+        "margin_achieved": 2.5508689611542428,
         "rule": "lightest selectable catalogue model meeting the per-unit need (then steady power, volume)",
         "candidates": [
           {
@@ -1057,7 +1339,8 @@
             "tau_Nm": 0.00023,
             "mass_kg": 0.06,
             "power_W": 0.3,
-            "meets": true
+            "units": 3,
+            "meets": false
           },
           {
             "part_number": "CAT-CUBESPACE-CUBEWHEEL-CW0057",
@@ -1067,7 +1350,8 @@
             "tau_Nm": 0.002,
             "mass_kg": 0.115,
             "power_W": 0.77,
-            "meets": true
+            "units": 3,
+            "meets": false
           },
           {
             "part_number": "CAT-CUBESPACE-CUBEWHEEL-CW0162",
@@ -1077,6 +1361,7 @@
             "tau_Nm": 0.007,
             "mass_kg": 0.14400000000000002,
             "power_W": 0.77,
+            "units": 3,
             "meets": true
           },
           {
@@ -1087,6 +1372,7 @@
             "tau_Nm": 0.016,
             "mass_kg": 0.31,
             "power_W": 5.3,
+            "units": 3,
             "meets": true
           },
           {
@@ -1097,6 +1383,7 @@
             "tau_Nm": 0.02,
             "mass_kg": 0.45,
             "power_W": 4.7,
+            "units": 3,
             "meets": true
           },
           {
@@ -1107,6 +1394,7 @@
             "tau_Nm": 0.027,
             "mass_kg": 0.75,
             "power_W": 9.0,
+            "units": 3,
             "meets": true
           },
           {
@@ -1117,6 +1405,7 @@
             "tau_Nm": 0.037,
             "mass_kg": 0.97,
             "power_W": 9.0,
+            "units": 3,
             "meets": true
           },
           {
@@ -1127,6 +1416,7 @@
             "tau_Nm": 0.02,
             "mass_kg": 0.226,
             "power_W": 0.5,
+            "units": 3,
             "meets": true
           },
           {
@@ -1137,6 +1427,7 @@
             "tau_Nm": 0.05,
             "mass_kg": 0.97,
             "power_W": 2.4,
+            "units": 3,
             "meets": true
           },
           {
@@ -1147,6 +1438,7 @@
             "tau_Nm": 0.001,
             "mass_kg": 0.12,
             "power_W": 0.11,
+            "units": 3,
             "meets": true
           },
           {
@@ -1157,6 +1449,7 @@
             "tau_Nm": 0.002,
             "mass_kg": 0.183,
             "power_W": 0.1,
+            "units": 3,
             "meets": true
           }
         ]
@@ -1165,7 +1458,7 @@
     "cmg": {
       "part_number": "CAT-TENSOR-TECH-ADCS400",
       "kind": "cmg",
-      "name": "Tensor Tech ADCS400 (4 x RS100 variable-speed CMG pyramid) (CMG, one of 4)",
+      "name": "Tensor Tech ADCS400 (4 x RS100 variable-speed CMG pyramid) (CMG, one cluster of 4 rotors)",
       "status": "catalogue",
       "source": "https://satcatalog.s3.amazonaws.com/components/99/SatCatalog_-_Tensor_Tech_-_ADCS100_-_Integrated_ADCS_with_Reaction_Sphere_-_Datasheet.pdf?lastmod=20210828231627",
       "made": "bought",
@@ -1203,7 +1496,12 @@
         "rotor_torque_max_Nm": 0.0002,
         "gimbal_rate_max_rad_s": 0.1,
         "gimbal_power_W": 0.0,
-        "vscmg_rotor_momentum_Nms": 0.005
+        "vscmg_rotor_momentum_Nms": 0.005,
+        "cluster_h_Nms": 0.02,
+        "cluster_torque_Nm": 0.004,
+        "cluster_mass_kg": 1.2,
+        "cluster_power_W": 4.0,
+        "units_in_cluster": 4
       },
       "dispersion": {
         "torque_scale": {
@@ -1224,25 +1522,28 @@
       },
       "sizing": {
         "node": "select_rotor",
-        "h_req_Nms": 0.001713324159427576,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
         "scale": 1.0,
-        "units": 4,
+        "units": 1,
         "need_per_unit": {
-          "h_Nms": 0.000856662079713788,
-          "tau_Nm": 0.000028786346169843958
+          "h_Nms": 0.007840465466697356,
+          "tau_Nm": 0.000057572692339687917
         },
         "gap": null,
+        "margin_stated": 2.0,
+        "margin_achieved": 5.1017379223084856,
         "rule": "lightest selectable catalogue model meeting the per-unit need (then steady power, volume)",
         "candidates": [
           {
             "part_number": "CAT-TENSOR-TECH-ADCS400",
             "vendor": "Tensor Tech",
             "model": "ADCS400 (4 x RS100 variable-speed CMG pyramid)",
-            "h_Nms": 0.01,
-            "tau_Nm": 0.001,
-            "mass_kg": 0.3,
-            "power_W": 1.0,
+            "h_Nms": 0.02,
+            "tau_Nm": 0.004,
+            "mass_kg": 1.2,
+            "power_W": 4.0,
+            "units": 1,
             "meets": true
           }
         ]
@@ -1251,7 +1552,7 @@
     "vscmg": {
       "part_number": "CAT-TENSOR-TECH-ADCS400-VSCMG",
       "kind": "vscmg",
-      "name": "Tensor Tech ADCS400 (4 x RS100 variable-speed CMG pyramid) (VSCMG, one of 4)",
+      "name": "Tensor Tech ADCS400 (4 x RS100 variable-speed CMG pyramid) (VSCMG, one cluster of 4 rotors)",
       "status": "catalogue",
       "source": "https://satcatalog.s3.amazonaws.com/components/99/SatCatalog_-_Tensor_Tech_-_ADCS100_-_Integrated_ADCS_with_Reaction_Sphere_-_Datasheet.pdf?lastmod=20210828231627",
       "made": "bought",
@@ -1289,7 +1590,12 @@
         "rotor_torque_max_Nm": 0.0002,
         "gimbal_rate_max_rad_s": 0.1,
         "gimbal_power_W": 0.0,
-        "vscmg_rotor_momentum_Nms": 0.005
+        "vscmg_rotor_momentum_Nms": 0.005,
+        "cluster_h_Nms": 0.02,
+        "cluster_torque_Nm": 0.004,
+        "cluster_mass_kg": 1.2,
+        "cluster_power_W": 4.0,
+        "units_in_cluster": 4
       },
       "dispersion": {
         "torque_scale": {
@@ -1310,25 +1616,28 @@
       },
       "sizing": {
         "node": "select_rotor",
-        "h_req_Nms": 0.001713324159427576,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
         "scale": 1.0,
-        "units": 4,
+        "units": 1,
         "need_per_unit": {
-          "h_Nms": 0.000856662079713788,
-          "tau_Nm": 0.000028786346169843958
+          "h_Nms": 0.007840465466697356,
+          "tau_Nm": 0.000057572692339687917
         },
         "gap": null,
+        "margin_stated": 2.0,
+        "margin_achieved": 5.1017379223084856,
         "rule": "lightest selectable catalogue model meeting the per-unit need (then steady power, volume)",
         "candidates": [
           {
             "part_number": "CAT-TENSOR-TECH-ADCS400",
             "vendor": "Tensor Tech",
             "model": "ADCS400 (4 x RS100 variable-speed CMG pyramid)",
-            "h_Nms": 0.01,
-            "tau_Nm": 0.001,
-            "mass_kg": 0.3,
-            "power_W": 1.0,
+            "h_Nms": 0.02,
+            "tau_Nm": 0.004,
+            "mass_kg": 1.2,
+            "power_W": 4.0,
+            "units": 1,
             "meets": true
           }
         ]
@@ -1344,37 +1653,37 @@
       "descriptor_version": 1,
       "nominal": {
         "bore_m": 0.006,
-        "loops": 6.0,
+        "loops": 27.0,
         "v_max_m_s": 0.1,
-        "h_max_Nms": 0.0017480324179398187,
-        "enclosed_area_m2": 0.048000000000000015,
-        "channel_length_m": 1.9200000000000004,
+        "h_max_Nms": 0.007866145880729184,
+        "enclosed_area_m2": 0.21600000000000005,
+        "channel_length_m": 8.640000000000002,
         "reynolds_cruise": 644.0000000000001,
         "v_cruise_m_s": 0.04000000000000001,
         "pump": {
           "type": "DC conduction pump, electromagnet C-core",
-          "B_gap_T": 0.15000000000000002,
+          "B_gap_T": 0.6000000000000001,
           "active_length_m": 0.01,
           "gap_m": 0.004,
-          "ampere_turns": 620.704278058392,
-          "electrode_current_design_A": 9.006486984264022,
-          "electrode_current_cruise_A": 3.2768000000000006,
-          "dp_design_Pa": 450.3243492132012,
-          "dp_cruise_Pa": 163.84000000000006,
-          "coil_power_W": 0.19273824172738682,
-          "electrode_power_cruise_W": 0.001949866636441699,
-          "copper_kg": 0.17346441755464817,
-          "iron_kg": 0.005303783227531794,
+          "ampere_turns": 2482.817112233568,
+          "electrode_current_design_A": 9.41962174606601,
+          "electrode_current_cruise_A": 3.6864000000000017,
+          "dp_design_Pa": 1883.9243492132023,
+          "dp_cruise_Pa": 737.2800000000004,
+          "coil_power_W": 1.217011924465923,
+          "electrode_power_cruise_W": 0.0034750695423120892,
+          "copper_kg": 1.095310732019331,
+          "iron_kg": 0.021215132910127176,
           "lambda_kg_per_W": 0.9000000000000001,
-          "efficiency_cruise": 0.09503146064863455
+          "efficiency_cruise": 0.23995031616982831
         },
-        "pump_torque_max_Nm": 0.0007068583470577035,
-        "field_power_W": 0.19273824172738682,
-        "power_steady_W": 0.19468810836382852,
-        "power_peak_W": 0.20725592502165854,
-        "pump_efficiency": 0.09503146064863455,
-        "fluid_mass_kg": 0.3496064835879637,
-        "mass_kg": 0.6283746843701437,
+        "pump_torque_max_Nm": 0.0028274333882308137,
+        "field_power_W": 1.217011924465923,
+        "power_steady_W": 1.220486994008235,
+        "power_peak_W": 1.2395036577315623,
+        "pump_efficiency": 0.23995031616982831,
+        "fluid_mass_kg": 1.5732291761458368,
+        "mass_kg": 3.0417550410752945,
         "fluid": "galinstan",
         "fluid_density_kg_m3": 6440.0,
         "fluid_viscosity_Pa_s": 0.0024,
@@ -1393,8 +1702,8 @@
         },
         "pump_efficiency": {
           "dist": "uniform",
-          "lo": 0.06652202245404418,
-          "hi": 0.12354089884322492
+          "lo": 0.1679652213188798,
+          "hi": 0.3119354110207768
         },
         "flow_sensor_noise_m_s": {
           "dist": "normal",
@@ -1408,85 +1717,87 @@
         }
       },
       "sizing": {
-        "h_req_Nms": 0.001713324159427576,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
-        "h_ring_Nms": 0.001713324159427576,
+        "h_ring_Nms": 0.007840465466697356,
         "tau_ring_Nm": 0.000057572692339687917,
         "flow_sensor_sigma_m_s": 0.0005,
         "face_m2": 0.010000000000000002,
         "perimeter_m": 0.4,
         "scale": 1.0,
+        "margin_stated": 2.0,
+        "margin_achieved": 2.006550737106338,
         "lambda_kg_per_W": 0.9000000000000001,
         "pareto": [
           {
             "lambda": 0.003,
-            "mass_kg": 0.21916648019066431,
-            "power_W": 12.163685925116832,
-            "coil_W": 12.162521240419423,
-            "v_max": 0.30000000000000004,
+            "mass_kg": 2.0096821036537285,
+            "power_W": 21.082739935463866,
+            "coil_W": 21.079264865921555,
+            "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.4,
-            "loops": 2.0
+            "B_T": 0.6000000000000001,
+            "loops": 27.0
           },
           {
             "lambda": 0.01,
-            "mass_kg": 0.24929578886454035,
-            "power_W": 6.662851924210842,
-            "coil_W": 6.661687239513433,
-            "v_max": 0.30000000000000004,
+            "mass_kg": 2.061900197682877,
+            "power_W": 11.549063932233658,
+            "coil_W": 11.545588862691346,
+            "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.4,
-            "loops": 2.0
+            "B_T": 0.6000000000000001,
+            "loops": 27.0
           },
           {
             "lambda": 0.03,
-            "mass_kg": 0.327930942328474,
-            "power_W": 2.618370265408289,
-            "coil_W": 2.617337802647617,
-            "v_max": 0.2,
+            "mass_kg": 2.1464197741907913,
+            "power_W": 6.669323907369907,
+            "coil_W": 6.665848837827594,
+            "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.30000000000000004,
-            "loops": 3.0
+            "B_T": 0.6000000000000001,
+            "loops": 27.0
           },
           {
             "lambda": 0.1,
-            "mass_kg": 0.3927683037611559,
-            "power_W": 1.4346074178817767,
-            "coil_W": 1.4335749551211043,
-            "v_max": 0.2,
+            "mass_kg": 2.3115478863957404,
+            "power_W": 3.6545108429400814,
+            "coil_W": 3.651035773397769,
+            "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.30000000000000004,
-            "loops": 3.0
+            "B_T": 0.6000000000000001,
+            "loops": 27.0
           },
           {
             "lambda": 0.3,
-            "mass_kg": 0.5550599949854933,
-            "power_W": 0.33578229386976755,
-            "coil_W": 0.33383242723332585,
+            "mass_kg": 2.57882225503361,
+            "power_W": 2.111401556134468,
+            "coil_W": 2.107926486592156,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.15000000000000002,
-            "loops": 6.0
+            "B_T": 0.6000000000000001,
+            "loops": 27.0
           },
           {
             "lambda": 1.0,
-            "mass_kg": 0.63775781763789,
-            "power_W": 0.18479741745883618,
-            "coil_W": 0.18284755082239448,
+            "mass_kg": 3.1010031953250983,
+            "power_W": 1.1580339558114467,
+            "coil_W": 1.1545588862691347,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.15000000000000002,
-            "loops": 6.0
+            "B_T": 0.6000000000000001,
+            "loops": 27.0
           },
           {
             "lambda": 3.0,
-            "mass_kg": 0.7716115148794153,
-            "power_W": 0.10751694932441494,
-            "coil_W": 0.10556708268797324,
+            "mass_kg": 3.946198960404242,
+            "power_W": 0.6700599533250716,
+            "coil_W": 0.6665848837827595,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.15000000000000002,
-            "loops": 6.0
+            "B_T": 0.6000000000000001,
+            "loops": 27.0
           }
         ],
         "law": "galinstan loop + DC conduction pump with an electromagnet, designed together: least mass + lambda x steady power (empump.rs)"
@@ -1502,37 +1813,37 @@
       "descriptor_version": 1,
       "nominal": {
         "bore_m": 0.006,
-        "loops": 2.0,
+        "loops": 8.0,
         "v_max_m_s": 0.1,
-        "h_max_Nms": 0.001981103406998461,
-        "enclosed_area_m2": 0.054400000000000004,
-        "channel_length_m": 1.4080000000000004,
+        "h_max_Nms": 0.007924413627993844,
+        "enclosed_area_m2": 0.21760000000000002,
+        "channel_length_m": 5.6320000000000014,
         "reynolds_cruise": 644.0000000000001,
         "v_cruise_m_s": 0.04000000000000001,
         "pump": {
           "type": "DC conduction pump, electromagnet C-core",
-          "B_gap_T": 0.1,
+          "B_gap_T": 0.4,
           "active_length_m": 0.01,
           "gap_m": 0.004,
-          "ampere_turns": 413.80285203892794,
-          "electrode_current_design_A": 9.801731484726846,
+          "ampere_turns": 1655.2114081557118,
+          "electrode_current_design_A": 9.208832871181713,
           "electrode_current_cruise_A": 3.604480000000001,
-          "dp_design_Pa": 326.7243828242282,
-          "dp_cruise_Pa": 120.14933333333336,
-          "coil_power_W": 0.11484993718168962,
-          "electrode_power_cruise_W": 0.002210892072907081,
-          "copper_kg": 0.1033649434635207,
-          "iron_kg": 0.003535855485021196,
+          "dp_design_Pa": 1227.8443828242284,
+          "dp_cruise_Pa": 480.59733333333344,
+          "coil_power_W": 0.7022034912180696,
+          "electrode_power_cruise_W": 0.0028960300291565066,
+          "copper_kg": 0.6319831420962626,
+          "iron_kg": 0.014143421940084784,
           "lambda_kg_per_W": 0.9000000000000001,
-          "efficiency_cruise": 0.061461930377027095
+          "efficiency_cruise": 0.18768547741297278
         },
-        "pump_torque_max_Nm": 0.0007282782969685427,
-        "field_power_W": 0.11484993718168962,
-        "power_steady_W": 0.1170608292545967,
-        "power_peak_W": 0.13106260820413165,
-        "pump_efficiency": 0.061461930377027095,
-        "fluid_mass_kg": 0.25637808796450673,
-        "mass_kg": 0.41527888691304865,
+        "pump_torque_max_Nm": 0.002913113187874171,
+        "field_power_W": 0.7022034912180696,
+        "power_steady_W": 0.7050995212472261,
+        "power_peak_W": 0.720978362595423,
+        "pump_efficiency": 0.18768547741297278,
+        "fluid_mass_kg": 1.025512351858027,
+        "mass_kg": 1.7956389158943746,
         "fluid": "galinstan",
         "fluid_density_kg_m3": 6440.0,
         "fluid_viscosity_Pa_s": 0.0024,
@@ -1551,8 +1862,8 @@
         },
         "pump_efficiency": {
           "dist": "uniform",
-          "lo": 0.043023351263918964,
-          "hi": 0.07990050949013523
+          "lo": 0.13137983418908095,
+          "hi": 0.24399112063686462
         },
         "flow_sensor_noise_m_s": {
           "dist": "normal",
@@ -1566,85 +1877,87 @@
         }
       },
       "sizing": {
-        "h_req_Nms": 0.001713324159427576,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
-        "h_ring_Nms": 0.001713324159427576,
+        "h_ring_Nms": 0.007840465466697356,
         "tau_ring_Nm": 0.000057572692339687917,
         "flow_sensor_sigma_m_s": 0.0005,
         "face_m2": 0.034,
         "perimeter_m": 0.8800000000000001,
         "scale": 1.0,
+        "margin_stated": 2.0,
+        "margin_achieved": 2.021414075899718,
         "lambda_kg_per_W": 0.9000000000000001,
         "pareto": [
           {
             "lambda": 0.003,
-            "mass_kg": 0.18980926341616777,
-            "power_W": 4.8504552081167125,
-            "coil_W": 4.849502821290674,
+            "mass_kg": 0.7109217702691811,
+            "power_W": 31.295239482737923,
+            "coil_W": 31.292916819999384,
             "v_max": 0.2,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.8,
+            "loops": 4.0
           },
           {
             "lambda": 0.01,
-            "mass_kg": 0.2018225758313542,
-            "power_W": 2.6571344747318855,
-            "coil_W": 2.6561820879058464,
+            "mass_kg": 0.788441384133648,
+            "power_W": 17.142159095185033,
+            "coil_W": 17.139836432446494,
             "v_max": 0.2,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.8,
+            "loops": 4.0
           },
           {
             "lambda": 0.03,
-            "mass_kg": 0.22126717825636882,
-            "power_W": 1.5344998302951418,
-            "coil_W": 1.5335474434691028,
+            "mass_kg": 0.9139136951533571,
+            "power_W": 9.898011840877675,
+            "coil_W": 9.895689178139138,
             "v_max": 0.2,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.8,
+            "loops": 4.0
           },
           {
             "lambda": 0.1,
-            "mass_kg": 0.25925660773153636,
-            "power_W": 0.8409109146184449,
-            "coil_W": 0.839958527792406,
-            "v_max": 0.2,
+            "mass_kg": 1.3743168211635328,
+            "power_W": 2.1095065036833653,
+            "coil_W": 2.1066104736542086,
+            "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.4,
+            "loops": 8.0
           },
           {
             "lambda": 0.3,
-            "mass_kg": 0.37159172138296204,
-            "power_W": 0.20113681851768747,
-            "coil_W": 0.19892592644478038,
+            "mass_kg": 1.5285314110106947,
+            "power_W": 1.2191481540710989,
+            "coil_W": 1.2162521240419424,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.1,
-            "loops": 2.0
+            "B_T": 0.4,
+            "loops": 8.0
           },
           {
             "lambda": 1.0,
-            "mass_kg": 0.4208701606359476,
-            "power_W": 0.11116710925932673,
-            "coil_W": 0.10895621718641965,
+            "mass_kg": 1.829824497749455,
+            "power_W": 0.6690647539804998,
+            "coil_W": 0.6661687239513433,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.1,
-            "loops": 2.0
+            "B_T": 0.4,
+            "loops": 8.0
           },
           {
             "lambda": 3.0,
-            "mass_kg": 0.5006316474169161,
-            "power_W": 0.06511679339536978,
-            "coil_W": 0.06290590132246271,
+            "mass_kg": 2.3174938500951643,
+            "power_W": 0.387508722128174,
+            "coil_W": 0.3846126920990175,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.1,
-            "loops": 2.0
+            "B_T": 0.4,
+            "loops": 8.0
           }
         ],
         "law": "galinstan loop + DC conduction pump with an electromagnet, designed together: least mass + lambda x steady power (empump.rs)"
@@ -1660,37 +1973,37 @@
       "descriptor_version": 1,
       "nominal": {
         "bore_m": 0.006,
-        "loops": 2.0,
+        "loops": 8.0,
         "v_max_m_s": 0.1,
-        "h_max_Nms": 0.001981103406998461,
-        "enclosed_area_m2": 0.054400000000000004,
-        "channel_length_m": 1.4080000000000004,
+        "h_max_Nms": 0.007924413627993844,
+        "enclosed_area_m2": 0.21760000000000002,
+        "channel_length_m": 5.6320000000000014,
         "reynolds_cruise": 644.0000000000001,
         "v_cruise_m_s": 0.04000000000000001,
         "pump": {
           "type": "DC conduction pump, electromagnet C-core",
-          "B_gap_T": 0.1,
+          "B_gap_T": 0.4,
           "active_length_m": 0.01,
           "gap_m": 0.004,
-          "ampere_turns": 413.80285203892794,
-          "electrode_current_design_A": 9.801731484726846,
+          "ampere_turns": 1655.2114081557118,
+          "electrode_current_design_A": 9.208832871181713,
           "electrode_current_cruise_A": 3.604480000000001,
-          "dp_design_Pa": 326.7243828242282,
-          "dp_cruise_Pa": 120.14933333333336,
-          "coil_power_W": 0.11484993718168962,
-          "electrode_power_cruise_W": 0.002210892072907081,
-          "copper_kg": 0.1033649434635207,
-          "iron_kg": 0.003535855485021196,
+          "dp_design_Pa": 1227.8443828242284,
+          "dp_cruise_Pa": 480.59733333333344,
+          "coil_power_W": 0.7022034912180696,
+          "electrode_power_cruise_W": 0.0028960300291565066,
+          "copper_kg": 0.6319831420962626,
+          "iron_kg": 0.014143421940084784,
           "lambda_kg_per_W": 0.9000000000000001,
-          "efficiency_cruise": 0.061461930377027095
+          "efficiency_cruise": 0.18768547741297278
         },
-        "pump_torque_max_Nm": 0.0007282782969685427,
-        "field_power_W": 0.11484993718168962,
-        "power_steady_W": 0.1170608292545967,
-        "power_peak_W": 0.13106260820413165,
-        "pump_efficiency": 0.061461930377027095,
-        "fluid_mass_kg": 0.25637808796450673,
-        "mass_kg": 0.41527888691304865,
+        "pump_torque_max_Nm": 0.002913113187874171,
+        "field_power_W": 0.7022034912180696,
+        "power_steady_W": 0.7050995212472261,
+        "power_peak_W": 0.720978362595423,
+        "pump_efficiency": 0.18768547741297278,
+        "fluid_mass_kg": 1.025512351858027,
+        "mass_kg": 1.7956389158943746,
         "fluid": "galinstan",
         "fluid_density_kg_m3": 6440.0,
         "fluid_viscosity_Pa_s": 0.0024,
@@ -1709,8 +2022,8 @@
         },
         "pump_efficiency": {
           "dist": "uniform",
-          "lo": 0.043023351263918964,
-          "hi": 0.07990050949013523
+          "lo": 0.13137983418908095,
+          "hi": 0.24399112063686462
         },
         "flow_sensor_noise_m_s": {
           "dist": "normal",
@@ -1724,85 +2037,87 @@
         }
       },
       "sizing": {
-        "h_req_Nms": 0.001713324159427576,
+        "h_req_Nms": 0.007840465466697356,
         "tau_req_Nm": 0.000057572692339687917,
-        "h_ring_Nms": 0.001713324159427576,
+        "h_ring_Nms": 0.007840465466697356,
         "tau_ring_Nm": 0.000057572692339687917,
         "flow_sensor_sigma_m_s": 0.0005,
         "face_m2": 0.034,
         "perimeter_m": 0.8800000000000001,
         "scale": 1.0,
+        "margin_stated": 2.0,
+        "margin_achieved": 2.021414075899718,
         "lambda_kg_per_W": 0.9000000000000001,
         "pareto": [
           {
             "lambda": 0.003,
-            "mass_kg": 0.18980926341616777,
-            "power_W": 4.8504552081167125,
-            "coil_W": 4.849502821290674,
+            "mass_kg": 0.7109217702691811,
+            "power_W": 31.295239482737923,
+            "coil_W": 31.292916819999384,
             "v_max": 0.2,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.8,
+            "loops": 4.0
           },
           {
             "lambda": 0.01,
-            "mass_kg": 0.2018225758313542,
-            "power_W": 2.6571344747318855,
-            "coil_W": 2.6561820879058464,
+            "mass_kg": 0.788441384133648,
+            "power_W": 17.142159095185033,
+            "coil_W": 17.139836432446494,
             "v_max": 0.2,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.8,
+            "loops": 4.0
           },
           {
             "lambda": 0.03,
-            "mass_kg": 0.22126717825636882,
-            "power_W": 1.5344998302951418,
-            "coil_W": 1.5335474434691028,
+            "mass_kg": 0.9139136951533571,
+            "power_W": 9.898011840877675,
+            "coil_W": 9.895689178139138,
             "v_max": 0.2,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.8,
+            "loops": 4.0
           },
           {
             "lambda": 0.1,
-            "mass_kg": 0.25925660773153636,
-            "power_W": 0.8409109146184449,
-            "coil_W": 0.839958527792406,
-            "v_max": 0.2,
+            "mass_kg": 1.3743168211635328,
+            "power_W": 2.1095065036833653,
+            "coil_W": 2.1066104736542086,
+            "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.2,
-            "loops": 1.0
+            "B_T": 0.4,
+            "loops": 8.0
           },
           {
             "lambda": 0.3,
-            "mass_kg": 0.37159172138296204,
-            "power_W": 0.20113681851768747,
-            "coil_W": 0.19892592644478038,
+            "mass_kg": 1.5285314110106947,
+            "power_W": 1.2191481540710989,
+            "coil_W": 1.2162521240419424,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.1,
-            "loops": 2.0
+            "B_T": 0.4,
+            "loops": 8.0
           },
           {
             "lambda": 1.0,
-            "mass_kg": 0.4208701606359476,
-            "power_W": 0.11116710925932673,
-            "coil_W": 0.10895621718641965,
+            "mass_kg": 1.829824497749455,
+            "power_W": 0.6690647539804998,
+            "coil_W": 0.6661687239513433,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.1,
-            "loops": 2.0
+            "B_T": 0.4,
+            "loops": 8.0
           },
           {
             "lambda": 3.0,
-            "mass_kg": 0.5006316474169161,
-            "power_W": 0.06511679339536978,
-            "coil_W": 0.06290590132246271,
+            "mass_kg": 2.3174938500951643,
+            "power_W": 0.387508722128174,
+            "coil_W": 0.3846126920990175,
             "v_max": 0.1,
             "bore_m": 0.006,
-            "B_T": 0.1,
-            "loops": 2.0
+            "B_T": 0.4,
+            "loops": 8.0
           }
         ],
         "law": "galinstan loop + DC conduction pump with an electromagnet, designed together: least mass + lambda x steady power (empump.rs)"
@@ -1825,17 +2140,17 @@
         "valve_res_s": 0.001,
         "arm_long_m": 0.15300000000000002,
         "arm_short_m": 0.045000000000000005,
-        "propellant_kg": 0.3023721018187257,
-        "tank_volume_L": 0.5073357413065868,
-        "tank_radius_m": 0.049476877484737385,
-        "tank_wall_m": 0.0006926762847863235,
+        "propellant_kg": 0.29695558860519505,
+        "tank_volume_L": 0.4982476318879112,
+        "tank_radius_m": 0.049179662569624215,
+        "tank_wall_m": 0.0006885152759747389,
         "tank_pressure_bar": 50,
         "meop_bar": 70,
         "valve_power_W": 1.0,
         "power_steady_W": 0.05,
-        "dry_mass_kg": 0.2298757641890034,
-        "mass_kg": 0.5322478660077291,
-        "volume_L": 1.0189398924336128
+        "dry_mass_kg": 0.2288031855154113,
+        "mass_kg": 0.5257587741206063,
+        "volume_L": 1.0015828819855062
       },
       "dispersion": {
         "thrust_scale": {
@@ -1856,8 +2171,8 @@
       },
       "sizing": {
         "F_req_N": 0.00018814605339767288,
-        "impulse_detumble_Ns": 0.1724795966676749,
-        "impulse_dumping_Ns": 148.09038901836266,
+        "impulse_detumble_Ns": 0.5174387900030247,
+        "impulse_dumping_Ns": 145.0895373597538,
         "impulse_slews_Ns": 188.9945180486048,
         "propellant_if_slews_on_rcs_kg": 0.38544154843622397,
         "life_yr": 3.0,

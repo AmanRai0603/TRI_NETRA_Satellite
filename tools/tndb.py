@@ -2,7 +2,8 @@
 """The design files (`design/schema.toml`): make one, open one (checking, or upgrading, its format),
 check its tables against the schema, and dump or load its whole content as canonical JSON.
 
-    python3 tools/tndb.py check FILE...     the format, its version and every table against the schema
+    python3 tools/tndb.py check FILE...     the format, its version and every table against the schema, and
+                                            every block's behaviour against the schema's behaviours
     python3 tools/tndb.py dump FILE         the content as canonical JSON (what a round trip compares)
     python3 tools/tndb.py ddl KIND          the SQL that makes a file of that kind
     python3 tools/tndb.py gen [--check]     write (or check) the files made from the schema:
@@ -72,7 +73,7 @@ def ddl(kind, s=None):
 
 
 # Upgrade steps: {kind: {from_version: function(connection)}}; each takes a file one version up.
-UPGRADES = {kind: {} for kind in ("node", "group", "release", "design")}
+UPGRADES = {kind: {} for kind in ("node", "group", "release", "design", "issue", "answer", "case", "flight_image", "key")}
 
 
 def _design_1_to_2(conn):
@@ -85,6 +86,25 @@ def _design_1_to_2(conn):
 
 
 UPGRADES["design"][1] = _design_1_to_2
+
+
+def _add_new_tables(kind):
+    """An upgrade that only adds the tables this kind's format gained (2.0.0's block model, S2):
+    nothing the file holds is changed or moved, so it is lossless by construction."""
+    def step(conn):
+        have = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        for st in ddl(kind):
+            name = st.split('"')[1]
+            if name not in have:
+                conn.execute(st)
+    step.__doc__ = f"{kind}: add the 2.0.0 tables, empty"
+    return step
+
+
+UPGRADES["node"][1] = _add_new_tables("node")
+UPGRADES["group"][1] = _add_new_tables("group")
+UPGRADES["release"][1] = _add_new_tables("release")
+UPGRADES["design"][2] = _add_new_tables("design")
 
 
 def _meta(conn):
@@ -196,9 +216,31 @@ def check(path, s=None):
         if "max_attachment_bytes" in f and "attachment" in have:
             big = conn.execute('SELECT name, size FROM attachment WHERE size > ?', (f["max_attachment_bytes"],)).fetchall()
             errs += [f"{path}: attachment {n} is {z} bytes, over {f['max_attachment_bytes']}" for n, z in big]
+        if not errs:
+            known = s.get("behaviours") or {}
+            errs += [f"{path}: {nid}: behaviour {b!r} is none the schema knows ({', '.join(known)})"
+                     for nid, b in behaviours_of(conn, kind) if known and b not in known]
         return errs
     finally:
         conn.close()
+
+
+def behaviours_of(conn, kind):
+    """[(node, behaviour)] of every block a file holds: a node file's block table, and the block of every node
+    body a release (release_node) or a design (design_node) holds."""
+    out = []
+    if kind == "node":
+        out += conn.execute('SELECT "id", "behaviour" FROM block').fetchall()
+    elif kind in ("release", "design"):
+        sql = 'SELECT "id", "content" FROM release_node' if kind == "release" else 'SELECT "id", "content" FROM design_node'
+        for nid, content in conn.execute(sql):
+            try:
+                x = json.loads(content)
+                body = json.loads(x["body"]) if isinstance(x.get("body"), str) else x.get("body") or {}
+            except (TypeError, ValueError, AttributeError):
+                continue
+            out += [(nid, b[3]) for b in body.get("block") or [] if isinstance(b, list) and len(b) > 3]
+    return out
 
 
 def _jsonable(v):
@@ -265,6 +307,7 @@ def gen_sql(s=None):
 def gen_js(s=None):
     s = s or schema()
     body = {"schema": s["schema"],
+            "behaviours": s.get("behaviours", {}),
             "tables": {t: [[c, ty.lower(), k] for c, ty, k in columns(t, s)] for t in s["tables"]},
             "formats": {k: {kk: v for kk, v in f.items()} for k, f in s["formats"].items()},
             "ddl": {k: ddl(k, s) for k in s["formats"]}}

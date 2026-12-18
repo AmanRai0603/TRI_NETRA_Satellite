@@ -60,6 +60,16 @@ fn an_override_keeps_the_type_it_replaces() {
     build("detumble_ais", &[("initial.rate.magnitude_deg_s", "8.5")]).unwrap();
 }
 
+/// E14 (DR-env-002): env_epoch_span holds the case's STATED mission epoch only. The season a campaign shifts the epoch by
+/// (engine.epoch_days, up to about a year) may carry the run past the files' expiry: it is not refused, the run warns and
+/// records (frame_record.rs).
+#[test]
+fn a_season_shift_past_the_span_is_not_refused() {
+    let c = build("nadir_hold_ais", &[("engine.epoch_days", "344.28")]).unwrap();     // 2027-12-11, past MJD 61584 and 61714
+    assert!(c.jd0 > c.epoch_span[1], "the shifted epoch is past the span's last date");
+    build("nadir_hold_ais", &[("engine.epoch_days", "-30")]).unwrap();
+}
+
 #[test]
 fn an_override_outside_the_scenario_is_refused() {
     refused("nadir_hold_ais", &[("bogus.x", "1")], "no section \"bogus\"");
@@ -77,6 +87,13 @@ fn engine_settings_are_finite_and_in_range() {
     refused("nadir_hold_ais", &[("engine.igrf_nmax", "40")], "a whole number from 1 to 13");
     refused("nadir_hold_ais", &[("engine.m_res", "[1, NaN, 0]")], "not a [x, y, z] vector");
     refused("nadir_hold_ais", &[("engine.m_res", "[1, 2]")], "needs 3 values");
+}
+
+#[test]
+fn the_orbit_step_is_capped_at_thirty_seconds() {
+    // RK4 error grows steeply with the step (0.43 m at 10 s, 1.87 km at 60 s: ORBIT_PROPAGATOR_AUDIT P5)
+    refused("nadir_hold_ais", &[("engine.orbit_step_s", "60")], "engine.orbit_step_s = 60");
+    assert!(build("nadir_hold_ais", &[("engine.orbit_step_s", "30")]).is_ok(), "30 s is the largest step accepted");
 }
 
 #[test]
@@ -106,7 +123,10 @@ fn a_case_the_engine_cannot_fly_is_refused_by_name() {
                              // a stated value nothing models: refused, never quietly dropped
                              ("mission.duty", "0.5", "states mission.duty = 0.5"), ("resources.vbus", "28", "states resources.vbus"),
                              ("surface.cps", "0.05", "one centre-of-mass offset for both torques"),
-                             ("surface.asun", "0.1", "no deployables are modelled")] {
+                             ("surface.asun", "0.1", "no deployables are modelled"),
+                             // E14: an epoch the design's EOP, leap-second and field data do not cover is refused by name
+                             ("mission.epoch", "36.5", "mission.epoch = 36.5"), ("mission.epoch", "20", "is outside env_epoch_span"),
+                             ("mission.epoch", "28.0", "is outside env_epoch_span")] {
         let f = d.join("case.csv");
         std::fs::write(&f, with(key, val)).unwrap();
         let e = Config::build(&root(), "nadir_hold_ais", &f, 1, &[]).unwrap_err();
@@ -231,6 +251,9 @@ fn a_product_beyond_the_engines_capacity_or_missing_a_value_is_refused() {
         edit(slot, key, None, &format!("does not state {key}"));
     }
     edit("wheels", "motor_resistance_ohm", Some(0.0), "motor_resistance_ohm above 0");
+    // M9: a star tracker's latency past the attitude history's span (0.5 s) is refused by name, never flown as none
+    edit("star_tracker", "latency_s", Some(0.6), "latency_s = 0.6 s; the star tracker's attitude history reaches back only 0.5 s");
+    edit("star_tracker", "latency_s", Some(0.5000001), "latency_s = 0.5000001 s");
     edit("coils", "time_constant_s", Some(-1.0), "time_constant_s 0 or more");
     edit("wheels", "friction_static_Nm", Some(1e-9), "friction_static_Nm of at least friction_coulomb_Nm");
     std::env::remove_var("ADCS_SIZED_DIR");
@@ -256,4 +279,28 @@ fn the_body_comes_from_the_class_the_case_names() {
     }
     let set = [("engine.vb_ratio".to_string(), "1.5".to_string())];
     says(Config::build(&root(), "nadir_hold_ais", &case_for("nadir_hold_ais"), 1, &set), "engine.vb_ratio");
+}
+
+/// A5: a body whose principal moment is above the sum of the other two cannot exist; a case that states one, or a draw that makes one, is
+/// refused by name, and a limit one (Iz = Ix + Iy, a flat plate) is flown.
+#[test]
+fn an_inertia_that_cannot_exist_is_refused_by_name() {
+    let d = std::env::temp_dir().join(format!("adcs-inertia-{}", std::process::id()));
+    std::fs::create_dir_all(&d).unwrap();
+    let base = std::fs::read_to_string(root().join("cases/ais_3u.csv")).unwrap();
+    let with = |vals: [(&str, &str); 3]| -> String {
+        base.lines().map(|l| {
+            let f: Vec<&str> = l.split(',').collect();
+            match vals.iter().find(|(k, _)| f.len() > 4 && f[1] == *k) { Some((_, v)) => { let mut g = f.clone(); g[4] = v; g.join(",") } None => l.to_string() }
+        }).collect::<Vec<_>>().join("\n") + "\n"
+    };
+    let f = d.join("case.csv");
+    std::fs::write(&f, with([("mass.imin", "1"), ("mass.iint", "1"), ("mass.imax", "2.4")])).unwrap();
+    let e = Config::build(&root(), "nadir_hold_ais", &f, 1, &[]).unwrap_err();
+    assert!(e.message().contains("Ix = 1, Iy = 1, Iz = 2.4") && e.message().contains("not a body that can exist") && e.kind == adcs_sim::Kind::Refused, "{e:?}");
+    std::fs::write(&f, with([("mass.imin", "1"), ("mass.iint", "1"), ("mass.imax", "2.0")])).unwrap();
+    Config::build(&root(), "nadir_hold_ais", &f, 1, &[]).expect("Iz = Ix + Iy is a flat plate: it can exist");
+    // a draw: the case's inertia (0.0067, 0.042, 0.042) scaled by [0.5, 0.5, 1.5] leaves Iz above Ix + Iy
+    refused("nadir_hold_ais", &[("engine.inertia_scale", "[0.5, 0.5, 1.5]")], "not a body that can exist");
+    let _ = std::fs::remove_dir_all(&d);
 }

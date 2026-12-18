@@ -9,7 +9,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 import concurrent.futures as cf, json, math, os, pathlib, shutil, subprocess, time
 import engine as E
 from common import write_text
-from pipeline_base import BIN, CACHE, CANDIDATES, DOWN, FAMILIES, FLOW_SIGMA_MIN, GYRO_MIN, IMPROVE, LAMBDA_MAX, LAMBDA_MIN, MS, PIPE, SCALE_MAX, SCALE_MIN, SLOT, TUNE, UP, auth_part, case_bytes, cls, fam_violation, rate_violation, sha, split_alg, tune_grid, usable, write
+from design_call import Buf, call, take
+from pipeline_base import BIN, CACHE, CANDIDATES, DOWN, FAMILIES, FLOW_SIGMA_MIN, GYRO_MIN, IMPROVE, LAMBDA_MAX, LAMBDA_MIN, MS, PIPE, SCALE_MAX, SCALE_MIN, SLOT, TUNE, UP, case_bytes, cls, sha, split_alg, tune_grid, usable, write
 
 
 # ---------------------------------------------------------------- nodes
@@ -128,165 +129,280 @@ def node_assess(tests, modes):
     return res
 
 
-def node_converge(case, res, knobs, variants_on, history, fine, modes, sel=None):
-    """The knob changes the failures call for. Returns (new knobs, new variants, changes, blocked)."""
+# the design loop's rules are design_loop_converge's, design_loop_robustness's and design_loop_redundancy's methods
+# (design/looprules.pc), which the engine carries; these nodes hand them the iteration and say their decisions in words
+PARTS = ["cmg", "fmr", "mtq", "mtqp", "rcs", "rw", "vscmg"]                 # looprules' Part, in its order
+ACTUATORS = ["mtq", "rw", "cmg", "vscmg", "fmr", "rcs"]                     # looprules' Actuator
+LEVERS = ["gyro_grade", "st_heads", "fmr_lambda", "scale.fmr"]             # looprules' MassLever
+EVENTS = ["gyro_back", "authority_back", "thin_fly", "thin_tune", "fly_every", "tune", "perf_and_power", "gyro_down", "flow_sensor",
+          "star_tracker", "knowledge_blocked", "rcs_power", "lambda_up", "lambda_blocked", "power_floor", "mass_undo", "mass_gyro",
+          "mass_heads", "mass_lambda", "mass_fmr", "mass_none", "frozen", "bound_up", "conflict_up", "bound_down", "conflict_down",
+          "authority", "robust_lambda", "robust_power", "robust_authority", "robust_performance", "robust_star_tracker",
+          "robust_knowledge", "robust_gross", "robust_closed_lambda", "robust_closed_authority",
+          "robust_closed_star_tracker"]                                      # looprules' LoopEvent
+EVENT_BUFS = 7                                                               # kind, option, part, three numbers, a flag
+
+
+def num(x):
+    """A number the loop's method takes: a value that is not one (None) as nan, with whether there is one."""
+    return (True, float(x)) if isinstance(x, (int, float)) else (False, float("nan"))
+
+
+def events(flat, n_events):
+    """The method's events, each (kind, option, part, a, b, c, flag), from its flattened buffers."""
+    cols = flat[:EVENT_BUFS]
+    return [(EVENTS[int(cols[0][i])], int(cols[1][i]), int(cols[2][i]), cols[3][i], cols[4][i], cols[5][i], int(cols[6][i])) for i in range(n_events)]
+
+
+def mass_limits(sel):
+    """The case's stated mass limits (req.mass, resources.malloc) as (key, kg) pairs, from the selection's demand."""
+    req = ((sel or {}).get("demand") or {}).get("req") or {}
+    return [(key, req[key]) for key in ("mass", "malloc") if isinstance(req.get(key), (int, float))]
+
+
+class LeverMass:
+    """S13.16 (the owner's rule, 7 Dec 2026): the mass budget is a hard limit inside the converge loop. A lever change whose
+    resulting family mass (the sizing's mass_kg: cbe, growth and the owner's electronics allowance) would break a stated mass limit
+    while raising it is not taken (design: looprules' loop_lever_over_mass, which extends the robustness rule loop_robust_budget).
+    `size` sizes a set of knobs (its result's families' mass_kg); a sizing that refuses blocks the lever with the refusal's text."""
+
+    def __init__(self, size, sel):
+        self.size, self.limits, self.cache = size, mass_limits(sel), {}
+
+    def active(self):
+        return self.size is not None and bool(self.limits)
+
+    def masses(self, knobs):
+        key = json.dumps(knobs, sort_keys=True)
+        if key not in self.cache:
+            try:
+                fams = self.size(knobs)["families"]
+                self.cache[key] = {f: (x["mass_kg"] if isinstance(x.get("mass_kg"), (int, float)) else float("nan")) for f, x in fams.items()}
+            except SystemExit as e:
+                self.cache[key] = str(e).strip()
+        return self.cache[key]
+
+    def over(self, before, after):
+        """The reasons the lever from knobs `before` to knobs `after` is blocked: a list of (family, text); empty when it stands."""
+        a = self.masses(after)
+        if isinstance(a, str):
+            return [("", f"sizing refuses it: {a}")]
+        b = self.masses(before)
+        b = {} if isinstance(b, str) else b
+        out = []
+        for f, ma in a.items():
+            mb = b.get(f, 0.0)
+            for key, lim in self.limits:
+                if call("looprules::loop_lever_over_mass", mb if mb == mb else 0.0, ma, lim)[0] == 1.0:
+                    out.append((f, f"{f} {mb:.3g} -> {ma:.3g} kg > {lim:g} ({'req.mass' if key == 'mass' else 'resources.malloc'})"))
+        return out
+
+
+def node_converge(case, res, knobs, variants_on, history, fine, modes, sel=None, k_h=None, size=None):
+    """The knob changes the failures call for (design_loop_converge, design/looprules.pc, asked through the engine).
+    k_h is the case's momentum margin (the sizing's demand), from which the loop derives the momentum parts' lower authority
+    bound (looprules' loop_scale_floor); where none is handed in, the sizing's floor. Returns (new knobs, new variants, changes, blocked)."""
+    if k_h is None:
+        k_h = call("sizedemand::momentum_margin_floor")[0]
     k = json.loads(json.dumps(knobs))
     v = set(variants_on)
     changes, blocked = [], []
     Mby = {M["id"]: M for M in modes}
-    # did the last authority increase help? performance violation of the options each part serves, before vs now
+    opt = lambda key: next(x for x in Mby[key[0]]["options"] if x["id"] == key[1])
+    keys = list(res)                                   # the options in the order they were flown
+    ix = {key: i for i, key in enumerate(keys)}
+    mix = {M["id"]: i for i, M in enumerate(modes)}
+    tuned_h = history.get("_tuned", [])
     lg = history.pop("_last_gyro", None)
-    if lg:
-        g0, vb = lg
-        vn = rate_violation(res)
-        if vn > IMPROVE * vb:
-            k["gyro_grade"] = g0; history["_closed_gyro_grade"] = True
-            changes.append(f"gyro grade back to x{g0:g}: rate-stability violation {vb:.3g} -> {vn:.3g}")
     frozen = history.setdefault("_frozen", {})
-    for part, (prev_scale, prev_res) in list(history.pop("_last_up", {}).items()):
-        before = now = 0.0
-        for key, r0 in prev_res.items():
-            o = next(x for x in Mby[key[0]]["options"] if x["id"] == key[1])
-            if auth_part(key[0], o) != part or r0["feasible"]:
-                continue
-            perf = lambda z: sum(val for mid, val in z.get("violation", {}).items() if cls(mid) == "performance")
-            before += perf(r0); now += perf(res.get(key, r0))
-        if before > 0 and now > IMPROVE * before:
-            k.setdefault("scale", {})[part] = prev_scale
-            frozen[part] = f"more authority did not reduce the performance violation ({before:.3g} -> {now:.3g}); kept at x{prev_scale:g}"
-            changes.append(f"{part}: authority back to x{prev_scale:g} (no improvement)")
-    want = {}                                  # part -> "up" | "down"
-    for (mode, oid), r in sorted(res.items()):
-        o = next(x for x in Mby[mode]["options"] if x["id"] == oid)
-        if r["feasible"]:
-            # a coils-only option that passes with less than the tune margin left (worst seed above margin x req) is
-            # tuned too: it flies from two seeds here, and the Monte Carlo would find the thin margin
-            q = r.get("objective_req")
-            if r["slot"] in TUNE["grids"] and o["actuator"] in TUNE["actuators"] and isinstance(q, (int, float)) and q > 0 \
-                    and r["objective"] is not None and r["objective"] > TUNE["margin"] * q:
-                if (mode, oid) not in v:
-                    v.add((mode, oid)); changes.append(f"{mode}/{oid}: thin margin ({r['objective']:.3g} of {q:g}): fly every {r['slot']} algorithm")
-                elif [mode, oid] not in history.setdefault("_tuned", []):
-                    history["_tuned"].append([mode, oid])
-                    changes.append(f"{mode}/{oid}: thin margin ({r['objective']:.3g} of {q:g}): tune every {r['slot']} law's gains (Bruni & Celani 2017)")
-            continue
-        kinds = set(r["failing"].values())
-        part = auth_part(mode, o)
-        if "performance" in kinds:
-            if r["slot"] and (mode, oid) not in v:
-                v.add((mode, oid)); changes.append(f"{mode}/{oid}: fly every {r['slot']} algorithm")
-            elif r["slot"] in TUNE["grids"] and o["actuator"] in TUNE["actuators"] and [mode, oid] not in history.setdefault("_tuned", []):
-                history["_tuned"].append([mode, oid])
-                changes.append(f"{mode}/{oid}: tune every {r['slot']} law's gains, min over the gains of the worst seed (Bruni & Celani 2017)")
-            elif "power" in kinds:
-                blocked.append(f"{mode}/{oid}: performance and power both fail — no authority change helps")
-            elif fine and any(m.startswith("rate_stability") for m in r["failing"]) and k.get("gyro_grade", 1.0) > GYRO_MIN * 1.01 \
-                    and not history.get("_closed_gyro_grade"):
-                if k.get("gyro_grade", 1.0) == knobs.get("gyro_grade", 1.0):
-                    g0 = k.get("gyro_grade", 1.0); k["gyro_grade"] = max(GYRO_MIN, round(g0 * 0.3, 3))
-                    history["_last_gyro"] = (g0, rate_violation(res))
-                    changes.append(f"rate stability: gyro noise x{g0:g} -> x{k['gyro_grade']:g} (fibre-optic class)")
-            elif o["actuator"] == "fmr" and k.get("fmr_flow_sigma", 0.002) > FLOW_SIGMA_MIN * 1.01:
-                sg = k.get("fmr_flow_sigma", 0.002)
-                if sg == knobs.get("fmr_flow_sigma", 0.002):
-                    k["fmr_flow_sigma"] = max(FLOW_SIGMA_MIN, sg / 4)
-                    changes.append(f"{mode}/{oid}: fluid-loop flow sensor {sg * 1e3:g} -> {k['fmr_flow_sigma'] * 1e3:g} mm/s (1 sigma)")
-            else:
-                want.setdefault(part, "up")
-        if "knowledge" in kinds:
-            if not fine and not k.get("star_tracker"):
-                k["star_tracker"] = True; changes.append(f"{mode}/{oid}: knowledge -> fit the star tracker")
-            else:
-                blocked.append(f"{mode}/{oid}: knowledge fails with the star tracker fitted")
-        if "power" in kinds:
-            lam = k.get("fmr_lambda", 0.1)
-            if o["actuator"] == "fmr" and k.get("fmr_lambda", 0.1) != knobs.get("fmr_lambda", 0.1):
-                pass                                   # already raised this iteration
-            elif o["actuator"] == "fmr" and o.get("dump") == "rcs":
-                blocked.append(f"{mode}/{oid}: power is the thrusters' valve power (RCS dumping), not the pump")
-            elif o["actuator"] == "fmr" and lam < LAMBDA_MAX and not history.get("_lam_down"):
-                k["fmr_lambda"] = min(LAMBDA_MAX, lam * 3); history["_lam_up"] = True
-                changes.append(f"{mode}/{oid}: power -> electromagnetic pump with more copper (lambda {lam:g} -> {k['fmr_lambda']:g} kg/W)")
-            elif o["actuator"] == "fmr":
-                blocked.append(f"{mode}/{oid}: power fails with the pump at lambda {lam:g} kg/W" + (" (mass needs it lower: conflict)" if history.get("_lam_down") else " (bound)"))
-            elif "performance" not in kinds and part in ("mtqp",):
-                want.setdefault(part, "down")
-            elif "performance" not in kinds:
-                blocked.append(f"{mode}/{oid}: power fails at the sized authority ({part}); the part's standby power is the floor")
-        if "propellant" in kinds:
-            want["rcs"] = "up"
-    # a mass move that broke an option which passed before is undone, and that lever is closed
+    last_up = history.pop("_last_up", {})
     lm = history.pop("_last_mass", None)
-    if lm:
-        key, old, before, acts, v_before = lm
-        fam_opts = {kk: r for kk, r in res.items() if usable(next(x for x in Mby[kk[0]]["options"] if x["id"] == kk[1]), acts)}
-        lost = sorted(f"{m}/{o}" for (m, o) in before if (m, o) in fam_opts and not fam_opts[(m, o)]["feasible"])
-        v_now = fam_violation(fam_opts, modes)
-        if v_now > (2.0 - IMPROVE) * v_before + 1e-9:
-            lost.append(f"requirement violation {v_before:.3g} -> {v_now:.3g}")
-        if lost:
-            if key == "scale.fmr":
-                k.setdefault("scale", {})["fmr"] = old
+    # the options: what each is, how it did, its violations in order
+    O = {c: [] for c in ("mode", "act", "dump", "feas", "slot", "tun", "hobj", "obj", "hreq", "req", "perf", "know", "power", "prop", "rate", "inv", "tuned")}
+    vstart, vval, vperf, vrate = [0], [], [], []
+    for key in keys:
+        r, o = res[key], opt(key)
+        kinds = set(r["failing"].values())
+        (ho, ob), (hq, q) = (r["objective"] is not None, float(r["objective"]) if r["objective"] is not None else float("nan")), num(r.get("objective_req"))
+        for c, x in (("mode", mix.get(key[0], -1)), ("act", ACTUATORS.index(o["actuator"])), ("dump", o.get("dump") == "rcs"), ("feas", bool(r["feasible"])),
+                     ("slot", bool(r["slot"])), ("tun", r["slot"] in TUNE["grids"] and o["actuator"] in TUNE["actuators"]), ("hobj", ho), ("obj", ob),
+                     ("hreq", hq), ("req", q), ("perf", "performance" in kinds), ("know", "knowledge" in kinds), ("power", "power" in kinds),
+                     ("prop", "propellant" in kinds), ("rate", any(m.startswith("rate_stability") for m in r["failing"])), ("inv", key in v),
+                     ("tuned", [key[0], key[1]] in tuned_h)):
+            O[c].append(x)
+        for m, val in r.get("violation", {}).items():
+            vval.append(val); vperf.append(cls(m) == "performance"); vrate.append(m.startswith("rate_stability"))
+        vstart.append(len(vval))
+    order = sorted(range(len(keys)), key=lambda i: keys[i])
+    # the iteration the authority moves were made in (every part moved up in it holds its results), and those moves
+    prev = next(iter(last_up.values()))[1] if last_up else {}
+    P = {c: [] for c in ("act", "feas", "cur")}
+    pstart, pval, pperf = [0], [], []
+    for key, r0 in prev.items():
+        P["act"].append(ACTUATORS.index(opt(key)["actuator"])); P["feas"].append(bool(r0["feasible"])); P["cur"].append(ix.get(key, -1))
+        for m, val in r0.get("violation", {}).items():
+            pval.append(val); pperf.append(cls(m) == "performance")
+        pstart.append(len(pval))
+    bits = lambda parts: sum(1 << PARTS.index(p) for p in parts if p in PARTS)
+    lm_key, lm_old, lm_before, lm_acts, lm_vb = lm if lm else ("gyro_grade", 0.0, [], [], 0.0)
+    has_scale = [p in k.get("scale", {}) for p in PARTS]
+    sol = [f for f, x in (sel or {}).get("families", {}).items() if x["role"] == "solution"]
+    acts_of = lambda f: next((fa["actuators"] for fa in FAMILIES if fa["id"] == f), None)
+    F = (sel or {}).get("families", {})
+    gyro, sigma, lam = num(k.get("gyro_grade")), num(k.get("fmr_flow_sigma")), num(k.get("fmr_lambda"))
+    k0g, k0s, k0l = num(knobs.get("gyro_grade")), num(knobs.get("fmr_flow_sigma")), num(knobs.get("fmr_lambda"))
+    heads = num(k.get("st_heads"))
+    ne = 4*len(keys) + 4*len(PARTS) + 16
+    no = len(keys)
+    args = (
+        Buf(O["mode"] + [0]), Buf(O["act"] + [0]), Buf(O["dump"] + [0]), Buf(O["feas"] + [0]), Buf(O["slot"] + [0]), Buf(O["tun"] + [0]),
+        Buf(O["hobj"] + [0]), Buf(O["obj"] + [0.0]), Buf(O["hreq"] + [0]), Buf(O["req"] + [0.0]), Buf(O["perf"] + [0]), Buf(O["know"] + [0]),
+        Buf(O["power"] + [0]), Buf(O["prop"] + [0]), Buf(O["rate"] + [0]), Buf(O["inv"] + [0]), Buf(O["tuned"] + [0]), Buf(vstart),
+        Buf(vval + [0.0]), Buf(vperf + [0]), Buf(vrate + [0]), Buf(order + [0]), no, len(modes),
+        Buf(P["act"] + [0]), Buf(P["feas"] + [0]), Buf(pstart), Buf(pval + [0.0]), Buf(pperf + [0]), Buf(P["cur"] + [0]), len(prev),
+        Buf([PARTS.index(p) for p in last_up]), Buf([float(s0) for s0, _r in last_up.values()]), len(last_up),
+        bool(lg), float(lg[0]) if lg else 0.0, float(lg[1]) if lg else 0.0, bool(history.get("_closed_gyro_grade")),
+        bool(history.get("_closed_st_heads")), bool(history.get("_closed_fmr_lambda")), bool(history.get("_closed_scale.fmr")),
+        bool(history.get("_lam_up")), bool(history.get("_lam_down")), bool(history.get("_st2")),
+        bits(frozen), bits(p for p in PARTS if "up" in history.get(p, [])), bits(p for p in PARTS if "down" in history.get(p, [])),
+        bool(lm), LEVERS.index(lm_key), float(lm_old), float(lm_vb), Buf([key in lm_before for key in keys] + [0]),
+        Buf([usable(opt(key), lm_acts) for key in keys] + [0]),
+        gyro[0], gyro[1], sigma[0], sigma[1], lam[0], lam[1], bool(k.get("star_tracker")), heads[0], heads[1],
+        Buf(has_scale), Buf([float(k["scale"][p]) if has else 1.0 for p, has in zip(PARTS, has_scale)]),
+        k0g[0], k0g[1], k0s[0], k0s[1], k0l[0], k0l[1], bool(fine), bool(sel), len(sol),
+        Buf([len(F[f]["gaps"]) for f in sol]), Buf([float(F[f]["simplicity"]) for f in sol]),
+        Buf(["mass_kg" in " ".join(F[f]["gaps"]) for f in sol]), Buf(["power" in " ".join(F[f]["gaps"]) for f in sol]),
+        Buf(["fmr" in f for f in sol]),
+        Buf([sum(1 << j for j, f in enumerate(sol) if acts_of(f) is not None and usable(opt(key), acts_of(f))) for key in keys] + [0]),
+        1.0 - IMPROVE, SCALE_MIN, SCALE_MAX, UP, DOWN, LAMBDA_MIN, LAMBDA_MAX, FLOW_SIGMA_MIN, GYRO_MIN, TUNE["margin"], float(k_h),
+        *[Buf([0] * ne) for _ in range(EVENT_BUFS)], Buf([0] * (no + 1)), Buf([0] * (no + 1)))
+    # the method's outputs: the events' count, then every buffer it was handed, as it left them
+    out = take(call("looprules::loop_converge", *args), 1, *["buf"] * sum(isinstance(a, Buf) for a in args))
+    n_events, bufs = int(out[0]), out[1:]
+    if n_events >= ne:
+        raise SystemExit(f"converge: {case}: the loop's rules made {n_events} decisions, the most the lists hold")
+    o_lost, o_feas = bufs[-2], bufs[-1]
+    new_last_up = {}
+    mass = LeverMass(size, sel)
+    for kind, i, p, a, b, c, f in events(bufs[-EVENT_BUFS - 2:-2], n_events):
+        snap = (json.loads(json.dumps(k)), len(changes), history.get("_lam_up"), len(history.get(PARTS[p], [])) if p >= 0 else 0, dict(new_last_up))
+        key = keys[i] if i >= 0 else None
+        name = f"{key[0]}/{key[1]}" if key else ""
+        r = res[key] if key else None
+        part = PARTS[p] if p >= 0 else None
+        fam = sol[p] if kind.startswith("mass_") and kind != "mass_undo" else None
+        if kind == "gyro_back":
+            k["gyro_grade"] = lg[0]; history["_closed_gyro_grade"] = True
+            changes.append(f"gyro grade back to x{lg[0]:g}: rate-stability violation {lg[1]:.3g} -> {c:.3g}")
+        elif kind == "authority_back":
+            k.setdefault("scale", {})[part] = last_up[part][0]
+            frozen[part] = f"more authority did not reduce the performance violation ({b:.3g} -> {c:.3g}); kept at x{last_up[part][0]:g}"
+            changes.append(f"{part}: authority back to x{last_up[part][0]:g} (no improvement)")
+        elif kind in ("thin_fly", "thin_tune"):
+            what = f"fly every {r['slot']} algorithm" if kind == "thin_fly" else f"tune every {r['slot']} law's gains (Bruni & Celani 2017)"
+            if kind == "thin_fly":
+                v.add(key)
             else:
-                k[key] = old
-            history[f"_closed_{key}"] = True
-            changes.append(f"mass lever {key} undone: it broke {', '.join(lost)}")
-    closed = lambda key: history.get(f"_closed_{key}")
-    # mass budget of the solution families (the closest one first): one star-tracker head, a
-    # lighter pump (lower lambda) when power allows, less fluid-loop authority when performance allows
-    if sel and not changes:
-        order = sorted((f for f, x in sel["families"].items() if x["role"] == "solution"), key=lambda f: (len(sel["families"][f]["gaps"]), sel["families"][f]["simplicity"]))
-        for f in order[:1]:
-            g = " ".join(sel["families"][f]["gaps"])
-            if "mass_kg" not in g:
-                continue
-            fam_has_fmr = "fmr" in f
-            acts = next(fa for fa in FAMILIES if fa["id"] == f)["actuators"]
-            fam_opts = {kk: r for kk, r in res.items() if usable(next(x for x in Mby[kk[0]]["options"] if x["id"] == kk[1]), acts)}
-            feas_now = [key for key, r in fam_opts.items() if r["feasible"]]
-            vb = fam_violation(fam_opts, modes)
-            if fine and k.get("gyro_grade", 1.0) < 0.999 and not closed("gyro_grade"):
-                g0 = k["gyro_grade"]; history["_last_mass"] = ("gyro_grade", g0, feas_now, acts, vb)
-                k["gyro_grade"] = min(1.0, round(g0 * 3, 3))
-                changes.append(f"mass ({f}): gyro noise x{g0:g} -> x{k['gyro_grade']:g} (a lighter gyro)")
-            elif fine and k.get("st_heads", 2) == 2 and not history.get("_st2") and not closed("st_heads"):
-                history["_last_mass"] = ("st_heads", 2, feas_now, acts, vb)
-                k["st_heads"] = 1; changes.append(f"mass ({f}): one star-tracker head instead of two")
-            elif fam_has_fmr and "power" not in g and k.get("fmr_lambda", 0.1) > LAMBDA_MIN and not history.get("_lam_up") and not closed("fmr_lambda"):
-                lam = k.get("fmr_lambda", 0.1); history["_last_mass"] = ("fmr_lambda", lam, feas_now, acts, vb)
-                k["fmr_lambda"] = max(LAMBDA_MIN, lam / 3); history["_lam_down"] = True
-                changes.append(f"mass ({f}): lighter pump, less copper (lambda {lam:g} -> {k['fmr_lambda']:g} kg/W)")
-            elif fam_has_fmr and not closed("scale.fmr") and k.get("scale", {}).get("fmr", 1.0) > SCALE_MIN:
-                s0 = k.setdefault("scale", {}).get("fmr", 1.0); history["_last_mass"] = ("scale.fmr", s0, feas_now, acts, vb)
-                k["scale"]["fmr"] = max(SCALE_MIN, s0 * DOWN)
+                history.setdefault("_tuned", []).append([key[0], key[1]])
+            changes.append(f"{name}: thin margin ({r['objective']:.3g} of {r.get('objective_req'):g}): {what}")
+        elif kind == "fly_every":
+            v.add(key); changes.append(f"{name}: fly every {r['slot']} algorithm")
+        elif kind == "tune":
+            history.setdefault("_tuned", []).append([key[0], key[1]])
+            changes.append(f"{name}: tune every {r['slot']} law's gains, min over the gains of the worst seed (Bruni & Celani 2017)")
+        elif kind == "perf_and_power":
+            blocked.append(f"{name}: performance and power both fail — no authority change helps")
+        elif kind == "gyro_down":
+            g0 = k.get("gyro_grade", 1.0); k["gyro_grade"] = b
+            history["_last_gyro"] = (g0, c)
+            changes.append(f"rate stability: gyro noise x{g0:g} -> x{k['gyro_grade']:g} (fibre-optic class)")
+        elif kind == "flow_sensor":
+            sg = k.get("fmr_flow_sigma", 0.002); k["fmr_flow_sigma"] = b
+            changes.append(f"{name}: fluid-loop flow sensor {sg * 1e3:g} -> {k['fmr_flow_sigma'] * 1e3:g} mm/s (1 sigma)")
+        elif kind == "star_tracker":
+            k["star_tracker"] = True; changes.append(f"{name}: knowledge -> fit the star tracker")
+        elif kind == "knowledge_blocked":
+            blocked.append(f"{name}: knowledge fails with the star tracker fitted")
+        elif kind == "rcs_power":
+            blocked.append(f"{name}: power is the thrusters' valve power (RCS dumping), not the pump")
+        elif kind == "lambda_up":
+            lam0 = k.get("fmr_lambda", 0.1); k["fmr_lambda"] = b; history["_lam_up"] = True
+            changes.append(f"{name}: power -> electromagnetic pump with more copper (lambda {lam0:g} -> {k['fmr_lambda']:g} kg/W)")
+        elif kind == "lambda_blocked":
+            blocked.append(f"{name}: power fails with the pump at lambda {k.get('fmr_lambda', 0.1):g} kg/W" + (" (mass needs it lower: conflict)" if f else " (bound)"))
+        elif kind == "power_floor":
+            blocked.append(f"{name}: power fails at the sized authority ({part}); the part's standby power is the floor")
+        elif kind == "mass_undo":
+            lost = sorted(f"{keys[j][0]}/{keys[j][1]}" for j in range(no) if o_lost[j])
+            if f:
+                lost.append(f"requirement violation {lm_vb:.3g} -> {b:.3g}")
+            if lm_key == "scale.fmr":
+                k.setdefault("scale", {})["fmr"] = lm_old
+            else:
+                k[lm_key] = lm_old
+            history[f"_closed_{lm_key}"] = True
+            changes.append(f"mass lever {lm_key} undone: it broke {', '.join(lost)}")
+        elif kind in ("mass_gyro", "mass_heads", "mass_lambda", "mass_fmr"):
+            feas_now = [keys[j] for j in range(no) if o_feas[j]]
+            acts = acts_of(fam)
+            if kind == "mass_gyro":
+                g0 = k["gyro_grade"]; history["_last_mass"] = ("gyro_grade", g0, feas_now, acts, c)
+                k["gyro_grade"] = b
+                changes.append(f"mass ({fam}): gyro noise x{g0:g} -> x{k['gyro_grade']:g} (a lighter gyro)")
+            elif kind == "mass_heads":
+                history["_last_mass"] = ("st_heads", 2, feas_now, acts, c)
+                k["st_heads"] = 1; changes.append(f"mass ({fam}): one star-tracker head instead of two")
+            elif kind == "mass_lambda":
+                lam0 = k.get("fmr_lambda", 0.1); history["_last_mass"] = ("fmr_lambda", lam0, feas_now, acts, c)
+                k["fmr_lambda"] = b; history["_lam_down"] = True
+                changes.append(f"mass ({fam}): lighter pump, less copper (lambda {lam0:g} -> {k['fmr_lambda']:g} kg/W)")
+            else:
+                s0 = k.setdefault("scale", {}).get("fmr", 1.0); history["_last_mass"] = ("scale.fmr", s0, feas_now, acts, c)
+                k["scale"]["fmr"] = b
                 history.setdefault("fmr", []).append("down")
-                changes.append(f"mass ({f}): fluid-loop momentum x{s0:g} -> x{k['scale']['fmr']:g}")
+                changes.append(f"mass ({fam}): fluid-loop momentum x{s0:g} -> x{k['scale']['fmr']:g}")
+        elif kind == "mass_none":
+            blocked.append(f"mass ({fam}): no lever left ({' '.join(F[fam]['gaps'])})")
+        else:                                          # the authority asked of a part
+            s0 = k.setdefault("scale", {}).get(part, 1.0)
+            if kind == "frozen":
+                blocked.append(f"{part}: {frozen[part]}"); continue
+            tried = history.setdefault(part, [])
+            if kind == "bound_up":
+                blocked.append(f"{part}: authority at its bound (x{s0:g})")
+            elif kind == "conflict_up":
+                blocked.append(f"{part}: performance needs more authority, power needs less — conflict")
+            elif kind == "bound_down":
+                blocked.append(f"{part}: authority at its lower bound (x{s0:g})")
+            elif kind == "conflict_down":
+                blocked.append(f"{part}: power needs less authority, performance needs more — conflict")
             else:
-                blocked.append(f"mass ({f}): no lever left ({g})")
-    last_up = {}
-    for part, d in sorted(want.items()):
-        s = k.setdefault("scale", {}).get(part, 1.0)
-        if part in frozen:
-            blocked.append(f"{part}: {frozen[part]}"); continue
-        tried = history.setdefault(part, [])
-        if d == "up":
-            if s >= SCALE_MAX:
-                blocked.append(f"{part}: authority at its bound (x{s:g})"); continue
-            if "down" in tried:
-                blocked.append(f"{part}: performance needs more authority, power needs less — conflict"); continue
-            ns = min(SCALE_MAX, s * UP)
-        else:
-            if s <= SCALE_MIN:
-                blocked.append(f"{part}: authority at its lower bound (x{s:g})"); continue
-            if "up" in tried:
-                blocked.append(f"{part}: power needs less authority, performance needs more — conflict"); continue
-            ns = max(SCALE_MIN, s * DOWN)
-        tried.append(d)
-        if d == "up":
-            last_up[part] = (s, res)
-        k["scale"][part] = ns
-        changes.append(f"{part}: authority x{s:g} -> x{ns:g} ({'performance' if d == 'up' else 'power'})")
-    history["_last_up"] = last_up
+                tried.append("up" if f else "down")
+                if f:
+                    new_last_up[part] = (s0, res)
+                k["scale"][part] = b
+                changes.append(f"{part}: authority x{s0:g} -> x{b:g} ({'performance' if f else 'power'})")
+        # S13.16: a lever that raises a family's mass over the case's limit is not taken; the next lever is tried
+        if mass.active() and k != snap[0]:
+            why = mass.over(snap[0], k)
+            if why:
+                text = " ".join(changes[snap[1]:]) or kind
+                del changes[snap[1]:]
+                k = snap[0]
+                if snap[2] is None:
+                    history.pop("_lam_up", None)
+                else:
+                    history["_lam_up"] = snap[2]
+                if p >= 0:
+                    del history.setdefault(PARTS[p], [])[snap[3]:]
+                new_last_up.clear()
+                new_last_up.update(snap[4])
+                blocked.append(f"blocked by mass: {text} ({'; '.join(w for _f, w in why)})")
+                for fam_id, w in why:
+                    gaps = ((sel or {}).get("families", {}).get(fam_id) or {}).get("gaps")
+                    if gaps is not None:
+                        gaps.append(f"blocked by mass: {text} ({w})")
+    history["_last_up"] = new_last_up
     return k, v, changes, blocked
 
 
@@ -296,14 +412,21 @@ def node_key(disp, sized, build, extra=""):
     return sha(scen, prod, parts, build, extra, case_bytes(scen["case"]))
 
 
-def node_redundancy(sel, knobs):
-    """The fault campaign's lever (node faults, select fault_policy gap): when the selected or closest
-    family carries fluid rings and loses fine pointing to a single ring failure, fit the spare ring
-    (adcs-design knob fmr_spare: a fourth, skewed ring that stands in for any one). Once only."""
+def node_redundancy(sel, knobs, size=None):
+    """The fault campaign's lever (node faults, select fault_policy gap): when the selected or closest family carries
+    fluid rings and loses fine pointing to a single ring failure, fit the spare ring (adcs-design knob fmr_spare: a
+    fourth, skewed ring that stands in for any one), once (design_loop_redundancy, design/looprules.pc)."""
     fam = sel["families"].get(sel["selected"], {})
     ring_gap = [g for g in fam.get("fault_gaps", []) if g.startswith("fault: rotor_fail")]
-    if "fmr" not in sel["selected"].split("_") or not ring_gap or knobs.get("fmr_spare"):
+    if not call("looprules::loop_redundancy", "fmr" in sel["selected"].split("_"), bool(ring_gap), bool(knobs.get("fmr_spare")))[0]:
         return knobs, []
     k = json.loads(json.dumps(knobs))
     k["fmr_spare"] = True
-    return k, [f"redundancy ({sel['selected']}): {ring_gap[0]} -> a spare fluid ring, skewed, that stands in for any one ring"]
+    text = f"redundancy ({sel['selected']}): {ring_gap[0]} -> a spare fluid ring, skewed, that stands in for any one ring"
+    guard = LeverMass(size, sel)
+    if guard.active():
+        why = guard.over(knobs, k)
+        if why:                                    # S13.16: the spare ring that would break the mass limit is not fitted, and the gap says so
+            fam.setdefault("gaps", []).append(f"blocked by mass: {text} ({'; '.join(w for _f, w in why)})")
+            return knobs, []
+    return k, [text]

@@ -1,0 +1,188 @@
+## Margins of the closed loops a mode flies (docs/S13_INVENTORY.md T1; decision DR-ctl-002, the developer's proposed
+## default, unsigned): the gain, phase, modulus and delay margins of each mode's loop, from its linearisation.
+## A loop is one axis of a mode's closed attitude (or rate) loop about its reference, with the plant of a rigid body's axis
+## and the flight software's law (05_control.md, 06_detumble_sunspin.md) linearised about zero error, the gyroscopic and the
+## reference-rate terms cancelling as the law's feed-forward makes them:
+##     L(s) = C(s) e^(-s Td) / (J s^n),   C(s) = kp + ki/s + kd s/(tf s + 1),
+## n = 2 for an attitude loop (the angle in radians; the law's error is the rotation's half: e = sin(theta/2)) and n = 1 for
+## the rate loop of the detumble; tf the lag of the rate the law is given (rate_lpf_s), Td the loop's delay (see below).
+## The margins are those of the continuous loop: gain crossover wc (|L| = 1, the weakest if there are several), phase
+## margin pi + arg L(j wc), the delay margin PM / wc (the delay the loop can still take, beyond Td; Astrom and Murray,
+## Feedback Systems, 2008, section 9.3), the gain margins at the phase crossovers arg L = -pi (the factor the gain can grow,
+## and, for a conditionally stable loop, shrink, in dB), and the modulus margin, the least distance |1 + L(jw)| from the
+## critical point (Ms = 1 / it). A loop with no phase margin (an undamped loop, or a delay that takes it) reports
+## status 1, 'no margin', and one that never reaches unit gain in the swept band 2, by name; a law with no linear loop
+## (the relay) status 3, never a number.
+## The sampled loop's delay is the developer's model, stated here: one sample of computation (MG_DELAY_TICKS) and the
+## zero-order hold's half sample (the hold (1 - e^(-sT))/(sT) has the phase -wT/2 exactly). The detumble's B-dot law
+## through the field's difference has half a period more. The coil loop averages the projection of the field: the
+## torque -k (w - (w.u) u) has the mean of I - u u^T over the sphere, (2/3) I, times the duty the coils are on; the periodic
+## loop's own answer is the Floquet certificate (ctl_floquet_certificate), kept for the magnetic pointing loops.
+## The developer's proposal (S13.7), unsigned. Sensor latency, the estimator's lag and the actuator's own dynamics are not
+## in the loop (stated in docs/S13_PROGRESS.md as open).
+module margins
+
+## The points of the logarithmic sweep, its band [rad/s], the bisections that refine a crossing, the sample delay in
+## samples, and the mean of the field's projection over the sphere.
+const MG_POINTS = 4000
+const MG_W_LO = 1e-5
+const MG_W_HI = 1e3
+const MG_BISECT = 60
+const MG_DELAY_TICKS = 1.0
+const MG_PROJ_AVG = 2.0/3.0
+
+## The delay [s] of a loop sampled every period [s]: MG_DELAY_TICKS samples and the zero-order hold's half sample.
+fn mg_rotor_delay(period: real[1] in 0.001 .. 100) -> td: real[1]
+    td = (MG_DELAY_TICKS + 0.5)*period
+end
+
+## The loop's response at w [rad/s]: its magnitude and its phase [rad], the phase unwrapped by construction (the
+## controller's argument lies in [-pi/2, pi/2] for gains that are not negative, the plant gives -n pi/2, the delay -w Td).
+fn mg_response(w: real[1] in 1e-6 .. 1e5, n: int in 1 .. 2, j: real[1] in 1e-9 .. 1e6, kp: real[1] in 0 .. 1e6, ki: real[1] in 0 .. 1e6, \
+               kd: real[1] in 0 .. 1e6, tf: real[1] in 0 .. 1e3, td: real[1] in 0 .. 1e3) -> (mag: real[1], phase: real[1])
+    let d = 1.0 + tf*tf*w*w
+    let re = kp + kd*tf*w*w/d
+    let im = kd*w/d - ki/w
+    let pw = if n == 1 then w else w*w
+    mag = hypot(re, im)/(j*pw)
+    phase = atan2(im, re) - n*pi/2 - w*td
+end
+
+## The margins of the loop (n, j, kp, ki, kd, tf, td): status (0 margins, 1 no margin, 2 no unit gain in the band), the
+## gain crossover [rad/s] and the phase margin [deg] and delay margin [s] of the weakest crossover (the least delay
+## margin), the phase crossover [rad/s] with the least gain margin up and down [dB] (inf: none), the modulus margin
+## min |1 + L| and where it is [rad/s]. The sweep is MG_POINTS points of a logarithmic grid over MG_W_LO .. MG_W_HI, each
+## crossing refined by MG_BISECT bisections of the logarithm of w.
+fn mg_margins(n: int in 1 .. 2, j: real[1] in 1e-9 .. 1e6, kp: real[1] in 0 .. 1e6, ki: real[1] in 0 .. 1e6, kd: real[1] in 0 .. 1e6, \
+              tf: real[1] in 0 .. 1e3, td: real[1] in 0 .. 1e3) \
+        -> (status: int, wc: real[1], pm_deg: real[1], dm_s: real[1], wpc: real[1], gm_up_db: real[1], gm_low_db: real[1], \
+            mm: real[1], w_mm: real[1])
+    let lr = log(MG_W_HI/MG_W_LO)
+    let w0 = MG_W_LO
+    let m0, p0 = mg_response(w0, n, j, kp, ki, kd, tf, td)
+    let crossings = 0
+    let dm_best = inf
+    let pm_best = nan
+    wc = nan
+    wpc = nan
+    let gup = inf
+    let glo = inf
+    mm = sqrt(1.0 + 2.0*m0*cos(p0) + m0*m0)
+    w_mm = w0
+    for i in 1 .. MG_POINTS + 1
+        let w1 = MG_W_LO*exp(lr*i/MG_POINTS)
+        let m1, p1 = mg_response(w1, n, j, kp, ki, kd, tf, td)
+        let dist = sqrt(max(0.0, 1.0 + 2.0*m1*cos(p1) + m1*m1))
+        if dist < mm
+            mm = dist
+            w_mm = w1
+        end
+        if (m0 - 1.0)*(m1 - 1.0) <= 0.0
+            let lo = w0
+            let hi = w1
+            for k in 0 .. MG_BISECT
+                let mid = sqrt(lo*hi)
+                let mg, pg = mg_response(mid, n, j, kp, ki, kd, tf, td)
+                if (mg > 1.0) == (m0 > 1.0)
+                    lo = mid
+                else
+                    hi = mid
+                end
+            end
+            let wx = sqrt(lo*hi)
+            let mx, px = mg_response(wx, n, j, kp, ki, kd, tf, td)
+            let pm = pi + px
+            crossings = crossings + 1
+            if pm/wx < dm_best
+                dm_best = pm/wx
+                pm_best = pm
+                wc = wx
+            end
+        end
+        if (p0 + pi)*(p1 + pi) <= 0.0
+            let lo = w0
+            let hi = w1
+            for k in 0 .. MG_BISECT
+                let mid = sqrt(lo*hi)
+                let mg, pg = mg_response(mid, n, j, kp, ki, kd, tf, td)
+                if (pg + pi > 0.0) == (p0 + pi > 0.0)
+                    lo = mid
+                else
+                    hi = mid
+                end
+            end
+            let wx = sqrt(lo*hi)
+            let mx, px = mg_response(wx, n, j, kp, ki, kd, tf, td)
+            if mx < 1.0 and 1.0/mx < gup
+                gup = 1.0/mx
+                wpc = wx
+            end
+            if mx > 1.0 and mx < glo
+                glo = mx
+            end
+        end
+        w0 = w1
+        m0 = m1
+        p0 = p1
+    end
+    status = 0
+    if crossings == 0
+        status = 2
+    elif pm_best <= 1e-9
+        status = 1
+    end
+    pm_deg = pm_best*(180.0/pi)
+    dm_s = if crossings == 0 then nan else dm_best
+    gm_up_db = 20.0*log10(gup)
+    gm_low_db = 20.0*log10(glo)
+end
+
+## One axis ax of a three-axis law (0 PID, 1 LQR, 2 sliding mode; the fine-pointing law of 05_control.md, control_law)
+## about zero error, as the loop's gains on the rotation theta in radians (the error vector is sin(theta/2), theta/2 for a
+## small rotation): kp [N m/rad], ki [N m/(rad s)], kd [N m s/rad]. PID: -(Kp/2) theta - Kd w - (Ki/2) int theta. LQR:
+## the integrator and the error are twice the error vector, so K1 int theta + K2 theta + K3 w. Sliding mode inside its
+## boundary layer |s| < phi (the law is linear there, saturated outside it): -J (lambda e_dot + Gs s/phi) with e_dot = w/2,
+## s = w + lambda theta/2. Any other law number has no gains: nan, never another law's.
+fn mg_attitude_gains(law: int in 0 .. 2, ax: int in 0 .. 2, kp: vec3[1] in 0 .. 1, ki: vec3[1] in 0 .. 1, kd: vec3[1] in 0 .. 10, \
+                     klqr: mat3[1] in 0 .. 10, lambda: real[1] in 0 .. 10, phi: real[1] in 1e-6 .. 10, gs: vec3[1] in 0 .. 1, \
+                     j: mat3[1] in 0 .. 10) -> (kp_a: real[1], ki_a: real[1], kd_a: real[1])
+    let ja = j[ax][ax]
+    if law == 0
+        kp_a = kp[ax]/2.0
+        ki_a = ki[ax]/2.0
+        kd_a = kd[ax]
+    elif law == 1
+        kp_a = klqr[ax][1]
+        ki_a = klqr[ax][0]
+        kd_a = klqr[ax][2]
+    elif law == 2
+        kp_a = ja*gs[ax]*lambda/(2.0*phi)
+        ki_a = 0.0
+        kd_a = ja*(lambda/2.0 + gs[ax]/phi)
+    else
+        kp_a = nan
+        ki_a = nan
+        kd_a = nan
+    end
+end
+
+## The rate loop of the detumble by B-dot (bdot_law 0 gyro, 1 magnetometer; 05_control.md bdot) about zero rate: the
+## averaged gain [N m s] of J w_dot = -gain w, status 0, and its delay [s]; the relay (2) and the generalised L1 law (3)
+## have no linear loop, status 3 (gain and delay nan). The torque of the dipole (k/|B|)(w x u) is -k (w - (w.u) u) while the
+## coils are on (the duty 1 - meas/period); its mean over the field's directions is MG_PROJ_AVG of k times the duty. The
+## delay is the loop's sample (the coil cycle, period [s]) as mg_rotor_delay, and the magnetometer's law adds half a period
+## (the field's difference over a period lags the rate by half of it).
+fn mg_detumble_loop(law: int in 0 .. 3, k: real[1] in 0 .. 1, period: real[1] in 0.001 .. 100, meas: real[1] in 0 .. 100) \
+        -> (status: int, gain: real[1], delay_s: real[1])
+    status = 0
+    gain = MG_PROJ_AVG*k*(1.0 - meas/period)
+    delay_s = mg_rotor_delay(period)
+    if law == 1
+        delay_s = delay_s + 0.5*period
+    end
+    if law >= 2
+        status = 3
+        gain = nan
+        delay_s = nan
+    end
+end

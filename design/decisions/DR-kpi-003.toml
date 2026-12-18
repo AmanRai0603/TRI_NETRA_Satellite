@@ -1,0 +1,29 @@
+schema = "trinetra-decision/1"
+id = "DR-kpi-003"
+decisions = []
+title = "The eclipse window"
+group = "kpi"
+parent = "p1k"
+owner_team = "kpi"
+status = "proposed"
+owner_question = 12
+owner_question_stage = "S13"
+items = ["S3"]
+context = "Every orbit-long scenario crosses eclipse and none judges the transition. The eclipse_s window exists (S11.10, metrics.rs:182-188) but no scenario uses it."
+current = "the eclipse_s window exists; no scenario uses it"
+choice = "The window is 60 s half width: eclipse_s:60, the samples within 60 s of each shadow change. S13.1 (the developer's proposal, unsigned)."
+rationale = "It is the half width DR-kpi-001 already names as its example; it holds the transient and little of the steady state."
+consequences = "A fine-hold scenario judges ape_los on eclipse_s:60 beside its whole-orbit window."
+sets = ["the scenarios' KPI windows, to be stated in S13.8 (S3); the change lands in its S13 step, none is made by this record"]
+revisit_when = "the transient is longer than 60 s in a flown run"
+signature = {}
+
+[[option]]
+name = "60 s half width"
+evidence = "TECHNICAL_ROADMAP S3; docs/S13_INVENTORY.md section 3 decision 12"
+rejected_because = ""
+
+[[option]]
+name = "300 s half width"
+evidence = "an orbit's eclipse is about 35 min"
+rejected_because = "includes the settled state and hides the transition"

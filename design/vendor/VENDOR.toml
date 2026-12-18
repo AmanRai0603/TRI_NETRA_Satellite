@@ -1,7 +1,7 @@
 # Third-party files the offline pages carry inside them (tools/pages.py inlines them; no page loads
 # anything from an outside host). Each is pinned by its SHA-256: `tools/pages.py check` refuses a
 # file that differs. To update one: fetch the release named here, put the files in place, record
-# the new version and hashes, and run the browser tests (tests/browser/files.test.mjs).
+# the new version and hashes, and run the browser tests (tests/test_pages.py, tests/browser/).
 # Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 
 [sqljs]

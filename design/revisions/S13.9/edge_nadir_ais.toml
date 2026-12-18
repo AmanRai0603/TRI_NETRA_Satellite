@@ -1,0 +1,85 @@
+schema = "adcs-campaign/1"
+id = "edge_nadir_ais"
+scenario = "nadir_hold_ais"
+case = "ais_3u"
+type = "edge"
+what = "every dispersion of the AIS nadir hold (the Monte Carlo's, none left out) at its low and high bound, one at a time, then, for each judged requirement, every dispersion at the corner the seeded search found adverse for it (S13.9, A9, DR-vv-006)"
+runs = 30                      # 2 x 13 dispersions, then 4 searched corners (one per judged requirement)
+duration_s = 11480.0           # two orbits (window: last orbit)
+seed = 20260934
+
+[search]                       # T2 and A9 (tools/sensitivity.py): the seed of the Morris trajectories and of the search's draws
+seed = 20260936
+
+[[dispersions]]
+kind = "inertia"
+frac = 0.10
+[[dispersions]]
+kind = "residual_dipole"
+lo = 0.5
+hi = 2.0
+[[dispersions]]
+kind = "cm_offset"
+lo = 0.5
+hi = 1.5
+[[dispersions]]
+kind = "solar_flux"
+lo = 70.0
+hi = 220.0
+[[dispersions]]
+kind = "kp"
+lo = 0.0
+hi = 6.0
+[[dispersions]]
+kind = "accommodation"
+lo = 0.7
+hi = 1.0
+[[dispersions]]
+kind = "reflectivity"
+lo = 0.3
+hi = 0.9
+[[dispersions]]
+kind = "initial_error_deg"
+lo = 5.0
+hi = 40.0
+[[dispersions]]
+kind = "arg_lat_deg"           # 0 and 360 deg are the same place: its bounds are one point, its interior the orbit
+[[dispersions]]
+kind = "inertia_products"
+lo = -0.05
+hi = 0.05
+[[dispersions]]
+kind = "epoch_days"
+lo = 0.0
+hi = 365.0
+[[dispersions]]
+kind = "ltan_h"
+lo = 5.5
+hi = 6.5
+[[dispersions]]
+kind = "alt_km"
+lo = 540
+hi = 560
+
+# A9 (DR-vv-006): adverse run 2n + j flies the corner the seeded search found for the j-th judged requirement; stated here
+# from results/SENSITIVITY.md (S13.9), never written by the tool
+
+[[adverse]]
+metric = "ape_los_last_orbit"
+source = "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260936, 200 runs of run 27, 177.573 deg against 118.635 at every upper bound; results/SENSITIVITY.md)"
+corner = { inertia = "lo", residual_dipole = "hi", cm_offset = "hi", solar_flux = "hi", kp = "hi", accommodation = "hi", reflectivity = "lo", initial_error_deg = "hi", arg_lat_deg = "hi", inertia_products = "hi", epoch_days = "hi", ltan_h = "lo", alt_km = "lo" }
+
+[[adverse]]
+metric = "ake_los_last_orbit"
+source = "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260936, 200 runs of run 28, 2.71778 deg against 0.958335 at every upper bound; results/SENSITIVITY.md)"
+corner = { inertia = "hi", residual_dipole = "lo", cm_offset = "lo", solar_flux = "hi", kp = "lo", accommodation = "lo", reflectivity = "lo", initial_error_deg = "lo", arg_lat_deg = "hi", inertia_products = "hi", epoch_days = "hi", ltan_h = "lo", alt_km = "hi" }
+
+[[adverse]]
+metric = "power_mean"
+source = "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260936, 200 runs of run 29, 1.5163 W against 1.51388 at every upper bound; results/SENSITIVITY.md)"
+corner = { inertia = "lo", residual_dipole = "hi", cm_offset = "hi", solar_flux = "hi", kp = "lo", accommodation = "hi", reflectivity = "lo", initial_error_deg = "hi", arg_lat_deg = "lo", inertia_products = "lo", epoch_days = "lo", ltan_h = "hi", alt_km = "hi" }
+
+[[adverse]]
+metric = "power_margin_last_orbit"
+source = "the corner the seeded search found (tools/sensitivity.py, S13.9: seed 20260936, 200 runs of run 30, 1.4855 W against 5.62766 at every upper bound; results/SENSITIVITY.md)"
+corner = { inertia = "lo", residual_dipole = "hi", cm_offset = "hi", solar_flux = "lo", kp = "hi", accommodation = "hi", reflectivity = "lo", initial_error_deg = "lo", arg_lat_deg = "hi", inertia_products = "hi", epoch_days = "lo", ltan_h = "lo", alt_km = "lo" }

@@ -2,9 +2,13 @@
 // assembled (every node file read, its standing and checks, the checks across nodes, the stages and
 // their signatures, what changed since the last release), and the actions that take it to a
 // release: a stage owner signs a stage, the lead seals the group (a frozen release file, every node
-// file stamped and sealed), re-issues a node (from the file as it is, or from any release), comments
-// on a node, and imports a node form (adcs-node-form/1) into a node file. They are structure actions
+// file stamped and sealed), re-issues a node (from the file as it is, or from any release), and comments
+// on a node. They are structure actions
 // (structure.js EXTRA): their impact is shown first, and each changes every file it touches or none.
+//
+// The 1.0 group page that drove them was removed in S8.16b. What stays: compare() and its body diff, which the shell's
+// Compare uses (design/js/compare.js); and the seal and re-issue, which tests/test_release.py runs under Node to write the
+// releases that tools/release.py and the library's check-release, verify-releases and check-folder are held to.
 //
 // A release file, releases/<group>-<version>.tnrel, keeps every node as it was sealed: its body
 // (the node file's rows but its status and history, as JSON text), whether it was sealed as
@@ -22,8 +26,6 @@ import { readDoc, check, evidenceDebt, standing } from "./node_model.js";
 import { CATALOG } from "./node_catalog.js";
 
 export const RELEASES = "releases";
-export const DELIVERIES = "deliveries";   // tools/delivery.py deliver writes <group>-<version>.delivery.json there
-export const FORM_SCHEMA = "adcs-node-form/1";
 const relFile = (g, v) => `${g}-${v}.tnrel`;
 const nodeFile = (id) => `${id}.node.tndb`;
 const DATA = new WeakMap();   // an action -> what was read for it (kept out of the action's record)
@@ -93,7 +95,7 @@ export function designContext(index) {
 }
 
 /** Every node of the group read and judged: { gid, G, nodes, cross, stages, releases, last, removed,
- *  structure, unreadable, lead, next, signatures, deliveries }. */
+ *  structure, unreadable, lead, next, signatures }. */
 export async function assemble(ws, gid) {
   const idx = await ws.refresh();
   const G = idx.groups.get(gid);
@@ -132,8 +134,7 @@ export async function assemble(ws, gid) {
   for (const x of nodes) x.since = !last ? "new" : !last.nodes.has(x.id) ? "new" : last.nodes.get(x.id).bodyFp === x.bodyFp ? "same" : "changed";
   const removed = last ? [...last.nodes.keys()].filter((id) => !nodes.some((x) => x.id === id)) : [];
   const structure = await integrity(ws.SQL, ws.root, { index: idx, scope: [gid] });
-  const deliveries = await listDeliveries(ws, gid, G, signatures);
-  return { gid, G, nodes, cross, stages, releases, last, removed, structure, unreadable, lead: leadOf(G), next: nextVersion(releases), signatures, deliveries };
+  return { gid, G, nodes, cross, stages, releases, last, removed, structure, unreadable, lead: leadOf(G), next: nextVersion(releases), signatures };
 }
 
 async function stageFingerprint(nodes) { return hashText(nodes.map((x) => `${x.id} ${x.bodyFp}`).sort().join("\n")); }
@@ -204,25 +205,6 @@ export async function listReleases(ws, gid) {
   return out.filter((r) => r.group === gid).sort((a, b) => versionOrder(a.version, b.version));
 }
 
-/** The deliveries of a group's releases (tools/delivery.py deliver), oldest first: { version, rec,
- *  fp (SHA-256 of the delivery's JSON), accepted: { by, at } | null }. An acceptance counts only when
- *  it is by a lead and names the release's fingerprint and the delivery's. */
-export async function listDeliveries(ws, gid, G = null, signatures = []) {
-  let ddir;
-  try { ddir = await subdir(ws.root, DELIVERIES); } catch (e) { return []; }
-  const out = [];
-  for await (const [n, h] of ddir.entries()) {
-    if (h.kind !== "file" || !n.startsWith(`${gid}-`) || !n.endsWith(".delivery.json")) continue;
-    const text = new TextDecoder().decode(await readBytes(ddir, n));
-    let rec; try { rec = JSON.parse(text); } catch (e) { continue; }
-    if (rec.group !== gid) continue;
-    const fp = await hashText(text);
-    const sig = [...signatures].reverse().find((s) => { if (s.role !== "accepted") return false; try { const st = JSON.parse(s.statement); return st.version === rec.version && st.fingerprint === rec.release_fingerprint && st.delivery === fp; } catch (e) { return false; } });
-    out.push({ version: rec.version, rec, fp, file: `${DELIVERIES}/${n}`, accepted: sig && (!G || isLead(G, sig.name)) ? { by: sig.name, at: sig.at } : null });
-  }
-  return out.sort((a, b) => versionOrder(a.version, b.version));
-}
-
 /** One release file: its row, its nodes, and the problems found re-checking its fingerprints. */
 export async function readRelease(SQL, bytes, name = "the release") {
   const c = checkBytes(SQL, bytes, { name, expectKind: "release" });
@@ -269,60 +251,6 @@ function bodyDiff(p, q) {
 /** The group now, in the shape compare() takes. */
 export function nowNodes(asm) { return new Map(asm.nodes.map((x) => [x.id, { bodyFp: x.bodyFp, body: x.body }])); }
 
-// ------------------------------------------------------------------ node forms (adcs-node-form/1)
-
-// written in two pieces: this module is inlined into a page, where the whole tag would end its script
-const FORM_OPEN = "<" + 'script type="application/json" id="adcs-node-form">', FORM_CLOSE = "</" + "script>";
-
-/** The JSON block of a node form's HTML; throws, saying why, when it is not one. */
-export function parseForm(html) {
-  const i = html.indexOf(FORM_OPEN);
-  if (i < 0) throw new Error(`holds no ${FORM_SCHEMA} block: it is not a node form`);
-  const j = html.indexOf(FORM_CLOSE, i + FORM_OPEN.length);
-  const f = JSON.parse(html.slice(i + FORM_OPEN.length, j));
-  if (f.schema !== FORM_SCHEMA) throw new Error(`its schema is ${JSON.stringify(f.schema)}, not ${FORM_SCHEMA}`);
-  return f;
-}
-
-/** The node fields a form's request proposes, in the node app's keys; inputs and test vectors
- *  mapped too (`sheetToId` turns the form's sheet ids into node ids). */
-export function formFields(f, sheetToId = (s) => s) {
-  const r = f.request || {}, p = r.proposed || {}, out = {};
-  const put = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== "" && v !== "[]") out[k] = typeof v === "string" ? v : String(v); };
-  const putJ = (k, v) => { if (Array.isArray(v) ? v.length : v && Object.keys(v).length) out[k] = JSON.stringify(v); };
-  put("identity.question", p.question); put("identity.note", p.note); putJ("identity.tags", p.tags || []);
-  const o = p.output || {};
-  put("output.symbol", o.symbol); put("output.quantity", o.type); put("output.unit", o.unit);
-  for (const k of ["lower", "upper"]) put(`output.${k}`, o[k] === "" || o[k] === undefined ? null : String(o[k]).replace(/\.0$/, ""));
-  put("output.reason_lower", o.reason_lower); put("output.reason_upper", o.reason_upper);
-  const rel = p.relation || {};
-  put("relation.expression", rel.expression); put("relation.source", rel.source); put("relation.why", rel.why); put("relation.how_to_read", rel.reading);
-  putJ("relation.derivation", (p.steps || []).map((s) => s.text).filter(Boolean));
-  putJ("assumptions", (p.assumptions || []).map((a) => ({ assumes: a.text || "", until: a.fails_when || "" })));
-  const kind = (f.node || {}).kind;
-  if (kind === "required") { put("requirement.sense", { "<=": "at_most", ">=": "at_least" }[p.sense]); put("requirement.value", p.value); }
-  else put("value.number", p.value);
-  const ev = p.evidence || {};
-  put("evidence.metric", ev.metric); putJ("evidence.rungs", ev.rungs || []);
-  const ex = p.explain || {};
-  for (const [k, v] of Object.entries(ex)) { if (Array.isArray(v)) putJ(`explain.${k}`, v); else put(`explain.${k}`, v); }
-  putJ("sources.new", (r.new_sources || []).map((s) => ({ id: s.id || "", title: s.title || "", where: s.where || "" })));
-  const d = r.derisk || {};
-  for (const k of ["area", "believed", "status", "tested", "now_know", "plan_change", "cost_k"]) put(`belief.${k}`, d[k]);
-  const o2 = r.other || {};
-  put("other.subject", o2.subject); put("other.description", o2.description);
-  const inputs = (p.inputs || []).filter((i) => i.from).map((i) => ({ name: i.binding || "", from_node: sheetToId(i.from), quantity: i.type || null, unit: null }));
-  const fixtures = (p.fixtures || []).map((x, k) => ({ name: x.label || `v${k + 1}`, inputs: x.inputs || {}, expected: x.expect, tolerance: x.tolerance, provenance: x.provenance || "", source: x.source || "", where: x.where || "" }));
-  const attachments = (r.attachments || []).filter((a) => String(a.data || "").startsWith("data:") && String(a.data).includes(",")).map((a) => {
-    const [head, body] = String(a.data).split(",", 2);
-    const bytes = head.includes(";base64") ? unb64(body) : new TextEncoder().encode(decodeURIComponent(body));
-    return { name: String(a.name || "attachment").replace(/[^A-Za-z0-9._-]/g, "_"), mime: a.type || head.slice(5).split(";")[0] || "application/octet-stream", bytes };
-  });
-  return { fields: out, inputs, fixtures, attachments, by: r.requested_by || "", team: r.team || "", type: r.type || "" };
-}
-
-const OUTSIDE = ["independent-derivation", "published-source", "independent-tool", "physical-bound"];
-
 // ------------------------------------------------------------------ the actions
 
 /** The release side of a design folder: read what an action needs, then plan or apply it through
@@ -334,11 +262,6 @@ export class Releases {
     const ws = this.ws;
     a.by = ws.who;
     const d = {};
-    if (a.type === "accept") {
-      d.asm = await assemble(ws, a.group);
-      d.release = d.asm.releases.find((r) => r.version === a.version) || null;
-      d.delivery = (await listDeliveries(ws, a.group, d.asm.G, d.asm.signatures)).find((x) => x.version === a.version) || null;
-    }
     if (a.type === "seal" || a.type === "signStage") {
       d.asm = await assemble(ws, a.group);
       if (a.type === "seal") {
@@ -354,7 +277,7 @@ export class Releases {
     } else {
       await ws.refresh();
     }
-    if (a.type === "reissue" || a.type === "import" || a.type === "comment") {
+    if (a.type === "reissue" || a.type === "comment") {
       d.file = "ok";
       try {
         const c = checkBytes(ws.SQL, await readBytes(await subdir(ws.root, NODES), nodeFile(a.id)), { name: `${NODES}/${nodeFile(a.id)}`, expectKind: "node" });
@@ -373,27 +296,6 @@ export class Releases {
       const r = rels.find((x) => x.version === a.from);
       d.release = r || null;
       d.body = r && r.nodes.has(a.id) ? r.nodes.get(a.id).body : null;
-    }
-    if (a.type === "import") {
-      // the form itself stays out of the action's record (its pick-lists are large): what it is about is kept
-      if (a.form) { d.formRaw = a.form; a.about = (a.form.node || {}).tree_id || null; a.request = (a.form.request || {}).type || null; delete a.form; }
-      else d.formRaw = (DATA.get(a) || {}).formRaw || {};
-      const sheetToId = new Map();
-      for (const G of ws.index.groups.values()) for (const n of G.nodes.values()) if (n.sheet) sheetToId.set(n.sheet, n.id);
-      d.form = formFields(d.formRaw, (s) => sheetToId.get(s) || s);
-      const raw = d.raw || new Map();
-      d.fill = []; d.skip = [];
-      for (const [k, v] of Object.entries(d.form.fields)) {
-        const have = raw.get(k);
-        if (have && String(have.o || "").startsWith("typed by") && have.v !== v) d.skip.push(k);
-        else if (have && have.v === v) continue;
-        else d.fill.push([k, v]);
-      }
-      d.addInputs = d.doc && !d.inputsOwnCount ? d.form.inputs : [];
-      const have = new Set(d.doc ? d.doc.fixtures.map((x) => x.name) : []);
-      d.addFixtures = d.form.fixtures.filter((x) => !have.has(x.name));
-      const pics = new Set(d.doc ? d.doc.attachments.map((x) => x.name) : []);
-      d.addPictures = d.form.attachments.filter((x) => !pics.has(x.name));
     }
     DATA.set(a, d);
     return d;
@@ -457,32 +359,6 @@ EXTRA.set("seal", {
         [stamp, `sealed by ${who} on ${at}`, x.confirmed ? "confirmed" : "unconfirmed", `sealed by ${who} on ${at}`, x.bodyFp, `sealed by ${who} on ${at}`]);
       db.run("UPDATE node SET state = 'sealed'");
     });
-  },
-});
-
-EXTRA.set("accept", {
-  summary: (a) => `accept the delivery of ${say(a)}`,
-  impact(index, a, { G, block, warn, info }) {
-    const d = DATA.get(a);
-    if (!d) { block("read the group first (Releases.plan)"); return; }
-    if (!isLead(G, a.by)) block(`only ${G.id}'s lead accepts its delivery: ${a.by} is not its lead (${d.asm.lead ? `the lead is ${d.asm.lead}` : "it has no lead yet"})`);
-    if (!d.release) { block(`${G.id} has no release ${a.version}`); return; }
-    if (d.release.problems.length) block(`${G.id} ${a.version} does not pass its own fingerprints: ${d.release.problems[0]}`);
-    if (!d.delivery) { block(`${G.id} ${a.version} has not been delivered yet: the developer side delivers it (tools/delivery.py deliver)`); return; }
-    const r = d.delivery.rec;
-    if (r.release_fingerprint !== d.release.fingerprint) block(`the delivery is of another ${G.id} ${a.version} than the release file holds: it is delivered again`);
-    if (r.tests && r.tests.passed === false) block(`the delivery's tests failed (${r.tests.command}): it cannot be accepted until they pass`);
-    if (r.tests && r.tests.passed === null) warn("the delivery's tests were not run: open the test app and see every vector pass before accepting");
-    if (d.delivery.accepted) block(`${G.id} ${a.version} is already accepted, by ${d.delivery.accepted.by}`);
-    const later = d.asm.releases.filter((x) => versionOrder(x.version, a.version) > 0);
-    if (later.length) warn(`${G.id} has a later release (${later.map((x) => x.version).join(", ")}): this acceptance is of ${a.version} only`);
-    info(`your signature in the group file: you opened ${r.test_app}, its ${r.code.test_vectors} test vector(s) pass, and ${G.id} ${a.version} is what the group meant to ship`);
-    info(`${r.nodes - r.confirmed} of ${r.nodes} node(s) are sealed UNCONFIRMED in it; accepting does not confirm them, it says the group ships as sealed`);
-  },
-  steps(ws, a, { g, who, at }) {
-    const d = DATA.get(a);
-    g((db) => db.run("INSERT INTO signature VALUES (?, ?, ?, ?)", ["accepted", who, at,
-      JSON.stringify({ statement: `accepted ${say(a)}`, version: a.version, fingerprint: d.release.fingerprint, delivery: d.delivery.fp })]));
   },
 });
 
@@ -556,45 +432,5 @@ EXTRA.set("comment", {
   steps(ws, a, { n, who, at }) {
     const id = `${a.group}-${at.replace(/[-:.TZ]/g, "").slice(0, 14)}-${Math.random().toString(36).slice(2, 6)}`;
     n(a.id, (db) => db.run("INSERT INTO comment VALUES (?, ?, ?, ?, ?, ?, 0)", [id, at, who, a.id, a.parent || null, a.body.trim()]));
-  },
-});
-
-EXTRA.set("import", {
-  summary: (a) => `import node form ${a.name || ""} into ${a.id}`.replace("  ", " "),
-  impact(index, a, { G, node, mine, block, warn, info }) {
-    const d = DATA.get(a);
-    if (!mine(a.id)) return;
-    if (a.about !== a.id) block(`the form is about ${a.about || "another node"}, not ${a.id}`);
-    if (a.request === "new") block("a request for a new node: add the node on the Map first, then import its form into it");
-    if (node(a.id).state === "sealed") block(`${a.id} is sealed: re-issue it first, then import`);
-    if (d.file !== "ok") block(`${NODES}/${nodeFile(a.id)} cannot be opened: re-issue it from a release first`);
-    if (!String(d.form.by).trim()) block("the form names nobody as its requester (P01): it cannot be taken in");
-    info(`${d.fill.length} field(s) filled from the form (marked as the form's, by ${d.form.by || "?"})`);
-    if (d.skip.length) warn(`${d.skip.length} field(s) its author has typed are kept, not replaced: ${d.skip.slice(0, 8).join(", ")}${d.skip.length > 8 ? ", …" : ""}`);
-    if (d.addInputs.length) info(`${d.addInputs.length} input(s) from the form`);
-    if (d.addFixtures.length) info(`${d.addFixtures.length} test vector(s) from the form`);
-    if (d.addPictures.length) info(`${d.addPictures.length} attachment(s) from the form`);
-    if (!d.fill.length && !d.addInputs.length && !d.addFixtures.length && !d.addPictures.length) block("the form adds nothing this node does not already have");
-  },
-  steps(ws, a, { n }) {
-    const d = DATA.get(a), origin = `form ${a.name || "node form"} (${d.form.by})`;
-    n(a.id, (db) => {
-      for (const [k, v] of d.fill) {
-        const [sec, ...rest] = k.split(".");
-        db.run("DELETE FROM content WHERE section = ? AND field = ?", [sec, rest.join(".")]);
-        db.run("INSERT INTO content VALUES (?, ?, ?, ?)", [sec, rest.join("."), v, origin]);
-      }
-      const sym = d.fill.find(([k]) => k === "output.symbol");
-      if (sym) {
-        const get = (k) => (d.fill.find(([x]) => x === k) || [null, d.doc.content[k] ?? null])[1];
-        const num = (x) => (x === null || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
-        db.run("DELETE FROM output");
-        db.run("INSERT INTO output VALUES (?, ?, ?, ?, ?, ?)", [sym[1], get("output.unit"), num(get("output.lower")), num(get("output.upper")), get("output.reason_lower"), get("output.reason_upper")]);
-      }
-      for (const i of d.addInputs) db.run("INSERT OR REPLACE INTO input VALUES (?, ?, ?, ?)", [i.name, i.from_node, i.quantity, i.unit]);
-      for (const x of d.addFixtures) db.run("INSERT INTO fixture VALUES (?, ?, ?, ?, ?, ?)", [x.name, JSON.stringify(x.inputs), x.expected === undefined || x.expected === null || x.expected === "" ? null : String(x.expected),
-        x.tolerance === undefined || x.tolerance === null || x.tolerance === "" ? null : Number(x.tolerance), JSON.stringify({ provenance: x.provenance, source: x.source, where: x.where }), OUTSIDE.includes(x.provenance) ? 1 : 0]);
-      for (const p of d.addPictures) db.run("INSERT INTO attachment VALUES (?, ?, ?, ?)", [p.name, p.mime, p.bytes.length, p.bytes]);
-    });
   },
 });

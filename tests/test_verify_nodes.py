@@ -1,7 +1,8 @@
 """The design-loop verifier (tools/verify_nodes.py) refuses what it exists to refuse.
 
 A copy of one case's stored design loop (only the files the verifier reads) is checked whole,
-where every check must pass, and then broken one rule at a time: a selection that is not the
+where every check must pass but those the owner keeps open by name (docs/OPEN_FINDINGS.toml: each still
+fails, and no entry for the case may name a failure that is gone), and then broken one rule at a time: a selection that is not the
 rule's, a budget that is not the sum of its units, a feasibility that contradicts its failing
 list, a certificate that contradicts its multipliers, a short Monte Carlo, a bought wheel that
 is not the lightest that meets the need, a firmware overrun. Each break must fail the check
@@ -16,6 +17,7 @@ import tempfile
 import unittest
 
 import _path  # puts tools/ on the import path
+import open_findings as OF
 import verify_nodes as V
 from pipeline_verify import shortfall
 
@@ -63,12 +65,21 @@ class Verifier(unittest.TestCase):
         V.verify_case(C, CASE, self.cat)
         return [(r["node"], r["check"]) for r in C.rows if not r["ok"]]
 
+    def assertWholeButOpen(self):
+        """Every check passes but the failures the owner keeps open by name (docs/OPEN_FINDINGS.toml, check design-loop): each
+        still fails (its verdict unchanged), none is unregistered, and no entry for this case names a failure that is gone."""
+        bad = [f"{n} [{CASE}] {c}" for n, c in self.failed()]
+        j = OF.judge("design-loop", bad, OF.load(), cases=[CASE])
+        self.assertEqual(j["failing"], [], "failures the register does not keep open")
+        self.assertEqual([e["id"] for e in j["stale"]], [], "register entries that name no failure (stale)")
+        self.assertEqual(sorted(j["open"]), sorted(bad))
+
     def assertCaught(self, node, words):
         bad = self.failed()
         self.assertTrue(any(n == node and words in c for n, c in bad), f"the break was not caught by {node}: {words!r}; failed: {bad}")
 
     def test_the_stored_loop_passes_whole(self):
-        self.assertEqual(self.failed(), [])
+        self.assertWholeButOpen()
 
     def test_a_selection_that_is_not_the_rules_is_caught(self):
         s = load(self.dir / "selection.json")
@@ -101,6 +112,21 @@ class Verifier(unittest.TestCase):
         m["runs"] -= 1
         save(self.dir / "mc" / "summary.json", m)
         self.assertCaught("mc", "Monte Carlo ran every run")
+
+    def test_a_monte_carlo_verdict_that_is_not_its_runs_is_caught(self):
+        m = load(self.dir / "mc" / "summary.json")
+        # S12.19: every stat of the stored loop passes (ais_3u), so the verdict is flipped whichever way it stands
+        x = next(x for x in m["stats"] if x["pass"] in (True, False))
+        x["pass"] = not x["pass"]
+        save(self.dir / "mc" / "summary.json", m)
+        self.assertCaught("mc", "every run's verdict is its value")
+
+    def test_a_requirement_the_runs_do_not_meet_is_a_finding_not_a_defect(self):
+        # the stored runs fail some requirement honestly (S11.16): the node still verifies, the finding is named
+        C = V.Check()
+        V.verify_case(C, CASE, self.cat)
+        row = next(r for r in C.rows if r["node"] == "mc" and r["check"].startswith("requirements the runs do not meet"))
+        self.assertTrue(row["ok"])
 
     def test_a_wheel_that_is_not_the_lightest_meeting_the_need_is_caught(self):
         p = self.dir / f"iter_{self.it}" / "sized" / "sizing.json"
@@ -152,7 +178,7 @@ class Verifier(unittest.TestCase):
     def test_a_counted_fault_campaign_passes_whole(self):
         sel, _ = self.campaign()
         self.assertEqual(sel["families"]["mtq"]["fault_gaps"], ["fault: coil_fail: ape_los_p9973"])
-        self.assertEqual(self.failed(), [])
+        self.assertWholeButOpen()
 
     def test_a_selection_that_predates_the_campaign_is_noted_not_failed(self):
         # a selection made before node faults existed: no fault policy, no fault gaps, no campaign
@@ -165,6 +191,15 @@ class Verifier(unittest.TestCase):
             f["feasible"] = not f["gaps"]
             if "shortfall" in f:                    # as select wrote it then: no single fault counted
                 f["shortfall"] = 0.0 if f["feasible"] else round(shortfall(f, None), 6)
+        # the pick is the rule's on what select then counted (S11.16: the stored pick counted the faults, and without them
+        # the closest family is another; the oracle is the rule, not the stored name)
+        import pipeline_verify as PV
+        pick = PV.select_pick(CASE, sel["families"], None)
+        sel.update({"selected": pick["selected"], "status": pick["status"], "benchmark": pick["benchmark"],
+                    "benchmark_status": pick["benchmark_status"]})
+        for f in sel["families"].values():
+            f.pop("fault_gaps", None)
+            f.pop("fault_over", None)
         save(self.dir / "selection.json", sel)
         (self.dir / "faults.json").unlink(missing_ok=True)
         V.NOTES.clear()

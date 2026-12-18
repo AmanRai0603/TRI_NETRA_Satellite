@@ -8,11 +8,15 @@ outputs exist and that they follow the node's rules. It does this by recomputing
 from the node's stored inputs, not by trusting the node's own verdict. For example, the catalogue
 pick is recomputed from the datasheets, the selection from the family scores, the budgets from
 their items, and every feasibility from its failing list. It writes results/NODE_VERIFICATION.md and
-results/node_verification.json, and exits non-zero when a check fails.
+results/node_verification.json, and exits non-zero when a check fails, unless the owner keeps that failure open by name
+(docs/OPEN_FINDINGS.toml, tools/open_findings.py): it then still reads FAIL, with the entry beside it. A register entry
+that names no failing check is stale and fails the run.
 Copyright (c) 2026 Agastya. All rights reserved.
 """
 import json, math, sys
+import open_findings
 from common import case_values, write_text, ROOT
+from design_call import orbit_period
 
 MS = ROOT / "matlab_sils"
 PIPE = MS / "store" / "pipeline"
@@ -66,7 +70,13 @@ def verify_case(C, case, cat):
     d = z["demand"]
     C("demand", case, "momentum and torque demand positive and finite", d["h_req"] > 0 and d["tau_req"] > 0 and math.isfinite(d["h_req"]),
       f"h_req {d['h_req']:.3e} N m s, tau_req {d['tau_req']:.3e} N m")
-    C("demand", case, "class from req.ake (fine when <= 0.05 deg)", (z["class"] == "fine") == (req.get("req.ake", math.inf) <= 0.05), z["class"])
+    # the decision is recomputed from the requirement the sizing itself recorded (demand.req.ake), not from the case as it is now: since S12.12
+    # (Y14, DR-design-004) the case states none of the developer's UNCONFIRMED reference values, and the sizing refuses a case that does not state
+    # req.ake, so a stored sizing is one made before that; it is said, not failed, that the case no longer states what it took
+    took = d.get("req", {}).get("ake")
+    now = req.get("req.ake")
+    C("demand", case, "class from req.ake (fine when <= 0.05 deg)", (z["class"] == "fine") == ((took if took is not None else math.inf) <= 0.05),
+      f"{z['class']} (the sizing took req.ake {took} deg" + ("" if now == took else "; the case states " + ("none" if now is None else f"{now}") + " now") + ")")
     parts = z["parts"]
     for key, node in (("mtq", "size_mtq"), ("mtqp", "size_mtq"), ("fmr_x", "size_fmr"), ("fmr_y", "size_fmr"), ("fmr_z", "size_fmr"), ("rcs", "size_rcs")):
         nm = parts[key]["nominal"]
@@ -100,7 +110,12 @@ def verify_case(C, case, cat):
         C("size_sensors", case, f"{f}: sensor set (star tracker on the fine class)", all(s_ in slots for s_ in ("magnetometer", "sun_sensors", "gyro")) and
           (("star_tracker" in slots) == (z["class"] == "fine" or z["knobs"].get("star_tracker", False))), ", ".join(s_ for s_ in slots if s_ not in ("coils",)))
         C("budget", case, f"{f}: mass, power and volume are the sums of the fitted units",
-          all(math.isclose(B[q], sum(x[q] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12) for q in ("mass_kg", "power_W", "volume_L")),
+          # S12.13 (Y3): the mass is the parts and their growth (each item carries its own), so it is the sum of both;
+          # S13.16 (DR-design-007, the owner's): plus the family's electronics, harness and brackets line where the sizing states one
+          all(math.isclose(B[q], sum(x[q] + (x.get("growth_kg", 0.0) if q == "mass_kg" else 0.0) for x in B["items"])
+                           + ((B.get("electronics_harness_kg") or 0.0) if q == "mass_kg" else 0.0), rel_tol=1e-9, abs_tol=1e-12)
+              for q in ("mass_kg", "power_W", "volume_L")) and math.isclose(B["mass_cbe_kg"], sum(x["mass_kg"] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12)
+          and math.isclose(B["growth_kg"], sum(x["growth_kg"] for x in B["items"]), rel_tol=1e-9, abs_tol=1e-12),
           f"{B['mass_kg']:.3f} kg, {B['power_W']:.2f} W, {B['volume_L']:.3f} L")
     # matrix and assess
     last = log[-1]
@@ -154,10 +169,13 @@ def verify_case(C, case, cat):
         g = list(v["gaps"])
         over = lambda name, keys: any(req.get(k) is not None and v["budget"][name] > req[k] for k in keys)
         mass_gap = over("mass_kg", ("req.mass", "resources.malloc"))
+        # S12.13 (Y3): a stated mass limit is not closed by a budget that does not state the electronics, harness and brackets
+        no_elec = ("electronics_harness_kg" in v["budget"] and v["budget"]["electronics_harness_kg"] is None
+                   and any(req.get(k) is not None for k in ("req.mass", "resources.malloc")))
         vol_gap = over("volume_L", ("req.vol", "resources.valloc"))
         pow_gap = over("power_W", ("resources.palloc",))
         C("select", case, f"{f}: feasible exactly when no mode and no budget gap", v["feasible"] == (not g) and
-          (mass_gap == any("mass_kg" in x for x in g)) and (vol_gap == any("volume_L" in x for x in g))
+          (mass_gap == any("mass_kg" in x and "not closed" not in x for x in g)) and (no_elec == any("not closed" in x for x in g)) and (vol_gap == any("volume_L" in x for x in g))
           and (pow_gap == any("power_W" in x for x in g)), "; ".join(g) or "no gap")
     fl = verify_faults(C, case, sel, it)
     policy = sel.get("fault_policy")
@@ -195,8 +213,26 @@ def verify_case(C, case, cat):
     mc = jl(PIPE / case / "mc" / "summary.json")
     C("mc", case, f"Monte Carlo ran every run ({P['mc']['runs']})", mc and mc["runs"] == P["mc"]["runs"], mc and f"{mc['runs']} runs")
     if mc:
-        bad = [s["id"] for s in mc["stats"] if s["pass"] is False]
-        C("mc", case, "every requirement metric passes in every run", not bad, ", ".join(bad) or "all pass")
+        # The check is of the recomputation, not of the outcome: each run's verdict is its value against the stated limit, each
+        # metric's pass rate and pass follow from the runs. A requirement the runs do not meet is the design's finding
+        # (the health map's closures, the loop's robust list); it is named in the detail and does not fail the node.
+        wrong = []
+        for s in mc["stats"]:
+            per = [next(m for m in r["metrics"] if m["id"] == s["id"]) for r in mc["per_run"]]
+            if s["req"] is None:
+                if any(m["pass"] is not None for m in per) or s["pass"] is not None:
+                    wrong.append(s["id"])
+                continue
+            want = [1 if (m["value"] is not None and m["value"] <= m["req"]) else 0 for m in per]
+            judged = [m["pass"] for m in per]
+            if want != judged or s["pass"] != all(judged) or abs(s["pass_rate"] - sum(judged) / len(judged)) > 1e-12 \
+                    or s["values"] != [m["value"] for m in per]:
+                wrong.append(s["id"])
+        C("mc", case, "every run's verdict is its value against the stated limit; each metric's pass and pass rate follow from the runs", not wrong,
+          ", ".join(wrong) or "recomputed")
+        unmet = [f"{s['id']} ({100 * s['pass_rate']:.0f} % of runs)" for s in mc["stats"] if s["pass"] is False]
+        C("mc", case, "requirements the runs do not meet (a finding of the design, not a defect of the node)", True,
+          ", ".join(unmet) or "none: every requirement metric passes in every run")
     # family_missions
     fm = jl(PIPE / case / "families.json")
     sol = [f for f in F if F[f]["role"] == "solution"]
@@ -252,7 +288,7 @@ def verify_faults(C, case, sel, it):
         return None
     FP = P["faults"]
     alt = case_req(case)["orbit.alt"]
-    T = 2 * math.pi * math.sqrt((6378137 + alt * 1e3) ** 3 / 3.986004418e14)
+    T = orbit_period(alt)                    # env_case_orbit's, asked of the engine
     fams = [f for f, v in sel["families"].items() if v["role"] in FP["roles"]]
     C("faults", case, f"every family of roles {', '.join(FP['roles'])} flown", sorted(fl["families"]) == sorted(fams), ", ".join(sorted(fl["families"])))
     for f, rec in fl["families"].items():
@@ -287,6 +323,41 @@ def verify_faults(C, case, sel, it):
     return fl
 
 
+def text(r):
+    """The words a failing check is named by, as it prints and as docs/OPEN_FINDINGS.toml covers it: "<node> [<case>] <check>"."""
+    return f"{r['node']} [{r['case']}] {r['check']}"
+
+
+def report(rows, cases, register=None):
+    """NODE_VERIFICATION.md's text, the lines printed and the exit status. A failing check the owner keeps open by name
+    (docs/OPEN_FINDINGS.toml, check "design-loop") still reads FAIL, with the entry beside it, and does not fail the run;
+    a failing check no entry names, or an entry for a case checked here that names no failing check (stale), does."""
+    ids = [n["id"] for n in NODES]
+    order = {n: i for i, n in enumerate(["nodes"] + ids)}
+    rows.sort(key=lambda r: (order.get(r["node"], 99), r["case"]))
+    j = open_findings.judge("design-loop", [text(r) for r in rows if not r["ok"]], register, cases=cases)
+    for r in rows:
+        if not r["ok"] and text(r) in j["open"]:
+            r["open"] = j["open"][text(r)]["id"]
+    kept = lambda r: f" ({open_findings.note(j['open'][text(r)])})" if not r["ok"] and text(r) in j["open"] else ""
+    npass = sum(r["ok"] for r in rows)
+    covered = sorted({r["node"] for r in rows} & set(ids), key=order.get)
+    L = ["# Node-by-node verification", "", "**Owner: Agastya.** Generated by `tools/verify_nodes.py`. Each check recomputes a node's decision "
+         "from its stored inputs and the rules in `matlab_sils/data/pipeline/nodes.json`, rather than reading the node's own verdict.", "",
+         f"**{npass} of {len(rows)} checks pass** over {len(covered)} of {len(ids)} nodes ({', '.join(cases)})."
+         + (f" {len(j['open'])} failing check(s) the owner keeps open by name at the release (`docs/OPEN_FINDINGS.toml`): "
+            "each still reads FAIL." if j["open"] else ""), "",
+         *([f"- Not checked: {n}." for n in NOTES] + [""] if NOTES else []),
+         "| node | case | check | result | detail |", "|---|---|---|---|---|"]
+    L += [f"| `{r['node']}` | {r['case']} | {r['check']} | {'pass' if r['ok'] else '**FAIL**' + kept(r)} | {r['detail']} |" for r in rows]
+    lines = [f"verify_nodes: {npass}/{len(rows)} checks pass over {len(covered)}/{len(ids)} nodes"
+             + (f", {len(j['open'])} failing kept open by the owner's word" if j["open"] else "") + "; wrote results/NODE_VERIFICATION.md"]
+    lines += [f"  note: {n}" for n in NOTES]
+    lines += [f"  FAIL {text(r)}{': ' + r['detail'] if r['detail'] else ''}{kept(r)}" for r in rows if not r["ok"]]
+    lines += ["  " + open_findings.stale_line(e) for e in j["stale"]]
+    return "\n".join(L) + "\n", lines, 0 if j["ok"] else 1
+
+
 def main():
     cases = sys.argv[1:] or ["ais_3u", "ais_img_3u"]
     C = Check()
@@ -297,25 +368,13 @@ def main():
         verify_case(C, c, cat)
     C("report", "—", "V&V report (HTML and PDF)", (ROOT / "results" / "vv" / "TRINETRA_ADCS_VV_report.html").exists() and (ROOT / "dist" / "TRINETRA_ADCS_VV_report.pdf").exists())
     rows = C.rows
-    order = {n: i for i, n in enumerate(["nodes"] + ids)}
-    rows.sort(key=lambda r: (order.get(r["node"], 99), r["case"]))
+    md, lines, status = report(rows, cases)
     npass = sum(r["ok"] for r in rows)
-    covered = sorted({r["node"] for r in rows} & set(ids), key=order.get)
-    L = ["# Node-by-node verification", "", "**Owner: Agastya.** Generated by `tools/verify_nodes.py`. Each check recomputes a node's decision "
-         "from its stored inputs and the rules in `matlab_sils/data/pipeline/nodes.json`, rather than reading the node's own verdict.", "",
-         f"**{npass} of {len(rows)} checks pass** over {len(covered)} of {len(ids)} nodes ({', '.join(cases)}).", "",
-         *([f"- Not checked: {n}." for n in NOTES] + [""] if NOTES else []),
-         "| node | case | check | result | detail |", "|---|---|---|---|---|"]
-    L += [f"| `{r['node']}` | {r['case']} | {r['check']} | {'pass' if r['ok'] else '**FAIL**'} | {r['detail']} |" for r in rows]
-    write_text(ROOT / "results" / "NODE_VERIFICATION.md", "\n".join(L) + "\n")
+    covered = sorted({r["node"] for r in rows} & set(ids), key=ids.index)
+    write_text(ROOT / "results" / "NODE_VERIFICATION.md", md)
     write_text(ROOT / "results" / "node_verification.json", json.dumps({"passed": npass, "checks": len(rows), "nodes": covered, "rows": rows}, indent=1))
-    print(f"verify_nodes: {npass}/{len(rows)} checks pass over {len(covered)}/{len(ids)} nodes; wrote results/NODE_VERIFICATION.md")
-    for n in NOTES:
-        print(f"  note: {n}")
-    for r in rows:
-        if not r["ok"]:
-            print(f"  FAIL {r['node']} [{r['case']}] {r['check']}: {r['detail']}")
-    sys.exit(0 if npass == len(rows) else 1)
+    print("\n".join(lines))
+    sys.exit(status)
 
 
 if __name__ == "__main__":

@@ -5,33 +5,38 @@ meta,meta.title,Title,,"3U AIS satellite — coarse pointing 10 deg, SSO dawn-du
 meta,meta.class,Satellite class,,cubesat_3u,,,,
 meta,meta.families,Families to search,,,,,,
 req,req.ape,Absolute pointing error (APE),Degree,10.0,,,,stated by the user: the AIS antenna needs only coarse nadir pointing
-req,req.ake,Absolute knowledge error (AKE),Degree,5.0,,,,"UNCONFIRMED · plan reference: half the APE, so knowledge never dominates the budget"
+req,req.ake,Absolute knowledge error (AKE),Degree,5.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
 req,req.rpe,Relative pointing error (RPE),Degree,,,,,
 req,req.pde,Pointing drift error (PDE),Degree,,,,,
 req,req.rks,Rate stability,DegreePerSecond,,,,,
 req,req.rke,Relative knowledge error (RKE),Degree,,,,,
-req,req.slew,Reference slew time,Second,,,,,
+req,req.slew,Reference slew time,Second,60.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
 req,req.settle,Settling time after a slew,Second,,,,,
 req,req.spo,Slews per orbit,Count,,,,,
 req,req.track,Target-tracking rate,DegreePerSecond,,,,,
-req,req.wmax,Maximum body rate,DegreePerSecond,,,,,
-req,req.detumble,Detumble time,Minute,284.0,,,,UNCONFIRMED · plan reference: three orbits (95.6 min each at 550 km) rounded as in the spec
-req,req.sunacq,Sun-acquisition time in safe mode,Minute,95.0,,,,UNCONFIRMED · plan reference: one orbit
+req,req.wmax,Maximum body rate,DegreePerSecond,2.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
+req,req.detumble,Detumble time,Minute,284.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
+req,req.sunacq,Sun-acquisition time in safe mode,Minute,,,,,"not stated: the developer's reference proposes a value (the proposal.req.sunacq row), which is not a requirement; a person states it (DR-design-004)"
 req,req.faults,Faults tolerated,Count,,,,,
 req,req.recover,Recovery time after a single fault,Minute,,,,,
 req,req.hsat,Momentum saturation margin,One,,,,,"fraction of the stored momentum left unused, 0 to 1"
-req,req.dump,Momentum dump interval,Hour,,,,,
+req,req.dump,Momentum dump interval,Hour,6.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
 req,req.mass,ADCS mass,Kilogram,1.6,,,,"set by the user (Agastya): the same ADCS budget in every 3U case, 1U of the 3U, 1.5-1.7 kg; 1.6 keeps 0.1 kg to the 1.7 ceiling"
-req,req.pavg,ADCS orbit-average power,Watt,0.5,,,,UNCONFIRMED · plan reference: leaves the AIS receiver its share of a 3U power budget
-req,req.ppk,ADCS peak power,Watt,1.5,,,,UNCONFIRMED · plan reference: all coils at full current
-req,req.vol,ADCS volume,Litre,1.0,,,,"set by the user (Agastya): 1U of the 3U is the ADCS"
+req,req.pavg,ADCS orbit-average power,Watt,2.0,,,,"stated by the user to match the design's draw with margin (worst scenario 1.96 W), 4 Dec 2026 (DR-design-004, owner question 24)"
+req,req.ppk,ADCS peak power,Watt,,,,,"not stated: the developer's reference proposes a value (the proposal.req.ppk row), which is not a requirement; a person states it (DR-design-004)"
+req,req.vol,ADCS volume,Litre,1.0,,,,set by the user (Agastya): 1U of the 3U is the ADCS
 req,req.prop,RCS propellant per year,Kilogram,,,,,
-mission,mission.life,Mission lifetime,Year,,,,,
-mission,mission.epoch,Launch epoch,Year,27.0,,,,"UNCONFIRMED · adcs_ref_c1: years after J2000.0, early 2027"
+req,req.temp_op,Operating temperature range,DegreeCelsius,,,,,"not stated: the range the ADCS must work over, lo to hi in the lo and hi columns; a person states it"
+req,req.cleanliness,Cleanliness class,Count,,,,,not stated: the cleanliness class the optics and the thrusters are held to (an ISO 14644-1 class number); a person states it
+req,req.leop_energy,Energy for the first acquisition,WattHour,,,,,not stated: the energy the ADCS may draw from separation to the first Sun or nadir acquisition; a person states it
+req,req.avail,Availability,One,,,,,"not stated: the fraction of the mission life the ADCS must be available, 0 to 1; a person states it"
+req,req.data,ADCS data volume,Megabyte,,,,,not stated: the telemetry and data volume the ADCS may produce a day; a person states it
+mission,mission.life,Mission lifetime,Year,3.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
+mission,mission.epoch,Launch epoch,Year,27.0,,,,"confirmed as stated by the user in session, 4 Dec 2026: years after J2000.0, early 2027 (2027.0)"
 mission,mission.duty,Fine-pointing duty cycle,One,,,,,"fraction of the orbit in fine pointing, 0 to 1"
-mission,mission.spd,Slews per day,Count,10.0,,,,UNCONFIRMED · adcs_ref_c1
-mission,mission.sangle,Reference slew angle,Degree,30.0,,,,UNCONFIRMED · adcs_ref_c1
-mission,mission.w0,Initial tumble rate after separation,DegreePerSecond,10.0,,,,UNCONFIRMED · adcs_ref_c1: tumble after separation
+mission,mission.spd,Slews per day,Count,10.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
+mission,mission.sangle,Reference slew angle,Degree,30.0,,,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24)"
+mission,mission.w0,Initial tumble rate after separation,DegreePerSecond,10.0,1,30,,"stated by the user in session, 4 Dec 2026, the developer's proposed value adopted (DR-design-004, owner question 24); the range lo raised from 0 to 1 deg/s because a 0 deg/s draw is degenerate (DR-gdn-002, owner question 19)"
 orbit,orbit.alt,Altitude,Kilometre,550.0,,,,stated by the user (Agastya): 550 km LEO
 orbit,orbit.inc,Inclination,Degree,97.593,,,,sun-synchronous at 550 km: asils.orbit.sso_inclination(550)
 orbit,orbit.ecc,Eccentricity,One,0.0,,,,UNCONFIRMED · adcs_ref_c1
@@ -59,14 +64,16 @@ resources,resources.malloc,Mass allocated to the ADCS,Kilogram,,,,,
 resources,resources.valloc,Volume allocated to the ADCS,Litre,,,,,
 resources,resources.vbus,Bus voltage,Volt,,,,,
 resources,resources.nif,OBC data interfaces offered,Count,,,,,OBC data interfaces offered to the ADCS
-power,power.area_px,Cell area on +X_B,SquareMetre,0.0,,,,"UNCONFIRMED · plan reference: no cells on the end faces"
-power,power.area_mx,Cell area on -X_B,SquareMetre,0.0,,,,"UNCONFIRMED · plan reference: no cells on the end faces"
+power,power.area_px,Cell area on +X_B,SquareMetre,0.0,,,,UNCONFIRMED · plan reference: no cells on the end faces
+power,power.area_mx,Cell area on -X_B,SquareMetre,0.0,,,,UNCONFIRMED · plan reference: no cells on the end faces
 power,power.area_py,Cell area on +Y_B,SquareMetre,0.029,,,,"UNCONFIRMED · plan reference: body-mounted cells on the four long faces of a 3U, 34 x 10 cm at 85 % packing"
-power,power.area_my,Cell area on -Y_B,SquareMetre,0.029,,,,"UNCONFIRMED · plan reference: as +Y_B"
-power,power.area_pz,Cell area on +Z_B,SquareMetre,0.029,,,,"UNCONFIRMED · plan reference: as +Y_B"
-power,power.area_mz,Cell area on -Z_B,SquareMetre,0.029,,,,"UNCONFIRMED · plan reference: as +Y_B"
-power,power.eff,Array-to-bus efficiency,One,0.25,,,,"UNCONFIRMED · plan reference: triple-junction cells (~28 %) through the power conversion (~90 %)"
-power,power.batt_wh,Battery capacity,WattHour,30.0,,,,"UNCONFIRMED · plan reference: a typical 3U battery pack"
+power,power.area_my,Cell area on -Y_B,SquareMetre,0.029,,,,UNCONFIRMED · plan reference: as +Y_B
+power,power.area_pz,Cell area on +Z_B,SquareMetre,0.029,,,,UNCONFIRMED · plan reference: as +Y_B
+power,power.area_mz,Cell area on -Z_B,SquareMetre,0.029,,,,UNCONFIRMED · plan reference: as +Y_B
+power,power.eff,Array-to-bus efficiency,One,0.25,,,,UNCONFIRMED · plan reference: triple-junction cells (~28 %) through the power conversion (~90 %)
+power,power.batt_wh,Battery capacity,WattHour,30.0,,,,UNCONFIRMED · plan reference: a typical 3U battery pack
 power,power.load_w,Platform load without the ADCS,Watt,2.5,,,,"UNCONFIRMED · plan reference: OBC, power system and radio standby"
-power,power.soc0,Battery state of charge at the start,One,1.0,,,,"UNCONFIRMED · plan reference: launched charged"
+power,power.soc0,Battery state of charge at the start,One,1.0,,,,UNCONFIRMED · plan reference: launched charged
 pointing,pointing.et,Thermal distortion contribution,Degree,,,,,
+proposal,proposal.req.sunacq,Sun-acquisition time in safe mode (the developer's proposal),Minute,95.0,,,,"UNCONFIRMED · plan reference: one orbit · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"
+proposal,proposal.req.ppk,ADCS peak power (the developer's proposal),Watt,1.5,,,,"UNCONFIRMED · plan reference: all coils at full current · the developer's proposal for the owner to state (DR-design-004, owner question 24); a proposal, never a requirement"

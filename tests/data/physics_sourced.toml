@@ -1,0 +1,490 @@
+# Written by tests/data/physics_sourced_make.py: read its docstring (it says where each expected value comes from).
+# [[fixture]]: a test vector of a relation of spec/plan/physics.toml from a source, run by tools/pcode.py fixtures.
+# [[mark]]: a relation with no fixture: 'unused' (no row uses it, owner decision 17, DR-vv-006) or 'owed' with its reason.
+# tests/test_physics_sourced.py holds each of the 39 to one of the three.
+
+[[fixture]]
+relation = "orbit::radius"
+label = "550 km altitude"
+inputs = { h = 550000.0 }
+expect = 6928137.0
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "vallado2013"
+where = "Vallado ch. 2, r = R_E + h for a circular orbit of altitude h over a spherical Earth of equatorial radius 6378.137 km (from memory, unverified)"
+
+[[fixture]]
+relation = "orbit::radius"
+label = "400 km altitude"
+inputs = { h = 400000.0 }
+expect = 6778137.0
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "vallado2013"
+where = "Vallado ch. 2, r = R_E + h (from memory, unverified)"
+
+[[fixture]]
+relation = "orbit::circular_period"
+label = "7000 km radius"
+inputs = { r = 7000000.0 }
+expect = 5828.516637686015
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "vallado2013"
+where = "Vallado ch. 2, T = 2 pi sqrt(a^3/mu), mu = 3.986004418e14 m^3/s^2 (WGS-84) (from memory, unverified)"
+
+[[fixture]]
+relation = "orbit::circular_period"
+label = "geostationary radius gives the sidereal day"
+inputs = { r = 42164170.0 }
+expect = 86164.0905
+tolerance = 1e-05
+provenance = "published-source"
+source = "vallado2013"
+where = "the sidereal day, 86164.0905 s (IERS), is the period at the geostationary radius 42164.17 km; the relation is evaluated outside its input range, as a published anchor (from memory, unverified)"
+
+[[fixture]]
+relation = "orbit::mean_motion"
+label = "95 min period"
+inputs = { t_orb = 5700.0 }
+expect = 0.0011023132117858924
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "vallado2013"
+where = "Vallado ch. 2, n = 2 pi / T (from memory, unverified)"
+
+[[fixture]]
+relation = "orbit::mean_motion"
+label = "the Earth's rotation rate from the sidereal day"
+inputs = { t_orb = 86164.0905 }
+expect = 7.2921159e-05
+tolerance = 1e-07
+provenance = "published-source"
+source = "vallado2013"
+where = "the Earth's rotation rate 7.2921159e-5 rad/s (IERS, WGS-84's omega is 7.292115e-5) is 2 pi over the sidereal day 86164.0905 s (from memory, unverified)"
+
+[[fixture]]
+relation = "orbit::circular_speed"
+label = "7000 km radius"
+inputs = { r = 7000000.0 }
+expect = 7546.053290107542
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "vallado2013"
+where = "Vallado ch. 2, v = sqrt(mu/r) (from memory, unverified)"
+
+[[fixture]]
+relation = "orbit::circular_speed"
+label = "geostationary radius gives 3.0747 km/s"
+inputs = { r = 42164170.0 }
+expect = 3074.66
+tolerance = 1e-05
+provenance = "published-source"
+source = "vallado2013"
+where = "3.0747 km/s is the geostationary speed every astrodynamics text gives; the relation is evaluated outside its input range as an anchor (from memory, unverified)"
+
+[[fixture]]
+relation = "env::max_magnetic_latitude"
+label = "inclination 97.8 deg"
+inputs = { i = 1.7069320084504542 }
+expect = 1.5707963267948966
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "the highest geomagnetic latitude of an orbit of inclination i is min(90 deg, min(i, 180 deg - i) + the dipole's tilt), the tilt acos(|g10|/B0) of IGRF-14 degree-1 coefficients at 2025.0 read from ppigrf 2.1.0's IGRF14.shc (g10, g11, h11 = -29350, -1410.3, 4545.5 nT) (from memory, unverified)"
+
+[[fixture]]
+relation = "env::max_magnetic_latitude"
+label = "inclination 51.6 deg"
+inputs = { i = 0.9005898940290741 }
+expect = 1.061345875438887
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "the highest geomagnetic latitude of an orbit of inclination i is min(90 deg, min(i, 180 deg - i) + the dipole's tilt), the tilt acos(|g10|/B0) of IGRF-14 degree-1 coefficients at 2025.0 read from ppigrf 2.1.0's IGRF14.shc (g10, g11, h11 = -29350, -1410.3, 4545.5 nT) (from memory, unverified)"
+
+[[fixture]]
+relation = "env::dipole_field_equator"
+label = "radius 6928.137 km"
+inputs = { r = 6928137.0 }
+expect = 2.3123756186845893e-05
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "the centred dipole's field at the magnetic equator B0 (a/r)^3, B0 = sqrt(g10^2 + g11^2 + h11^2) with IGRF-14 degree-1 coefficients at 2025.0 read from ppigrf 2.1.0's IGRF14.shc (g10, g11, h11 = -29350, -1410.3, 4545.5 nT), a = 6371.2 km (from memory, unverified)"
+
+[[fixture]]
+relation = "env::dipole_field_equator"
+label = "radius 7500.0 km"
+inputs = { r = 7500000.0 }
+expect = 1.8227369287168075e-05
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "the centred dipole's field at the magnetic equator B0 (a/r)^3, B0 = sqrt(g10^2 + g11^2 + h11^2) with IGRF-14 degree-1 coefficients at 2025.0 read from ppigrf 2.1.0's IGRF14.shc (g10, g11, h11 = -29350, -1410.3, 4545.5 nT), a = 6371.2 km (from memory, unverified)"
+
+[[fixture]]
+relation = "env::dipole_field_max"
+label = "radius 6928.137 km at 60.0 deg magnetic latitude"
+inputs = { r = 6928137.0, lambda_max = 1.0471975511965976 }
+expect = 4.168694430650026e-05
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "the dipole's field magnitude B0 (a/r)^3 sqrt(1 + 3 sin^2 lambda) at magnetic latitude lambda, with IGRF-14 degree-1 coefficients at 2025.0 read from ppigrf 2.1.0's IGRF14.shc (g10, g11, h11 = -29350, -1410.3, 4545.5 nT) (from memory, unverified)"
+
+[[fixture]]
+relation = "env::dipole_field_max"
+label = "radius 7500.0 km at 80.0 deg magnetic latitude"
+inputs = { r = 7500000.0, lambda_max = 1.3962634015954636 }
+expect = 3.604016441698874e-05
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "the dipole's field magnitude B0 (a/r)^3 sqrt(1 + 3 sin^2 lambda) at magnetic latitude lambda, with IGRF-14 degree-1 coefficients at 2025.0 read from ppigrf 2.1.0's IGRF14.shc (g10, g11, h11 = -29350, -1410.3, 4545.5 nT) (from memory, unverified)"
+
+[[fixture]]
+relation = "env::density_at"
+label = "at the table's 400 km node"
+inputs = { h = 400000.0, t_epoch = 820497600.0 }
+expect = 3.725e-12
+tolerance = 1e-09
+provenance = "published-source"
+source = "vallado2013"
+where = "Vallado table 8-4 (exponential atmosphere), 400 km row: rho0 = 3.725e-12 kg/m^3 (from memory, unverified); the design holds the same row, so this checks the evaluation and one row, not the whole table"
+
+[[fixture]]
+relation = "env::density_at"
+label = "420 km, 20 km into the 400 km band"
+inputs = { h = 420000.0, t_epoch = 820497600.0 }
+expect = 2.646595637742271e-12
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "vallado2013"
+where = "Vallado table 8-4, rho = rho0 exp(-(h - h0)/H) with the 400 km row (rho0 3.725e-12 kg/m^3, H 58.515 km) (from memory, unverified)"
+
+[[fixture]]
+relation = "env::solar_pressure"
+label = "2026.0 (the Earth-Sun distance from SOFA epv00: 0.983327 AU)"
+inputs = { t_epoch = 820497600.0 }
+expect = 4.694376807935761e-06
+tolerance = 0.0002
+provenance = "independent-tool"
+source = "kopp2011"
+where = "P = (S/c)(1 AU/d)^2 with S = 1360.8 W/m^2 (Kopp and Lean 2011) and d from pyerfa 2.0.1.5 erfa.epv00 (IAU SOFA) at JD 2461041.5; the tolerance 2e-4 is the low-precision series's (Vallado algorithm 29) against SOFA's, measured at 3.0e-5 and 1.6e-4 in the pressure at the two epochs, i.e. up to 8e-5 in the distance (from memory, unverified for the equation; the number from SOFA)"
+
+[[fixture]]
+relation = "env::solar_pressure"
+label = "2026.5 (the Earth-Sun distance from SOFA epv00: 1.016609 AU)"
+inputs = { t_epoch = 836276400.0 }
+expect = 4.3920302675410815e-06
+tolerance = 0.0002
+provenance = "independent-tool"
+source = "kopp2011"
+where = "P = (S/c)(1 AU/d)^2 with S = 1360.8 W/m^2 (Kopp and Lean 2011) and d from pyerfa 2.0.1.5 erfa.epv00 (IAU SOFA) at JD 2461224.125; the tolerance 2e-4 is the low-precision series's (Vallado algorithm 29) against SOFA's, measured at 3.0e-5 and 1.6e-4 in the pressure at the two epochs, i.e. up to 8e-5 in the distance (from memory, unverified for the equation; the number from SOFA)"
+
+[[fixture]]
+relation = "gnc::magnetic_torque"
+label = "0.01 A m^2 in 30 uT"
+inputs = { residual_dipole = 0.01, field = 3e-05 }
+expect = 3.0000000000000004e-07
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11 (disturbance torques), T = D B (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::magnetic_torque"
+label = "0.05 A m^2 in 45 uT"
+inputs = { residual_dipole = 0.05, field = 4.5e-05 }
+expect = 2.25e-06
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11, T = D B (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::total_disturbance_torque"
+label = "four terms"
+inputs = { aerodynamic = 2e-07, gravity_gradient = 1.5e-06, solar = 4e-08, magnetic = 3e-07 }
+expect = 2.04e-06
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11, the worst-case disturbance is the sum of the four torques (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::magnetorquer_dipole_required"
+label = "0.01 N m s in 20 uT over 600 s"
+inputs = { momentum = 0.01, field = 2e-05, dump_time = 600.0 }
+expect = 0.8333333333333334
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11, a torque rod dumping momentum H in time t in field B: M = H/(B t) (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::pointing_error_rss"
+label = "five terms"
+inputs = { terms = [0.001, 0.002, 0.0005, 0.0003, 0.0007] }
+expect = 0.002414539293529927
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11 (pointing budget), independent errors add as the root sum of squares (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::gravity_gradient_torque_worst"
+label = "6928 km, 0.01 and 0.04 kg m^2"
+inputs = { r = 6928137.0, i_max = 0.04, i_min = 0.01 }
+expect = 5.393875133268473e-08
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "Wertz (SMAD ch. 11), T_g = 3 mu/(2 r^3) |I_z - I_y| sin(2 theta), worst at theta = 45 deg (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::gravity_gradient_torque_worst"
+label = "7378 km, 0.2 and 0.05 kg m^2"
+inputs = { r = 7378137.0, i_max = 0.2, i_min = 0.05 }
+expect = 2.2329559128782242e-07
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "Wertz (SMAD ch. 11), T_g = 3 mu/(2 r^3) |I_z - I_y| sin(2 theta), theta = 45 deg (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::aero_torque"
+label = "rho 1e-12 at 7.6 km/s"
+inputs = { rho = 1e-12, v = 7600.0, c_d = 2.2, a_fr = 0.03, c_pa = 0.02 }
+expect = 3.8121599999999994e-08
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "Wertz (SMAD ch. 11), T_a = (1/2) rho C_d A v^2 (c_pa - c_g), the arm c_pa - c_g being the offset between the centre of pressure and of mass (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::aero_torque"
+label = "rho 5e-11 at 7.7 km/s"
+inputs = { rho = 5e-11, v = 7700.0, c_d = 2.0, a_fr = 0.1, c_pa = 0.05 }
+expect = 1.4822500000000003e-05
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "Wertz (SMAD ch. 11), T_a = (1/2) rho C_d A v^2 (c_pa - c_g) (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::solar_pressure_torque_at"
+label = "4.5e-6 Pa on 0.03 m^2, q 0.6"
+inputs = { p_srp = 4.539140207456453e-06, a_sun = 0.03, q = 0.6, c_ps = 0.02 }
+expect = 4.357574599158195e-09
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "Wertz (SMAD ch. 11), T_sp = (F_s/c) A_s (1 + q) cos(i) (c_ps - c_g) at normal incidence, F_s = 1360.8 W/m^2 (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::solar_pressure_torque_at"
+label = "q 0"
+inputs = { p_srp = 4.4e-06, a_sun = 0.5, q = 0.0, c_ps = 0.1 }
+expect = 2.2e-07
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "wertz1978"
+where = "Wertz (SMAD ch. 11), T_sp = P A_s (1 + q) (c_ps - c_g) (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::secular_momentum_per_orbit"
+label = "1e-6 N m over 5700 s"
+inputs = { tau_d = 1e-06, t_orb = 5700.0 }
+expect = 0.005699999999999999
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11, a constant torque tau over a time T gives the momentum tau T (angular impulse) (from memory, unverified)"
+
+[[fixture]]
+relation = "gnc::secular_momentum_per_orbit"
+label = "3e-7 N m over 6000 s"
+inputs = { tau_d = 3e-07, t_orb = 6000.0 }
+expect = 0.0018
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11, angular impulse tau T (from memory, unverified)"
+
+[[fixture]]
+relation = "mtq::dipole_to_reject"
+label = "1e-6 N m in 20 uT"
+inputs = { tau_d = 1e-06, b_min = 2e-05 }
+expect = 0.049999999999999996
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "SMAD ch. 11 (magnetic torquers), T = M B so M = T/B (from memory, unverified)"
+
+[[fixture]]
+relation = "mtq::torque_authority"
+label = "0.2 A m^2, 20 uT, 3 coils"
+inputs = { m_av = 0.2, b_min = 2e-05, n_mtq = 3 }
+expect = 4.000000000000001e-06
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "T = M B with the three axes covered (the field is only ever perpendicular to the dipole's component) (from memory, unverified)"
+
+[[fixture]]
+relation = "rw::bang_bang_peak_momentum"
+label = "I 0.042, 30 deg in 60 s"
+inputs = { i_max = 0.042, theta = 0.5235987755982988, t_slew = 60.0 }
+expect = 0.0007330382858376183
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "bang-bang slew (accelerate half, brake half): the peak rate is 2 theta/T so the peak momentum is I 2 theta/T; derived here from theta = tau (T/2)^2 / I (from memory, unverified)"
+
+[[fixture]]
+relation = "rw::bang_bang_peak_momentum"
+label = "I 1.0, 90 deg in 100 s"
+inputs = { i_max = 1.0, theta = 1.5707963267948966, t_slew = 100.0 }
+expect = 0.031415926535897934
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "peak momentum I 2 theta/T of a bang-bang slew (from memory, unverified)"
+
+[[fixture]]
+relation = "rw::bang_bang_peak_torque"
+label = "I 0.042, 30 deg in 60 s"
+inputs = { i_max = 0.042, theta = 0.5235987755982988, t_slew = 60.0 }
+expect = 2.4434609527920612e-05
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "bang-bang slew: theta = (1/2)(tau/I)(T/2)^2 * 2 so tau = 4 I theta/T^2 (SMAD ch. 18, reaction-wheel torque for a slew); derived here from the two constant-torque halves (from memory, unverified)"
+
+[[fixture]]
+relation = "rw::bang_bang_peak_torque"
+label = "I 1.0, 90 deg in 100 s"
+inputs = { i_max = 1.0, theta = 1.5707963267948966, t_slew = 100.0 }
+expect = 0.0006283185307179586
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "smad2011"
+where = "tau = 4 I theta/T^2 of a bang-bang slew (from memory, unverified)"
+
+[[fixture]]
+relation = "fmr::holding_power_laminar"
+label = "H 1 mN m s, bore 3 mm, loop 0.9 m"
+inputs = { h = 0.001, mu = 0.0024, l = 0.9, rho = 6440.0, d = 0.003, s = 0.022 }
+expect = 0.013531680703650656
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "idmas_v2"
+where = "derived here, not from the relation's text: the ring holds H at v = H/(2 rho A S); Hagen-Poiseuille's law dp = 128 mu L Q/(pi d^4) with Q = A v; the pump's power is dp Q (Hagen 1839 and Poiseuille 1840; from memory, unverified)"
+
+[[fixture]]
+relation = "fmr::holding_power_laminar"
+label = "H 10 mN m s, bore 10 mm, loop 1.2 m"
+inputs = { h = 0.01, mu = 0.0024, l = 1.2, rho = 6440.0, d = 0.01, s = 0.05 }
+expect = 0.0028293120549649077
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "idmas_v2"
+where = "derived here, not from the relation's text: the ring holds H at v = H/(2 rho A S); Hagen-Poiseuille's law dp = 128 mu L Q/(pi d^4) with Q = A v; the pump's power is dp Q (Hagen 1839 and Poiseuille 1840; from memory, unverified)"
+
+[[fixture]]
+relation = "fmr::pump_pressure_for_torque"
+label = "tau 1e-05 N m, loop 0.9 m, bore 3 mm"
+inputs = { tau = 1e-05, l = 0.9, s = 0.022, d = 0.003 }
+expect = 28.93726238034461
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "idmas_v2"
+where = "derived here, not from the relation's text: Newton's second law for the fluid column (dp A = rho A L dv/dt) with the torque the momentum H = 2 rho A v S's rate gives (the sizing's own definition of a ring's momentum; from memory, unverified)"
+
+[[fixture]]
+relation = "fmr::pump_pressure_for_torque"
+label = "tau 0.001 N m, loop 1.5 m, bore 8 mm"
+inputs = { tau = 0.001, l = 1.5, s = 0.1, d = 0.008 }
+expect = 149.2077591486519
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "idmas_v2"
+where = "derived here, not from the relation's text: Newton's second law for the fluid column (dp A = rho A L dv/dt) with the torque the momentum H = 2 rho A v S's rate gives (the sizing's own definition of a ring's momentum; from memory, unverified)"
+
+[[fixture]]
+relation = "ctl::settling_time_2pct"
+label = "w_n 0.1 rad/s, zeta 0.7"
+inputs = { w_n = 0.1, zeta = 0.7 }
+expect = 57.142857142857146
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "ogata2010"
+where = "Ogata, Modern Control Engineering, the 2 % settling time of a second-order system t_s = 4/(zeta w_n) (the envelope exp(-zeta w_n t) = 0.02 is at 3.91/(zeta w_n), which Ogata rounds to 4) (from memory, unverified)"
+
+[[fixture]]
+relation = "ctl::settling_time_2pct"
+label = "w_n 0.5 rad/s, zeta 0.5"
+inputs = { w_n = 0.5, zeta = 0.5 }
+expect = 16.0
+tolerance = 1e-09
+provenance = "independent-derivation"
+source = "ogata2010"
+where = "Ogata, Modern Control Engineering, the 2 % settling time of a second-order system t_s = 4/(zeta w_n) (the envelope exp(-zeta w_n t) = 0.02 is at 3.91/(zeta w_n), which Ogata rounds to 4) (from memory, unverified)"
+
+[[mark]]
+relation = "orbit::eclipse_fraction"
+status = "unused"
+why = "no row of the design uses it (the eclipse is the engine's, S12.15)"
+
+[[mark]]
+relation = "orbit::beta_angle"
+status = "unused"
+why = "no row of the design uses it (the beta angle is the engine's)"
+
+[[mark]]
+relation = "env::sun_distance_au"
+status = "unused"
+why = "no row of the design uses it (solar_pressure calls it, no row does)"
+
+[[mark]]
+relation = "mtq::coil_dipole"
+status = "unused"
+why = "no row of the design uses it"
+
+[[mark]]
+relation = "rw::cyclic_momentum_quarter_orbit"
+status = "unused"
+why = "no row of the design uses it"
+
+[[mark]]
+relation = "fmr::reynolds"
+status = "unused"
+why = "no row of the design uses it"
+
+[[mark]]
+relation = "fmr::conduction_pump_pressure"
+status = "unused"
+why = "no row of the design uses it"
+
+[[mark]]
+relation = "mission::closure"
+status = "unused"
+why = "no row of the design uses it"
+
+[[mark]]
+relation = "risk::highest_level"
+status = "owed"
+why = "a roll-up of the de-risking method (the highest open level is a maximum); ECSS-M-ST-80C names the levels, not this function, and no published test case exists"
+
+[[mark]]
+relation = "risk::net_closed"
+status = "owed"
+why = "the project's own bookkeeping (closed minus opened); the de-risking method is the project's, no outside source states it"
+
+[[mark]]
+relation = "risk::share_tested"
+status = "owed"
+why = "the project's own bookkeeping (1 - untested/total, undefined with none); the de-risking method is the project's, no outside source states it"
+

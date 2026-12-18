@@ -1,0 +1,9 @@
+{
+ "fingerprint": "d2c5488617206244e6ad0c77e9015e1c4d666d0069abff57c1b939b0452de57f",
+ "kdf_iterations": 600000,
+ "name": "Test Owner",
+ "nonce": "M1UkkShPQw7OGyTn",
+ "public_key": "ml/Evph1WOSzEVNHq4R7w3pbwtx+uPNWCZzkHOZB+ys=",
+ "salt": "W1QSLZrwSkP5LRfLSeXY8Q==",
+ "sealed_private": "1eEW5stcIRIjosX3YdcpmYA47AOtfE/4azrZSmBMoV0VbQLqD+hf2eUwiFI6SLhk"
+}

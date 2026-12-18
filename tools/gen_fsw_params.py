@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Generate the flight-software parameter and table sources from their single definitions.
 
-  fsw/params/params.toml      -> fsw/include/adcs_params.h, fsw/src/adcs_params.c, fsw-rs/src/params.rs
-  matlab_sils/data/igrf13coeffs.txt (IAGA) -> matlab_sils/data/igrf13.json, fsw/include/adcs_igrf13.h, fsw-rs/src/igrf13.rs,
-  fsw/pseudocode/02_igrf13.pc
+  fsw/params/params.toml      -> fsw/include/adcs_params.h, fsw/src/adcs_params.c, fsw-rs/src/params.rs,
+                                 matlab_sils/+asils/+fsw/params_decode.m (the MATLAB twin's decoder, S7.17)
+  matlab_sils/data/igrf13coeffs.txt (IAGA) -> matlab_sils/data/igrf13.json (the MATLAB twin's table)
+  (the flight software's and the engine's table, fsw/pseudocode/02_igrf13.pc, is the design's since S7.2b: the IGRF
+  node's data table, read by tools/readers.py with igrf_table below, written by tools/from_design.py and generated into
+  fsw/alg, fsw-rs/src/alg and adcs-sim-core/src/gen)
   fsw/params/modes (below)     -> the controller-state enumeration in both languages
 
 The config blob ("adcs-fswcfg/1"): b"ADCSCFG1" | u32 payload length | fields in table order,
@@ -69,7 +72,7 @@ def check_definition(P):
     return bad
 
 
-RULE_KEYS = ("min", "max", "positive", "mode", "upto", "when", "max_field", "diag_positive", "unit")
+RULE_KEYS = ("min", "max", "positive", "mode", "upto", "when", "max_field", "diag_positive", "unit", "span")
 
 # Every real parameter, whatever its own rules: finite, no larger than BIG and, when not zero, no
 # smaller than TINY. Values outside are valid IEEE numbers but no physical setting; products and
@@ -78,6 +81,16 @@ BIG, TINY = "1e15", "1e-30"
 # An axis or a quaternion (rule `unit`): its squared length within 2e-3 of 1 (or exactly 0 with
 # unit = "or_zero", for an axis a configuration leaves unset).
 UNIT_LO, UNIT_HI = "0.998", "1.002"
+
+
+def span_of(node):
+    """The first and last of a stated list node of the design (the rule `span`: env_flight_epoch_span, S12.4 E14), from
+    matlab_sils/data/stated.json, which tools/from_design.py writes from the design: the limits are the design's and are
+    written into the generated checks, not kept in params.toml."""
+    v = json.loads((ROOT / "matlab_sils" / "data" / "stated.json").read_text())["value"].get(node)
+    if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v) and v[0] < v[1]):
+        raise SystemExit(f"gen_fsw_params: span = {node!r}: the design states no list of two numbers (first < last) under that node (matlab_sils/data/stated.json)")
+    return float(v[0]), float(v[1])
 
 
 def rules(f):
@@ -94,6 +107,9 @@ def rules(f):
         out.append((f"{{x}} > {f['max']}", f"{{x}} > {f['max']}{'.0' if num and isinstance(f['max'], int) else ''}"))
     if f.get("positive"):
         out.append(("!({x} > 0.0)", "!({x} > 0.0)"))
+    if "span" in f:
+        lo, hi = span_of(f["span"])
+        out.append((f"{{x}} < {lo!r} || {{x}} > {hi!r}", f"{{x}} < {lo!r} || {{x}} > {hi!r}"))
     if f.get("mode") == "valid":
         out.append((f"{{x}} >= {len(MODES)}", f"{{x}} >= {len(MODES)}"))
     if f.get("mode") == "or_none":
@@ -207,6 +223,15 @@ def count(f):
 
 PAYLOAD = sum(SIZE[f["type"]] * count(f) for f in F)
 BLOB = 8 + 4 + PAYLOAD + 4
+
+
+def use(definition):
+    """Write from another definition of the same form (today's design's, tools/design_build.py
+    flight_layout) instead of fsw/params/params.toml."""
+    global P, F, PAYLOAD, BLOB
+    P, F = definition, definition["field"]
+    PAYLOAD = sum(SIZE[f["type"]] * count(f) for f in F)
+    BLOB = 8 + 4 + PAYLOAD + 4
 
 
 def c_header():
@@ -358,15 +383,69 @@ def rs_source():
     return "\n".join(L) + rs_validate()
 
 
+def m_source():
+    """The MATLAB twin's decoder (S7.17): the blob's bytes -> a struct of every field, by its name; a vector is a
+    column, a matrix [n, m] n rows of m (the layout's row-major order). Little-endian host (x86, ARM)."""
+    L = ["function p = params_decode(blob)",
+         "%PARAMS_DECODE  Decode an adcs-fswcfg/1 blob (uint8) into the flight software's parameters, by name.",
+         f"%   {HDR}",
+         "%   Refused (an error): bad magic, bad length, bad CRC-32 (IEEE 802.3) of the payload.",
+         "%   A vector is a column; a matrix [n, m] has n rows of m (the blob's row-major order).",
+         "%   Copyright (c) 2026 Agastya. All rights reserved.",
+         f"    PAYLOAD = {PAYLOAD}; BLOB = {BLOB};",
+         "    b = uint8(blob(:));",
+         "    if numel(b) < BLOB || ~isequal(char(b(1:8)'), 'ADCSCFG1')",
+         "        error('asils:fswcfg:magic', 'not an adcs-fswcfg/1 blob (bad magic or shorter than %d bytes)', BLOB);",
+         "    end",
+         "    if double(typecast(b(9:12), 'uint32')) ~= PAYLOAD",
+         "        error('asils:fswcfg:length', 'adcs-fswcfg/1: the payload is not %d bytes', PAYLOAD);",
+         "    end",
+         "    if crc32_(b(13:12 + PAYLOAD)) ~= double(typecast(b(13 + PAYLOAD:16 + PAYLOAD), 'uint32'))",
+         "        error('asils:fswcfg:crc', 'adcs-fswcfg/1: the payload fails its CRC-32');",
+         "    end",
+         "    p = struct();",
+         "    i = 13;"]
+    for f in F:
+        n, t, sh = count(f), f["type"], f.get("shape", [])
+        nb = SIZE[t] * n
+        rd = {"f64": f"double(typecast(b(i:i + {nb - 1}), 'double'))", "u32": f"double(typecast(b(i:i + {nb - 1}), 'uint32'))",
+              "u8": f"double(b(i:i + {nb - 1}))"}[t]
+        if len(sh) == 2:
+            rd = f"reshape({rd}, {sh[1]}, {sh[0]})'"
+        L.append(f"    p.{f['name']} = {rd}; i = i + {nb};")
+    L += ["end", "", "function c = crc32_(d)",
+          "%CRC32_  CRC-32 (IEEE 802.3, reflected, init and xorout 0xFFFFFFFF) of the bytes d, by its table.",
+          "    persistent T",
+          "    if isempty(T)",
+          "        T = zeros(256, 1);",
+          "        for n = 0:255",
+          "            c = n;",
+          "            for k = 1:8",
+          "                if bitand(c, 1), c = bitxor(floor(c / 2), 3988292384); else, c = floor(c / 2); end",
+          "            end",
+          "            T(n + 1) = c;",
+          "        end",
+          "    end",
+          "    c = 4294967295;",
+          "    for k = 1:numel(d)",
+          "        c = bitxor(T(bitand(bitxor(c, double(d(k))), 255) + 1), floor(c / 256));",
+          "    end",
+          "    c = bitxor(c, 4294967295);",
+          "end", ""]
+    return "\n".join(L)
+
+
 IGRF_SRC = ROOT / "matlab_sils" / "data" / "igrf13coeffs.txt"
 
 
-def igrf_table():
+def igrf_table(raw=None):
     """IGRF-13 from the IAGA coefficient file (igrf13coeffs.txt, as NOAA/NCEI distribute it): every
     DGRF/IGRF epoch, then 2025.0 = 2020.0 + 5 x the secular variation (the model's own definition of
-    its 2020-2025 field). Coefficients in file order: g10 g11 h11 g20 g21 h21 g22 h22 ..."""
+    its 2020-2025 field). Coefficients in file order: g10 g11 h11 g20 g21 h21 g22 h22 ...
+    raw: the file's bytes, when they come from elsewhere than the data folder (the design's IGRF
+    table, tools/design_build.py)."""
     import hashlib
-    raw = IGRF_SRC.read_bytes()
+    raw = IGRF_SRC.read_bytes() if raw is None else raw
     lines = raw.decode("ascii").splitlines()
     head = next((ln.split() for ln in lines if ln.startswith("g/h")), None)
     if head is None:
@@ -393,50 +472,19 @@ def igrf_json(d):
     return "{" + head + ', "epochs": [\n  ' + eps + "\n]}\n"
 
 
-def igrf():
-    d = igrf_table()
-    bad = check_igrf(d)
-    if bad:
-        raise SystemExit("gen_fsw_params: refused, matlab_sils/data/igrf13.json:\n  " + "\n  ".join(bad))
-    E = d["epochs"]
-    yrs = [e["year"] for e in E]
-    c = [f"/* adcs_igrf13.h -- IGRF-13 Gauss coefficients [nT], 5-year epochs {yrs[0]}-{yrs[-1]}, "
-         f"195 per epoch (degree 13). Generated by tools/gen_fsw_params.py from matlab_sils/data/igrf13coeffs.txt (IAGA). */",
-         "#ifndef ADCS_IGRF13_H", "#define ADCS_IGRF13_H", f"#define ADCS_IGRF_EPOCHS {len(E)}", "#define ADCS_IGRF_NCOEF 195",
-         f"static const double adcs_igrf_year[ADCS_IGRF_EPOCHS] = {{{', '.join(str(y) for y in yrs)}}};",
-         "static const double adcs_igrf_tab[ADCS_IGRF_EPOCHS][ADCS_IGRF_NCOEF] = {"]
-    for e in E:
-        c.append("    {" + ", ".join(repr(float(x)) for x in e["gh"]) + "},")
-    c += ["};", "#endif", ""]
-    r = ["//! IGRF-13 Gauss coefficients [nT], generated by tools/gen_fsw_params.py from matlab_sils/data/igrf13coeffs.txt (IAGA) -- do not edit.",
-         f"pub const EPOCHS: usize = {len(E)};", "pub const NCOEF: usize = 195;",
-         f"pub const YEAR: [f64; EPOCHS] = [{', '.join(repr(float(y)) for y in yrs)}];",
-         "pub const GH: [[f64; NCOEF]; EPOCHS] = ["]
-    for e in E:
-        r.append("    [" + ", ".join(repr(float(x)) for x in e["gh"]) + "],")
-    r += ["];", ""]
-    pc = ["## IGRF-13 Gauss coefficients [nT], 5-year epochs, 195 per epoch (degree 13): the table of",
-          "## fsw/include/adcs_igrf13.h and fsw-rs/src/igrf13.rs, for the pseudocode (02_time_frames_models.pc).",
-          "## Generated by tools/gen_fsw_params.py from matlab_sils/data/igrf13coeffs.txt (IAGA); do not edit.",
-          "module igrf13", "",
-          f"const IGRF_YEAR = [{', '.join(repr(float(y)) for y in yrs)}]",
-          "const IGRF_GH = ["]
-    pc += ["    [" + ", ".join(repr(float(x)) for x in e["gh"]) + "]" + ("," if k + 1 < len(E) else "") for k, e in enumerate(E)]
-    pc += ["]", ""]
-    return "\n".join(c), "\n".join(r), "\n".join(pc)
-
-
 def outputs():
     """Every generated file and its text; a definition that cannot be written is refused by name."""
     bad = check_definition(P)
     if bad:
         raise SystemExit("gen_fsw_params: refused, fsw/params/params.toml:\n  " + "\n  ".join(bad))
-    ch, rs, pc = igrf()
-    return [(ROOT / "matlab_sils" / "data" / "igrf13.json", igrf_json(igrf_table())),
+    d = igrf_table()
+    bad = check_igrf(d)
+    if bad:
+        raise SystemExit("gen_fsw_params: refused, matlab_sils/data/igrf13.json:\n  " + "\n  ".join(bad))
+    return [(ROOT / "matlab_sils" / "data" / "igrf13.json", igrf_json(d)),
             (ROOT / "fsw" / "include" / "adcs_params.h", c_header()), (ROOT / "fsw" / "src" / "adcs_params.c", c_source()),
             (ROOT / "fsw-rs" / "src" / "params.rs", rs_source()),
-            (ROOT / "fsw" / "include" / "adcs_igrf13.h", ch), (ROOT / "fsw-rs" / "src" / "igrf13.rs", rs),
-            (ROOT / "fsw" / "pseudocode" / "02_igrf13.pc", pc)]
+            (ROOT / "matlab_sils" / "+asils" / "+fsw" / "params_decode.m", m_source())]
 
 
 if __name__ == "__main__":

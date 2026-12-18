@@ -9,23 +9,40 @@ The export is generated, never edited: run this after changing a TOML file.
                                                  no TOML), change nothing, exit 1 if any does
 Copyright (c) 2026 Agastya. All rights reserved.
 """
-import json, sys, tomllib
-from common import write_text, ROOT
+import json, pathlib, sys, tomllib
+from common import write_text, ROOT, V1
 
-KINDS = [("parts", None), ("products", None), ("algorithms", None), ("scenarios", ROOT / "scenarios"),
-         ("campaigns", ROOT / "campaigns"), ("trades", ROOT / "trades"), ("modes", None), ("components", None)]
+KINDS = [("parts", None), ("products", None), ("algorithms", None), ("scenarios", V1 / "scenarios"),
+         ("campaigns", V1 / "campaigns"), ("trades", V1 / "trades"), ("modes", None), ("components", None)]
 
 
 def outputs():
     """Every generated JSON file and the text its TOML gives it."""
+    # a case a revision replaces (`replaces = true`, S11.10) is its file's, not the converted one's
+    revs = tomllib.loads((ROOT / "design" / "revisions_2_0.toml").read_text(encoding="utf-8"))["revision"]
+    replaced = {(x["kind"] + "s", pathlib.Path(x["file"]).stem) for r in revs for x in r.get("case", []) if x.get("replaces")}
     for kind, src in KINDS:
         out = ROOT / "matlab_sils" / "data" / kind
-        for f in sorted((src or ROOT / "catalogue" / kind).glob("*.toml")):
+        for f in sorted((src or V1 / "catalogue" / kind).glob("*.toml")):
+            if (kind, f.stem) in replaced:
+                continue
             d = tomllib.loads(f.read_text())
             key = d.get("part_number") or d.get("id") or f.stem
             yield f, out / f"{key}.json", json.dumps(d, indent=1, sort_keys=True) + "\n"
+    # the cases a developer's revision adds (`[[revision.case]]`, design/revisions_2_0.toml): their files are their source
+    folder = {"scenario": "scenarios", "campaign": "campaigns", "trade": "trades"}
+    latest = {}             # a later revision's file replaces an earlier one's for the same case (S13.4 replaces S12.12's mc_detumble_ais)
+    for r in tomllib.loads((ROOT / "design" / "revisions_2_0.toml").read_text(encoding="utf-8"))["revision"]:
+        for x in r.get("case", []):
+            if x["kind"] == "case":
+                continue        # a case is a CSV (adcs-case/1), flown from the design (tools/from_design.py), not a TOML to export
+            f = ROOT / x["file"]
+            d = tomllib.loads(f.read_text())
+            latest[ROOT / "matlab_sils" / "data" / folder[x["kind"]] / f"{d.get('id') or f.stem}.json"] = (f, json.dumps(d, indent=1, sort_keys=True) + "\n")
+    for dst, (f, text) in latest.items():
+        yield f, dst, text
     for name in ("families", "classes"):
-        f = ROOT / "catalogue" / f"{name}.toml"
+        f = V1 / "catalogue" / f"{name}.toml"
         yield f, ROOT / "matlab_sils" / "data" / f"{name}.json", json.dumps(tomllib.loads(f.read_text()), indent=1, sort_keys=True) + "\n"
 
 
@@ -35,7 +52,7 @@ def check():
     for src, dst, text in outputs():
         made.add(dst)
         if not dst.exists() or dst.read_text() != text:
-            bad.append(f"{dst.relative_to(ROOT)} differs from {src.relative_to(ROOT)}")
+            bad.append(f"{dst.relative_to(ROOT)} differs from {src.relative_to(V1) if src.is_relative_to(V1) else src.relative_to(ROOT)}")
     for kind, _ in KINDS:
         for j in sorted((ROOT / "matlab_sils" / "data" / kind).glob("*.json")):
             if j not in made:

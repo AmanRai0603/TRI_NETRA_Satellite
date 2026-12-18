@@ -34,7 +34,7 @@ function dir_out = write(rec, dir_out)
     end
     if isfield(rec, 'tau_rcs')
         for a = 1:3, C(end+1,:) = {sprintf('tau_rcs_%s_Nm', ax(a)), rec.tau_rcs(a,:)}; end %#ok<AGROW>
-        C = [C; {'prop_kg', rec.prop_kg; 'P_rcs_W', rec.P_rcs; 'n_rotors_isolated', rec.n_failed}];
+        C = [C; {'prop_kg', rec.prop_kg; 'P_rcs_W', rec.P_rcs; 'P_sens_W', rec.P_sens; 'n_rotors_isolated', rec.n_failed}];
         for a = 1:3, C(end+1,:) = {sprintf('sun_body_%s', ax(a)), rec.sun_body(a,:)}; end %#ok<AGROW>
     end
     C = [C; {'P_mtq_W', rec.P_mtq; 'P_rw_W', rec.P_rw; 'rho_kgm3', rec.rho; 'shadow_nu', rec.nu; 'P_gen_W', rec.P_gen; 'soc', rec.soc; ...
@@ -52,18 +52,36 @@ function dir_out = write(rec, dir_out)
         'duration_s', rec.P.sim.duration_s, 'dt_s', rec.P.sim.dt, 'wall_s', rec.wall_s, ...
         'orbit', struct('alt_km', rec.P.orbit.alt_km, 'inc_deg', rec.P.orbit.inc_deg, 'ltan_h', rec.P.orbit.ltan_h, ...
                         'raan_deg', rec.orbit.raan_rad*180/pi, 'period_s', rec.P.orbit.period_s, 'atmosphere', rec.P.orbit.atmos), ...
-        'boresight_body', rec.P.dev.boresight', 'metrics', rec.metrics);
+        'boresight_body', rec.P.dev.boresight', 'metrics', rec.metrics, ...
+        'frame', rec.frame);
+    % the flight software it flew: the twin's runtime over the design's algorithms (+asils/+alg), booted from the blob
+    % the engine builds for the same run (asils.config)
+    man.fsw = struct('impl', 'matlab (in-process: asils.fsw over +asils/+alg)', ...
+                     'build_id', ['asils-fsw/1.0.0 (adcs-fswcfg/1) alg ' asils.alg.alg_id()]);
     man.mode_log = rec.mode_log;
     % what it was flown from, so `adcs results stale` can judge it (asils.util.fingerprint)
     R = asils.util.root();
     cf = rec.P.case.file;
-    if ~exist(cf, 'file'), cf = fullfile(R, cf); end
+    if ~asils.util.hasinput(cf), cf = fullfile(R, cf); end
     rel = strrep(cf, '\', '/');
     rr = [strrep(R, '\', '/') '/'];
     if strncmp(rel, rr, numel(rr)), rel = rel(numel(rr)+1:end); end
     man.engine_source = asils.util.fingerprint('source');
+    ov = {};
+    if isfield(rec.P, 'overrides')
+        for i = 1:size(rec.P.overrides, 1), ov{end+1} = sprintf('%s=%s', rec.P.overrides{i, 1}, mat2str(rec.P.overrides{i, 2}, 17)); end %#ok<AGROW>
+    end
     man.inputs = struct('case_file', rel, 'case_fingerprint', asils.util.fingerprint('file', cf), ...
-                        'data_fingerprint', asils.util.fingerprint('data'), 'seed', rec.P.seed);
+                        'data_fingerprint', asils.util.fingerprint('data'), 'seed', rec.P.seed, 'overrides', {ov});
+    % flown from a design database (trinetra.run): which one, as the engine names it in its runs (its inputs' fingerprint,
+    % released version, toolbox and file name), and the generated code the twin flew
+    D = asils.util.design();
+    if ~isempty(D)
+        [~, n, e] = fileparts(D.file);
+        man.inputs.design = struct('fingerprint', asils.util.getf(D, 'inputs_fingerprint', ''), ...
+            'version', asils.util.getf(D, 'design_version', []), 'toolbox', asils.util.getf(D, 'toolbox', ''), 'file', [n e], ...
+            'content_fingerprint', asils.util.getf(D, 'fingerprint', ''), 'generated', asils.util.getf(D, 'generated', ''));
+    end
     fid = fopen(fullfile(dir_out, 'manifest.json'), 'w');
     fprintf(fid, '%s\n', jsonencode(man));
     fclose(fid);

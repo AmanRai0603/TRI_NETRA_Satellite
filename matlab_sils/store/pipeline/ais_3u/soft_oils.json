@@ -1,13 +1,13 @@
 {
- "_key": "adf04fa37d26640d",
+ "_key": "e63bb101f6a11046",
  "sils": {
   "rc": 0,
-  "wall_s": 1.1605360507965088,
+  "wall_s": 4.238339424133301,
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 52.291666666666664,
+    "value": 50.94166666666667,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -16,7 +16,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.1538490070367234,
+    "value": 0.1575691726230569,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -25,7 +25,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.1494049948133427,
+    "value": 0.15820904115670245,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -34,16 +34,16 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 0.1222025768547082,
+    "value": 1.7379008513347458,
     "unit": "W",
-    "req": 0.5,
+    "req": 2.0,
     "req_key": "req.pavg",
     "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 0.849531003739949,
+    "value": 3.788582382218059,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -62,17 +62,17 @@
   "oils": null,
   "fsw": {
    "impl": "c (in-process)",
-   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1)"
+   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e"
   }
  },
  "oils": {
   "rc": 0,
-  "wall_s": 1226.7246069908142,
+  "wall_s": 1057.0571777820587,
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 52.275,
+    "value": 45.175,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -81,7 +81,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.17563066770047323,
+    "value": 0.15109231439103962,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -90,7 +90,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.16778515041545217,
+    "value": 0.1492006303330885,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -99,16 +99,16 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 0.09756404098895205,
+    "value": 1.9911573779068372,
     "unit": "W",
-    "req": 0.5,
+    "req": 2.0,
     "req_key": "req.pavg",
     "pass": 1
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 0.8270937021415073,
+    "value": 3.6208591052534325,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -135,7 +135,7 @@
    {
     "id": "oils_worst_case_margin",
     "kind": "oils_deadline",
-    "value": 37.92008333333333,
+    "value": 27.928166666666666,
     "unit": "ms",
     "req": 0.0,
     "req_key": "oils",
@@ -154,13 +154,14 @@
     "deadline_frac": 0.5,
     "fixed_s": null
    },
+   "time_base": "qemu insn_count plugin (exact guest instructions)",
    "ticks": 172171,
    "overruns": 0,
    "control_period_s": 0.1,
    "exec_s": {
-    "mean": 0.0016408261538362811,
-    "p99": 0.006682299107142857,
-    "max": 0.006788072916666667
+    "mean": 0.0028609424013857944,
+    "p99": 0.012928824404761905,
+    "max": 0.013033020833333334
    },
    "bus_s": {
     "mean": 0.0011690000000026866,
@@ -168,39 +169,39 @@
     "max": 0.0011690000000000001
    },
    "latency_s": {
-    "mean": 0.002809826153836289,
-    "p99": 0.007851299107142858,
-    "max": 0.007957072916666667
+    "mean": 0.004029942401385695,
+    "p99": 0.014097824404761905,
+    "max": 0.014202020833333334
    },
    "worst_latency_s": {
-    "mean": 0.0038443218461380905,
-    "p99": 0.01191067857142857,
-    "max": 0.012079916666666668
+    "mean": 0.005796507842217333,
+    "p99": 0.02190511904761905,
+    "max": 0.022071833333333336
    },
    "instructions": {
-    "mean": 220527.03507559345,
-    "p99": 898101.0,
-    "max": 912317.0
+    "mean": 384510.6587462465,
+    "p99": 1737634.0,
+    "max": 1751638.0
    },
-   "cpu_load_mean": 0.01640826153836281,
-   "cpu_load_max": 0.06788072916666667,
-   "deadline_margin_min_s": 0.09204292708333334,
+   "cpu_load_mean": 0.028609424013857944,
+   "cpu_load_max": 0.13033020833333334,
+   "deadline_margin_min_s": 0.08579797916666668,
    "deadline_s": 0.05,
-   "worst_case_margin_s": 0.03792008333333333
+   "worst_case_margin_s": 0.027928166666666667
   },
   "fsw": {
    "impl": "virtual OBC: QEMU mps2-an386 Cortex-M4F, obc_qemu.elf",
-   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) via adcs-link/1"
+   "build_id": "trinetra-fsw-c/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e via adcs-link/1"
   }
  },
  "oils_rs": {
   "rc": 0,
-  "wall_s": 1274.5980010032654,
+  "wall_s": 1114.10959482193,
   "metrics": [
    {
     "id": "detumble_time",
     "kind": "time_to_rate",
-    "value": 52.275,
+    "value": 45.175,
     "unit": "min",
     "req": 284.0,
     "req_key": "req.detumble",
@@ -209,7 +210,7 @@
    {
     "id": "ape_los_p9973",
     "kind": "ape_los",
-    "value": 0.1601471787736618,
+    "value": 0.13465529466319318,
     "unit": "deg",
     "req": 10.0,
     "req_key": "req.ape",
@@ -218,7 +219,7 @@
    {
     "id": "ake_los_p9973",
     "kind": "ake_los",
-    "value": 0.15724177058791677,
+    "value": 0.13094708250207138,
     "unit": "deg",
     "req": 5.0,
     "req_key": "req.ake",
@@ -227,16 +228,16 @@
    {
     "id": "power_mean",
     "kind": "power_mean",
-    "value": 0.0981940706778206,
+    "value": 2.011674973653926,
     "unit": "W",
-    "req": 0.5,
+    "req": 2.0,
     "req_key": "req.pavg",
-    "pass": 1
+    "pass": 0
    },
    {
     "id": "power_peak",
     "kind": "power_peak",
-    "value": 0.8269661459407383,
+    "value": 4.318737080603719,
     "unit": "W",
     "req": null,
     "req_key": "",
@@ -263,7 +264,7 @@
    {
     "id": "oils_worst_case_margin",
     "kind": "oils_deadline",
-    "value": 36.11069047619048,
+    "value": 20.05079761904762,
     "unit": "ms",
     "req": 0.0,
     "req_key": "oils",
@@ -282,13 +283,14 @@
     "deadline_frac": 0.5,
     "fixed_s": null
    },
+   "time_base": "qemu insn_count plugin (exact guest instructions)",
    "ticks": 172171,
    "overruns": 0,
    "control_period_s": 0.1,
    "exec_s": {
-    "mean": 0.002043370013021415,
-    "p99": 0.007858482142857143,
-    "max": 0.007918943452380952
+    "mean": 0.003826550875258026,
+    "p99": 0.01789375744047619,
+    "max": 0.017956376488095237
    },
    "bus_s": {
     "mean": 0.0011690000000026866,
@@ -296,29 +298,29 @@
     "max": 0.0011690000000000001
    },
    "latency_s": {
-    "mean": 0.0032123700130213964,
-    "p99": 0.009027482142857143,
-    "max": 0.009087943452380952
+    "mean": 0.00499555087525808,
+    "p99": 0.01906275744047619,
+    "max": 0.019125376488095237
    },
    "worst_latency_s": {
-    "mean": 0.00448839202083426,
-    "p99": 0.013792571428571428,
-    "max": 0.013889309523809523
+    "mean": 0.007341481400412957,
+    "p99": 0.029849011904761906,
+    "max": 0.029949202380952382
    },
    "instructions": {
-    "mean": 274628.92975007405,
-    "p99": 1056180.0,
-    "max": 1064306.0
+    "mean": 514288.43763467716,
+    "p99": 2404921.0,
+    "max": 2413337.0
    },
-   "cpu_load_mean": 0.02043370013021415,
-   "cpu_load_max": 0.07918943452380951,
-   "deadline_margin_min_s": 0.09091205654761905,
+   "cpu_load_mean": 0.03826550875258026,
+   "cpu_load_max": 0.17956376488095235,
+   "deadline_margin_min_s": 0.08087462351190478,
    "deadline_s": 0.05,
-   "worst_case_margin_s": 0.03611069047619048
+   "worst_case_margin_s": 0.02005079761904762
   },
   "fsw": {
    "impl": "virtual OBC: QEMU mps2-an386 Cortex-M4F, obc_qemu_rs.elf",
-   "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) via adcs-link/1"
+   "build_id": "trinetra-fsw-rs/1.0.0 (adcs-fswcfg/1) alg 44124c720e6d1b6e via adcs-link/1"
   }
  }
 }

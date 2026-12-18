@@ -12,12 +12,12 @@ Two workshops share one building. In the drawing office, engineers draw and sign
 
 | You are | You change | Where | How it is checked |
 |---|---|---|---|
-| A node's author | the node's content: question, relation, value, test vectors, explanation, belief record | TRI-NETRA Node (`docs/NODE_APP.md`) | the live checks on Review; a second engineer signs it as checked |
-| A stage owner | the signature on your stage | TRI-NETRA Group, Assemble | the signature covers the stage as it is |
-| A group lead | the group's structure, its people and contracts; its releases | TRI-NETRA Group (`docs/GROUP_APP.md`) | every action's impact check; `tools/group.py check`; the seal |
+| A node's author | the node's content: question, relation, value, test vectors, explanation, belief record | the application, Node: *Write this node* (`design/manual/07_application.md`) | the checks as you type; a second engineer signs it as checked |
+| A stage owner | the signature on your stage | the application | the signature covers the stage as it is |
+| A group lead | the group's structure, its people and contracts; its releases | the application, System | every change's impact check; the seal; `tools/release.py check` |
 | The developer team | the code, the tools, the data, the apps, the manuals | this repository, by pull request | `python3 tools/check_all.py` and CI |
 
-A team member who has no node or group to write in asks for a change with a node form (`spec/manual/user/04_asking_for_changes.md`); the group app imports node forms into node files.
+A team member who has no node or group to write in asks the group lead who owns the node for a change (`spec/manual/user/04_asking_for_changes.md`).
 
 ## In the repository
 
@@ -35,3 +35,31 @@ A team member who has no node or group to write in asks for a change with a node
 3. **Every formula lives in one place** (the physics in `spec/physics/`, translated by `tools/pcode.py`; the flight algorithms in `fsw/pseudocode/`, held to C and Rust).
 4. **A refusal is never a substitution.** A value that cannot be used is refused by name, never clamped, defaulted or guessed.
 5. **What is not known is shown, not hidden.** A gap stays a visible gap, with its owner team, until a person fills it.
+
+## Toward 2.0.0
+
+The repository is moving to hold **code only** (`docs/PLAN_2_0.md`). Until the switch-over (S10), the rules above
+stay in use. These hold already, and become the only rules after it:
+
+- **The code's rules** are in `docs/CODE_ARCHITECTURE.md` §4:
+  - refuse, never guess;
+  - never edit a generated file;
+  - the twin moves with the engine;
+  - every toolbox formula is traced;
+  - an expected value never comes from the code under test;
+  - **no design in code**;
+  - an application release gives the released design's answers unchanged;
+  - a part calls only the parts below it.
+- **The design's rules** are `design/rules_2_0.toml` (R01–R16). Each becomes a check in the one library (S2) and is
+  described for people in `docs/OPERATING_2_0.md`.
+- **The roles** are programme manager, system engineer, subsystem engineer (today's *lead*), node engineer
+  (today's *author*), checker and developer (`docs/GLOSSARY.md`, "The words of 2.0.0").
+- **The design data in this repository** (`spec/`, `catalogue/`, `scenarios/`, `campaigns/`, `trades/`,
+  `matlab_sils/cases`, `fsw/params/`, the flight algorithms in `fsw/pseudocode/03`–`09`) is frozen at S3. After
+  that, until the switch-over (S19, after 2.0.0), the developer changes the design in the database and the code
+  in parallel: a revision of the database with its source, and the generated code regenerated in the same commit
+  (`tools/from_design.py`, `tools/flight_build.py`), marked as not yet signed by a person. From S19 it changes
+  only in the application, by its owners (docs/PLAN_2_0.md, "Who may change the design").
+- **A design names the toolbox and the application it needs** (`design_inputs.TOOLBOX`, `meta.needs_application`).
+  When you change what a design's relations may call, raise the toolbox version in
+  `engine/crates/adcs-sim/src/source.rs`, `tools/design_inputs.py` and `python/trinetra_adcs/design.py` together.

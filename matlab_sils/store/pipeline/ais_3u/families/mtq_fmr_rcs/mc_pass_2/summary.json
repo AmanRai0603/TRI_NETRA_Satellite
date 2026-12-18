@@ -1,0 +1,1117 @@
+{
+ "schema": "adcs-campaign-result/1",
+ "id": "mc_dispatch_ais_3u",
+ "case": "ais_3u",
+ "runs": 12,
+ "failed_runs": 0,
+ "dispersions": [
+  "inertia",
+  "residual_dipole",
+  "ltan_h",
+  "alt_km",
+  "cm_offset",
+  "solar_flux",
+  "kp",
+  "accommodation",
+  "reflectivity",
+  "arg_lat_deg",
+  "inertia_products",
+  "epoch_days"
+ ],
+ "stats": [
+  {
+   "id": "detumble_time",
+   "unit": "min",
+   "req": 284.0,
+   "values": [
+    3.0083333333333333,
+    1.4083333333333334,
+    5.091666666666667,
+    2.725,
+    9.658333333333333,
+    2.908333333333333,
+    2.058333333333333,
+    2.341666666666667,
+    8.358333333333333,
+    2.808333333333333,
+    5.441666666666666,
+    5.691666666666666
+   ],
+   "mean": 4.291666666666667,
+   "std": 2.603853011414144,
+   "min": 1.4083333333333334,
+   "max": 9.658333333333333,
+   "n_valid": 12,
+   "n_failed_runs": 0,
+   "pass_rate": 1.0,
+   "pass": true,
+   "level": null
+  },
+  {
+   "id": "ape_los_p9973",
+   "unit": "deg",
+   "req": 10.0,
+   "values": [
+    0.14246369079975285,
+    0.23239932780058542,
+    0.4271111310155255,
+    0.3600948674828921,
+    0.5463276349971598,
+    0.3607726725718951,
+    0.3310015340733729,
+    0.3075143759103356,
+    0.2825766665683227,
+    0.17386972412566384,
+    0.24889320883629637,
+    0.4351682232219344
+   ],
+   "mean": 0.3206827547836447,
+   "std": 0.1154067157120567,
+   "min": 0.14246369079975285,
+   "max": 0.5463276349971598,
+   "n_valid": 12,
+   "n_failed_runs": 0,
+   "pass_rate": 1.0,
+   "pass": true,
+   "level": null
+  },
+  {
+   "id": "ake_los_p9973",
+   "unit": "deg",
+   "req": 5.0,
+   "values": [
+    0.1400438834854801,
+    0.2307877843344114,
+    0.42381190590171697,
+    0.35827142425130465,
+    0.5398888913660782,
+    0.3544721674370773,
+    0.3262022463054968,
+    0.31145596032342765,
+    0.2775787679306212,
+    0.17384145420393637,
+    0.24190464670484135,
+    0.43226898566373506
+   ],
+   "mean": 0.31754400982567726,
+   "std": 0.11442674055652385,
+   "min": 0.1400438834854801,
+   "max": 0.5398888913660782,
+   "n_valid": 12,
+   "n_failed_runs": 0,
+   "pass_rate": 1.0,
+   "pass": true,
+   "level": null
+  },
+  {
+   "id": "power_mean",
+   "unit": "W",
+   "req": 2.0,
+   "values": [
+    1.7098563963035536,
+    1.804547738207115,
+    1.752411120244878,
+    1.7216659678502746,
+    1.7314155681786225,
+    1.7128506871108948,
+    1.733633970589818,
+    1.7772000979349778,
+    1.8046501029039088,
+    1.7225546146842656,
+    1.7947842140813988,
+    1.731427232489497
+   ],
+   "mean": 1.7497498092149337,
+   "std": 0.03595255161232665,
+   "min": 1.7098563963035536,
+   "max": 1.8046501029039088,
+   "n_valid": 12,
+   "n_failed_runs": 0,
+   "pass_rate": 1.0,
+   "pass": true,
+   "level": null
+  },
+  {
+   "id": "power_peak",
+   "unit": "W",
+   "req": null,
+   "values": [
+    5.017261462919249,
+    6.012644544026257,
+    5.683474668343976,
+    5.963672537147637,
+    4.931310024263447,
+    5.425584702532291,
+    3.9541177732508497,
+    4.6,
+    5.593808995286878,
+    5.148354788800212,
+    4.794175925379811,
+    5.633135657482722
+   ],
+   "mean": 5.229795089952778,
+   "std": 0.6064376436587929,
+   "min": 3.9541177732508497,
+   "max": 6.012644544026257,
+   "n_valid": 12,
+   "n_failed_runs": 0,
+   "pass_rate": null,
+   "pass": null,
+   "level": null
+  },
+  {
+   "id": "propellant",
+   "unit": "g",
+   "req": null,
+   "values": [
+    0.07408576168164714,
+    0.052166366711147084,
+    0.09570815281756687,
+    0.06305837584748067,
+    0.1140903551310042,
+    0.08309076265934084,
+    0.10496004339322372,
+    0.08499201262397384,
+    0.08093624870974613,
+    0.08735797313970191,
+    0.09275690432253361,
+    0.07465106310630569
+   ],
+   "mean": 0.08398783501197264,
+   "std": 0.01710559520629875,
+   "min": 0.052166366711147084,
+   "max": 0.1140903551310042,
+   "n_valid": 12,
+   "n_failed_runs": 0,
+   "pass_rate": null,
+   "pass": null,
+   "level": null
+  }
+ ],
+ "per_run": [
+  {
+   "k": 1,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 3.0083333333333333,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.14246369079975285,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.1400438834854801,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.7098563963035536,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 5.017261462919249,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.07408576168164714,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 1.0284870663330086,
+    "inertia_scale_y": 0.963694310683894,
+    "inertia_scale_z": 1.0551059660509368,
+    "residual_dipole_Am2": 0.011940399579176059,
+    "ltan_h": 6.002554162779024,
+    "alt_km": 550.5510491588101,
+    "cm_offset_mm": 27.22329546327882,
+    "F107": 83.74850191881137,
+    "Kp": 0.38534518356336767,
+    "sigma_accom": 0.7640428053423685,
+    "reflectivity": 0.7529254463652033,
+    "arg_lat_deg": 28.748390384305726,
+    "product_xy": 0.017588750316494373,
+    "product_xz": -0.04926652949846266,
+    "product_yz": -0.022056202154277484,
+    "epoch_days": 360.66862891274025
+   }
+  },
+  {
+   "k": 2,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 1.4083333333333334,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.23239932780058542,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.2307877843344114,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.804547738207115,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 6.012644544026257,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.052166366711147084,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 1.0902531669544369,
+    "inertia_scale_y": 1.0633187329319918,
+    "inertia_scale_z": 0.9938060746012249,
+    "residual_dipole_Am2": 0.018551601560898145,
+    "ltan_h": 6.295541974786823,
+    "alt_km": 557.1864610404502,
+    "cm_offset_mm": 23.14689126097043,
+    "F107": 205.12334068418016,
+    "Kp": 2.1823538347102023,
+    "sigma_accom": 0.8413032487370381,
+    "reflectivity": 0.7887735592179063,
+    "arg_lat_deg": 97.57839862194245,
+    "product_xy": 0.021595396120557844,
+    "product_xz": 0.025994473293788012,
+    "product_yz": 0.023302528494668656,
+    "epoch_days": 322.2656581591229
+   }
+  },
+  {
+   "k": 3,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 5.091666666666667,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.4271111310155255,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.42381190590171697,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.752411120244878,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 5.683474668343976,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.09570815281756687,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 1.0969031046042206,
+    "inertia_scale_y": 1.0835895661173374,
+    "inertia_scale_z": 1.08230006873075,
+    "residual_dipole_Am2": 0.018126824485857788,
+    "ltan_h": 6.49225329379168,
+    "alt_km": 557.5190032206365,
+    "cm_offset_mm": 24.749969565032295,
+    "F107": 86.64321465146578,
+    "Kp": 1.0724017207321213,
+    "sigma_accom": 0.7041771130703681,
+    "reflectivity": 0.5595124718156788,
+    "arg_lat_deg": 178.04811952636,
+    "product_xy": -0.03748616538168123,
+    "product_xz": -0.0416522409334143,
+    "product_yz": 0.0018603994465236778,
+    "epoch_days": 332.9602951131476
+   }
+  },
+  {
+   "k": 4,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 2.725,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.3600948674828921,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.35827142425130465,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.7216659678502746,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 5.963672537147637,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.06305837584748067,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.9278543279954234,
+    "inertia_scale_y": 0.9790302355643018,
+    "inertia_scale_z": 1.0864590441944024,
+    "residual_dipole_Am2": 0.014924954279318703,
+    "ltan_h": 5.572983603962979,
+    "alt_km": 550.1765593161871,
+    "cm_offset_mm": 18.840021918303496,
+    "F107": 137.48142330371522,
+    "Kp": 1.4779478670596957,
+    "sigma_accom": 0.9055395932718988,
+    "reflectivity": 0.5253468094416391,
+    "arg_lat_deg": 258.9012297253515,
+    "product_xy": 0.004284678013844058,
+    "product_xz": 0.02258094420447815,
+    "product_yz": 0.02878191168325593,
+    "epoch_days": 245.2225848564563
+   }
+  },
+  {
+   "k": 5,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 9.658333333333333,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.5463276349971598,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.5398888913660782,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.7314155681786225,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 4.931310024263447,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.1140903551310042,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.9482798624344873,
+    "inertia_scale_y": 0.9433601385888334,
+    "inertia_scale_z": 1.072037265367967,
+    "residual_dipole_Am2": 0.009264916120614804,
+    "ltan_h": 6.158161491086013,
+    "alt_km": 553.721517706272,
+    "cm_offset_mm": 16.58600661551053,
+    "F107": 175.28399504686558,
+    "Kp": 5.404466664188167,
+    "sigma_accom": 0.971691858469516,
+    "reflectivity": 0.6208237279759564,
+    "arg_lat_deg": 217.88678400605093,
+    "product_xy": 0.0480275916039755,
+    "product_xz": -0.0403967133441856,
+    "product_yz": -0.00690475891127619,
+    "epoch_days": 42.20043069265959
+   }
+  },
+  {
+   "k": 6,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 2.908333333333333,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.3607726725718951,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.3544721674370773,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.7128506871108948,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 5.425584702532291,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.08309076265934084,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.968073016702202,
+    "inertia_scale_y": 1.0486731424811353,
+    "inertia_scale_z": 0.9992604237003611,
+    "residual_dipole_Am2": 0.007343018607911065,
+    "ltan_h": 6.112201216594026,
+    "alt_km": 552.0789452348191,
+    "cm_offset_mm": 20.09276680011837,
+    "F107": 112.9944754523735,
+    "Kp": 5.463818728513865,
+    "sigma_accom": 0.7525686408734606,
+    "reflectivity": 0.43599024361572003,
+    "arg_lat_deg": 102.33620901417865,
+    "product_xy": 0.04639628110551769,
+    "product_xz": -0.008493978169807827,
+    "product_yz": 0.010763499523726704,
+    "epoch_days": 281.7662556375636
+   }
+  },
+  {
+   "k": 7,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 2.058333333333333,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.3310015340733729,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.3262022463054968,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.733633970589818,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 3.9541177732508497,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.10496004339322372,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.906182704988121,
+    "inertia_scale_y": 1.0257072495783388,
+    "inertia_scale_z": 0.937836653926422,
+    "residual_dipole_Am2": 0.013260118868136002,
+    "ltan_h": 5.83741300900045,
+    "alt_km": 543.9861839044788,
+    "cm_offset_mm": 12.648506052720611,
+    "F107": 210.7288182631494,
+    "Kp": 4.645084603856031,
+    "sigma_accom": 0.7717815623374982,
+    "reflectivity": 0.36707026231379847,
+    "arg_lat_deg": 282.0405119749484,
+    "product_xy": -0.03626962377711518,
+    "product_xz": 0.0435667762580909,
+    "product_yz": 0.009785813304827765,
+    "epoch_days": 72.601029881991
+   }
+  },
+  {
+   "k": 8,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 2.341666666666667,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.3075143759103356,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.31145596032342765,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.7772000979349778,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 4.6,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.08499201262397384,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.9031120574269149,
+    "inertia_scale_y": 1.0272358510565467,
+    "inertia_scale_z": 0.9880771474518392,
+    "residual_dipole_Am2": 0.006028843112357625,
+    "ltan_h": 6.14649013436792,
+    "alt_km": 540.1881999624588,
+    "cm_offset_mm": 27.423233285516652,
+    "F107": 134.67067212756015,
+    "Kp": 0.7010420027983142,
+    "sigma_accom": 0.9325696579086572,
+    "reflectivity": 0.8085354736301285,
+    "arg_lat_deg": 338.1854591888091,
+    "product_xy": -0.029656351934789927,
+    "product_xz": 0.03678542108530132,
+    "product_yz": 0.0022128119792551235,
+    "epoch_days": 341.76742884445014
+   }
+  },
+  {
+   "k": 9,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 8.358333333333333,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.2825766665683227,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.2775787679306212,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.8046501029039088,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 5.593808995286878,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.08093624870974613,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.9438689461000362,
+    "inertia_scale_y": 0.9635914664835112,
+    "inertia_scale_z": 1.0979789588024138,
+    "residual_dipole_Am2": 0.01421535814643044,
+    "ltan_h": 6.354351958770598,
+    "alt_km": 542.7124130821361,
+    "cm_offset_mm": 17.795563008332444,
+    "F107": 76.06252020739953,
+    "Kp": 5.9710393417758985,
+    "sigma_accom": 0.9908066333306924,
+    "reflectivity": 0.3431948358307261,
+    "arg_lat_deg": 161.22876712049097,
+    "product_xy": -0.024133503426911774,
+    "product_xz": -0.028209825210196406,
+    "product_yz": -0.0328121493756232,
+    "epoch_days": 277.2592046157789
+   }
+  },
+  {
+   "k": 10,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 2.808333333333333,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.17386972412566384,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.17384145420393637,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.7225546146842656,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 5.148354788800212,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.08735797313970191,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 1.076300569901127,
+    "inertia_scale_y": 0.9255175809956,
+    "inertia_scale_z": 0.9145486528124487,
+    "residual_dipole_Am2": 0.018034085389824792,
+    "ltan_h": 6.189598734607193,
+    "alt_km": 546.730974136418,
+    "cm_offset_mm": 14.539882386239285,
+    "F107": 206.67990681259602,
+    "Kp": 0.27673761355236226,
+    "sigma_accom": 0.995380918267141,
+    "reflectivity": 0.3744334679316067,
+    "arg_lat_deg": 292.3718863412409,
+    "product_xy": 0.03133600515340183,
+    "product_xz": 0.0014904416554230582,
+    "product_yz": -0.010492528644623536,
+    "epoch_days": 297.21758347768196
+   }
+  },
+  {
+   "k": 11,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 5.441666666666666,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.24889320883629637,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.24190464670484135,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.7947842140813988,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 4.794175925379811,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.09275690432253361,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.9240556265841348,
+    "inertia_scale_y": 0.9157015177578883,
+    "inertia_scale_z": 0.9090812590132294,
+    "residual_dipole_Am2": 0.01586031646956984,
+    "ltan_h": 5.824910480860896,
+    "alt_km": 546.2311253714458,
+    "cm_offset_mm": 14.555305493074378,
+    "F107": 156.1616527065616,
+    "Kp": 5.801595861168561,
+    "sigma_accom": 0.8060418527109576,
+    "reflectivity": 0.5075369726440074,
+    "arg_lat_deg": 37.27037541913302,
+    "product_xy": -0.014080762396885896,
+    "product_xz": -0.027989659468941663,
+    "product_yz": -0.040567286859631436,
+    "epoch_days": 318.79464899584167
+   }
+  },
+  {
+   "k": 12,
+   "metrics": [
+    {
+     "id": "detumble_time",
+     "kind": "time_to_rate",
+     "value": 5.691666666666666,
+     "unit": "min",
+     "req": 284.0,
+     "req_key": "req.detumble",
+     "pass": 1
+    },
+    {
+     "id": "ape_los_p9973",
+     "kind": "ape_los",
+     "value": 0.4351682232219344,
+     "unit": "deg",
+     "req": 10.0,
+     "req_key": "req.ape",
+     "pass": 1
+    },
+    {
+     "id": "ake_los_p9973",
+     "kind": "ake_los",
+     "value": 0.43226898566373506,
+     "unit": "deg",
+     "req": 5.0,
+     "req_key": "req.ake",
+     "pass": 1
+    },
+    {
+     "id": "power_mean",
+     "kind": "power_mean",
+     "value": 1.731427232489497,
+     "unit": "W",
+     "req": 2.0,
+     "req_key": "req.pavg",
+     "pass": 1
+    },
+    {
+     "id": "power_peak",
+     "kind": "power_peak",
+     "value": 5.633135657482722,
+     "unit": "W",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    },
+    {
+     "id": "propellant",
+     "kind": "propellant",
+     "value": 0.07465106310630569,
+     "unit": "g",
+     "req": null,
+     "req_key": "",
+     "pass": null
+    }
+   ],
+   "draws": {
+    "inertia_scale_x": 0.9821746507008556,
+    "inertia_scale_y": 0.9390430191258116,
+    "inertia_scale_z": 1.03941156795182,
+    "residual_dipole_Am2": 0.006662872017068538,
+    "ltan_h": 6.441738683505217,
+    "alt_km": 542.1943920048648,
+    "cm_offset_mm": 21.32486477331658,
+    "F107": 142.02341589020656,
+    "Kp": 1.7058662778557423,
+    "sigma_accom": 0.9106435702326778,
+    "reflectivity": 0.6284994427641075,
+    "arg_lat_deg": 147.77416007870372,
+    "product_xy": -0.03047355761305294,
+    "product_xz": 0.03887420895650831,
+    "product_yz": -0.03875375123520042,
+    "epoch_days": 25.929122297281967
+   }
+  }
+ ]
+}

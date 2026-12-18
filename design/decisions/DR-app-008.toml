@@ -1,0 +1,30 @@
+schema = "trinetra-decision/1"
+id = "DR-app-008"
+decisions = []
+title = "The 1.0 folder layout in the pages"
+group = "design"
+parent = "gb"
+owner_team = "design"
+status = "proposed"
+owner_question = 8
+owner_question_stage = "S8"
+stated_by_owner = "stated by the owner in session, 7 Dec 2026 ('go on defaults'): the developer's default of docs/S8_INVENTORY.md section 2, D8; no key exists yet, so the signature is empty"
+items = ["S8.1", "D8"]
+context = "docs/S8_INVENTORY.md section 2, D8: The 1.0 folder layout in the pages."
+current = "the pages read the 1.0 folder layout"
+choice = "Not carried. The application reads only the 2.0 drive and database (convert_2_0.py is the way in). Stated by the owner in session, 7 Dec 2026 (the developer's default; unsigned)."
+rationale = "The owner said 'go on defaults'; the default is the developer's recommendation in the inventory."
+consequences = "The application reads the 2.0 drive and database only."
+sets = ["no design change; the S8 steps build on this choice (docs/S8_INVENTORY.md section 3)"]
+revisit_when = "the owner states otherwise"
+signature = {}
+
+[[option]]
+name = "the default: Not carried"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = ""
+
+[[option]]
+name = "carry both layouts"
+evidence = "docs/S8_INVENTORY.md section 2"
+rejected_because = "two layouts doubles every screen and test; the conversion is the way in"
