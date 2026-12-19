@@ -14,9 +14,77 @@ steps = [
 
 [tour.shell-open]
 app = "shell"
+with = ["search"]
 steps = [
-  { target = "[data-tab=\"My work\"]", title = "The workspaces", text = "My work, Node, System, Programme and Explore. My work opens first: open your key there and it lists what needs you. Each of the others says which step of the build fills it; the earlier pages still do their work meanwhile." },
-  { target = "open-file", title = "Open another design", text = "Open a different design.tndb at any time; the header names the one that is open." },
+  { target = "[data-screen=\"home\"]", title = "Every screen, in five groups", text = "Learn, Design, Run, Change and Manage. Home is first: choose learner, editor or reviewer there and it lists what is waiting for you." },
+  { target = "search", title = "Search with /", text = "Press / anywhere and type: every node, chapter, case and scenario of the open design is searched, and the installed app's runs." },
+  { target = "[data-tab=\"My work\"]", title = "My work opens first", text = "Open your key there and it lists what needs you. Node, System, Explore and Programme are on the rail beside the new screens." },
+  { target = "theme", title = "Light or dark", text = "Choose light, dark, or this computer's own setting; it is remembered here." },
+]
+
+[tour.node]
+app = "shell"
+with = ["search"]
+steps = [
+  { target = "[data-tab=\"Node\"]", title = "One node", text = "A node's page: its question, relation, value, test vectors and sources. Open one from a search, from Explore, or from a link that ends in #node=<key>." },
+  { target = "search", title = "Find a node", text = "Press / and type part of its name or key." },
+]
+
+[tour.screen-home]
+app = "home"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"home\"]", title = "Home", text = "What is waiting for you, by the role you choose." },
+  { target = "home-role", title = "Learner, editor or reviewer", text = "Choose how you want to see the design. A learner sees the chapters, an editor their work and proposals, a reviewer the queue. This computer remembers your choice." },
+]
+
+[tour.screen-learn]
+app = "learn"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"learn\"]", title = "Learn", text = "The design as chapters: one for each group, one section for each node, each in four parts (Learn, Algorithm, Validate, Simulate). This screen is being written." },
+]
+
+[tour.screen-connections]
+app = "connections"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"connections\"]", title = "Connections", text = "Every node and wire as a picture: the groups' N2, a group's node N2, a node's graph up and down, and a change's impact drawn over them. This screen is being written." },
+]
+
+[tour.screen-cases_scenarios]
+app = "cases_scenarios"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"cases_scenarios\"]", title = "Cases and scenarios", text = "Any case with any scenario it can fly, a scenario editor, and the algorithm library. This screen is being written." },
+]
+
+[tour.screen-visualise]
+app = "visualise"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"visualise\"]", title = "Visualise", text = "A run in 2D and 3D on one time slider. This screen is being written." },
+]
+
+[tour.screen-matlab]
+app = "matlab"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"matlab\"]", title = "MATLAB twin", text = "Take a case or a run to the MATLAB twin, with the exact lines to fly it, and bring its results back. This screen is being written." },
+]
+
+[tour.screen-edit]
+app = "edit"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"edit\"]", title = "Edit", text = "Change anything as your own named, versioned proposal, and share it for review. This screen is being written." },
+]
+
+[tour.screen-review]
+app = "review"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"review\"]", title = "Review", text = "The proposals waiting for a reviewer: what each changes, its impact, and the answer. This screen is being written." },
 ]
 
 [tour.see]

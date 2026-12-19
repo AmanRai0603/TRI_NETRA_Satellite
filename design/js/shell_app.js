@@ -12,7 +12,8 @@
 //     open, and POST /v1/design/build {drive} makes today's design from a drive folder on the computer.
 // Built by tools/pages.py into apps/TRI-NETRA.html and into the installed app (shell.html).
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
-import { h, fill, button, fileButton, field, banner, badge, section, toolbar, spacer, kv, shell, tabs, manualDialog, tour } from "./tn_ui.js";
+import { h, fill, button, fileButton, field, banner, badge, section, toolbar, spacer, kv, shell, manualDialog, tour } from "./tn_ui.js";
+import { searchBox } from "./search.js";
 import { checkBytes } from "./tnfile.js";
 import { MANUAL } from "./manual.js";
 import { loadDesign, exploreView, nodeView } from "./see.js";
@@ -84,7 +85,9 @@ function openBytes(name, bytes, quiet = false) {
   app.design = { name, db: r.db, ...summary(r.db, r.meta) };
   app.see = loadDesign(r.db, r.meta);
   setStatus(`Opened ${name}`);
-  if (app.mode === "app") fetchEvidence(app.see);
+  app.chapter = null;
+  app.runs = [];
+  if (app.mode === "app") { fetchEvidence(app.see); fetchRuns(); }
   return quiet ? undefined : render();
 }
 
@@ -246,40 +249,93 @@ async function groupsFromApp(quiet = false) {
   return undefined;
 }
 
-// ------------------------------------------------------------------ the rail: the screens of 3.0 beside the workspaces of 2.0
-// "Workspaces" holds the five workspaces as they are (every one reachable, as before); each other entry is a 3.0 screen, registered
-// once here and written in its own module (docs/PLAN_3_0.md §4.3): home, learn, connections (C); cases_scenarios, visualise (B);
-// matlab (A); edit, review (D). A screen's link is #screen=<id>.
-const WORKSPACES_RAIL = "workspaces";
-const SCREENS = [[homeScreen, homeView], [learnScreen, learnView], [connectionsScreen, connectionsView], [casesScenariosScreen, casesScenariosView],
-  [visualiseScreen, visualiseView], [matlabScreen, matlabView], [editScreen, editView], [reviewScreen, reviewView]].map(([SCREEN, view]) => ({ SCREEN, view }));
-app.rail = WORKSPACES_RAIL;
+// ------------------------------------------------------------------ the rail: every screen, grouped Learn · Design · Run · Change · Manage
+// The 3.0 screens are registered once here, each written in its own module (docs/PLAN_3_0.md §4.3): home, learn, connections (C);
+// cases_scenarios, visualise (B); matlab (A); edit, review (D). The five workspaces of 2.0 are entries of their own (the owner's choice
+// for C2): Node and System under Design, Explore under Run, My work under Change, Programme under Manage; each keeps its name as its
+// data-tab, so a link or a tour that names a workspace still finds it. The application opens on My work, as before. A screen's link
+// is #screen=<id>; a node's is #node=<key>.
+const START = "mywork";
+const ws = (id, name, view, tour) => ({ id, label: name, tab: name, tour, view: () => view(WORKSPACES.find((w) => w[0] === name)) });
+const sc = (SCREEN, view) => ({ id: SCREEN.id, label: SCREEN.label, tour: `screen-${SCREEN.id}`, view: () => view(screenCtx()) });
+const RAIL = [
+  ["Learn", [sc(homeScreen, homeView), sc(learnScreen, learnView), sc(connectionsScreen, connectionsView)]],
+  ["Design", [ws("node", "Node", nodeWorkspace, "node"), ws("system", "System", systemWorkspace, "system"), sc(casesScenariosScreen, casesScenariosView)]],
+  ["Run", [ws("explore", "Explore", exploreWorkspace, "see"), sc(visualiseScreen, visualiseView), sc(matlabScreen, matlabView)]],
+  ["Change", [ws("mywork", "My work", myWorkWorkspace, "mywork-key"), sc(editScreen, editView), sc(reviewScreen, reviewView)]],
+  ["Manage", [ws("programme", "Programme", programmeWorkspace, "programme")]],
+];
+const ENTRIES = RAIL.flatMap(([, items]) => items);
+const entryOf = (id) => ENTRIES.find((e) => e.id === id);
+app.rail = START;
 function screenHash() { const m = /(?:^#|&)screen=([^&]*)/.exec(window.location.hash); return m ? m[1] : null; }
 const screenCtx = () => ({ design: app.see, db: app.design ? app.design.db : null, SQL: app.SQL, mode: app.mode, identity, groups: app.groups,
-  drive: editingDrive(), go, screen });
-/** Show a rail entry: "workspaces" or a 3.0 screen's id; an id the rail does not hold is refused by name. */
+  drive: editingDrive(), go, show: showScreen, screen, rolesOf, chapter: app.chapter || null, rerender: () => showScreen(app.rail) });
+
+/** Show a rail entry by its id; an id the rail does not hold is refused by name. The rail and the screen are drawn again, the rest
+ *  of the page (what a person has typed above) is kept. */
 function showScreen(id) {
-  if (id !== WORKSPACES_RAIL && !SCREENS.some((m) => m.SCREEN.id === id)) { setStatus(`There is no screen called ${id}.`); return false; }
+  if (!entryOf(id)) { setStatus(`There is no screen called ${id}.`); return false; }
   app.rail = id;
-  if ((screenHash() || WORKSPACES_RAIL) !== id) {      // the link follows the rail, without a hashchange (which would show it twice)
-    try { history.replaceState(null, "", id === WORKSPACES_RAIL ? location.pathname + location.search : `#screen=${id}`); } catch (e) { /* a page that cannot: the rail still shows it */ }
+  const keepNode = id === "node" && nodeHash();
+  if (!keepNode && screenHash() !== id) {      // the link follows the rail, without a hashchange (which would show it twice)
+    try { history.replaceState(null, "", `${location.pathname}${location.search}#screen=${id}`); } catch (e) { /* a page that cannot: the rail still shows it */ }
   }
-  render();
+  if (!app.railEl || !app.railEl.isConnected) { render(); return true; }
+  drawRail();
   return true;
 }
-function rail() {
-  const entry = (id, label) => {
-    const b = button(label, () => showScreen(id), { kind: app.rail === id ? "primary" : "quiet", testid: `rail-${id}` });
-    b.setAttribute("data-screen", id);
-    b.setAttribute("aria-pressed", app.rail === id ? "true" : "false");
-    return b;
-  };
-  return h("nav", { "data-testid": "rail", "aria-label": "Screens" }, toolbar(entry(WORKSPACES_RAIL, "Workspaces"), ...SCREENS.map((m) => entry(m.SCREEN.id, m.SCREEN.label))));
+function railGroups() {
+  return RAIL.map(([name, items]) => h("div", { class: "tn-rail-group", role: "group", "aria-label": name, "data-testid": `rail-group-${name.toLowerCase()}` },
+    h("div", { class: "tn-rail-label" }, name),
+    h("div", { class: "tn-rail-items" }, items.map((e) => {
+      const b = button(e.label, () => showScreen(e.id), { kind: app.rail === e.id ? "primary" : "quiet", testid: `rail-${e.id}` });
+      b.setAttribute("data-screen", e.id);
+      if (e.tab) b.setAttribute("data-tab", e.tab);
+      b.setAttribute("aria-selected", app.rail === e.id ? "true" : "false");
+      return b;
+    }))));
 }
+/** The current entry's screen: a workspace in its frame (data-testid workspace), a 3.0 screen in its own (screen-<id>). */
 function railScreen() {
-  const m = SCREENS.find((x) => x.SCREEN.id === app.rail);
-  screen(`screen-${m.SCREEN.id}`);
-  return h("div", { "data-testid": "screen", "data-screen": m.SCREEN.id }, m.view(screenCtx()));
+  const e = entryOf(app.rail);
+  screen(!app.see && e.tab ? "shell-start" : e.tour);           // a screen's own view may name a narrower tour (a node being written)
+  return h("div", { "data-testid": "screen", "data-screen": e.id }, e.view());
+}
+function drawRail() {
+  fill(app.railEl, ...railGroups());
+  fill(app.screenEl, railScreen());
+}
+
+// ------------------------------------------------------------------ the theme: as the computer's, light or dark, remembered
+const THEMES = [["auto", "Theme: as this computer"], ["light", "Theme: light"], ["dark", "Theme: dark"]];
+function theme() { const t = remembered("trinetra.theme"); return THEMES.some(([k]) => k === t) ? t : "auto"; }
+function applyTheme(t) { if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); }
+function nextTheme() {
+  const i = THEMES.findIndex(([k]) => k === theme());
+  const t = THEMES[(i + 1) % THEMES.length][0];
+  remember("trinetra.theme", t);
+  applyTheme(t);
+  render();
+}
+applyTheme(theme());
+
+// ------------------------------------------------------------------ search, opened with "/" from anywhere on the page
+function openHit(x) {
+  if (x.kind === "node") { go(x.id); return; }
+  if (x.kind === "chapter") app.chapter = x.id;
+  showScreen(x.to);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target, tag = t && t.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable) || document.querySelector("dialog[open]")) return;
+  const box = document.querySelector('[data-testid="search"]');
+  if (box) { e.preventDefault(); box.focus(); }
+});
+/** The installed app's kept runs, for the search (GET /v1/runs); a page has none. */
+async function fetchRuns() {
+  try { const r = await fetch("/v1/runs"); if (r.ok) { const j = await r.json(); app.runs = j.runs || []; } } catch (e) { app.runs = []; }
 }
 
 // ------------------------------------------------------------------ the screens
@@ -306,14 +362,12 @@ function placeholder([name, what, fills]) {
 }
 
 // ------------------------------------------------------------------ See: Explore, and the Node workspace's read-only view
-const NODE_TAB = 1, SYSTEM_TAB = 2, EXPLORE_TAB = 4;
 function nodeHash() { const m = /(?:^#|&)node=([^&]*)/.exec(window.location.hash); try { return m ? decodeURIComponent(m[1]) : null; } catch (e) { return m ? m[1] : null; } }
 function applyHash() {
-  const sid = screenHash();
-  if (sid && sid !== app.rail && (sid === WORKSPACES_RAIL || SCREENS.some((m) => m.SCREEN.id === sid))) { showScreen(sid); return; }
   const id = nodeHash();
-  if (id && app.see && app.rail !== WORKSPACES_RAIL) { app.rail = WORKSPACES_RAIL; render(); return; }
-  if (id && app.see && app.tabs) { app.node = id; app.tabs.show(NODE_TAB); }
+  if (id && app.see) { if (app.rail !== "node" || app.node !== id) { app.node = id; showScreen("node"); } return; }
+  const sid = screenHash();
+  if (sid && sid !== app.rail && entryOf(sid)) showScreen(sid);
 }
 /** Open a node's page: its link is #node=<key>, so a later screen, or a person, can link to it. */
 function go(id) {
@@ -338,7 +392,7 @@ async function openReleased(name, bytes) {
   Object.assign(app, keep);
   app.design.openedFrom = name;
   render();
-  if (app.tabs) app.tabs.show(EXPLORE_TAB);
+  showScreen("explore");
   return undefined;
 }
 
@@ -347,7 +401,7 @@ function myWorkWorkspace(w) {
   return h("div", { "data-testid": "workspace" }, section("My work", myWorkView({ model: app.see, identity, groups: app.groups, go, screen, drive: editingDrive(), design: app.see })));
 }
 
-const editCtx = () => ({ drive: editingDrive(), identity, design: app.see, mode: app.mode, screen, changed: reloadGroups, rebuild: rebuildToday, rerender: app.mode === "app" ? () => { render(); if (app.tabs) app.tabs.show(SYSTEM_TAB); } : null });
+const editCtx = () => ({ drive: editingDrive(), identity, design: app.see, mode: app.mode, screen, changed: reloadGroups, rebuild: rebuildToday, rerender: app.mode === "app" ? () => { app.rail = "system"; render(); } : null });
 
 /** After a seal (S8.11b): today's design is rebuilt from the drive when the installed app is here; the page says by name that it needs it. */
 async function rebuildToday() {
@@ -400,7 +454,7 @@ function designHeader() {
 function openStrip() {
   const items = [fileButton("Open a design database…", onFile, { accept: ".tndb", testid: "open-file" })];
   if (canFolders) items.push(button("Open a drive folder…", pickDrive, { testid: "open-folder", title: "The shared drive's folder (with groups and cases in it); the newest built design.tndb in it is read" }));
-  const strip = [toolbar(...items, spacer(), app.mode === "app" ? button("Quit", async () => { await fetch("/v1/quit", { method: "POST", headers: enc, body: "{}" }).catch(() => {}); fill(main, banner("info", "TRI-NETRA has ended.", "You can close this tab.")); }, { kind: "quiet", testid: "quit", title: "End the application" }) : null)];
+  const strip = [toolbar(...items, spacer(), button(THEMES.find(([k]) => k === theme())[1], nextTheme, { kind: "quiet", testid: "theme", title: "Light, dark, or as this computer's setting; this computer remembers it" }), app.mode === "app" ? button("Quit", async () => { await fetch("/v1/quit", { method: "POST", headers: enc, body: "{}" }).catch(() => {}); fill(main, banner("info", "TRI-NETRA has ended.", "You can close this tab.")); }, { kind: "quiet", testid: "quit", title: "End the application" }) : null)];
   if (app.mode === "app") {
     const drive = field("Build today's design from a drive folder", { testid: "drive-path", mono: true, placeholder: "/path/to/the/shared/drive",
       value: app.drivePath || "", onInput: (v) => { app.drivePath = v; },
@@ -419,21 +473,16 @@ function render() {
   else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
     ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
     : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
-  parts.push(rail());
-  if (app.rail === WORKSPACES_RAIL) {
-    const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, System: systemWorkspace, Programme: programmeWorkspace, Explore: exploreWorkspace };
-    app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
-    parts.push(app.tabs.el);
-  } else {
-    app.tabs = null;
-    parts.push(railScreen());
-  }
+  app.search = searchBox({ see: () => app.see, runs: () => app.runs || [], open: openHit });
+  app.railEl = h("div", { class: "tn-rail-groups" });
+  app.screenEl = h("div", {});
+  parts.push(h("nav", { class: "tn-rail", "data-testid": "rail", "aria-label": "Screens" }, app.search.el, app.railEl));
+  parts.push(app.screenEl);
   parts.push(h("p", {}, badge(app.mode === "app" ? "installed" : "page", app.mode === "app" ? "ok" : "")));
   fill(main, ...parts);
-  if (app.rail === WORKSPACES_RAIL) {
-    screen(app.design ? "shell-open" : "shell-start");
-    applyHash();
-  }
+  screen(app.design ? "shell-open" : "shell-start");          // the rail's own tour, once; the screen drawn next names its own
+  drawRail();
+  applyHash();
 }
 
 // SQLite in WebAssembly, from the bytes inlined in this page (tools/pages.py): no outside hosts
@@ -459,4 +508,4 @@ app.ready = (async () => {
 })();
 
 // for the browser tests (tests/browser/shell.test.mjs) and for anyone automating the page
-window.tnShell = { app, identity, ready: app.ready, openBytes, openDrive, buildFromDrive, showScreen, screens: () => SCREENS.map((m) => ({ ...m.SCREEN })), get mode() { return app.mode; } };
+window.tnShell = { app, identity, ready: app.ready, openBytes, openDrive, buildFromDrive, showScreen, rail: () => RAIL.map(([group, items]) => ({ group, screens: items.map((e) => e.id) })), get mode() { return app.mode; } };
