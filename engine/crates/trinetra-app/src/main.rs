@@ -23,6 +23,7 @@ mod drive_fs;
 mod http;
 mod routes;
 mod variation;
+mod routes_scenario;
 
 use std::io::Read;
 use std::net::{SocketAddr, TcpListener, TcpStream};
