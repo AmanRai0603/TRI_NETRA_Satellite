@@ -18,13 +18,15 @@
 //   variationBytes(SQL, model, v, { by, at })     the .tncase's bytes, or VariationRefused
 //   readVariation(SQL, bytes, name)               { id, base, label, scenario, note, design, by, at, lines }, or VariationRefused
 //   impact(model, v, { bundle, scenario, runs })  { lines, closures, nodes, adcs, budgets, scenario, kpis, design }
-//   scenariosOf(model, caseId)                    the design's scenarios that fly the case
+//   scenariosOf(model, caseId)                    the design's scenarios that fly the case: its own first, then the others whose product
+//                                                 fits its class (D3, B1; scenario_match.js)
 //   flownOf(model, v)                             { caseLines, set, changes, notFlown }: what a run takes of it, as the installed
 //                                                 application's POST /v1/variation/run takes it (S8.15b: the page's engine flies it)
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { readDesign, health } from "./health.js";
 import { budgetLines, VERDICTS } from "./system.js";
 import { checkBytes, newFileBytes } from "./tnfile.js";
+import { scenariosFor, fitsWhy, productClasses, withClasses, caseClass } from "./scenario_match.js";
 
 /** What a variation cannot be, said by name. */
 export class VariationRefused extends Error {}
@@ -52,7 +54,8 @@ function rowsOf(db, sql, params = []) {
   try { st.bind(params); const out = []; while (st.step()) out.push(st.get()); return out; } finally { st.free(); }
 }
 
-/** The design's scenarios that fly a case: [{ id, label }] (its engine inputs, data/scenarios/*.json). */
+/** The design's scenarios that fly a case: [{ id, case, product, classes, label }] (its engine inputs, data/scenarios/*.json), the case's
+ *  own first, then the others whose product fits its class (D3, B1). */
 export function scenariosOf(m, caseId) {
   if (!m.scenarioList) {
     m.scenarioList = [];
@@ -61,11 +64,13 @@ export function scenariosOf(m, caseId) {
     for (const [p, body] of rows) {
       try {
         const j = JSON.parse(typeof body === "string" ? body : new TextDecoder().decode(body));
-        m.scenarioList.push({ id: p.slice("data/scenarios/".length, -".json".length), case: j.case || "", label: j.label || "" });
+        m.scenarioList.push({ id: p.slice("data/scenarios/".length, -".json".length), case: j.case || "", product: j.product || "", label: j.label || "" });
       } catch (e) { /* a scenario that is not JSON is not offered */ }
     }
+    m.scenarioList = withClasses(m.scenarioList, productClasses(m.db));
   }
-  return m.scenarioList.filter((s) => s.case === caseId);
+  const { own, fits } = scenariosFor(m.scenarioList, caseId, caseClass(m.cases && m.cases.get(caseId)));
+  return [...own, ...fits];
 }
 
 /** One line as the variation holds it, checked against the open design: the normalised line, or a refusal by name. */
@@ -124,7 +129,7 @@ export function checkVariation(m, v) {
     const known = scenariosOf(m, base);
     if (m.scenarioList.length && !known.some((s) => s.id === scenario)) {
       const other = m.scenarioList.find((s) => s.id === scenario);
-      problems.push(other ? `the scenario ${scenario} flies the case ${other.case}, not ${base}` : `no scenario ${scenario} in the design`);
+      problems.push(other ? (fitsWhy(other, base, caseClass(hdRows)) || `the scenario ${scenario} does not fly the case ${base}`) : `no scenario ${scenario} in the design`);
     }
   }
   const lines = [], seen = new Set();

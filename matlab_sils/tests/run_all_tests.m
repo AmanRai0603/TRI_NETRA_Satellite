@@ -7,7 +7,7 @@ function ok = run_all_tests()
 %   these tests hold the twin's runner around them (the tick, the bus, the units, the set-up, the
 %   metrics, the campaigns) and the physics they give, and the twin against the engine value for value.
 %   Copyright (c) 2026 Agastya. All rights reserved.
-    T = {@t_quat, @t_kinematics, @t_sso_start, @t_case, @t_igrf, @t_shadow, ...
+    T = {@t_quat, @t_kinematics, @t_sso_start, @t_case, @t_scenario_fits, @t_igrf, @t_shadow, ...
          @t_torques, @t_plant_conservation, @t_cmg_plant, @t_mekf, @t_quest, @t_lqr_blob, ...
          @t_fmr_spin_down, @t_cmg_steering, @t_hal_link, @t_hal_codec, @t_select, @t_gen_bdot, @t_sun_spin_law, @t_sun_guidance, ...
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
@@ -109,6 +109,25 @@ function m = t_case()
     refused = false; try, asils.case.read(f); catch, refused = true; end
     delete(f); assert(refused, 'a wrong schema was not refused');
     m = 'both cases read; wrong schema refused';
+end
+
+function m = t_scenario_fits()
+    % B1 (docs/PLAN_3_0.md, D3; the engine's tests/inputs.rs a_scenario_flies_on_any_case_its_product_fits): a scenario's case is
+    % its default, not a lock. detumble_ais flies on ais_img_3u (its product TRN-P-3U-AIS fits cubesat_3u), and on a case of a
+    % class its product does not fit it is refused by name.
+    R = asils.util.root(); f = [tempname() '.csv']; c = onCleanup(@() delete(f));
+    P = asils.config('detumble_ais', fullfile(R, 'cases', 'ais_img_3u.csv'), struct());
+    assert(strcmp(P.case.id, 'ais_img_3u'), 'flown on %s', P.case.id);
+    txt = regexprep(fileread(fullfile(R, 'cases', 'ais_3u.csv')), '(meta,meta\.class,[^,]*,[^,]*,)[^,]*', '$1cubesat_6u');
+    fid = fopen(f, 'w'); fwrite(fid, txt); fclose(fid);
+    words = 'scenario detumble_ais does not fit case ais_3u: its product TRN-P-3U-AIS fits cubesat_3u, and the case is a cubesat_6u';
+    try
+        asils.config('detumble_ais', f, struct());
+        error('accepted');
+    catch e
+        assert(~isempty(strfind(e.message, words)), 'refused, but: %s', e.message);
+    end
+    m = 'detumble_ais flown on ais_img_3u; on a 6U case refused by name';
 end
 
 function m = t_requirements()
@@ -1242,6 +1261,10 @@ function m = t_engine_parity()
     rec = asils.run('fine_hold_img', 'cases/ais_img_3u.csv', 'set', struct('engine__duration_s', 10), 'quiet', true);
     asils.rec.write(rec, fullfile(out, 'twin'));
     A = csv_(fullfile(out, 'twin', 'channels.csv')); E = csv_(fullfile(out, 'eng', 'channels.csv'));
+    % B4 (docs/PLAN_3_0.md): both records hold the truth attitude quaternion and the position, which the 3D views draw from
+    for k = {'q_x', 'q_y', 'q_z', 'q_w', 'r_x_m', 'r_y_m', 'r_z_m'}
+        assert(isfield(A, k{1}) && isfield(E, k{1}), 'channels.csv records %s (twin %d, engine %d)', k{1}, isfield(A, k{1}), isfield(E, k{1}));
+    end
     names = intersect(fieldnames(A), fieldnames(E)); worst = 0; at = '';
     for i = 1:numel(names)
         a = A.(names{i}); e = E.(names{i}); ok = isfinite(a) & isfinite(e) & abs(e) > 1e-20;

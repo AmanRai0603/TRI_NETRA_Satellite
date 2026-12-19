@@ -11,6 +11,7 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, field, choice, banner, badge, table, section, toolbar, kv, download } from "./tn_ui.js";
 import { CANNOT_IN_PAGE, designInputs, flightRequest, pageEngine, flyInWorker, keptRuns } from "./engine_wasm.js";
+import { scenarioOptions, productClasses, withClasses, caseClass } from "./scenario_match.js";
 
 const DASH = "—";
 let flown = [];             // the runs flown in this page or kept by this browser, newest first
@@ -52,7 +53,7 @@ function scenarios(db) {
       const [p, body] = st.get();
       try {
         const s = JSON.parse(typeof body === "string" ? body : new TextDecoder().decode(body));
-        out.push({ id: p.slice("data/scenarios/".length, -".json".length), case: s.case || "", label: s.label || "", duration_s: s.time && s.time.duration_s });
+        out.push({ id: p.slice("data/scenarios/".length, -".json".length), case: s.case || "", product: s.product || "", label: s.label || "", duration_s: s.time && s.time.duration_s });
       } catch (e) { /* a scenario that is not JSON: the engine refuses it by name if it is flown */ }
     }
   } finally { st.free(); }
@@ -156,8 +157,11 @@ export function runInPage(m, ctx) {
           + "which flies the Rust flight software in the browser. From this copy, Explore still shows the design, its closures and its health map."));
       return;
     }
-    const scens = scenarios(m.db);
-    const cases = [...(m.cases ? m.cases.keys() : [])].filter((c) => c !== "case_template" && scens.some((s) => s.case === c));
+    // D3 (B1): a case flies its own scenarios and the others whose product fits its class
+    const scens = withClasses(scenarios(m.db), productClasses(m.db));
+    const classOf = (c) => caseClass(m.cases && m.cases.get(c));
+    const optsFor = (c) => scenarioOptions(scens, c, classOf(c));
+    const cases = [...(m.cases ? m.cases.keys() : [])].filter((c) => c !== "case_template" && optsFor(c).length);
     if (!cases.length) { fill(form, banner("warn", "Nothing to fly.", "The open design holds no case with a scenario to fly.")); return; }
     const hint = h("p", { class: "tn-help", "data-testid": "page-run-hint" });
     const scenBox = h("div", {});
@@ -167,9 +171,9 @@ export function runInPage(m, ctx) {
       hint.textContent = s && s.duration_s ? `${Math.round(s.duration_s)} s (${(s.duration_s / 60).toFixed(0)} min) of flight unless you set a duration` : "";
     };
     const pickScen = (c) => {
-      const opts = scens.filter((s) => s.case === c).map((s) => [s.id, `${s.id} — ${s.label}`]);
+      const opts = optsFor(c);
       scen = choice("Scenario", opts, { value: opts[0]?.[0] || "", testid: "page-run-scenario", onChange: showHint,
-        help: "What happens in the flight: the mode it starts in, the faults, how long. Only the scenarios of the chosen case are listed." });
+        help: "What happens in the flight: the mode it starts in, the faults, how long. The chosen case's own scenarios come first, then the others whose product fits its class (any other is refused by name)." });
       fill(scenBox, scen.el);
       showHint();
     };

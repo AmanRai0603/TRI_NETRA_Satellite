@@ -70,7 +70,10 @@ fn a_flight_is_judged_recorded_and_shared() {
     assert_eq!(man["engine_source"], store::ENGINE_SOURCE);
     let csv = std::fs::read_to_string(out.join("channels.csv")).unwrap();
     let mut lines = csv.lines();
-    let cols = lines.next().unwrap().split(',').count();
+    let header: Vec<&str> = lines.next().unwrap().split(',').collect();
+    let cols = header.len();
+    // B4 (docs/PLAN_3_0.md): the record holds the truth attitude quaternion and the position, which the 3D views draw from
+    for c in ["q_x", "q_y", "q_z", "q_w", "r_x_m", "r_y_m", "r_z_m"] { assert!(header.contains(&c), "channels.csv records {c}: {header:?}"); }
     assert!(lines.clone().count() >= 100 && lines.all(|l| l.split(',').count() == cols), "every row has the header's columns");
     assert!(store::stale(&store::Found { dir: out.clone(), m: man.clone() }).is_empty(), "a fresh run is not stale");
 
