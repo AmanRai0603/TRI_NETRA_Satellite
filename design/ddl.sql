@@ -83,3 +83,9 @@ CREATE TABLE "key_signature" ("n" INTEGER, "role" TEXT, "signer" TEXT, "key_fing
 -- key version 1
 CREATE TABLE "meta" ("key" TEXT, "value" TEXT, PRIMARY KEY ("key"));
 CREATE TABLE "private_key" ("name" TEXT, "public_key" TEXT, "fingerprint" TEXT, "kdf_iterations" INTEGER, "salt" TEXT, "nonce" TEXT, "sealed_private" TEXT, "created" TEXT, PRIMARY KEY ("name"));
+-- proposal version 1
+CREATE TABLE "meta" ("key" TEXT, "value" TEXT, PRIMARY KEY ("key"));
+CREATE TABLE "proposal" ("id" TEXT, "title" TEXT, "author" TEXT, "author_key" TEXT, "author_fingerprint" TEXT, "base_fingerprint" TEXT, "version" INTEGER, "previous" TEXT, "reviewer" TEXT, "at" TEXT, "summary" TEXT, PRIMARY KEY ("id"));
+CREATE TABLE "proposal_change" ("n" INTEGER, "kind" TEXT, "target" TEXT, "field" TEXT, "before" TEXT, "after" TEXT, "note" TEXT, PRIMARY KEY ("n"));
+CREATE TABLE "proposal_impact" ("n" INTEGER, "aspect" TEXT, "target" TEXT, "detail" TEXT, PRIMARY KEY ("n"));
+CREATE TABLE "key_signature" ("n" INTEGER, "role" TEXT, "signer" TEXT, "key_fingerprint" TEXT, "revision" INTEGER, "content_hash" TEXT, "at" TEXT, "statement" TEXT, "signature" TEXT, PRIMARY KEY ("n"));

@@ -12,6 +12,7 @@
 #   <name>.tncase         a case, or a variation of one                     (2.0.0)
 #   <design>.<target>.tnfsw a flight image built from a design              (2.0.0)
 #   <person>.tnkey        a person's key, on their own computer only        (2.0.0)
+#   <author>_<title>_v<n>.tnproposal one version of a proposed change, signed by its author (3.0.0)
 #
 # Results stay in the existing result package (`.trinetra`, schema adcs-result/1) and the results
 # index (`.adcs-index.sqlite`, adcs-index/2); the design files point at them by result id.
@@ -220,6 +221,20 @@ columns = [["version", "text key"], ["kind", "text"], ["built_at", "text"], ["bu
 about = "what integration checked, release by release, and what it found"
 columns = [["n", "integer key"], ["at", "text"], ["by", "text"], ["release", "text"], ["check", "text"], ["result", "text"], ["note", "text"]]
 
+# ------------------------------------------------------------------ 3.0.0: the proposal (docs/PROPOSALS.md)
+[tables.proposal]
+about = "one version of a proposed change: one row. Who wrote it (name, public key, its fingerprint), the design it is based on (the trinetra-content/1 hash of that design.tndb), its version n, the content hash of version n-1 (empty for v1), the reviewer it is shared with, when, and what it is about"
+columns = [["id", "text key"], ["title", "text"], ["author", "text"], ["author_key", "text"], ["author_fingerprint", "text"],
+           ["base_fingerprint", "text"], ["version", "integer"], ["previous", "text"], ["reviewer", "text"], ["at", "text"], ["summary", "text"]]
+
+[tables.proposal_change]
+about = "each change the proposal makes: its kind (node_revision, node_new, contract, case, scenario, learn, requirement, request), what it changes, the field, the value before and after (JSON text), and why"
+columns = [["n", "integer key"], ["kind", "text"], ["target", "text"], ["field", "text"], ["before", "text"], ["after", "text"], ["note", "text"]]
+
+[tables.proposal_impact]
+about = "the impact summary: what else the changes reach (a node, an edge, a contract, a closure, a case), and how"
+columns = [["n", "integer key"], ["aspect", "text"], ["target", "text"], ["detail", "text"]]
+
 # ------------------------------------------------------------------ the behaviours
 # What a block's behaviour (the block table's `behaviour`) may be (docs/SYSTEM_MODEL.md §2). A value, not a table:
 # adding one raises no format's version (a format's version rises with a change to its tables, as S2 set). Every
@@ -285,3 +300,8 @@ tables = ["meta", "flight_image", "flight_file", "flight_check", "key_signature"
 extension = ".tnkey"
 version = 1
 tables = ["meta", "private_key"]
+
+[formats.proposal]
+extension = ".tnproposal"
+version = 1
+tables = ["meta", "proposal", "proposal_change", "proposal_impact", "key_signature"]
