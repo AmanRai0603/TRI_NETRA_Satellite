@@ -91,7 +91,7 @@ function openBytes(name, bytes, quiet = false) {
   setStatus(`Opened ${name}`);
   app.chapter = null;
   app.runs = [];
-  if (app.mode === "app") { fetchEvidence(app.see); fetchRuns(); }
+  if (app.mode === "app") { app.see.evidenceWaiting = fetchEvidence(app.see); fetchRuns(); }
   return quiet ? undefined : render();
 }
 
