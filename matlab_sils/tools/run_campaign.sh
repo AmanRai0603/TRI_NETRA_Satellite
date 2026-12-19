@@ -2,6 +2,7 @@
 # Run a Monte Carlo campaign with GNU Octave on N worker processes, then collect.
 #   tools/run_campaign.sh mc_nadir_ais 4
 # MATLAB users: run_campaign('mc_nadir_ais') uses parfor when available.
+# Without bash or python (Windows; MATLAB or Octave): run_campaign_workers('mc_nadir_ais', 4).
 # Copyright (c) 2026 Agastya. All rights reserved.
 set -euo pipefail
 id=$1; n=${2:-4}
