@@ -13,7 +13,7 @@
   `status.json` that keeps its history. Nothing in a proposal folder is deleted.
 - The same format and checks in the installed application (`trinetra-design::proposal`) and the page
   (`design/js/tnproposal.js`), held alike by a cross-language test.
-- No existing format changes: node, group, release and design files keep their versions.
+- D1 changes no existing format: node, group, release and design files keep their versions (D2 raises the group format).
 
 ## D2 — rules for 3.0: reviewers seal
 
