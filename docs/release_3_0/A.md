@@ -37,6 +37,11 @@ external command* (seen in MATLAB R2025a). CI never caught it: the twin ran only
   refused by name. Owner's choice (19 Dec 2026): rename on a clash only. The three tables were regenerated
   (`engine_build.py gen`, `flight_build.py gen`). Their contents and every number are unchanged; C and Rust are
   untouched. Held by `tests/test_translators_lib.py` (both translators, the rename and the refusal).
+- **A folder's two names (found by the second Windows run).** `trinetra.use` checked that the design's code is the
+  one on the path by comparing path text. Windows names the temporary folder by its short name (`RUNNER~1`) in one
+  and its long name in the other, so the check refused the right code. It now compares the file's canonical name
+  (Octave's `canonicalize_file_name`; Java's `getCanonicalPath` in MATLAB), ignoring case on Windows.
+- `tools/run_campaign.m` picks Octave's gnuplot toolkit only when Octave has it (a Windows build may not).
 - `release.yml`: a new job, **`twin-windows`**. It runs on `windows-latest` with the GNU project's Octave 8.4.0 for
   Windows (the version CI's Linux twin uses) and the Windows engine the `windows` job cross-builds. It runs the twin
   suite through `cmd`, then runs a campaign on two workers with `run_campaign_workers`. `publish` waits for it. The

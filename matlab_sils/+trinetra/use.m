@@ -36,13 +36,26 @@ function c = use(tn)
     rehash();
     shadowed_(G);
     w = which('asils.pc.clamp');
-    if ~strncmp(strrep(w, '\', '/'), strrep(G, '\', '/'), numel(G))
+    if ~strcmp(canon_(w), canon_(fullfile(G, '+asils', '+pc', 'clamp.m')))
         error('trinetra:path', 'the design''s code (%s) is not the one on the path (asils.pc.clamp is %s)', G, w);
     end
     H = tn.health;
     asils.util.design(struct('file', tn.file, 'inputs', tn.inputs, 'fingerprint', tn.fingerprint, 'generated', G, ...
         'version', tn.version, 'design_version', H.design_version, 'inputs_fingerprint', H.inputs_fingerprint, ...
         'toolbox', H.toolbox));
+end
+
+function p = canon_(p)
+% a file's one name, to compare two names of it: Windows writes a folder by its short name (RUNNER~1, a temporary
+% folder) or its long one, and either case; what is on the path is named by the long one (GNU Octave's which)
+    if exist('OCTAVE_VERSION', 'builtin')
+        [c, st] = canonicalize_file_name(p);
+        if st == 0, p = c; end
+    elseif ispc && usejava('jvm')
+        p = char(java.io.File(p).getCanonicalPath());
+    end
+    p = strrep(p, '\', '/');
+    if ispc, p = lower(p); end
 end
 
 function restore_(D, P, W)
