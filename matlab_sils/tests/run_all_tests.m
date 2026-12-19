@@ -13,7 +13,7 @@ function ok = run_all_tests()
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
          @t_sizing, @t_mass, @t_requirements, @t_modes_table, @t_leap_status, @t_epoch_span, @t_environment_block, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
          @t_solution_scenario, @t_coil_lag, @t_wheel_motor, @t_st_moon_blind, @t_gps_latency, @t_earth_radiation, ...
-         @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_engine_parity, @t_physics_vectors, ...
+         @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_shell, @t_engine_parity, @t_physics_vectors, ...
          @test_trinetra_open};
     n = 0;
     for i = 1:numel(T)
@@ -667,7 +667,7 @@ function m = t_environment_block()
     % the twin's run against the engine's: the Sun, the field and the density, 10 s of two of the scenarios
     out = tempname(); mkdir(out); c = onCleanup(@() rmdir(out, 's')); worst = 0;
     for sc = {'env_season_ais_mar', 'env_activity_high_ais'}
-        [rc, txt] = system(sprintf('ADCS_ROOT=''%s'' ''%s'' run %s --set engine.duration_s=10 --out ''%s'' --quiet', R, asils.util.engine(), sc{1}, fullfile(out, ['eng_' sc{1}])));
+        [rc, txt] = asils.util.shell(sprintf('%s run %s --set engine.duration_s=10 --out %s --quiet', asils.util.shellq(asils.util.engine()), sc{1}, asils.util.shellq(fullfile(out, ['eng_' sc{1}]))), {'ADCS_ROOT', R});
         assert(rc == 0, 'engine: %s', txt);
         rec = asils.run(sc{1}, cs, 'set', struct('engine__duration_s', 10), 'quiet', true);
         asils.rec.write(rec, fullfile(out, ['twin_' sc{1}]));
@@ -749,7 +749,7 @@ function m = t_field_error()
     for k = 1:2
         dst = [-10, -200]; opt = '';
         if k == 2, opt = '--set engine.dst_nt=-200'; end
-        [rc, txt] = system(sprintf('ADCS_ROOT=''%s'' ''%s'' run fine_hold_img --set engine.duration_s=10 %s --out ''%s'' --quiet', R, asils.util.engine(), opt, fullfile(out, sprintf('eng%d', k))));
+        [rc, txt] = asils.util.shell(sprintf('%s run fine_hold_img --set engine.duration_s=10 %s --out %s --quiet', asils.util.shellq(asils.util.engine()), opt, asils.util.shellq(fullfile(out, sprintf('eng%d', k)))), {'ADCS_ROOT', R});
         assert(rc == 0, 'engine: %s', txt);
         set = struct('engine__duration_s', 10); if k == 2, set.engine__dst_nt = -200; end
         rec = asils.run('fine_hold_img', 'cases/ais_img_3u.csv', 'set', set, 'quiet', true);
@@ -1233,11 +1233,33 @@ function m = t_checkpoint()
     m = 'checkpointed every tick: the same trajectory, the checkpoint removed at the end';
 end
 
+function m = t_shell()
+%T_SHELL  A program is run the same way on POSIX and Windows (asils.util.shell, F1 of docs/PLAN_3_0.md): the variables it
+%   needs reach it, and are put back as they were after it, even when the call fails; a quoted program with quoted words
+%   keeps its quotes through Windows' cmd /c.
+    k = 'TRINETRA_T_SHELL'; old = getenv(k); c = onCleanup(@() setenv(k, old)); %#ok<NASGU>
+    if ispc, show = sprintf('echo [%%%s%%]', k); else, show = sprintf('echo "[$%s]"', k); end
+    setenv(k, 'before');
+    [rc, txt] = asils.util.shell(show, {k, 'a b'});
+    assert(rc == 0 && ~isempty(strfind(txt, '[a b]')), 'the variable reaches the program: %s', txt);
+    assert(strcmp(getenv(k), 'before'), 'put back after the call: "%s"', getenv(k));
+    setenv(k, '');
+    [rc, ~] = asils.util.shell([asils.util.shellq(fullfile(tempdir, 'no such program here')) ' 2>&1'], {k, 'x'});
+    assert(rc ~= 0 && isempty(getenv(k)), 'a call that fails is refused and puts the variable back');
+    exe = asils.util.engine(); out = [tempname '.fswcfg'];
+    [rc, txt] = asils.util.shell(sprintf('%s params %s --case %s --out %s 2>&1', asils.util.shellq(exe), ...
+        asils.util.shellq('nadir_hold_ais'), asils.util.shellq(fullfile(asils.util.root(), 'cases', 'ais_3u.csv')), asils.util.shellq(out)), ...
+        {'ADCS_ROOT', asils.util.root()});
+    assert(rc == 0 && exist(out, 'file') == 2, 'the engine, quoted with quoted words: %s', txt);
+    delete(out);
+    m = 'variables reach the program and are put back (also on failure); quoted program and words run';
+end
+
 function m = t_engine_parity()
 %T_ENGINE_PARITY  The twin and the engine fly the same run value for value: the design's models and flight software in
 %   both, the same blob, the same named streams (the engine's channels are written to 9 digits).
     R = asils.util.root(); out = tempname(); mkdir(out); c = onCleanup(@() rmdir(out, 's'));
-    [rc, txt] = system(sprintf('ADCS_ROOT=''%s'' ''%s'' run fine_hold_img --set engine.duration_s=10 --out ''%s'' --quiet', R, asils.util.engine(), fullfile(out, 'eng')));
+    [rc, txt] = asils.util.shell(sprintf('%s run fine_hold_img --set engine.duration_s=10 --out %s --quiet', asils.util.shellq(asils.util.engine()), asils.util.shellq(fullfile(out, 'eng'))), {'ADCS_ROOT', R});
     assert(rc == 0, 'engine: %s', txt);
     rec = asils.run('fine_hold_img', 'cases/ais_img_3u.csv', 'set', struct('engine__duration_s', 10), 'quiet', true);
     asils.rec.write(rec, fullfile(out, 'twin'));

@@ -39,7 +39,7 @@ end
 function adcs_(args, quiet)
 % the engine's plotting of a run folder; a run is filed whatever it says
     q = cellfun(@asils.util.shellq, [{asils.util.engine()}, args], 'UniformOutput', false);
-    [rc, txt] = system([strjoin(q, ' ') ' 2>&1']);
+    [rc, txt] = asils.util.shell([strjoin(q, ' ') ' 2>&1']);
     if rc ~= 0
         warning('trinetra:plot', 'adcs %s: %s', args{1}, strtrim(txt));
     elseif ~quiet && ~isempty(strtrim(txt))
