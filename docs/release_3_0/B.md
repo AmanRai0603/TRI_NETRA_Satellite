@@ -44,3 +44,27 @@ product fits. Any other pairing is refused by name.
 - The variation screen (`variation_view.js`) offers the scenarios that fit but does not mark them *made for <case>*.
   `variation.js` gives it the order.
 - The scenario editor is B2, which waits for C1's scaffold.
+
+## B4: the record holds the attitude and the position (a check)
+
+**In one line:** `channels.csv` already records the truth attitude quaternion and the position, in both the engine and the
+twin. B4 changes no recorder, no channel and no metric. It adds tests that keep those columns there.
+
+- **Already recorded.** The engine (`engine/crates/adcs-sim/src/rec.rs`, `channels`) and the twin (`+asils/+rec/write.m`)
+  both write:
+  - `q_x, q_y, q_z, q_w`: the truth attitude quaternion, scalar last
+  - `r_x_m, r_y_m, r_z_m`: the position in the inertial frame, in metres
+
+  The same columns as before, in the same order. B5's 3D views draw from them. They can also use `sun_x..z` (the Sun's
+  direction, inertial), `sun_body_x..z`, `B_x..z_T` (the field, in the body frame), `m_x..z_Am2` (the coil dipole) and
+  `w_x..z_degps` (the body rate).
+- **Held by tests:**
+  - `tests/record.rs` `a_flight_is_judged_recorded_and_shared`: the engine's header holds all seven columns.
+  - The twin's `t_engine_parity`: the twin's and the engine's records both hold them. That test still finds the twin and
+    the engine identical on every shared channel.
+
+**Tested:**
+- The engine's record tests: 3 of 3 pass.
+- The twin's `t_engine_parity` in Octave: 67 channels × 101 samples, worst relative difference 0.
+- `check_all.py --octave --golden --strict`.
+- Metrics and the regression are unchanged, because no recorder or metric code changed.

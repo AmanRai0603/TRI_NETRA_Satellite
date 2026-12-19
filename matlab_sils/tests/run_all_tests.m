@@ -1261,6 +1261,10 @@ function m = t_engine_parity()
     rec = asils.run('fine_hold_img', 'cases/ais_img_3u.csv', 'set', struct('engine__duration_s', 10), 'quiet', true);
     asils.rec.write(rec, fullfile(out, 'twin'));
     A = csv_(fullfile(out, 'twin', 'channels.csv')); E = csv_(fullfile(out, 'eng', 'channels.csv'));
+    % B4 (docs/PLAN_3_0.md): both records hold the truth attitude quaternion and the position, which the 3D views draw from
+    for k = {'q_x', 'q_y', 'q_z', 'q_w', 'r_x_m', 'r_y_m', 'r_z_m'}
+        assert(isfield(A, k{1}) && isfield(E, k{1}), 'channels.csv records %s (twin %d, engine %d)', k{1}, isfield(A, k{1}), isfield(E, k{1}));
+    end
     names = intersect(fieldnames(A), fieldnames(E)); worst = 0; at = '';
     for i = 1:numel(names)
         a = A.(names{i}); e = E.(names{i}); ok = isfinite(a) & isfinite(e) & abs(e) > 1e-20;
