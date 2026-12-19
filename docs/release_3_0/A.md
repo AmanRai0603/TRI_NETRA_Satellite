@@ -40,7 +40,9 @@ external command* (seen in MATLAB R2025a). CI never caught it: the twin ran only
 - **A folder's two names (found by the second Windows run).** `trinetra.use` checked that the design's code is the
   one on the path by comparing path text. Windows names the temporary folder by its short name (`RUNNER~1`) in one
   and its long name in the other, so the check refused the right code. It now compares the file's canonical name
-  (Octave's `canonicalize_file_name`; Java's `getCanonicalPath` in MATLAB), ignoring case on Windows.
+  (`+asils/+util/canonpath.m`, new: Octave's `canonicalize_file_name`; Java's `getCanonicalPath` in MATLAB), ignoring
+  case on Windows. The third Windows run found the same comparison in `tests/test_trinetra_open.m`, which now uses it
+  too. A symlinked `TMPDIR` gives the same two names on Linux, and the twin suite passes under it.
 - `tools/run_campaign.m` picks Octave's gnuplot toolkit only when Octave has it (a Windows build may not).
 - `release.yml`: a new job, **`twin-windows`**. It runs on `windows-latest` with the GNU project's Octave 8.4.0 for
   Windows (the version CI's Linux twin uses) and the Windows engine the `windows` job cross-builds. It runs the twin
