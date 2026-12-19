@@ -11,6 +11,7 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, field, choice, banner, badge, table, section, toolbar, kv, toast, download } from "./tn_ui.js";
 import { runInPage } from "./run_page.js";
+import { scenarioOptions } from "./scenario_match.js";
 
 const enc = encodeURIComponent;
 const DASH = "—";
@@ -310,7 +311,9 @@ export function runTab(m, ctx) {
       const [v, cat] = await Promise.all([call("/v1/version"), call("/v1/catalogue")]);
       const engineFp = v.design && v.design.fingerprint;
       const cases = cat.cases.filter((c) => c.id !== "case_template" && (!m.cases || m.cases.has(c.id)));
-      const scenOpts = (c) => cat.scenarios.filter((s) => s.case === c).map((s) => [s.id, `${s.id} — ${s.label || ""}`]);
+      const classOf = (c) => (cases.find((x) => x.id === c) || {}).class || "";
+      // D3 (B1): the case's own scenarios first, then the others whose product fits its class
+      const scenOpts = (c) => scenarioOptions(cat.scenarios, c, classOf(c));
       const hint = h("p", { class: "tn-help", "data-testid": "run-hint" });
       let scen = null;
       const scenBox = h("div", {});
@@ -320,7 +323,7 @@ export function runTab(m, ctx) {
       };
       const pickScen = (c) => {
         scen = choice("Scenario", scenOpts(c), { value: scenOpts(c)[0]?.[0] || "", testid: "run-scenario", onChange: showHint,
-          help: "What happens in the flight: the mode it starts in, the faults, how long. Only the scenarios of the chosen case are listed." });
+          help: "What happens in the flight: the mode it starts in, the faults, how long. The chosen case's own scenarios come first, then the others whose product fits its class (any other is refused by name)." });
         fill(scenBox, scen.el);
         showHint();
       };

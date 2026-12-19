@@ -3,6 +3,7 @@
 The browser tests (tests/browser/*.test.mjs) need Node.js, Playwright and Chromium; without them they are skipped, and say
 so. (TRI-NETRA Files, Node and Group, the 1.0 pages, and their tests were removed in S8.16b.) Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
+import contextlib
 import os
 import pathlib
 import re
@@ -89,6 +90,20 @@ def design_facts(path):
         meta = dict(c.execute("SELECT key, value FROM meta"))
         return {"groups": c.execute("SELECT count(*) FROM design_group").fetchone()[0],
                 "nodes": c.execute("SELECT count(*) FROM design_node").fetchone()[0], "fingerprint": meta["inputs_fingerprint"]}
+
+
+def scenario_lists(path, case):
+    """B1 (docs/PLAN_3_0.md, D3): the scenarios a case's list offers, worked out here with sqlite from the design's engine inputs
+    and case rows, never by the page's code: {own: the scenarios naming the case, fits: the others whose product's classes hold the
+    case's meta.class}."""
+    with contextlib.closing(sqlite3.connect(path)) as c:
+        body = lambda b: json.loads(b if isinstance(b, str) else b.decode())
+        scen = {p[len("data/scenarios/"):-len(".json")]: body(b) for p, b in c.execute("SELECT path, body FROM engine_input WHERE path LIKE 'data/scenarios/%.json'")}
+        prod = {body(b)["id"]: body(b).get("classes", []) for _, b in c.execute("SELECT path, body FROM engine_input WHERE path LIKE 'data/products/%.json'")}
+        cls = c.execute("SELECT value FROM design_case WHERE case_id = ? AND key = 'meta.class'", (case,)).fetchone()[0]
+    own = sorted(i for i, s in scen.items() if s.get("case") == case)
+    fits = sorted(i for i, s in scen.items() if s.get("case") != case and cls in prod.get(s.get("product"), []))
+    return {"own": own, "fits": fits}
 
 
 def build_design(drive, out):
@@ -1092,7 +1107,8 @@ class RunBrowser(unittest.TestCase):
             p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
             try:
                 expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "app": {"url": url, "store": str(store)},
-                          "images": str(ROOT / "results" / "flight_images" / "index.json")}
+                          "images": str(ROOT / "results" / "flight_images" / "index.json"), "lists": {"ais_3u": scenario_lists(REGRESSION, "ais_3u")}}
+                self.assertEqual(len(expect["lists"]["ais_3u"]["own"]), 36, "ais_3u names 36 scenarios in the regression design")
                 (d / "expect.json").write_text(json.dumps(expect))
                 r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "run.test.mjs"), str(page), str(d / "expect.json")],
                                    capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})

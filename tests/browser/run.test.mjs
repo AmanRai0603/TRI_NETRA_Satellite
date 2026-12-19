@@ -4,6 +4,7 @@
 //     into a temporary store, refuses a bad seed and a bad duration by name, shows progress, lists the run with the metrics
 //     the run's manifest holds (read here from disk, never from the page's code), opens one of its figures and its report
 //     (and prints it), keeps its export, says "made on this design" and names the flight image it flew;
+//     The case's scenario list holds its own scenarios first, then the others whose product fits its class (B1, docs/PLAN_3_0.md D3).
 // (c) a run whose manifest names another design says "made on another design <fingerprint>", and one that does not record
 //     its flight software build says so by name.
 //
@@ -79,6 +80,11 @@ await test("(b) the installed app flies a short run into a temporary store, and 
   await page.selectOption('[data-testid="run-case"]', "ais_3u");
   const scens = await page.$$eval('[data-testid="run-scenario"] option', (o) => o.map((x) => x.value));
   ok(scens.includes("detumble_ais"), `scenarios: ${scens}`);
+  // B1 (D3): the case's own scenarios first, then the others whose product fits its class (the lists worked out from the design with sqlite)
+  const L = E.lists.ais_3u, same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  ok(scens.length === L.own.length + L.fits.length, `${scens.length} offered; ${L.own.length} own and ${L.fits.length} that fit`);
+  ok(same(scens.slice(0, L.own.length), L.own), `the case's own ${L.own.length} come first: ${scens.slice(0, L.own.length)}`);
+  ok(same(scens.slice(L.own.length), L.fits), `then the ${L.fits.length} that fit its class: ${scens.slice(L.own.length)}`);
   await page.selectOption('[data-testid="run-scenario"]', "detumble_ais");
   await page.selectOption('[data-testid="run-fsw"]', "rust");
   // refusals, by name, before anything flies

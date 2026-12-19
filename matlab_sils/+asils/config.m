@@ -64,6 +64,7 @@ function P = config(scenarioId, caseFile, opts)
     P.sc.mass_kg = v.mass_m;
     P.sc.I = asils.models.truthplant.principal_inertia(v.mass_imin, v.mass_iint, v.mass_imax);
     P.sc.box_m = class_box_(C);
+    fits_(C, S.id, asils.util.getf(opts, 'product', S.product));     % D3: the scenario's case is its default; the product must fit the case's class
     P.sc.cm_offset_m = asils.models.cmoffset.cm_offset(v.surface_cpa, st.v3('dyn_cm_direction'));
     P.sc.m_res = asils.models.truthplant.residual_dipole_axes(v.magnetic_dres);
     P.sc.aref_m2 = v.surface_afr; P.sc.cd = v.surface_cd; P.sc.refl = v.surface_refl;
@@ -219,6 +220,22 @@ function b = class_box_(C)
         error('asils:case:class', 'case %s: meta.class = "%s" is no class in catalogue/classes.toml (%s)', C.id, C.class, strjoin(ids, ', '));
     end
     b = reshape(L{k}.box_m, 3, 1);
+end
+
+function fits_(C, scenarioId, productId)
+%FITS_  D3 (docs/PLAN_3_0.md, B1; the engine's config::check_fits): a scenario flies on any case whose class its product fits,
+%   as the product's catalogue record states them (its classes); a case of another class, or a product that states no class,
+%   is refused by name.
+    pr = asils.util.readjson(asils.product.find(asils.util.root(), 'products', productId));
+    cls = asils.util.getf(pr, 'classes', {}); if ischar(cls), cls = {cls}; end
+    if isempty(cls), cls = {}; else, cls = cellstr(cls); end
+    if isempty(cls)
+        error('asils:scenario:fits', 'scenario %s: its product %s states no class it fits (its classes), so it flies on no case', scenarioId, productId);
+    end
+    if ~any(strcmp(cls, C.class))
+        error('asils:scenario:fits', 'scenario %s does not fit case %s: its product %s fits %s, and the case is a %s (meta.class)', ...
+            scenarioId, C.id, productId, strjoin(cls, ', '), C.class);
+    end
 end
 
 function EB = environment_block_(S)
