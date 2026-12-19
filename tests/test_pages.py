@@ -1514,7 +1514,7 @@ class AppDesignRoutes(unittest.TestCase):
                 want = d / "want.tndb"
                 build_design(EXAMPLE, want)
                 self.assertEqual(design_facts(out), design_facts(want))
-                self.assertEqual(j["groups"], 2)
+                self.assertEqual(j["groups"], 3)      # fdir, fsw and (3.0.0) the programme file
                 req = urllib.request.Request(url + "/v1/design/build", data=b"{}", headers={"Content-Type": "application/json"})
                 with self.assertRaises(urllib.error.HTTPError) as e:
                     urllib.request.urlopen(req, timeout=5)
