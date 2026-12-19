@@ -68,3 +68,77 @@ twin. B4 changes no recorder, no channel and no metric. It adds tests that keep 
 - The twin's `t_engine_parity` in Octave: 67 channels × 101 samples, worst relative difference 0.
 - `check_all.py --octave --golden --strict`.
 - Metrics and the regression are unchanged, because no recorder or metric code changed.
+
+## B2: the scenario editor
+
+**In one line:** the *Cases and scenarios* screen edits a scenario, saves it as a file of your own, flies it, and shows the
+command line that flies the same thing.
+
+**What you can do:**
+- Start from any scenario the open design holds, or one you saved before.
+- Change:
+  - the start mode
+  - the initial attitude and rate
+  - the algorithm in each slot
+  - the faults
+  - the environment (epoch, LTAN, solar and geomagnetic activity)
+  - the time (step, duration, recording interval)
+  - which requirement judges each metric
+
+  The fields and their types come from the design's own `data/scenario_schema.json`. A value the type does not take is
+  refused by name, for example *time.dt_s: "soon" is not a number*.
+- Pick an algorithm per slot from a dropdown. The dropdown lists only what the engine flies in that slot and the product can
+  carry. The algorithms it leaves out are named, each with what the product lacks, for example *rotor_pinv (wheels_or_rings)*
+  on the coils-only AIS product.
+- **Save.** The installed app checks the scenario as a flight would: its case, its product, the schema and the algorithms.
+  It then writes `<store>/scenarios/<id>.json` in the shipped scenarios' format (keys sorted, one-space indent).
+- **Fly** a saved scenario. It goes through the same flight code as every run in the app (`routes::fly_one`).
+- **Read the same flight from the command line**: `adcs run <base> --set k=v ...`, worked out from what you changed.
+  Anything `--set` cannot say is named, never dropped: a changed list (faults, metrics), the case, the product, or a key you
+  removed.
+- **From a page:** the editor downloads the file instead. It lists every algorithm of the registry by slot and says that the
+  product check, saving and flying need the installed app.
+
+**Owner decisions (Aman, 19 Dec 2026):**
+- A saved scenario lives in the **store** (`<store>/scenarios/`), never in the design. With a design open, the engine reads
+  `data/` from the design database alone (`adcs_sim::source`), so a file written under `data/scenarios` would not fly. A file
+  in the store is read from disk and flies with the open design's case and product.
+- An id that a shipped scenario already has is **refused by name**, and the refusal suggests a free one (`<id>_v2`, ...).
+  An id saved here already is replaced only when you say *Replace it*.
+- **No new key** in `adcs-scenario/1`. A saved scenario names where it came from only in its label. The `--set` lines are
+  worked out on the spot against the scenario it was made from.
+
+**Engine and app:**
+- `adcs_sim::config::algorithm_choices` reads what each slot offers on a product. It uses the same `FLOWN` list and the same
+  `needs` check that `select` applies when a scenario flies, so a choice offered is one a flight takes. It is a query only,
+  so flight, the twin and the regression are unchanged.
+- `engine/crates/trinetra-app/src/routes_scenario.rs` is workstream B's own route file (§4.3), with one registration line in
+  `routes.rs`. Its routes:
+  - `GET /v1/scenario`
+  - `GET /v1/scenario/saved`
+  - `POST /v1/scenario/save`
+  - `POST /v1/scenario/run`
+- The page's logic is in `design/js/scenario_edit.js` (paths, field types, `--set` lines). The screen is
+  `design/js/cases_scenarios.js`.
+
+**Tested:**
+- **Done-when**, `tests/browser/scenario.test.mjs` (b): `detumble_ais_gui` is built in the editor (`bdot_bangbang` in the
+  detumble slot, 300 s), saved and flown from it. Its metrics equal those of `detumble_ais` flown through `POST /v1/run`
+  with `--set fsw.algorithms.detumble=bdot_bangbang --set time.duration_s=300`. Both sides are read from the runs'
+  manifests on disk.
+- `routes_scenario.rs` unit tests:
+  - the slots and what the product lacks
+  - a shipped id refused, with a free one named
+  - replacing a saved scenario
+  - what a flight would refuse, refused without writing a file
+  - the saved variant and its `--set` equivalent give the same flight-software configuration blob
+- `tests/test_scenario_edit.py`: paths, field types and refusals, the `--set` lines and what they cannot say. Every key
+  given is one the engine takes.
+- The browser test (a): the dropdowns, the refusals, the `--set` line, a flight refused before saving, and the file in the
+  store with nothing written beside the design. (c): a page download.
+- C1's rail test still passes with the screen filled.
+
+**Not done:**
+- **Sharing a saved scenario** with the design's users is a proposal (workstream D). D3's scenario path is to use B2.
+- The Run view lists only the design's scenarios. Saved ones are flown from the editor.
+- Faults are edited as a JSON list in one box, with their fields named in its help.
