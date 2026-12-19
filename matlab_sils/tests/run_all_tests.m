@@ -13,7 +13,7 @@ function ok = run_all_tests()
          @t_sun_model, @t_st_chain, @t_sun_chain, @t_blob_decode, ...
          @t_sizing, @t_mass, @t_requirements, @t_modes_table, @t_leap_status, @t_epoch_span, @t_environment_block, @t_facet_drag, @t_wind, @t_orbit_vs_pop, @t_field_interp, @t_field_error, @t_sw_source, @t_short_runs, @t_campaign_draw, @t_metrics_evaluate, @t_flex_plant, ...
          @t_solution_scenario, @t_coil_lag, @t_wheel_motor, @t_st_moon_blind, @t_gps_latency, @t_earth_radiation, ...
-         @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_shell, @t_engine_parity, @t_physics_vectors, ...
+         @t_fidelity_refused, @t_chains_from_part, @t_streams, @t_checkpoint, @t_shell, @t_platform, @t_engine_parity, @t_physics_vectors, ...
          @test_trinetra_open};
     n = 0;
     for i = 1:numel(T)
@@ -1272,6 +1272,20 @@ function m = t_shell()
     assert(rc == 0 && exist(out, 'file') == 2, 'the engine, quoted with quoted words: %s', txt);
     delete(out);
     m = 'variables reach the program and are put back (also on failure); quoted program and words run';
+end
+
+function m = t_platform()
+%T_PLATFORM  The twin names this computer's system as its zip names bin/<system>/ (docs/PLAN_3_0.md A2): every machine
+%   the suite runs on (Linux, Windows, macOS on x86_64 or arm64) is one of the four the zip carries programs for.
+    p = asils.util.platform();
+    sys4 = {'windows-x86_64', 'linux-x86_64', 'macos-arm64', 'macos-x86_64'};
+    assert(any(strcmp(p, sys4)), 'this computer (%s) named "%s", none of the zip''s systems', computer(), p);
+    assert(strcmp(p(1:3), ifelse_(ispc, 'win', ifelse_(ismac, 'mac', 'lin'))), 'the system''s name %s is not this OS', p);
+    m = sprintf('%s (%s)', p, computer());
+end
+
+function y = ifelse_(c, a, b)
+    if c, y = a; else, y = b; end
 end
 
 function m = t_engine_parity()
