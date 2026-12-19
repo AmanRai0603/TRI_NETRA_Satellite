@@ -51,9 +51,13 @@ function runTour(name) {
   remember(`trinetra.tour.${name}`, "seen");
   return tour(t.steps, { name });
 }
+const tourWaiting = new Set();           // a tour named twice while a screen is drawn (the rail, then the screen itself) is shown once
 function screen(name) {
   app.screen = name;
-  if (firstTime && !remembered(`trinetra.tour.${name}`) && !document.querySelector(".tn-tour")) setTimeout(() => runTour(name), 0);
+  if (firstTime && !remembered(`trinetra.tour.${name}`) && !document.querySelector(".tn-tour") && !tourWaiting.has(name)) {
+    tourWaiting.add(name);
+    setTimeout(() => { tourWaiting.delete(name); if (!remembered(`trinetra.tour.${name}`)) runTour(name); }, 0);
+  }
 }
 const setStatus = (t) => fill(status, h("span", { "data-testid": "status" }, t));
 
