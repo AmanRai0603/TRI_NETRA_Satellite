@@ -16,7 +16,7 @@ const VMARK: &str = "V__LOOP";
 
 pub(super) fn to_matlab(i: &Interp, pkg: Option<&str>) -> Result<Files, String> {
     let pkg = pkg.filter(|p| !p.is_empty()).unwrap_or("asils.relations").to_string();
-    let mut g = Gen { b: Base::new(i, ["Inf", "-Inf", "NaN"]), pkg, tmp: 0, hoist: BTreeMap::new(), pre: None, hn: 0 };
+    let mut g = Gen { b: Base::new(i, ["Inf", "-Inf", "NaN"]), pkg, tmp: 0, hoist: BTreeMap::new(), data_file: BTreeMap::new(), pre: None, hn: 0 };
     let files = g.run();
     g.b.done(files)
 }
@@ -27,6 +27,9 @@ struct Gen<'a> {
     tmp: usize,
     /// the data tables the function being written reads: name -> module (toMatlab's hoist, in name order)
     hoist: BTreeMap<String, String>,
+    /// each data table's file name, (module, name) -> name (toMatlab's fileOf): NAME, or NAME_data when another item of
+    /// its module writes a file of the same name but for the case of its letters
+    data_file: BTreeMap<(String, String), String>,
     /// the statement's lines before it, where a helper may be written out (toMatlab's pre; none: not here)
     pre: Option<Vec<String>>,
     /// the helpers' temporaries (h__N)
@@ -1481,6 +1484,29 @@ impl<'a> Gen<'a> {
         let head = head();
         let pkg = self.pkg.clone();
         let mut files = Files::new();
+        // A data table's file is NAME.m, unless another item of its module writes a file of the same name but for the
+        // case of its letters (the table NUT00B beside the function nut00b): then NAME_data.m, since Windows and macOS
+        // keep one file for the two names. Any other two files of a folder whose names differ only in case are refused.
+        for (mi, (mname, _)) in c.modules.iter().enumerate() {
+            let named: Vec<(usize, Option<&str>, String)> = c.mod_items[mi]
+                .iter()
+                .enumerate()
+                .filter_map(|(k, item)| match *item {
+                    ItemRef::Fn(fi) => Some((k, None, c.fns[fi].name.to_lowercase())),
+                    ItemRef::Table(ti) => Some((k, None, c.tables[ti].name.to_lowercase())),
+                    ItemRef::Data(di) => Some((k, Some(c.data[di].name.as_str()), c.data[di].name.to_lowercase())),
+                    ItemRef::Record(ri) => Some((k, None, format!("{}_zero", c.records[ri].name).to_lowercase())),
+                    ItemRef::Const(_) | ItemRef::Choice(_) => None,
+                })
+                .collect();
+            for (k, data, low) in &named {
+                if let Some(name) = data {
+                    let clash = named.iter().any(|(o, _, l)| o != k && l == low);
+                    let file = if clash { format!("{name}_data") } else { name.to_string() };
+                    self.data_file.insert((mname.clone(), name.to_string()), file);
+                }
+            }
+        }
         for (mi, (mname, _)) in c.modules.iter().enumerate() {
             let dir = format!("+{mname}");
             for item in &c.mod_items[mi] {
@@ -1509,7 +1535,8 @@ impl<'a> Gen<'a> {
                             body += &format!("    {} = {};\n", o.name, self.zero(&o.ty));
                         }
                         for (n, module) in &self.hoist {
-                            body += &format!("    D__{n} = {pkg}.{module}.{n}();\n");
+                            let file = self.data_file.get(&(module.clone(), n.clone())).map_or(n.as_str(), |f| f.as_str());
+                            body += &format!("    D__{n} = {pkg}.{module}.{file}();\n");
                         }
                         body += &code;
                         let mut lines: Vec<String> = f.doc.clone();
@@ -1557,13 +1584,14 @@ impl<'a> Gen<'a> {
                         let mut hl: Vec<String> = d.doc.clone();
                         hl.push(format!("data: {}; SI: {}", decl_text(&d.decl), si_of(&d.ty)));
                         hl.push(head.clone());
+                        let file = self.data_file.get(&(mname.clone(), d.name.clone())).cloned().unwrap_or_else(|| d.name.clone());
                         let text = format!(
                             "function v = {0}(varargin)\n{1}    persistent T\n    if isempty(T)\n        T = [\n{2}\n        ];\n    end\n    if nargin == 0, v = T; else, v = T(varargin{{:}}); end\nend\n",
-                            d.name,
-                            help(&d.name, &hl),
+                            file,
+                            help(&file, &hl),
                             lines.join("\n")
                         );
-                        set_file(&mut files, format!("{dir}/{}.m", d.name), text);
+                        set_file(&mut files, format!("{dir}/{file}.m"), text);
                     }
                     ItemRef::Record(ri) => {
                         let r = &c.records[ri];
@@ -1634,6 +1662,15 @@ impl<'a> Gen<'a> {
         }
         seq += "            otherwise\n                error('pcode:call', 'no proc %s', name);\n        end\n        Y = [Y, y];\n    end\nend\n";
         set_file(&mut files, "call_seq.m".into(), seq);
+        let mut seen: BTreeMap<String, String> = BTreeMap::new();
+        for (path, _) in &files {
+            if let Some(first) = seen.get(&path.to_lowercase()) {
+                let msg = format!("MATLAB files {first} and {path} differ only in the case of their letters: Windows and macOS keep one of them");
+                self.b.fail(msg);
+                break;
+            }
+            seen.insert(path.to_lowercase(), path.clone());
+        }
         files
     }
 

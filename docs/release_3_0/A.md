@@ -12,9 +12,11 @@ external command* (seen in MATLAB R2025a). CI never caught it: the twin ran only
 
 **What changed.**
 - `+asils/+util/shell.m` (new): the twin's one way to run a program. The variables the program reads are set
-  with `setenv` for the call and put back as they were after it, also when the call fails. On Windows the line is
-  wrapped in one more pair of double quotes, which `cmd /c` takes off (it removes the first and last quote of a
-  line holding more than two, which broke a quoted program followed by quoted words).
+  with `setenv` for the call and put back as they were after it, also when the call fails. On Windows a line that
+  starts with a quoted program is started with `call `. `cmd /c` takes the first and last quote off a line that
+  starts with one, and GNU Octave wraps the line in quotes of its own while MATLAB does not, so only a line that
+  doesn't start with a quote comes through whole in both. The first Windows run proved this: an outer pair of quotes
+  added by the twin broke every call under Octave.
 - `+asils/config.m`: `shellq_` calls `asils.util.shellq` (double quotes on Windows). `blob_` sets `ADCS_ROOT` (and
   `TRINETRA_DESIGN` when a design is in use) through `asils.util.shell`, which restores them after `system()`.
 - `+asils/+util/tndb.m` and `+trinetra/run.m` run `tndb` and `adcs` through `asils.util.shell`, for the same
@@ -26,6 +28,15 @@ external command* (seen in MATLAB R2025a). CI never caught it: the twin ran only
 - `tools/run_campaign_workers.m` (new): a campaign on N worker processes with nothing but MATLAB (`matlab -batch`)
   or GNU Octave (`octave-cli`), on Windows as on Linux and macOS. It does what `tools/run_campaign.sh` does without
   bash or python. Any run a worker didn't finish is flown in the calling process before it collects.
+- **Names that differ only in case (found by the first Windows run).** The design's IAU 2000B nutation has a table
+  `NUT00B` and a function `nut00b` in the same module, so the generated MATLAB held `NUT00B.m` beside `nut00b.m` in
+  `+asils/+models/+frames`, `+alg/+frames` and `+relations/+nav`. Windows (and macOS by default) keeps one file for
+  the two names, so one went missing on checkout. Both MATLAB translators (`design/js/pcode_gen.js` and
+  `trinetra-pcode`'s `gen/matlab.rs`, still byte for byte the same) now write a data table whose name clashes, ignoring
+  case, with another file of its module as `NAME_data.m`, and its readers call that. Any other case-only clash is
+  refused by name. Owner's choice (19 Dec 2026): rename on a clash only. The three tables were regenerated
+  (`engine_build.py gen`, `flight_build.py gen`). Their contents and every number are unchanged; C and Rust are
+  untouched. Held by `tests/test_translators_lib.py` (both translators, the rename and the refusal).
 - `release.yml`: a new job, **`twin-windows`**. It runs on `windows-latest` with the GNU project's Octave 8.4.0 for
   Windows (the version CI's Linux twin uses) and the Windows engine the `windows` job cross-builds. It runs the twin
   suite through `cmd`, then runs a campaign on two workers with `run_campaign_workers`. `publish` waits for it. The
