@@ -1,7 +1,9 @@
 // shell_app.js -- TRI-NETRA, the one shell (docs/S8_INVENTORY.md S8.2; docs/OPERATING_2_0.md section 4):
 // the same screens installed and as a page. It opens a design database (a .tndb, format 3) or a 2.0
 // drive folder, names the design it opened, and holds the five workspaces' frame (My work, Node,
-// System, Programme, Explore), each saying honestly which later step fills it.
+// System, Programme, Explore), each saying honestly which later step fills it. Since 3.0 (docs/PLAN_3_0.md §4.3) a rail
+// above them holds the screens of 3.0, each registered once below and written in its own module, with the five workspaces
+// kept whole under its first entry, Workspaces.
 //
 // One code path for the screens, two thin adapters for where the database comes from:
 //   - the page, from file://: sql.js reads the .tndb the person opens, or the newest built design in
@@ -22,6 +24,15 @@ import { systemView as budgetView } from "./system.js";
 import { caseIn } from "./data_in_view.js";
 import { programmeView } from "./release_work.js";
 import { pageFor } from "./ease.js";
+// the screens of 3.0 (docs/PLAN_3_0.md §4.3): each registered once, here, from its own module; each workstream fills only its own
+import { SCREEN as homeScreen, view as homeView } from "./home.js";
+import { SCREEN as learnScreen, view as learnView } from "./learn.js";
+import { SCREEN as connectionsScreen, view as connectionsView } from "./connections.js";
+import { SCREEN as casesScenariosScreen, view as casesScenariosView } from "./cases_scenarios.js";
+import { SCREEN as visualiseScreen, view as visualiseView } from "./visualise.js";
+import { SCREEN as matlabScreen, view as matlabView } from "./matlab.js";
+import { SCREEN as editScreen, view as editView } from "./edit.js";
+import { SCREEN as reviewScreen, view as reviewView } from "./review.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
@@ -235,6 +246,42 @@ async function groupsFromApp(quiet = false) {
   return undefined;
 }
 
+// ------------------------------------------------------------------ the rail: the screens of 3.0 beside the workspaces of 2.0
+// "Workspaces" holds the five workspaces as they are (every one reachable, as before); each other entry is a 3.0 screen, registered
+// once here and written in its own module (docs/PLAN_3_0.md §4.3): home, learn, connections (C); cases_scenarios, visualise (B);
+// matlab (A); edit, review (D). A screen's link is #screen=<id>.
+const WORKSPACES_RAIL = "workspaces";
+const SCREENS = [[homeScreen, homeView], [learnScreen, learnView], [connectionsScreen, connectionsView], [casesScenariosScreen, casesScenariosView],
+  [visualiseScreen, visualiseView], [matlabScreen, matlabView], [editScreen, editView], [reviewScreen, reviewView]].map(([SCREEN, view]) => ({ SCREEN, view }));
+app.rail = WORKSPACES_RAIL;
+function screenHash() { const m = /(?:^#|&)screen=([^&]*)/.exec(window.location.hash); return m ? m[1] : null; }
+const screenCtx = () => ({ design: app.see, db: app.design ? app.design.db : null, SQL: app.SQL, mode: app.mode, identity, groups: app.groups,
+  drive: editingDrive(), go, screen });
+/** Show a rail entry: "workspaces" or a 3.0 screen's id; an id the rail does not hold is refused by name. */
+function showScreen(id) {
+  if (id !== WORKSPACES_RAIL && !SCREENS.some((m) => m.SCREEN.id === id)) { setStatus(`There is no screen called ${id}.`); return false; }
+  app.rail = id;
+  if ((screenHash() || WORKSPACES_RAIL) !== id) {      // the link follows the rail, without a hashchange (which would show it twice)
+    try { history.replaceState(null, "", id === WORKSPACES_RAIL ? location.pathname + location.search : `#screen=${id}`); } catch (e) { /* a page that cannot: the rail still shows it */ }
+  }
+  render();
+  return true;
+}
+function rail() {
+  const entry = (id, label) => {
+    const b = button(label, () => showScreen(id), { kind: app.rail === id ? "primary" : "quiet", testid: `rail-${id}` });
+    b.setAttribute("data-screen", id);
+    b.setAttribute("aria-pressed", app.rail === id ? "true" : "false");
+    return b;
+  };
+  return h("nav", { "data-testid": "rail", "aria-label": "Screens" }, toolbar(entry(WORKSPACES_RAIL, "Workspaces"), ...SCREENS.map((m) => entry(m.SCREEN.id, m.SCREEN.label))));
+}
+function railScreen() {
+  const m = SCREENS.find((x) => x.SCREEN.id === app.rail);
+  screen(`screen-${m.SCREEN.id}`);
+  return h("div", { "data-testid": "screen", "data-screen": m.SCREEN.id }, m.view(screenCtx()));
+}
+
 // ------------------------------------------------------------------ the screens
 const identity = createIdentity(() => render());
 const WORKSPACES = [
@@ -262,7 +309,10 @@ function placeholder([name, what, fills]) {
 const NODE_TAB = 1, SYSTEM_TAB = 2, EXPLORE_TAB = 4;
 function nodeHash() { const m = /(?:^#|&)node=([^&]*)/.exec(window.location.hash); try { return m ? decodeURIComponent(m[1]) : null; } catch (e) { return m ? m[1] : null; } }
 function applyHash() {
+  const sid = screenHash();
+  if (sid && sid !== app.rail && (sid === WORKSPACES_RAIL || SCREENS.some((m) => m.SCREEN.id === sid))) { showScreen(sid); return; }
   const id = nodeHash();
+  if (id && app.see && app.rail !== WORKSPACES_RAIL) { app.rail = WORKSPACES_RAIL; render(); return; }
   if (id && app.see && app.tabs) { app.node = id; app.tabs.show(NODE_TAB); }
 }
 /** Open a node's page: its link is #node=<key>, so a later screen, or a person, can link to it. */
@@ -369,13 +419,21 @@ function render() {
   else if (!app.refused) parts.push(banner("info", "Open a design database to begin.", app.mode === "app"
     ? "This application has no design open yet: build today's design from your drive folder, or open a design.tndb."
     : "Open a design database (a .tndb) or the shared drive's folder. Building today's design from a drive needs the installed app."));
-  const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, System: systemWorkspace, Programme: programmeWorkspace, Explore: exploreWorkspace };
-  app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
-  parts.push(app.tabs.el);
+  parts.push(rail());
+  if (app.rail === WORKSPACES_RAIL) {
+    const views = { "My work": myWorkWorkspace, Node: nodeWorkspace, System: systemWorkspace, Programme: programmeWorkspace, Explore: exploreWorkspace };
+    app.tabs = tabs(WORKSPACES.map((w) => [w[0], () => (views[w[0]] || placeholder)(w)]), { testid: "workspaces" });
+    parts.push(app.tabs.el);
+  } else {
+    app.tabs = null;
+    parts.push(railScreen());
+  }
   parts.push(h("p", {}, badge(app.mode === "app" ? "installed" : "page", app.mode === "app" ? "ok" : "")));
   fill(main, ...parts);
-  screen(app.design ? "shell-open" : "shell-start");
-  applyHash();
+  if (app.rail === WORKSPACES_RAIL) {
+    screen(app.design ? "shell-open" : "shell-start");
+    applyHash();
+  }
 }
 
 // SQLite in WebAssembly, from the bytes inlined in this page (tools/pages.py): no outside hosts
@@ -401,4 +459,4 @@ app.ready = (async () => {
 })();
 
 // for the browser tests (tests/browser/shell.test.mjs) and for anyone automating the page
-window.tnShell = { app, identity, ready: app.ready, openBytes, openDrive, buildFromDrive, get mode() { return app.mode; } };
+window.tnShell = { app, identity, ready: app.ready, openBytes, openDrive, buildFromDrive, showScreen, screens: () => SCREENS.map((m) => ({ ...m.SCREEN })), get mode() { return app.mode; } };
