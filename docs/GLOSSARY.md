@@ -68,4 +68,4 @@ describe the target; from it, they replace lead, author, checker, stage owner, o
 | **toolbox** | The maths a method may call (vectors, quaternions, frames and time, published models): code, versioned; a design names the toolbox it was built for. | `docs/CODE_ARCHITECTURE.md` §1 |
 | **flight build**, **flight image** | The step that generates the flight algorithms from a design, compiles them with the runtime for a target and checks them; its sealed result, named after its design. | `docs/SYSTEM_MODEL.md` §7.1 |
 | **runtime** (flight software's) | The part of the flight software that stays code: HAL, C interface, scheduler, configuration blob, targets. | `docs/SYSTEM_MODEL.md` §7.1 |
-| **transcription** | A method or value an assistant wrote from a cited source or from code; it counts only once a person has checked and signed it. | `design/rules_2_0.toml` R04 |
+| **transcription** | A method or value an assistant wrote from a cited source or from code; it counts only once a person has checked and signed it. | `design/rules_3_0.toml` R04 |

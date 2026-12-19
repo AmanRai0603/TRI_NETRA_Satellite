@@ -50,7 +50,7 @@ stay in use. These hold already, and become the only rules after it:
   - **no design in code**;
   - an application release gives the released design's answers unchanged;
   - a part calls only the parts below it.
-- **The design's rules** are `design/rules_2_0.toml` (R01–R16). Each becomes a check in the one library (S2) and is
+- **The design's rules** are `design/rules_3_0.toml` (R01–R16; 3.0.0 changed R01, R08 and R09). Each becomes a check in the one library (S2) and is
   described for people in `docs/OPERATING_2_0.md`.
 - **The roles** are programme manager, system engineer, subsystem engineer (today's *lead*), node engineer
   (today's *author*), checker and developer (`docs/GLOSSARY.md`, "The words of 2.0.0").
