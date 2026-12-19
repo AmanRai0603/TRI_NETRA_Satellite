@@ -195,6 +195,23 @@ class ShellBrowser(unittest.TestCase):
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class RailBrowser(unittest.TestCase):
+    """3.0, stage C1 (docs/PLAN_3_0.md §4.3): the rail holds every 3.0 screen once beside the workspaces, every screen opens, and
+    every workspace stays reachable; judged by tests/browser/rail.test.mjs, whose expected screens are the plan's."""
+
+    def test_every_screen_on_the_rail_opens(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}}))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "rail.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-4000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+            self.assertIn("rail: 5 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 class MyWorkBrowser(unittest.TestCase):
     """S8.10: who you are (a key opened with its passphrase), roles from the drive's group files, and My work, on the example
     group's drive; the expected values are read here with sqlite and from tools/health.py, never from the page's code."""

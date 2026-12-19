@@ -1,4 +1,4 @@
-# TRI-NETRA ADCS 3.0.0 — Development Plan
+# TRI-NETRA ADCS 3.0.0: Development Plan
 
 **Hand-over for Claude Code.** Two Claude accounts, four workstreams, one release.
 
@@ -7,14 +7,9 @@
 | Repository | `AmanRai0603/TRI_NETRA_Satellite` |
 | Base | `main` at `228bc7b` (v2.0.0, 19 Dec 2026) |
 | Target | **v3.0.0**, one release |
-| Reuse source | `Orbitt-Space-Software-Stack/vleo-suite` at `120055c`, folder `pages/VLEO Navigator/` (Views, Kit, tests) |
 | Owner and first reviewer | Aman (`@AmanRai0603`) |
 
-> **Changed by the owner, 19 Dec 2026** (see §4.1, §4.2, §7, §9, §10 and §11):
-> - The ARC account opened `release/3.0.0` with this plan, and `feat/3.0-A-twin-matlab` and `feat/3.0-B-scenarios-3d` from it.
-> - ARC runs **A and B in their own sessions, one per branch**, and a **third session that handles every PR** (A, B, and later C and D).
-> - **C and D stay with the Personal account**, which picks them up later starting at **C1's screen scaffold** (the branch and this plan already exist).
-> - The unfinished **2.x roadmap** (`docs/PLAN_2_0.md`, S14 = 2.1, S15 = 2.2, S16 = 2.3, and the open findings in `docs/OPEN_FINDINGS.toml`) is parked as **legacy**. It is updated once 3.0.0 ships (§11).
+Every screen and visual in 3.0.0 is written in this repository. No code is taken from another repository.
 
 ---
 
@@ -39,7 +34,7 @@ The TRI-NETRA app becomes the Navigator. In one app, anyone can:
 | D1 | **Content in the design, screens in the app.** Chapter text, equations, algorithms, cases, scenarios and requirements are design data. Every screen and visual is application code. |
 | D2 | **A chapter is a group** (21 chapters). Its sections are the group's nodes in tree order. Each section has four parts: **Learn · Algorithm · Validate · Simulate**. |
 | D3 | **A scenario matches a case by product and actuators.** The scenario's `case` becomes a default, not a lock. |
-| D4 | **vleo-suite Navigator code may be reused.** Each reused file or function carries a header line naming the source repository, path and commit. Only its data binding is adapted. |
+| D4 | **TRI-NETRA only.** Every screen, view and test is written in this repository. No code is copied from another repository. |
 | D5 | **Reviewers are not fixed in advance.** The programme file holds a reviewers list (design reviewers, code reviewers) that any current reviewer can extend at any time. A proposal names its reviewer when it is shared. The first reviewer is Aman. |
 | D6 | **Identity is a personal key**, made once in the app. It stamps every proposal version. Only keys on the reviewers list can seal a group or release a design. |
 | D7 | **Drive permissions:** official folders are writable only by reviewers (Synology ACL, set by IT). `proposals/` is writable by everyone. The app and library refuse a non-reviewer seal regardless. |
@@ -49,19 +44,17 @@ The TRI-NETRA app becomes the Navigator. In one app, anyone can:
 
 ## 2. Ground truth in 2.0.0 (what the work fixes or builds on)
 
-These are 3.0's findings F1–F10. They are not the 2.0.0 open findings F1–F5 in `docs/OPEN_FINDINGS.toml`, which are legacy (§11).
-
 | # | Finding | Evidence |
 |---|---|---|
 | F1 | The MATLAB twin fails on Windows | `matlab_sils/+asils/config.m`: `blob_` (≈ line 172) builds a POSIX `VAR=value cmd` line, and `shellq_` (≈ line 200) quotes POSIX-only. Error seen on R2025a: `'ADCS_ROOT' is not recognized…`. `+asils/+util/shellq.m` is already Windows-aware, and `+trinetra/run.m` and `+asils/+util/tndb.m` use it. `tools/run_campaign.sh` is bash-only. |
 | F1b | Why CI never caught F1 | `release.yml` job `twin` runs the twin only in Octave on Linux. Job `windows-run` runs only the kit. |
-| F2 | The twin zip carries no engine | `tools/pack_matlab.py` ships no `bin/`, so the twin needs `ADCS_BIN`. The Windows kit has **no `tndb.exe`**, so `trinetra.open` will also fail on Windows. |
+| F2 | The twin zip carries no engine | `tools/pack_matlab.py` ships no `bin/`, so the twin needs `ADCS_BIN`. The kits have **no `tndb`**, so `trinetra.open` fails from the downloads. |
 | F3 | A new case flies nothing | Scenarios bind to a case id: `design/js/run.js` (`scenOpts`: `s.case === c`), `run_page.js`, and `variation.js` (`scenariosOf`). |
 | F4 | No scenario editor; algorithms typed as keys | `fsw.algorithms.<slot>`. `data/algorithms/*.json` already hold `slot` and `actuators` (source: `catalogue/**/*.toml`, see `docs/CHANGING.md`). |
 | F5 | No 3D in the app | No WebGL in the page |
 | F6 | Learn content nearly empty | **15 of 1372** nodes have an `explain` row (2015 code rows, 468 sources rows) |
 | F7 | Proposal verdicts aren't marked | The engine already marks them: `engine/crates/adcs-sim/src/metrics.rs` ≈ line 286, `row["unconfirmed"] = true`. The page doesn't show it, so `power_peak` FAILs against `proposal.req.ppk` with no marker. |
-| F8 | SHA256SUMS incomplete | The `publish` job's `SHA256SUMS.txt` covers kits, wheel, twin, flight zip and V&V report only. The drive pack and API docs were added outside it. `tools/drive_pack.py --verify` isn't in the pack. |
+| F8 | SHA256SUMS incomplete | The `publish` job's `SHA256SUMS.txt` covers kits, wheel, twin, flight zip and V&V report only. The drive pack and API docs are not release assets. `tools/drive_pack.py --verify` isn't in the pack. |
 | F9 | Connections are tables only | Tree and Wires (`design/js/see.js`: `treeTab`, `wiresTab`) |
 | F10 | Ownership rules block open editing | `design/rules_2_0.toml`: R01 (one writer per file), R08 (the owning level changes a parameter), R09 (a group's own subsystem engineer seals) must change. **R02, R03, R04, R07 stay.** |
 
@@ -78,8 +71,9 @@ These come from `CONTRIBUTING.md`, `docs/CODE_ARCHITECTURE.md` §4 and `docs/CHA
 5. **Refuse, never guess.** No design values in code. **An expected value never comes from the code under test (R03).** Text or relations written by an assistant are transcriptions that name their source, and **count only once a person signs (R04).**
 6. **Stay inside your workstream's files** (§5). Change a shared file only through the protocol in §4.3.
 7. **Stop and ask Aman** on: any rule change beyond this plan, any file-format version bump, any value nobody has stated, or anything the plan leaves open.
-8. **Reused vleo-suite code:** copy the whole file or function, add the header (repository, path, commit), and change only the data binding. Do not tidy or "fix" it.
+8. **TRI-NETRA only.** Write every screen, view and test here. Do not copy code from another repository, and do not name other repositories in code, docs or commits.
 9. **Every PR** uses `.github/pull_request_template.md` and states what changed, how it was tested and what the tests showed, what was not done, what is assumed, and what needs a person.
+10. **No force-push.** Bring `release/3.0.0` into your branch by merging it, not by rebasing.
 
 ---
 
@@ -87,38 +81,33 @@ These come from `CONTRIBUTING.md`, `docs/CODE_ARCHITECTURE.md` §4 and `docs/CHA
 
 ### 4.1 Who does what
 
-| Claude account | Workstreams | Sessions | Side |
-|---|---|---|---|
-| **ARC** | **A** (twin on Windows, release fixes, MATLAB screen) and **B** (any case or scenario, algorithm library, 3D) | One session per workstream, each on its own branch, and **one PR session** that opens, follows and maintains every stage PR into `release/3.0.0` (A's and B's now, C's and D's when they start) | Simulation: engine, twin, scenarios, visuals |
-| **Personal** | **C** (Navigator shell, Connections, Learn screen) and **D** (open editing and review) | Picks these up later, from C1's screen scaffold | Application shell and database: library rules, proposals |
+| Claude account | Workstreams | Side |
+|---|---|---|
+| **ARC** | **A** (twin on Windows, release fixes, MATLAB screen) and **B** (any case or scenario, algorithm library, 3D) | Simulation: engine, twin, scenarios, visuals |
+| **Personal** | **C** (Navigator shell, Connections, Learn screen) and **D** (open editing and review) | Application shell and database: library rules, proposals |
 
-How the ARC sessions work together:
-- A work session pushes its stage to its own branch, then tells the PR session the stage is ready.
-- The PR session opens the stage PR with the template and follows CI and review. It sends any failure or requested change back to the work session that owns the branch.
-- It squash-merges a stage only on Aman's word.
-
-Both accounts need **push access to `AmanRai0603/TRI_NETRA_Satellite`** and **read access to `Orbitt-Space-Software-Stack/vleo-suite`**.
+Both need **push access to `AmanRai0603/TRI_NETRA_Satellite`**.
 
 ### 4.2 Branches
 
 | Branch | Account | Holds |
 |---|---|---|
-| `release/3.0.0` | **Created by ARC** on 19 Dec 2026 from `main` at `228bc7b`, holding this plan | Integration only. Nobody commits to it directly except this plan, C1's scaffold and the final version bump. |
-| `feat/3.0-A-twin-matlab` | ARC (session A) | Workstream A |
-| `feat/3.0-B-scenarios-3d` | ARC (session B) | Workstream B |
+| `release/3.0.0` | Created by Personal at step **C1**, from `main` at `228bc7b` | Integration only. Nobody commits to it directly; everything arrives by PR. |
+| `feat/3.0-A-twin-matlab` | ARC | Workstream A |
+| `feat/3.0-B-scenarios-3d` | ARC | Workstream B |
 | `feat/3.0-C-navigator` | Personal | Workstream C |
 | `feat/3.0-D-editing-review` | Personal | Workstream D |
+| `feat/3.0-final-release` | Personal (PR desk) | The final version bump and release notes |
 
-- Each **stage** is one small PR into `release/3.0.0`, squash-merged.
+- Each **stage** is one small PR into `release/3.0.0`, squash-merged once CI is green and Aman has approved it.
 - `ci.yml` runs on every PR. The repository is public, so GitHub Actions costs nothing.
-- Rebase on `release/3.0.0` **at least once a day**.
-- Until C1's scaffold merges, A and B do the stages that need no screen module (A1–A5, B1, B4). A6, B2, B3 and B5 fill their module files once the scaffold exists.
+- Merge `release/3.0.0` into your branch **at least once a day**, and after each of your PRs is squash-merged.
 
 ### 4.3 Shared-file protocol (avoids conflicts between the four branches)
 
 | Shared thing | Rule |
 |---|---|
-| `design/js/shell_app.js` (the app's rail of screens) | **Edited only in C1.** It registers every 3.0 screen once, each pointing to its own module file with a placeholder: `home.js`, `learn.js`, `connections.js` (C); `cases_scenarios.js`, `visualise.js` (B); `matlab.js` (A); `edit.js`, `review.js` (D). After C1 merges, every branch rebases and fills **only its own module files**. |
+| `design/js/shell_app.js` (the app's rail of screens) | **Edited only in C1** (and afterwards only by C). It registers every 3.0 screen once, each pointing to its own module file with a placeholder: `home.js`, `learn.js`, `connections.js` (C); `cases_scenarios.js`, `visualise.js` (B); `matlab.js` (A); `edit.js`, `review.js` (D). After C1 merges, every branch merges it in and fills **only its own module files**. |
 | `design/js/tn_ui.js` | **Append-only**: new helpers go at the end under a comment naming the workstream |
 | Installed-app routes (`engine/crates/trinetra-app/src/routes.rs`) | Each workstream adds its routes in **its own new file** (`routes_matlab.rs` A, `routes_scenario.rs` B, `routes_proposal.rs` D), plus **one registration line** in `routes.rs` |
 | `design/vendor/` | three.js r147 added **once, by B**. KaTeX added **once, by C**. Others reuse them. |
@@ -128,28 +117,28 @@ Both accounts need **push access to `AmanRai0603/TRI_NETRA_Satellite`** and **re
 ### 4.4 Final merge (main updates automatically)
 
 1. All four workstreams' last PRs are merged into `release/3.0.0`, with CI green.
-2. A final PR on `release/3.0.0`: the version bump, the assembled `RELEASE_NOTES.md`, and updated `START_HERE.md` and `FIRST_RUN.md`.
+2. A final PR into `release/3.0.0` from `feat/3.0-final-release`: the version bump, the assembled `RELEASE_NOTES.md`, and updated `START_HERE.md` and `FIRST_RUN.md`.
 3. Open the PR **`release/3.0.0` → `main` with auto-merge on**. It merges itself once CI is green and the CODEOWNERS review by `@AmanRai0603` is given.
    *Repo setting, set once by Aman:* "Allow auto-merge", plus branch protection on `main` requiring the `ci.yml` check and one review.
-4. **Tag `v3.0.0`** on `main`. `release.yml` then builds and publishes every asset.
+4. **Aman tags `v3.0.0`** on `main`. `release.yml` then builds and publishes every asset.
 5. **Drive:** download, check against SHA256SUMS, put the pack on the Synology master, check it against its MANIFEST, and upload the Google copy (the same steps as for 2.0.0).
 
 ---
 
 ## 5. Workstreams
 
-### A — Twin on Windows, release fixes, MATLAB screen (ARC)
+### A: Twin on Windows, release fixes, MATLAB screen (ARC)
 
 | Stage | Change | Files | Done when |
 |---|---|---|---|
 | **A1** | **Twin Windows fix.** `shellq_` calls `asils.util.shellq`. `blob_` sets `ADCS_ROOT` (and `TRINETRA_DESIGN`) with `setenv` and restores them after `system()`. Keep the file's layout and comments. Add a MATLAB-only campaign route next to `run_campaign.sh`. | `matlab_sils/+asils/config.m`, `matlab_sils/tools/` | The twin suite passes in Octave on Linux (as now) **and on Windows** (a new release-workflow job: Octave on `windows-latest`). `engine.py twin-parity` is bit-identical on `detumble_ais` and `nadir_hold_ais`. Aman runs `ex1_detumble_ais` in MATLAB R2025a on Windows. |
 | **A2** | **The twin ships the engine.** `pack_matlab.py` adds `bin/` with `adcs` and `tndb` for each OS, taken from the kit artifacts in `publish`. `startup_asils` prints where it found the engine, or exactly how to fix it if it didn't. | `tools/pack_matlab.py`, `.github/workflows/release.yml`, `matlab_sils/startup_asils.m` | On a fresh unzip on Windows, `asils.run(...)` works without `setenv` |
-| **A3** | **Windows kit includes `tndb.exe`** | `.github/workflows/release.yml` (job `windows`), kit tooling (`tools/kit.py`) | `test_trinetra_open` passes on Windows |
+| **A3** | **Every kit includes `tndb`** (`tndb.exe` on Windows) | `.github/workflows/release.yml`, `tools/kit.py` | `test_trinetra_open` passes on Windows |
 | **A4** | **Complete release assets.** The drive pack (`tools/drive_pack.py`) and API docs are built in `publish` and listed in `SHA256SUMS.txt`. The pack carries a standalone verifier that runs without the repo. | `release.yml`, `tools/drive_pack.py` | SHA256SUMS lists every asset. The verifier passes on an extracted pack. |
 | **A5** | **Proposal verdict marker.** A metric row with `unconfirmed` shows *"judged against a proposal, not a requirement"* in the run view, the page run and the reports. Match the `START_HERE.md` wording. | `design/js/run.js`, `run_page.js`, `tools/report*.py`, `docs/START_HERE.md` | `detumble_ais` `power_peak` shows the marker (browser test) |
 | **A6** | **MATLAB screen.** Pick a case, scenario, variation or run. **Export** the twin-layout files (case CSV, scenario JSON, `set` lines). **Show the exact MATLAB lines** (the `asils.run` route and the `trinetra.open(design)` route). **Import** the twin's result folder. Show a **parity table** against the engine run (reuse the twin-parity logic in `tools/engine_twin.py`). In page mode, export and the lines work, and import uses a folder pick. | `design/js/matlab.js`, `engine/crates/trinetra-app/src/routes_matlab.rs` | A round trip on `detumble_ais` gives the same metrics (browser test) |
 
-### B — Any case, any scenario, algorithm library, 3D (ARC)
+### B: Any case, any scenario, algorithm library, 3D (ARC)
 
 | Stage | Change | Files | Done when |
 |---|---|---|---|
@@ -157,19 +146,19 @@ Both accounts need **push access to `AmanRai0603/TRI_NETRA_Satellite`** and **re
 | **B2** | **Scenario editor.** Fields come from `data/scenario_schema.json`: start mode, initial attitude and rate, **`fsw.algorithms` per slot as a dropdown** (from `data/algorithms`, filtered by the product's actuators), faults, environment, time, and which metric is judged by which `req.*`. Saves a local scenario file, flies through the existing run route, and is shared through D's proposals. | `design/js/cases_scenarios.js`, `routes_scenario.rs` | A detumble variant built in the GUI gives the same result as the equivalent `--set` run |
 | **B3** | **Algorithm library and compare.** Every slot and algorithm: label, actuators needed, sources, where it's used. **"Compare in this slot"** flies one scenario with each compatible algorithm and overlays the results (reuse `data/trades` and the sweep view). | `cases_scenarios.js` (library tab) | The detumble slot compares the 5 B-dot laws on `ais_3u` |
 | **B4** | **Recorder check.** If `channels.csv` doesn't record the attitude quaternion and position, add them to the engine recorder and to the twin's `rec`, **without changing any metric**. | `engine/crates/adcs-sim` recorder; `matlab_sils/+asils/+rec` | The header holds the quaternion and position. Metrics are bit-identical and the regression is unchanged. |
-| **B5** | **Visualise.** Reuse vleo-suite `Views/orbit-3d`, `satellite-3d` (a generic body at the case's size), `ground-track` and `timeseries`, plus `Kit/scene`. Add **attitude 3D**: body axes, field vector, coil dipole, Sun, nadir, body rate. One **time slider** shared with the 2D figures. Vendor three.js r147 so it works offline. | `design/js/visualise.js`, `design/vendor/three/` | Values drawn at sampled times equal `channels.csv` (test). It renders in both installed and page modes. |
+| **B5** | **Visualise**, written here: orbit 3D, satellite 3D (a generic body at the case's size), ground track and time series. Add **attitude 3D**: body axes, field vector, coil dipole, Sun, nadir, body rate. One **time slider** shared with the 2D figures. Vendor three.js r147 so it works offline. | `design/js/visualise.js`, `design/vendor/three/` | Values drawn at sampled times equal `channels.csv` (test). It renders in both installed and page modes. |
 
-### C — Navigator shell, Connections, Learn screen (Personal)
+### C: Navigator shell, Connections, Learn screen (Personal)
 
 | Stage | Change | Files | Done when |
 |---|---|---|---|
-| **C1** | **Do this first** (Personal). `release/3.0.0` and this plan already exist (ARC, 19 Dec 2026). Add the **screen scaffold** on `feat/3.0-C-navigator`: the new rail in `shell_app.js` with every 3.0 screen registered once and a placeholder module for each (§4.3). | `design/js/shell_app.js`, the placeholder module files | All existing browser tests still pass, and every placeholder opens |
-| **C2** | **Shell.** Rail grouped as *Learn · Design · Run · Change · Manage*. **`/` search** across nodes, chapters, cases, scenarios and runs. **Home by role** (learner, editor, reviewer) with what's waiting. A **tour on every screen** (`design/manual`, `manual.js`). Look adapted from the VLEO Navigator. All existing workspaces stay reachable. | `home.js`, `shell_app.js` (C owns it), `design/css/`, `design/manual/` | A render check of every screen in light and dark (adapt vleo-suite `tests/render_check.js`), plus the existing browser tests |
-| **C3** | **Connections.** A **group N2** (21×21; each cell is the number of wires; coloured by health) and a **node N2** within a group. A **node graph** of 1–3 levels upstream and downstream, with closures and loops. An **impact overlay** from the existing live impact (`design/js/data_in.js`) and `health.js`. Reuse vleo-suite `Views/connections` and `simulator-map` where they fit. | `design/js/connections.js` | The N2 total equals the design's wire count. On test edits, the overlay's nodes and closures equal the live-impact output. |
+| **C1** | **Do this first.** Create `release/3.0.0` from `main` at `228bc7b`. On `feat/3.0-C-navigator`, commit **this plan** as `docs/PLAN_3_0.md` and add the **screen scaffold**: the new rail in `shell_app.js` with every 3.0 screen registered once and a placeholder module for each (§4.3). PR into `release/3.0.0`. | `docs/PLAN_3_0.md`, `design/js/shell_app.js`, the placeholder module files | All existing browser tests still pass, and every placeholder opens |
+| **C2** | **Shell.** Rail grouped as *Learn · Design · Run · Change · Manage*. **`/` search** across nodes, chapters, cases, scenarios and runs. **Home by role** (learner, editor, reviewer) with what's waiting. A **tour on every screen** (`design/manual`, `manual.js`). All existing workspaces stay reachable. | `home.js`, `shell_app.js` (C owns it), `design/css/`, `design/manual/` | A render check of every screen in light and dark (a new test written here), plus the existing browser tests |
+| **C3** | **Connections.** A **group N2** (21×21; each cell is the number of wires; coloured by health) and a **node N2** within a group. A **node graph** of 1–3 levels upstream and downstream, with closures and loops. An **impact overlay** from the existing live impact (`design/js/data_in.js`) and `health.js`. | `design/js/connections.js` | The N2 total equals the design's wire count. On test edits, the overlay's nodes and closures equal the live-impact output. |
 | **C4** | **Learn screen.** One chapter per group, one section per node in tree order, four parts. **Learn**: explanation, assumptions, equations rendered offline (vendor KaTeX), sources in IEEE style. **Algorithm**: pseudocode beside the generated C, Rust and MATLAB, from the node's code rows. **Validate**: its vectors, pass or fail. **Simulate**: the scenarios that use it, linking to Run and Visualise. Missing content shows as a visible gap, *"not written yet — propose it"*, linking to D's Edit screen. | `design/js/learn.js`, `design/vendor/katex/` | Every node renders. The gap count is shown (about 1357 today). |
-| **C5** | **Design and Catalogue screens.** One case end to end (budgets, closures, health), and part sheets (reuse vleo-suite `Views/catalogue-sheet`). | Within C's modules | Render check |
+| **C5** | **Design and Catalogue screens.** One case end to end (budgets, closures, health), and part sheets. | Within C's modules | Render check |
 
-### D — Open editing and review (Personal): the database side
+### D: Open editing and review (Personal): the database side
 
 | Stage | Change | Files | Done when |
 |---|---|---|---|
@@ -186,35 +175,33 @@ Both accounts need **push access to `AmanRai0603/TRI_NETRA_Satellite`** and **re
 
 These aren't repository work. They're done in the app on the drive.
 
-**E — Chapters.** This starts once D1–D4 work in a build from `release/3.0.0`.
+**E: Chapters.** This starts once D1–D4 work in a build from `release/3.0.0`.
 - A Claude session (either account) drafts Learn sections **as proposals**.
 - Order: the **AIS chain first**: env (field model, time and frames it needs), dyn (rigid body, disturbance torques), sens (magnetometer, gyro), act (coils), ctl and gdn (B-dot laws, nadir laws), fsw (modes). Then the imaging chain, then everything else.
 - Drafts come **only from the node's own code, spec and sources rows**. A formula with no source is marked *source needed*. Under **R04**, a draft counts only once a person signs it. **A reviewer accepts.**
 - Whatever is accepted before the release goes into the 3.0.0 drive pack. Later content goes into later design releases, with no app release needed.
 
-**F — Owner decisions** (design reviewer): state `req.ppk` (DR-design-007) and the other blanks the sizing needs, and accept and sign the 21 baseline 0.1 releases.
+**F: Owner decisions** (design reviewer): state `req.ppk` (DR-design-007) and the other blanks the sizing needs, and accept and sign the 21 baseline 0.1 releases.
 
 ---
 
 ## 7. Order and dependencies
 
 ```
-Day 1      ARC: release/3.0.0 + this plan; feat/3.0-A-twin-matlab and feat/3.0-B-scenarios-3d opened
-           ARC sessions: A, B (one per branch) and the PR session
+Day 1      Personal: C1 (release/3.0.0 + this plan + screen scaffold)  →  everyone merges it in
 
-ARC        A1 → A2 → A3 → A4 → A5          (fixes; need no screen module)
-           B1 → B2 → B3                    (scenarios, algorithms; B2 and B3 need C1's scaffold)
-           B4 → B5                         (recorder, 3D; B5 needs C1's scaffold and vleo-suite access)
-           A6 after B1 and C1              (MATLAB screen uses scenario files and its module)
+ARC        A1 → A2 → A3 → A4 → A5          (fixes)
+           B1 → B2 → B3                    (scenarios, algorithms)
+           B4 → B5                         (recorder, 3D)
+           A6 after B1                     (MATLAB screen uses scenario files)
 
-Personal   later: C1 (screen scaffold) → C2 → C3 → C4 → C5   (shell, connections, learn)
-                  D1 → D2 → D3 → D4 → D5 → D6                (editing and review)
+Personal   C2 → C3 → C4 → C5               (shell, connections, learn)
+           D1 → D2 → D5 → D3 → D4 → D6     (editing and review; D5 early for C4)
 
 Links      D3 uses B2 (scenario path) and C3 (impact view)
            D4 uses C3 (N2 impact component)
            C4 needs D5 (Learn rows)
 Then       E (content) once D4 works  ·  final release (§4.4)
-After      the 2.x legacy is brought up to date (§11)
 ```
 
 ---
@@ -229,46 +216,18 @@ After      the 2.x legacy is brought up to date (§11)
 - [ ] Render check passes on every screen, light and dark
 - [ ] `python3 tools/version.py --set 3.0.0`; `RELEASE_NOTES.md` assembled from `docs/release_3_0/`; `START_HERE.md` and `FIRST_RUN.md` updated (Windows MATLAB needs no `setenv`)
 - [ ] PR `release/3.0.0` → `main` with auto-merge, then tag `v3.0.0`
-- [ ] Release assets: kits (Windows with `tndb.exe`, macOS, Linux), wheel, twin zip **with `bin/`**, flight-engine zip, V&V report, **drive pack**, **API docs**, and **`SHA256SUMS.txt` covering every one**
+- [ ] Release assets: kits (each with `tndb`), wheel, twin zip **with `bin/`**, flight-engine zip, V&V report, **drive pack**, **API docs**, and **`SHA256SUMS.txt` covering every one**
 - [ ] Aman: download and check SHA256 → drive pack to the Synology master → MANIFEST check → Google zip `v3.0.0` → Synology ACLs (`proposals/` writable by all, official folders by reviewers)
 
 ---
 
-## 9. Kick-off prompts
-
-**ARC, session A** (branch `feat/3.0-A-twin-matlab`):
-> Repository `AmanRai0603/TRI_NETRA_Satellite`. Read `docs/PLAN_3_0.md` on branch `release/3.0.0`, then `CONTRIBUTING.md`, `docs/CODE_ARCHITECTURE.md` §4 and `docs/CHANGING.md`. You own workstream **A** only, on `feat/3.0-A-twin-matlab`. Do A1, then A2–A5 in order, one stage at a time. Run `python3 tools/check_all.py` before pushing. When a stage is pushed, tell the PR session it is ready. Ask me before any decision the plan leaves open.
-
-**ARC, session B** (branch `feat/3.0-B-scenarios-3d`): the same, for workstream **B**, starting at B1, then B4. B2, B3 and B5 wait for C1's scaffold.
-
-**ARC, the PR session:** opens one PR per stage into `release/3.0.0` using the template. It follows CI and review and sends failures or requested changes back to the session that owns the branch. It squash-merges only on Aman's word.
-
-**Personal account, later:**
-> Repository `AmanRai0603/TRI_NETRA_Satellite`. Read `docs/PLAN_3_0.md` on branch `release/3.0.0`, then `CONTRIBUTING.md`, `docs/CODE_ARCHITECTURE.md` §4 and `docs/CHANGING.md`. You own workstreams **C** and **D** only. Start with **C1**: create `feat/3.0-C-navigator` from `release/3.0.0` and add the screen scaffold exactly as §4.3 says. Run `python3 tools/check_all.py` before pushing, and hand each stage to ARC's PR session (or open one PR into `release/3.0.0` per stage using the template). Then go on with C2 and D1 on their own branches. Ask me before any decision the plan leaves open.
-
----
-
-## 10. Needs a person (Aman)
+## 9. Needs a person (Aman)
 
 | Item | When |
 |---|---|
-| Give the ARC account's GitHub identity **read access to `Orbitt-Space-Software-Stack/vleo-suite`**. It has none today, and B5 (and C's reuse) need it. | Before B5 |
-| Start the Personal account's C and D sessions (C1 first) | When ready; B2, B3, B5 and A6 wait for C1 |
+| Give the ARC account's GitHub identity **push access** to the repo (or use the same GitHub account) | Before ARC starts |
 | Repo settings: **allow auto-merge**; **branch protection on `main`** (CI check + one review) | Before the final merge |
 | **Synology ACLs** as in D7 (IT) | Before the release goes on the drive |
 | **MATLAB R2025a check on Windows** (A1) | During A |
 | Answer if D2 needs a **file-format version bump** | During D2 |
-| Review and approve each stage PR (CODEOWNERS), and give the word to merge it | Throughout |
-
----
-
-## 11. Legacy: the 2.x roadmap (parked 19 Dec 2026)
-
-The 2.x line stops at **2.0.0** (released 19 Dec 2026, tag `v2.0.0` at `228bc7b`). What remained of it is kept, unchanged, as legacy. It is brought up to date against 3.0.0 once 3.0.0 ships:
-
-- `docs/PLAN_2_0.md` steps **S14 (2.1), S15 (2.2) and S16 (2.3)**
-- the open findings register `docs/OPEN_FINDINGS.toml`: **F1–F5**
-- the other open items in `docs/RELEASE_NOTES.md` (2.0.0): `req.ppk`, the DR-vv-003 page tolerance, signing D1–D8 and DR-app-001..008, flight images not re-sealed at 2.0.0, the twin store's missing `body_rate_max`, and the `ubuntu-24.04` CI pin
-- zip 2 of the 2.0.0 drive pack
-
-No 3.0 workstream works on these. If a 3.0 stage closes one as a side effect, its PR says so.
+| Review and approve each stage PR (CODEOWNERS) | Throughout |
