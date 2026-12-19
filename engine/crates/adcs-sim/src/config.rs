@@ -334,6 +334,29 @@ pub fn class_box(root: &Path, case: &Case) -> Result<[f64; 3], Error> {
     Ok(b)
 }
 
+/// The classes a product fits, as its catalogue record states them (catalogue/products/*.toml `classes`, exported to
+/// data/products/<id>.json): what a satellite of each of those classes can carry.
+pub fn product_classes(root: &Path, product: &str) -> Result<Vec<String>, Error> {
+    let f = crate::product::find(root, "products", product)?;
+    let pr = json::read(&f)?;
+    Ok(pr.get("classes").and_then(Value::as_array).map(|a| a.iter().filter_map(|c| c.as_str().map(String::from)).collect()).unwrap_or_default())
+}
+
+/// D3 (docs/PLAN_3_0.md, B1): a scenario's `case` is its default, not a lock. The scenario flies on any case whose class
+/// its product fits (`product_classes`); on a case of another class, or with a product that states no class, it is refused
+/// by name, never flown on a body its product was not made for.
+pub fn check_fits(root: &Path, case: &Case, scenario: &str, product: &str) -> Result<(), Error> {
+    let classes = product_classes(root, product)?;
+    if classes.is_empty() {
+        return Err(Error::refused(format!("scenario {scenario}: its product {product} states no class it fits (its classes), so it flies on no case")));
+    }
+    if !classes.iter().any(|c| *c == case.class) {
+        return Err(Error::refused(format!("scenario {scenario} does not fit case {}: its product {product} fits {}, and the case is a {} (meta.class)",
+            case.id, classes.join(", "), case.class)));
+    }
+    Ok(())
+}
+
 /// The engine's limits. It models low Earth orbit; the loop runs at most thirty days.
 pub const ALT_KM: (f64, f64) = (150.0, 2000.0);
 pub const DURATION_MAX_S: f64 = 30.0*86400.0;
@@ -833,6 +856,7 @@ impl Config {
         let m_res = crate::gen::truthplant::residual_dipole_axes(v("magnetic.dres"));
         let surf = [st.get(SURFACE[0])?, st.get(SURFACE[1])?, st.get(SURFACE[2])?];
         let box_m = class_box(root, &c)?;
+        check_fits(root, &c, json::s(&s, "id", scenario), json::s(&s, "product", ""))?;
 
         let alg = select(root, &dev, &s)?;
         let k = Knowns { dev: &dev, fsw: &fsw, st: &st, inertia, m_res, n, inc_deg: v("orbit.inc") };
