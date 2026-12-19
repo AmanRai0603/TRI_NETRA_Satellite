@@ -878,6 +878,13 @@ const TNDB_SCHEMA = {
    "CREATE TABLE \"closure\" (\"id\" TEXT, \"requirement\" TEXT, \"achieved\" TEXT, \"sense\" TEXT, \"by\" TEXT, \"metric\" TEXT, \"campaign\" TEXT, PRIMARY KEY (\"id\"))",
    "CREATE TABLE \"key_signature\" (\"n\" INTEGER, \"role\" TEXT, \"signer\" TEXT, \"key_fingerprint\" TEXT, \"revision\" INTEGER, \"content_hash\" TEXT, \"at\" TEXT, \"statement\" TEXT, \"signature\" TEXT, PRIMARY KEY (\"n\"))"
   ],
+  "proposal": [
+   "CREATE TABLE \"meta\" (\"key\" TEXT, \"value\" TEXT, PRIMARY KEY (\"key\"))",
+   "CREATE TABLE \"proposal\" (\"id\" TEXT, \"title\" TEXT, \"author\" TEXT, \"author_key\" TEXT, \"author_fingerprint\" TEXT, \"base_fingerprint\" TEXT, \"version\" INTEGER, \"previous\" TEXT, \"reviewer\" TEXT, \"at\" TEXT, \"summary\" TEXT, PRIMARY KEY (\"id\"))",
+   "CREATE TABLE \"proposal_change\" (\"n\" INTEGER, \"kind\" TEXT, \"target\" TEXT, \"field\" TEXT, \"before\" TEXT, \"after\" TEXT, \"note\" TEXT, PRIMARY KEY (\"n\"))",
+   "CREATE TABLE \"proposal_impact\" (\"n\" INTEGER, \"aspect\" TEXT, \"target\" TEXT, \"detail\" TEXT, PRIMARY KEY (\"n\"))",
+   "CREATE TABLE \"key_signature\" (\"n\" INTEGER, \"role\" TEXT, \"signer\" TEXT, \"key_fingerprint\" TEXT, \"revision\" INTEGER, \"content_hash\" TEXT, \"at\" TEXT, \"statement\" TEXT, \"signature\" TEXT, PRIMARY KEY (\"n\"))"
+  ],
   "release": [
    "CREATE TABLE \"meta\" (\"key\" TEXT, \"value\" TEXT, PRIMARY KEY (\"key\"))",
    "CREATE TABLE \"release\" (\"group_id\" TEXT, \"version\" TEXT, \"sealed_at\" TEXT, \"sealed_by\" TEXT, \"fingerprint\" TEXT)",
@@ -1006,6 +1013,17 @@ const TNDB_SCHEMA = {
     "key_signature"
    ],
    "version": 2
+  },
+  "proposal": {
+   "extension": ".tnproposal",
+   "tables": [
+    "meta",
+    "proposal",
+    "proposal_change",
+    "proposal_impact",
+    "key_signature"
+   ],
+   "version": 1
   },
   "release": {
    "extension": ".tnrel",
@@ -2262,6 +2280,122 @@ const TNDB_SCHEMA = {
    ],
    [
     "created",
+    "text",
+    false
+   ]
+  ],
+  "proposal": [
+   [
+    "id",
+    "text",
+    true
+   ],
+   [
+    "title",
+    "text",
+    false
+   ],
+   [
+    "author",
+    "text",
+    false
+   ],
+   [
+    "author_key",
+    "text",
+    false
+   ],
+   [
+    "author_fingerprint",
+    "text",
+    false
+   ],
+   [
+    "base_fingerprint",
+    "text",
+    false
+   ],
+   [
+    "version",
+    "integer",
+    false
+   ],
+   [
+    "previous",
+    "text",
+    false
+   ],
+   [
+    "reviewer",
+    "text",
+    false
+   ],
+   [
+    "at",
+    "text",
+    false
+   ],
+   [
+    "summary",
+    "text",
+    false
+   ]
+  ],
+  "proposal_change": [
+   [
+    "n",
+    "integer",
+    true
+   ],
+   [
+    "kind",
+    "text",
+    false
+   ],
+   [
+    "target",
+    "text",
+    false
+   ],
+   [
+    "field",
+    "text",
+    false
+   ],
+   [
+    "before",
+    "text",
+    false
+   ],
+   [
+    "after",
+    "text",
+    false
+   ],
+   [
+    "note",
+    "text",
+    false
+   ]
+  ],
+  "proposal_impact": [
+   [
+    "n",
+    "integer",
+    true
+   ],
+   [
+    "aspect",
+    "text",
+    false
+   ],
+   [
+    "target",
+    "text",
+    false
+   ],
+   [
+    "detail",
     "text",
     false
    ]
