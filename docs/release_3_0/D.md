@@ -14,3 +14,30 @@
 - The same format and checks in the installed application (`trinetra-design::proposal`) and the page
   (`design/js/tnproposal.js`), held alike by a cross-language test.
 - No existing format changes: node, group, release and design files keep their versions.
+
+## D2 — rules for 3.0: reviewers seal
+
+Aman's decisions (19 Dec 2026): the group format is raised to 3; the list lives in the programme file only; the
+programme manager adds the first reviewer; any design reviewer may seal any group; only design reviewers seal and
+release designs.
+
+- **Group format 3** (`.group.tndb`): a new `reviewer` table, the **reviewers list** (name, design or code, public
+  key, fingerprint, when, added by, signature). An older group file is upgraded by adding the empty table (the
+  original kept beside it, `<file>.v2.bak`); a 2.0 application refuses a format-3 group file by name (R15), as the
+  plan accepts for 3.0.0.
+- **Only the programme file's list counts** (`groups/programme/programme.group.tndb`). A row holds when it is signed
+  by who added it, and that is the programme manager the programme file registers or a reviewer whose own row holds:
+  the programme manager adds the first reviewer, then any reviewer (design or code) extends the list. Nothing on the
+  list is changed or taken off.
+- **Only a design reviewer seals a group or releases a design** (R01, R09). The seal and the design release are signed
+  as `design reviewer` and checked against the list by the library (`keys.rs` `check_reviewer_seal`, `chain.rs`
+  `verify_seal`) and the page (`tnkeys.js` `checkReviewerSeal`, used by the seal and the release screens). A drive with
+  no programme file has no reviewers, so nothing on it can be sealed or released; the screens say so by name.
+- **Rules** `design/rules_2_0.toml` is now `design/rules_3_0.toml`: R01 (anyone proposes; only a reviewer's key
+  seals), R08 (a parameter changes only through a reviewer accepting a proposal), R09 (a reviewer controls every
+  valve). R02, R03, R04 and R07 are unchanged.
+- **Seals made under 2.0's rules are kept as they were made**: a release signed by a group's subsystem engineer (or a
+  design released by the system engineer) before 3.0.0 is still checked through its group's registry and shown as
+  "sealed under 2.0's rules". Every new seal is a design reviewer's.
+- The example test drive (`tests/fixtures/example_group`) gains the programme file, cut to no node: its test owner is
+  the programme manager and the first design reviewer.

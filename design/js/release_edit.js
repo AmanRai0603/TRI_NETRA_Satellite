@@ -20,11 +20,11 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { FileRefused, checkBytes, newFileBytes, sha256 } from "./tnfile.js";
 import { contentHash } from "./tncontent.js";
-import { sign, checkChain, KeyError } from "./tnkeys.js";
+import { sign, checkChain, checkReviewerSeal, KeyError, DESIGN_REVIEWER } from "./tnkeys.js";
 import { compile, makeInterpreter } from "./pcode.js";
 import { readFormula, formulaCode, DataRefused } from "./data_in.js";
 import { health, readDesign, caseIds } from "./health.js";
-import { openToWrite, writeAll, entryOf, ownerCheck, registryOf, WRITER_ROLE, CHECKER_ROLE } from "./drive_edit.js";
+import { openToWrite, writeAll, entryOf, ownerCheck, registryOf, reviewersOf, reviewerCheck, WRITER_ROLE, CHECKER_ROLE } from "./drive_edit.js";
 import { look, releasesOf, releaseProblems, seenReleases, sealGroup, sealState, sealImpact, proposeVersion, bodyText } from "./seal_edit.js";
 import { todayOf, redMarks, issuesOf, previewsOf, answersOf } from "./integrate_edit.js";
 
@@ -350,11 +350,26 @@ export function systemEngineerIn(groups, who) {
   return null;
 }
 
-/** The checks of the signature of a made file, through the groups' registries (the first that registers its signer). */
-async function signatureOf(l, kind, groups) {
+/** Who may release a design (3.0.0): a design reviewer whose row on the programme file's list holds; { entry: { name, role } } or null.
+ *  list: reviewersOf's verdict (releasedDesigns keeps it as released.reviewers). */
+export function releaserIn(list, who) {
+  const r = reviewerCheck(list || { present: false, verdicts: [] }, who);
+  return r.ok ? { entry: { name: r.name, role: DESIGN_REVIEWER } } : null;
+}
+
+/** The checks of the signature of a made file: a design reviewer's against the reviewers list (3.0.0); one made under 2.0's rules
+ *  through the groups' registries (the first that registers its signer), kept as it was made. */
+async function signatureOf(l, kind, groups, list) {
   const s = l.query("SELECT role, signer, key_fingerprint, revision, content_hash, at, statement, signature FROM key_signature ORDER BY n");
   if (!s.length) return { ok: false, verdict: "not signed" };
   const [role, signer, fp, revision, hash, at, statement, signature] = s.at(-1);
+  if (role === DESIGN_REVIEWER) {
+    try {
+      await checkReviewerSeal(list.verdicts, { role, signer, revision, content_hash: hash, at, statement }, signature, fp);
+      if (hash !== await contentHash(l.db, kind)) throw new KeyError(`${signer} signed it; it has changed since`);
+      return { ok: true, verdict: `signature holds: ${signer} (${role}), on the reviewers list`, signer, group: "programme" };
+    } catch (e) { return { ok: false, verdict: `signature does not hold: ${e.message}`, signer }; }
+  }
   const g = groups.find((x) => x.keys.some((k) => k.name === signer && k.role === role)) || groups.find((x) => x.keys.some((k) => k.name === signer));
   if (!g) return { ok: false, verdict: `signed by ${signer}, who is registered in no group of this drive`, signer };
   try {
@@ -367,6 +382,7 @@ async function signatureOf(l, kind, groups) {
 /** Every released design on the drive (design/ and design/archive/): [{ version, file, folder, by, at, ok, verdict, groups, record, images, current }]. */
 export async function releasedDesigns(drive, groups) {
   const out = [];
+  const list = await reviewersOf(groups);
   const current = await readBytes(drive, "design", "design.tnrel");
   const curHash = current ? await sha256(current) : null;
   for (const folder of ["design", "design/archive"]) {
@@ -375,7 +391,7 @@ export async function releasedDesigns(drive, groups) {
       if (!l) continue;
       try {
         const rel = l.query('SELECT "version", "kind", "built_at", "built_by" FROM design_release')[0] || [];
-        const sig = await signatureOf(l, "design", groups);
+        const sig = await signatureOf(l, "design", groups, list);
         const imgs = await filesIn(drive, folder === "design" ? "design/flight" : folder, new RegExp(`^design-${DESIGN_FILE.exec(name)[1].replace(/\./g, "\\.")}\\.[a-z-]+\\.tnfsw$`));
         const again = l.query("SELECT value FROM meta WHERE key = 'released_again_from'")[0];
         out.push({ version: DESIGN_FILE.exec(name)[1], file: `${folder}/${name}`, folder, kind: text(rel[1]), at: text(rel[2]), by: text(rel[3]), ...sig, againFrom: again ? text(again[0]) : "",
@@ -386,7 +402,9 @@ export async function releasedDesigns(drive, groups) {
       } finally { l.close(); }
     }
   }
-  return out.sort((a, b) => (vnewer(a.version, b.version) ? -1 : 1));
+  const sorted = out.sort((a, b) => (vnewer(a.version, b.version) ? -1 : 1));
+  sorted.reviewers = list;                 // the reviewers list as checked now: who may release (releaserIn)
+  return sorted;
 }
 export const latestReleased = (released) => released.find((r) => r.folder === "design" && r.kind === "released") || null;
 
@@ -508,8 +526,8 @@ const vlt = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map
 export function releaseImpact(checks, groups, who, form, released, mode) {
   const out = [];
   const add = (level, t) => out.push({ level, text: t });
-  const se = systemEngineerIn(groups, who);
-  if (!se) add("block", `${who.name}'s key is not registered as the system engineer in any group of this drive: only the system engineer releases the design.`);
+  const se = releaserIn(released.reviewers, who);
+  if (!se) add("block", reviewerCheck(released.reviewers || { present: false, verdicts: [] }, who).why);
   for (const c of checks.filter((x) => !x.ok)) add("block", `Refused whole: ${c.check}: ${c.lines.filter((l, i, a) => a.length).slice(0, 4).join("; ")}.`);
   const v = text(form.version).trim();
   if (!/^\d{4}\.\d{1,2}\.\d+$/.test(v)) add("block", "The version is year.month.sequence: 2026.12.1.");
@@ -521,7 +539,7 @@ export function releaseImpact(checks, groups, who, form, released, mode) {
   if (!t.length) add("block", "Choose the flight images to build: at least one target.");
   if (mode !== "app") add("block", "The flight images are built and checked by the flight build of the installed application (TRI-NETRA): open this drive there to release the design. Every check above is shown here as it is.");
   if (!bad(out)) {
-    add("info", `Writes design/design-${v}.tnrel, signed with your key as the system engineer (registered in ${se.g.id}), with its integration record; the same as design/design.tnrel; ${t.length} flight image(s) (${t.join(", ")}) built from it into design/flight/; ${released.some((r) => r.folder === "design") ? "the design before it, with its images, into design/archive/; " : ""}NOTES.md and readable/. Every file or none.`);
+    add("info", `Writes design/design-${v}.tnrel, signed with your key as a design reviewer (on the programme file's reviewers list), with its integration record; the same as design/design.tnrel; ${t.length} flight image(s) (${t.join(", ")}) built from it into design/flight/; ${released.some((r) => r.folder === "design") ? "the design before it, with its images, into design/archive/; " : ""}NOTES.md and readable/. Every file or none.`);
   }
   return out;
 }
@@ -543,7 +561,7 @@ export async function releaseDesign({ drive, design, groups, who, mode, base = "
   const released = await releasedDesigns(drive, groups);
   const stop = releaseImpact(checks, groups, who, form, released, mode).filter((i) => i.level === "block");
   if (stop.length) throw new FileRefused(`Not released: ${stop.map((i) => i.text).join(" ")}`, "blocked");
-  const se = systemEngineerIn(groups, who);
+  const se = releaserIn(released.reviewers, who);
   const v = text(form.version).trim(), at = now(drive), name = `design-${v}.tnrel`;
   const targets = form.targets.filter((x) => TARGETS.includes(x));
   const db = new drive.SQL.Database(design.db.export());
@@ -594,7 +612,7 @@ export async function releaseDesign({ drive, design, groups, who, mode, base = "
     }
     await put("design", "design.tnrel", bytes, true);
     const notes = await readBytes(drive, "design", "NOTES.md");
-    const head = `## Design ${v}\n\nReleased ${at.slice(0, 10)} by ${se.entry.name} (system engineer). Holds ${Object.entries(design.releasesUsed).map(([g, x]) => `${g} ${x}`).join(", ")}. Flight images: ${targets.join(", ")}.\n\n**What changed.** ${text(form.changed).trim()}\n\n**What still fails, and its issues.** ${text(form.fails).trim()}\n\n`;
+    const head = `## Design ${v}\n\nReleased ${at.slice(0, 10)} by ${se.entry.name} (design reviewer). Holds ${Object.entries(design.releasesUsed).map(([g, x]) => `${g} ${x}`).join(", ")}. Flight images: ${targets.join(", ")}.\n\n**What changed.** ${text(form.changed).trim()}\n\n**What still fails, and its issues.** ${text(form.fails).trim()}\n\n`;
     const earlier = notes ? new TextDecoder().decode(notes).replace(/^# Released designs\n\n/, "") : "";
     await put("design", "NOTES.md", utf8(`# Released designs\n\n${head}${earlier}`), true);
     const issues = await issuesOf(drive, groups, design, redMarks(await seenReleases(drive, groups), groups, design));
@@ -624,8 +642,8 @@ export const archivedGood = (released) => released.filter((r) => r.folder === "d
 export function reReleaseImpact(groups, who, form, released, mode) {
   const out = [];
   const add = (level, t) => out.push({ level, text: t });
-  const se = systemEngineerIn(groups, who);
-  if (!se) add("block", `${who.name}'s key is not registered as the system engineer in any group of this drive: only the system engineer releases the design, and releases one again.`);
+  const se = releaserIn(released.reviewers, who);
+  if (!se) add("block", reviewerCheck(released.reviewers || { present: false, verdicts: [] }, who).why);
   const from = released.find((r) => r.version === text(form.from).trim() && r.folder === "design/archive");
   if (!text(form.from).trim()) add("block", "Choose the released design to release again: one of design/archive/.");
   else if (!from) add("block", `Design ${form.from} is not in design/archive/: only an earlier release is released again.`);
@@ -642,7 +660,7 @@ export function reReleaseImpact(groups, who, form, released, mode) {
   if (from && from.ok) add("info", `Design ${from.version} (${from.verdict}; released ${stamp(from.at)} by ${from.by || "—"}) holds ${Object.entries(from.groups).map(([g, x]) => `${g} ${x}`).join(", ") || "no group release"}: the same nodes go out again, unchanged.`);
   for (const r of cur) add("warn", `Design ${r.version}, released last, is the one taken back: it goes to design/archive/ with its images, and stays there.`);
   if (!bad(out)) {
-    add("info", `Writes design/design-${v}.tnrel, design ${from.version}'s nodes and integration record with a line saying it is released again and why, signed with your key as the system engineer (registered in ${se.g.id}); the same as design/design.tnrel; ${t.length} flight image(s) (${t.join(", ")}) built from it into design/flight/; ${cur.length ? "the design released last, with its images, into design/archive/; " : ""}NOTES.md, saying why. Every file or none.`);
+    add("info", `Writes design/design-${v}.tnrel, design ${from.version}'s nodes and integration record with a line saying it is released again and why, signed with your key as a design reviewer (on the programme file's reviewers list); the same as design/design.tnrel; ${t.length} flight image(s) (${t.join(", ")}) built from it into design/flight/; ${cur.length ? "the design released last, with its images, into design/archive/; " : ""}NOTES.md, saying why. Every file or none.`);
   }
   return out;
 }
@@ -653,7 +671,7 @@ export async function reReleaseDesign({ drive, groups, who, mode, base = "" }, f
   const released = await releasedDesigns(drive, groups);
   const stop = reReleaseImpact(groups, who, form, released, mode).filter((i) => i.level === "block");
   if (stop.length) throw new FileRefused(`Not released: ${stop.map((i) => i.text).join(" ")}`, "blocked");
-  const se = systemEngineerIn(groups, who);
+  const se = releaserIn(released.reviewers, who);
   const from = released.find((r) => r.version === text(form.from).trim() && r.folder === "design/archive");
   const v = text(form.version).trim(), at = now(drive), name = `design-${v}.tnrel`, why = text(form.why).trim();
   const targets = form.targets.filter((x) => TARGETS.includes(x));
@@ -703,7 +721,7 @@ export async function reReleaseDesign({ drive, groups, who, mode, base = "" }, f
     }
     await put("design", "design.tnrel", bytes, true);
     const notes = await readBytes(drive, "design", "NOTES.md");
-    const head = `## Design ${v}\n\nReleased ${at.slice(0, 10)} by ${se.entry.name} (system engineer): design ${from.version} released again, unchanged, in place of ${cur.map((r) => `design ${r.version}`).join(", ") || "nothing"}. Holds ${Object.entries(from.groups).map(([g, x]) => `${g} ${x}`).join(", ")}. Flight images: ${targets.join(", ")}.\n\n**Why.** ${why}\n\n`;
+    const head = `## Design ${v}\n\nReleased ${at.slice(0, 10)} by ${se.entry.name} (design reviewer): design ${from.version} released again, unchanged, in place of ${cur.map((r) => `design ${r.version}`).join(", ") || "nothing"}. Holds ${Object.entries(from.groups).map(([g, x]) => `${g} ${x}`).join(", ")}. Flight images: ${targets.join(", ")}.\n\n**Why.** ${why}\n\n`;
     const earlier = notes ? new TextDecoder().decode(notes).replace(/^# Released designs\n\n/, "") : "";
     await put("design", "NOTES.md", utf8(`# Released designs\n\n${head}${earlier}`), true);
     for (const r of cur) {
