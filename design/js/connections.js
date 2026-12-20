@@ -6,7 +6,8 @@
 //   SCREEN = { id, label, workstream, what }: its place on the rail (id is also its data-screen and its testid, screen-<id>);
 //   view(ctx) returns the screen's element. ctx is the shell's: { design (the open design, see.js's model, or null), db (its
 //   sql.js database, or null), SQL, mode ("page" | "app"), identity, groups, drive (the drive the editing code writes, or null),
-//   go(nodeKey) (open a node's page), screen(name) (name the screen for its tour and guide) }.
+//   go(nodeKey) (open a node's page), show(screenId) (open another screen of the rail), screen(name) (name the screen for its
+//   tour and guide), rolesOf (mywork.js's), chapter (the chapter a search chose, or null), rerender() (draw this screen again) }.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, section, banner } from "./tn_ui.js";
 

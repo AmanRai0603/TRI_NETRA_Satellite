@@ -19,6 +19,25 @@ It is one building with five rooms. *My work* is the hall where your post waits;
 | **Programme** | the programme | mission health per case (each KPI closed or not, by analysis or by evidence), per customer, the gates, the risks and beliefs, the organisation, and the decisions; what the drive does not hold yet (cost and price, a case's customer, the gate criteria, the risk register) is named as absent |
 | **Explore** | today's design or any released one | see the tree, the health map with trace to cause, runs, campaigns and variations; open a released design (from design/ or design/archive/) and compare any two side by side; it changes nothing |
 
+## The rail: every screen in five groups
+
+Since 3.0 every screen sits on one rail, in five groups. The five workspaces above are entries of the rail, each in its group.
+
+| group | screens |
+|---|---|
+| **Learn** | Home (what is waiting for you, as a learner, an editor or a reviewer: you choose, and this computer remembers), Learn, Connections |
+| **Design** | Node, System, Cases and scenarios |
+| **Run** | Explore, Visualise, MATLAB twin |
+| **Change** | My work, Edit, Review |
+| **Manage** | Programme |
+
+The application opens on My work. Screens that are still being written say so, and say what they will hold.
+
+- **Search.** Press **/** anywhere, or use the box above the rail. Every node, chapter (a group), case and scenario of the open design is searched, and, installed, every kept run. Choose a hit to go to it.
+- **Links.** A screen has a link: the page's address ending in `#screen=` and the screen's name, for example `#screen=learn`. A node's link ends in `#node=` and its key.
+- **Light or dark.** The theme button chooses light, dark, or this computer's own setting, and it is remembered.
+- **Tours.** Every screen has a short tour. It shows once, the first time you open the screen; Help shows it again.
+
 ## Installed, or as a page
 
 | | installed | as a page, with nothing installed |

@@ -16,6 +16,8 @@ What it holds (a drive as tools/convert_2_0.py writes it, cut small):
   groups/fdir/    one branch: the group FDIR (its frame and mount on gq, three nodes with methods under fdir__carried, and
                   gq_2, gq_3), its baseline release 0.1 sealed by tools/convert_2_0.py's own seal_baseline
   groups/fsw/     the flight software's group cut to its one parameter-table block, which tools/design_build.py needs
+  groups/programme/ the programme file, cut to no node: it registers the owner as the programme manager, and its reviewers list
+                  names the owner as the first design reviewer (3.0.0: only a design reviewer seals a group or releases a design)
   cases/          the case ais_3u
   keys/           three TEST keys (an owner, a node engineer, a second person), registered as member keys of the fdir group file
   design/ daily/ integration/ issues/ results/   as on the drive, each with its NOTE.txt
@@ -107,6 +109,19 @@ def _cut(gd, gid, keep):
     return revised
 
 
+def _programme(gd, root):
+    """3.0.0 (docs/PLAN_3_0.md D2, D5): the programme file registers the owner as the programme manager, who puts himself first on
+    the reviewers list as a design reviewer, so the test drive has a key that may seal a group and release a design."""
+    name, _role, passphrase = PEOPLE[0]
+    key = json.loads((root / "keys" / f"{slug(name)}.tnkey").read_text(encoding="utf-8"))
+    row = {"name": name, "kind": "design", "public_key": key["public_key"], "fingerprint": key["fingerprint"], "added_at": AT, "added_by": name, "signature": ""}
+    o = subprocess.run(["node", str(KEYS_CLI), "sign-reviewer", json.dumps(key), passphrase, json.dumps(row)], capture_output=True, text=True, check=True)
+    r = json.loads(o.stdout)
+    with sqlite3.connect(gd / "programme.group.tndb") as c:
+        c.execute("INSERT INTO member_key VALUES (?, 'programme manager', ?, ?, NULL, ?, ?)", (name, key["public_key"], key["fingerprint"], AT, name))
+        c.execute("INSERT INTO reviewer VALUES (?, ?, ?, ?, ?, ?, ?)", tuple(r[k] for k in ("name", "kind", "public_key", "fingerprint", "added_at", "added_by", "signature")))
+
+
 def _register(gd, gid, root):
     """The people: their public keys in the group file's registry, and the first as the group's subsystem engineer."""
     with sqlite3.connect(gd / f"{gid}.group.tndb") as c:
@@ -127,6 +142,7 @@ this folder is what the script makes. Nothing here is a real design value, and n
 |---|---|
 | `groups/fdir/` | the group FDIR: its frame, its mount on `gq`, {fdir_nodes} nodes (three with methods) and the baseline release 0.1 |
 | `groups/fsw/` | the flight software's group cut to its parameter-table block, which `tools/design_build.py` needs |
+| `groups/programme/` | the programme file, cut to no node: {owner} is its programme manager and the first design reviewer on its reviewers list (3.0.0) |
 | `cases/` | the case `ais_3u` |
 | `keys/` | three test keys, one file each (`<name>.tnkey`: the public half and the private half locked with its passphrase) |
 | `design/ daily/ integration/ issues/ results/` | as on the drive, empty but for their NOTE.txt |
@@ -151,6 +167,7 @@ def build(out, cut=CUT, cases=None, people_in=("fdir",)):
     """The fixture, made into the empty folder `out` (with `cut`, another cut of the converted design: VARIANT_CUT, CLOSURE_CUT;
     `cases` the cases it holds, `people_in` the groups the test keys are registered in)."""
     out = pathlib.Path(out)
+    cut = {**cut, "programme": cut.get("programme", [])}     # 3.0.0: every test drive has the programme file, with its reviewers list
     with tempfile.TemporaryDirectory() as d:
         c = pathlib.Path(d) / "converted"
         conv.convert(c)
@@ -164,6 +181,12 @@ def build(out, cut=CUT, cases=None, people_in=("fdir",)):
         revised = _cut(gd, gid, keep)
         if gid in people_in:
             _register(gd, gid, FIXED)
+        if gid == "programme":
+            _programme(gd, FIXED)
+            if (gd / "nodes").is_dir() and not any((gd / "nodes").iterdir()):
+                # git keeps no empty folder, and every group has its nodes/ folder: a programme file cut to no node says so in it
+                (gd / "nodes" / "NOTE.txt").write_text("The programme's nodes. This test drive cuts the programme to no node: its group file is here "
+                                                       "for the reviewers list (3.0.0).\n", encoding="utf-8")
         conv.seal_baseline(gd, gid, revised)
     for name, text in drive.NOTES.items():
         (out / name).mkdir(exist_ok=True)

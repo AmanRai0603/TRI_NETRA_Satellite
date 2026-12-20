@@ -278,10 +278,10 @@ await test("page: W8: the integration checks on today's design, each with its li
     await waitText(page, '[data-testid="release-impact"]', /flight images are built and checked by the flight build of the installed application/);
     ok(await page.isDisabled('[data-testid="release-apply"]'), "a page does not release");
   }
-  // someone who is not the system engineer sees the checks and cannot release
+  // someone who is not a design reviewer sees the checks and cannot release
   const eng = await openPage(ctxA, walk(E.variant), ENG);
   await goSystemAny(eng);
-  await waitText(eng, '[data-testid="release-impact"]', /only the system engineer releases the design/);
+  await waitText(eng, '[data-testid="release-impact"]', /not a design reviewer on the programme file's reviewers list/);
 });
 
 await test("page: W8: a base that no longer fits refuses the release whole, by name", async () => {

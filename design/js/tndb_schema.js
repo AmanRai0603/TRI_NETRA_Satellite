@@ -62,7 +62,8 @@ export const TNDB_SCHEMA = {
    "CREATE TABLE \"group_frame\" (\"id\" TEXT, \"parent_group\" TEXT, \"base\" TEXT, \"subsystem_engineer\" TEXT, \"deputy\" TEXT, \"checker_required\" INTEGER, PRIMARY KEY (\"id\"))",
    "CREATE TABLE \"mount\" (\"on_block\" TEXT, \"via\" TEXT, \"contract_version\" INTEGER, PRIMARY KEY (\"on_block\"))",
    "CREATE TABLE \"member_key\" (\"name\" TEXT, \"role\" TEXT, \"public_key\" TEXT, \"fingerprint\" TEXT, \"deputy_of\" TEXT, \"registered_at\" TEXT, \"registered_by\" TEXT, PRIMARY KEY (\"name\"))",
-   "CREATE TABLE \"key_signature\" (\"n\" INTEGER, \"role\" TEXT, \"signer\" TEXT, \"key_fingerprint\" TEXT, \"revision\" INTEGER, \"content_hash\" TEXT, \"at\" TEXT, \"statement\" TEXT, \"signature\" TEXT, PRIMARY KEY (\"n\"))"
+   "CREATE TABLE \"key_signature\" (\"n\" INTEGER, \"role\" TEXT, \"signer\" TEXT, \"key_fingerprint\" TEXT, \"revision\" INTEGER, \"content_hash\" TEXT, \"at\" TEXT, \"statement\" TEXT, \"signature\" TEXT, PRIMARY KEY (\"n\"))",
+   "CREATE TABLE \"reviewer\" (\"name\" TEXT, \"kind\" TEXT, \"public_key\" TEXT, \"fingerprint\" TEXT, \"added_at\" TEXT, \"added_by\" TEXT, \"signature\" TEXT, PRIMARY KEY (\"name\", \"kind\"))"
   ],
   "issue": [
    "CREATE TABLE \"meta\" (\"key\" TEXT, \"value\" TEXT, PRIMARY KEY (\"key\"))",
@@ -182,9 +183,10 @@ export const TNDB_SCHEMA = {
     "group_frame",
     "mount",
     "member_key",
-    "key_signature"
+    "key_signature",
+    "reviewer"
    ],
-   "version": 2
+   "version": 3
   },
   "issue": {
    "extension": ".tnissue",
@@ -1654,6 +1656,43 @@ export const TNDB_SCHEMA = {
    ],
    [
     "content",
+    "text",
+    false
+   ]
+  ],
+  "reviewer": [
+   [
+    "name",
+    "text",
+    true
+   ],
+   [
+    "kind",
+    "text",
+    true
+   ],
+   [
+    "public_key",
+    "text",
+    false
+   ],
+   [
+    "fingerprint",
+    "text",
+    false
+   ],
+   [
+    "added_at",
+    "text",
+    false
+   ],
+   [
+    "added_by",
+    "text",
+    false
+   ],
+   [
+    "signature",
     "text",
     false
    ]
