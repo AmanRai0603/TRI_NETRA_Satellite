@@ -1517,6 +1517,8 @@ function makeInterpreter(prog) {
         }
       }
     }
+    // a program check() refused never gets here through compile(); one built some other way is refused by name and place
+    if (!e.target) throw new PcodeError(`no function ${e.f}: the modules given do not define it`, e.pos && e.pos.line, e.pos && e.pos.col, e.pos && e.pos.file);
     if (e.table) { const r = rt.lookup(e.target, args[0]); return e.target.outs.length === 1 ? r[0] : r; }
     const r = runFn(e.target, args, null);
     // an inout input's value goes back into the caller's variable (copy in, copy out: no other input names it)
@@ -1622,8 +1624,10 @@ function compile(sources) {   // [{ file, text }]
     try { parsed.push(parse(s.text, s.file)); } catch (e) { if (e instanceof PcodeError) errors.push(e); else throw e; }
   }
   if (errors.length) return { program: null, errors };
+  // a program the checker found a problem in is refused, not handed on: a call it could not resolve (a function of a
+  // module the caller did not give) has no target, and an interpreter or a translator would fail on it far from the cause
   const r = check(parsed);
-  return r;
+  return r.errors.length ? { program: null, errors: r.errors } : r;
 }
 
 // a deterministic generator for test vectors (xorshift64*)

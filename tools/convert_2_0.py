@@ -78,6 +78,11 @@ WHY = "converted from 1.0.0, not yet signed by a person"
 FSW_MODULES = {"03_estimation.pc": "nav", "04_guidance.pc": "gdn", "05_control.pc": "ctl", "06_step_laws.pc": "ctl",
                "07_allocation.pc": "ctl", "08_mode_manager.pc": "gdn", "09_drivers.pc": "fsw"}
 TOOLBOX_MODULES = ["01_math.pc", "02_time_frames_models.pc", "02_igrf14.pc"]
+# The flight modules each flight module calls besides the toolbox (fsw/pseudocode/ is built as a whole by tools/pcode.py,
+# but a node is compiled with its own module and the modules its code.uses names, in turn): the allocation takes the
+# dipole of the control laws (sat_dipole); the step laws call the control laws (mtq_*, control_law) and the rotor steering
+# (steer_sr).
+FSW_USES = {"06_step_laws.pc": ["05_control.pc", "07_allocation.pc"], "07_allocation.pc": ["05_control.pc"]}
 # Library data: (folder, glob, owning group, what it is). Each file becomes a lookup block of its group.
 LIBRARY = [("catalogue", "**/*.toml", "catalogue", "the catalogue"),
            ("spec/plan", "kpis.toml", "kpi", "the KPI definitions"),
@@ -575,7 +580,7 @@ def convert(out, src=None):
                        json.dumps({"provenance": "interpreter", "source": "fsw/tests/pcode_vectors.txt", "where": f"line {i + 1} of {parts[0]}"}), 0))
         doc = x["doc"].read_bytes().decode("utf-8") if x["doc"].is_file() else ""
         new_node(gdir[x["group"]] / "nodes" / f"{nid}.node.tndb", nid, x["group"], "leaf", f"Flight algorithms: {x['module']}", 3,
-                 content=[("code", "pseudocode", x["text"], f"fsw/pseudocode/{x['file']}"), ("code", "uses", json.dumps(TOOLBOX_MODULES), BY),
+                 content=[("code", "pseudocode", x["text"], f"fsw/pseudocode/{x['file']}"), ("code", "uses", json.dumps(TOOLBOX_MODULES + FSW_USES.get(x["file"], [])), BY),
                           ("explain", "theory", doc, f"fsw/pseudocode/{x['doc'].name}"),
                           ("identity", "question", f"What the flight software's {x['module']} algorithms compute, operation for operation", BY)],
                  fixtures=fx, block=(nid, groups[x["group"]]["mounts"][0]["on"], "subsystem", "method", None, None))
