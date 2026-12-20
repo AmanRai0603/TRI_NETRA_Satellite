@@ -8,7 +8,9 @@ here (adcs run nadir_hold_ais, 300 s, into a temporary store), read with Python'
 - the Earth is the open design's (visual_earth.js): its radius is the one the design's geodetic holds, and the point under the
   satellite is the design's geodetic of its eci2ecef at the manifest's epoch, as the interpreter runs the module texts read here
   with sqlite; without a design there is no Earth, said by name;
-- a run without the attitude or the position is refused by name.
+- a run without the attitude or the position is refused by name;
+- B6: a long run is drawn from every k-th row and the last, k = ceil(rows / max), each kept row unchanged and named by its row, the
+  same whether the page thins it or the app sent it thinned; the land's rings are the TopoJSON's arcs decoded (written out here).
 
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
@@ -59,6 +61,13 @@ const out = JSON.parse(readFileSync(asksFile, "utf8")).map((a) => {
       }) };
     }
     if (a.op === "no_design") return V.earthOf(null);
+    if (a.op === "thin") {
+      const c = M.parseChannels(readFileSync(csvFile, "utf8"), a.already ? { already: a.already } : { max: a.max });
+      return { n: c.n, total: c.total, k: c.k, rows: Array.from({ length: c.n }, (_, i) => c.row(i)), t: Array.from(c.col("t_s")),
+        q_w: Array.from(c.col("q_w")), frame_row: M.frameAt(c, c.n - 1).row };
+    }
+    if (a.op === "thin_text") return M.parseChannels(a.text, { already: a.already }).n;
+    if (a.op === "land") return M.landRings(JSON.parse(readFileSync(a.path, "utf8")));
     if (a.op === "bare") return M.frameAt(M.parseChannels(a.text), 0);
   } catch (e) { return { refused: e.message }; }
 });
@@ -185,6 +194,62 @@ class VisualFrame(unittest.TestCase):
             for b in range(3):
                 self.assertAlmostEqual(sum(M[a][k] * M[b][k] for k in range(3)), 1.0 if a == b else 0.0, delta=1e-12)
         self.assertEqual(none, {"refused": "no design is open"})
+
+    def test_a_long_run_is_drawn_from_every_kth_row_and_the_last(self):
+        n = len(self.rows)
+        def rule(max_):
+            k = math.ceil(n / max_) if n > max_ else 1
+            rows = list(range(0, n, k))
+            return k, rows if rows[-1] == n - 1 else rows + [n - 1]
+        for max_ in (n, n + 5, 50, 7, 1):
+            k, rows = rule(max_)
+            (got,) = self.ask({"op": "thin", "max": max_})
+            self.assertEqual((got["k"], got["total"], got["rows"]), (k, n, rows), max_)
+            self.assertEqual(got["t"], [self.num(self.rows[j], "t_s") for j in rows], "each kept row unchanged")
+            self.assertEqual(got["q_w"], [self.num(self.rows[j], "q_w") for j in rows])
+            self.assertEqual(got["frame_row"], n - 1, "the last row is kept, and named")
+        # a run the app thinned (routes_scenario.rs thin, the same rule): the rows it sent, named
+        k, rows = rule(50)
+        text = "\n".join([",".join(self.rows[0].keys())] + [",".join(self.rows[j].values()) for j in rows]) + "\n"
+        f = pathlib.Path(self.tmp.name) / "thinned.csv"
+        f.write_text(text)
+        (sent,) = self.ask({"op": "thin_text", "text": text, "already": {"total": n, "k": k}})
+        self.assertEqual(sent, len(rows))
+        (wrong,) = self.ask({"op": "thin_text", "text": text, "already": {"total": n, "k": k + 1}})
+        self.assertIn("not every", wrong["refused"])
+
+    def test_the_land_is_the_topojson_decoded(self):
+        path = ROOT / "design" / "vendor" / "land" / "land-110m.json"
+        topo = json.loads(path.read_text())
+        (rings,) = self.ask({"op": "land", "path": str(path)})
+        (sx, sy), (tx, ty) = topo["transform"]["scale"], topo["transform"]["translate"]
+        arcs = []
+        for a in topo["arcs"]:
+            x = y = 0
+            pts = []
+            for dx, dy in a:
+                x += dx
+                y += dy
+                pts.append([x * sx + tx, y * sy + ty])
+            arcs.append(pts)
+        want = []
+        for g in topo["objects"]["land"]["geometries"]:
+            polys = g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]]
+            for poly in polys:
+                for ring in poly:
+                    out = []
+                    for n_, i in enumerate(ring):
+                        a = arcs[i] if i >= 0 else arcs[~i][::-1]
+                        out += a[1:] if n_ else a
+                    want.append(out)
+        self.assertEqual(len(rings), len(want))
+        for a, b in zip(rings, want):
+            self.assertEqual(len(a), len(b))
+            for p, q in zip(a, b):
+                self.assertAlmostEqual(p[0], q[0], delta=1e-9)
+                self.assertAlmostEqual(p[1], q[1], delta=1e-9)
+            self.assertEqual(a[0], a[-1], "a ring closes")
+        self.assertTrue(all(-180 <= x <= 180 and -90 <= y <= 90 for r in rings for x, y in r))
 
     def test_a_run_without_attitude_or_position_is_refused_by_name(self):
         (got,) = self.ask({"op": "bare", "text": "t_s,w_x_degps\n0,1\n"})

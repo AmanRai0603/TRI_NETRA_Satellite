@@ -8,7 +8,10 @@
 //     from the module texts EXPECT.json carries (read by the Python side with sqlite);
 //     the box is the case's (ais_3u: 34 x 10 x 10 cm); a click on a figure moves the slider; Play moves it;
 // (b) from file://, the same run's channels.csv and manifest.json picked as files draw the same values, with no store to list;
-// (c) channels.csv alone draws without a ground track, and says why; nothing is fetched from outside the page; no page errors.
+// (c) channels.csv alone draws without a ground track, and says why; nothing is fetched from outside the page; no page errors;
+// (d) B6: "Draw at most 50 rows" draws the run from every 9th row and the last, installed (the app thins it) and from a page (the
+//     page thins it), each value drawn the row it names; (e) a run a page flew and kept in this browser is offered and drawn; the
+//     land's outline is on the ground track.
 //
 //   node tests/browser/visualise.test.mjs PAGE.html EXPECT.json
 // EXPECT.json: { regression: {path}, app: {url, store}, frames: {path: pseudocode} }
@@ -38,7 +41,7 @@ await ctx.addInitScript(() => {
   try { for (const k of ["shell-start", "shell-open", "screen-visualise"]) localStorage.setItem(`trinetra.tour.${k}`, "seen"); } catch (e) { /* none */ }
 });
 
-async function openScreen(url, designFile) {
+async function openScreen(url, designFile, before = null) {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
   const origin = url.startsWith("file:") ? "file:" : url.split("/").slice(0, 3).join("/");
@@ -47,6 +50,7 @@ async function openScreen(url, designFile) {
   await page.evaluate(() => window.tnShell.ready);
   if (designFile) await page.setInputFiles('input[data-testid="open-file"]', designFile);
   await page.waitForSelector('[data-testid="design-header"]', { timeout: 30000 });
+  if (before) await before(page);
   await page.click('[data-testid="rail-visualise"]');
   await page.waitForSelector('[data-testid="vis-files"]', { state: "attached" });
   return page;
@@ -90,12 +94,19 @@ async function at(page, i) {
 }
 
 /** The drawn values at the sampled rows, against channels.csv. */
-async function holdsTheRecord(page, { track = true } = {}) {
-  for (const i of SAMPLES) {
-    const d = await at(page, i), row = ROWS[i];
+async function holdsTheRecord(page, { track = true, k = 1 } = {}) {
+  const n = Number(await page.getAttribute('[data-testid="vis-time"]', "max")) + 1;
+  const kept = [];
+  for (let j = 0; j < N; j += k) kept.push(j);
+  if (kept[kept.length - 1] !== N - 1) kept.push(N - 1);
+  ok(n === kept.length, `drawn from ${n} rows; every ${k}th of ${N} and the last is ${kept.length}`);
+  for (const i of [0, 1, Math.floor(n / 3), Math.floor(n / 2), Math.floor(2 * n / 3), n - 1]) {
+    const d = await at(page, i);
+    ok(d.row === kept[i], `step ${i} names row ${d.row} of channels.csv; it is row ${kept[i]}`);
+    const row = ROWS[d.row];
     const v = (pre, post = "") => ["x", "y", "z"].map((a) => row[`${pre}${a}${post}`]);
     const q = ["x", "y", "z", "w"].map((a) => row[`q_${a}`]);
-    ok(d.i === i && d.t === row.t_s, `row ${i}: drawn at t ${d.t}, recorded ${row.t_s}`);
+    ok(d.i === i && d.t === row.t_s, `step ${i} (row ${d.row}): drawn at t ${d.t}, recorded ${row.t_s}`);
     // the body is turned by the recorded quaternion and the satellite is where it was recorded, exactly
     ok(JSON.stringify(d.attitude.q) === JSON.stringify(q), `row ${i}: the body's quaternion ${d.attitude.q}, recorded ${q}`);
     ok(JSON.stringify(d.orbit.r_m) === JSON.stringify(v("r_", "_m")), `row ${i}: the satellite at ${d.orbit.r_m}, recorded ${v("r_", "_m")}`);
@@ -183,6 +194,58 @@ await test("(c) channels.csv alone draws without a ground track, and says why", 
   ok(/gives no epoch/.test(await page.textContent('[data-testid="vis-track-none"]')), "no epoch, no track");
   ok(/10 cm cube/.test(await page.textContent('[data-testid="vis-run-said"]')), "no case named: a 10 cm cube");
   await holdsTheRecord(page, { track: false });
+  await page.close();
+});
+
+await test("(d) a long run: at most 50 rows draws every 9th row and the last, installed and as a page", async () => {
+  const page = await openScreen(E.app.url + "/");
+  await page.waitForSelector(`[data-testid="vis-run"] option[value="${RUN}"]`, { state: "attached" });
+  await page.fill('[data-testid="vis-max"]', "50");
+  await page.dispatchEvent('[data-testid="vis-max"]', "change");
+  await page.selectOption('[data-testid="vis-run"]', RUN);
+  await page.waitForSelector('[data-testid="vis-view"][data-drawn]');
+  const k = Math.ceil(N / 50);
+  ok(new RegExp(`${N} rows, drawn from every ${k}th and the last`).test(await page.textContent('[data-testid="vis-run-said"]')), "it says so");
+  await holdsTheRecord(page, { k });
+  // back to every row, on the same run
+  await page.fill('[data-testid="vis-max"]', String(N));
+  await page.dispatchEvent('[data-testid="vis-max"]', "change");
+  await page.waitForFunction((n) => Number(document.querySelector('[data-testid="vis-time"]').getAttribute("max")) === n - 1, N);
+  await holdsTheRecord(page);
+  await page.fill('[data-testid="vis-max"]', "none");
+  await page.dispatchEvent('[data-testid="vis-max"]', "change");
+  ok(/a whole number of rows/.test(await page.textContent('[data-testid="vis-max"] ~ .tn-error, .tn-field:has([data-testid="vis-max"]) .tn-error')), "a count that is not one is refused by name");
+  await page.close();
+  const pg = await openScreen(pathToFileURL(pagePath).href, E.regression.path);
+  await pg.fill('[data-testid="vis-max"]', "50");
+  await pg.dispatchEvent('[data-testid="vis-max"]', "change");
+  await pg.setInputFiles('input[data-testid="vis-files"]', [path.join(DIR, "channels.csv"), path.join(DIR, "manifest.json")]);
+  await pg.waitForSelector('[data-testid="vis-view"][data-drawn]');
+  await holdsTheRecord(pg, { k });
+  await pg.close();
+});
+
+await test("(e) a run a page flew and kept in this browser is offered and drawn, with the land on the track", async () => {
+  // kept as Explore, Run keeps one (engine_wasm.js keptRuns: IndexedDB trinetra-page-runs, store runs, keyed by kept_id)
+  const keep = async (page) => page.evaluate(({ man, csv }) => new Promise((res, rej) => {
+    const q = indexedDB.open("trinetra-page-runs", 1);
+    q.onupgradeneeded = () => q.result.createObjectStore("runs", { keyPath: "kept_id" });
+    q.onerror = () => rej(q.error);
+    q.onsuccess = () => {
+      const tx = q.result.transaction("runs", "readwrite");
+      tx.objectStore("runs").put({ kept_id: "2026-12-20T00:00:00.000Z-test", scenario: man.scenario, case: man.case, manifest: man, channels_csv: csv, metrics: [] });
+      tx.oncomplete = () => { q.result.close(); res(); };
+      tx.onerror = () => rej(tx.error);
+    };
+  }), { man: MAN, csv: readFileSync(path.join(DIR, "channels.csv"), "utf8") });
+  const page = await openScreen(pathToFileURL(pagePath).href, E.regression.path, keep);
+  await page.waitForSelector('[data-testid="vis-kept"] option[value="2026-12-20T00:00:00.000Z-test"]', { state: "attached" });
+  await page.selectOption('[data-testid="vis-kept"]', "2026-12-20T00:00:00.000Z-test");
+  await page.waitForSelector('[data-testid="vis-view"][data-drawn]');
+  ok(/flown in this page/.test(await page.textContent('[data-testid="vis-run-said"]')), "named as flown in this page");
+  const d = await page.getAttribute('[data-testid="vis-land"]', "d");
+  ok(d && (d.match(/M/g) || []).length > 100, `the land's outline is drawn: ${d && (d.match(/M/g) || []).length} rings`);
+  await holdsTheRecord(page);
   await page.close();
 });
 
