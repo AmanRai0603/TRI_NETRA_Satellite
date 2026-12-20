@@ -24,10 +24,10 @@ function m = test_trinetra_open()
     path(p0);
     u = trinetra.use(tn);
     D = asils.util.design();
-    assert(strncmp(which('asils.models.facets.aero_torque'), G, numel(G)) && strcmp(D.file, tn.file), ...
+    assert(under_(which('asils.models.facets.aero_torque'), G) && strcmp(D.file, tn.file), ...
         'trinetra.use flies the design''s code and inputs');
     clear u
-    assert(~strncmp(which('asils.models.facets.aero_torque'), G, numel(G)) && isempty(asils.util.design()), ...
+    assert(~under_(which('asils.models.facets.aero_torque'), G) && isempty(asils.util.design()), ...
         'the committed tree''s code and files once it is put back');
 
     %% (a) the generated files are the committed ones, byte for byte
@@ -154,4 +154,10 @@ function cleanup_(ws, p0, d0, w0)
     if ~ispc, system(sprintf('chmod -R u+w %s', asils.util.shellq(ws))); end
     try, confirm_recursive_rmdir(false); catch, end %#ok<CTCH>
     try, rmdir(ws, 's'); catch, end %#ok<CTCH>
+end
+
+function t = under_(f, G)
+% is file f in folder G (each named by its one name: Windows writes a temporary folder RUNNER~1 or by its long name)
+    g = [asils.util.canonpath(G) '/'];
+    t = strncmp(asils.util.canonpath(f), g, numel(g));
 end

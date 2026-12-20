@@ -735,6 +735,19 @@ export function toMatlab(prog, opts = {}) {
   const pkg = opts.pkg || "asils.relations";        // e.g. functions at +asils/+relations/+orbit/radius.m
   const rtp = opts.rt || "asils.pc";
   const files = {};
+  // A data table's file is NAME.m, unless another item of its module writes a file of the same name but for the case
+  // of its letters (the table NUT00B beside the function nut00b): then NAME_data.m, since Windows and macOS keep one
+  // file for the two names. Any other two files of a folder whose names differ only in case are refused (below).
+  const fileOf = {};
+  for (const m of Object.values(prog.modules)) {
+    const named = m.items.filter((it) => ["fn", "proc", "table", "data", "record"].includes(it.kind))
+      .map((it) => [it, (it.kind === "record" ? `${it.name}_zero` : it.name).toLowerCase()]);
+    for (const [it, low] of named) {
+      if (it.kind !== "data") continue;
+      fileOf[`${m.name}::${it.name}`] = named.some(([o, l]) => o !== it && l === low) ? `${it.name}_data` : it.name;
+    }
+  }
+  const dataFile = (module, name) => fileOf[`${module}::${name}`];
   const zero = (t) => {
     switch (t.k) {
       case "real": case "int": case "choice": return "0"; case "bool": return "false"; case "stream": return "zeros(6, 1)";
@@ -806,7 +819,7 @@ export function toMatlab(prog, opts = {}) {
     hoist.add(x.name);
     return `D__${x.name}`;
   };
-  const hoisted = () => [...hoist].sort().map((n) => `    D__${n} = ${pkg}.${prog.data[n].module}.${n}();\n`).join("");
+  const hoisted = () => [...hoist].sort().map((n) => `    D__${n} = ${pkg}.${prog.data[n].module}.${dataFile(prog.data[n].module, n)}();\n`).join("");
   // Helpers written out (speed, the same arithmetic): in a statement, where a value is taken whatever happens (not
   // the right of an `and` or `or`, not an elif's condition), a runtime helper's arithmetic is written as statements
   // before it, into a temporary (h__N): abs, min, max, clamp, sqrt and the functions MATLAB makes complex outside their
@@ -1356,8 +1369,9 @@ export function toMatlab(prog, opts = {}) {
         const el = it.ty.of.k === "arr" ? it.ty.of.of : it.ty.of;
         const m = (x) => (el.k === "int" ? String(x) : ml(x));
         const lines = it.ty.of.k === "arr" ? it.value.map((r) => `            ${r.map(m).join(", ")}`) : chunks(it.value, 10).map((c) => `            ${c.map(m).join("; ")}`);
-        files[`${dir}/${it.name}.m`] = `function v = ${it.name}(varargin)\n` +
-          help(it.name, [...it.doc, `data: ${declText(it.type)}; SI: ${siOf(it.ty)}`, HEAD]) +
+        const f = dataFile(it.module, it.name);
+        files[`${dir}/${f}.m`] = `function v = ${f}(varargin)\n` +
+          help(f, [...it.doc, `data: ${declText(it.type)}; SI: ${siOf(it.ty)}`, HEAD]) +
           `    persistent T\n    if isempty(T)\n        T = [\n${lines.join("\n")}\n        ];\n    end\n` +
           "    if nargin == 0, v = T; else, v = T(varargin{:}); end\nend\n";
       } else if (it.kind === "record") {
@@ -1426,6 +1440,12 @@ export function toMatlab(prog, opts = {}) {
   }
   seq += "            otherwise\n                error('pcode:call', 'no proc %s', name);\n        end\n        Y = [Y, y];\n    end\nend\n";
   files["call_seq.m"] = seq;
+  const seen = {};
+  for (const path of Object.keys(files)) {
+    const low = path.toLowerCase();
+    if (seen[low]) throw new Error(`MATLAB files ${seen[low]} and ${path} differ only in the case of their letters: Windows and macOS keep one of them`);
+    seen[low] = path;
+  }
   return files;
 }
 

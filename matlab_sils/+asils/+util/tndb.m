@@ -13,7 +13,7 @@ function out = tndb(varargin)
     tmp = tempname(); fo = [tmp '.out']; fe = [tmp '.err'];
     c = onCleanup(@() cleanup_(fo, fe)); %#ok<NASGU>
     args = cellfun(@asils.util.shellq, [{exe}, varargin], 'UniformOutput', false);
-    [rc, ~] = system(sprintf('%s > %s 2> %s', strjoin(args, ' '), asils.util.shellq(fo), asils.util.shellq(fe)));
+    [rc, ~] = asils.util.shell(sprintf('%s > %s 2> %s', strjoin(args, ' '), asils.util.shellq(fo), asils.util.shellq(fe)));
     out = read_(fo);
     if rc ~= 0
         error('asils:tndb:refused', 'tndb %s: %s', varargin{1}, strtrim([read_(fe) ' ' out]));

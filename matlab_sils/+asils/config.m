@@ -167,11 +167,12 @@ function b = blob_(R, S, sfile, caseFile, ov)
     end
     args = sprintf(' --set %s', strjoin(cellfun(@(k, x) shellq_([k '=' setval_(x)]), ov(:, 1)', ov(:, 2)', 'UniformOutput', false), ' --set '));
     if isempty(ov), args = ''; end
-    % with a design database in use (asils.util.design), the engine reads the same inputs from the same design
-    D = asils.util.design(); env = '';
-    if ~isempty(D), env = sprintf('TRINETRA_DESIGN=%s ', shellq_(D.file)); end
-    cmd = sprintf('%sADCS_ROOT=%s %s params %s --case %s --out %s%s 2>&1', env, shellq_(R), shellq_(exe), shellq_(sfile), shellq_(caseFile), shellq_(out), args);
-    [rc, txt] = system(cmd);
+    % with a design database in use (asils.util.design), the engine reads the same inputs from the same design; the
+    % variables are set with setenv for the call and put back after it (asils.util.shell: VAR=value cmd is POSIX only)
+    D = asils.util.design(); env = {'ADCS_ROOT', R};
+    if ~isempty(D), env(end+1, :) = {'TRINETRA_DESIGN', D.file}; end
+    cmd = sprintf('%s params %s --case %s --out %s%s 2>&1', shellq_(exe), shellq_(sfile), shellq_(caseFile), shellq_(out), args);
+    [rc, txt] = asils.util.shell(cmd, env);
     if rc ~= 0
         error('asils:config:refused', 'the engine refuses this configuration (adcs params): %s', strtrim(txt));
     end
@@ -199,7 +200,8 @@ function s = setval_(x)
 end
 
 function q = shellq_(s)
-    q = ['''' strrep(s, '''', '''\''''') ''''];
+% a word quoted for system()'s shell, POSIX or Windows' cmd
+    q = asils.util.shellq(s);
 end
 
 function y = ifelse_(c, a, b)

@@ -34,6 +34,7 @@ asils.result.save(rec)                                     % store/results/nadir
 
 rec = asils.run('fine_hold_img', 'cases/ais_img_3u.csv');  % imaging 3U, 0.01 deg, SSO 10:00
 addpath tools; run_campaign('mc_slew_img')                 % a Monte Carlo
+run_campaign_workers('mc_slew_img', 4)                     % the same on 4 worker processes (any system)
 addpath tests; run_all_tests                               % the test suite
 ```
 
@@ -64,7 +65,8 @@ trinetra.which('aero_torque')                         % the node (and its releas
 - **`trinetra.run(tn, scenario, ...)`** and **`trinetra.campaign(tn, id, ...)`** fly the runner here (`asils.run`,
   `asils.campaign.run`) on the design's inputs and generated code (`trinetra.use`): the case, scenario, product, parts,
   algorithms, catalogue and stated values are the design's (`asils.util.design`), never `data/`'s, and the engine
-  builds the flight software's blob from the same design (`TRINETRA_DESIGN=… adcs params`). The run is filed in
+  builds the flight software's blob from the same design (`adcs params` with `TRINETRA_DESIGN` set for the call:
+  `asils.util.shell`, which runs every program the same way on Windows, Linux and macOS). The run is filed in
   `results/<scenario>/` (its manifest names the design), with its figures and report drawn by the engine's plotting
   (`adcs figures`, `adcs report`). Options as `asils.run` (`'seed'`, `'set'`, `'quiet'`, `'checkpoint'`) and
   `'case'`, `'save'`, `'figures'`, `'report'`, `'out'`.
@@ -169,7 +171,8 @@ Proposals are summarised in `../docs/SELECTION.md`; a person confirms them into 
   the fine hold and for the agile slew.
 
 Run everything: `python3 ../tools/run_matrix.py --workers 4` (Octave), or `run_scenarios`,
-`run_campaign` and `run_trade` in MATLAB.
+`run_campaign` and `run_trade` in MATLAB. `run_campaign_workers(<id>, <n>)` runs a campaign on n worker processes
+with nothing but MATLAB or GNU Octave, on Windows as on Linux and macOS (`tools/run_campaign.sh` is the bash route).
 
 ## OILS / HILS
 
