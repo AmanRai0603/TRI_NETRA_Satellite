@@ -128,3 +128,5 @@ stays in `proposals/<id>/`, its status naming the releases.
   (`OPERATING_3_0.md`, `PLAN_3_0.md`, `PROPOSALS.md`) into `guides/`, says in `START HERE.txt` how to propose and who may
   write which folder, and takes a proposal written on the drive as the application's (a note, not a problem, in `--verify`).
   The zip 1 drive of 2.0.0 (`tools/drive.py`) and the example group are unchanged.
+- **`docs/GLOSSARY.md`** gains *The words of 3.0.0*: learner, editor, reviewer, design reviewer, code reviewer, the reviewers
+  list, proposal, stamp, Save version and Share for review, the three answers, behind, overlap, and `proposals/`.
