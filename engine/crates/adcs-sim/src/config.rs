@@ -162,6 +162,25 @@ fn select(root: &Path, dev: &Dev, s: &Value) -> Result<BTreeMap<String, String>,
     Ok(alg)
 }
 
+/// What each algorithm slot offers on a product (PLAN_3_0 B2, the scenario editor's dropdowns): every algorithm the engine
+/// flies in the slot (FLOWN, in its order), with its label, what it needs, and what of that the product lacks (empty: it can
+/// fly). The same registry and the same check as `select`, so a choice offered here is one a flight takes.
+pub fn algorithm_choices(root: &Path, dev: &Dev) -> Result<Vec<(String, Vec<Value>)>, Error> {
+    let has = dev.caps();
+    let mut out = vec![];
+    for (slot, ids) in FLOWN {
+        let mut choices = vec![];
+        for id in ids {
+            let a = json::read(&root.join("data/algorithms").join(format!("{id}.json"))).map_err(|_| Error::refused(format!("no algorithm {id} in the registry")))?;
+            let needs: Vec<String> = match a.get("needs") { Some(Value::Array(x)) => x.iter().filter_map(|v| v.as_str().map(String::from)).collect(), Some(Value::String(x)) => vec![x.clone()], _ => vec![] };
+            let lacks: Vec<String> = needs.iter().filter(|n| !has.contains(&n.as_str())).cloned().collect();
+            choices.push(serde_json::json!({"id": id, "label": json::s(&a, "label", id), "needs": needs, "lacks": lacks}));
+        }
+        out.push((slot.to_string(), choices));
+    }
+    Ok(out)
+}
+
 /// An id that names a file inside one of the data folders (a scenario, a case): letters,
 /// digits, `_`, `-` and `.`, never a path. A path is given as a path (`--case F`,
 /// `<scenario>.json`), so an id can never reach outside the folder it names.

@@ -135,3 +135,26 @@ The tour `screen-connections` now walks the case, the group N2 and the test valu
 - That node holds three `code.pseudocode` rows. Like `learnOf` and `readDesign`, the screen takes the last one.
 
 **Not done in C4.** Edit does not yet read the hint (D3's side). Run is a tab of Explore: the shell opens Explore, and the scenario still has to be chosen there. The chapters hold what the design holds today, so E (writing the content) fills them.
+
+## C4.1: Undeclared module uses (found in the design while building Learn)
+
+**What was wrong.** Building the Learn screen (C4) showed that some nodes' `code.uses` did not name every module their code needs. Compiled with only the modules it declared, a node's module called functions, or read constants, that none of them defines. `tools/pcode.py` builds `fsw/pseudocode/` as a whole, so the flight vectors never showed it. The nodes:
+- `fsw_allocation` (`07_allocation.pc`) calls `sat_dipole` of `05_control.pc`;
+- `fsw_steplaws` (`06_step_laws.pc`) calls `mtq_pd`, `mtq_lovera`, `mtq_avanzini`, `mtq_celani`, `mtq_boresight`, `mtq_tango` and `control_law` of `05_control.pc`, and `steer_sr` of `07_allocation.pc`; `nav_onboard_orbit` takes `06_step_laws.pc`, so it failed too;
+- `lib_spec_physics_env`'s `dipole.pc` reads `IGRF14_DEGREE1` of `spec/physics/igrf14dipole.pc`, and named no uses;
+- `l3_mtq_row_05` (`act/coilaxes.pc`) and `l3_mtq_row_12` (`act/coildisp.pc`) size their arrays by `ACT_NS` of `act/coilset.pc`; ten nodes that take them failed as well.
+
+`compile()` in `design/js/pcode.js` also handed on a program the checker had found problems in. An unresolved call kept an undefined `target`, so the interpreter failed with "Cannot read properties of undefined (reading 'params')". On `dipole.pc` without its module, `toMatlab` failed with "reading 'k'". Rust and C translated it, ignoring the missing types.
+
+**What changed.**
+- `compile()` returns no program when the checker reports a problem. The checker already reported each one as `file:line:col: no function X`; now nothing is run or translated past it. The interpreter also refuses a call with no target, by name and position. The Rust port (`trinetra-pcode`) already refused.
+- The nodes name their modules. `tools/convert_2_0.py` gives each flight module its own uses (`FSW_USES`). The revision `C4.1` in `design/revisions_2_0.toml` names `fsw_steplaws`', `lib_spec_physics_env`'s and the two coil nodes' uses. The regression copy was made again by the two commands of `tests/regression/README.md`; only those five nodes' rows change.
+- `design/js/health.js`: `designCall` compiled `kpi/kpimetrics.pc` alone, though it calls `kpistats`. It now compiles a module with its node's uses, in turn.
+
+**How it is checked.**
+- `tests/test_pcode.py`: a call no module given defines is refused with its place, and `compile()` hands no program on.
+- `tests/test_declared_uses.py`: every node of the regression design checks clean with only its declared uses, and `toMatlab`, Rust and C translate `dipole.pc` with its uses.
+
+**Results it moves.** None. `tools/evaluate.py` and `tools/health.py` give the same rows, health and closures on `ais_3u` and `ais_img_3u`: the coil nodes are computed during a run. The engine's, twin's and flight software's generated files are unchanged.
+
+**For C4.** The Learn screen can compile a node with its declared uses directly; it no longer needs to work around these nodes.

@@ -24,6 +24,7 @@ mod http;
 mod routes;
 mod routes_proposal;
 mod variation;
+mod routes_scenario;
 
 use std::io::Read;
 use std::net::{SocketAddr, TcpListener, TcpStream};
