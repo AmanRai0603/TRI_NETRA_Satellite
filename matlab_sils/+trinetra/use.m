@@ -36,7 +36,7 @@ function c = use(tn)
     rehash();
     shadowed_(G);
     w = which('asils.pc.clamp');
-    if ~strncmp(strrep(w, '\', '/'), strrep(G, '\', '/'), numel(G))
+    if ~strcmp(asils.util.canonpath(w), asils.util.canonpath(fullfile(G, '+asils', '+pc', 'clamp.m')))
         error('trinetra:path', 'the design''s code (%s) is not the one on the path (asils.pc.clamp is %s)', G, w);
     end
     H = tn.health;

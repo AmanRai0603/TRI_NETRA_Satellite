@@ -1511,6 +1511,85 @@ export const MANUAL = {
      [
       [
        "t",
+       "Connections: how the nodes are wired"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Connections (under Learn) draws the open design's wires. A wire runs from the node that gives a value to the node that reads it."
+      ]
+     ]
+    ],
+    [
+     "ul",
+     [
+      [
+       [
+        "b",
+        "The group N2."
+       ],
+       [
+        "t",
+        " One row and one column per group. A cell is the number of wires from the row's group to the column's group; the diagonal is the wires inside a group, and all the cells add up to the design's wire count. A cell is coloured by the worst health of the nodes its wires feed, in the case chosen at the top (worked out as Explore, Health works it out; run evidence opened there is used here too). The word is in the legend and in each cell's tip, not only the colour."
+       ]
+      ],
+      [
+       [
+        "b",
+        "A group's node N2."
+       ],
+       [
+        "t",
+        " Pick a group: every node of it, the ones with no wire too, the same way, with the wires that come in from other groups and go out to them counted."
+       ]
+      ],
+      [
+       [
+        "b",
+        "A node's graph."
+       ],
+       [
+        "t",
+        " Pick a node: the nodes up to 3 wires upstream (what it reads) and downstream (what reads it), with the closures and loops among them. Choose 1, 2 or 3 levels; pick a box to move to that node, or open its page."
+       ]
+      ],
+      [
+       [
+        "b",
+        "The impact of a test value."
+       ],
+       [
+        "t",
+        " Type a node's key, pick one of its fields and type a value, then "
+       ],
+       [
+        "b",
+        "Work it out"
+       ],
+       [
+        "t",
+        ". The design is worked out with that value, as the node editor's live view does; every node and closure it moves is listed and marked on the N2s and the graph. Nothing is written. "
+       ],
+       [
+        "b",
+        "Clear the overlay"
+       ],
+       [
+        "t",
+        " takes the marks away."
+       ]
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
        "Installed, or as a page"
       ]
      ]
@@ -3167,8 +3246,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"connections\"]",
-     "text": "Every node and wire as a picture: the groups' N2, a group's node N2, a node's graph up and down, and a change's impact drawn over them. This screen is being written.",
+     "text": "How the design's nodes are wired: a wire runs from the node that gives a value to the node that reads it.",
      "title": "Connections"
+    },
+    {
+     "target": "conn-case",
+     "text": "The colours and the impact are worked out in this case, as Explore, Health works them out. Runs opened there are used here too.",
+     "title": "The case"
+    },
+    {
+     "target": "conn-n2",
+     "text": "A row is the group the wires leave, a column the group they reach; each cell counts the wires, coloured by the worst health of the nodes they feed. Pick a group for its node N2, then a node for its graph.",
+     "title": "The group N2"
+    },
+    {
+     "target": "conn-edit-node",
+     "text": "Type a value for one field of one node and work it out: every node and closure it moves is marked on the N2s and the graph. Nothing is written.",
+     "title": "A test value"
     }
    ],
    "with": [
