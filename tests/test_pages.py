@@ -1189,6 +1189,42 @@ class ScenarioBrowser(unittest.TestCase):
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 @unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class VisualiseBrowser(unittest.TestCase):
+    """3.0, stage B5 (docs/PLAN_3_0.md): the Visualise screen on the regression design, in the installed app with a temporary store
+    (never the repository's) and from file://; judged by tests/browser/visualise.test.mjs, whose done-when is that the values drawn
+    at sampled times equal the run's channels.csv, installed and as a page."""
+
+    def test_the_values_drawn_equal_channels_csv_installed_and_as_a_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
+            try:
+                # the design's frames (env_time_frames and the module it uses), read with sqlite: the test compiles them itself
+                frames = {}
+                with contextlib.closing(sqlite3.connect(REGRESSION)) as c:
+                    for (content,) in c.execute("SELECT content FROM design_node"):
+                        try:
+                            rows = json.loads(content)["body"].get("content", [])
+                        except (ValueError, KeyError, TypeError, AttributeError):
+                            continue
+                        for s, f, v, o in rows:
+                            if s == "code" and f == "pseudocode" and o and o.split(" ")[0] in ("fsw/pseudocode/02_time_frames_models.pc", "fsw/pseudocode/02_igrf14.pc"):
+                                frames[o.split(" ")[0]] = v
+                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}, "frames": frames}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "visualise.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertIn("visualise: 4 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
 class RunBrowser(unittest.TestCase):
     """S8.5: Explore -> Run: a short flight in the installed app into a temporary store (never the repository's), its metrics as the
     run's manifest holds them, its figure and report, the design and flight image that made it; and the page's refusal from file://."""

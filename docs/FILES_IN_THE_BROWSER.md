@@ -47,6 +47,7 @@ file in Drive, Manage versions).
 | Crash-safe saving | `FileSession.save()` | Refuses when read-only, taken over, changed on disk or over a cap. Writes through the browser's swap file, so the old file stays whole until the new one is complete. Reads the result back and compares hashes, then clears the unsaved-work copy |
 | Undo | temporary triggers (`installUndo`) | Each change records the SQL that undoes it ([sqlite.org/undoredo](https://sqlite.org/undoredo.html)); reals come back exactly |
 | The component set | `design/js/tn_ui.js`, `design/css/tn.css` | Buttons, fields, banners, badges, tables, dialogs, toasts, the page shell; light and dark, phone width. Pages make no controls or styles of their own |
+| WebGL for the 3D views | `design/vendor/three` (three.js r147, MIT, pinned by SHA-256 in `design/vendor/VENDOR.toml`) | Inlined once into the page as a plain script that defines `THREE`. The Visualise screen (`design/js/visualise.js`) draws the orbit, the satellite and its attitude with it |
 | The fonts | `design/vendor/fonts` (Inter, JetBrains Mono, SIL OFL 1.1) | Inlined into each page |
 | The page builder | `tools/pages.py build` / `check` | Inlines all of the above into one HTML file under `build/pages/`. Refuses an unpinned vendored file, a page with its own controls or styles, and anything loaded from an outside host. Built pages are not committed; CI builds them and the kits carry them (`pages/`) |
 

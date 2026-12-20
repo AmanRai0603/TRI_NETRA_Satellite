@@ -198,3 +198,99 @@ The logic is in `design/js/algo_library.js` (the library rows, the trade for a s
 **Not done:**
 - A compare flies one seed. The trade's own runs (`tools/run_matrix.py`, seeds 1 to 3) stay the place for its verdict.
 - Promoting the winner into a product (`promote_to`) is a design change, so a proposal (workstream D).
+
+## B5: Visualise, a run in 2D and 3D on one time slider
+
+**In one line:** the *Visualise* screen draws a run in 3D and 2D from its `channels.csv` and `manifest.json`: the orbit, the
+satellite and its attitude, the ground track and the time series, all moved by one time slider.
+
+**What it shows:**
+- **Orbit, 3D:**
+  - the Earth, turned to the time by the open design's frames
+  - the run's orbit and where the satellite is
+  - the Sun's direction
+  - drag to turn the view, scroll to zoom
+- **Attitude, 3D:**
+  - the satellite as a box at its case's size, turned by the recorded attitude, with its body axes
+  - the field, the coil dipole and the body rate. Each is recorded in the body frame and drawn turned into the inertial
+    frame.
+  - the Sun and the nadir
+- **Ground track:** the whole run, and the point under the satellite now.
+- **Time series:** the body rate, the pointing errors, the field and the coil dipole, with the slider's time marked. A click
+  on a figure moves the slider there.
+- **At this time:** the recorded values at the slider's row.
+
+**Where a run comes from:**
+- In the installed app, from the store's runs (`GET /v1/runs`, then `GET /v1/scenario/visual?run=`, a new route in
+  `routes_scenario.rs`).
+- In a page, or in the app, from a run folder's `channels.csv` and `manifest.json`, picked as files. That includes a run the
+  MATLAB twin wrote.
+
+**How the values are drawn:**
+- The slider moves row by row, never between rows, so every value drawn at a time is that row of `channels.csv`.
+- The quaternion `q_x..q_w` takes body to inertial (`v_I = R(q) v_B`), as the engine's own record shows (`R(q) sun_body`
+  is `sun_x..z`). three.js uses the same convention, so the body takes `q` unchanged.
+- The nadir is `-r/|r|`.
+- The view reads back what the scene holds into its `data-drawn` attribute: the body's quaternion, the satellite's
+  position, every arrow's direction, the track's mark, and each figure's cursor and dots. The browser test holds that to
+  the file.
+
+**Assumed (no value was stated for these):**
+- **The satellite's size.** A case states no dimensions, so the box is the uniform box with the case's mass and principal
+  inertias: a side is `sqrt(6/m (I_b + I_c - I_a))`, with body x the smallest inertia, as the engine takes them.
+  - `ais_3u` gives 34.1 × 10.0 × 10.0 cm, a 3U.
+  - A case the open design does not hold, or with no inertias, is drawn as a 10 cm cube, and the screen says so.
+- **The Earth is the design's, not the screen's.** A published model in application code is refused by `tools/boundary.py`,
+  so `design/js/visual_earth.js` runs the open design's own frames (`env_time_frames`: `eci2ecef`, IAU 2006/2000B, and
+  `geodetic`, WGS-84) in the page's interpreter (`pcode.js`). That gives:
+  - the Earth's turn at each time;
+  - the point under the satellite: its geodetic latitude, longitude and height;
+  - the Earth's equatorial radius: the height the design's `geodetic` gives a point on the equator, taken from that point's
+    distance.
+  - The Earth's orientation parameters are taken as zero (UT1 = UTC, no polar motion), under 0.01° on the ground. No value
+    was stated for them.
+  - Without a design, or for a run with no manifest (no epoch), there is no Earth and no ground track, and the screen says
+    why. Everything else is drawn.
+- **No coastlines.** The track is drawn on a latitude and longitude grid, because no map data is vendored.
+
+**Vendored:** three.js r147 (`npm three@0.147.0`, `build/three.min.js`, MIT) in `design/vendor/three/`, pinned by SHA-256 in
+`VENDOR.toml`.
+- `tools/pages.py` gains the directive `<!-- tn:three -->`, which inlines it once as a script that defines `THREE`. The
+  shell template carries it.
+- The app's page grows from about 2.2 MB to 2.8 MB, under the builder's 4 MB limit.
+- `docs/FILES_IN_THE_BROWSER.md` lists it.
+
+**Shared files:**
+- `tn_ui.js` is appended to, not changed: `slider()`, the time slider, and `svg()`, an SVG element for the 2D figures.
+- The canvases and figures use the existing `tn-figure-img` class, so `tn.css` (C's) is unchanged.
+- The Visualise tour in `design/manual/tours.toml` (C's) still says the screen "is being written". That's C's to update.
+
+**Tested:**
+- **Done-when**, `tests/browser/visualise.test.mjs` (`test_pages.VisualiseBrowser`), in Chromium with WebGL:
+  - (a) Installed: a run flown into a temporary store is drawn. At 6 sampled rows:
+    - the body's quaternion and the satellite's position equal the file exactly;
+    - every arrow, the body axes and the figures' marks equal the file to 1e-9, with the rotation and the nadir written out
+      in the test;
+    - the Earth's axes and the track's point equal the design's `eci2ecef` and `geodetic` to 1e-9. The test compiles those
+      itself from the module texts read with sqlite;
+    - both 3D views drew;
+    - a click on a figure moves the slider, and Play moves it.
+  - (b) A page: the same run's files, picked from disk, draw the same values.
+  - (c) `channels.csv` alone draws without a ground track and says why.
+  - Nothing is fetched from outside, and there are no page errors.
+- `tests/test_visualise.py` (`visual_frame.js` under Node, on a run the engine flies in the test):
+  - every value of every column is read as the file holds it;
+  - a frame is its row;
+  - `R(q) sun_body` is the inertial Sun;
+  - the box;
+  - the screen's Earth equals the design's functions compiled from the texts the test reads: the radius the design's
+    `geodetic` states, the turn (a rotation) and the point under the satellite. Without a design there is no Earth, said
+    by name;
+  - a run without the attitude or position is refused by name.
+- `routes_scenario.rs`: a run to draw is named inside the store.
+- RailBrowser (every screen in light and dark), ShellBrowser, ScenarioBrowser and RunBrowser pass.
+
+**Not done:**
+- A very long run's `channels.csv` is sent and parsed whole. A day at 1 Hz is about 80 MB; the figures thin their lines,
+  but the read doesn't.
+- A run flown in a page (the WebAssembly engine) isn't offered directly. Its files can be downloaded and opened.

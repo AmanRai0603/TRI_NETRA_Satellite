@@ -8,6 +8,8 @@
 //!                                          checks the scenario as a flight would (the case it names, its product, the schema)
 //!                                          and writes <store>/scenarios/<id>.json; an id a shipped scenario has is refused by
 //!                                          name, and one saved here already is replaced only when `replace` is true
+//!   GET  /v1/scenario/visual?run=RUN       a run as the Visualise screen draws it (B5): its manifest and its channels.csv, as
+//!                                          the engine wrote them (the screen reads nothing else of the run)
 //!   POST /v1/scenario/run {scenario, case?, fsw, seed?, duration_s?, set?}
 //!                                          flies a saved (or shipped) scenario the way POST /v1/run flies one (routes::fly_one)
 //!
@@ -34,6 +36,7 @@ pub fn route(r: &Request) -> Response {
         ("POST", "/v1/scenario/run") => return run(&root, &store, r),
         ("GET", "/v1/scenario/flown") => Ok(json!({"ok": true, "flown": adcs_sim::config::FLOWN.iter().map(|(s, ids)| (s.to_string(), json!(ids))).collect::<Map<_, _>>()})),
         ("GET", "/v1/scenario/overlay") => return overlay(r),
+        ("GET", "/v1/scenario/visual") => return visual(r),
         _ => return Response::error(404, "no such page"),
     };
     match out { Ok(v) => Response::json(200, &v), Err(e) => Response::error(e.0, &e.1) }
@@ -188,6 +191,19 @@ fn overlay(r: &Request) -> Response {
     Response { status: 200, kind: "image/svg+xml", body: fig.to_svg().into_bytes(), extra: vec![] }
 }
 
+/// A run for the Visualise screen (B5): its manifest and its channels.csv, unchanged. A thinned run (no channels.csv) is
+/// refused with how to draw it.
+fn visual(r: &Request) -> Response {
+    let run = r.param("run").unwrap_or_default();
+    let dir = match crate::routes::run_dir_named(&run) { Ok(d) => d, Err(e) => return e };
+    let manifest: Value = match std::fs::read_to_string(dir.join("manifest.json")).ok().and_then(|s| serde_json::from_str(&s).ok()) {
+        Some(m) => m, None => return Response::error(500, "the run's manifest could not be read") };
+    match std::fs::read_to_string(dir.join("channels.csv")) {
+        Ok(channels) => Response::json(200, &json!({"ok": true, "run": run, "manifest": manifest, "channels": channels})),
+        Err(_) => Response::error(404, &format!("run {run} kept no time series (thinned): fly it again to draw it")),
+    }
+}
+
 /// The run's settings, as POST /v1/run reads them: duration_s, then `set` ({key: value}, `adcs run --set key=value` each).
 fn sets_of(body: &Value) -> Result<Vec<(String, String)>, String> {
     let mut sets = vec![];
@@ -295,5 +311,14 @@ mod t {
         assert_eq!(series(&ch, "q_x").unwrap_err(), "the run records no channel q_x");
         let bare = adcs_plot::Channels::parse("t_s,q_w\n0,1\n").unwrap();
         assert!(series(&bare, "rate").unwrap_err().contains("no body rate"));
+    }
+
+    #[test]
+    fn a_run_to_draw_is_named_inside_the_store() {
+        let ask = |q: &str| visual(&Request { method: "GET".into(), path: "/v1/scenario/visual".into(), query: q.into(), headers: vec![], body: vec![] }).status;
+        assert_eq!(ask(""), 400, "which run");
+        assert_eq!(ask("run=..%2Fx"), 400, "a run is a folder inside the store");
+        assert_eq!(ask("run=%2Fetc"), 400);
+        assert_eq!(ask("run=results_engine%2Fno_such_run_here"), 404);
     }
 }
