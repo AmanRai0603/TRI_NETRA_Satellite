@@ -16,7 +16,7 @@ CREATE TABLE "port" ("name" TEXT, "direction" TEXT, "type" TEXT, "state" TEXT, "
 CREATE TABLE "loop" ("id" TEXT, "settles" TEXT, "tolerance" REAL, "max_iterations" INTEGER, "note" TEXT, PRIMARY KEY ("id"));
 CREATE TABLE "closure" ("id" TEXT, "requirement" TEXT, "achieved" TEXT, "sense" TEXT, "by" TEXT, "metric" TEXT, "campaign" TEXT, PRIMARY KEY ("id"));
 CREATE TABLE "key_signature" ("n" INTEGER, "role" TEXT, "signer" TEXT, "key_fingerprint" TEXT, "revision" INTEGER, "content_hash" TEXT, "at" TEXT, "statement" TEXT, "signature" TEXT, PRIMARY KEY ("n"));
--- group version 2
+-- group version 3
 CREATE TABLE "meta" ("key" TEXT, "value" TEXT, PRIMARY KEY ("key"));
 CREATE TABLE "group_info" ("id" TEXT, "label" TEXT, "lead_team" TEXT, "lead" TEXT, PRIMARY KEY ("id"));
 CREATE TABLE "stage" ("id" TEXT, "label" TEXT, "owner" TEXT, PRIMARY KEY ("id"));
@@ -33,6 +33,7 @@ CREATE TABLE "group_frame" ("id" TEXT, "parent_group" TEXT, "base" TEXT, "subsys
 CREATE TABLE "mount" ("on_block" TEXT, "via" TEXT, "contract_version" INTEGER, PRIMARY KEY ("on_block"));
 CREATE TABLE "member_key" ("name" TEXT, "role" TEXT, "public_key" TEXT, "fingerprint" TEXT, "deputy_of" TEXT, "registered_at" TEXT, "registered_by" TEXT, PRIMARY KEY ("name"));
 CREATE TABLE "key_signature" ("n" INTEGER, "role" TEXT, "signer" TEXT, "key_fingerprint" TEXT, "revision" INTEGER, "content_hash" TEXT, "at" TEXT, "statement" TEXT, "signature" TEXT, PRIMARY KEY ("n"));
+CREATE TABLE "reviewer" ("name" TEXT, "kind" TEXT, "public_key" TEXT, "fingerprint" TEXT, "added_at" TEXT, "added_by" TEXT, "signature" TEXT, PRIMARY KEY ("name", "kind"));
 -- release version 2
 CREATE TABLE "meta" ("key" TEXT, "value" TEXT, PRIMARY KEY ("key"));
 CREATE TABLE "release" ("group_id" TEXT, "version" TEXT, "sealed_at" TEXT, "sealed_by" TEXT, "fingerprint" TEXT);

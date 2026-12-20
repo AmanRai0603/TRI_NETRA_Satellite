@@ -10,6 +10,7 @@
 import { h, fill, button, field, choice, banner, badge, table, section, toolbar, impactList } from "./tn_ui.js";
 import { FileRefused } from "./tnfile.js";
 import { todayOf } from "./integrate_edit.js";
+import { reviewersOf, reviewerCheck } from "./drive_edit.js";
 import { look, contractOf, contractUsers, contractImpact, applyContract, contractRow, contractRequests, acknowledge, askContract, sealState, sealImpact, sealGroup, proposeVersion, seenReleases } from "./seal_edit.js";
 
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
@@ -116,19 +117,20 @@ const seal = { version: "", notes: { believed: "", tested: "", known: "", issues
 export function sealSection(ctx, groups, g, owner, reload) {
   const box = h("div", { "data-testid": "seal-box" }, h("p", { class: "tn-help" }, "Reading every node of the group…"));
   drawSeal(box, ctx, groups, g, owner, reload);
-  return section("Seal the group", h("p", { class: "tn-help" }, "Sealing writes the group's release: every node as its engineer last signed it, the group's frame, contracts and mounts, and your signature. It is refused, by name, while a node is unsigned, behind, waiting for its checker or for an acknowledgement. The release joins today's design when that is rebuilt."), box);
+  return section("Seal the group", h("p", { class: "tn-help" }, "Sealing writes the group's release: every node as its engineer last signed it, the group's frame, contracts and mounts, and your signature as a design reviewer (only a key on the programme file's reviewers list seals). It is refused, by name, while a node is unsigned, behind, waiting for its checker or for an acknowledgement. The release joins today's design when that is rebuilt."), box);
 }
 
 async function drawSeal(box, ctx, groups, g, owner, reload) {
   try {
     const state = await sealState(ctx.drive, g.id, groups);
+    const sealer = reviewerCheck(await reviewersOf(groups), ctx.identity.who);   // 3.0.0: a design reviewer seals (R09)
     if (seal.gid !== g.id) { Object.assign(seal, { gid: g.id, version: "", notes: { believed: "", tested: "", known: "", issues: "" }, done: null }); }
     if (!seal.version || (state.releases.some((r) => r.version === seal.version) && !seal.done)) seal.version = proposeVersion(state.releases);
     const out = h("div", { "data-testid": "seal-impact" });
     const msg = h("div", {});
     let go = null;
     const impact = () => {
-      const items = sealImpact(state, owner, { version: seal.version, notes: seal.notes });
+      const items = sealImpact(state, sealer, { version: seal.version, notes: seal.notes });
       fill(out, impactList(items));
       if (go) go.disabled = blocked(items);
       return items;

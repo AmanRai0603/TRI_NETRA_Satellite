@@ -7,6 +7,8 @@
 //   node tnkeys_cli.mjs sign KEYJSON PASSPHRASE STATEMENTJSON -> the signature
 //   node tnkeys_cli.mjs make-key NAME PASSPHRASE ITERATIONS   -> the sealed key alone (tools/example_group.py)
 //   node tnkeys_cli.mjs sign KEYJSON PASSPHRASE STATEMENTJSON -> the signature of the statement (a test drive's prepared signatures)
+//   node tnkeys_cli.mjs sign-reviewer KEYJSON PASSPHRASE ROWJSON -> the reviewer row, signed by the key (tools/example_group.py)
+//   node tnkeys_cli.mjs reviewers ROWSJSON MANAGERSJSON         -> each row's problem, or null when it holds
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import * as K from "./tnkeys.js";
 
@@ -39,6 +41,12 @@ try {
   } else if (cmd === "sign") {                      // a statement signed with a person's key: the signature alone
     const [keyJson, pass, stJson] = a;
     console.log(await K.sign(await K.unlock(JSON.parse(keyJson), pass), JSON.parse(stJson)));
+  } else if (cmd === "sign-reviewer") {             // a reviewer row signed by who adds it (3.0.0)
+    const [keyJson, pass, rowJson] = a;
+    console.log(JSON.stringify(await K.signReviewer(await K.unlock(JSON.parse(keyJson), pass), JSON.parse(rowJson))));
+  } else if (cmd === "reviewers") {                 // the list checked: each row's problem (null: it holds)
+    const [rowsJson, managersJson] = a;
+    console.log(JSON.stringify((await K.verifyReviewers(JSON.parse(rowsJson), JSON.parse(managersJson))).map((v) => v.problem)));
   } else {
     throw new Error(`no command ${cmd}`);
   }

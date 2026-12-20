@@ -160,6 +160,10 @@ about = "a signature made with a person's key: who, as what role, which revision
 columns = [["n", "integer key"], ["role", "text"], ["signer", "text"], ["key_fingerprint", "text"], ["revision", "integer"],
            ["content_hash", "text"], ["at", "text"], ["statement", "text"], ["signature", "text"]]
 
+[tables.reviewer]
+about = "the reviewers list (3.0.0, docs/PLAN_3_0.md D5, D6): each person who may review, by key, and what they review (design or code); each row signed by the reviewer who added it. Only the programme file's list counts"
+columns = [["name", "text key"], ["kind", "text key"], ["public_key", "text"], ["fingerprint", "text"], ["added_at", "text"], ["added_by", "text"], ["signature", "text"]]
+
 [tables.group_frame]
 about = "the group in the tree: the group it mounts under, the design it is based on, its subsystem engineer and deputy, whether its nodes need a checker"
 columns = [["id", "text key"], ["parent_group", "text"], ["base", "text"], ["subsystem_engineer", "text"], ["deputy", "text"], ["checker_required", "integer"]]
@@ -452,9 +456,9 @@ max_attachment_bytes = 512000   # 500 KB a picture
 
 [formats.group]
 extension = ".group.tndb"
-version = 2                     # 2: the group in the tree (group_frame, mount), keys (member_key, key_signature), S2
+version = 3                     # 2: the group in the tree (group_frame, mount), keys (member_key, key_signature), S2; 3: the reviewers list (reviewer), 3.0.0 D2
 tables = ["meta", "group_info", "stage", "member", "member_node", "group_node", "edge", "contract", "revision", "comment", "change_request", "signature",
-          "group_frame", "mount", "member_key", "key_signature"]
+          "group_frame", "mount", "member_key", "key_signature", "reviewer"]
 
 [formats.release]
 extension = ".tnrel"
