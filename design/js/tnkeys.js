@@ -92,3 +92,64 @@ export async function checkChain(reg, s, signature, keyFingerprint) {
   await verify(who.public_key, s, signature);
   return who;
 }
+
+// ------------------------------------------------------------------ the reviewers list (3.0.0, docs/PLAN_3_0.md D2, D5, D6)
+// The same as keys.rs: a row { name, kind, public_key, fingerprint, added_at, added_by, signature } of the programme file's
+// reviewer table holds when it is signed by who added it, and that is the programme manager the programme file registers or a
+// reviewer whose own row holds. Only a design reviewer on the list seals a group or releases a design (R01, R09).
+export const REVIEWER_KINDS = ["design", "code"];
+export const DESIGN_REVIEWER = "design reviewer";
+export const PROGRAMME_MANAGER = "programme manager";
+export const LIST_ROLE = "reviewer list";
+
+/** The statement a reviewer row's signature covers. */
+export async function reviewerStatement(r) {
+  const what = `trinetra-reviewer/1\n${r.name}\n${r.kind}\n${r.fingerprint}\n`;
+  return { role: LIST_ROLE, signer: r.added_by, revision: 0, content_hash: hex(await subtle.digest("SHA-256", new TextEncoder().encode(what))),
+    at: r.added_at, statement: `adds ${r.name} as a ${r.kind} reviewer` };
+}
+
+/** A reviewer row signed with the key (from unlock) of the person who adds it. */
+export async function signReviewer(key, r) { return { ...r, signature: await sign(key, await reviewerStatement(r)) }; }
+
+async function holdsBy(publicKey, st, signature) { try { await verify(publicKey, st, signature); return true; } catch { return false; } }
+
+async function rowProblem(r) {
+  if (!REVIEWER_KINDS.includes(r.kind)) return `${r.name} is listed as a ${JSON.stringify(r.kind)} reviewer; a reviewer reviews ${REVIEWER_KINDS.join(" or ")}`;
+  let raw;
+  try { raw = unb64(r.public_key); } catch { raw = null; }
+  if (!raw || raw.length !== 32) return `${r.name} as a ${r.kind} reviewer: a public key is not 32 bytes of base64`;
+  if ((await fingerprint(raw)) !== r.fingerprint) return `${r.name} as a ${r.kind} reviewer: the fingerprint listed is not their key's`;
+  return null;
+}
+
+/** Check the list: [{ reviewer, problem }] (problem null when the row holds). managers: the programme file's registry [{ name, role, public_key }]. */
+export async function verifyReviewers(rows, managers) {
+  const holds = rows.map(() => false);
+  const bad = await Promise.all(rows.map(rowProblem));
+  for (let moved = true; moved;) {
+    moved = false;
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (holds[i] || bad[i]) continue;
+      const st = await reviewerStatement(r);
+      let ok = false;
+      for (const m of managers.filter((x) => x.name === r.added_by && x.role === PROGRAMME_MANAGER)) ok = ok || await holdsBy(m.public_key, st, r.signature);
+      for (let j = 0; j < rows.length && !ok; j++) if (holds[j] && rows[j].name === r.added_by) ok = await holdsBy(rows[j].public_key, st, r.signature);
+      if (ok) { holds[i] = true; moved = true; }
+    }
+  }
+  return rows.map((r, i) => ({ reviewer: r, problem: holds[i] ? null : (bad[i] || `${r.name} as a ${r.kind} reviewer: added by ${r.added_by}, whose signature does not hold: ${r.added_by} is neither the programme manager the programme file registers nor a reviewer on the list, or signed another row`) }));
+}
+
+/** Check a seal of a group, or the release of a design, against the checked list: the reviewer who sealed it, or a KeyError naming why not. */
+export async function checkReviewerSeal(verdicts, s, signature, keyFingerprint) {
+  if (s.role !== DESIGN_REVIEWER) throw new KeyError(`${s.signer} signed as ${s.role}; only a design reviewer seals a group or releases a design`);
+  const listed = verdicts.filter((v) => v.reviewer.name === s.signer && v.reviewer.kind === "design");
+  const v = listed.find((x) => !x.problem);
+  if (!v) throw new KeyError(listed.length ? `${s.signer} is on the reviewers list, but their row does not hold: ${listed[0].problem}`
+    : `${s.signer} is not a design reviewer: only a key on the programme file's reviewers list seals a group or releases a design`);
+  if (v.reviewer.fingerprint !== keyFingerprint) throw new KeyError(`${s.signer} signed with key ${readable(keyFingerprint)}, the key on the reviewers list is ${readable(v.reviewer.fingerprint)}`);
+  await verify(v.reviewer.public_key, s, signature);
+  return v.reviewer;
+}

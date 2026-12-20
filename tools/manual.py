@@ -12,7 +12,7 @@ TRI-NETRA Files and the tours of the 1.0 pages went with those pages in S8.16b.)
 The rules:
   - every page says itself in one line first (**In one line:**), as the explanation standard asks,
     and names its role and id;
-  - every tour target is in its app (a data-testid, or a tab by its name);
+  - every tour target is in its app (a data-testid, a tab by its name, or a rail entry by its screen id);
   - every field, choice and set of checks a screen makes carries help beside it; and every step field of
     design/js/node_model.js has a question and a reason.
 
@@ -32,7 +32,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "design" / "manual"
 OUT_JS = ROOT / "design" / "js" / "manual.js"
 OUT_SVG = SRC / "journey.svg"
-APPS = {"shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "mywork.js", "work": "work.js", "system": "system.js", "seal": "seal_work.js", "variation": "variation_view.js", "compare": "compare_view.js", "datain": "data_in_view.js", "flight": "flight.js", "integrate": "integrate_work.js", "release": "release_work.js", "recover": "recover_work.js"}
+APPS = {"shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "mywork.js", "work": "work.js", "system": "system.js", "seal": "seal_work.js", "variation": "variation_view.js", "compare": "compare_view.js", "datain": "data_in_view.js", "flight": "flight.js", "integrate": "integrate_work.js", "release": "release_work.js", "recover": "recover_work.js",
+        # 3.0: the rail's screens, each in its own module (docs/PLAN_3_0.md §4.3), and the shell's search
+        "home": "home.js", "learn": "learn.js", "connections": "connections.js", "cases_scenarios": "cases_scenarios.js", "visualise": "visualise.js",
+        "matlab": "matlab.js", "edit": "edit.js", "review": "review.js", "search": "search.js"}
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)]+\))")
 
@@ -244,10 +247,14 @@ def problems():
         for s in t["steps"]:
             tg = s["target"]
             m = re.fullmatch(r'\[data-tab\^?="([^"]+)"\]', tg)
-            if m:
+            sm = re.fullmatch(r'\[data-screen="([^"]+)"\]', tg)
+            if sm:                                # a rail entry: a 3.0 screen's module names its id, a workspace's entry is in the shell
+                if not any(f'id: "{sm.group(1)}"' in x for x in srcs.values()) and f'"{sm.group(1)}"' not in srcs["shell"]:
+                    out.append(f"tours.toml: {name}: the rail has no screen {sm.group(1)}")
+            elif m:
                 if f'"{m.group(1)}"' not in src and f'`{m.group(1)}' not in src:
                     out.append(f"tours.toml: {name}: {t['app']} has no tab {m.group(1)}")
-            elif f'testid: "{tg}"' not in src and f'testid: "{tg}"' not in tn_ui:
+            elif f'testid: "{tg}"' not in src and f'"data-testid": "{tg}"' not in src and f'testid: "{tg}"' not in tn_ui:
                 out.append(f"tours.toml: {name}: {t['app']} has nothing with data-testid {tg}")
             if not s.get("title") or not s.get("text"):
                 out.append(f"tours.toml: {name}: a step without its title or text")

@@ -182,6 +182,109 @@ pub fn check_anchor(public_key: &str, anchor_fingerprint: &str) -> Result<(), Ke
     Ok(())
 }
 
+// ------------------------------------------------------------------ the reviewers list (3.0.0, docs/PLAN_3_0.md D2, D5, D6)
+
+/// What a reviewer reviews.
+pub const REVIEWER_KINDS: [&str; 2] = ["design", "code"];
+/// The role a seal of a group, or the release of a design, is signed as.
+pub const DESIGN_REVIEWER: &str = "design reviewer";
+/// The role the programme manager is registered as in the programme file: the one who adds the first reviewer.
+pub const PROGRAMME_MANAGER: &str = "programme manager";
+/// The role a reviewer row's signature is made as.
+pub const LIST_ROLE: &str = "reviewer list";
+
+/// One row of the reviewers list, as the programme file keeps it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Reviewer {
+    pub name: String,
+    /// design or code
+    pub kind: String,
+    pub public_key: String,
+    pub fingerprint: String,
+    pub added_at: String,
+    pub added_by: String,
+    pub signature: String,
+}
+
+/// The statement a reviewer row's signature covers: who adds whom, as what, with which key.
+pub fn reviewer_statement(r: &Reviewer) -> Statement {
+    let what = format!("trinetra-reviewer/1\n{}\n{}\n{}\n", r.name, r.kind, r.fingerprint);
+    Statement { role: LIST_ROLE.into(), signer: r.added_by.clone(), revision: 0, content_hash: hex(&Sha256::digest(what.as_bytes())),
+        at: r.added_at.clone(), statement: format!("adds {} as a {} reviewer", r.name, r.kind) }
+}
+
+/// Sign a reviewer row with the key of the person who adds it: the row with its signature.
+pub fn sign_reviewer(key: &SigningKey, mut r: Reviewer) -> Reviewer {
+    r.signature = sign(key, &reviewer_statement(&r));
+    r
+}
+
+/// One row's verdict: None, it holds; Some(why), it does not.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ReviewerVerdict {
+    pub reviewer: Reviewer,
+    pub problem: Option<String>,
+}
+
+/// Check the reviewers list: a row holds when its kind is design or code, its fingerprint is its key's, and it is signed by
+/// the person who added it, who is the programme manager the programme file registers (`managers`) or a reviewer whose
+/// own row holds. The first reviewer is added by the programme manager; any reviewer, design or code, adds the next.
+pub fn verify_reviewers(rows: &[Reviewer], managers: &[Registered]) -> Vec<ReviewerVerdict> {
+    let mut holds = vec![false; rows.len()];
+    loop {
+        let mut moved = false;
+        for (i, r) in rows.iter().enumerate() {
+            if holds[i] || row_problem(r).is_some() {
+                continue;
+            }
+            let st = reviewer_statement(r);
+            let by_manager = managers.iter().filter(|m| m.name == r.added_by && m.role == PROGRAMME_MANAGER).any(|m| verify(&m.public_key, &st, &r.signature).is_ok());
+            let by_reviewer = rows.iter().enumerate().filter(|(j, x)| holds[*j] && x.name == r.added_by).any(|(_, x)| verify(&x.public_key, &st, &r.signature).is_ok());
+            if by_manager || by_reviewer {
+                holds[i] = true;
+                moved = true;
+            }
+        }
+        if !moved {
+            break;
+        }
+    }
+    rows.iter().zip(holds).map(|(r, ok)| ReviewerVerdict { reviewer: r.clone(), problem: if ok { None } else {
+        Some(row_problem(r).unwrap_or_else(|| format!("{} as a {} reviewer: added by {}, whose signature does not hold: {} is neither the programme manager the programme file registers nor a reviewer on the list, or signed another row", r.name, r.kind, r.added_by, r.added_by)))
+    } }).collect()
+}
+
+fn row_problem(r: &Reviewer) -> Option<String> {
+    if !REVIEWER_KINDS.contains(&r.kind.as_str()) {
+        return Some(format!("{} is listed as a {:?} reviewer; a reviewer reviews {}", r.name, r.kind, REVIEWER_KINDS.join(" or ")));
+    }
+    match public(&r.public_key) {
+        Err(e) => Some(format!("{} as a {} reviewer: {}", r.name, r.kind, e.0)),
+        Ok(pk) if fingerprint(&pk.to_bytes()) != r.fingerprint => Some(format!("{} as a {} reviewer: the fingerprint listed is not their key's", r.name, r.kind)),
+        Ok(_) => None,
+    }
+}
+
+/// Check a seal of a group, or the release of a design, against the list: it is signed as a design reviewer, by a design
+/// reviewer whose row holds, with the key listed, and the signature is theirs. Anyone else is refused by name (R01, R09).
+pub fn check_reviewer_seal<'a>(verdicts: &'a [ReviewerVerdict], s: &Statement, signature: &str, key_fingerprint: &str) -> Result<&'a Reviewer, KeyError> {
+    if s.role != DESIGN_REVIEWER {
+        return Err(KeyError(format!("{} signed as {}; only a design reviewer seals a group or releases a design", s.signer, s.role)));
+    }
+    let listed: Vec<&ReviewerVerdict> = verdicts.iter().filter(|v| v.reviewer.name == s.signer && v.reviewer.kind == "design").collect();
+    let Some(v) = listed.iter().find(|v| v.problem.is_none()) else {
+        return Err(KeyError(match listed.first() {
+            Some(v) => format!("{} is on the reviewers list, but their row does not hold: {}", s.signer, v.problem.as_deref().unwrap_or("")),
+            None => format!("{} is not a design reviewer: only a key on the programme file's reviewers list seals a group or releases a design", s.signer),
+        }));
+    };
+    if v.reviewer.fingerprint != key_fingerprint {
+        return Err(KeyError(format!("{} signed with key {}, the key on the reviewers list is {}", s.signer, readable(key_fingerprint), readable(&v.reviewer.fingerprint))));
+    }
+    verify(&v.reviewer.public_key, s, signature)?;
+    Ok(&v.reviewer)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -231,5 +334,49 @@ mod tests {
         // the anchor
         check_anchor(&pk(&b), &readable(&fp(&b))).unwrap();
         assert!(check_anchor(&pk(&a), &readable(&fp(&b))).is_err());
+    }
+
+    #[test]
+    fn only_a_design_reviewer_on_the_list_seals() {
+        let (pm, ana, kiran, x) = (SigningKey::from_bytes(&[1; 32]), SigningKey::from_bytes(&[2; 32]), SigningKey::from_bytes(&[3; 32]), SigningKey::from_bytes(&[4; 32]));
+        let pk = |k: &SigningKey| B64.encode(k.verifying_key().to_bytes());
+        let fp = |k: &SigningKey| fingerprint(&k.verifying_key().to_bytes());
+        let row = |name: &str, kind: &str, k: &SigningKey, by: &str| Reviewer { name: name.into(), kind: kind.into(), public_key: pk(k), fingerprint: fp(k),
+            added_at: "2026-12-19T12:00:00Z".into(), added_by: by.into(), signature: String::new() };
+        let managers = vec![Registered { name: "Aman".into(), role: PROGRAMME_MANAGER.into(), public_key: pk(&pm), deputy_of: None }];
+        // the programme manager adds himself first, then Ana (code); Ana adds Kiran (design): any reviewer extends the list
+        let rows = vec![
+            sign_reviewer(&kiran, row("Kiran", "design", &kiran, "Ana")).clone(),
+            sign_reviewer(&pm, row("Aman", "design", &pm, "Aman")),
+            sign_reviewer(&pm, row("Ana", "code", &ana, "Aman")),
+        ];
+        // Kiran signed his own row: it does not hold
+        let v = verify_reviewers(&rows, &managers);
+        assert!(v[0].problem.as_ref().unwrap().contains("added by Ana"), "{:?}", v[0]);
+        assert!(v[1].problem.is_none() && v[2].problem.is_none());
+        let rows = vec![sign_reviewer(&ana, row("Kiran", "design", &kiran, "Ana")), rows[1].clone(), rows[2].clone()];
+        let v = verify_reviewers(&rows, &managers);
+        assert!(v.iter().all(|x| x.problem.is_none()), "{v:?}");
+        // a row someone changed after it was signed (another key put in) does not hold
+        let mut bad = rows.clone();
+        bad[0].public_key = pk(&x);
+        bad[0].fingerprint = fp(&x);
+        assert!(verify_reviewers(&bad, &managers)[0].problem.is_some());
+        // nobody but the programme manager starts the list
+        let alone = vec![sign_reviewer(&x, row("X", "design", &x, "X"))];
+        assert!(verify_reviewers(&alone, &managers)[0].problem.is_some());
+        // the seal: Kiran (design) holds, Ana (code) and a stranger are refused, and a wrong role
+        let seal = |who: &str, k: &SigningKey| { let s = Statement { role: DESIGN_REVIEWER.into(), signer: who.into(), revision: 0, content_hash: "ab".repeat(32), at: "t".into(), statement: "sealed 1.0".into() }; let g = sign(k, &s); (s, g) };
+        let (s, g) = seal("Kiran", &kiran);
+        assert_eq!(check_reviewer_seal(&v, &s, &g, &fp(&kiran)).unwrap().name, "Kiran");
+        let (s, g) = seal("Ana", &ana);
+        assert!(check_reviewer_seal(&v, &s, &g, &fp(&ana)).unwrap_err().0.contains("not a design reviewer"));
+        let (s, g) = seal("X", &x);
+        assert!(check_reviewer_seal(&v, &s, &g, &fp(&x)).unwrap_err().0.contains("not a design reviewer"));
+        let (s, g) = seal("Kiran", &x);
+        assert!(check_reviewer_seal(&v, &s, &g, &fp(&x)).unwrap_err().0.contains("the key on the reviewers list"));
+        let mut s2 = s.clone();
+        s2.role = "subsystem engineer".into();
+        assert!(check_reviewer_seal(&v, &s2, &sign(&kiran, &s2), &fp(&kiran)).unwrap_err().0.contains("only a design reviewer"));
     }
 }
