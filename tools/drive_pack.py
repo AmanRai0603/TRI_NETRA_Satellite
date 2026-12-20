@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Drive pack: what goes into the shared Drive folder of the design, ready to drop in: the application and the
-design as a 2.0 drive (docs/OPERATING_2_0.md §15).
+design as a 2.0 drive, laid out for 3.0.0 (docs/OPERATING_3_0.md §15).
 
     python3 tools/drive_pack.py [--out dist/trinetra-drive-pack] [--rev REV]
     python3 tools/drive_pack.py --verify DIR [--pack MANIFEST.json] [--first-upload]
@@ -13,7 +13,10 @@ It holds:
   design.tndb             today's design, built from those releases (tools/design_build.py), so the page opens the drive
                           with nothing installed (a drive with no built design needs the installed application)
   design/ daily/ integration/ issues/ results/   each with its NOTE.txt; the application fills them
-  guides/                 the model, the operating model, the plan, the code's architecture; guides/engineering/
+  proposals/              with its NOTE.txt: every proposal shared for review, one folder each (3.0.0, docs/PROPOSALS.md);
+                          the only design folder everyone may write
+  guides/                 the model, the operating model (3.0.0's, and 2.0.0's as its record), the plans, the proposal
+                          file, the code's architecture; guides/engineering/
   START HERE.txt          what to do with it
   MANIFEST.json           every file above with its size, SHA-256, MD5 (what Drive reports) and role, and the rules for
                           what may and may not be in the folder (--verify checks a folder against it; so does
@@ -26,7 +29,7 @@ reads only a 2.0 drive (docs/S8_INVENTORY.md D8).
 --verify DIR checks a Drive folder (the folder Drive for desktop shows, or a downloaded copy) against the
 manifest: every file present; the application and START HERE unchanged; every design file still a valid design file
 (people's edits are expected, so a changed design file is reported, not refused, unless --first-upload); what the
-application writes (design/, daily/, integration/, issues/, results/, new releases and nodes) a note; no file converted
+application writes (design/, daily/, integration/, issues/, results/, proposals/, new releases and nodes) a note; no file converted
 to a Google format; anything that should not be there named. Exit 1 on a problem.
 
 CI builds it on every push (the trinetra-drive-pack artifact of the CI run). Copy its contents into
@@ -53,13 +56,21 @@ APP = "apps/TRI-NETRA.html"
 DESIGN = "design.tndb"
 # what the application (or a person, through it) writes on the drive after the pack: today's and released designs, snapshots,
 # previews, issues, kept results, new releases and nodes of a group, keys; and what Drive or the operating system add
-ALLOWED_EXTRA = ["design/*", "daily/*", "integration/*", "issues/*", "results/*", "groups/*/releases/*", "groups/*/nodes/*",
+ALLOWED_EXTRA = ["design/*", "daily/*", "integration/*", "issues/*", "results/*", "proposals/*", "groups/*/releases/*", "groups/*/nodes/*",
                  "groups/*", "cases/*", "keys/*", "old-1.0/*", "*.editing", "*.gdoc", "*.gsheet", "desktop.ini", "*/desktop.ini",
                  ".DS_Store", "*/.DS_Store", "Icon\r"]
 # what must never be in it: Google conversions of design files, code, build outputs, and 1.0's layout (the application reads a
 # 2.0 drive only: Apps/, Design/ and Guides/ were the 1.0 pack's)
 FORBIDDEN = ["groups/*.gdoc", "groups/*.gsheet", "apps/*.gdoc", "*.py", "*.rs", "*.c", "*.h", "*.m",
              "*.exe", "*.dll", "*.so", "*.whl", "store/*", "dist/*", "target/*", "Apps/*", "Design/*", "Guides/*"]
+
+# 3.0.0's guides, beside 2.0.0's that tools/drive.py packs (docs/PLAN_3_0.md D6)
+GUIDES_3_0 = ["OPERATING_3_0.md", "PLAN_3_0.md", "PROPOSALS.md"]
+PROPOSALS_NOTE = ("Every proposal shared for review, one folder each: proposals/<id>/ holds each version "
+                  "(<author>_<title>_v<n>.tnproposal, stamped with its author's key), the reviewer's notes (review_<n>.json) and "
+                  "status.json, where it stands with its whole history. Everyone may write here; nothing here is ever deleted. "
+                  "Only a design reviewer's Accept makes a proposal official (guides/OPERATING_3_0.md §15, W17 and W18; "
+                  "guides/PROPOSALS.md).")
 
 START_HERE = """TRI-NETRA · Trinetra Database
 ==============================
@@ -76,6 +87,14 @@ This folder is the design of the ADCS, as a 2.0 drive, with the application besi
   readable/            the design as spreadsheets (CSV), to read without the application
   guides/              how the design is modelled, how we work, the plan, the engineering documents
   design/ daily/ integration/ issues/ results/   filled by the application (each has a NOTE.txt)
+  proposals/           every proposal shared for review, one folder each (it has a NOTE.txt)
+
+Anyone may change anything, as a proposal: the application's Edit screen saves it with your key and
+shares it into proposals/<id>/. Reviewers alone make it official: a design reviewer on the programme
+file's reviewers list accepts it in the Review screen, which signs the changed files and seals their
+group. Folder rights: proposals/, issues/, cases/ and results/ everyone may write; groups/, design/,
+daily/, readable/ and integration/ only reviewers; apps/ and guides/ the code reviewer. The
+application refuses a seal by anyone not on the list, whatever the folder rights.
 
 To start: Drive for desktop shows this folder on your computer. Open apps/TRI-NETRA.html, choose
 "Open a drive folder", and pick this folder (the one with groups and cases in it). The newest built
@@ -107,6 +126,10 @@ def build(out, rev="this checkout", wasm=None):
         (out / "apps").mkdir()
         shutil.move(str(page), out / APP)
     (out / "MANIFEST.json").unlink()
+    (out / "proposals").mkdir()
+    write_text(out / "proposals" / "NOTE.txt", PROPOSALS_NOTE + "\n")
+    for name in GUIDES_3_0:
+        shutil.copy2(ROOT / "docs" / name, out / "guides" / name)
     s = design_build.build(out, out / DESIGN)
     if s["refused"]:
         raise SystemExit("drive_pack: today's design leaves out: " + "; ".join(s["refused"][:5]))
