@@ -258,6 +258,190 @@ export const TNDB_SCHEMA = {
    "version": 2
   }
  },
+ "learn": [
+  {
+   "about": "the node in one line, shown wherever it is listed",
+   "key": "explain.one_line",
+   "label": "In one line",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "the node for a new team member, in plain words",
+   "key": "explain.simply",
+   "label": "Say it simply",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "the node said exactly, as an expert would",
+   "key": "explain.real_thing",
+   "label": "The real thing",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "3.0.0: the relation worked through once with numbers, from the inputs to the answer, step by step, so a reader can repeat it",
+   "key": "explain.worked_example",
+   "label": "A worked example",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "when the answer stops being true",
+   "key": "explain.where_it_breaks",
+   "label": "Where it breaks",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "a small exercise that checks the reader understood",
+   "key": "explain.try_it",
+   "label": "Try it",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "what people often get wrong about it",
+   "key": "explain.wrong_idea",
+   "label": "A common wrong idea",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "why that idea is wrong",
+   "key": "explain.wrong_because",
+   "label": "Why it is wrong",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "two cases that differ in one thing, and what changes",
+   "key": "explain.contrast",
+   "label": "Two cases, one difference",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "something familiar that behaves the same way",
+   "key": "explain.analogy",
+   "label": "An analogy",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "where the analogy stops being true",
+   "key": "explain.analogy_breaks",
+   "label": "Where the analogy breaks",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "why it is so, down to a law, a standard or a decision",
+   "key": "explain.why_chain",
+   "label": "Why, and why, and why",
+   "part": "learn",
+   "type": "list"
+  },
+  {
+   "about": "each assumption (assumes) and when it stops being true (until)",
+   "key": "assumptions",
+   "label": "What has to be true",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "3.0.0: the range each input is valid over: input, from, to, unit, and why (the source or the limit that sets it)",
+   "key": "validity",
+   "label": "Where it is valid",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "the relation in the node's symbols, as the code computes it",
+   "key": "relation.expression",
+   "label": "The relation",
+   "part": "learn",
+   "type": "equation"
+  },
+  {
+   "about": "3.0.0: the same relation in LaTeX, for the Learn screen to typeset offline (KaTeX); it says what relation.expression says",
+   "key": "relation.latex",
+   "label": "The relation, typeset",
+   "part": "learn",
+   "type": "latex"
+  },
+  {
+   "about": "each step from the law to the relation",
+   "key": "relation.derivation",
+   "label": "The derivation, step by step",
+   "part": "learn",
+   "type": "list"
+  },
+  {
+   "about": "why this relation is the right one here",
+   "key": "relation.why",
+   "label": "Why this relation",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "what a big or a small answer means",
+   "key": "relation.how_to_read",
+   "label": "How to read the answer",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "where the relation comes from: a source id",
+   "key": "relation.source",
+   "label": "Its source",
+   "part": "learn",
+   "type": "source"
+  },
+  {
+   "about": "the source of a stated value: a source id",
+   "key": "value.source",
+   "label": "Where the value comes from",
+   "part": "learn",
+   "type": "source"
+  },
+  {
+   "about": "the sources the node rests on: source ids from the catalogue",
+   "key": "sources.cited",
+   "label": "Sources",
+   "part": "learn",
+   "type": "sources"
+  },
+  {
+   "about": "a source not in the catalogue: id, title, where (page, table, figure); 3.0.0 adds authors, venue and year, so the Learn screen can cite it in IEEE style",
+   "key": "sources.new",
+   "label": "New sources",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "the relation in pseudocode v2, from which the C, Rust and MATLAB are generated",
+   "key": "code.pseudocode",
+   "label": "The pseudocode",
+   "part": "algorithm",
+   "type": "code"
+  },
+  {
+   "about": "inputs, the expected answer, the tolerance and where the answer comes from (the node's fixture table)",
+   "key": "fixtures",
+   "label": "Test vectors",
+   "part": "validate",
+   "type": "fixtures"
+  },
+  {
+   "about": "results the node is checked against, with where they come from",
+   "key": "results.table",
+   "label": "Results",
+   "part": "validate",
+   "type": "table"
+  }
+ ],
  "schema": "trinetra-design-schema/1",
  "tables": {
   "answer": [
