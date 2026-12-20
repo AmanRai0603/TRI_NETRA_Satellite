@@ -82,3 +82,21 @@ shows it.
 
 **Assumed.** The macOS programs in the zip are the release's unsigned `bin-*` copies, as in the wheel. A Mac that
 quarantines a downloaded zip may ask before running them (`docs/FIRST_RUN.md` covers the kit's case).
+
+## A3 · The Windows kit carries `tndb.exe`
+
+**What was wrong.** The Windows kit had `adcs.exe` and the app, but not the design library's command. A MATLAB
+twin on Windows pointed at a kit couldn't open a design (`trinetra.open` runs `tndb`).
+
+**What changed.**
+- `tools/kit.py`: a Windows kit (one built from `.exe` programs) also carries `tndb.exe`, and one without it is
+  refused by name, as a kit missing any of its programs is. The Linux and macOS kits are unchanged: the plan names
+  the Windows kit, and since A2 the twin's zip carries `tndb` for every system.
+- `release.yml`:
+  - `windows` signs `tndb.exe` with the other programs (when a certificate is configured).
+  - `windows-run` runs the kit's `tndb.exe health` on the kit's own `design.tndb`.
+  - `twin-windows` unpacks the Windows kit and sets `TNDB_BIN` to its `tndb.exe`, so the twin suite's
+    `test_trinetra_open` (open, build, fly the regression design) runs on Windows with the kit's program.
+- `matlab_sils/README.md` says so.
+- Tests: `tests/test_kit.py` (the Windows kit carries `tndb.exe`; one without it is refused).
+
