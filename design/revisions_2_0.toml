@@ -6054,7 +6054,7 @@ replaces = true
 id = "C4.1"
 at = "2026-12-20T12:00:00Z"
 by = "the developer"
-about = "Found while building the 3.0 Learn screen (C4): three nodes' code.uses did not name every module their code takes, so their module, compiled with only the modules it declares, called functions or read constants no module given defines. tools/pcode.py builds fsw/pseudocode/ as a whole, so the flight vectors never showed it. fsw_allocation (07_allocation.pc) calls sat_dipole of 05_control.pc: its row comes from the conversion, which now names each flight module's own uses (tools/convert_2_0.py FSW_USES). fsw_steplaws (06_step_laws.pc) calls mtq_pd, mtq_lovera, mtq_avanzini, mtq_celani, mtq_boresight, mtq_tango and control_law of 05_control.pc and steer_sr of 07_allocation.pc, and nav_onboard_orbit takes 06_step_laws.pc (orbit_acc), so both failed; fsw_steplaws' last row is S12.6a's, which named the toolbox only. lib_spec_physics_env's dipole.pc (S12.6a, S12.6b) reads IGRF14_DEGREE1 of spec/physics/igrf14dipole.pc and named no uses. Each now names them; no pseudocode, value, table or behaviour changes, so no answer moves. Unsigned: the developer's revision."
+about = "Found while building the 3.0 Learn screen (C4): three nodes' code.uses did not name every module their code takes, so their module, compiled with only the modules it declares, called functions or read constants no module given defines. tools/pcode.py builds fsw/pseudocode/ as a whole, so the flight vectors never showed it. fsw_allocation (07_allocation.pc) calls sat_dipole of 05_control.pc: its row comes from the conversion, which now names each flight module's own uses (tools/convert_2_0.py FSW_USES). fsw_steplaws (06_step_laws.pc) calls mtq_pd, mtq_lovera, mtq_avanzini, mtq_celani, mtq_boresight, mtq_tango and control_law of 05_control.pc and steer_sr of 07_allocation.pc, and nav_onboard_orbit takes 06_step_laws.pc (orbit_acc), so both failed; fsw_steplaws' last row is S12.6a's, which named the toolbox only. lib_spec_physics_env's dipole.pc (S12.6a, S12.6b) reads IGRF14_DEGREE1 of spec/physics/igrf14dipole.pc and named no uses. l3_mtq_row_05 (act/coilaxes.pc) and l3_mtq_row_12 (act/coildisp.pc) size their arrays by ACT_NS, the constant of act/coilset.pc (l3_mtq_row_13), and named only the toolbox (S7.7), so the checker refused them and every node that takes them (act_rotor_set, sens_fine_sun, l3_fmr_row_13, l3_rcs_row_10, l3_rcs_row_11, l3_rw_row_06, l3_sens_row_01, l3_sens_row_03, l3_sens_row_05, l3_sens_row_06), which tools/evaluate.py left not computed; coilset.pc already takes both, so the uses are a cycle, which the resolvers close. Each now names them; no pseudocode, value, table or behaviour changes: a node refused for want of a module is computed by its own unchanged method, and no other answer moves. Unsigned: the developer's revision."
 
 [[revision.change]]
 match = { nodes = ["fsw_steplaws"] }
@@ -6069,3 +6069,10 @@ from = "lookup"
 to = "lookup"
 content = [["code", "uses", "[\"spec/physics/igrf14dipole.pc\"]"]]
 why = "dipole.pc reads the IGRF-14 degree-1 slice IGRF14_DEGREE1 of spec/physics/igrf14dipole.pc (C4.1)"
+
+[[revision.change]]
+match = { nodes = ["l3_mtq_row_05", "l3_mtq_row_12"] }
+from = "method"
+to = "method"
+content = [["code", "uses", "[\"fsw/pseudocode/01_math.pc\", \"act/coilset.pc\"]"]]
+why = "coilaxes.pc and coildisp.pc size their arrays by ACT_NS of act/coilset.pc (C4.1)"

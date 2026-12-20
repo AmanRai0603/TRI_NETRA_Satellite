@@ -1,6 +1,7 @@
 """A method's module compiled with only the modules its code.uses names (and theirs, in turn) resolves every call
-(release 3.0 C4.1: fsw_allocation, fsw_steplaws and nav_onboard_orbit called functions of modules they did not
-name, and lib_spec_physics_env's dipole.pc read a constant of one); the checker refuses a call no module given
+and checks clean (release 3.0 C4.1: fsw_allocation, fsw_steplaws and nav_onboard_orbit called functions of modules
+they did not name; lib_spec_physics_env's dipole.pc read a constant of one, and act/coilaxes.pc and act/coildisp.pc
+sized arrays by ACT_NS of act/coilset.pc); the checker refuses a call no module given
 defines, so compile() hands no program on to the interpreter or a translator; and the MATLAB translator translates
 lib_spec_physics_env's dipole.pc with its uses, as the C and Rust translators do.
 Runs design/js/pcode.js under Node on the regression design; skipped where Node is not installed.
@@ -70,8 +71,14 @@ class DeclaredUses(unittest.TestCase):
         bad = {k: v for k, v in bad.items() if v}
         self.assertEqual(bad, {}, "a node's code calls a function no module its code.uses names defines")
 
+    def test_every_node_checks_clean_with_the_declared_uses(self):
+        # a constant of a module not named is refused as a call is (C4.1: ACT_NS of act/coilset.pc)
+        bad = {nid: r["problems"][:3] for nid, r in self.got.items() if r["problems"]}
+        self.assertEqual(bad, {}, "a node's code needs a module its code.uses does not name")
+
     def test_the_nodes_found_in_c4_compile_clean(self):
-        for nid in ("fsw_allocation", "fsw_steplaws", "nav_onboard_orbit", "lib_spec_physics_env"):
+        for nid in ("fsw_allocation", "fsw_steplaws", "nav_onboard_orbit", "lib_spec_physics_env",
+                    "l3_mtq_row_05", "l3_mtq_row_12", "act_rotor_set", "sens_fine_sun"):
             with self.subTest(nid):
                 self.assertEqual(self.got[nid]["problems"], [])
                 self.assertTrue(self.got[nid]["program"])
