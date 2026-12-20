@@ -108,3 +108,25 @@ stays in `proposals/<id>/`, its status naming the releases.
   Request goes to the code reviewers.
 - **Nothing is ever deleted**: a version, a note and a status are each written once, and the status keeps its history.
 - The Edit screen gains **"Continue a proposal a reviewer asked to change"**, read from the drive.
+
+## D6 — docs and drive
+
+- **`docs/OPERATING_3_0.md`**: how 3.0.0 operates, with the same section numbers as 2.0.0's page. New: the roles that write
+  and review (learner, editor, design reviewer, code reviewer) beside the tree's roles (§2); what 3.0.0 changes from 2.0.0
+  (§3); the Edit and Review workspaces (§4); the proposal, review note and status files (§10); the proposal flow as **W17**
+  (anyone proposes) and **W18** (a design reviewer answers: needs change, decline, accept), and sealing and releasing as a
+  design reviewer's (§11); their hand-offs (§12); the reviewers list, `tndb add-reviewer` and `tndb verify-seal` (§14); the
+  drive with `proposals/` and the folder rights of D7 (§15); the code reviewer's side (§17).
+- **`docs/OPERATING_2_0.md` is kept**, unchanged below a banner that points to 3.0.0's page. The plan said 2.0.0's page
+  "becomes" 3.0.0's; it is kept beside it because S8's done-when ledger (`tools/done_when.py`, `tests/test_done_when.py`)
+  reads its §4, §7, §8 and §11, and about 60 files cite it by section.
+- **`CONTRIBUTING.md`**: who changes what on 3.0.0: anyone proposes (a design proposal in Edit, code by pull request); a
+  design reviewer accepts and seals; a code reviewer merges.
+- **`docs/START_HERE.md`** gains *The shared drive, and changing the design*: the drive's layout with `proposals/`, and the
+  proposal flow in a paragraph.
+- **The Drive pack** (`tools/drive_pack.py`) adds `proposals/` with its `NOTE.txt`, copies 3.0.0's guides
+  (`OPERATING_3_0.md`, `PLAN_3_0.md`, `PROPOSALS.md`) into `guides/`, says in `START HERE.txt` how to propose and who may
+  write which folder, and takes a proposal written on the drive as the application's (a note, not a problem, in `--verify`).
+  The zip 1 drive of 2.0.0 (`tools/drive.py`) and the example group are unchanged.
+- **`docs/GLOSSARY.md`** gains *The words of 3.0.0*: learner, editor, reviewer, design reviewer, code reviewer, the reviewers
+  list, proposal, stamp, Save version and Share for review, the three answers, behind, overlap, and `proposals/`.
