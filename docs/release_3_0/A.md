@@ -100,3 +100,31 @@ twin on Windows pointed at a kit couldn't open a design (`trinetra.open` runs `t
 - `matlab_sils/README.md` says so.
 - Tests: `tests/test_kit.py` (the Windows kit carries `tndb.exe`; one without it is refused).
 
+## A4 · Complete release assets (F8)
+
+**What was wrong.** The release's `SHA256SUMS.txt` covered the kits, the wheel, the twin, the flight zip and the
+V&V report only. The drive pack and the API docs were built in CI but not released, and the pack's check needed the
+repository (`tools/drive_pack.py --verify`).
+
+**What changed.**
+- `tools/verify_pack.py` (new): the drive pack's standalone verifier, stdlib Python only. It checks a pack folder
+  against its `MANIFEST.json`: every file's presence, size and SHA-256; the pack's own rules (forbidden and allowed
+  files); and every `.tndb` as a sound SQLite file (`PRAGMA integrity_check`). `tools/drive_pack.py --verify` now runs
+  it and adds the design schema's checks (`tools/tndb.py`) on top, so the two can't drift apart.
+- **Where it ships (owner's decision, 20 Dec 2026: "beside the pack").** `trinetra-drive-pack-<v>.zip` holds the pack
+  folder and `verify_pack.py` at its top level. You unzip, run `python3 verify_pack.py trinetra-drive-pack`, then
+  copy only the folder to the Synology master. The pack's rules forbidding code in the Drive folder are unchanged.
+  The pack's `START HERE.txt` says so.
+- `release.yml`:
+  - New job `drive-pack`: builds the pack, checks it with the repository's checks, zips it with the verifier beside
+    it, then extracts the zip into an empty folder and runs `python3 -I verify_pack.py` there (no repository).
+  - New job `api-docs`: `cargo doc` for every engine crate and `pydoc` for the Python package, as CI's job does,
+    zipped as `trinetra-api-docs-<v>.zip`.
+  - `publish`: takes both and adds a step that fails unless `SHA256SUMS.txt` lists every asset, each one checks, and
+    every expected asset (kits, app, wheel, twin, flight zip, V&V report, drive pack, API docs) is there.
+- `docs/commands.toml` (and `COMMANDS.md`, regenerated) and `docs/RELEASE_SETUP.md` (the job table, with A1–A3's
+  new jobs too).
+- Tests: `tests/test_verify_pack.py`. The verifier is copied alone into an empty folder and run with `python -I`: a
+  sound pack passes, and a changed, missing, forbidden or stray file and a damaged design file are each named.
+  `tools/drive_pack.py --verify` adds the schema's findings.
+

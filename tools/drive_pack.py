@@ -39,7 +39,6 @@ Chrome or Edge, choose "Open a drive folder", and pick that folder.
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
 import argparse
-import fnmatch
 import json
 import pathlib
 import shutil
@@ -50,6 +49,7 @@ import design_build
 import drive
 import engine_wasm
 import tndb
+import verify_pack
 from common import ROOT, write_text
 
 APP = "apps/TRI-NETRA.html"
@@ -104,8 +104,9 @@ Building today's design again after a group seals a release needs the installed 
 (TRI-NETRA); the page reads the design.tndb that was built.
 
 Keep "convert uploads" off on Drive: a converted file is no longer a design file. MANIFEST.json lists
-every file with its size and MD5; python3 tools/drive_pack.py --verify "<this folder>" checks the
-folder against it.
+every file with its size and MD5. To check the folder against it: python3 verify_pack.py "<this folder>"
+(verify_pack.py comes beside this folder in the release's zip and needs nothing but Python; copy only
+this folder to the Drive), or, in the repository, python3 tools/drive_pack.py --verify "<this folder>".
 
 Built from {rev}. Nothing in it is sent anywhere; the application only reads and writes these files.
 """
@@ -162,37 +163,14 @@ def manifest(out, rev):
 
 
 def verify(folder, man, first_upload=False):
-    """(problems, notes) of a Drive folder against a pack manifest."""
+    """(problems, notes) of a Drive folder against a pack manifest: the standalone verifier's checks
+    (tools/verify_pack.py, which ships with the pack and runs without the repository), and each design file checked
+    against the design schema (tools/tndb.py), which needs the repository."""
+    problems, notes = verify_pack.verify(folder, man, first_upload)
     folder = pathlib.Path(folder)
-    problems, notes = [], []
-    if not folder.is_dir():
-        return [f"{folder} is not a folder"], notes
-    want = {f["path"]: f for f in man["files"]}
-    have = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*") if p.is_file()}
-    for path, f in want.items():
-        p = have.get(path)
-        if p is None:
-            problems.append(f"missing: {path}")
-        elif p.stat().st_size != f["size"] or drive.digests(p)[0] != f["sha256"]:
-            if f["role"] == "design" and not first_upload:
-                notes.append(f"changed since the pack (people's edits): {path}")
-            else:
-                problems.append(f"changed: {path} (expected the pack's file, {f['size']} bytes)")
-    match = lambda r, pats: any(fnmatch.fnmatch(r, pat) for pat in pats)
-    for path in sorted(set(have) - set(want)):
-        if path == "MANIFEST.json":
-            continue
-        if match(path, man["forbidden"]):
-            problems.append(f"must not be here: {path}")
-        elif " (1)." in path or "conflict" in path.lower():
-            problems.append(f"Drive conflict copy, to be resolved: {path}")
-        elif match(path, man["allowed_extra"]):
-            notes.append(f"made on Drive or by the application: {path}")
-        else:
-            problems.append(f"should not be here: {path}")
-    for path, p in sorted(have.items()):
-        if path.endswith(".tndb"):
-            problems += [f"{path}: {e}" for e in tndb.check(p)]
+    if folder.is_dir():
+        for p in sorted(folder.rglob("*.tndb")):
+            problems += [f"{p.relative_to(folder).as_posix()}: {e}" for e in tndb.check(p)]
     return problems, notes
 
 
