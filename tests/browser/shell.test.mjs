@@ -45,8 +45,10 @@ async function counts(page) {
            fingerprint: await page.textContent('[data-testid="fingerprint"]') };
 }
 async function workspaces(page) {
-  const got = await page.$$eval('[data-tab]', (b) => b.map((x) => x.getAttribute("data-tab")));
-  ok(JSON.stringify(got) === JSON.stringify(WORKSPACES), `workspaces: ${got.join(", ")}`);
+  // since 3.0 (C2) each workspace is an entry of the rail, in its group (Design: Node, System; Run: Explore; Change: My work; Manage:
+  // Programme), so they are found in the rail's order; tests/browser/rail.test.mjs holds the rail itself
+  const got = await page.$$eval('[data-testid="rail"] [data-tab]', (b) => b.map((x) => x.getAttribute("data-tab")));
+  ok(JSON.stringify([...got].sort()) === JSON.stringify([...WORKSPACES].sort()) && got.length === WORKSPACES.length, `workspaces: ${got.join(", ")}`);
   for (const w of WORKSPACES) {
     await page.click(`[data-tab="${w}"]`);
     const t = await page.textContent('[data-testid="workspace"]');

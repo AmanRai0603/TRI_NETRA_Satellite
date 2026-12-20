@@ -211,19 +211,39 @@ class ShellBrowser(unittest.TestCase):
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 class RailBrowser(unittest.TestCase):
-    """3.0, stage C1 (docs/PLAN_3_0.md §4.3): the rail holds every 3.0 screen once beside the workspaces, every screen opens, and
-    every workspace stays reachable; judged by tests/browser/rail.test.mjs, whose expected screens are the plan's."""
+    """3.0, stages C1-C2 (docs/PLAN_3_0.md §4.3, §5 C): the rail of every screen grouped Learn · Design · Run · Change · Manage, the
+    search, Home by role and the render check of every screen in light and dark; judged by tests/browser/rail.test.mjs. The design's
+    facts it expects are read here from the regression copy with sqlite, never from the page's code."""
 
-    def test_every_screen_on_the_rail_opens(self):
+    @staticmethod
+    def facts(path):
+        db = sqlite3.connect(path)
+        try:
+            groups = [r[0] for r in db.execute('SELECT "id" FROM design_group ORDER BY "id"')]
+            nodes, explained, first = 0, 0, None
+            for nid, label, content in db.execute('SELECT "id", "label", "content" FROM design_node ORDER BY "id"'):
+                nodes += 1
+                rows = (json.loads(content).get("body") or {}).get("content") or []
+                explained += any(r[0] == "explain" and str(r[2] or "").strip() for r in rows)
+                if first is None and label:
+                    first = {"id": nid, "label": label}
+            case = next(r[0] for r in db.execute('SELECT DISTINCT "case_id" FROM design_case ORDER BY "case_id"') if r[0] != "case_template")
+            scenario = db.execute("SELECT \"path\" FROM engine_input WHERE \"path\" LIKE 'data/scenarios/%.json' ORDER BY \"path\"").fetchone()[0]
+            return {"groups": len(groups), "nodes": nodes, "explained": explained, "node": first, "chapter": groups[0], "case": case,
+                    "scenario": scenario[len("data/scenarios/"):-len(".json")]}
+        finally:
+            db.close()
+
+    def test_the_rail_search_home_and_every_screen_in_light_and_dark(self):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             page = pages.build(d / "pages")["shell"][0]
-            (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}}))
+            (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "facts": self.facts(REGRESSION)}))
             r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "rail.test.mjs"), str(page), str(d / "expect.json")],
-                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             sys.stdout.write(r.stdout[-4000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-            self.assertIn("rail: 5 passed, 0 failed", r.stdout)
+            self.assertIn("rail: 9 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
