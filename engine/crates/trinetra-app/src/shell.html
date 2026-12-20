@@ -19656,16 +19656,16 @@ async function open(ctx, pane, id, env) {
   const name = field("Name (id)", { value: info.shipped ? `${id}_v2` : id, testid: "cs-id", mono: true, help: "letters, digits, _ - and .; a shipped scenario's id is refused",
     onInput: (v) => { edited.id = v.trim(); } });
   edited.id = name.value;
-  const label = field("Label", { value: baseS.label || "", testid: "cs-label", onInput: (v) => { edited.label = v; } });
+  const label = field("Label", { value: baseS.label || "", testid: "cs-label", help: "the name lists and reports show for it", onInput: (v) => { edited.label = v; } });
 
   const groups = FIELDS.map(([title, fields]) => section(title, ...fields.filter(([p]) => env.types.has(p)).map(([path, lab, help]) => {
     const meta = env.types.get(path);
     if (meta.type === "one_of") {
-      const c = choice(lab, [["", "(not given)"], ...meta.values.filter((v) => v !== "").map((v) => [v, v])], { value: show(getPath(edited, path)), testid: tid(path), help,
+      const c = choice(lab, [["", "(not given)"], ...meta.values.filter((v) => v !== "").map((v) => [v, v])], { value: show(getPath(edited, path)), testid: tid(path), help: help,
         onChange: (v) => { setPath(edited, path, v || undefined); refresh(); } });
       return c.el;
     }
-    const f = field(lab, { value: show(getPath(edited, path)), testid: tid(path), help, mono: true });
+    const f = field(lab, { value: show(getPath(edited, path)), testid: tid(path), help: help, mono: true });
     f.input.addEventListener("change", (e) => onField(path, f, meta)(e.target.value));
     return f.el;
   })));
@@ -19696,7 +19696,7 @@ async function open(ctx, pane, id, env) {
   const reqs = requirements(ctx.db, info.case);
   const metrics = section("Which requirement judges each metric", ...(edited.metrics || []).map((m, i) =>
     choice(`${m.id} (${m.kind})`, [["", "(none: shown, not judged)"], ...reqs,
-      ...(m.requirement && !reqs.some(([k]) => k === m.requirement) ? [[m.requirement, `${m.requirement} (the case does not state it)`]] : [])], { value: m.requirement || "", testid: `cs-metric-${m.id}`,
+      ...(m.requirement && !reqs.some(([k]) => k === m.requirement) ? [[m.requirement, `${m.requirement} (the case does not state it)`]] : [])], { value: m.requirement || "", testid: `cs-metric-${m.id}`, help: "the requirement this metric is judged against, or none to show it unjudged",
       onChange: (v) => { if (v) edited.metrics[i].requirement = v; else delete edited.metrics[i].requirement; refresh(); } }).el));
 
   const refusedBox = h("div", { "data-testid": "cs-refused" });
@@ -19718,7 +19718,7 @@ async function open(ctx, pane, id, env) {
       else refuse("Not saved.", e.message);
     }
   };
-  const fsw = choice("Flight software", [["rust", "Rust"], ["c", "C"]], { value: "rust", testid: "cs-fsw" });
+  const fsw = choice("Flight software", [["rust", "Rust"], ["c", "C"]], { value: "rust", testid: "cs-fsw", help: "the flight software that flies it: the Rust or the C build" });
   const dur = field("Fly for [s]", { value: "", testid: "cs-duration", help: "blank: the scenario's duration" });
   const fly = async () => {
     fill(refusedBox);
