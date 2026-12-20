@@ -64,6 +64,7 @@ export const STEPS = [
     f("explain.simply", "Say it simply", "Explain the node to a new team member in plain words.", "The explanation standard: answer first, in plain words.", "Each coil can push on Earth's field only so hard; this is how hard.", { type: "long", need: ["computed"] }),
     f("explain.one_line", "In one line", "The node in one line.", "Shown wherever the node is listed (X03).", "The largest dipole one coil makes.", { need: ["computed"] }),
     f("explain.real_thing", "The real thing", "Now say it exactly, as an expert would.", "The step from the simple picture to the precise one.", "m_max = N I A for a coil of N turns, current I, area A.", { type: "long" }),
+    f("explain.worked_example", "A worked example", "Work the relation through once with numbers: the inputs, each step, the answer.", "A reader who can repeat the numbers has understood the node (3.0.0, the Learn screen).", "N = 200 turns, I = 0.1 A, A = 0.01 m²: m = 200 × 0.1 × 0.01 = 0.2 A·m².", { type: "long" }),
     f("explain.where_it_breaks", "Where it breaks", "When does this answer stop being true?", "Every explanation says where it breaks (E20).", "Above the core's saturation the dipole no longer grows with current.", { type: "long", need: ALL }),
     f("explain.try_it", "Try it", "A small exercise the reader can do to check they understood.", "An explanation you can test is one you can trust.", "Double the turns: what happens to the dipole?", { type: "long" }),
     f("explain.wrong_idea", "A common wrong idea", "What do people often get wrong about it?", "Naming the wrong idea is how it stops spreading.", "More dipole is always better."),
@@ -75,11 +76,13 @@ export const STEPS = [
   ] },
   { id: "theory", title: "Theory and equations", kinds: ["computed", "declared"], fields: [
     f("relation.expression", "The relation", "The relation as an equation, in the node's symbols.", "The relation is what the code computes (R01).", "m_max = n_turns * i_max * area", { equation: true, need: ["computed"], only: "computed" }),
+    f("relation.latex", "The relation, typeset", "The same relation in LaTeX, for the Learn screen to typeset (it must say what the relation says).", "Equations are read typeset; the relation above stays what the code computes.", "m_{max} = N \\, I_{max} \\, A", { only: "computed" }),
     f("relation.source", "Its source", "Where does the relation come from (a source id from the list, or a new one under Evidence)?", "Every relation cites where it comes from (S01).", "wertz1978", { need: ["computed"], only: "computed", sources: true }),
     f("relation.why", "Why this relation", "Why is this the right relation here, rather than another?", "The reason is what a reviewer checks (R01).", "Air-core coils at low current: linear in current.", { type: "long", need: ["computed"], only: "computed" }),
     f("relation.how_to_read", "How to read the answer", "What does a big or a small answer mean?", "So the answer can be used without the derivation.", "Above 0.2 A·m² the coil can reject the expected disturbances.", { type: "long", only: "computed" }),
     f("relation.derivation", "The derivation, step by step", "Each step from the law to the relation (R07).", "A derivation a reader can follow is one they can check.", "Ampère's law gives B inside the coil", { type: "list", only: "computed" }),
     f("assumptions", "What has to be true", "Each assumption: what is assumed, and when it stops being true (R06).", "An assumption without its limit is a hidden risk.", "The core is not saturated | until the current passes 0.3 A", { type: "pairs", pair: ["assumes", "until"] }),
+    f("validity", "Where it is valid", "Each input's valid range: the input, from, to, its unit, and why (the source or the limit that sets it).", "An answer used outside its range is a guess; the range says where it holds (3.0.0, the Learn screen).", "current | 0 | 0.3 | A | the core saturates above 0.3 A", { type: "pairs", pair: ["input", "from", "to", "unit", "why"] }),
   ] },
   { id: "io", title: "Inputs and output", kinds: ALL, fields: [
     f("inputs", "What it reads", "Each input: the name it has in the relation (binding), the node it reads, the quantity it must be.", "An input is a promise between two nodes (C01–C03).", "n_turns | gm_turns | Count", { type: "inputs", only: "computed" }),
@@ -109,7 +112,7 @@ export const STEPS = [
   { id: "evidence", title: "Evidence", kinds: ALL, fields: [
     f("fixtures", "Test vectors", "Inputs, the expected answer, the tolerance, and where the answer comes from (T01–T03).", "An answer from outside the code is what makes a node confirmed.", "", { type: "fixtures", only: "computed" }),
     f("sources.cited", "Sources", "The sources the node rests on (ids from the list).", "Every claim traces to a source (S01).", "wertz1978", { type: "multi", choices: CATALOG.sources.map((s) => s[0]) }),
-    f("sources.new", "New sources", "A source not in the list: id | title | exactly where (book page, table, figure).", "A source the checker does not know needs its id, title and place (S01).", "smith2024 | Coil design | p. 41, table 3", { type: "pairs", pair: ["id", "title", "where"] }),
+    f("sources.new", "New sources", "A source not in the list: id | title | exactly where (book page, table, figure) | its authors | where it is published | the year (the last three for an IEEE-style reference).", "A source the checker does not know needs its id, title and place (S01).", "smith2024 | Coil design | p. 41, table 3", { type: "pairs", pair: ["id", "title", "where", "authors", "venue", "year"] }),
   ] },
   { id: "pictures", title: "Pictures", kinds: [...ALL, ...FIXED], fields: [
     f("pictures", "Pictures and documents", "Figures, plots, a page of a source: up to 500 KB each; a bigger picture is made smaller.", "A picture often explains what a paragraph cannot.", "", { type: "pictures" }),
