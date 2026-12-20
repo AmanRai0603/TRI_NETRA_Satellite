@@ -235,8 +235,8 @@ satellite and its attitude, the ground track and the time series, all moved by o
   position, every arrow's direction, the track's mark, and each figure's cursor and dots. The browser test holds that to
   the file.
 
-**Assumed (no value was stated for these):**
-- **The satellite's size.** A case states no dimensions, so the box is the uniform box with the case's mass and principal
+**Owner decisions (B5), and how the Earth is drawn:**
+- **The satellite's size** (owner decision: kept as proposed). A case states no dimensions, so the box is the uniform box with the case's mass and principal
   inertias: a side is `sqrt(6/m (I_b + I_c - I_a))`, with body x the smallest inertia, as the engine takes them.
   - `ais_3u` gives 34.1 × 10.0 × 10.0 cm, a 3U.
   - A case the open design does not hold, or with no inertias, is drawn as a 10 cm cube, and the screen says so.
@@ -247,8 +247,8 @@ satellite and its attitude, the ground track and the time series, all moved by o
   - the point under the satellite: its geodetic latitude, longitude and height;
   - the Earth's equatorial radius: the height the design's `geodetic` gives a point on the equator, taken from that point's
     distance.
-  - The Earth's orientation parameters are taken as zero (UT1 = UTC, no polar motion), under 0.01° on the ground. No value
-    was stated for them.
+  - The Earth's orientation parameters are taken as zero (UT1 = UTC, no polar motion), under 0.01° on the ground (owner
+    decision: kept as proposed).
   - Without a design, or for a run with no manifest (no epoch), there is no Earth and no ground track, and the screen says
     why. Everything else is drawn.
 - **No coastlines.** The track is drawn on a latitude and longitude grid, because no map data is vendored.
