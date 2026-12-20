@@ -8,9 +8,13 @@
 //! - [`verify_file`] checks every signature on a file: the signer is registered in the role they
 //!   signed as (R01, one writer per file: only the assigned writer's role may sign it), the key is
 //!   the registered one, the signature is theirs (R02), and the content is still what was signed.
+//! - [`reviewers`], [`add_reviewer`] and [`verify_seal`] (3.0.0, docs/PLAN_3_0.md D2): the
+//!   programme file's reviewers list, checked from the programme manager it registers; a reviewer
+//!   added only by the programme manager or a reviewer already on it; and a seal of a group, or the
+//!   release of a design, refused unless a design reviewer on the list made it (R01, R09).
 //!
 //! Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
-use crate::keys::{check_chain, fingerprint, sign, KeyError, Registered, Statement};
+use crate::keys::{check_chain, check_reviewer_seal, fingerprint, sign, sign_reviewer, verify_reviewers, KeyError, Registered, Reviewer, ReviewerVerdict, Statement};
 use crate::{content, open, write, Cell, DesignFile, FormatError, Schema};
 use ed25519_dalek::SigningKey;
 use rusqlite::Connection;
@@ -118,6 +122,62 @@ pub fn verify_report(file: &Path, registry_file: &Path, s: &Schema) -> Result<Ve
     Ok(verdicts.iter().map(|v| format!("{} {} ({}): {}", v.n, v.signer, v.role, v.problem.as_deref().unwrap_or("holds"))).collect())
 }
 
+/// The group whose file is the programme file: it registers the programme manager and keeps the reviewers list.
+pub const PROGRAMME: &str = "programme";
+
+fn group_id(f: &DesignFile, s: &Schema) -> Result<String, FormatError> {
+    Ok(f.rows("group_info", s)?.first().map(|r| text(&r[0])).unwrap_or_default())
+}
+
+/// The reviewers list of the programme file, each row checked ([`verify_reviewers`]). A group file that is not the
+/// programme's is refused: only the programme file's list counts.
+pub fn reviewers(programme: &DesignFile, s: &Schema) -> Result<Vec<ReviewerVerdict>, FormatError> {
+    if programme.kind != "group" || group_id(programme, s)? != PROGRAMME {
+        return Err(FormatError(format!("the reviewers list is the programme file's ({PROGRAMME}.group.tndb); this is {} {}", programme.kind, group_id(programme, s).unwrap_or_default())));
+    }
+    let rows: Vec<Reviewer> = programme.rows("reviewer", s)?.iter().map(|r| Reviewer { name: text(&r[0]), kind: text(&r[1]), public_key: text(&r[2]),
+        fingerprint: text(&r[3]), added_at: text(&r[4]), added_by: text(&r[5]), signature: text(&r[6]) }).collect();
+    Ok(verify_reviewers(&rows, &registry(programme, s)?))
+}
+
+/// Add a reviewer to the programme file's list, signed with the key of the person who adds them: refused unless that
+/// key is the programme manager's the file registers or a reviewer's whose row holds, and refused when the person is
+/// already listed for that kind (nothing on the list is ever changed or taken off).
+pub fn add_reviewer(programme: &Path, key: &SigningKey, r: Reviewer, s: &Schema) -> Result<Reviewer, FormatError> {
+    let f = open(programme, Some("group"), s)?;
+    let mut all = reviewers(&f, s)?;
+    if all.iter().any(|v| v.reviewer.name == r.name && v.reviewer.kind == r.kind) {
+        return Err(FormatError(format!("{} is already on the list as a {} reviewer; nothing is written over a row", r.name, r.kind)));
+    }
+    let row = sign_reviewer(key, r);
+    let managers = registry(&f, s)?;
+    drop(f);
+    all.push(ReviewerVerdict { reviewer: row.clone(), problem: None });
+    let rows: Vec<Reviewer> = all.iter().map(|v| v.reviewer.clone()).collect();
+    if let Some(p) = verify_reviewers(&rows, &managers).last().and_then(|v| v.problem.clone()) {
+        return Err(FormatError(format!("not added: {p}")));
+    }
+    let c = Connection::open(programme).map_err(|e| FormatError(format!("{}: {e}", programme.display())))?;
+    let t = |v: &str| Cell::Text(v.into());
+    write::insert(&c, "reviewer", &[vec![t(&row.name), t(&row.kind), t(&row.public_key), t(&row.fingerprint), t(&row.added_at), t(&row.added_by), t(&row.signature)]], s)?;
+    Ok(row)
+}
+
+/// Check the seal on a release of a group, or a released design: its last signature is a design reviewer's on the list
+/// (R01, R09), with the key listed, over what the file holds now. Returns the reviewer who sealed it; anyone else, or a
+/// file changed since, is refused by name.
+pub fn verify_seal(f: &DesignFile, list: &[ReviewerVerdict], s: &Schema) -> Result<String, FormatError> {
+    let sigs = f.rows("key_signature", s)?;
+    let Some(r) = sigs.last() else { return Err(FormatError("not sealed: no signature".into())) };
+    let st = Statement { role: text(&r[1]), signer: text(&r[2]), revision: match r[4] { Cell::Integer(i) => i, _ => 0 },
+        content_hash: text(&r[5]), at: text(&r[6]), statement: text(&r[7]) };
+    let who = check_reviewer_seal(list, &st, &text(&r[8]), &text(&r[3])).map_err(|e| FormatError(e.0))?;
+    if st.content_hash != content::content_hash(f, s)? {
+        return Err(FormatError(format!("{} sealed it; it has changed since (its content is not what was sealed)", st.signer)));
+    }
+    Ok(who.name.clone())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -188,6 +248,51 @@ mod tests {
         assert!(r[1].starts_with("2 Kiran (node engineer): Kiran is not registered"), "{}", r[1]);
         // a file that is not a group file is refused by name, not read as a registry
         assert!(verify_report(&n, &n, &s).is_err());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_non_reviewer_seal_is_refused_and_a_reviewer_seal_accepted() {
+        use crate::keys::{DESIGN_REVIEWER, PROGRAMME_MANAGER};
+        let s = Schema::embedded().unwrap();
+        let d = std::env::temp_dir().join(format!("chain-reviewers-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let (pm, ravi, kiran) = (SigningKey::from_bytes(&[1; 32]), SigningKey::from_bytes(&[2; 32]), SigningKey::from_bytes(&[3; 32]));
+        let pk = |k: &SigningKey| B64.encode(k.verifying_key().to_bytes());
+        let fp = |k: &SigningKey| fingerprint(&k.verifying_key().to_bytes());
+        let p = d.join("programme.group.tndb");
+        write::create(&p, "group", PROGRAMME, &s, |c| {
+            write::insert(c, "group_info", &[vec![Cell::Text(PROGRAMME.into()), Cell::Text("Programme".into()), Cell::Null, Cell::Null]], &s)?;
+            write::insert(c, "member_key", &[vec![Cell::Text("Aman".into()), Cell::Text(PROGRAMME_MANAGER.into()), Cell::Text(pk(&pm)), Cell::Text(fp(&pm)), Cell::Null, Cell::Text("t".into()), Cell::Text("Aman".into())]], &s)
+        }).unwrap();
+        let row = |name: &str, kind: &str, k: &SigningKey, by: &str| Reviewer { name: name.into(), kind: kind.into(), public_key: pk(k), fingerprint: fp(k),
+            added_at: "2026-12-19T12:00:00Z".into(), added_by: by.into(), signature: String::new() };
+        // Ravi cannot start the list; the programme manager can; then Aman adds Ravi
+        assert!(add_reviewer(&p, &ravi, row("Ravi", "design", &ravi, "Ravi"), &s).unwrap_err().0.contains("not added"));
+        add_reviewer(&p, &pm, row("Aman", "design", &pm, "Aman"), &s).unwrap();
+        add_reviewer(&p, &pm, row("Ravi", "design", &ravi, "Aman"), &s).unwrap();
+        assert!(add_reviewer(&p, &pm, row("Ravi", "design", &ravi, "Aman"), &s).unwrap_err().0.contains("already on the list"));
+        let list = reviewers(&open(&p, Some("group"), &s).unwrap(), &s).unwrap();
+        assert_eq!(list.iter().filter(|v| v.problem.is_none()).count(), 2);
+        // a release sealed by Ravi (a design reviewer) holds; by Kiran (not on the list) it is refused
+        let seal = |k: &SigningKey, who: &'static str| {
+            let r = d.join(format!("env-1.0-{who}.tnrel"));
+            write::create(&r, "release", "env-1.0", &s, |c| write::insert(c, "release", &[vec![Cell::Text("env".into()), Cell::Text("1.0".into()), Cell::Text("t".into()), Cell::Text(who.into()), Cell::Text("ab".into())]], &s)).unwrap();
+            sign_file(&r, k, &Signing { signer: who, role: DESIGN_REVIEWER, revision: 0, at: "t", statement: "sealed 1.0" }, &s).unwrap();
+            r
+        };
+        let good = seal(&ravi, "Ravi");
+        assert_eq!(verify_seal(&open(&good, None, &s).unwrap(), &list, &s).unwrap(), "Ravi");
+        let bad = seal(&kiran, "Kiran");
+        assert!(verify_seal(&open(&bad, None, &s).unwrap(), &list, &s).unwrap_err().0.contains("not a design reviewer"));
+        // changed after it was sealed
+        Connection::open(&good).unwrap().execute("UPDATE release SET sealed_by = 'x'", []).unwrap();
+        assert!(verify_seal(&open(&good, None, &s).unwrap(), &list, &s).unwrap_err().0.contains("changed since"));
+        // another group's file is not the programme file
+        let g = d.join("env.group.tndb");
+        write::create(&g, "group", "env", &s, |c| write::insert(c, "group_info", &[vec![Cell::Text("env".into()), Cell::Null, Cell::Null, Cell::Null]], &s)).unwrap();
+        assert!(reviewers(&open(&g, Some("group"), &s).unwrap(), &s).is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 }

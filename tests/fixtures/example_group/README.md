@@ -8,6 +8,7 @@ this folder is what the script makes. Nothing here is a real design value, and n
 |---|---|
 | `groups/fdir/` | the group FDIR: its frame, its mount on `gq`, 6 nodes (three with methods) and the baseline release 0.1 |
 | `groups/fsw/` | the flight software's group cut to its parameter-table block, which `tools/design_build.py` needs |
+| `groups/programme/` | the programme file, cut to no node: Test Owner is its programme manager and the first design reviewer on its reviewers list (3.0.0) |
 | `cases/` | the case `ais_3u` |
 | `keys/` | three test keys, one file each (`<name>.tnkey`: the public half and the private half locked with its passphrase) |
 | `design/ daily/ integration/ issues/ results/` | as on the drive, empty but for their NOTE.txt |

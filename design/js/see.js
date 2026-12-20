@@ -325,6 +325,8 @@ function healthTab(m, go, ctx) {
     if (again) showClosure(again);
   }
   draw();
+  // the installed app's runs may arrive after this is drawn (the shell keeps its fetch as m.evidenceWaiting): draw again then
+  if (!m.evidence.bundle && m.evidenceWaiting) m.evidenceWaiting.then(() => { if (m.evidence.bundle && holder.isConnected) draw(); });
   if (ctx && ctx.screen) ctx.screen("health");
   return h("div", { "data-testid": "health" }, pick.el, open, holder);
 }

@@ -14,9 +14,9 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { FileRefused, checkBytes, newFileBytes, sha256 } from "./tnfile.js";
 import { contentHash } from "./tncontent.js";
-import { sign, checkChain, KeyError } from "./tnkeys.js";
+import { sign, checkChain, checkReviewerSeal, KeyError, DESIGN_REVIEWER } from "./tnkeys.js";
 import { TNDB_SCHEMA } from "./tndb_schema.js";
-import { openToWrite, writeAll, entryOf, ownerCheck, registryOf, nodeWriter, signaturesOf, CHECKER_ROLE } from "./drive_edit.js";
+import { openToWrite, writeAll, registryOf, nodeWriter, signaturesOf, reviewersOf, reviewerCheck, CHECKER_ROLE } from "./drive_edit.js";
 
 const text = (v) => (v === null || v === undefined ? "" : String(v));
 const stamp = (t) => (t ? String(t).replace("T", " ").replace(/\.\d+Z$/, "Z") : "—");
@@ -277,7 +277,7 @@ export function movedValues(state) {
   return out;
 }
 
-/** What sealing does, and what stops it: [{ level, text }]. form: { version, notes: { believed, tested, known, issues } }; owner: ownerCheck's verdict. */
+/** What sealing does, and what stops it: [{ level, text }]. form: { version, notes: { believed, tested, known, issues } }; owner: reviewerCheck's verdict (3.0.0: a design reviewer seals). */
 export function sealImpact(state, owner, form) {
   const out = [];
   const add = (level, t) => out.push({ level, text: t });
@@ -394,15 +394,15 @@ export async function releaseProblems(db, name) {
   return out;
 }
 
-/** Seal a group: groups/<g>/releases/<g>-<version>.tnrel, written once, signed with the owner's key, read back and checked. Returns { name, version, nodes }. */
+/** Seal a group: groups/<g>/releases/<g>-<version>.tnrel, written once, signed with a design reviewer's key (3.0.0: only a key on the
+ *  programme file's reviewers list seals, R01, R09), read back and checked. Returns { name, version, nodes }. */
 export async function sealGroup(drive, gid, who, form) {
   const groups = await drive.groups();
   const state = await sealState(drive, gid, groups);
-  const g = state.g;
-  const owner = ownerCheck(g, who);
+  const owner = reviewerCheck(await reviewersOf(groups), who);
   const stop = sealImpact(state, owner, form).filter((i) => i.level === "block");
   if (stop.length) throw new FileRefused(`Not sealed: ${stop.map((i) => i.text).join(" ")}`, "blocked");
-  const e = entryOf(g, who);
+  const e = { name: owner.name, role: DESIGN_REVIEWER };
   const at = now(drive), ver = String(form.version).trim(), name = `${gid}-${ver}.tnrel`;
   const rows = [];
   for (const n of state.nodes) {
@@ -461,6 +461,7 @@ export async function sealGroup(drive, gid, who, form) {
 /** Every release of the drive as a person sees it: who sealed it, when, which version, and whether its signature holds. */
 export async function seenReleases(drive, groups) {
   const out = [];
+  const list = await reviewersOf(groups);
   for (const g of groups) {
     for (const r of await releasesOf(drive, g.id)) {
       const l = await look(drive, `groups/${g.id}/releases`, r.name);
@@ -477,7 +478,13 @@ export async function seenReleases(drive, groups) {
         let verdict = "not signed with a key: sealed by the conversion's rules", ok = null;
         if (sigs.length) {
           const [role, signer, fp, revision, hash, at, statement, signature] = sigs.at(-1);
-          try { await checkChain(registryOf(g), { role, signer, revision, content_hash: hash, at, statement }, signature, fp); if (hash !== now_) throw new KeyError(`${signer} signed this release; it has changed since`); verdict = `signature holds: ${signer} (${role})`; ok = true; }
+          try {
+            const st = { role, signer, revision, content_hash: hash, at, statement };
+            // a seal made under 2.0's rules (the group's owner, through its registry) is kept as it was made; every new seal is a design reviewer's
+            if (role === DESIGN_REVIEWER) await checkReviewerSeal(list.verdicts, st, signature, fp); else await checkChain(registryOf(g), st, signature, fp);
+            if (hash !== now_) throw new KeyError(`${signer} signed this release; it has changed since`);
+            verdict = role === DESIGN_REVIEWER ? `signature holds: ${signer} (${role})` : `signature holds: ${signer} (${role}), sealed under 2.0's rules`; ok = true;
+          }
           catch (e) { verdict = `signature does not hold: ${e.message}`; ok = false; }
         }
         const rules = c.problems.length ? c.problems : await releaseProblems(l.db, r.name);
