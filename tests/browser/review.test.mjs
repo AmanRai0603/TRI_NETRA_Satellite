@@ -172,6 +172,8 @@ await test("the reviewer sees both, flagged as overlapping on gq_3, and asks the
   ok(await page.$(`[data-testid="review-overlap-${ID}"]`), "its row names the overlap");
   const diff = await txt(page, '[data-testid="review-diff"]');
   ok(/gq_3\.value\.number/.test(diff) && /"120"/.test(diff) && /applies/.test(diff), diff);
+  const n2 = await txt(page, '[data-testid="review-n2"]');
+  ok(/The impact on the N2/.test(n2) && /it changes gq_3/.test(n2) && await page.$('[data-testid="review-n2-groups"]'), `the impact on the N2 is drawn: ${n2.slice(0, 300)}`);
   await page.fill('[data-testid="review-note"]', "Cite the rig run's log.");
   await page.click('[data-testid="review-needs-change"]');
   await page.waitForSelector('[data-testid="review-done"]');

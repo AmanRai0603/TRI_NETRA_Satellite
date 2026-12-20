@@ -95,7 +95,10 @@ stays in `proposals/<id>/`, its status naming the releases.
 - **Behind**: a proposal whose base is not today's design is marked behind and recomputed on today's: each change applies,
   is new, or was changed since by someone else (then it is not accepted until a new version).
 - **Overlap**: two open proposals that touch the same node, case line or contract are flagged, each naming the other.
-- **The difference**: each change before and after, what else it reaches, the closures it moves, and the notes so far.
+- **The difference**: each change before and after, what else it reaches, and the notes so far. **The impact on the N2** uses
+  C3's components: each change to a node's field is worked out in the case by the live impact Connections uses (`ease.js`
+  `liveImpact`), the group N2 (`connections.js` `groupN2`) is drawn with the cells marked whose wires feed a node it changes or
+  moves, and the nodes and closures it moves are listed.
 - **Needs change** (a note, `review_<n>.json`; the status moves to "changes asked" and the author continues it as version
   n+1 from the Edit screen), **Decline** (with its reason). Only a design reviewer on the list answers; a note is written once.
 - **Accept**: every change is applied to the drive's files (a node's field, a new node through the node issue of W2, a

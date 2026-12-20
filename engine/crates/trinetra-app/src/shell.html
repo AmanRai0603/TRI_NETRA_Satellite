@@ -20788,6 +20788,8 @@ const { reviewersOf, reviewerCheck, openToWrite, writeAll } = __m_design_js_driv
 const { applyContract, contractUsers, contractOf, look, sealGroup, releasesOf, proposeVersion } = __m_design_js_seal_edit_js;
 const { issueNodes } = __m_design_js_release_edit_js;
 const { designFacts, baseOf } = __m_design_js_edit_js;
+const { groupN2 } = __m_design_js_connections_js;
+const { liveImpact } = __m_design_js_ease_js;
 // review.js -- TRI-NETRA 3.0, the Review screen (docs/PLAN_3_0.md D4; docs/PROPOSALS.md). Registered once on the shell's rail
 // (shell_app.js); workstream D fills this file.
 //
@@ -20809,6 +20811,8 @@ const { designFacts, baseOf } = __m_design_js_edit_js;
 // The contract every 3.0 screen keeps with the shell: SCREEN and view(ctx); ctx is the shell's: { design, db, SQL, mode,
 // identity, groups, drive, go, screen, rebuild }.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
+
+
 
 
 
@@ -20924,6 +20928,27 @@ function overlaps(queue) {
     if (on.length) out.push({ a: open[i].id, b: open[j].id, on });
   }
   return out;
+}
+
+/** The impact on the N2 (C3's components): every change to a field of a node of today's design worked out in a case by the live
+ *  impact the node editor and Connections use (ease.js liveImpact), merged: { caseId, edited, nodes, closures, why, n2 } where n2 is
+ *  the group N2 (connections.js groupN2) and a cell is marked when its wires feed a node the proposal changes or moves. m: see.js's
+ *  model of today's design. */
+function n2Impact(m, p, caseId) {
+  const edited = [], nodes = new Map(), closures = new Map(), why = [];
+  for (const c of p.changes) {
+    if (!["node_revision", "learn"].includes(c.kind) || !m.nodes.has(c.target)) continue;
+    edited.push(c.target);
+    if (!caseId) continue;
+    const L = liveImpact(m, c.target, { [c.field]: text(parse(c.after)) }, caseId);
+    if (L.why) why.push(`${c.target}: ${L.why}`);
+    for (const n of L.nodes || []) if (!nodes.has(n.id)) nodes.set(n.id, n);
+    for (const x of L.closures || []) if (!closures.has(x.id)) closures.set(x.id, x);
+  }
+  const marked = new Set([...edited, ...nodes.keys()]);
+  const G = groupN2(m);
+  const n2 = { groups: G.groups, cells: [...G.cells.entries()].map(([k, v]) => ({ key: k, n: v.n, moved: [...v.to].some((id) => marked.has(id)) })) };
+  return { caseId, edited: [...new Set(edited)], nodes: [...nodes.values()], closures: [...closures.values()], why, n2 };
 }
 
 // ------------------------------------------------------------------ the answers
@@ -21138,6 +21163,24 @@ async function draw(box, ctx) {
   box.replaceChildren(section(SCREEN.label, ...parts));
 }
 
+const firstCase = (ctx) => { try { return [...designFacts(ctx.db).cases.keys()][0] || null; } catch (e) { return null; } };
+const closuresOf = (ctx, p) => { try { return n2Impact(ctx.design, p, firstCase(ctx)).closures; } catch (e) { return []; } };
+
+/** The impact on the N2: the group N2 with the cells whose wires feed a node the proposal changes or moves marked (*), and the nodes it moves. */
+function n2Section(ctx, p) {
+  let I;
+  try { I = n2Impact(ctx.design, p, firstCase(ctx)); } catch (e) { return h("div", { "data-testid": "review-n2" }, banner("warn", "The impact on the N2 could not be worked out.", e.message)); }
+  const cells = new Map(I.n2.cells.map((c) => [c.key, c]));
+  const rows = I.n2.groups.map((g) => ({ g }));
+  return h("div", { "data-testid": "review-n2" },
+    h("h3", {}, "The impact on the N2"),
+    h("p", { class: "tn-help" }, I.edited.length ? `In the case ${I.caseId || "(none)"}: it changes ${I.edited.join(", ")} and moves ${I.nodes.length} other node(s) and ${I.closures.length} closure(s). A cell marked * holds wires that feed one of them.${I.why.length ? ` ${I.why.join("; ")}.` : ""}`
+      : "It changes no field of a node of today's design: nothing is drawn on the N2."),
+    table([{ label: "From \\ to", key: "g" }, ...I.n2.groups.map((to) => ({ label: to, render: (r) => { const c = cells.get(`${r.g}>${to}`); return c ? `${c.n}${c.moved ? " *" : ""}` : ""; } }))], rows, { testid: "review-n2-groups", empty: "The design has no group." }),
+    table([{ label: "Node it moves", key: "id" }, { label: "Was", render: (x) => text(x.before) }, { label: "Now", render: (x) => text(x.after) }, { label: "Health", render: (x) => (x.was === x.health ? text(x.health) : `${text(x.was)} → ${text(x.health)}`) }],
+      I.nodes, { testid: "review-n2-nodes", empty: "No other node moves." }));
+}
+
 function detail(ctx, r, facts, groups, base, who, redraw) {
   const e = r.e, p = e.latest.proposal;
   const re = recompute(e, facts);
@@ -21169,14 +21212,16 @@ function detail(ctx, r, facts, groups, base, who, redraw) {
       { label: "Today", render: (x) => badge(...(STATE_BADGE[x.state] || [x.state, ""])) }, { label: "Why", render: (x) => text(x.change.note) }], re, { testid: "review-diff" }),
     h("h3", {}, "What else it reaches"),
     table([{ label: "Where", key: "aspect" }, { label: "What", key: "target" }, { label: "How", key: "detail" }], p.impact, { testid: "review-impact", empty: "Nothing else." }),
+    n2Section(ctx, p),
     h("h3", {}, "The closures it moves"),
-    table([{ label: "Closure", key: "target" }, { label: "How", key: "detail" }], p.impact.filter((i) => i.aspect === "closure"), { testid: "review-closures", empty: "No closure moves." }),
+    table([{ label: "Closure", key: "id" }, { label: "Was", render: (x) => text(x.was) }, { label: "Now", render: (x) => text(x.answer) }, { label: "How", render: (x) => x.how || "worked out in the case" }],
+      [...closuresOf(ctx, p), ...p.impact.filter((i) => i.aspect === "closure").map((i) => ({ id: i.target, was: "", answer: "", how: i.detail }))], { testid: "review-closures", empty: "No closure moves." }),
     h("h3", {}, "The notes so far"),
     table([{ label: "Version", key: "version" }, { label: "By", key: "by" }, { label: "Verdict", key: "verdict" }, { label: "Note", key: "note" }], e.notes, { testid: "review-notes", empty: "No note yet." }),
     h("h3", {}, "Accepting it"), impactList(impact), note.el, acts, msg));
 }
 
-return { SCREEN, OPEN, queueOf, isOpen, waitsOnReviewer, recompute, touches, overlaps, needsChange, decline, acceptImpact, accept, view };
+return { SCREEN, OPEN, queueOf, isOpen, waitsOnReviewer, recompute, touches, overlaps, n2Impact, needsChange, decline, acceptImpact, accept, view };
 })();
 // ---- design/js/shell_app.js
 const __m_design_js_shell_app_js = (() => {

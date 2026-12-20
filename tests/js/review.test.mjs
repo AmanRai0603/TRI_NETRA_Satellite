@@ -71,6 +71,17 @@ await test("draft and share: version 1 of the engineer's proposal is in the queu
   eq(R.recompute(q[0], facts).map((x) => x.state), ["applies", "applies"], "each change applies on today's design");
 });
 
+await test("the impact on the N2: worked out in the case by the live impact Connections uses, the group N2 marked where it changes a node", async () => {
+  const { loadDesign } = await import(ROOT + "design/js/see.js");
+  const meta = Object.fromEntries(db.exec('SELECT "key", "value" FROM meta')[0].values);
+  const m = loadDesign(db, meta);
+  const I = R.n2Impact(m, first.p, [...facts.cases.keys()][0]);
+  eq([I.caseId, I.edited], ["ais_3u", ["gq_3", "fdir_sensor_health"]], "the case and the nodes it changes");
+  ok(I.n2.groups.includes("fdir"), `the group N2's groups: ${I.n2.groups}`);
+  ok(Array.isArray(I.nodes) && Array.isArray(I.closures) && Array.isArray(I.why), "what it moves, as lists");
+  eq(R.n2Impact(m, { changes: [{ kind: "request", target: "a tool", field: "", before: "", after: "{}" }] }, "ais_3u").edited, [], "a Request changes no node");
+});
+
 await test("two open proposals on the same node are flagged, each naming the other", async () => {
   other = await propose(second, "Recovery from the datasheet", [["value", { node: "gq_3", field: "value.number", after: "130", note: "the datasheet's figure" }]], "Test Owner", null, "2026-12-20T10:30:00.000Z");
   const q = await R.queueOf(drive, SQL);
