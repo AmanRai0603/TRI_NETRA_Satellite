@@ -22,6 +22,7 @@ mod campaign;
 mod drive_fs;
 mod http;
 mod routes;
+mod routes_proposal;
 mod variation;
 mod routes_scenario;
 

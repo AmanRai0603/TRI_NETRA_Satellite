@@ -41,6 +41,7 @@ pub fn route(r: &Request, port: u16) -> Response {
         ("GET", "/v1/design/file") => design_file_bytes(),
         (_, p) if p.starts_with("/v1/flight") => crate::flight::route(r),
         (_, p) if p == "/v1/scenario" || p.starts_with("/v1/scenario/") => crate::routes_scenario::route(r),   // B2 (PLAN_3_0 §4.3)
+        (_, p) if p.starts_with("/v1/proposal") => crate::routes_proposal::route(r, &store_root().join("proposals")),   // 3.0.0 D3: the Edit screen
         ("GET", "/v1/drive") => drive_groups(),
         ("GET", "/v1/drive/group") => drive_group_file(r),
         ("GET", "/v1/evidence") => evidence(r),
