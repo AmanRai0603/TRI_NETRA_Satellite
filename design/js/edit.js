@@ -23,7 +23,7 @@ import { pcodeCheck, STEPS } from "./node_model.js";
 import { TNDB_SCHEMA } from "./tndb_schema.js";
 import { contentHash } from "./tncontent.js";
 import { FileRefused, sha256 } from "./tnfile.js";
-import { FOLDER, fileName, newId, nextStatus, problems, readStatus, write } from "./tnproposal.js";
+import { FOLDER, fileName, newId, nextStatus, problems, readStatus, write, read } from "./tnproposal.js";
 import { reviewersOf } from "./drive_edit.js";
 
 export const SCREEN = { id: "edit", label: "Edit", workstream: "D",
@@ -107,7 +107,7 @@ export function changeFor(pathId, facts, form = {}) {
     if (!n) { stop(`${form.node} is no node of today's design.`); return { changes, impact, problems }; }
     let fld, after = text(form.after);
     if (pathId === "value") {
-      fld = text(form.field);
+      fld = text(form.field) || VALUE_FIELDS[0];               // what the screen shows chosen before anything is picked
       if (!VALUE_FIELDS.includes(fld)) { stop(`A value or a model changes one of ${VALUE_FIELDS.join(", ")}.`); return { changes, impact, problems }; }
       if (!after.trim()) stop("Give the new value.");
       if (fld === "value.number" && after.trim()) {
@@ -295,6 +295,34 @@ export async function shareVersion(drive, p, made, at) {
   return { path: `${folder}/${made.name}`, status };
 }
 
+/** Your proposals on the drive a reviewer asked to change: [{ id, title, version, prev: { proposal, hash } }] — the latest version of
+ *  each whose status is changes_asked and whose author key is yours, to continue as version n+1. A version that does not read is
+ *  skipped (the Review screen names it). */
+export async function waitingOnMe(drive, SQL, who) {
+  if (!drive || !who) return [];
+  let root;
+  try { root = await drive.dir(FOLDER); } catch (e) { return []; }
+  const out = [];
+  for await (const [id, e] of root.entries()) {
+    if (e.kind !== "directory") continue;
+    const dir = await root.getDirectoryHandle(id);
+    let status = null, best = null;
+    for await (const [name, f] of dir.entries()) {
+      if (f.kind !== "file") continue;
+      if (name === "status.json") { try { status = readStatus(await (await (await dir.getFileHandle(name)).getFile()).text()); } catch (err) { status = null; } continue; }
+      if (!/_v\d+\.tnproposal$/.test(name)) continue;
+      try {
+        const got = await read(SQL, new Uint8Array(await (await (await dir.getFileHandle(name)).getFile()).arrayBuffer()), { name });
+        if (!best || got.proposal.version > best.proposal.version) best = got;
+      } catch (err) { /* named on the Review screen */ }
+    }
+    if (best && status && status.status === "changes_asked" && best.proposal.author_key === who.public_key && status.version === best.proposal.version) {
+      out.push({ id, title: best.proposal.title, version: best.proposal.version, reviewer: status.reviewer, prev: best });
+    }
+  }
+  return out.sort((a, b) => (a.id < b.id ? -1 : 1));
+}
+
 // ------------------------------------------------------------------ the screen
 
 const st = { path: "value", form: {}, title: "", summary: "", reviewer: "", last: null, done: null };
@@ -391,6 +419,11 @@ async function draw(box, ctx) {
     const p = draft({ who, base: await baseOf(ctx.db), title: st.title, summary: st.summary, reviewer: st.reviewer, changes: r.changes, impact: r.impact, at, prev: st.last });
     return { p, made: await writeVersion(ctx.SQL, p, who), at };
   };
+  let mine = [];
+  try { mine = await waitingOnMe(ctx.drive, ctx.SQL, who); } catch (e) { mine = []; }
+  const cont = mine.length ? choice("Continue a proposal a reviewer asked to change", [["", "(a new proposal)"], ...mine.map((m) => [m.id, `${m.title}: version ${m.version + 1} (${m.id})`])],
+    { value: st.last && mine.some((m) => m.id === st.last.proposal.id) ? st.last.proposal.id : "", testid: "edit-continue", help: "Its next version keeps its id and title, and names the version the reviewer read.",
+      onChange: (v) => { const m = mine.find((x) => x.id === v); st.last = m ? { proposal: m.prev.proposal, hash: m.prev.hash } : null; if (m) st.reviewer = m.reviewer || st.reviewer; st.done = null; redraw(); } }) : null;
   const pick = choice("I want to change…", PATHS.map((p) => [p.id, p.label]), { value: st.path, testid: "edit-path", help: (PATHS.find((p) => p.id === st.path) || {}).help, onChange: (v) => { st.path = v; st.form = {}; st.done = null; redraw(); } });
   const title = field("The proposal's title", { value: st.title, testid: "edit-title", help: st.last ? `Version ${st.last.proposal.version + 1} of ${st.last.proposal.id}: the title stays.` : "Short: it names the file, with your name and the version.", onInput: (v) => { st.title = v; impact(); } });
   const summary = field("Summary", { value: st.summary, testid: "edit-summary", multiline: true, help: "What the proposal does, in a sentence or two.", onInput: (v) => { st.summary = v; } });
@@ -421,7 +454,7 @@ async function draw(box, ctx) {
   box.append(section(SCREEN.label, h("p", {}, SCREEN.what),
     st.done ? h("div", { "data-testid": "edit-done" }, banner("ok", "Written.", st.done)) : null,
     who ? null : banner("warn", "No key is open.", "Open your key in My work: every version is stamped with it."),
-    pick.el, ...formFields(ctx, facts, redraw, impact), title.el, summary.el, reviewer.el,
+    cont ? cont.el : null, pick.el, ...formFields(ctx, facts, redraw, impact), title.el, summary.el, reviewer.el,
     h("h3", {}, "What it changes"), out, toolbar(saveBtn, shareBtn, again), msg));
   impact();
 }

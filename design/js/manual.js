@@ -3252,8 +3252,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"review\"]",
-     "text": "The proposals waiting for a reviewer: what each changes, its impact, and the answer. This screen is being written.",
+     "text": "The proposals waiting for a reviewer: what each changes, its impact, and the answer.",
      "title": "Review"
+    },
+    {
+     "target": "review-queue",
+     "text": "Every proposal on the drive's proposals/ folder: its status, whether it is behind today's design, and the open proposals it overlaps. Choose one to read it.",
+     "title": "The queue"
+    },
+    {
+     "target": "review-diff",
+     "text": "Each change, before and after, and whether it still applies on today's design or was changed since by someone else.",
+     "title": "The difference"
+    },
+    {
+     "target": "review-detail",
+     "text": "Only a design reviewer answers. Accept applies every change, signs each file it changed with your key, seals the groups touched and, in the installed app, rebuilds today's design. Nothing is ever deleted.",
+     "title": "Needs change, decline or accept"
     }
    ],
    "with": [

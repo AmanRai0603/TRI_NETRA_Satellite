@@ -17,7 +17,7 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { openFile, FileRefused, newFileBytes, checkBytes, MARKER_SUFFIX } from "./tnfile.js";
 import { contentHash } from "./tncontent.js";
-import { sign, checkChain, KeyError, verifyReviewers } from "./tnkeys.js";
+import { sign, checkChain, checkReviewerSeal, KeyError, verifyReviewers, DESIGN_REVIEWER } from "./tnkeys.js";
 import { readDoc, check } from "./node_model.js";
 
 export const OWNER_ROLES = ["subsystem engineer", "system engineer", "programme manager"];   // the programme manager owns the programme's branch (W10)
@@ -453,14 +453,21 @@ export function writeCheck(g, nid, nodeAuthor, who) {
 }
 
 /** The signatures a node file holds, each checked through the registry: [{ n, signer, role, at, statement, revision, ok, problem }]. */
-export async function signaturesOf(session, g) {
+export async function signaturesOf(session, g, list = null) {
   const now_ = await contentHash(session.db, "node");
   const reg = registryOf(g);
   const out = [];
   for (const [n, role, signer, fp, revision, hash, at, statement, signature] of session.query("SELECT n, role, signer, key_fingerprint, revision, content_hash, at, statement, signature FROM key_signature ORDER BY n")) {
     const st = { role, signer, revision, content_hash: hash, at, statement };
     let problem = null;
-    try { await checkChain(reg, st, signature, fp); if (hash !== now_) problem = `${signer} signed revision ${revision}; the node has changed since`; } catch (e) { problem = e instanceof KeyError ? e.message : String(e.message || e); }
+    try {
+      // 3.0.0 (D4): a design reviewer signs a node an accepted proposal changed; that signature checks against the reviewers list
+      if (role === DESIGN_REVIEWER) {
+        if (!list) throw new KeyError(`${signer} signed as a design reviewer; the reviewers list is not read here`);
+        await checkReviewerSeal(list.verdicts, st, signature, fp);
+      } else await checkChain(reg, st, signature, fp);
+      if (hash !== now_) problem = `${signer} signed revision ${revision}; the node has changed since`;
+    } catch (e) { problem = e instanceof KeyError ? e.message : String(e.message || e); }
     out.push({ n, signer, role, at, statement, revision, ok: !problem, problem });
   }
   return out;
