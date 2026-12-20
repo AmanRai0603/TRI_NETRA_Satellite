@@ -38,6 +38,16 @@ pub fn provenance(man: &Value) -> Vec<(&'static str, String)> {
     ]
 }
 
+/// The words beside a requirement that is only the developer's proposal for one nobody has stated (the case's
+/// `proposal.<key>` row: adcs-sim's metrics mark the metric `unconfirmed`, DR-design-004), as the run view, the page run,
+/// tools/report_pages.py and docs/START_HERE.md say them.
+pub const PROPOSAL_MARK: &str = "judged against a proposal, not a requirement";
+
+/// For every metric, in `verdicts`' order: was it judged against a proposal (its `unconfirmed` mark)?
+pub fn proposed(man: &Value) -> Vec<bool> {
+    metrics(man).iter().map(|m| m.get("unconfirmed").and_then(Value::as_bool).unwrap_or(false)).collect()
+}
+
 /// Every metric: id, value, unit, requirement, verdict ("pass", "FAIL" or "—" when it only reports).
 pub fn verdicts(man: &Value) -> Vec<[String; 5]> {
     metrics(man).iter().map(|m| {
@@ -71,9 +81,10 @@ figure{break-inside:avoid;page-break-inside:avoid}figure svg{border:none;max-hei
     o += "<h2>What was flown</h2>\n<table>\n";
     for (k, v) in provenance(man) { o += &format!("<tr><th>{}</th><td><code>{}</code></td></tr>\n", esc(k), esc(&v)); }
     o += "</table>\n<h2>Requirements and verdicts</h2>\n<table>\n<tr><th>metric</th><th>value</th><th>unit</th><th>requirement</th><th>verdict</th></tr>\n";
-    for r in verdicts(man) {
+    for (r, prop) in verdicts(man).into_iter().zip(proposed(man)) {
         let cls = match r[4].as_str() { "pass" => "pass", "FAIL" => "fail", _ => "muted" };
-        o += &format!("<tr><td><code>{}</code></td><td class=\"n\">{}</td><td>{}</td><td class=\"n\">{}</td><td class=\"{cls}\">{}</td></tr>\n",
+        let mark = if prop { format!(" <span class=\"muted proposal\">({PROPOSAL_MARK})</span>") } else { String::new() };
+        o += &format!("<tr><td><code>{}</code></td><td class=\"n\">{}</td><td>{}</td><td class=\"n\">{}{mark}</td><td class=\"{cls}\">{}</td></tr>\n",
                       esc(&r[0]), esc(&r[1]), esc(&r[2]), esc(&r[3]), esc(&r[4]));
     }
     o += "</table>\n<h2>Figures</h2>\n";
@@ -105,11 +116,15 @@ pub fn report_pdf(man: &Value, figs: &[(String, Figure)]) -> Vec<u8> {
     let x = [40.0, 250.0, 340.0, 420.0, 520.0];
     row(&mut pg, &mut y, &[(x[0], "metric".into(), INK2, true), (x[1], "value".into(), INK2, true), (x[2], "unit".into(), INK2, true),
                            (x[3], "requirement".into(), INK2, true), (x[4], "verdict".into(), INK2, true)]);
-    for r in verdicts(man) {
+    let prop = proposed(man);
+    for (r, p) in verdicts(man).into_iter().zip(prop.iter()) {
         let c = match r[4].as_str() { "pass" => "#0a7a3a", "FAIL" => "#b3261e", _ => INK2 };
+        let req = if *p { format!("{} *", r[3]) } else { r[3].clone() };
         row(&mut pg, &mut y, &[(x[0], r[0].clone(), INK, false), (x[1], r[1].clone(), INK, false), (x[2], r[2].clone(), INK, false),
-                               (x[3], r[3].clone(), INK, false), (x[4], r[4].clone(), c, true)]);
+                               (x[3], req, INK, false), (x[4], r[4].clone(), c, true)]);
     }
+    // the requirement's column is narrow: a proposal is starred there and said once below the table
+    if prop.iter().any(|p| *p) { row(&mut pg, &mut y, &[(x[0], format!("* {PROPOSAL_MARK}"), INK2, false)]); }
     pages.push(pg);
     pages.extend(figs.iter().map(|(_, f)| render(f)));
     pdf::pdf(&pages)
@@ -120,11 +135,27 @@ mod t {
     use super::*;
 
     #[test]
+    fn a_metric_judged_against_a_proposal_says_so_beside_its_requirement() {
+        let (mut man, ch) = crate::run::t::synthetic(2000, false);
+        man["metrics"] = serde_json::json!([
+            {"id": "power_mean", "value": 0.02, "unit": "W", "req": 0.5, "req_key": "req.pavg", "pass": 1},
+            {"id": "power_peak", "value": 2.05, "unit": "W", "req": 1.5, "req_key": "req.ppk", "pass": 0, "unconfirmed": true}]);
+        assert_eq!(proposed(&man), vec![false, true], "only the metric marked unconfirmed");
+        let h = report_html(&man, &run_figures(&man, &ch, false));
+        assert_eq!(h.matches(PROPOSAL_MARK).count(), 1, "once, on its row");
+        let row = h.lines().find(|l| l.contains("<code>power_peak</code>")).expect("its row");
+        assert!(row.contains(PROPOSAL_MARK), "beside its requirement: {row}");
+        let p = report_pdf(&man, &[]);
+        assert!(crate::pdf::t::check(&p).is_ok());
+    }
+
+    #[test]
     fn a_report_has_provenance_verdicts_and_figures() {
         let (man, ch) = crate::run::t::synthetic(2000, false);
         let figs = run_figures(&man, &ch, true);
         let h = report_html(&man, &figs);
         assert!(h.contains("detumble_ais") && h.contains("power_mean") && h.contains("class=\"pass\"") && h.contains("@media print"));
+        assert!(!h.contains(PROPOSAL_MARK), "no metric of this run was judged against a proposal");
         assert_eq!(h.matches("<svg ").count(), figs.len());
         let p = report_pdf(&man, &figs);
         assert_eq!(crate::pdf::t::check(&p), Ok(5 + 2 * (figs.len() + 1)), "the xref: free entry, catalog, pages, two fonts, a page and its content per page");

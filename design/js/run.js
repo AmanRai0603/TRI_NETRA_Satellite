@@ -10,7 +10,7 @@
 //   runTab(model, ctx)   ctx: { mode: "app" | "page", fingerprint: the open design's, screen(name) }
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { h, fill, button, field, choice, banner, badge, table, section, toolbar, kv, toast, download } from "./tn_ui.js";
-import { runInPage } from "./run_page.js";
+import { runInPage, requirementCell } from "./run_page.js";
 import { scenarioOptions } from "./scenario_match.js";
 
 const enc = encodeURIComponent;
@@ -62,7 +62,7 @@ function imageText(r, fsw) {
 
 function verdicts(ms) {
   return table([{ key: "id", label: "Metric", mono: true }, { key: "value", label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" },
-    { key: "req", label: "Requirement", render: (m) => (m.req === null || m.req === undefined ? DASH : fmt(m.req)) },
+    { key: "req", label: "Requirement", render: requirementCell },
     { key: "pass", label: "Verdict", render: (m) => (m.pass === 1 ? badge("pass", "ok") : m.pass === 0 ? badge("fail", "error") : "") }],
   ms || [], { empty: "No metric was judged.", testid: "run-metrics" });
 }
@@ -146,7 +146,7 @@ function campaigns(showRun) {
     const detail = h("div", {});
     const link = (k) => r.kept.find((x) => x.name === `run_${String(k).padStart(4, "0")}`);
     const one = (x) => fill(detail, section(`Run ${x.k}`, x.failed ? banner("error", "Failed to fly.", x.error)
-      : table([{ key: "id", label: "Metric", mono: true }, { label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" }, { label: "Requirement", render: (m) => fmt(m.req) },
+      : table([{ key: "id", label: "Metric", mono: true }, { label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" }, { label: "Requirement", render: requirementCell },
         { label: "Verdict", render: (m) => verdictBadge(m.pass) }], x.metrics || [], { testid: "campaign-run-metrics" }),
     link(x.k) ? button(`Open ${link(x.k).name} (kept)`, () => showRun(link(x.k).run), { testid: "campaign-open-run", title: "The run's own view: its manifest, metrics and report" })
       : h("p", { class: "tn-help" }, "This run's folder was not kept: only the first run and every failing one are.")));

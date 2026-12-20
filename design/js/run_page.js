@@ -23,9 +23,21 @@ function fmt(v) {
   return a !== 0 && (a < 1e-3 || a >= 1e5) ? v.toExponential(3) : String(Number(v.toPrecision(4)));
 }
 
+// A metric judged against the developer's proposal for a requirement nobody has stated (the case's proposal.<key> row;
+// the engine marks the metric unconfirmed, adcs-sim metrics.rs, DR-design-004): its requirement is shown with these words,
+// the same as docs/START_HERE.md, the results page (tools/report_pages.py) and the run's report (adcs-plot report.rs).
+export const PROPOSAL_MARK = "judged against a proposal, not a requirement";
+
+/** A metric's requirement cell: the value, and the proposal mark when the metric was judged against a proposal. */
+export function requirementCell(m) {
+  if (m.req === null || m.req === undefined) return DASH;
+  if (!m.unconfirmed) return fmt(m.req);
+  return [fmt(m.req), " ", h("span", { class: "tn-badge warn", "data-testid": "metric-proposal", title: "The requirement is not stated yet: this is the developer's proposal for it, flown and judged as a reference until a person states the requirement." }, PROPOSAL_MARK)];
+}
+
 function verdicts(ms) {
   return table([{ key: "id", label: "Metric", mono: true }, { key: "value", label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" },
-    { key: "req", label: "Requirement", render: (m) => (m.req === null || m.req === undefined ? DASH : fmt(m.req)) },
+    { key: "req", label: "Requirement", render: requirementCell },
     { key: "pass", label: "Verdict", render: (m) => (m.pass === 1 ? badge("pass", "ok") : m.pass === 0 ? badge("fail", "error") : "") }],
   ms || [], { empty: "No metric was judged.", testid: "page-run-metrics" });
 }

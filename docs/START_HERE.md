@@ -52,7 +52,10 @@ the page. Opening it again while it runs just opens the page again.
 5. **Fly it.** A scenario of a few orbits takes a second or two.
 
 The verdicts table shows each metric, its value, its requirement and **PASS** or **FAIL**. A
-metric with no requirement in the case is shown without a verdict.
+metric with no requirement in the case is shown without a verdict. A requirement nobody has stated
+yet may have a proposal for it (a `proposal.req.*` row of the case, the developer's reference); a
+metric judged against one says *judged against a proposal, not a requirement* beside it, on the
+screen and in the run's report, until a person states the requirement.
 
 ## 3 · Keep and send a run
 

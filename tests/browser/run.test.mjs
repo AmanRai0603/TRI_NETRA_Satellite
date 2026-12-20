@@ -26,6 +26,8 @@ async function test(name, fn) {
 }
 function ok(c, msg) { if (!c) throw new Error(msg); }
 const norm = (s) => s.replace(/\s+/g, " ").trim();
+// the words docs/PLAN_3_0.md A5 gives for a metric judged against a proposal (written here, not taken from the page's code)
+const PROPOSAL_MARK = "judged against a proposal, not a requirement";
 const errors = [], outside = [];
 
 const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 }, acceptDownloads: true });
@@ -128,7 +130,12 @@ await test("(b) the installed app flies a short run into a temporary store, and 
     else ok(Math.abs(v - mt.value) <= Math.abs(mt.value) * 1e-3 + 1e-12, `${mt.id}: ${r[1]} on the screen, ${mt.value} in the manifest`);
     const word = mt.pass === 1 ? "pass" : mt.pass === 0 ? "fail" : "";
     ok(r[4] === word, `${mt.id}: verdict ${r[4]} vs ${word}`);
+    // a metric judged against a proposal says so beside its requirement, and only that one (docs/PLAN_3_0.md A5)
+    ok(r[3].includes(PROPOSAL_MARK) === (mt.unconfirmed === true), `${mt.id}: requirement "${r[3]}", unconfirmed ${mt.unconfirmed}`);
   }
+  const peak = m.metrics.find((x) => x.id === "power_peak");
+  ok(peak && peak.unconfirmed === true, "detumble_ais's power_peak is judged against the developer's proposal (proposal.req.ppk)");
+  ok(shown.find((x) => x[0] === "power_peak")[3].includes(PROPOSAL_MARK), "and the Run view says so beside its requirement");
   // the design and flight image that made it
   t = norm(await page.textContent('[data-testid="run-design"]'));
   ok(t.includes("made on this design"), `made on this design: ${t}`);
@@ -146,6 +153,7 @@ await test("(b) the installed app flies a short run into a temporary store, and 
   const [open] = await Promise.all([ctx.waitForEvent("page"), page.click('[data-testid="run-open-report"]')]);
   await open.waitForLoadState("load");
   ok(/detumble_ais/.test(await open.textContent("body")) && open.url().includes("/v1/report"), "the report opens");
+  ok((await open.textContent("body")).includes(PROPOSAL_MARK), "the run's report says power_peak was judged against a proposal");
   await open.close();
   const [pr] = await Promise.all([ctx.waitForEvent("page"), page.click('[data-testid="run-print-report"]')]);
   await pr.waitForLoadState("load");

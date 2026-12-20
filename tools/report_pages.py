@@ -5,7 +5,7 @@ Copyright (c) 2026 Agastya. All rights reserved.
 import json, html
 import numpy as np
 from common import write_text
-from report_base import OUT, ROOT, S1, S2, aslist, fnum, req_line, save, verdict
+from report_base import OUT, PROPOSAL_MARK, ROOT, S1, S2, aslist, fnum, req_line, req_text, save, verdict
 from report_solutions import components_html
 from report_trades import trade_html
 
@@ -106,7 +106,8 @@ nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
             checks = []
             for m in obj["metrics"]:
                 v, cls = verdict(m["pass"])
-                if cls: checks.append(f"<span class='{cls}'>{v.split()[0]}</span> {m['id']} {m['value']:.3g} {m['unit']}")
+                if cls: checks.append(f"<span class='{cls}'>{v.split()[0]}</span> {m['id']} {m['value']:.3g} {m['unit']}"
+                                      + (f" <span class='muted'>({PROPOSAL_MARK})</span>" if m.get("unconfirmed") else ""))
             out.append(f"<tr><td><a href='#{sid}'>{sid}</a></td><td class='mono'>{obj['product']}</td><td>{'<br>'.join(checks) or '—'}</td></tr>")
     out.append("</table></div>")
     if sol_html:
@@ -139,8 +140,7 @@ nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
                 out.append("<div class='scroll'><table><tr><th>metric</th><th>value</th><th>required</th><th>verdict</th></tr>")
                 for m in man["metrics"]:
                     v, cls = verdict(m["pass"])
-                    req = "—" if m["req"] is None or not np.isfinite(m["req"]) else f"{m['req']:g}"
-                    out.append(f"<tr><td>{m['id']}</td><td>{m['value']:.4g} {m['unit']}</td><td>{req}</td><td class='{cls}'>{v}</td></tr>")
+                    out.append(f"<tr><td>{m['id']}</td><td>{m['value']:.4g} {m['unit']}</td><td>{html.escape(req_text(m))}</td><td class='{cls}'>{v}</td></tr>")
                 out.append("</table></div>")
             else:
                 summ = obj
@@ -171,8 +171,7 @@ def write_md(sections, cmp_figs):
                 L += [f"### `{sid}` — {obj.get('label', '')}", "", "| metric | value | required | verdict |", "|---|---|---|---|"]
                 for m in obj["metrics"]:
                     v, _ = verdict(m["pass"])
-                    req = "—" if m["req"] is None or not np.isfinite(m["req"]) else f"{m['req']:g}"
-                    L.append(f"| {m['id']} | {m['value']:.4g} {m['unit']} | {req} | {v} |")
+                    L.append(f"| {m['id']} | {m['value']:.4g} {m['unit']} | {req_text(m)} | {v} |")
                 ev = [f"{e['t']:.0f} s {e['mode']}" for e in (obj.get('mode_log') or []) if isinstance(e, dict)]
                 if len(ev) > 1: L += ["", "Events: " + "; ".join(ev)]
                 L.append("")
