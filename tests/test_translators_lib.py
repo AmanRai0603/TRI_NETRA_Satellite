@@ -71,6 +71,27 @@ class TranslatorsInTheLibrary(unittest.TestCase):
         if js.stdout != rs.stdout:
             self.fail(f"{what}: {first_difference(js.stdout, rs.stdout)}")
 
+    def test_matlab_names_that_differ_only_in_case(self):
+        """A data table named as a function of its module but for the case of its letters (NUT00B beside nut00b) is
+        written as NAME_data.m by both translators, and read as such; two tables whose names differ only in case are
+        refused by both, by name (Windows and macOS keep one file for the two names: docs/PLAN_3_0.md A1)."""
+        with tempfile.TemporaryDirectory() as t:
+            ok = pathlib.Path(t) / "clash.pc"
+            ok.write_text("module clash\n\ndata TAB: int[3]\n    2, 3, 5\nend\n\n"
+                          "fn tab(i: int in 0 .. 2) -> v: int\n    v = TAB[i]\nend\n")
+            self.same(["matlab", str(ok), "--pkg", "tc"], "a table beside a function of the same name")
+            files = json.loads(subprocess.run(["node", str(CLI), "matlab", str(ok), "--pkg", "tc"], capture_output=True, timeout=120).stdout)
+            self.assertIn("+clash/TAB_data.m", files)
+            self.assertNotIn("+clash/TAB.m", files)
+            self.assertTrue(files["+clash/TAB_data.m"].startswith("function v = TAB_data(varargin)\n"))
+            self.assertIn("D__TAB = tc.clash.TAB_data();", files["+clash/tab.m"])
+            bad = pathlib.Path(t) / "bad.pc"
+            bad.write_text("module clash\n\ndata AB: int[2]\n    1, 2\nend\n\ndata ab: int[2]\n    3, 4\nend\n")
+            for cmd in (["node", str(CLI)], [str(TNDB), "translate"]):
+                r = subprocess.run([*cmd, "matlab", str(bad), "--pkg", "tc"], capture_output=True, timeout=120)
+                self.assertNotEqual(r.returncode, 0, f"{cmd[0]} wrote two files Windows keeps as one")
+                self.assertIn("+clash/AB_data.m and +clash/ab_data.m differ only in the case", r.stderr.decode())
+
     def test_every_package_in_every_language(self):
         for name, (files, opts) in PACKAGES.items():
             self.assertTrue(files, f"{name}: no .pc files")

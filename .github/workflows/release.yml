@@ -4,6 +4,8 @@
 #   firmware     the flight software on a virtual Cortex-M4, C and Rust against their in-process
 #                builds (as CI's job of the same name)
 #   twin         the MATLAB twin's suites in GNU Octave (as CI's job of the same name)
+#   twin-windows the MATLAB twin's suite in GNU Octave on a real Windows machine, flying the Windows
+#                engine the windows job builds; and a campaign on two workers (run_campaign_workers)
 #   linux        adcs + the desktop app, the Linux kit
 #   windows      cross-built with MinGW GCC (the compiler the flight software's parity rests
 #                on), with the app's icon and version information; signed when a certificate
@@ -12,6 +14,10 @@
 #                signed with a Developer ID and notarised when configured, ad hoc otherwise
 #   wheel        one trinetra_adcs-<v>-py3-none-any.whl carrying every system's programs,
 #                installed and run before it is published
+#   twin-zip     the MATLAB SILS zip, with each system's engine and tndb in bin/<system>/
+#                (taken from the linux, windows and macos jobs' programs)
+#   twin-zip-windows  that zip unpacked on a real Windows machine: the twin finds its engine and
+#                flies with no ADCS_BIN (GNU Octave)
 #   publish      the GitHub release: every kit, the app, the wheel, the MATLAB SILS zip, the
 #                flight-software zip and the V&V report, with SHA256SUMS.txt
 #
@@ -130,7 +136,7 @@ jobs:
       - name: the pinned Rust toolchain (rust-toolchain.toml)
         run: rustup toolchain install
       - name: build
-        run: cargo build --locked --release --manifest-path engine/Cargo.toml -p adcs-cli -p trinetra-app
+        run: cargo build --locked --release --manifest-path engine/Cargo.toml -p adcs-cli -p trinetra-app -p trinetra-design
       - name: the kit
         run: |
           k="trinetra-adcs-${{ needs.prove.outputs.version }}-linux-x86_64"
@@ -138,6 +144,7 @@ jobs:
           (cd /tmp && "$GITHUB_WORKSPACE/kit/$k/adcs" run nadir_hold_ais --set engine.duration_s=300 --quiet)
           (cd kit && zip -qr "../$k.zip" "$k")
           mkdir -p bin && cp engine/target/release/adcs engine/target/release/trinetra-app bin/
+          cp engine/target/release/tndb bin/   # the twin's zip (twin-zip)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kit-linux
@@ -164,7 +171,7 @@ jobs:
         env:
           CC_x86_64_pc_windows_gnu: x86_64-w64-mingw32-gcc
           CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
-        run: cargo build --locked --release --manifest-path engine/Cargo.toml --target x86_64-pc-windows-gnu -p adcs-cli -p trinetra-app
+        run: cargo build --locked --release --manifest-path engine/Cargo.toml --target x86_64-pc-windows-gnu -p adcs-cli -p trinetra-app -p trinetra-design
       - name: sign, when a certificate is configured
         env:
           PFX: ${{ secrets.WINDOWS_CERT_PFX }}
@@ -185,6 +192,7 @@ jobs:
           python3 tools/kit.py --bin engine/target/x86_64-pc-windows-gnu/release --out "kit/$k"
           (cd kit && zip -qr "../$k.zip" "$k")
           mkdir -p bin && cp engine/target/x86_64-pc-windows-gnu/release/adcs.exe engine/target/x86_64-pc-windows-gnu/release/trinetra-app.exe bin/
+          cp engine/target/x86_64-pc-windows-gnu/release/tndb.exe bin/   # the twin on Windows (twin-windows: test_trinetra_open) and its zip (twin-zip)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kit-windows
@@ -220,6 +228,45 @@ jobs:
           curl -sf http://127.0.0.1:7788/v1/version | grep '"app":"trinetra"'
           curl -sf -X POST -H "X-Trinetra: 1" http://127.0.0.1:7788/v1/quit
 
+  twin-windows:
+    name: the MATLAB twin in GNU Octave on Windows
+    needs: [prove, windows]
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      OCTAVE_VERSION: "8.4.0"   # the Octave of CI's twin job (Ubuntu 24.04's)
+      PYTHONUTF8: "1"           # check_all reads the suite's output as UTF-8, as on Linux
+    steps:
+      - name: the files as the repository holds them (no CRLF), as the twin's zip ships them
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: bin-windows-x86_64
+          path: engine/target/release
+      - name: GNU Octave for Windows (the GNU project's build)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/octave.7z" "https://ftpmirror.gnu.org/octave/windows/octave-$OCTAVE_VERSION-w64.7z"
+          sha256sum "$RUNNER_TEMP/octave.7z"
+          7z x -y -o"$RUNNER_TEMP" "$RUNNER_TEMP/octave.7z" > /dev/null
+          echo "$(cygpath -w "$RUNNER_TEMP/octave-$OCTAVE_VERSION-w64/mingw64/bin")" >> "$GITHUB_PATH"
+      - name: the Windows engine (adcs, tndb) runs here
+        run: |
+          engine/target/release/adcs.exe --version
+          engine/target/release/tndb.exe health tests/regression/design.tndb > /dev/null
+          octave-cli --version | head -1
+      - name: the twin's suite (system() through Windows' cmd, the engine's adcs.exe and tndb.exe)
+        run: python tools/check_all.py --only twin
+      - name: a campaign on two workers with nothing but Octave (tools/run_campaign_workers.m)
+        working-directory: matlab_sils
+        run: octave-cli --no-gui -q --eval "startup_asils; addpath tools; r = run_campaign_workers('mc_slew_img', 2, 'runs', 1:2); exit(double(r.n ~= 2))"
+
   macos:
     needs: prove
     runs-on: macos-15   # macos-14 is retired: GitHub refuses the configuration
@@ -233,8 +280,8 @@ jobs:
         run: rustup toolchain install && rustup target add x86_64-apple-darwin
       - name: build (arm64, and x86_64 for the wheel)
         run: |
-          cargo build --locked --release --manifest-path engine/Cargo.toml -p adcs-cli -p trinetra-app
-          cargo build --locked --release --manifest-path engine/Cargo.toml --target x86_64-apple-darwin -p adcs-cli -p trinetra-app
+          cargo build --locked --release --manifest-path engine/Cargo.toml -p adcs-cli -p trinetra-app -p trinetra-design
+          cargo build --locked --release --manifest-path engine/Cargo.toml --target x86_64-apple-darwin -p adcs-cli -p trinetra-app -p trinetra-design
       - name: the kit and the app
         env:
           P12: ${{ secrets.APPLE_CERT_P12 }}
@@ -278,6 +325,7 @@ jobs:
           mkdir -p bin-arm64 bin-x86_64
           cp engine/target/release/adcs engine/target/release/trinetra-app bin-arm64/
           cp engine/target/x86_64-apple-darwin/release/adcs engine/target/x86_64-apple-darwin/release/trinetra-app bin-x86_64/
+          cp engine/target/release/tndb bin-arm64/ && cp engine/target/x86_64-apple-darwin/release/tndb bin-x86_64/   # the twin's zip (twin-zip)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kit-macos
@@ -292,6 +340,58 @@ jobs:
         with:
           name: bin-macos-x86_64
           path: bin-x86_64/
+
+  twin-zip:
+    name: the MATLAB SILS zip, with each system's engine and tndb
+    needs: [prove, linux, windows, macos]
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: bin-*
+      - name: the zip, its bin/<system>/ from the linux, windows and macos jobs' programs
+        run: |
+          python3 tools/pack_matlab.py --bin linux-x86_64=bin-linux-x86_64 --bin windows-x86_64=bin-windows-x86_64 \
+            --bin macos-arm64=bin-macos-arm64 --bin macos-x86_64=bin-macos-x86_64
+          unzip -l dist/TRINETRA_ADCS_SILS_matlab_*.zip | grep '/bin/'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: twin-zip
+          path: dist/TRINETRA_ADCS_SILS_matlab_*.zip
+
+  twin-zip-windows:
+    name: the MATLAB SILS zip unpacked on Windows, flown with no ADCS_BIN (GNU Octave)
+    needs: twin-zip
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      OCTAVE_VERSION: "8.4.0"   # the Octave of CI's twin job (Ubuntu 24.04's)
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: twin-zip
+          path: ${{ runner.temp }}/zip
+      - name: GNU Octave for Windows (the GNU project's build)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/octave.7z" "https://ftpmirror.gnu.org/octave/windows/octave-$OCTAVE_VERSION-w64.7z"
+          sha256sum "$RUNNER_TEMP/octave.7z"
+          7z x -y -o"$RUNNER_TEMP" "$RUNNER_TEMP/octave.7z" > /dev/null
+          echo "$(cygpath -w "$RUNNER_TEMP/octave-$OCTAVE_VERSION-w64/mingw64/bin")" >> "$GITHUB_PATH"
+      - name: a fresh unzip, startup_asils says where the engine is, and a run flies (no ADCS_BIN, no TNDB_BIN, no repository)
+        run: |
+          unset ADCS_BIN TNDB_BIN
+          mkdir "$RUNNER_TEMP/twin" && cd "$RUNNER_TEMP/twin"
+          7z x -y "$RUNNER_TEMP"/zip/TRINETRA_ADCS_SILS_matlab_*.zip > /dev/null
+          cd TRINETRA_ADCS_SILS_matlab_*
+          octave-cli --no-gui -q --eval "startup_asils; assert(~isempty(strfind(asils.util.engine(), fullfile('bin', 'windows-x86_64', 'adcs.exe'))), 'the zip''s engine'); rec = asils.run('detumble_ais', 'cases/ais_3u.csv', 'set', struct('engine__duration_s', 60), 'quiet', true); fprintf('flown: %d samples\n', numel(rec.t))"
 
   wheel:
     needs: [prove, linux, windows, macos]
@@ -321,7 +421,7 @@ jobs:
           path: trinetra_adcs-*-py3-none-any.whl
 
   publish:
-    needs: [prove, firmware, twin, linux, windows, windows-run, macos, wheel]
+    needs: [prove, firmware, twin, twin-windows, twin-zip, twin-zip-windows, linux, windows, windows-run, macos, wheel]
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 20
     permissions:
@@ -333,14 +433,13 @@ jobs:
           python-version: "3.12"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          pattern: "{kit-*,wheel}"
+          pattern: "{kit-*,wheel,twin-zip}"
           merge-multiple: true
           path: out
-      - name: the MATLAB SILS and flight-software zips, the V&V report, the checksums
+      - name: the flight-software zip, the V&V report, the checksums (the MATLAB SILS zip is twin-zip's, with its programs)
         run: |
-          python3 tools/pack_matlab.py
           python3 tools/pack_flight.py
-          cp dist/TRINETRA_ADCS_SILS_matlab_*.zip dist/TRINETRA_ADCS_flight_engine_*.zip dist/TRINETRA_ADCS_VV_report.pdf out/
+          cp dist/TRINETRA_ADCS_flight_engine_*.zip dist/TRINETRA_ADCS_VV_report.pdf out/
           cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: the release
         if: github.ref_type == 'tag'

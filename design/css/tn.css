@@ -135,6 +135,33 @@ textarea.tn-input { min-height: 72px; resize: vertical; }
 .tn-graph-node.archived { opacity: .45; }
 .tn-graph-node.selected rect { stroke: var(--accent); stroke-width: 2; }
 
+.tn-graph-node.h-fails rect, .tn-graph-node.h-refused rect { fill: var(--bad-bg); stroke: var(--bad); }
+.tn-graph-node.h-blocked rect, .tn-graph-node.h-open rect, .tn-graph-node.h-tight rect { fill: var(--warn-bg); stroke: var(--warn); }
+.tn-graph-node.h-closes rect { fill: var(--ok-bg); stroke: var(--ok); }
+.tn-graph-node.moved rect { stroke: var(--bad); stroke-width: 3; stroke-dasharray: 6 3; }
+.tn-n2-wrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.tn-n2 { border-collapse: collapse; font-size: 12px; }
+.tn-n2 th { position: sticky; background: var(--panel); color: var(--ink); font-weight: 600; padding: 2px 4px; border: 1px solid var(--line); white-space: nowrap; }
+.tn-n2 thead th { top: 0; z-index: 1; }
+.tn-n2 tbody th { left: 0; text-align: left; }
+.tn-n2 .tn-n2-col { writing-mode: vertical-rl; transform: rotate(180deg); }
+.tn-n2 .tn-button { font-size: 12px; padding: 1px 6px; }
+.tn-n2-cell { min-width: 22px; text-align: center; border: 1px solid var(--line); padding: 2px 4px; color: var(--ink); }
+.tn-n2-fails, .tn-n2-refused { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+.tn-n2-blocked, .tn-n2-open, .tn-n2-tight { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.tn-n2-closes { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+.tn-n2-unproven, .tn-n2-none { background: var(--chip); }
+.tn-n2-moved { outline: 3px dashed var(--bad); outline-offset: -3px; }
+
+/* 3.0.0 C4: the Learn screen */
+.tn-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 8px; margin: 4px 0; border-left: 3px dashed var(--warn); color: var(--dim); }
+.tn-gaps { margin-top: 8px; }
+.tn-learn-row h4 { margin: 12px 0 4px; }
+.tn-prose { white-space: pre-wrap; }
+.tn-math { overflow-x: auto; padding: 4px 0; }
+.tn-refs { padding-left: 2em; }
+.tn-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .tn-side { grid-template-columns: minmax(0, 1fr); } }
 .tn-impact { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .tn-impact li { font-size: 14px; }
 .tn-checks { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; max-height: 220px; overflow: auto; }

@@ -1,0 +1,84 @@
+# 3.0.0 — workstream A: the twin on Windows, release fixes, the MATLAB screen
+
+Branch `feat/3.0-A-twin-matlab` (docs/PLAN_3_0.md §5 A). One section per stage, stitched into
+`docs/RELEASE_NOTES.md` at the end.
+
+## A1 · The MATLAB twin runs on Windows (F1, F1b)
+
+**What was wrong.** The twin asked the engine for the flight software's blob with a POSIX shell line,
+`ADCS_ROOT='…' 'adcs' params …` (`+asils/config.m`, `blob_`), quoted with POSIX single quotes (`shellq_`).
+Windows' `cmd` reads `ADCS_ROOT=…` as a program's name: *'ADCS_ROOT' is not recognized as an internal or
+external command* (seen in MATLAB R2025a). CI never caught it: the twin ran only in Octave on Linux.
+
+**What changed.**
+- `+asils/+util/shell.m` (new): the twin's one way to run a program. The variables the program reads are set
+  with `setenv` for the call and put back as they were after it, also when the call fails. On Windows a line that
+  starts with a quoted program is started with `call `. `cmd /c` takes the first and last quote off a line that
+  starts with one, and GNU Octave wraps the line in quotes of its own while MATLAB does not, so only a line that
+  doesn't start with a quote comes through whole in both. The first Windows run proved this: an outer pair of quotes
+  added by the twin broke every call under Octave.
+- `+asils/config.m`: `shellq_` calls `asils.util.shellq` (double quotes on Windows). `blob_` sets `ADCS_ROOT` (and
+  `TRINETRA_DESIGN` when a design is in use) through `asils.util.shell`, which restores them after `system()`.
+- `+asils/+util/tndb.m` and `+trinetra/run.m` run `tndb` and `adcs` through `asils.util.shell`, for the same
+  `cmd /c` quoting.
+- `tests/run_all_tests.m`: the three engine runs the suite compares the twin against were POSIX lines
+  (`ADCS_ROOT='…' '…' run …`). They now go through `asils.util.shell`. A new test, `t_shell`, checks that the
+  variables reach the program and are put back (also when the call fails), and that a quoted program with quoted
+  words runs.
+- `tools/run_campaign_workers.m` (new): a campaign on N worker processes with nothing but MATLAB (`matlab -batch`)
+  or GNU Octave (`octave-cli`), on Windows as on Linux and macOS. It does what `tools/run_campaign.sh` does without
+  bash or python. Any run a worker didn't finish is flown in the calling process before it collects.
+- **Names that differ only in case (found by the first Windows run).** The design's IAU 2000B nutation has a table
+  `NUT00B` and a function `nut00b` in the same module, so the generated MATLAB held `NUT00B.m` beside `nut00b.m` in
+  `+asils/+models/+frames`, `+alg/+frames` and `+relations/+nav`. Windows (and macOS by default) keeps one file for
+  the two names, so one went missing on checkout. Both MATLAB translators (`design/js/pcode_gen.js` and
+  `trinetra-pcode`'s `gen/matlab.rs`, still byte for byte the same) now write a data table whose name clashes, ignoring
+  case, with another file of its module as `NAME_data.m`, and its readers call that. Any other case-only clash is
+  refused by name. Owner's choice (19 Dec 2026): rename on a clash only. The three tables were regenerated
+  (`engine_build.py gen`, `flight_build.py gen`). Their contents and every number are unchanged; C and Rust are
+  untouched. Held by `tests/test_translators_lib.py` (both translators, the rename and the refusal).
+- **A folder's two names (found by the second Windows run).** `trinetra.use` checked that the design's code is the
+  one on the path by comparing path text. Windows names the temporary folder by its short name (`RUNNER~1`) in one
+  and its long name in the other, so the check refused the right code. It now compares the file's canonical name
+  (`+asils/+util/canonpath.m`, new: Octave's `canonicalize_file_name`; Java's `getCanonicalPath` in MATLAB), ignoring
+  case on Windows. The third Windows run found the same comparison in `tests/test_trinetra_open.m`, which now uses it
+  too. A symlinked `TMPDIR` gives the same two names on Linux, and the twin suite passes under it.
+- `tools/run_campaign.m` picks Octave's gnuplot toolkit only when Octave has it (a Windows build may not).
+- `release.yml`: a new job, **`twin-windows`**. It runs on `windows-latest` with the GNU project's Octave 8.4.0 for
+  Windows (the version CI's Linux twin uses) and the Windows engine the `windows` job cross-builds. It runs the twin
+  suite through `cmd`, then runs a campaign on two workers with `run_campaign_workers`. `publish` waits for it. The
+  `windows` job now also builds `tndb.exe` and puts it in the `bin-windows-x86_64` artifact (not the kit; that is
+  A3), because the suite's `test_trinetra_open` needs it.
+
+**How it was tested.** See the A1 hand-over to the PR session (the numbers are there and in the PR).
+
+**What needs a person.** Aman runs `examples/ex1_detumble_ais` in MATLAB R2025a on Windows. CI's proof is Octave
+only. MATLAB's `system()` on Windows also goes through `cmd /c`, so the same quoting applies, but only a MATLAB run
+shows it.
+
+## A2 · The twin's zip ships the engine (F2)
+
+**What was wrong.** `tools/pack_matlab.py` shipped no programs. The unzipped twin could fly nothing until you set
+`ADCS_BIN` to an engine you'd found elsewhere, and `trinetra.open` needed `TNDB_BIN` too.
+
+**What changed.**
+- `tools/pack_matlab.py --bin SYSTEM=DIR` (any number of them) puts that system's `adcs` and `tndb` in
+  `bin/<system>/` in the zip: `windows-x86_64` (`.exe`), `linux-x86_64`, `macos-arm64`, `macos-x86_64`. They are
+  executable and listed in its `MANIFEST.sha256`. An unknown system, a folder missing a program, or a system given
+  twice is refused by name. A `bin/` left in `matlab_sils/` is never packed.
+- `+asils/+util/platform.m` (new) names this computer's system the same way. `asils.util.program` looks in
+  `bin/<system>/` after `$ADCS_BIN`/`$TNDB_BIN` and before `bin/` and the repository's `engine/target/release`.
+- `startup_asils` prints where it found `adcs` and `tndb`. If it didn't find one, it prints every place it looked
+  and the one line that fixes it. On Linux and macOS it restores an executable bit an unzip tool dropped (MATLAB's
+  `unzip`).
+- `release.yml`: the `linux` and `macos` jobs build `tndb` (macOS for both arches) into their `bin-*` artifacts, as
+  `windows` does since A1. These are the release's programs, not the kits (owner's choice, 19 Dec 2026). A new job,
+  `twin-zip`, packs the zip with all four systems. `twin-zip-windows` unpacks it on `windows-latest`, with no
+  repository and no `ADCS_BIN` or `TNDB_BIN`, runs `startup_asils`, checks that the engine found is the zip's
+  `bin/windows-x86_64/adcs.exe`, and flies `detumble_ais` for 60 s. `publish` takes the zip from `twin-zip`.
+- `docs/commands.toml` (and `docs/COMMANDS.md`, regenerated) and `matlab_sils/README.md` say so.
+- Tests: `tests/test_pack_matlab.py` (the zip's `bin/`, its modes and manifest, the refusals) and the twin's
+  `t_platform`.
+
+**Assumed.** The macOS programs in the zip are the release's unsigned `bin-*` copies, as in the wheel. A Mac that
+quarantines a downloaded zip may ask before running them (`docs/FIRST_RUN.md` covers the kit's case).

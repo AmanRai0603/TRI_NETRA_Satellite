@@ -4,9 +4,10 @@ function res = run(campaignId, varargin)
 %   res = asils.campaign.run('mc_nadir_ais', 'runs', 1:10)   % a subset (a worker)
 %   res = asils.campaign.run(..., 'out', dir)                % per-run files
 %   res = asils.campaign.run(..., 'set', struct('engine__duration_s', 60))   % on top of every run's draws
-%   Uses parfor when the Parallel Computing Toolbox is present. In Octave,
-%   tools/run_campaign.sh starts one process per core over run subsets and
-%   asils.campaign.collect gathers them.
+%   Uses parfor when the Parallel Computing Toolbox is present. Without it,
+%   tools/run_campaign_workers.m (MATLAB or Octave, any system) or
+%   tools/run_campaign.sh (Octave, a POSIX shell) starts one process per core
+%   over run subsets and asils.campaign.collect gathers them.
     o = struct('runs', [], 'out', '', 'quiet', true, 'set', struct());
     for i = 1:2:numel(varargin), o.(varargin{i}) = varargin{i+1}; end
     R = asils.util.root();

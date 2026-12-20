@@ -36,7 +36,7 @@
 | [`pipeline.py pipeline`](#pipelinepy-pipeline) | The design loop, node by node: from a customer case to a selected, dispatched, verified ADCS (docs/DESIGN_LOOP.md). |
 | [`report.py report`](#reportpy-report) | The results report from the filed runs: figures, verdict tables, the summary and the results documents. It reads; it never flies. |
 | [`vv_report.py vv-report`](#vv_reportpy-vv-report) | The downloadable V&V report: the template filled from the filed results, as self-contained HTML and as a PDF. |
-| [`pack_matlab.py pack-matlab`](#pack_matlabpy-pack-matlab) | The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest. |
+| [`pack_matlab.py pack-matlab`](#pack_matlabpy-pack-matlab) | The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest; with --bin, each system's engine and tndb in bin/<system>/ (the release passes all four), so the unpacked twin runs without ADCS_BIN. |
 | [`pack_flight.py pack-flight`](#pack_flightpy-pack-flight) | The flight software and Rust engine zip, in the repository's layout so it builds as unpacked. |
 | [`gen_fsw_params.py gen-fsw-params`](#gen_fsw_paramspy-gen-fsw-params) | The flight software's parameter and table sources, C and Rust, from their one definition, and the MATLAB twin's decoder of the same adcs-fswcfg/1 blob (asils.fsw.params_decode). --check says which generated file is stale, and changes nothing. |
 | [`fsw_stack.py fsw-stack`](#fsw_stackpy-fsw-stack) | The flight software's deepest stack on the Cortex-M4 firmware, from GCC's call graph, against the stack the linker script reserves. Recursion and unbounded frames are refused; a library routine is charged a fixed frame and named. |
@@ -714,16 +714,17 @@ The downloadable V&V report: the template filled from the filed results, as self
 
 ## pack_matlab.py pack-matlab
 
-The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest.
+The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest; with --bin, each system's engine and tndb in bin/<system>/ (the release passes all four), so the unpacked twin runs without ADCS_BIN.
 
-    python3 tools/pack_matlab.py
+    python3 tools/pack_matlab.py [--bin SYSTEM=DIR ...]
 
 **Steps**
 
-1. collect matlab_sils/ and the documents
-2. write the zip beside its name, then rename it into place
+1. collect matlab_sils/ (not a local bin/) and the documents
+2. add each --bin system's adcs and tndb as bin/<system>/, executable
+3. write the zip beside its name, then rename it into place
 
-- **Reads:** `matlab_sils/`; `docs/`
+- **Reads:** `matlab_sils/`; `docs/`; each --bin DIR
 - **Writes:** `dist/TRINETRA_ADCS_SILS_matlab_<version>.zip`
 - **Starts:** nothing
 - **Checks:** the zip is deterministic: its SHA-256 manifest

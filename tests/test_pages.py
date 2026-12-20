@@ -247,6 +247,293 @@ class RailBrowser(unittest.TestCase):
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class ConnectionsBrowser(unittest.TestCase):
+    """3.0, stage C3 (docs/PLAN_3_0.md §5 C3): Connections -- the group N2 (its total the design's wire count, each cell coloured by
+    the worst health of the nodes its wires feed), a group's node N2 (every node), a node's graph 3 levels each way with its closures
+    and loops, and the impact overlay of a value typed on the screen; judged by tests/browser/connections.test.mjs. Every expected
+    value is read here with sqlite and from tools/health.py (on the design, and on a copy with the same value written into it)."""
+
+    ORDER = ["fails", "refused", "blocked", "open", "unproven", "tight", "closes"]
+    EDIT = {"case": "ais_img_3u", "node": "gc_1", "section": "value", "field": "number", "value": "0.02"}   # the damping ratio
+    GRAPH = "gc_2"                                                                                           # the settling time
+
+    def worst(self, a, b):
+        return b if a is None else a if b is None else min(a, b, key=self.ORDER.index)
+
+    @staticmethod
+    def health(folder, case):
+        subprocess.run([sys.executable, str(ROOT / "tools" / "health.py"), str(folder), case, "--out", str(folder / "out")],
+                       check=True, capture_output=True, cwd=ROOT)
+        return json.loads((folder / "out" / "health.json").read_text())[0]
+
+    @staticmethod
+    def around(edges, nodes, start, depth):
+        def step(up):
+            levels, seen, front = [], {start}, [start]
+            for _ in range(depth):
+                nxt = {(a if up else b) for a, b in edges for x in front if (b if up else a) == x}
+                nxt = {y for y in nxt if y in nodes and y not in seen}
+                if not nxt:
+                    break
+                seen |= nxt
+                levels.append(sorted(nxt))
+                front = sorted(nxt)
+            return levels
+        up, down = step(True), step(False)
+        return {"up": up, "down": down, "all": {start, *[x for lv in up + down for x in lv]}}
+
+    def expected(self, d):
+        db = sqlite3.connect(REGRESSION)
+        try:
+            group = dict(db.execute('SELECT "id", "group_id" FROM design_node'))
+            groups = sorted({r[0] for r in db.execute('SELECT "id" FROM design_group')} | set(group.values()))
+            edges = [(a, b) for a, b in db.execute('SELECT "from_node", "to_node" FROM edge') if a in group and b in group]
+            case = next(r[0] for r in db.execute('SELECT DISTINCT "case_id" FROM design_case ORDER BY "case_id"') if r[0] != "case_template")
+            loops = [(l["id"], l["block"], l.get("settles") or []) for l in json.loads(dict(db.execute('SELECT "key", "value" FROM meta')).get("loops") or "[]")]
+            for nid, content in db.execute('SELECT "id", "content" FROM design_node'):
+                for row in (json.loads(content).get("body") or {}).get("loop") or []:
+                    settles = json.loads(row[1]) if isinstance(row[1], str) else (row[1] or [])
+                    if not any(l[0] == row[0] and l[1] == nid for l in loops):
+                        loops.append((row[0], nid, settles))
+            edited = json.loads(db.execute('SELECT "content" FROM design_node WHERE "id" = ?', (self.EDIT["node"],)).fetchone()[0])
+        finally:
+            db.close()
+        cells, inside = {}, 0
+        for a, b in edges:
+            k = f"{group[a]}>{group[b]}"
+            cells[k] = cells.get(k, 0) + 1
+            inside += group[a] == group[b]
+        # the colours: health.py on the design, for the case the screen opens on, with the runs that judge it (the page opens the same)
+        import evidence_files
+        (d / "evidence.json").write_text(json.dumps(evidence_files.bundle([case])))
+        (d / "a").mkdir()
+        shutil.copy(REGRESSION, d / "a" / "design.tndb")
+        base = self.health(d / "a", case)
+        hof = {n["id"]: n["health"] for n in base["nodes"]}
+        colours = {}
+        for a, b in edges:
+            k = f"{group[a]}>{group[b]}"
+            colours[k] = self.worst(colours.get(k), hof.get(b))
+        # a group's node N2: the group with the most wires inside it
+        g = max(groups, key=lambda x: (cells.get(f"{x}>{x}", 0), x))
+        ids = sorted(n for n, x in group.items() if x == g)
+        gcells = {}
+        for a, b in edges:
+            if group[a] == g and group[b] == g:
+                gcells[f"{a}>{b}"] = gcells.get(f"{a}>{b}", 0) + 1
+        node_n2 = {"id": g, "nodes": ids, "cells": gcells, "inside": sum(gcells.values()),
+                   "comeIn": sum(1 for a, b in edges if group[b] == g and group[a] != g), "goOut": sum(1 for a, b in edges if group[a] == g and group[b] != g)}
+        # the graph of the settling time, in the case the screen opens on
+        g3 = self.around(edges, group, self.GRAPH, 3)
+        among = lambda c, s: c["id"] in s or c.get("achieved") in s or c.get("requirement") in s
+        graph = {"node": self.GRAPH, "group": group[self.GRAPH],
+                 "levels": {str(k): {kk: v for kk, v in self.around(edges, group, self.GRAPH, k).items() if kk != "all"} for k in (3, 1)},
+                 "closures3": sorted(c["id"] for c in base["closures"] if among(c, g3["all"])),
+                 "loops3": sorted(l[0] for l in loops if l[1] in g3["all"] or any(x in g3["all"] for x in l[2]))}
+        # the test value: health.py on the design and on a copy with the value written into it, in the edit's case
+        X = self.EDIT
+        before = base if X["case"] == case else self.health(d / "a", X["case"])
+        for row in edited["body"]["content"]:
+            if row[0] == X["section"] and row[1] == X["field"]:
+                row[2] = X["value"]
+        (d / "b").mkdir()
+        shutil.copy(REGRESSION, d / "b" / "design.tndb")
+        db = sqlite3.connect(d / "b" / "design.tndb")
+        db.execute('UPDATE design_node SET "content" = ? WHERE "id" = ?', (json.dumps(edited), X["node"]))
+        db.commit()
+        db.close()
+        after = self.health(d / "b", X["case"])
+        bn = {n["id"]: n for n in before["nodes"]}
+        moved = sorted(n["id"] for n in after["nodes"] if n["id"] != X["node"] and n["id"] in bn
+                       and (bn[n["id"]]["health"] != n["health"] or bn[n["id"]]["value"] != n["value"]))
+        bc = {c["id"]: c for c in before["closures"]}
+        cmoved = sorted(c["id"] for c in after["closures"] if c["id"] not in bc
+                        or any(bc[c["id"]].get(k) != c.get(k) for k in ("answer", "verdict", "why")))
+        hit = set(moved) | {X["node"]}
+        e3 = self.around(edges, group, X["node"], 3)
+        edit = {"case": X["case"], "node": X["node"], "field": f"{X['section']}.{X['field']}", "value": X["value"], "nodes": moved, "closures": cmoved,
+                "cells": sorted({f"{group[a]}>{group[b]}" for a, b in edges if b in hit}),
+                "graphMoved": sorted(hit & e3["all"]),
+                "graphClosures": sorted(c["id"] for c in before["closures"] if among(c, e3["all"]))}
+        return {"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "groups": len(groups), "total": len(edges), "inside": inside, "cells": cells, "colourCase": case,
+                "colours": colours, "group": node_n2, "graph": graph, "edit": edit}
+
+    def test_the_n2s_the_graph_and_the_impact_overlay(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            (d / "expect.json").write_text(json.dumps(self.expected(d)))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "connections.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-4000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+            self.assertIn("connections: 6 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class LearnBrowser(unittest.TestCase):
+    """3.0, stage C4 (docs/PLAN_3_0.md §5 C4): the Learn screen -- the gap count (the nodes with no explanation written, the Learn
+    rows not written: the owner's answer), every node rendered in four parts, sources in IEEE style, a LaTeX relation typeset by
+    the vendored KaTeX, the generated Rust and MATLAB, the test vectors' pass count and the scenarios that use a node directly (the
+    owner's answer); judged by tests/browser/learn.test.mjs. Every expected value is read here with sqlite, tomllib, the
+    repository's translator (design/js/pcode_cli.mjs) and the flight algorithms' vectors file, never from the page's code."""
+
+    LATEX = r"t_s = \frac{4}{\zeta \omega_n}"
+    RELATION = "gc_2"                                   # the settling time: a relation, its source and a closure
+    GENERATED = ["gc_2", "act_cmg_axes"]                # pseudocode of one module, no uses
+    # the catalogue's sources the screen cites, in IEEE style as a person writes them from design/js/node_catalog.js
+    IEEE = {"ogata2010": "K. Ogata, Modern Control Engineering, 5th ed.",
+            "markley2014": "F. L. Markley and J. L. Crassidis, Fundamentals of Spacecraft Attitude Determination and Control.",
+            "schwartz2003": "J. L. Schwartz, M. A. Peck, and C. D. Hall, Historical Review of Air-Bearing Spacecraft Simulators.",
+            "wertz1978": "J. R. Wertz, Ed., Spacecraft Attitude Determination and Control."}
+
+    @staticmethod
+    def gap(v):
+        return v is None or str(v).strip() in ("", "[]", "{}", "null")
+
+    @staticmethod
+    def cli(*args):
+        r = subprocess.run([NODE, str(ROOT / "design" / "js" / "pcode_cli.mjs"), *args], capture_output=True, text=True, check=True)
+        return json.loads(r.stdout)
+
+    def expected(self, d):
+        import tomllib
+        learn = tomllib.loads((ROOT / "design" / "schema.toml").read_text())["learn"]
+        db = sqlite3.connect(REGRESSION)
+        groups = [g for (g,) in db.execute('SELECT "id" FROM design_group ORDER BY "id"')]
+        nodes = {i: (g, json.loads(c)["body"]) for i, g, c in db.execute('SELECT "id", "group_id", "content" FROM design_node')}
+        lines = [(c, k, n) for c, k, n in db.execute('SELECT "case_id", "key", "node" FROM design_case') if n]
+        scen = [json.loads(b if isinstance(b, str) else b.decode()) for (b,) in
+                db.execute("SELECT \"body\" FROM engine_input WHERE \"path\" LIKE 'data/scenarios/%.json'")]
+        db.close()
+
+        def value(body, key):
+            sec, _, fld = key.partition(".")
+            v = None
+            for r in body.get("content") or []:
+                if r[0] == sec and (r[1] or "") == fld:
+                    v = r[2]
+            return v
+
+        def content(body, key):
+            return value(body, key)
+
+        node_gaps, chapters = {}, {g: {"ids": [], "unexplained": 0, "gaps": 0} for g in groups}
+        for i, (g, b) in nodes.items():
+            n = sum(1 for r in learn if (not b.get("fixture")) if r["type"] == "fixtures") + \
+                sum(1 for r in learn if r["type"] != "fixtures" and self.gap(value(b, r["key"])))
+            node_gaps[i] = n
+            unexp = not any(r[0] == "explain" and not self.gap(r[2]) for r in b.get("content") or [])
+            c = chapters.setdefault(g, {"ids": [], "unexplained": 0, "gaps": 0})
+            c["ids"].append(i)
+            c["gaps"] += n
+            c["unexplained"] += unexp
+
+        # Learn: the relation and its sources, in the order the screen numbers them
+        g, b = nodes[self.RELATION]
+        order = [content(b, "relation.source"), content(b, "value.source"), *json.loads(content(b, "sources.cited") or "[]")]
+        refs = list(dict.fromkeys(x for x in order if x))
+        relation = {"node": self.RELATION, "chapter": g, "expression": content(b, "relation.expression"), "refs": [self.IEEE[x] for x in refs]}
+        multi = next(((i, s) for i, (g2, b2) in sorted(nodes.items()) for s in json.loads(content(b2, "sources.cited") or "[]")
+                      if s in ("markley2014", "schwartz2003", "wertz1978")), None)
+        refs_multi = {"node": multi[0], "chapter": nodes[multi[0]][0], "text": self.IEEE[multi[1]]} if multi else None
+
+        # a copy of the design whose relation is written in LaTeX too
+        shutil.copy(REGRESSION, d / "latex.tndb")
+        db = sqlite3.connect(d / "latex.tndb")
+        doc = json.loads(db.execute('SELECT "content" FROM design_node WHERE "id" = ?', (self.RELATION,)).fetchone()[0])
+        doc["body"]["content"].append(["relation", "latex", self.LATEX, "a test row"])
+        db.execute('UPDATE design_node SET "content" = ? WHERE "id" = ?', (json.dumps(doc), self.RELATION))
+        db.commit()
+        db.close()
+
+        # Algorithm: the translator's Rust and MATLAB for the node's own module
+        generated = []
+        for i in self.GENERATED:
+            g, b = nodes[i]
+            row = next(r for r in b["content"] if r[0] == "code" and r[1] == "pseudocode")
+            f = d / "pc" / i / (row[3] or "n.pc").split(" ")[0].split(":")[-1].split("/")[-1]
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(row[2])
+            sig = self.cli("signatures", str(f))
+            mod = sig[0]["module"]
+            rust = {p: t for p, t in self.cli("rust", str(f)).items() if p == f"src/{mod}.rs"}
+            matlab = {p: t for p, t in self.cli("matlab", str(f)).items() if p.startswith(f"+{mod}/")}
+            generated.append({"node": i, "chapter": g, "rust": rust, "matlab": matlab, "fn": sig[0]["name"]})
+
+        # Validate: named inputs run by the translator's interpreter (pcode_cli.mjs run), held to their tolerance; the flight
+        # algorithms' words found, call for call, in fsw/tests/pcode_vectors.txt (which the C and Rust tests replay)
+        words = {}
+        for line in (ROOT / "fsw" / "tests" / "pcode_vectors.txt").read_text().splitlines():
+            if line.startswith("#") or not line.strip():
+                continue
+            p = line.split()
+            nx, ny = int(p[3]), int(p[4])
+            words.setdefault(" ".join(p[:3]), []).append((p[5:5 + nx], p[5 + nx:5 + nx + ny]))
+        vectors = []
+        for i, (g, b) in sorted(nodes.items()):
+            fx = b.get("fixture") or []
+            if not fx:
+                continue
+            passed, used = 0, {}
+            for f in fx:
+                ins = json.loads(f[1])
+                if isinstance(ins, list):
+                    k = used.get(f[0], 0)
+                    used[f[0]] = k + 1
+                    calls = words.get(f[0], [])
+                    passed += k < len(calls) and calls[k] == (ins, json.loads(f[2]))
+                else:
+                    row = next(r for r in b["content"] if r[0] == "code" and r[1] == "pseudocode")
+                    pf = d / "pc" / i / "n.pc"
+                    pf.parent.mkdir(parents=True, exist_ok=True)
+                    pf.write_text(row[2])
+                    sym = content(b, "code.output") or content(b, "output.symbol")
+                    fn = next(s for s in self.cli("signatures", str(pf)) if any(o["name"] == sym for o in s["outputs"]))
+                    at = [o["name"] for o in fn["outputs"]].index(sym)
+                    got = self.cli("run", str(pf), "--fn", fn["name"], "--args", json.dumps([float(ins[x["name"]]) for x in fn["inputs"]]))[at]
+                    exp, tol = float(f[2]), float(f[3] or 0)
+                    passed += abs(got - exp) <= tol * (abs(exp) if exp != 0 else 1)
+            vectors.append({"node": i, "chapter": g, "pass": passed, "total": len(fx)})
+
+        # Simulate: a case line naming the node, the flight software picking its algorithm, a requirement of its closure judged
+        closures = [(i, x[1], x[2]) for i, (g, b) in nodes.items() for x in b.get("closure") or []]
+
+        def uses(i):
+            out = set()
+            for c, k, n in lines:
+                if n == i:
+                    out |= {s["id"] for s in scen if s.get("case") == c}
+            pre = "lib_catalogue_algorithms_"
+            if i.startswith(pre):
+                out |= {s["id"] for s in scen if i[len(pre):] in ((s.get("fsw") or {}).get("algorithms") or {}).values()}
+            for cn, req, ach in closures:
+                if i in (cn, req, ach):
+                    keys = {(c, k) for c, k, n in lines if n == req}
+                    out |= {s["id"] for s in scen for m in s.get("metrics") or [] if (s.get("case"), m.get("requirement")) in keys}
+            return sorted(out)
+        line_node = sorted({n for _, _, n in lines if n in nodes})[0]
+        picks = [self.RELATION, "lib_catalogue_algorithms_lqr", line_node, "gf_6"]
+        scenarios = [{"node": i, "chapter": nodes[i][0], "ids": uses(i)} for i in picks if i in nodes]
+
+        return {"path": str(REGRESSION), "latexPath": str(d / "latex.tndb"), "latexNode": self.RELATION, "latexChapter": nodes[self.RELATION][0],
+                "latex": self.LATEX, "nodes": sorted(nodes), "unexplained": sum(c["unexplained"] for c in chapters.values()),
+                "gaps": sum(node_gaps.values()), "perNode": len(learn), "chapters": chapters, "nodeGaps": node_gaps, "relation": relation,
+                "refsMulti": refs_multi, "generated": generated, "vectors": vectors, "scenarios": scenarios}
+
+    def test_every_node_in_four_parts_with_its_gaps(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            (d / "expect.json").write_text(json.dumps(self.expected(d)))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "learn.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-4000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+            self.assertIn("learn: 8 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 class MyWorkBrowser(unittest.TestCase):
     """S8.10: who you are (a key opened with its passphrase), roles from the drive's group files, and My work, on the example
     group's drive; the expected values are read here with sqlite and from tools/health.py, never from the page's code."""
