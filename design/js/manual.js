@@ -3396,8 +3396,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"edit\"]",
-     "text": "Change anything as your own named, versioned proposal, and share it for review. This screen is being written.",
+     "text": "Change anything as your own named, versioned proposal, and share it for review.",
      "title": "Edit"
+    },
+    {
+     "target": "edit-path",
+     "text": "Choose what: a value or model, a new node, a contract, pseudocode, a case or scenario, Learn text, a requirement or budget, or something that needs code. Each reads today's design and is checked as the editors check it.",
+     "title": "I want to change…"
+    },
+    {
+     "target": "edit-impact",
+     "text": "The change, what else it reaches, and what stops it, before anything is written.",
+     "title": "What it changes"
+    },
+    {
+     "target": "edit-save",
+     "text": "Save version stamps it with your key and keeps it on this computer; Share for review writes it to the drive's proposals/ folder for the reviewer you name. After changes are asked, the next save is version 2.",
+     "title": "Save version, then share"
     }
    ],
    "with": [

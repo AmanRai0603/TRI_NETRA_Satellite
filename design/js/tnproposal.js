@@ -15,7 +15,7 @@
 import { TNDB_SCHEMA } from "./tndb_schema.js";
 import { FileRefused, checkBytes, newFileBytes } from "./tnfile.js";
 import { contentHash } from "./tncontent.js";
-import * as K from "./tnkeys.js";
+import { fingerprint, sign, verify } from "./tnkeys.js";
 
 export const AUTHOR_ROLE = "proposal author";
 export const KINDS = ["node_revision", "node_new", "contract", "case", "scenario", "learn", "requirement", "request"];
@@ -59,7 +59,7 @@ export async function problems(p) {
   if (!slug(p.author || "") || !slug(p.title || "")) out.push("the author and the title each need a letter or a digit (they name the file)");
   const k = unb64(p.author_key || "");
   if (!k || k.length !== 32) out.push("the author's key is not 32 bytes of base64");
-  else if ((await K.fingerprint(k)) !== p.author_fingerprint) out.push("the author's fingerprint is not their key's");
+  else if ((await fingerprint(k)) !== p.author_fingerprint) out.push("the author's fingerprint is not their key's");
   if (!isHex64(p.base_fingerprint)) out.push("the base design's fingerprint is not a SHA-256 in hex");
   if (!(p.version >= 1)) out.push(`version ${p.version} (versions count from 1)`);
   else if (p.version === 1 && p.previous) out.push("version 1 names a previous version");
@@ -96,8 +96,8 @@ export async function write(SQL, p, signingKey, { schema = TNDB_SCHEMA } = {}) {
   try {
     const hash = await contentHash(db, "proposal", schema);
     const st = { role: AUTHOR_ROLE, signer: p.author, revision: p.version, content_hash: hash, at: p.at, statement: statement(p) };
-    const sig = await K.sign(signingKey, st);
-    try { await K.verify(p.author_key, st, sig); } catch { throw new FileRefused(`not written: the key given is not ${p.author}'s key the proposal names`, "proposal"); }
+    const sig = await sign(signingKey, st);
+    try { await verify(p.author_key, st, sig); } catch { throw new FileRefused(`not written: the key given is not ${p.author}'s key the proposal names`, "proposal"); }
     db.run("INSERT INTO key_signature VALUES (?,?,?,?,?,?,?,?,?)", [1, st.role, st.signer, p.author_fingerprint, st.revision, st.content_hash, st.at, st.statement, sig]);
     return { bytes: db.export(), hash };
   } finally { db.close(); }
@@ -136,7 +136,7 @@ export async function read(SQL, bytes, { name = "the proposal", schema = TNDB_SC
       refuse(`the stamp is ${st.signer} as ${st.role} on version ${st.revision}, not ${p.author} as ${AUTHOR_ROLE} on version ${p.version}`);
     }
     if (str(g[2]) !== p.author_fingerprint) refuse(`the stamp is made with another key than ${p.author}'s the proposal names`);
-    try { await K.verify(p.author_key, st, str(g[7])); } catch (e) { refuse(e.message); }
+    try { await verify(p.author_key, st, str(g[7])); } catch (e) { refuse(e.message); }
     const hash = await contentHash(db, "proposal", schema);
     if (st.content_hash !== hash) refuse(`${p.author} stamped other content than this file holds (it was changed after it was stamped)`);
     return { proposal: p, hash };
