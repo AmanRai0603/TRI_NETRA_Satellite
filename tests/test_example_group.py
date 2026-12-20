@@ -29,7 +29,7 @@ class TheFixture(unittest.TestCase):
         for f in files:
             self.assertEqual([str(p) for p in tndb.check(f)], [], f.name)
         rels = sorted(FIX.glob("groups/*/releases/*.tnrel"))
-        self.assertEqual([r.parent.parent.name for r in rels], ["fdir", "fsw"])
+        self.assertEqual([r.parent.parent.name for r in rels], ["fdir", "fsw", "programme"])   # 3.0.0: the programme file, for its reviewers list
         for r in rels:
             self.assertEqual(release.check(r, rows={}), [], r.name)
 
@@ -43,7 +43,7 @@ class TheFixture(unittest.TestCase):
             self.assertEqual(s["refused"], [])
             self.assertEqual([str(p) for p in tndb.check(out)], [])
             with sqlite3.connect(out) as c:
-                self.assertEqual({r[0] for r in c.execute("SELECT id FROM design_group")}, {"fdir", "fsw"})
+                self.assertEqual({r[0] for r in c.execute("SELECT id FROM design_group")}, {"fdir", "fsw", "programme"})
                 self.assertGreaterEqual(c.execute("SELECT count(*) FROM design_node WHERE group_id = 'fdir'").fetchone()[0], 4)
                 self.assertGreaterEqual(c.execute("SELECT count(*) FROM design_case").fetchone()[0], 1)
 

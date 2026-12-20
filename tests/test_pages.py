@@ -174,7 +174,7 @@ class ShellBrowser(unittest.TestCase):
                 p.wait(timeout=10)
             sys.stdout.write(r.stdout[-4000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-            self.assertEqual(expect["drive"]["groups"], 2)
+            self.assertEqual(expect["drive"]["groups"], 3)      # fdir, fsw and (3.0.0) the programme file with its reviewers list
 
     def test_the_shell_without_the_app_still_opens_a_database_and_a_drive(self):
         with tempfile.TemporaryDirectory() as d:
@@ -310,7 +310,7 @@ class MyWorkBrowser(unittest.TestCase):
                     roles.add("stage owner")
                 mine = {n: o for n, o in owned.items() if o["owner"] == name}
                 people.append({"name": name, "key": str(EXAMPLE / "keys" / f"{name.lower().replace(' ', '_')}.tnkey"), "passphrase": passphrase,
-                               "fingerprint": reg[name][1], "roles": {"fdir": sorted(roles)},
+                               "fingerprint": reg[name][1], "roles": {"fdir": sorted(roles), **programme_roles(drive, name)},
                                "behind": [{"id": n, "group": o["group"], "health": worst[n]} for n, o in mine.items() if worst[n] in self.BEHIND],
                                "unsigned": [{"id": n, "group": o["group"]} for n, o in mine.items() if o["sealed"] not in ("", "sealed", "confirmed", "signed")],
                                "notMine": [n for n, o in owned.items() if o["owner"] != name]})
@@ -322,7 +322,8 @@ class MyWorkBrowser(unittest.TestCase):
                                    "fingerprint": json.loads(made)["fingerprint"]},
                       # S8.12b: read from the drive now; the example drive has no breakdown asked and no released design, so each says so
                       "later": [["requests", "Requests", "No breakdown asked waits for you"],
-                                ["valve", "Releases waiting at your valve", "not registered as the system engineer|Nothing waits at your valve"],
+                                # 3.0.0: Test Owner is the example drive's first design reviewer, so the baseline releases wait at his valve
+                                ["valve", "Releases waiting at your valve", "fdir 0\\.1 is sealed and not in a released design yet"],
                                 ["decisions", "Decisions due", "not registered in the programme's group as the programme manager|No decision is due"]]}
             (d / "expect.json").write_text(json.dumps(expect))
             self.assertTrue(any(p["behind"] for p in people), "the test must have work to list")
@@ -341,6 +342,26 @@ class MyWorkBrowser(unittest.TestCase):
 
 
 TNDB = ROOT / "engine" / "target" / "release" / "tndb"
+
+
+def add_reviewer(drive, key, kind="design"):
+    """3.0.0 (docs/PLAN_3_0.md D2): a person put on the drive's reviewers list (its programme file), signed by the example drive's
+    programme manager, Test Owner (tools/example_group.py): only a design reviewer on the list seals a group or releases a design."""
+    owner = (EXAMPLE / "keys" / "test_owner.tnkey").read_text()
+    row = {"name": key["name"], "kind": kind, "public_key": key["public_key"], "fingerprint": key["fingerprint"],
+           "added_at": "2026-12-07T00:00:00Z", "added_by": "Test Owner", "signature": ""}
+    r = json.loads(subprocess.run([NODE, str(ROOT / "design" / "js" / "tnkeys_cli.mjs"), "sign-reviewer", owner, "test-only owner passphrase", json.dumps(row)],
+                                  capture_output=True, text=True, check=True).stdout)
+    with sqlite3.connect(pathlib.Path(drive) / "groups" / "programme" / "programme.group.tndb") as c:
+        c.execute("INSERT INTO reviewer VALUES (?, ?, ?, ?, ?, ?, ?)", tuple(r[k] for k in ("name", "kind", "public_key", "fingerprint", "added_at", "added_by", "signature")))
+
+
+def programme_roles(drive, name):
+    """3.0.0: the roles a person holds in the drive's programme file (the example drive registers Test Owner there as its programme
+    manager, for the reviewers list), as My work shows them: {"programme": [...]} or nothing."""
+    with sqlite3.connect(pathlib.Path(drive) / "groups" / "programme" / "programme.group.tndb") as c:
+        roles = sorted(r[0] for r in c.execute("SELECT role FROM member_key WHERE name = ?", (name,)))
+    return {"programme": roles} if roles else {}
 
 
 def tndb_run(*args):
@@ -469,7 +490,7 @@ class WriteBrowser(unittest.TestCase):
         g = drive / "groups" / "power"
         self.assertTrue((g / "nodes").is_dir() and (g / "releases").is_dir())
         with sqlite3.connect(g / "power.group.tndb") as c:
-            self.assertEqual(dict(c.execute("SELECT key, value FROM meta")) | {"written_by": ""}, {"format": "group", "format_version": "2", "id": "power", "written_by": ""})
+            self.assertEqual(dict(c.execute("SELECT key, value FROM meta")) | {"written_by": ""}, {"format": "group", "format_version": "3", "id": "power", "written_by": ""})
             self.assertEqual(c.execute("SELECT id, label, lead_team FROM group_info").fetchall(), [("power", "Power", "eps")])
             self.assertEqual(c.execute("SELECT id, parent_group, subsystem_engineer, checker_required FROM group_frame").fetchall(), [("power", "fdir", "Test Owner", 0)])
             self.assertEqual(c.execute("SELECT on_block, contract_version FROM mount").fetchall(), [("lib_fsw_params_params", 1)])
@@ -671,14 +692,17 @@ class SealBrowser(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         rc, so, se = tndb_run("check-release", rel)
         self.assertEqual(rc, 0, so + se)
-        # signed with the owner's key, and the Rust side's check of the signature holds through the group's registry
+        # signed with the owner's key as a design reviewer, and the Rust side's check of the seal holds against the programme file's
+        # reviewers list (3.0.0); through the group's registry alone it does not: a seal is a reviewer's, not the group's owner's
+        rc, so, _ = tndb_run("verify-seal", rel, drive / "groups" / "programme" / "programme.group.tndb")
+        self.assertEqual((rc, so.strip()), (0, "Test Owner (design reviewer): holds"), so)
         rc, so, _ = tndb_run("verify-signature", rel, gf)
-        self.assertEqual((rc, so.strip()), (0, "1 Test Owner (subsystem engineer): holds"), so)
+        self.assertNotEqual(rc, 0, so)
         with sqlite3.connect(rel) as c:
             info = c.execute("SELECT group_id, version, sealed_by FROM release").fetchone()
             self.assertEqual(info, ("fdir", "0.2", "Test Owner"))
             sig = c.execute("SELECT role, signer, key_fingerprint FROM key_signature").fetchall()
-            self.assertEqual(sig, [("subsystem engineer", "Test Owner", json.loads((EXAMPLE / "keys" / "test_owner.tnkey").read_text())["fingerprint"])])
+            self.assertEqual(sig, [("design reviewer", "Test Owner", json.loads((EXAMPLE / "keys" / "test_owner.tnkey").read_text())["fingerprint"])])
             st = json.loads(c.execute("SELECT statement FROM signature WHERE role = 'sealed'").fetchone()[0])
             self.assertEqual((st["version"], st["notes"]["known"]), ("0.2", self.NOTES["known"]))
             mine = {i: json.loads(x) for i, x in c.execute("SELECT id, content FROM release_node")}
@@ -1526,7 +1550,7 @@ class AppDesignRoutes(unittest.TestCase):
                 want = d / "want.tndb"
                 build_design(EXAMPLE, want)
                 self.assertEqual(design_facts(out), design_facts(want))
-                self.assertEqual(j["groups"], 2)
+                self.assertEqual(j["groups"], 3)      # fdir, fsw and (3.0.0) the programme file
                 req = urllib.request.Request(url + "/v1/design/build", data=b"{}", headers={"Content-Type": "application/json"})
                 with self.assertRaises(urllib.error.HTTPError) as e:
                     urllib.request.urlopen(req, timeout=5)
@@ -1895,6 +1919,8 @@ class ReleaseBrowser(unittest.TestCase):
             c.execute("INSERT INTO member_key VALUES (?, 'programme manager', ?, ?, NULL, ?, 'Test Systems')", (pk["name"], pk["public_key"], pk["fingerprint"], at))
             c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Systems')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
             c.execute("INSERT INTO member_node VALUES ('mgm', ?, ?)", (self.PM[0], at))
+        add_reviewer(variant, sk)      # 3.0.0: the system engineer releases the design as a design reviewer
+        add_reviewer(variant, pk)      # and the programme manager seals the programme's branch as one
         with sqlite3.connect(pg / "nodes" / "mgm.node.tndb") as c:
             c.execute("UPDATE node SET author = ?", (self.PM[0],))
         self.sign(pg / "nodes" / "mgm.node.tndb", self.PM, role="programme manager", key_file=d / "pm.tnkey")
@@ -1946,6 +1972,11 @@ class ReleaseBrowser(unittest.TestCase):
         rc, so, se = tndb_run("verify-signature", path, group_file)
         self.assertEqual(rc, 0, so + se)
         self.assertIn(f"{who}: holds", so.strip().splitlines()[-1], so + se)
+
+    def sealed(self, path, drive, who):
+        """3.0.0: a released design's signature holds against the drive's reviewers list (its programme file)."""
+        rc, so, se = tndb_run("verify-seal", path, pathlib.Path(drive) / "groups" / "programme" / "programme.group.tndb")
+        self.assertEqual((rc, so.strip()), (0, f"{who} (design reviewer): holds"), so + se)
 
     def pcode(self, d, code, fn, args):
         f = d / f"{fn}.pc"
@@ -2045,7 +2076,7 @@ class ReleaseBrowser(unittest.TestCase):
             rc, so, se = tndb_run("check", rel)
             self.assertEqual(rc, 0, so + se)
             self.assertEqual(tndb.check(rel), [])
-            self.holds(rel, live / "groups" / "fdir" / "fdir.group.tndb", "Test Systems (system engineer)")
+            self.sealed(rel, live, "Test Systems")       # 3.0.0: released by a design reviewer on the programme file's list
             with sqlite3.connect(rel) as c:
                 self.assertEqual(c.execute("SELECT version, kind FROM design_release").fetchone(), (v, "released"))
                 record = c.execute('SELECT "check", result FROM integration_record').fetchall()
@@ -2177,6 +2208,8 @@ class RecoverBrowser(unittest.TestCase):
             c.execute("UPDATE group_frame SET subsystem_engineer = ?", (self.PM[0],))
             c.execute("INSERT INTO member_key VALUES (?, 'programme manager', ?, ?, NULL, ?, 'Test Systems')", (pk["name"], pk["public_key"], pk["fingerprint"], at))
             c.execute("INSERT INTO member_key VALUES (?, 'system engineer', ?, ?, NULL, ?, 'Test Systems')", (sk["name"], sk["public_key"], sk["fingerprint"], at))
+        add_reviewer(released, sk)     # 3.0.0: releasing a design again is a design reviewer's
+        add_reviewer(released, pk)
         build_design(released, released / "design.tndb")
         now = time.gmtime()
         ym = f"{now.tm_year}.{now.tm_mon}"
@@ -2244,6 +2277,11 @@ class RecoverBrowser(unittest.TestCase):
         rc, so, se = tndb_run("verify-signature", path, group_file)
         self.assertEqual(rc, 0, so + se)
         self.assertIn(f"{who}: holds", so.strip().splitlines()[-1], so + se)
+
+    def sealed(self, path, drive, who):
+        """3.0.0: a released design's signature holds against the drive's reviewers list (its programme file)."""
+        rc, so, se = tndb_run("verify-seal", path, pathlib.Path(drive) / "groups" / "programme" / "programme.group.tndb")
+        self.assertEqual((rc, so.strip()), (0, f"{who} (design reviewer): holds"), so + se)
 
     def rows(self, path, sql, params=()):
         with sqlite3.connect(path) as c:
@@ -2353,7 +2391,7 @@ class RecoverBrowser(unittest.TestCase):
         self.assertTrue(rel.is_file())
         self.assertEqual((live / "design" / "design.tnrel").read_bytes(), rel.read_bytes(), "design.tnrel is the release")
         self.assertEqual(tndb.check(rel), [])
-        self.holds(rel, live / "groups" / "fdir" / "fdir.group.tndb", f"{self.SYS[0]} (system engineer)")
+        self.sealed(rel, live, self.SYS[0])            # 3.0.0: released again by a design reviewer on the programme file's list
         self.assertTrue((live / "design" / "archive" / f"design-{second}.tnrel").is_file(), "the wrong one is archived")
         self.assertFalse((live / "design" / f"design-{second}.tnrel").exists())
         self.assertTrue((live / "design" / "archive" / f"design-{first}.tnrel").is_file(), "the good one stays archived")

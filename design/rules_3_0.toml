@@ -1,5 +1,7 @@
-# The design's rules for 2.0.0 (docs/PLAN_2_0.md S1; docs/OPERATING_2_0.md). Each becomes a check in the one
-# library (S2), run by the application at every valve, and is described for people in the operating model.
+# The design's rules for 3.0.0 (docs/PLAN_3_0.md D2; first written for 2.0.0 as design/rules_2_0.toml, docs/PLAN_2_0.md S1;
+# docs/OPERATING_2_0.md). Each becomes a check in the one library (S2), run by the application at every valve, and is
+# described for people in the operating model. 3.0.0 changed R01, R08 and R09 (open editing: anyone proposes, a reviewer
+# seals); R02, R03, R04 and R07 are unchanged.
 # `today` says what holds the rule in 1.0.0, if anything; `check` names the library check S2 builds; `at` says
 # when it is applied. An id is never reused.
 # Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
@@ -8,9 +10,9 @@ schema = "trinetra-rules/1"
 
 [[rule]]
 id = "R01"
-rule = "One writer per file: only the file's assigned writer may sign it, and integration refuses a signature from anyone the group file did not assign"
-today = "tools/group.py verify checks the author named in the node file; no keys"
-check = "signature.writer"
+rule = "Anyone may author a proposal, stamped with their own key; only a key on the programme file's reviewers list may seal a group or release a design"
+today = "3.0.0: proposals (.tnproposal) stamped by their author (trinetra-design proposal.rs, tnproposal.js); a seal or a design release refused unless a design reviewer on the list made it (keys.rs check_reviewer_seal, chain.rs verify_seal, tnkeys.js checkReviewerSeal). 2.0.0 was one writer per file"
+check = "signature.reviewer"
 at = ["save", "sign", "seal", "integrate"]
 
 [[rule]]
@@ -57,16 +59,16 @@ at = ["open", "integrate"]
 
 [[rule]]
 id = "R08"
-rule = "A parameter is changed only by the level that owns it; a level below may only ask"
-today = "none"
-check = "parameter.owner"
+rule = "A parameter is changed only by a reviewer accepting a proposal that changes it; anyone else may only propose"
+today = "3.0.0: a change reaches the design only through a sealed release, and only a design reviewer seals (R01); 2.0.0 said the level that owns it"
+check = "parameter.reviewer"
 at = ["save", "seal", "integrate"]
 
 [[rule]]
 id = "R09"
-rule = "Every valve's owner controls what passes it: a group's release joins today's design only when sealed by its subsystem engineer; a design is released only by the system engineer"
-today = "the lead's seal; the developer's merge"
-check = "valve.owner"
+rule = "A reviewer controls every valve: a group's release joins today's design only when sealed by a design reviewer on the reviewers list; a design is released only by a design reviewer; code is merged only by a code reviewer"
+today = "3.0.0: the seal and the design release signed as design reviewer and checked against the programme file's list (seal_edit.js, release_edit.js); 2.0.0 said the group's subsystem engineer and the system engineer"
+check = "valve.reviewer"
 at = ["seal", "release"]
 
 [[rule]]
