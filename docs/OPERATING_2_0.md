@@ -1,5 +1,9 @@
 # How 2.0.0 operates
 
+> **Superseded by [`OPERATING_3_0.md`](OPERATING_3_0.md) (3.0.0).** This page is kept unchanged as the record of
+> how 2.0.0 shipped: S8's done-when ledger (`tools/done_when.py`) reads its §11, §7, §8 and §4, and the code cites it
+> by section. The 3.0.0 page keeps the same section numbers.
+
 > **Answer first.** On 2.0.0, everyone has one application and one shared drive, **Trinetra Database**. Each
 > person looks after their own part of the design database in it every day. Everyone sees how everyone's latest
 > work fits together in **today's design**, which is rebuilt from the drive whenever they open it.
