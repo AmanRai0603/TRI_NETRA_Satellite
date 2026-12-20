@@ -86,15 +86,28 @@ class Programs(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def test_on_windows_the_app_carries_its_name(self):
+    def test_on_windows_the_app_carries_its_name_and_tndb_is_there(self):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        try:
+            (tmp / "bin").mkdir()
+            for p in ("adcs.exe", "trinetra-app.exe", "tndb.exe"):
+                (tmp / "bin" / p).write_bytes(b"MZ" + p.encode())
+            v, progs, n = kit.build(tmp / "kit", bin_dir=tmp / "bin")
+            self.assertEqual(progs, ["adcs.exe", "TRI-NETRA ADCS.exe", "tndb.exe"])
+            self.assertTrue((tmp / "kit" / "TRI-NETRA ADCS.exe").is_file())
+            self.assertEqual((tmp / "kit" / "tndb.exe").read_bytes(), b"MZtndb.exe")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_a_windows_kit_without_tndb_is_refused(self):
         tmp = pathlib.Path(tempfile.mkdtemp())
         try:
             (tmp / "bin").mkdir()
             for p in ("adcs.exe", "trinetra-app.exe"):
                 (tmp / "bin" / p).write_bytes(b"MZ")
-            v, progs, n = kit.build(tmp / "kit", bin_dir=tmp / "bin")
-            self.assertEqual(progs, ["adcs.exe", "TRI-NETRA ADCS.exe"])
-            self.assertTrue((tmp / "kit" / "TRI-NETRA ADCS.exe").is_file())
+            with self.assertRaises(SystemExit) as e:
+                kit.build(tmp / "kit", bin_dir=tmp / "bin")
+            self.assertIn("tndb.exe does not exist", str(e.exception))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

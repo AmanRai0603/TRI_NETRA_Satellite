@@ -75,7 +75,8 @@ trinetra.which('aero_torque')                         % the node (and its releas
 - The programs are found as `$TNDB_BIN` / `$ADCS_BIN`, else `bin/<system>/` here (the release's zip carries
   `windows-x86_64`, `linux-x86_64`, `macos-arm64` and `macos-x86_64`: unzip it and it runs, nothing to set), else `bin/`
   here (an install's), else the repository's
-  `engine/target/release/` (`cargo build --release -p trinetra-design -p adcs-cli` in `engine/`).
+  `engine/target/release/` (`cargo build --release -p trinetra-design -p adcs-cli` in `engine/`). The Windows kit
+  carries `adcs.exe` and `tndb.exe` too: `setenv('ADCS_BIN', ...)` and `setenv('TNDB_BIN', ...)` can name a kit's.
 
 Until the switch, the committed path stays as it was: `asils.run('nadir_hold_ais', 'cases/ais_3u.csv')` flies the
 copies committed here (`data/`, `cases/`, `+asils/+models`, `+relations`, `+alg`, `+pc`). The two give the same run bit
