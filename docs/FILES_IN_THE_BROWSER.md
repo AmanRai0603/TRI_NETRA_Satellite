@@ -48,6 +48,7 @@ file in Drive, Manage versions).
 | Undo | temporary triggers (`installUndo`) | Each change records the SQL that undoes it ([sqlite.org/undoredo](https://sqlite.org/undoredo.html)); reals come back exactly |
 | The component set | `design/js/tn_ui.js`, `design/css/tn.css` | Buttons, fields, banners, badges, tables, dialogs, toasts, the page shell; light and dark, phone width. Pages make no controls or styles of their own |
 | The fonts | `design/vendor/fonts` (Inter, JetBrains Mono, SIL OFL 1.1) | Inlined into each page |
+| The equations | `design/vendor/katex` (KaTeX 0.16.11, MIT, pinned by SHA-256 in `design/vendor/VENDOR.toml`) | The Learn screen typesets a node's `relation.latex` with it (3.0.0 C4); its fonts are inlined as woff2 only |
 | The page builder | `tools/pages.py build` / `check` | Inlines all of the above into one HTML file under `build/pages/`. Refuses an unpinned vendored file, a page with its own controls or styles, and anything loaded from an outside host. Built pages are not committed; CI builds them and the kits carry them (`pages/`) |
 
 ## How it is proven

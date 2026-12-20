@@ -55,3 +55,30 @@ external command* (seen in MATLAB R2025a). CI never caught it: the twin ran only
 **What needs a person.** Aman runs `examples/ex1_detumble_ais` in MATLAB R2025a on Windows. CI's proof is Octave
 only. MATLAB's `system()` on Windows also goes through `cmd /c`, so the same quoting applies, but only a MATLAB run
 shows it.
+
+## A2 · The twin's zip ships the engine (F2)
+
+**What was wrong.** `tools/pack_matlab.py` shipped no programs. The unzipped twin could fly nothing until you set
+`ADCS_BIN` to an engine you'd found elsewhere, and `trinetra.open` needed `TNDB_BIN` too.
+
+**What changed.**
+- `tools/pack_matlab.py --bin SYSTEM=DIR` (any number of them) puts that system's `adcs` and `tndb` in
+  `bin/<system>/` in the zip: `windows-x86_64` (`.exe`), `linux-x86_64`, `macos-arm64`, `macos-x86_64`. They are
+  executable and listed in its `MANIFEST.sha256`. An unknown system, a folder missing a program, or a system given
+  twice is refused by name. A `bin/` left in `matlab_sils/` is never packed.
+- `+asils/+util/platform.m` (new) names this computer's system the same way. `asils.util.program` looks in
+  `bin/<system>/` after `$ADCS_BIN`/`$TNDB_BIN` and before `bin/` and the repository's `engine/target/release`.
+- `startup_asils` prints where it found `adcs` and `tndb`. If it didn't find one, it prints every place it looked
+  and the one line that fixes it. On Linux and macOS it restores an executable bit an unzip tool dropped (MATLAB's
+  `unzip`).
+- `release.yml`: the `linux` and `macos` jobs build `tndb` (macOS for both arches) into their `bin-*` artifacts, as
+  `windows` does since A1. These are the release's programs, not the kits (owner's choice, 19 Dec 2026). A new job,
+  `twin-zip`, packs the zip with all four systems. `twin-zip-windows` unpacks it on `windows-latest`, with no
+  repository and no `ADCS_BIN` or `TNDB_BIN`, runs `startup_asils`, checks that the engine found is the zip's
+  `bin/windows-x86_64/adcs.exe`, and flies `detumble_ais` for 60 s. `publish` takes the zip from `twin-zip`.
+- `docs/commands.toml` (and `docs/COMMANDS.md`, regenerated) and `matlab_sils/README.md` say so.
+- Tests: `tests/test_pack_matlab.py` (the zip's `bin/`, its modes and manifest, the refusals) and the twin's
+  `t_platform`.
+
+**Assumed.** The macOS programs in the zip are the release's unsigned `bin-*` copies, as in the wheel. A Mac that
+quarantines a downloaded zip may ask before running them (`docs/FIRST_RUN.md` covers the kit's case).

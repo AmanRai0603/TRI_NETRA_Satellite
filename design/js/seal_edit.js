@@ -224,6 +224,7 @@ export async function sealState(drive, gid, groups) {
   const nodes = [];
   const names = new Set();
   try { for await (const [n, e] of (await drive.dir(`groups/${gid}/nodes`)).entries()) if (e.kind === "file" && n.endsWith(".node.tndb")) names.add(n.slice(0, -".node.tndb".length)); } catch (e) { /* no nodes folder */ }
+  const list = await reviewersOf(groups);                 // 3.0.0: a design reviewer's signature on a node checks against it (D4)
   const reads = new Map();                                // node -> [{ group, node }] that read it, across the drive
   for (const x of groups) {
     for (const n of x.nodes) {
@@ -239,7 +240,7 @@ export async function sealState(drive, gid, groups) {
     if (!l) { nodes.push({ id: n.id, present: false }); continue; }
     try {
       const author = text(l.query("SELECT author FROM node")[0]?.[0]);
-      nodes.push({ id: n.id, present: true, author, writer: nodeWriter(g, n.id, author), sigs: await signaturesOf(l, g), reqs: contractRequests(l),
+      nodes.push({ id: n.id, present: true, author, writer: nodeWriter(g, n.id, author), sigs: await signaturesOf(l, g, list), reqs: contractRequests(l),
         outputs: contractOf(l).outputs, held: await drive.holder(path, `${n.id}.node.tndb`) });
     } finally { l.close(); }
   }
@@ -290,8 +291,11 @@ export function sealImpact(state, owner, form) {
     const holding = n.sigs.filter((s) => s.ok);
     if (!n.sigs.length) add("block", `${n.id} is not signed: nobody has signed it; ${w} signs it first.`);
     else if (!holding.length) { const last = n.sigs.at(-1); add("block", `${n.id} is behind: ${last.signer} signed revision ${last.revision} and the node has changed since; ${w} signs it again.`); }
-    else if (!holding.some((s) => s.signer === n.writer && s.role !== CHECKER_ROLE)) add("block", `${n.id} is signed by ${holding.map((s) => s.signer).join(", ")}, not by its node engineer ${w}.`);
-    if (g.frame.checker && holding.length && !holding.some((s) => s.role === CHECKER_ROLE && s.signer !== n.writer)) add("block", `${g.id} asks for a checker: ${n.id} waits for a checker's signature.`);
+    // 3.0.0 (D4, the owner's decision of 20 Dec 2026): a node an accepted proposal changed is signed by the design reviewer who
+    // accepted it, in place of its node engineer and its checker
+    const byReviewer = holding.some((s) => s.role === DESIGN_REVIEWER);
+    if (holding.length && !byReviewer && !holding.some((s) => s.signer === n.writer && s.role !== CHECKER_ROLE)) add("block", `${n.id} is signed by ${holding.map((s) => s.signer).join(", ")}, not by its node engineer ${w}.`);
+    if (g.frame.checker && holding.length && !byReviewer && !holding.some((s) => s.role === CHECKER_ROLE && s.signer !== n.writer)) add("block", `${g.id} asks for a checker: ${n.id} waits for a checker's signature.`);
     for (const r of n.reqs.filter((x) => x.state === "open")) add("block", `${n.id} has not acknowledged the contract of ${r.node}.${r.output} (version ${r.version}): ${w} acknowledges it on the node's page.`);
   }
   for (const e of state.extra) add("block", `groups/${g.id}/nodes/${e}.node.tndb is in the folder but is no node of ${g.id}: its group file does not list it.`);
@@ -308,7 +312,7 @@ export function sealImpact(state, owner, form) {
     add(other.length ? "warn" : "info", `${m.node}.${m.output} moves: ${m.was} in ${state.previous.version}, ${m.now} now; read by ${m.readers.map((r) => `${r.node} (${r.group})`).join(", ") || "no node"}${other.length ? `; the subsystem engineers of ${other.join(", ")} see it in their My work` : ""}.`);
   }
   if (!out.some((i) => i.level === "block")) {
-    add("info", `Writes groups/${g.id}/releases/${g.id}-${v}.tnrel (${state.nodes.length} nodes, every one signed by its engineer), signed with your key, and nothing else. Today's design is built from the newest sound release of each group: ${g.id} ${v} joins it when it is rebuilt.`);
+    add("info", `Writes groups/${g.id}/releases/${g.id}-${v}.tnrel (${state.nodes.length} nodes, every one signed by its engineer or by the design reviewer who accepted a proposal that changed it), signed with your key, and nothing else. Today's design is built from the newest sound release of each group: ${g.id} ${v} joins it when it is rebuilt.`);
   }
   return out;
 }

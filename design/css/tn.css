@@ -153,6 +153,15 @@ textarea.tn-input { min-height: 72px; resize: vertical; }
 .tn-n2-unproven, .tn-n2-none { background: var(--chip); }
 .tn-n2-moved { outline: 3px dashed var(--bad); outline-offset: -3px; }
 
+/* 3.0.0 C4: the Learn screen */
+.tn-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 8px; margin: 4px 0; border-left: 3px dashed var(--warn); color: var(--dim); }
+.tn-gaps { margin-top: 8px; }
+.tn-learn-row h4 { margin: 12px 0 4px; }
+.tn-prose { white-space: pre-wrap; }
+.tn-math { overflow-x: auto; padding: 4px 0; }
+.tn-refs { padding-left: 2em; }
+.tn-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .tn-side { grid-template-columns: minmax(0, 1fr); } }
 .tn-impact { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .tn-impact li { font-size: 14px; }
 .tn-checks { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; max-height: 220px; overflow: auto; }

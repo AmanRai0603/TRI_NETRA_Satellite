@@ -47,6 +47,18 @@ Connections (under Learn) draws the open design's wires. A wire runs from the no
 - **A node's graph.** Pick a node: the nodes up to 3 wires upstream (what it reads) and downstream (what reads it), with the closures and loops among them. Choose 1, 2 or 3 levels; pick a box to move to that node, or open its page.
 - **The impact of a test value.** Type a node's key, pick one of its fields and type a value, then **Work it out**. The design is worked out with that value, as the node editor's live view does; every node and closure it moves is listed and marked on the N2s and the graph. Nothing is written. **Clear the overlay** takes the marks away.
 
+## Learn: the design as chapters
+
+Learn (the first group on the rail) reads the open design as a book: one chapter for each group, one section for each node, in tree order (a node under the block it sits under). The line at the top counts what is not written yet: the nodes with no explanation, and the Learn rows not written across every node. Each chapter and each node gives its own count.
+
+- **Learn.** What a node's Learn rows hold (design/schema.toml): the explanation, what has to be true, where it is valid, the relation (typeset when it is written in LaTeX), its derivation, and its sources, numbered and cited in IEEE style.
+- **Algorithm.** The node's pseudocode beside the C, Rust and MATLAB the translator generates from it: the same translator the repository's tools run, for the node's own module. If the translator stops, it says so.
+- **Validate.** The node's test vectors, run here in the interpreter, each pass or fail. The flight algorithms' vectors are held bit for bit, as the C and Rust tests hold them. Then its results table.
+- **Simulate.** The scenarios that use the node directly: one whose case has a line naming it, whose flight software picks its algorithm, or which judges a requirement of a closure it is in. **Run** and **Visualise** open those screens.
+- **A gap.** A row not written shows *not written yet — propose it*. **propose it** opens the Edit screen, with the node and the row handed to it.
+
+Previous and Next walk every node of the design in this order. **Open its page** opens the node's own page.
+
 ## Installed, or as a page
 
 | | installed | as a page, with nothing installed |
