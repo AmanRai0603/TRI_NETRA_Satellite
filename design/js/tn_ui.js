@@ -289,3 +289,15 @@ export function checks(label, options, { testid = "", values = [], onChange = nu
   const el = h("fieldset", { class: "tn-field tn-checks", "data-testid": testid || null }, h("legend", {}, label), boxes.map(([, l]) => l), help ? h("div", { class: "tn-help" }, help) : null);
   return { el, get values() { return boxes.filter(([b]) => b.checked).map(([b]) => b.value); } };
 }
+
+/** A slider over whole steps (3.0, B5: the Visualise screen's one time slider): { el, input, value, set(v) }. onInput(v) as it moves. */
+export function slider(label, { min = 0, max = 100, step = 1, value = 0, help = "", testid = "", onInput = null } = {}) {
+  const id = `tn-f${++fieldSeq}`;
+  const input = h("input", { id, type: "range", class: "tn-input tn-range", min, max, step, "data-testid": testid || null, oninput: onInput ? (e) => onInput(Number(e.target.value)) : null });
+  input.value = String(value);
+  const el = h("div", { class: "tn-field" }, h("label", { for: id }, label), input, help ? h("div", { class: "tn-help" }, help) : null);
+  return { el, input, get value() { return Number(input.value); }, set(v) { input.value = String(v); input.dispatchEvent(new Event("input", { bubbles: true })); } };
+}
+
+/** An SVG element (3.0, B5: a figure drawn in the page): svg("svg", { viewBox }, svg("path", { d }), ...). */
+export function svg(tag, attrs = {}, ...kids) { return s(tag, attrs, ...kids); }
