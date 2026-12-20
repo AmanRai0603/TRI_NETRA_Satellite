@@ -6,6 +6,8 @@
 
 A kit holds:
   adcs[.exe]                      the engine's command line
+  tndb.exe                        (Windows) the design library's command, which the MATLAB twin runs to open a
+                                  design (trinetra.open: point TNDB_BIN at it)
   TRI-NETRA ADCS[.exe]            the desktop app (when it was built)
   data/, cases/                   the scenarios, products, parts, algorithms, campaigns and cases
   design.tndb                     the design database, which holds the same cases and inputs: the
@@ -30,6 +32,8 @@ from common import ROOT, write_text
 
 MS = ROOT / "matlab_sils"
 PROGRAMS = ["adcs", "trinetra-app"]
+# the Windows kit also carries the design library's command, for the MATLAB twin on Windows (docs/PLAN_3_0.md A3)
+WINDOWS_PROGRAMS = ["tndb"]
 # on Windows the desktop app carries its name, so a double-click on it is the whole of starting it
 WINDOWS_NAME = {"trinetra-app": "TRI-NETRA ADCS"}
 
@@ -81,7 +85,7 @@ def build(out, bin_dir=None, files_only=False):
     progs = []
     if not files_only:
         exe = ".exe" if (bin_dir / "adcs.exe").exists() else ""
-        for p in PROGRAMS:
+        for p in PROGRAMS + (WINDOWS_PROGRAMS if exe else []):
             src = bin_dir / f"{p}{exe}"
             if not src.exists():   # a kit without one of its programs is not a kit
                 sys.exit(f"{src} does not exist: build the engine and the app first (cargo build --release in engine/)")
