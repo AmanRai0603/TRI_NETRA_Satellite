@@ -19815,10 +19815,10 @@ async function libraryTab(ctx, box) {
     { label: "Used by", render: used }], rows, { testid: "lib-table" });
 
   const cmp = h("div", { "data-testid": "lib-compare" });
-  const slotPick = choice("Slot", slots.map((s) => [s, s]), { value: slots.includes("detumble") ? "detumble" : slots[0], testid: "lib-slot", onChange: () => prefill() });
-  const scenPick = choice("Scenario", scens.map((s) => [s.id, `${s.id} -- ${s.label || ""}`]), { testid: "lib-scenario", onChange: () => prefill(true) });
+  const slotPick = choice("Slot", slots.map((s) => [s, s]), { value: slots.includes("detumble") ? "detumble" : slots[0], testid: "lib-slot", help: "the slot whose algorithms are compared", onChange: () => prefill() });
+  const scenPick = choice("Scenario", scens.map((s) => [s.id, `${s.id} -- ${s.label || ""}`]), { testid: "lib-scenario", help: "the scenario each algorithm flies; the slot's trade names one", onChange: () => prefill(true) });
   const casePick = field("Case", { value: "", testid: "lib-case", mono: true, help: "blank: the scenario's own" });
-  const fsw = choice("Flight software", [["rust", "Rust"], ["c", "C"]], { value: "rust", testid: "lib-fsw" });
+  const fsw = choice("Flight software", [["rust", "Rust"], ["c", "C"]], { value: "rust", testid: "lib-fsw", help: "the flight software that flies each: the Rust or the C build" });
   const dur = field("Fly for [s]", { value: "", testid: "lib-duration", help: "blank: the scenario's duration" });
   const chan = field("Overlay", { value: "rate", testid: "lib-channel", mono: true, help: "rate (the body rate's magnitude), or a channel of channels.csv such as q_w" });
   const note = h("p", { class: "tn-help", "data-testid": "lib-trade" });
