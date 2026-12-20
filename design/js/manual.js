@@ -3167,8 +3167,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"connections\"]",
-     "text": "Every node and wire as a picture: the groups' N2, a group's node N2, a node's graph up and down, and a change's impact drawn over them. This screen is being written.",
+     "text": "How the design's nodes are wired: a wire runs from the node that gives a value to the node that reads it.",
      "title": "Connections"
+    },
+    {
+     "target": "conn-case",
+     "text": "The colours and the impact are worked out in this case, as Explore, Health works them out. Runs opened there are used here too.",
+     "title": "The case"
+    },
+    {
+     "target": "conn-n2",
+     "text": "A row is the group the wires leave, a column the group they reach; each cell counts the wires, coloured by the worst health of the nodes they feed. Pick a group for its node N2, then a node for its graph.",
+     "title": "The group N2"
+    },
+    {
+     "target": "conn-edit-node",
+     "text": "Type a value for one field of one node and work it out: every node and closure it moves is marked on the N2s and the graph. Nothing is written.",
+     "title": "A test value"
     }
    ],
    "with": [
