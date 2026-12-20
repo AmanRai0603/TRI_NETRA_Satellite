@@ -3,7 +3,8 @@ drive converted from the repository's design (tools/convert_2_0.py, laid out as 
 built from it (tools/design_build.py), so the page opens the drive with nothing installed; no 1.0 page and no 1.0 folder.
 And the Drive folder check (--verify, docs/TECHNICAL_ROADMAP.md D0): a folder equal to its manifest passes; a missing file,
 a changed app, a conflict copy, a file that must not be there, a stray file and a damaged design file are each named; a
-design file changed by people is a note, not a problem, unless the check is of a first upload.
+design file changed by people is a note, not a problem, unless the check is of a first upload. On 3.0.0 (docs/PLAN_3_0.md D6)
+the pack adds proposals/ with its NOTE.txt and 3.0.0's guides, and a proposal written there is a note.
 
 That the packed page opens the packed drive in a browser is tests/test_pages.py ShellBrowser.
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
@@ -42,7 +43,7 @@ class Pack(unittest.TestCase):
     def test_it_holds_the_application_and_a_2_0_drive_and_nothing_of_1_0(self):
         top = sorted(p.name for p in self.out.iterdir())
         self.assertEqual(top, ["MANIFEST.json", "START HERE.txt", "apps", "cases", "daily", "design", "design.tndb", "groups", "guides",
-                               "integration", "issues", "readable", "results"])
+                               "integration", "issues", "proposals", "readable", "results"])
         self.assertEqual(sorted(p.name for p in (self.out / "apps").iterdir()), ["TRI-NETRA.html"])
         for old in ("Apps", "Design", "Guides", "README.txt"):
             self.assertFalse((self.out / old).exists(), old)
@@ -84,6 +85,20 @@ class Pack(unittest.TestCase):
         self.assertEqual(self.man["built_from"], "test")
         self.assertEqual(drive_pack.verify(self.out, self.man, first_upload=True), ([], []))
         self.assertEqual(drive.verify(self.out, first_upload=True), [])          # the drive's own check reads the same manifest
+
+    def test_it_holds_proposals_and_the_3_0_guides(self):
+        self.assertEqual(sorted(p.name for p in (self.out / "proposals").iterdir()), ["NOTE.txt"])
+        note = (self.out / "proposals" / "NOTE.txt").read_text()
+        for want in ("proposals/<id>/", ".tnproposal", "review_<n>.json", "status.json", "Everyone may write", "ever deleted", "design reviewer"):
+            self.assertIn(want, note)
+        for name in drive_pack.GUIDES_3_0 + ["OPERATING_2_0.md"]:
+            self.assertTrue((self.out / "guides" / name).is_file(), name)
+        roles = {f["path"]: f["role"] for f in self.man["files"]}
+        self.assertEqual(roles["proposals/NOTE.txt"], "readme")
+        self.assertEqual(roles["guides/OPERATING_3_0.md"], "guide")
+        t = (self.out / "START HERE.txt").read_text()
+        for want in ("proposals/", "Edit screen", "Review screen", "reviewers list", "only reviewers"):
+            self.assertIn(want, t)
 
     def test_start_here_says_how_to_open_it(self):
         t = (self.out / "START HERE.txt").read_text()
@@ -132,9 +147,12 @@ class Verify(unittest.TestCase):
         (self.d / "groups" / "g" / "releases" / "g-0.2.tnrel").write_bytes(b"")
         (self.d / "daily").mkdir()
         (self.d / "daily" / "design-2026-12-11.daily.tnrel").write_bytes(b"")
+        (self.d / "proposals" / "p-202612201200-0a1b2c3d").mkdir(parents=True)
+        (self.d / "proposals" / "p-202612201200-0a1b2c3d" / "ada_drag_v1.tnproposal").write_bytes(b"")
+        (self.d / "proposals" / "p-202612201200-0a1b2c3d" / "status.json").write_text("{}")
         p, notes = self.problems()
         self.assertEqual(p, [])
-        self.assertEqual(len(notes), 2, notes)
+        self.assertEqual(len(notes), 4, notes)
 
     def test_a_design_file_edited_by_people_is_a_note_unless_first_upload(self):
         f = self.d / "groups" / "g" / "nodes" / "x.node.tndb"

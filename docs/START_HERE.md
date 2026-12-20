@@ -82,6 +82,30 @@ pinned (`adcs results pin <run>`); `TRINETRA_RETENTION_DAYS` changes that (0 kee
 From the Python package the command is `trinetra-adcs` instead of `adcs`. `COMMANDS.md`,
 beside this file, describes every command and what it reads and writes.
 
+## 5 · The shared drive, and changing the design
+
+A team keeps the design on one shared drive, **Trinetra Database**. Open it from the app (installed), or
+open `apps/TRI-NETRA.html` from it in Chrome or Edge and choose **Open a drive folder**:
+
+    Trinetra Database/
+      START HERE.txt     what the drive is, and the programme manager's key fingerprint
+      apps/              the application, installed for each computer and as a page
+      guides/            how the design is modelled and how the team works (OPERATING_3_0.md)
+      groups/<group>/    each group's design: its group file, nodes/, releases/ (sealed)
+      cases/             the shared cases and their variations
+      design/            the released design, and every earlier one in archive/
+      daily/ integration/ issues/ results/   kept by the application
+      proposals/         every proposal shared for review, one folder each
+      readable/          the design as spreadsheets (CSV)
+
+**Anyone can change anything, as a proposal.** Make a key once (it is your name on what you write),
+open **Edit** under *Change*, pick what you want to change, and **Save version**; **Share for review**
+puts it in `proposals/<id>/` on the drive. **Reviewers alone make it official**: a design reviewer
+opens it in **Review** and asks for a change, declines it, or accepts it, which signs the changed files
+and seals their group. Everyone may write in `proposals/`; the official folders (`groups/`, `design/`)
+only reviewers. How the team works is `guides/OPERATING_3_0.md` on the drive; the proposal file is
+`guides/PROPOSALS.md`.
+
 ## Your own satellite
 
 A case is one CSV file in the fixed `adcs-case/1` format, one row per value (`orbit.alt`,
