@@ -58,7 +58,27 @@ pub struct Schema {
     /// what a block's behaviour may be, and what each means (docs/SYSTEM_MODEL.md §2)
     #[serde(default)]
     pub behaviours: BTreeMap<String, String>,
+    /// the Learn rows (3.0.0, D5): every field of a node the Learn screen shows, in its order ([`content::learn_of`])
+    #[serde(default)]
+    pub learn: Vec<LearnRow>,
 }
+
+/// One Learn row: a field of a node's content (key "section.field", or "section"), the part of the Learn screen it is
+/// shown in, how its value is read, and what it is.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct LearnRow {
+    pub key: String,
+    pub part: String,
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub label: String,
+    pub about: String,
+}
+
+/// The parts of the Learn screen a row may belong to (the fourth, simulate, is found in the design, not written in a node).
+pub const LEARN_PARTS: [&str; 3] = ["learn", "algorithm", "validate"];
+/// How a Learn row's value may be read.
+pub const LEARN_TYPES: [&str; 11] = ["text", "long", "list", "pairs", "equation", "latex", "code", "source", "sources", "fixtures", "table"];
 
 /// A file this program cannot take, said by name.
 #[derive(Debug, Clone, PartialEq)]
@@ -86,6 +106,15 @@ impl Schema {
         let s: Schema = toml::from_str(text).map_err(|e| FormatError(format!("design/schema.toml: {e}")))?;
         if s.schema != SCHEMA_ID {
             return err(format!("the schema is {:?}, not {SCHEMA_ID}", s.schema));
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        for r in &s.learn {
+            if !seen.insert(r.key.as_str()) {
+                return err(format!("the Learn row {} is there twice", r.key));
+            }
+            if !LEARN_PARTS.contains(&r.part.as_str()) || !LEARN_TYPES.contains(&r.kind.as_str()) {
+                return err(format!("the Learn row {}: part {:?} (one of {}), type {:?} (one of {})", r.key, r.part, LEARN_PARTS.join(", "), r.kind, LEARN_TYPES.join(", ")));
+            }
         }
         for (kind, f) in &s.formats {
             let missing: Vec<&str> = f.tables.iter().filter(|t| !s.tables.contains_key(*t)).map(|t| t.as_str()).collect();

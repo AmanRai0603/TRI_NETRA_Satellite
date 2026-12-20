@@ -1064,6 +1064,190 @@ const TNDB_SCHEMA = {
    "version": 2
   }
  },
+ "learn": [
+  {
+   "about": "the node in one line, shown wherever it is listed",
+   "key": "explain.one_line",
+   "label": "In one line",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "the node for a new team member, in plain words",
+   "key": "explain.simply",
+   "label": "Say it simply",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "the node said exactly, as an expert would",
+   "key": "explain.real_thing",
+   "label": "The real thing",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "3.0.0: the relation worked through once with numbers, from the inputs to the answer, step by step, so a reader can repeat it",
+   "key": "explain.worked_example",
+   "label": "A worked example",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "when the answer stops being true",
+   "key": "explain.where_it_breaks",
+   "label": "Where it breaks",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "a small exercise that checks the reader understood",
+   "key": "explain.try_it",
+   "label": "Try it",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "what people often get wrong about it",
+   "key": "explain.wrong_idea",
+   "label": "A common wrong idea",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "why that idea is wrong",
+   "key": "explain.wrong_because",
+   "label": "Why it is wrong",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "two cases that differ in one thing, and what changes",
+   "key": "explain.contrast",
+   "label": "Two cases, one difference",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "something familiar that behaves the same way",
+   "key": "explain.analogy",
+   "label": "An analogy",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "where the analogy stops being true",
+   "key": "explain.analogy_breaks",
+   "label": "Where the analogy breaks",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "why it is so, down to a law, a standard or a decision",
+   "key": "explain.why_chain",
+   "label": "Why, and why, and why",
+   "part": "learn",
+   "type": "list"
+  },
+  {
+   "about": "each assumption (assumes) and when it stops being true (until)",
+   "key": "assumptions",
+   "label": "What has to be true",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "3.0.0: the range each input is valid over: input, from, to, unit, and why (the source or the limit that sets it)",
+   "key": "validity",
+   "label": "Where it is valid",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "the relation in the node's symbols, as the code computes it",
+   "key": "relation.expression",
+   "label": "The relation",
+   "part": "learn",
+   "type": "equation"
+  },
+  {
+   "about": "3.0.0: the same relation in LaTeX, for the Learn screen to typeset offline (KaTeX); it says what relation.expression says",
+   "key": "relation.latex",
+   "label": "The relation, typeset",
+   "part": "learn",
+   "type": "latex"
+  },
+  {
+   "about": "each step from the law to the relation",
+   "key": "relation.derivation",
+   "label": "The derivation, step by step",
+   "part": "learn",
+   "type": "list"
+  },
+  {
+   "about": "why this relation is the right one here",
+   "key": "relation.why",
+   "label": "Why this relation",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "what a big or a small answer means",
+   "key": "relation.how_to_read",
+   "label": "How to read the answer",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "where the relation comes from: a source id",
+   "key": "relation.source",
+   "label": "Its source",
+   "part": "learn",
+   "type": "source"
+  },
+  {
+   "about": "the source of a stated value: a source id",
+   "key": "value.source",
+   "label": "Where the value comes from",
+   "part": "learn",
+   "type": "source"
+  },
+  {
+   "about": "the sources the node rests on: source ids from the catalogue",
+   "key": "sources.cited",
+   "label": "Sources",
+   "part": "learn",
+   "type": "sources"
+  },
+  {
+   "about": "a source not in the catalogue: id, title, where (page, table, figure); 3.0.0 adds authors, venue and year, so the Learn screen can cite it in IEEE style",
+   "key": "sources.new",
+   "label": "New sources",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "the relation in pseudocode v2, from which the C, Rust and MATLAB are generated",
+   "key": "code.pseudocode",
+   "label": "The pseudocode",
+   "part": "algorithm",
+   "type": "code"
+  },
+  {
+   "about": "inputs, the expected answer, the tolerance and where the answer comes from (the node's fixture table)",
+   "key": "fixtures",
+   "label": "Test vectors",
+   "part": "validate",
+   "type": "fixtures"
+  },
+  {
+   "about": "results the node is checked against, with where they come from",
+   "key": "results.table",
+   "label": "Results",
+   "part": "validate",
+   "type": "table"
+  }
+ ],
  "schema": "trinetra-design-schema/1",
  "tables": {
   "answer": [
@@ -11526,7 +11710,47 @@ async function contentHash(db, kind, schema = TNDB_SCHEMA) {
   return hex(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", bytes)));
 }
 
-return { ENCODING, NOT_SIGNED, cell, signedTables, encode, contentHash };
+// ------------------------------------------------------------------ 3.0.0: the Learn rows (docs/PLAN_3_0.md D5)
+// Every field of a node the Learn screen (learn.js, C4) shows, from design/schema.toml [[learn]] (TNDB_SCHEMA.learn), in its
+// order; the same as content.rs learn_of. A row not written is a gap the screen names ("not written yet: propose it").
+
+/** The section and field a Learn key names in a node's content table ("assumptions" is its section, with an empty field). */
+function learnPlace(key) {
+  const i = key.indexOf(".");
+  return i < 0 ? [key, ""] : [key.slice(0, i), key.slice(i + 1)];
+}
+
+/** Whether nothing is written for a value: none, blank text, or an empty JSON list or object. */
+function isGap(value) {
+  if (value === null || value === undefined) return true;
+  const v = String(value).trim();
+  return v === "" || v === "[]" || v === "{}" || v === "null";
+}
+
+/** Every Learn row with what a node holds for it: [{ row, value, gap }]. content: the node's content rows, [section, field,
+ *  value] or { section, field, value } (a node file's table, or a design node's body.content); fixtures: the fixture table as
+ *  JSON text, or null when it has none. */
+function learnOf(content, fixtures = null, schema = TNDB_SCHEMA) {
+  const rows = (content || []).map((r) => (Array.isArray(r) ? r : [r.section, r.field, r.value]));
+  return (schema.learn || []).map((row) => {
+    let value = null;
+    if (row.type === "fixtures") value = fixtures;
+    else {
+      const [sec, fld] = learnPlace(row.key);
+      for (const [a, b, v] of rows) if (a === sec && (b || "") === fld) value = v;   // the last written holds
+    }
+    return { row, value, gap: isGap(value) };
+  });
+}
+
+/** The Learn rows of an open node file (sql.js): its content rows and its fixture table, as content.rs learn_of_node reads them. */
+function learnOfNode(db, schema = TNDB_SCHEMA) {
+  const q = (sql) => { const r = db.exec(sql); return r.length ? r[0].values : []; };
+  const names = q('SELECT "name" FROM fixture ORDER BY rowid').map((r) => String(r[0] ?? ""));
+  return learnOf(q('SELECT "section", "field", "value" FROM content ORDER BY rowid'), names.length ? JSON.stringify(names) : null, schema);
+}
+
+return { ENCODING, NOT_SIGNED, cell, signedTables, encode, contentHash, learnPlace, isGap, learnOf, learnOfNode };
 })();
 // ---- design/js/node_catalog.js
 const __m_design_js_node_catalog_js = (() => {
@@ -12105,6 +12329,7 @@ const STEPS = [
     f("explain.simply", "Say it simply", "Explain the node to a new team member in plain words.", "The explanation standard: answer first, in plain words.", "Each coil can push on Earth's field only so hard; this is how hard.", { type: "long", need: ["computed"] }),
     f("explain.one_line", "In one line", "The node in one line.", "Shown wherever the node is listed (X03).", "The largest dipole one coil makes.", { need: ["computed"] }),
     f("explain.real_thing", "The real thing", "Now say it exactly, as an expert would.", "The step from the simple picture to the precise one.", "m_max = N I A for a coil of N turns, current I, area A.", { type: "long" }),
+    f("explain.worked_example", "A worked example", "Work the relation through once with numbers: the inputs, each step, the answer.", "A reader who can repeat the numbers has understood the node (3.0.0, the Learn screen).", "N = 200 turns, I = 0.1 A, A = 0.01 m²: m = 200 × 0.1 × 0.01 = 0.2 A·m².", { type: "long" }),
     f("explain.where_it_breaks", "Where it breaks", "When does this answer stop being true?", "Every explanation says where it breaks (E20).", "Above the core's saturation the dipole no longer grows with current.", { type: "long", need: ALL }),
     f("explain.try_it", "Try it", "A small exercise the reader can do to check they understood.", "An explanation you can test is one you can trust.", "Double the turns: what happens to the dipole?", { type: "long" }),
     f("explain.wrong_idea", "A common wrong idea", "What do people often get wrong about it?", "Naming the wrong idea is how it stops spreading.", "More dipole is always better."),
@@ -12116,11 +12341,13 @@ const STEPS = [
   ] },
   { id: "theory", title: "Theory and equations", kinds: ["computed", "declared"], fields: [
     f("relation.expression", "The relation", "The relation as an equation, in the node's symbols.", "The relation is what the code computes (R01).", "m_max = n_turns * i_max * area", { equation: true, need: ["computed"], only: "computed" }),
+    f("relation.latex", "The relation, typeset", "The same relation in LaTeX, for the Learn screen to typeset (it must say what the relation says).", "Equations are read typeset; the relation above stays what the code computes.", "m_{max} = N \\, I_{max} \\, A", { only: "computed" }),
     f("relation.source", "Its source", "Where does the relation come from (a source id from the list, or a new one under Evidence)?", "Every relation cites where it comes from (S01).", "wertz1978", { need: ["computed"], only: "computed", sources: true }),
     f("relation.why", "Why this relation", "Why is this the right relation here, rather than another?", "The reason is what a reviewer checks (R01).", "Air-core coils at low current: linear in current.", { type: "long", need: ["computed"], only: "computed" }),
     f("relation.how_to_read", "How to read the answer", "What does a big or a small answer mean?", "So the answer can be used without the derivation.", "Above 0.2 A·m² the coil can reject the expected disturbances.", { type: "long", only: "computed" }),
     f("relation.derivation", "The derivation, step by step", "Each step from the law to the relation (R07).", "A derivation a reader can follow is one they can check.", "Ampère's law gives B inside the coil", { type: "list", only: "computed" }),
     f("assumptions", "What has to be true", "Each assumption: what is assumed, and when it stops being true (R06).", "An assumption without its limit is a hidden risk.", "The core is not saturated | until the current passes 0.3 A", { type: "pairs", pair: ["assumes", "until"] }),
+    f("validity", "Where it is valid", "Each input's valid range: the input, from, to, its unit, and why (the source or the limit that sets it).", "An answer used outside its range is a guess; the range says where it holds (3.0.0, the Learn screen).", "current | 0 | 0.3 | A | the core saturates above 0.3 A", { type: "pairs", pair: ["input", "from", "to", "unit", "why"] }),
   ] },
   { id: "io", title: "Inputs and output", kinds: ALL, fields: [
     f("inputs", "What it reads", "Each input: the name it has in the relation (binding), the node it reads, the quantity it must be.", "An input is a promise between two nodes (C01–C03).", "n_turns | gm_turns | Count", { type: "inputs", only: "computed" }),
@@ -12150,7 +12377,7 @@ const STEPS = [
   { id: "evidence", title: "Evidence", kinds: ALL, fields: [
     f("fixtures", "Test vectors", "Inputs, the expected answer, the tolerance, and where the answer comes from (T01–T03).", "An answer from outside the code is what makes a node confirmed.", "", { type: "fixtures", only: "computed" }),
     f("sources.cited", "Sources", "The sources the node rests on (ids from the list).", "Every claim traces to a source (S01).", "wertz1978", { type: "multi", choices: CATALOG.sources.map((s) => s[0]) }),
-    f("sources.new", "New sources", "A source not in the list: id | title | exactly where (book page, table, figure).", "A source the checker does not know needs its id, title and place (S01).", "smith2024 | Coil design | p. 41, table 3", { type: "pairs", pair: ["id", "title", "where"] }),
+    f("sources.new", "New sources", "A source not in the list: id | title | exactly where (book page, table, figure) | its authors | where it is published | the year (the last three for an IEEE-style reference).", "A source the checker does not know needs its id, title and place (S01).", "smith2024 | Coil design | p. 41, table 3", { type: "pairs", pair: ["id", "title", "where", "authors", "venue", "year"] }),
   ] },
   { id: "pictures", title: "Pictures", kinds: [...ALL, ...FIXED], fields: [
     f("pictures", "Pictures and documents", "Figures, plots, a page of a source: up to 500 KB each; a bigger picture is made smaller.", "A picture often explains what a paragraph cannot.", "", { type: "pictures" }),
