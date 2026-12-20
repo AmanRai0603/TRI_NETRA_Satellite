@@ -309,6 +309,7 @@ def gen_js(s=None):
     s = s or schema()
     body = {"schema": s["schema"],
             "behaviours": s.get("behaviours", {}),
+            "learn": s.get("learn", []),
             "tables": {t: [[c, ty.lower(), k] for c, ty, k in columns(t, s)] for t in s["tables"]},
             "formats": {k: {kk: v for kk, v in f.items()} for k, f in s["formats"].items()},
             "ddl": {k: ddl(k, s) for k in s["formats"]}}
