@@ -142,3 +142,59 @@ command line that flies the same thing.
 - **Sharing a saved scenario** with the design's users is a proposal (workstream D). D3's scenario path is to use B2.
 - The Run view lists only the design's scenarios. Saved ones are flown from the editor.
 - Faults are edited as a JSON list in one box, with their fields named in its help.
+
+## B3: the algorithm library, and a compare in each slot
+
+**In one line:** the *Algorithm library* tab of *Cases and scenarios* lists every algorithm of the design's registry. It flies
+one scenario with each algorithm a slot can take, ranks the runs and overlays them.
+
+**What you can do:**
+- **Read the library:** one row per algorithm of the registry (`data/algorithms`), ordered by the schema's slots. Each row
+  gives:
+  - its label and id
+  - what it needs (coils, magnetometer, gyro, Sun, momentum, ...)
+  - its source
+  - whether the engine flies it (from the installed app; a page says the app knows)
+  - where it is used: the scenarios that name it, the products that list it, and the trades that compare it
+- **Compare in this slot:** pick a slot and a scenario, and optionally a case, the flight software and a duration. The
+  installed app flies the scenario once per algorithm the engine flies in that slot and the product can carry (seed 1,
+  `--set fsw.algorithms.<slot>=<id>`, through `routes::fly_one`).
+  - The algorithms the product cannot carry are named, with what each lacks.
+  - When a trade (`data/trades`) compares that slot on that scenario, it sets the scenario and the duration, and ranks the
+    results by its objective, then its tie-break. The first is marked *best*. Without a trade, the runs are shown in the
+    order flown.
+  - The overlay draws one channel of every run on one panel. The default is `rate`, the body rate's magnitude, on a
+    logarithmic axis; any channel of `channels.csv` can be named instead.
+
+**Owner decision (Aman, 19 Dec 2026):** the plan's "5 B-dot laws" are **the 4 the engine flies** in the detumble slot:
+`bdot_gyro`, `bdot_mag`, `bdot_bangbang` and `genbdot_l1`. These are `FLOWN` in `config.rs` and the 4 candidates of
+`trade_detumble_ais`. The registry's `bdot` (the avanzini2012 reference) is flown by neither the engine nor the twin, and
+the library shows it as *twin only*.
+
+**Engine and app:** no engine change. `routes_scenario.rs` gains:
+- `GET /v1/scenario/flown`: the engine's `FLOWN`
+- `GET /v1/scenario/overlay?runs=&labels=&channel=`: one channel of several runs as an SVG (`adcs_plot`), with each run
+  named by its folder in the store, as every run route names one
+
+The logic is in `design/js/algo_library.js` (the library rows, the trade for a slot, the ranking).
+
+**Tested:**
+- **Done-when**, `tests/browser/scenario.test.mjs` (d), in the installed app:
+  - The library has every algorithm of the regression design's registry, says which the engine flies, and lists where
+    each is used.
+  - The detumble slot opens on `trade_detumble_ais`'s scenario (`detumble_ais`, `ais_3u`) and duration.
+  - It flies the 4 B-dot laws and ranks them by `detumble_time`, then `power_mean`. The ranking is checked by the test
+    from the runs' manifests and the trade, never from the page.
+  - The overlay draws every run, labelled.
+- `tests/test_algo_library.py`:
+  - every algorithm once, by slot
+  - the engine-flies flag from the app only
+  - where used, against the design read with sqlite
+  - the detumble trade's candidates equal the engine's flown laws
+  - ranking with a tie-break, and a run without the metric placed last
+- `routes_scenario.rs`: the overlay reads a channel or the body rate, and names what a run lacks.
+- C1's rail test still passes with the screen's two tabs.
+
+**Not done:**
+- A compare flies one seed. The trade's own runs (`tools/run_matrix.py`, seeds 1 to 3) stay the place for its verdict.
+- Promoting the winner into a product (`promote_to`) is a design change, so a proposal (workstream D).

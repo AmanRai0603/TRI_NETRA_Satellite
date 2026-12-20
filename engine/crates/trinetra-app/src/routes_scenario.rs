@@ -32,6 +32,8 @@ pub fn route(r: &Request) -> Response {
             Err(_) => return Response::error(400, "the request is not JSON"),
         },
         ("POST", "/v1/scenario/run") => return run(&root, &store, r),
+        ("GET", "/v1/scenario/flown") => Ok(json!({"ok": true, "flown": adcs_sim::config::FLOWN.iter().map(|(s, ids)| (s.to_string(), json!(ids))).collect::<Map<_, _>>()})),
+        ("GET", "/v1/scenario/overlay") => return overlay(r),
         _ => return Response::error(404, "no such page"),
     };
     match out { Ok(v) => Response::json(200, &v), Err(e) => Response::error(e.0, &e.1) }
@@ -147,6 +149,45 @@ fn run(root: &Path, store: &Path, r: &Request) -> Response {
     }
 }
 
+/// The series one overlay draws, in order (the report palette's four, then ink and muted; a seventh run takes the first again).
+const COLOURS: [&str; 6] = [adcs_plot::S1, adcs_plot::S2, adcs_plot::S3, adcs_plot::S4, adcs_plot::INK2, adcs_plot::MUTED];
+
+/// One channel of a run against time, read from its channels.csv: a channel by name, or `rate` (the body rate's magnitude, deg/s,
+/// from w_x..z_degps).
+pub fn series(ch: &adcs_plot::Channels, channel: &str) -> Result<(Vec<f64>, Vec<f64>), String> {
+    let t = ch.col("t_s");
+    if channel == "rate" {
+        let keys = ["w_x_degps", "w_y_degps", "w_z_degps"];
+        if !keys.iter().all(|k| ch.has(k)) { return Err("the run records no body rate (w_x..z_degps)".into()); }
+        let w: Vec<Vec<f64>> = keys.iter().map(|k| ch.col(k)).collect();
+        return Ok((t, (0..ch.len()).map(|i| (w[0][i].powi(2) + w[1][i].powi(2) + w[2][i].powi(2)).sqrt()).collect()));
+    }
+    if !ch.has(channel) { return Err(format!("the run records no channel {channel}")); }
+    Ok((t, ch.col(channel)))
+}
+
+/// GET /v1/scenario/overlay?runs=A,B,...&labels=a,b,...&channel=rate: one channel of several runs on one panel (B3's compare).
+fn overlay(r: &Request) -> Response {
+    let runs: Vec<String> = r.param("runs").unwrap_or_default().split(',').filter(|s| !s.is_empty()).map(String::from).collect();
+    if runs.is_empty() { return Response::error(400, "which runs? (?runs=A,B,...)"); }
+    let labels: Vec<String> = r.param("labels").unwrap_or_default().split(',').map(String::from).collect();
+    let channel = r.param("channel").filter(|c| !c.is_empty()).unwrap_or_else(|| "rate".into());
+    let (what, unit) = if channel == "rate" { ("body rate", "deg/s") } else { (channel.as_str(), "") };
+    let mut panel = adcs_plot::Panel::new(&format!("{what}, run by run")).xlabel("time [s]").ylabel(&if unit.is_empty() { what.to_string() } else { format!("{what} [{unit}]") })
+        .legend(adcs_plot::Corner::UpperRight);
+    if channel == "rate" { panel = panel.logy(); }
+    for (i, run) in runs.iter().enumerate() {
+        let dir = match crate::routes::run_dir_named(run) { Ok(d) => d, Err(e) => return e };
+        let csv = match std::fs::read_to_string(dir.join("channels.csv")) { Ok(t) => t, Err(_) => return Response::error(404, &format!("run {run} has no channels.csv")) };
+        let ch = match adcs_plot::Channels::parse(&csv) { Ok(c) => c, Err(e) => return Response::error(422, &format!("run {run}: {e}")) };
+        let (x, y) = match series(&ch, &channel) { Ok(s) => s, Err(e) => return Response::error(422, &format!("run {run}: {e}")) };
+        let label = labels.get(i).filter(|l| !l.is_empty()).cloned().unwrap_or_else(|| run.clone());
+        panel = panel.with(adcs_plot::Series::line(&x, &y, COLOURS[i % COLOURS.len()]).label(&label));
+    }
+    let fig = adcs_plot::Figure::stack(760.0, 400.0, &[], vec![panel]).titled(&format!("{what}, run by run"));
+    Response { status: 200, kind: "image/svg+xml", body: fig.to_svg().into_bytes(), extra: vec![] }
+}
+
 /// The run's settings, as POST /v1/run reads them: duration_s, then `set` ({key: value}, `adcs run --set key=value` each).
 fn sets_of(body: &Value) -> Result<Vec<(String, String)>, String> {
     let mut sets = vec![];
@@ -244,5 +285,15 @@ mod t {
         let cli = Config::build(&root, "detumble_ais", &cf, 7, &sets).unwrap();
         assert_eq!(gui.blob(), cli.blob(), "the flight software boots with the same configuration");
         assert_eq!((gui.duration_s, gui.alg.clone(), gui.inertia, gui.box_m), (cli.duration_s, cli.alg.clone(), cli.inertia, cli.box_m));
+    }
+
+    #[test]
+    fn an_overlay_reads_a_channel_or_the_body_rate_and_names_what_a_run_lacks() {
+        let ch = adcs_plot::Channels::parse("t_s,w_x_degps,w_y_degps,w_z_degps,q_w\n0,3,4,0,1\n1,0,0,2,0.5\n").unwrap();
+        assert_eq!(series(&ch, "rate").unwrap(), (vec![0.0, 1.0], vec![5.0, 2.0]));
+        assert_eq!(series(&ch, "q_w").unwrap().1, vec![1.0, 0.5]);
+        assert_eq!(series(&ch, "q_x").unwrap_err(), "the run records no channel q_x");
+        let bare = adcs_plot::Channels::parse("t_s,q_w\n0,1\n").unwrap();
+        assert!(series(&bare, "rate").unwrap_err().contains("no body rate"));
     }
 }

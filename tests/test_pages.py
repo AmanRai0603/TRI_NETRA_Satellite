@@ -1523,7 +1523,15 @@ class ScenarioBrowser(unittest.TestCase):
             store = d / "store"
             p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
             try:
-                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}}))
+                with contextlib.closing(sqlite3.connect(REGRESSION)) as c:
+                    count = c.execute("SELECT count(*) FROM engine_input WHERE path LIKE 'data/algorithms/%.json'").fetchone()[0]
+                    trade = json.loads(c.execute("SELECT body FROM engine_input WHERE path = 'data/trades/trade_detumble_ais.json'").fetchone()[0])
+                # B3 (owner decision): the detumble slot compares the B-dot laws the engine flies, the trade's candidates
+                laws = [cand["algorithms"]["detumble"] for cand in trade["candidates"]]
+                self.assertEqual(sorted(laws), ["bdot_bangbang", "bdot_gyro", "bdot_mag", "genbdot_l1"])
+                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)},
+                    "library": {"count": count}, "trade": {"scenario": trade["scenario"], "duration_s": trade["duration_s"], "laws": laws,
+                    "objective": trade["objective"], "tie_break": trade["tie_break"]}}))
                 r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "scenario.test.mjs"), str(page), str(d / "expect.json")],
                                    capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             finally:
@@ -1531,7 +1539,7 @@ class ScenarioBrowser(unittest.TestCase):
                 p.wait(timeout=10)
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
-            self.assertIn("scenario: 4 passed, 0 failed", r.stdout)
+            self.assertIn("scenario: 5 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")

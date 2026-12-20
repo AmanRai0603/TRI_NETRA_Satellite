@@ -18,8 +18,9 @@
 //   sql.js database, or null), SQL, mode ("page" | "app"), identity, groups, drive (the drive the editing code writes, or null),
 //   go(nodeKey) (open a node's page), screen(name) (name the screen for its tour and guide) }.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
-import { h, fill, button, field, choice, banner, section, toolbar, kv, toast, download, table } from "./tn_ui.js";
+import { h, fill, button, field, choice, banner, section, toolbar, kv, toast, download, table, tabs, badge } from "./tn_ui.js";
 import { getPath, setPath, parseField, setLines } from "./scenario_edit.js";
+import { library, tradeFor, rank } from "./algo_library.js";
 
 export const SCREEN = { id: "cases_scenarios", label: "Cases and scenarios", workstream: "B",
   what: "Any case with any compatible scenario, a scenario editor with an algorithm per slot, and the algorithm library with a compare in each slot." };
@@ -77,11 +78,15 @@ const show = (v) => (v === undefined || v === null ? "" : Array.isArray(v) ? v.j
 const tid = (path) => `cs-f-${path.replace(/\./g, "-")}`;
 
 export function view(ctx) {
-  const body = h("div", { "data-testid": "cs-editor" });
+  const body = h("div", {});
   const root = h("div", { "data-testid": "screen-cases_scenarios" }, section(SCREEN.label, h("p", {}, SCREEN.what), body));
   if (!ctx || !ctx.db) { fill(body, h("p", { class: "tn-help" }, "Open a design above first.")); return root; }
-  fill(body, h("p", { class: "tn-help" }, "It works on the design that is open now."));
-  start(ctx, body).catch((e) => fill(body, banner("error", "The scenario editor did not open.", e.message)));
+  // each tab's pane is made once and kept, so an edit in progress survives a look at the other tab
+  const editor = h("div", { "data-testid": "cs-editor" }), lib = h("div", { "data-testid": "cs-library" });
+  fill(body, h("p", { class: "tn-help" }, "It works on the design that is open now."),
+    tabs([["Scenario editor", () => editor], ["Algorithm library", () => lib]], { testid: "cs-tabs" }).el);
+  start(ctx, editor).catch((e) => fill(editor, banner("error", "The scenario editor did not open.", e.message)));
+  libraryTab(ctx, lib).catch((e) => fill(lib, banner("error", "The algorithm library did not open.", e.message)));
   return root;
 }
 
@@ -97,7 +102,7 @@ async function start(ctx, body) {
     ? "Any scenario the open design holds, or one saved here. Saving writes a scenario of your own; the design's scenarios are never changed."
     : "Any scenario the open design holds. A page saves by downloading the file; the installed app also checks, saves and flies it.",
     onChange: (id) => id && open(ctx, pane, id, { shipped, types, app }).catch((e) => fill(pane, banner("error", `${id} did not open.`, e.message))) });
-  fill(body, h("p", { class: "tn-help" }, "It works on the design that is open now."), base.el, app ? null : banner("info", "From a page, the editor downloads the scenario.",
+  fill(body, base.el, app ? null : banner("info", "From a page, the editor downloads the scenario.",
     "Checking it against the product, saving it and flying it need the installed app (TRI-NETRA)."), pane);
 }
 
@@ -219,4 +224,82 @@ async function open(ctx, pane, id, env) {
       button("Download the file", () => { if (ready()) download(`${edited.id}.json`, new TextEncoder().encode(JSON.stringify(edited, null, 1) + "\n"), "application/json"); }, { testid: "cs-download" })),
     env.app ? toolbar(fsw.el, dur.el, button("Fly", fly, { testid: "cs-fly" })) : null, refusedBox, sets, out);
   refresh();
+}
+
+// ---------------------------------------------------------------- B3: the algorithm library, and a compare in each slot
+
+/** The design's engine inputs of one kind, parsed (an id taken from the file's name when the file names none). */
+const jsons = (db, dir) => inputs(db, `data/${dir}/%.json`).map(({ path, json }) => ({ id: path.slice(`data/${dir}/`.length, -".json".length), ...json }));
+
+async function libraryTab(ctx, box) {
+  const app = ctx.mode === "app";
+  const algs = jsons(ctx.db, "algorithms"), scens = jsons(ctx.db, "scenarios"), products = jsons(ctx.db, "products"), trades = jsons(ctx.db, "trades");
+  const schemaRow = inputs(ctx.db, "data/scenario_schema.json")[0];
+  const slots = schemaRow ? schemaRow.json.algorithm_slots || [] : [];
+  const flown = app ? (await call("/v1/scenario/flown")).flown : null;
+  const rows = library(algs, scens, products, trades, flown, slots);
+  const used = (r) => [r.scenarios.length ? `${r.scenarios.length} scenario(s): ${r.scenarios.join(", ")}` : "", r.products.length ? `product(s): ${r.products.join(", ")}` : "",
+    r.trades.length ? `trade(s): ${r.trades.join(", ")}` : ""].filter(Boolean).join("; ") || "--";
+  const lib = table([{ key: "slot", label: "Slot", mono: true }, { label: "Algorithm", render: (r) => h("span", {}, r.label, " ", h("code", {}, r.id)) },
+    { label: "Needs", render: (r) => r.needs.join(", ") || "--" }, { key: "source", label: "Source" },
+    { label: "The engine flies it", render: (r) => (r.flown === null ? "the installed app says" : r.flown ? badge("yes", "ok") : badge("twin only", "")) },
+    { label: "Used by", render: used }], rows, { testid: "lib-table" });
+
+  const cmp = h("div", { "data-testid": "lib-compare" });
+  const slotPick = choice("Slot", slots.map((s) => [s, s]), { value: slots.includes("detumble") ? "detumble" : slots[0], testid: "lib-slot", help: "the slot whose algorithms are compared", onChange: () => prefill() });
+  const scenPick = choice("Scenario", scens.map((s) => [s.id, `${s.id} -- ${s.label || ""}`]), { testid: "lib-scenario", help: "the scenario each algorithm flies; the slot's trade names one", onChange: () => prefill(true) });
+  const casePick = field("Case", { value: "", testid: "lib-case", mono: true, help: "blank: the scenario's own" });
+  const fsw = choice("Flight software", [["rust", "Rust"], ["c", "C"]], { value: "rust", testid: "lib-fsw", help: "the flight software that flies each: the Rust or the C build" });
+  const dur = field("Fly for [s]", { value: "", testid: "lib-duration", help: "blank: the scenario's duration" });
+  const chan = field("Overlay", { value: "rate", testid: "lib-channel", mono: true, help: "rate (the body rate's magnitude), or a channel of channels.csv such as q_w" });
+  const note = h("p", { class: "tn-help", "data-testid": "lib-trade" });
+  // the slot's trade (data/trades) names the scenario it compares on, its duration and the metric that decides
+  const prefill = (keepScenario) => {
+    const t = tradeFor(trades, slotPick.value, keepScenario ? scenPick.value : null);
+    if (t && !keepScenario) { scenPick.input.value = t.scenario; if (t.duration_s) dur.input.value = String(t.duration_s); }
+    fill(note, t && t.scenario === scenPick.value ? `The trade ${t.id} compares this slot on ${t.scenario}: ${t.question || ""} Ranked by ${t.objective.metric} (${t.objective.sense})${t.tie_break ? `, then ${t.tie_break.metric} (${t.tie_break.sense})` : ""}.`
+      : "No trade compares this slot on this scenario: the results are shown in the order flown.");
+  };
+  prefill(false);
+  fill(cmp, h("p", { class: "tn-help" }, app ? "Flies the scenario once with each algorithm of the slot that the engine flies and the product can carry (seed 1), then overlays the runs."
+    : "Comparing flies the scenario once per algorithm: it needs the installed app (TRI-NETRA)."),
+  slotPick.el, scenPick.el, casePick.el, note, app ? toolbar(fsw.el, dur.el, chan.el, button("Compare in this slot", () => compare(), { kind: "primary", testid: "lib-go" })) : null,
+  h("div", { "data-testid": "lib-progress" }), h("div", { "data-testid": "lib-results" }));
+  const progress = cmp.querySelector('[data-testid="lib-progress"]'), results = cmp.querySelector('[data-testid="lib-results"]');
+
+  async function compare() {
+    fill(results);
+    const slot = slotPick.value, scenario = scenPick.value, c = casePick.value.trim();
+    let d;
+    try { d = parseField("num", dur.value, "Fly for"); } catch (e) { fill(progress, banner("error", "Not flown.", e.message)); return; }
+    try {
+      const info = await call(`/v1/scenario?id=${enc(scenario)}${c ? `&case=${enc(c)}` : ""}`);
+      const sl = info.slots.find((s) => s.slot === slot);
+      const can = sl ? sl.choices.filter((x) => !x.lacks.length) : [], cannot = sl ? sl.choices.filter((x) => x.lacks.length) : [];
+      if (!can.length) { fill(progress, banner("warn", "Nothing to compare.", `${info.product} can carry none of the algorithms the engine flies in ${slot}.`)); return; }
+      const out = [];
+      for (const [i, a] of can.entries()) {
+        fill(progress, h("p", { class: "tn-help" }, `Flying ${i + 1} of ${can.length}: ${a.id}...`));
+        const r = await call("/v1/scenario/run", { scenario, ...(c ? { case: c } : {}), fsw: fsw.value, ...(d === undefined ? {} : { duration_s: d }), set: { [`fsw.algorithms.${slot}`]: a.id } });
+        out.push({ id: a.id, label: a.label, run: r.run, list: r.metrics || [], metrics: Object.fromEntries((r.metrics || []).map((m) => [m.id, m.value])) });
+      }
+      const t = tradeFor(trades, slot, scenario);
+      const rk = rank(out, t && t.scenario === scenario ? t.objective : null, t && t.scenario === scenario ? t.tie_break : null);
+      const ordered = rk.order.map((id) => out.find((o) => o.id === id));
+      const mids = [...new Set(out.flatMap((o) => o.list.map((m) => m.id)))];
+      const verdict = (o, mid) => { const m = o.list.find((x) => x.id === mid); return m ? `${show(m.value)}${m.pass === 0 ? " (fails)" : ""}` : "--"; };
+      fill(progress, h("p", { class: "tn-help" }, `${out.length} run(s) of ${scenario} on ${info.case}, one per algorithm.`
+        + (cannot.length ? ` Not flown, as ${info.product} lacks what each needs: ${cannot.map((x) => `${x.id} (${x.lacks.join(", ")})`).join("; ")}.` : "")));
+      const runs = ordered.map((o) => o.run).join(","), labels = ordered.map((o) => o.id).join(",");
+      fill(results,
+        table([{ label: "Algorithm", render: (o) => h("span", {}, o.id === rk.best ? badge("best", "ok") : null, " ", h("code", {}, o.id)) },
+          ...mids.map((mid) => ({ label: mid, render: (o) => verdict(o, mid) })), { label: "Run", render: (o) => h("code", {}, o.run) }], ordered, { testid: "lib-results-table" }),
+        h("div", { class: "tn-figures", "data-testid": "lib-overlay" }, h("figure", { class: "tn-figure" },
+          h("img", { src: `/v1/scenario/overlay?runs=${enc(runs)}&labels=${enc(labels)}&channel=${enc(chan.value.trim() || "rate")}`, alt: `${chan.value || "rate"}, run by run` }),
+          h("figcaption", {}, `${chan.value.trim() || "rate"} of each run, overlaid`))));
+    } catch (e) { fill(progress, banner("error", "Not compared.", e.message)); }
+  }
+
+  fill(box, section("Algorithm library", h("p", { class: "tn-help" }, "Every algorithm of the design's registry, by slot: what it needs, where it comes from, whether the engine flies it, and where it is used."), lib),
+    section("Compare in this slot", cmp));
 }
