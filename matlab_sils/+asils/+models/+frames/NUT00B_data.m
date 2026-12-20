@@ -1,5 +1,5 @@
-function v = NUT00B(varargin)
-%NUT00B  The IAU 2000B luni-solar nutation series: the 77 terms of McCarthy and Luzum (2003), An abridged model of the
+function v = NUT00B_data(varargin)
+%NUT00B_DATA  The IAU 2000B luni-solar nutation series: the 77 terms of McCarthy and Luzum (2003), An abridged model of the
 %   precession-nutation of the celestial pole, Celestial Mechanics and Dynamical Astronomy 85:37-49 (the abridgement of the
 %   IAU 2000A series of the IERS Conventions 2003; IERS Conventions 2010, TN36, section 5.5.1). A row: the integer multipliers of
 %   the Delaunay arguments l, l', F, D, Omega, then the coefficients of the nutation in longitude (sin, t sin, cos) and in

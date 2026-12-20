@@ -145,6 +145,24 @@ textarea.tn-input { min-height: 72px; resize: vertical; }
 .tn-graph-node.archived { opacity: .45; }
 .tn-graph-node.selected rect { stroke: var(--accent); stroke-width: 2; }
 
+.tn-graph-node.h-fails rect, .tn-graph-node.h-refused rect { fill: var(--bad-bg); stroke: var(--bad); }
+.tn-graph-node.h-blocked rect, .tn-graph-node.h-open rect, .tn-graph-node.h-tight rect { fill: var(--warn-bg); stroke: var(--warn); }
+.tn-graph-node.h-closes rect { fill: var(--ok-bg); stroke: var(--ok); }
+.tn-graph-node.moved rect { stroke: var(--bad); stroke-width: 3; stroke-dasharray: 6 3; }
+.tn-n2-wrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.tn-n2 { border-collapse: collapse; font-size: 12px; }
+.tn-n2 th { position: sticky; background: var(--panel); color: var(--ink); font-weight: 600; padding: 2px 4px; border: 1px solid var(--line); white-space: nowrap; }
+.tn-n2 thead th { top: 0; z-index: 1; }
+.tn-n2 tbody th { left: 0; text-align: left; }
+.tn-n2 .tn-n2-col { writing-mode: vertical-rl; transform: rotate(180deg); }
+.tn-n2 .tn-button { font-size: 12px; padding: 1px 6px; }
+.tn-n2-cell { min-width: 22px; text-align: center; border: 1px solid var(--line); padding: 2px 4px; color: var(--ink); }
+.tn-n2-fails, .tn-n2-refused { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+.tn-n2-blocked, .tn-n2-open, .tn-n2-tight { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.tn-n2-closes { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+.tn-n2-unproven, .tn-n2-none { background: var(--chip); }
+.tn-n2-moved { outline: 3px dashed var(--bad); outline-offset: -3px; }
+
 .tn-impact { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .tn-impact li { font-size: 14px; }
 .tn-checks { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; max-height: 220px; overflow: auto; }
@@ -1046,6 +1064,190 @@ const TNDB_SCHEMA = {
    "version": 2
   }
  },
+ "learn": [
+  {
+   "about": "the node in one line, shown wherever it is listed",
+   "key": "explain.one_line",
+   "label": "In one line",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "the node for a new team member, in plain words",
+   "key": "explain.simply",
+   "label": "Say it simply",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "the node said exactly, as an expert would",
+   "key": "explain.real_thing",
+   "label": "The real thing",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "3.0.0: the relation worked through once with numbers, from the inputs to the answer, step by step, so a reader can repeat it",
+   "key": "explain.worked_example",
+   "label": "A worked example",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "when the answer stops being true",
+   "key": "explain.where_it_breaks",
+   "label": "Where it breaks",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "a small exercise that checks the reader understood",
+   "key": "explain.try_it",
+   "label": "Try it",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "what people often get wrong about it",
+   "key": "explain.wrong_idea",
+   "label": "A common wrong idea",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "why that idea is wrong",
+   "key": "explain.wrong_because",
+   "label": "Why it is wrong",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "two cases that differ in one thing, and what changes",
+   "key": "explain.contrast",
+   "label": "Two cases, one difference",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "something familiar that behaves the same way",
+   "key": "explain.analogy",
+   "label": "An analogy",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "where the analogy stops being true",
+   "key": "explain.analogy_breaks",
+   "label": "Where the analogy breaks",
+   "part": "learn",
+   "type": "text"
+  },
+  {
+   "about": "why it is so, down to a law, a standard or a decision",
+   "key": "explain.why_chain",
+   "label": "Why, and why, and why",
+   "part": "learn",
+   "type": "list"
+  },
+  {
+   "about": "each assumption (assumes) and when it stops being true (until)",
+   "key": "assumptions",
+   "label": "What has to be true",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "3.0.0: the range each input is valid over: input, from, to, unit, and why (the source or the limit that sets it)",
+   "key": "validity",
+   "label": "Where it is valid",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "the relation in the node's symbols, as the code computes it",
+   "key": "relation.expression",
+   "label": "The relation",
+   "part": "learn",
+   "type": "equation"
+  },
+  {
+   "about": "3.0.0: the same relation in LaTeX, for the Learn screen to typeset offline (KaTeX); it says what relation.expression says",
+   "key": "relation.latex",
+   "label": "The relation, typeset",
+   "part": "learn",
+   "type": "latex"
+  },
+  {
+   "about": "each step from the law to the relation",
+   "key": "relation.derivation",
+   "label": "The derivation, step by step",
+   "part": "learn",
+   "type": "list"
+  },
+  {
+   "about": "why this relation is the right one here",
+   "key": "relation.why",
+   "label": "Why this relation",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "what a big or a small answer means",
+   "key": "relation.how_to_read",
+   "label": "How to read the answer",
+   "part": "learn",
+   "type": "long"
+  },
+  {
+   "about": "where the relation comes from: a source id",
+   "key": "relation.source",
+   "label": "Its source",
+   "part": "learn",
+   "type": "source"
+  },
+  {
+   "about": "the source of a stated value: a source id",
+   "key": "value.source",
+   "label": "Where the value comes from",
+   "part": "learn",
+   "type": "source"
+  },
+  {
+   "about": "the sources the node rests on: source ids from the catalogue",
+   "key": "sources.cited",
+   "label": "Sources",
+   "part": "learn",
+   "type": "sources"
+  },
+  {
+   "about": "a source not in the catalogue: id, title, where (page, table, figure); 3.0.0 adds authors, venue and year, so the Learn screen can cite it in IEEE style",
+   "key": "sources.new",
+   "label": "New sources",
+   "part": "learn",
+   "type": "pairs"
+  },
+  {
+   "about": "the relation in pseudocode v2, from which the C, Rust and MATLAB are generated",
+   "key": "code.pseudocode",
+   "label": "The pseudocode",
+   "part": "algorithm",
+   "type": "code"
+  },
+  {
+   "about": "inputs, the expected answer, the tolerance and where the answer comes from (the node's fixture table)",
+   "key": "fixtures",
+   "label": "Test vectors",
+   "part": "validate",
+   "type": "fixtures"
+  },
+  {
+   "about": "results the node is checked against, with where they come from",
+   "key": "results.table",
+   "label": "Results",
+   "part": "validate",
+   "type": "table"
+  }
+ ],
  "schema": "trinetra-design-schema/1",
  "tables": {
   "answer": [
@@ -4686,6 +4888,85 @@ const MANUAL = {
      [
       [
        "t",
+       "Connections: how the nodes are wired"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Connections (under Learn) draws the open design's wires. A wire runs from the node that gives a value to the node that reads it."
+      ]
+     ]
+    ],
+    [
+     "ul",
+     [
+      [
+       [
+        "b",
+        "The group N2."
+       ],
+       [
+        "t",
+        " One row and one column per group. A cell is the number of wires from the row's group to the column's group; the diagonal is the wires inside a group, and all the cells add up to the design's wire count. A cell is coloured by the worst health of the nodes its wires feed, in the case chosen at the top (worked out as Explore, Health works it out; run evidence opened there is used here too). The word is in the legend and in each cell's tip, not only the colour."
+       ]
+      ],
+      [
+       [
+        "b",
+        "A group's node N2."
+       ],
+       [
+        "t",
+        " Pick a group: every node of it, the ones with no wire too, the same way, with the wires that come in from other groups and go out to them counted."
+       ]
+      ],
+      [
+       [
+        "b",
+        "A node's graph."
+       ],
+       [
+        "t",
+        " Pick a node: the nodes up to 3 wires upstream (what it reads) and downstream (what reads it), with the closures and loops among them. Choose 1, 2 or 3 levels; pick a box to move to that node, or open its page."
+       ]
+      ],
+      [
+       [
+        "b",
+        "The impact of a test value."
+       ],
+       [
+        "t",
+        " Type a node's key, pick one of its fields and type a value, then "
+       ],
+       [
+        "b",
+        "Work it out"
+       ],
+       [
+        "t",
+        ". The design is worked out with that value, as the node editor's live view does; every node and closure it moves is listed and marked on the N2s and the graph. Nothing is written. "
+       ],
+       [
+        "b",
+        "Clear the overlay"
+       ],
+       [
+        "t",
+        " takes the marks away."
+       ]
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
        "Installed, or as a page"
       ]
      ]
@@ -6342,8 +6623,23 @@ const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"connections\"]",
-     "text": "Every node and wire as a picture: the groups' N2, a group's node N2, a node's graph up and down, and a change's impact drawn over them. This screen is being written.",
+     "text": "How the design's nodes are wired: a wire runs from the node that gives a value to the node that reads it.",
      "title": "Connections"
+    },
+    {
+     "target": "conn-case",
+     "text": "The colours and the impact are worked out in this case, as Explore, Health works them out. Runs opened there are used here too.",
+     "title": "The case"
+    },
+    {
+     "target": "conn-n2",
+     "text": "A row is the group the wires leave, a column the group they reach; each cell counts the wires, coloured by the worst health of the nodes they feed. Pick a group for its node N2, then a node for its graph.",
+     "title": "The group N2"
+    },
+    {
+     "target": "conn-edit-node",
+     "text": "Type a value for one field of one node and work it out: every node and closure it moves is marked on the N2s and the graph. Nothing is written.",
+     "title": "A test value"
     }
    ],
    "with": [
@@ -11444,7 +11740,47 @@ async function contentHash(db, kind, schema = TNDB_SCHEMA) {
   return hex(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", bytes)));
 }
 
-return { ENCODING, NOT_SIGNED, cell, signedTables, encode, contentHash };
+// ------------------------------------------------------------------ 3.0.0: the Learn rows (docs/PLAN_3_0.md D5)
+// Every field of a node the Learn screen (learn.js, C4) shows, from design/schema.toml [[learn]] (TNDB_SCHEMA.learn), in its
+// order; the same as content.rs learn_of. A row not written is a gap the screen names ("not written yet: propose it").
+
+/** The section and field a Learn key names in a node's content table ("assumptions" is its section, with an empty field). */
+function learnPlace(key) {
+  const i = key.indexOf(".");
+  return i < 0 ? [key, ""] : [key.slice(0, i), key.slice(i + 1)];
+}
+
+/** Whether nothing is written for a value: none, blank text, or an empty JSON list or object. */
+function isGap(value) {
+  if (value === null || value === undefined) return true;
+  const v = String(value).trim();
+  return v === "" || v === "[]" || v === "{}" || v === "null";
+}
+
+/** Every Learn row with what a node holds for it: [{ row, value, gap }]. content: the node's content rows, [section, field,
+ *  value] or { section, field, value } (a node file's table, or a design node's body.content); fixtures: the fixture table as
+ *  JSON text, or null when it has none. */
+function learnOf(content, fixtures = null, schema = TNDB_SCHEMA) {
+  const rows = (content || []).map((r) => (Array.isArray(r) ? r : [r.section, r.field, r.value]));
+  return (schema.learn || []).map((row) => {
+    let value = null;
+    if (row.type === "fixtures") value = fixtures;
+    else {
+      const [sec, fld] = learnPlace(row.key);
+      for (const [a, b, v] of rows) if (a === sec && (b || "") === fld) value = v;   // the last written holds
+    }
+    return { row, value, gap: isGap(value) };
+  });
+}
+
+/** The Learn rows of an open node file (sql.js): its content rows and its fixture table, as content.rs learn_of_node reads them. */
+function learnOfNode(db, schema = TNDB_SCHEMA) {
+  const q = (sql) => { const r = db.exec(sql); return r.length ? r[0].values : []; };
+  const names = q('SELECT "name" FROM fixture ORDER BY rowid').map((r) => String(r[0] ?? ""));
+  return learnOf(q('SELECT "section", "field", "value" FROM content ORDER BY rowid'), names.length ? JSON.stringify(names) : null, schema);
+}
+
+return { ENCODING, NOT_SIGNED, cell, signedTables, encode, contentHash, learnPlace, isGap, learnOf, learnOfNode };
 })();
 // ---- design/js/node_catalog.js
 const __m_design_js_node_catalog_js = (() => {
@@ -12023,6 +12359,7 @@ const STEPS = [
     f("explain.simply", "Say it simply", "Explain the node to a new team member in plain words.", "The explanation standard: answer first, in plain words.", "Each coil can push on Earth's field only so hard; this is how hard.", { type: "long", need: ["computed"] }),
     f("explain.one_line", "In one line", "The node in one line.", "Shown wherever the node is listed (X03).", "The largest dipole one coil makes.", { need: ["computed"] }),
     f("explain.real_thing", "The real thing", "Now say it exactly, as an expert would.", "The step from the simple picture to the precise one.", "m_max = N I A for a coil of N turns, current I, area A.", { type: "long" }),
+    f("explain.worked_example", "A worked example", "Work the relation through once with numbers: the inputs, each step, the answer.", "A reader who can repeat the numbers has understood the node (3.0.0, the Learn screen).", "N = 200 turns, I = 0.1 A, A = 0.01 m²: m = 200 × 0.1 × 0.01 = 0.2 A·m².", { type: "long" }),
     f("explain.where_it_breaks", "Where it breaks", "When does this answer stop being true?", "Every explanation says where it breaks (E20).", "Above the core's saturation the dipole no longer grows with current.", { type: "long", need: ALL }),
     f("explain.try_it", "Try it", "A small exercise the reader can do to check they understood.", "An explanation you can test is one you can trust.", "Double the turns: what happens to the dipole?", { type: "long" }),
     f("explain.wrong_idea", "A common wrong idea", "What do people often get wrong about it?", "Naming the wrong idea is how it stops spreading.", "More dipole is always better."),
@@ -12034,11 +12371,13 @@ const STEPS = [
   ] },
   { id: "theory", title: "Theory and equations", kinds: ["computed", "declared"], fields: [
     f("relation.expression", "The relation", "The relation as an equation, in the node's symbols.", "The relation is what the code computes (R01).", "m_max = n_turns * i_max * area", { equation: true, need: ["computed"], only: "computed" }),
+    f("relation.latex", "The relation, typeset", "The same relation in LaTeX, for the Learn screen to typeset (it must say what the relation says).", "Equations are read typeset; the relation above stays what the code computes.", "m_{max} = N \\, I_{max} \\, A", { only: "computed" }),
     f("relation.source", "Its source", "Where does the relation come from (a source id from the list, or a new one under Evidence)?", "Every relation cites where it comes from (S01).", "wertz1978", { need: ["computed"], only: "computed", sources: true }),
     f("relation.why", "Why this relation", "Why is this the right relation here, rather than another?", "The reason is what a reviewer checks (R01).", "Air-core coils at low current: linear in current.", { type: "long", need: ["computed"], only: "computed" }),
     f("relation.how_to_read", "How to read the answer", "What does a big or a small answer mean?", "So the answer can be used without the derivation.", "Above 0.2 A·m² the coil can reject the expected disturbances.", { type: "long", only: "computed" }),
     f("relation.derivation", "The derivation, step by step", "Each step from the law to the relation (R07).", "A derivation a reader can follow is one they can check.", "Ampère's law gives B inside the coil", { type: "list", only: "computed" }),
     f("assumptions", "What has to be true", "Each assumption: what is assumed, and when it stops being true (R06).", "An assumption without its limit is a hidden risk.", "The core is not saturated | until the current passes 0.3 A", { type: "pairs", pair: ["assumes", "until"] }),
+    f("validity", "Where it is valid", "Each input's valid range: the input, from, to, its unit, and why (the source or the limit that sets it).", "An answer used outside its range is a guess; the range says where it holds (3.0.0, the Learn screen).", "current | 0 | 0.3 | A | the core saturates above 0.3 A", { type: "pairs", pair: ["input", "from", "to", "unit", "why"] }),
   ] },
   { id: "io", title: "Inputs and output", kinds: ALL, fields: [
     f("inputs", "What it reads", "Each input: the name it has in the relation (binding), the node it reads, the quantity it must be.", "An input is a promise between two nodes (C01–C03).", "n_turns | gm_turns | Count", { type: "inputs", only: "computed" }),
@@ -12068,7 +12407,7 @@ const STEPS = [
   { id: "evidence", title: "Evidence", kinds: ALL, fields: [
     f("fixtures", "Test vectors", "Inputs, the expected answer, the tolerance, and where the answer comes from (T01–T03).", "An answer from outside the code is what makes a node confirmed.", "", { type: "fixtures", only: "computed" }),
     f("sources.cited", "Sources", "The sources the node rests on (ids from the list).", "Every claim traces to a source (S01).", "wertz1978", { type: "multi", choices: CATALOG.sources.map((s) => s[0]) }),
-    f("sources.new", "New sources", "A source not in the list: id | title | exactly where (book page, table, figure).", "A source the checker does not know needs its id, title and place (S01).", "smith2024 | Coil design | p. 41, table 3", { type: "pairs", pair: ["id", "title", "where"] }),
+    f("sources.new", "New sources", "A source not in the list: id | title | exactly where (book page, table, figure) | its authors | where it is published | the year (the last three for an IEEE-style reference).", "A source the checker does not know needs its id, title and place (S01).", "smith2024 | Coil design | p. 41, table 3", { type: "pairs", pair: ["id", "title", "where", "authors", "venue", "year"] }),
   ] },
   { id: "pictures", title: "Pictures", kinds: [...ALL, ...FIXED], fields: [
     f("pictures", "Pictures and documents", "Figures, plots, a page of a source: up to 500 KB each; a bigger picture is made smaller.", "A picture often explains what a paragraph cannot.", "", { type: "pictures" }),
@@ -19428,10 +19767,16 @@ return { SCREEN, view };
 })();
 // ---- design/js/connections.js
 const __m_design_js_connections_js = (() => {
-const { h, section, banner } = __m_design_js_tn_ui_js;
-// connections.js -- TRI-NETRA 3.0, Connections (docs/PLAN_3_0.md, workstream C). Registered once on the shell's rail
-// (shell_app.js, the screens of 3.0); workstream C fills this file and only this file. Until then it is a placeholder
-// that says, in words, what the screen will hold.
+const { h, fill, section, banner, button, field, choice, table, badge, toolbar, graph } = __m_design_js_tn_ui_js;
+const { readDesign, health, ORDER } = __m_design_js_health_js;
+const { liveImpact } = __m_design_js_ease_js;
+// connections.js -- TRI-NETRA 3.0, Connections (docs/PLAN_3_0.md, workstream C, C3): how the design's nodes are wired.
+//   the group N2: one row and one column per group; a cell is the number of wires from the row's group to the column's group,
+//     coloured by the worst health of the nodes those wires feed (health.js's order, its word shown too), in the case chosen;
+//   the node N2 of one group: every node of the group, the same way, with the wires to and from other groups counted beside it;
+//   the node graph: the nodes 1 to 3 wires upstream and downstream of one node, with the closures and loops among them;
+//   the impact overlay: a value typed here, for one field of one node (nothing is written), worked out by the live impact the
+//     node editor uses (ease.js liveImpact, health.js underneath); every node and closure it moves is marked on the N2s and the graph.
 //
 // The contract every 3.0 screen keeps with the shell:
 //   SCREEN = { id, label, workstream, what }: its place on the rail (id is also its data-screen and its testid, screen-<id>);
@@ -19441,18 +19786,248 @@ const { h, section, banner } = __m_design_js_tn_ui_js;
 //   tour and guide), rolesOf (mywork.js's), chapter (the chapter a search chose, or null), rerender() (draw this screen again) }.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 
+
+
 const SCREEN = { id: "connections", label: "Connections", workstream: "C",
   what: "The group N2 and each group's node N2, a node's graph upstream and downstream with its closures and loops, and the impact of a change drawn over them." };
 
-function view(ctx) {
-  return h("div", { "data-testid": "screen-connections" },
-    section(SCREEN.label, h("p", {}, SCREEN.what),
-      banner("info", "Not filled yet.", "This screen is part of TRI-NETRA 3.0 and is being written. Everything you can do today is under Workspaces."),
-      ctx && ctx.design ? h("p", { class: "tn-help" }, `It will open on the design that is open now.`)
-        : h("p", { class: "tn-help" }, "Open a design above first.")));
+const KIND = { fails: "error", refused: "error", blocked: "warn", open: "warn", unproven: "", tight: "warn", closes: "ok" };
+const worst = (a, b) => (!a ? b : !b ? a : ORDER.indexOf(a) <= ORDER.indexOf(b) ? a : b);
+const DEPTHS = [1, 2, 3];
+
+const hdOf = (m) => { if (!m.hd) m.hd = readDesign(m.db); return m.hd; };
+
+/** The health map of a case, kept with the design as Explore, Health keeps it ({ bundle, result | error }). */
+function healthOf(m, caseId) {
+  const hit = m.healthCache.get(caseId);
+  if (hit && hit.bundle === m.evidence.bundle) return hit;
+  const r = { bundle: m.evidence.bundle };
+  try { r.result = health(hdOf(m), caseId, m.evidence.bundle); } catch (e) { r.error = e && e.message ? e.message : String(e); }
+  m.healthCache.set(caseId, r);
+  return r;
 }
 
-return { SCREEN, view };
+/** The group N2: { groups, cells: Map("a>b" -> { n, health }), total, inside }. health: the worst of the nodes the wires feed. */
+function groupN2(m, healthById = null) {
+  const groups = m.groups.map((g) => g.id);
+  for (const n of m.nodes.values()) if (!groups.includes(n.group)) groups.push(n.group);
+  const cells = new Map();
+  let total = 0, inside = 0;
+  for (const e of m.edges) {
+    const a = m.nodes.get(e.from), b = m.nodes.get(e.to);
+    if (!a || !b) continue;
+    const k = `${a.group}>${b.group}`;
+    const c = cells.get(k) || { n: 0, health: null, to: new Set() };
+    c.n++; c.to.add(e.to);
+    if (healthById) c.health = worst(c.health, healthById.get(e.to));
+    cells.set(k, c);
+    total++; if (a.group === b.group) inside++;
+  }
+  return { groups, cells, total, inside };
+}
+
+/** The node N2 of one group: { ids, cells: Map("a>b" -> { n, health }), inside, comeIn, goOut }. */
+function nodeN2(m, group, healthById = null) {
+  const ids = [...m.nodes.values()].filter((n) => n.group === group).map((n) => n.id);
+  const mine = new Set(ids);
+  const cells = new Map();
+  let inside = 0, comeIn = 0, goOut = 0;
+  for (const e of m.edges) {
+    const a = mine.has(e.from), b = mine.has(e.to);
+    if (a && b) {
+      const k = `${e.from}>${e.to}`;
+      const c = cells.get(k) || { n: 0, health: null };
+      c.n++;
+      if (healthById) c.health = worst(c.health, healthById.get(e.to));
+      cells.set(k, c);
+      inside++;
+    } else if (b) comeIn++;
+    else if (a) goOut++;
+  }
+  return { ids, cells, inside, comeIn, goOut };
+}
+
+/** The nodes within `depth` wires of a node: { up: [[ids at 1], [at 2], ...], down: [...], edges among them }. */
+function neighbourhood(m, id, depth) {
+  const step = (from, dir) => {
+    const levels = [], seen = new Set([id]);
+    let front = [id];
+    for (let d = 0; d < depth; d++) {
+      const next = new Set();
+      for (const x of front) for (const e of m.edges) {
+        const y = dir === "up" ? (e.to === x ? e.from : null) : (e.from === x ? e.to : null);
+        if (y && !seen.has(y) && m.nodes.has(y)) { seen.add(y); next.add(y); }
+      }
+      if (!next.size) break;
+      levels.push([...next].sort());
+      front = [...next];
+    }
+    return levels;
+  };
+  const up = step(id, "up"), down = step(id, "down");
+  const all = new Set([id, ...up.flat(), ...down.flat()]);
+  return { up, down, all, edges: m.edges.filter((e) => all.has(e.from) && all.has(e.to)) };
+}
+
+/** The fields of a node a test value can be typed for: its content rows that hold a short value (not its code, text or tables). */
+function editableFields(m, id) {
+  const n = hdOf(m).nodes.get(id);
+  if (!n) return [];
+  return Object.entries(n.content).filter(([k, v]) => !/^(code|explain|table|data)\b/.test(k) && (v === null || v === undefined || String(v).length <= 120))
+    .map(([k]) => k).sort();
+}
+
+const show = (v) => (v === null || v === undefined || v === "" ? "none" : String(v));
+const hb = (c) => (c ? badge(c, KIND[c] || "") : badge("no health", ""));
+
+function view(ctx) {
+  const m = ctx && ctx.design;
+  if (!m) {
+    return h("div", { "data-testid": "screen-connections" },
+      section(SCREEN.label, h("p", {}, SCREEN.what), banner("info", "No design is open.", "Open a design above first: Connections draws its wires.")));
+  }
+  const cases = [...m.cases.keys()].filter((c) => c !== "case_template");
+  const st = m.connections || (m.connections = { caseId: cases[0] || "", group: null, node: null, depth: 3, edit: null, impact: null });
+  if (st.caseId && !cases.includes(st.caseId)) st.caseId = cases[0] || "";
+  const root = h("div", { "data-testid": "screen-connections" });
+  const draw = () => fill(root, ...body(ctx, m, st, cases, draw));
+  draw();
+  return root;
+}
+
+function body(ctx, m, st, cases, draw) {
+  const got = st.caseId ? healthOf(m, st.caseId) : null;
+  const healthById = got && got.result ? new Map(got.result.nodes.map((n) => [n.id, n.health])) : null;
+  const moved = impactSets(st.impact);
+  const out = [];
+  const pick = cases.length ? choice("Case", cases.map((c) => [c, c]), { value: st.caseId, testid: "conn-case",
+    help: "The case the colours and the impact are worked out in (health.js, as Explore, Health).", onChange: (v) => { st.caseId = v; st.impact = null; draw(); } }) : null;
+  out.push(section(SCREEN.label,
+    h("p", {}, "How the design's nodes are wired: a wire runs from the node that gives a value to the node that reads it. Each cell counts wires; its colour is the worst health of the nodes those wires feed."),
+    pick ? pick.el : banner("info", "No case in this design.", "The colours need a case: the counts are shown without them."),
+    got && got.error ? banner("warn", "The health map cannot be worked out for this case.", got.error) : null,
+    legend()));
+  out.push(groupSection(m, st, healthById, moved, draw));
+  if (st.group) out.push(nodeN2Section(m, st, healthById, moved, draw));
+  if (st.node) out.push(graphSection(ctx, m, st, healthById, moved, got, draw));
+  out.push(impactSection(m, st, draw));
+  return out;
+}
+
+function legend() {
+  return h("p", { class: "tn-help", "data-testid": "conn-legend" }, "Health, worst first: ", ORDER.map((c) => [hb(c), " "]),
+    " A cell marked ", badge("moves", "error"), " holds a wire into a node the test value below moves.");
+}
+
+/** What a test value moves, as sets: the node typed into, the other nodes, the closures. */
+function impactSets(L) {
+  const nodes = new Set(), closures = new Set();
+  if (L && L.node) { for (const n of L.nodes) nodes.add(n.id); for (const c of L.closures) closures.add(c.id); }
+  return { nodes, closures, edited: L && L.node ? L.nodeId : null };
+}
+
+function cell(c, movedHere) {
+  if (!c) return h("td", { class: "tn-n2-cell" }, "");
+  return h("td", { class: `tn-n2-cell tn-n2-${c.health || "none"}${movedHere ? " tn-n2-moved" : ""}`, title: `${c.n} wire(s); worst health of what they feed: ${c.health || "not worked out"}${movedHere ? "; the test value moves a node they feed" : ""}`,
+    "data-n": c.n, "data-health": c.health || "", "data-moved": movedHere ? "1" : null }, String(c.n), movedHere ? "*" : "");
+}
+
+function groupSection(m, st, healthById, moved, draw) {
+  const G = groupN2(m, healthById);
+  const head = h("tr", {}, h("th", { scope: "col" }, "from \\ to"), G.groups.map((g) => h("th", { scope: "col", class: "tn-n2-col" }, g)));
+  const rows = G.groups.map((a) => h("tr", {}, h("th", { scope: "row" }, button(a, () => { st.group = a; draw(); }, { kind: st.group === a ? "primary" : "quiet", testid: `conn-group-${a}`, title: `${a}: open its node N2` })),
+    G.groups.map((b) => { const c = G.cells.get(`${a}>${b}`); return cell(c, c && [...c.to].some((t) => moved.nodes.has(t) || t === moved.edited)); })));
+  return section("Group N2",
+    h("p", { "data-testid": "conn-n2-total" }, `${G.total} wires in all: ${G.inside} inside a group, ${G.total - G.inside} between groups; ${G.groups.length} groups.`),
+    h("p", { class: "tn-help" }, "A row is the group the wires leave, a column the group they reach; the diagonal is the wires inside a group. Pick a group to open its node N2."),
+    h("div", { class: "tn-n2-wrap" }, h("table", { class: "tn-n2", "data-testid": "conn-n2" }, h("thead", {}, head), h("tbody", {}, rows))));
+}
+
+function nodeN2Section(m, st, healthById, moved, draw) {
+  const N = nodeN2(m, st.group, healthById);
+  const mark = (id) => moved.nodes.has(id) || id === moved.edited;
+  const head = h("tr", {}, h("th", { scope: "col" }, "from \\ to"), N.ids.map((id) => h("th", { scope: "col", class: "tn-n2-col", title: (m.nodes.get(id) || {}).label || id }, id)));
+  const rows = N.ids.map((a) => h("tr", {}, h("th", { scope: "row" }, button(a, () => { st.node = a; draw(); }, { kind: st.node === a ? "primary" : "quiet", testid: "conn-pick-node", title: `${(m.nodes.get(a) || {}).label || a}: open its graph` }),
+    mark(a) ? [" ", badge("moves", "error")] : null),
+    N.ids.map((b) => { const c = N.cells.get(`${a}>${b}`); return cell(c, c && mark(b)); })));
+  return section(`Node N2: ${st.group}`,
+    h("p", { "data-testid": "conn-node-n2-total" }, `${N.ids.length} nodes; ${N.inside} wires inside ${st.group}, ${N.comeIn} come in from other groups, ${N.goOut} go out to them.`),
+    toolbar(button("Close the node N2", () => { st.group = null; draw(); }, { kind: "quiet", testid: "conn-group-close" })),
+    h("p", { class: "tn-help" }, "Every node of the group, the ones with no wire too. Pick a node to open its graph."),
+    h("div", { class: "tn-n2-wrap" }, h("table", { class: "tn-n2", "data-testid": "conn-node-n2" }, h("thead", {}, head), h("tbody", {}, rows))));
+}
+
+function graphSection(ctx, m, st, healthById, moved, got, draw) {
+  const id = st.node;
+  const nb = neighbourhood(m, id, st.depth);
+  const kindOf = (x) => [x === id ? "selected" : "", healthById && healthById.get(x) ? `h-${healthById.get(x)}` : "", moved.nodes.has(x) || x === moved.edited ? "moved" : ""].join(" ").trim();
+  const box = (x) => ({ id: x, label: `${x}${moved.nodes.has(x) || x === moved.edited ? " *" : ""} ${(m.nodes.get(x) || {}).label || ""}`.trim(), kind: kindOf(x) });
+  const columns = [
+    ...nb.up.map((ids, i) => ({ label: `${i + 1} up`, nodes: ids.map(box) })).reverse(),
+    { label: "this node", nodes: [box(id)] },
+    ...nb.down.map((ids, i) => ({ label: `${i + 1} down`, nodes: ids.map(box) })),
+  ];
+  const depth = choice("Levels each way", DEPTHS.map((d) => [String(d), String(d)]), { value: String(st.depth), testid: "conn-depth",
+    help: "How many wires upstream (what it reads) and downstream (what reads it) are drawn.", onChange: (v) => { st.depth = Number(v); draw(); } });
+  const closures = got && got.result ? got.result.closures.filter((c) => nb.all.has(c.id) || nb.all.has(c.achieved) || nb.all.has(c.requirement)) : [];
+  const loops = m.loops.filter((l) => nb.all.has(l.block) || (l.settles || []).some((s) => nb.all.has(s)));
+  const n = m.nodes.get(id) || {};
+  return section(`Node graph: ${id}`,
+    h("p", { "data-testid": "conn-graph-count" }, `${n.label || id} (${n.group || "no group"}): ${nb.up.flat().length} node(s) upstream and ${nb.down.flat().length} downstream within ${st.depth} wire(s); ${nb.edges.length} wires among them.`),
+    toolbar(depth.el, button("Open its page", () => ctx.go(id), { testid: "conn-node-page" }), button("Close the graph", () => { st.node = null; draw(); }, { kind: "quiet", testid: "conn-graph-close" })),
+    graph(columns, nb.edges, { onNode: (x) => { st.node = x; draw(); }, testid: "conn-graph" }),
+    h("h3", {}, "Closures among them"),
+    table([{ key: "id", label: "Closure", mono: true }, { label: "Answer", render: (c) => show(c.answer) }, { label: "Range", render: (c) => show(c.verdict) },
+      { label: "Test value", render: (c) => (moved.closures.has(c.id) ? badge("moves", "error") : "") }],
+      closures, { testid: "conn-graph-closures", empty: got && got.result ? "No closure among these nodes." : "Pick a case above to see the closures." }),
+    h("h3", {}, "Loops among them"),
+    table([{ key: "id", label: "Loop", mono: true }, { key: "block", label: "Block", mono: true }, { label: "Settles", render: (l) => (l.settles || []).join(", ") }, { label: "Tolerance", render: (l) => show(l.tolerance) }],
+      loops, { testid: "conn-graph-loops", empty: "No loop among these nodes." }));
+}
+
+function impactSection(m, st, draw) {
+  const e = st.edit || (st.edit = { node: st.node || "", field: "", value: "" });
+  const fieldsBox = h("div", {});
+  const result = h("div", { "data-testid": "conn-impact" });
+  const drawFields = () => {
+    const keys = e.node && m.nodes.has(e.node) ? editableFields(m, e.node) : [];
+    if (!keys.includes(e.field)) e.field = keys[0] || "";
+    const cur = keys.length ? hdOf(m).nodes.get(e.node).content[e.field] : null;
+    fill(fieldsBox, keys.length
+      ? [choice("Field", keys.map((k) => [k, k]), { value: e.field, testid: "conn-edit-field", help: `Today it holds: ${show(cur)}.`, onChange: (v) => { e.field = v; drawFields(); } }).el]
+      : h("p", { class: "tn-help", "data-testid": "conn-edit-nofield" }, e.node ? (m.nodes.has(e.node) ? `${e.node} has no field a value can be typed for.` : `There is no node ${e.node} in this design.`) : "Type a node's key first."));
+  };
+  drawFields();
+  const nodeF = field("Node", { value: e.node, testid: "conn-edit-node", mono: true, placeholder: "for example: gc_2", help: "The node's key; its fields are listed below.", onChange: (v) => { e.node = v.trim(); drawFields(); } });
+  const valueF = field("Test value", { value: e.value, testid: "conn-edit-value", help: "What the field would hold. Nothing is written: the design is worked out with it, and what it moves is marked above.", onInput: (v) => { e.value = v; } });
+  const work = () => {
+    if (!st.caseId) { fill(result, banner("info", "", "The impact needs a case, and this design has none.")); return; }
+    if (!e.node || !e.field) { fill(result, banner("warn", "Not worked out.", "Type a node's key and pick one of its fields.")); return; }
+    const L = liveImpact(m, e.node, { [e.field]: e.value }, st.caseId);
+    st.impact = L.node ? { ...L, nodeId: e.node } : L;
+    if (L.node && !st.node) st.node = e.node;
+    draw();
+  };
+  const clear = () => { st.impact = null; draw(); };
+  const L = st.impact;
+  if (L && !L.node) fill(result, banner("info", "", L.why));
+  else if (L) {
+    fill(result,
+      h("p", { "data-testid": "conn-impact-answer" }, `${L.nodeId} in ${L.case}: its answer ${show(L.node.after)}${L.node.before !== L.node.after ? ` (it was ${show(L.node.before)})` : ""}; its health ${L.node.health}${L.node.was && L.node.was !== L.node.health ? ` (it was ${L.node.was})` : ""}.`),
+      h("p", { "data-testid": "conn-impact-count" }, `It moves ${L.nodes.length} other node(s) and ${L.closures.length} closure(s); each is marked above.`),
+      table([{ key: "id", label: "Node it moves", mono: true }, { label: "Was", render: (r) => show(r.before) }, { label: "Now", render: (r) => show(r.after) }, { label: "Health", render: (r) => (r.was === r.health ? r.health : `${r.was} → ${r.health}`) }],
+        L.nodes, { testid: "conn-impact-nodes", empty: "No other node moves." }),
+      table([{ key: "id", label: "Closure it moves", mono: true }, { label: "Was", render: (r) => `${show(r.was)}${r.before ? ` (${r.before})` : ""}` }, { label: "Now", render: (r) => `${show(r.answer)}${r.after ? ` (${r.after})` : ""}` }],
+        L.closures, { testid: "conn-impact-closures", empty: "No closure moves." }));
+  }
+  return section("Impact of a test value",
+    h("p", {}, "Type a value for one field of one node: the design is worked out with it, as the node editor's live view does, and every node and closure it moves is marked on the N2s and the graph. Nothing is written."),
+    nodeF.el, fieldsBox, valueF.el,
+    toolbar(button("Work it out", work, { kind: "primary", testid: "conn-edit-go" }), L ? button("Clear the overlay", clear, { kind: "quiet", testid: "conn-edit-clear" }) : null),
+    result);
+}
+
+return { SCREEN, DEPTHS, groupN2, nodeN2, neighbourhood, editableFields, view };
 })();
 // ---- design/js/cases_scenarios.js
 const __m_design_js_cases_scenarios_js = (() => {

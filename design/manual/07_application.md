@@ -38,6 +38,15 @@ The application opens on My work. Screens that are still being written say so, a
 - **Light or dark.** The theme button chooses light, dark, or this computer's own setting, and it is remembered.
 - **Tours.** Every screen has a short tour. It shows once, the first time you open the screen; Help shows it again.
 
+## Connections: how the nodes are wired
+
+Connections (under Learn) draws the open design's wires. A wire runs from the node that gives a value to the node that reads it.
+
+- **The group N2.** One row and one column per group. A cell is the number of wires from the row's group to the column's group; the diagonal is the wires inside a group, and all the cells add up to the design's wire count. A cell is coloured by the worst health of the nodes its wires feed, in the case chosen at the top (worked out as Explore, Health works it out; run evidence opened there is used here too). The word is in the legend and in each cell's tip, not only the colour.
+- **A group's node N2.** Pick a group: every node of it, the ones with no wire too, the same way, with the wires that come in from other groups and go out to them counted.
+- **A node's graph.** Pick a node: the nodes up to 3 wires upstream (what it reads) and downstream (what reads it), with the closures and loops among them. Choose 1, 2 or 3 levels; pick a box to move to that node, or open its page.
+- **The impact of a test value.** Type a node's key, pick one of its fields and type a value, then **Work it out**. The design is worked out with that value, as the node editor's live view does; every node and closure it moves is listed and marked on the N2s and the graph. Nothing is written. **Clear the overlay** takes the marks away.
+
 ## Installed, or as a page
 
 | | installed | as a page, with nothing installed |

@@ -79,3 +79,25 @@ The placeholder tours of A, B and D's screens are one step each: replace them wh
 `SHOT_DIR=<folder>` saves a picture of every screen in each theme. `tests/browser/shell.test.mjs` now finds the five workspaces in the rail's order.
 
 **Not done in C2.** Choosing a case does not preselect it in System. The chapter a search chooses is passed to Learn as `ctx.chapter`, for C4 to open. The reviewer's queue waits for D4.
+
+## C3: Connections
+
+**What it holds** (`design/js/connections.js`, the screen on the rail under Learn), with Aman's answers for C3:
+- **The group N2.** One row and one column per group (21 in the regression design). Each cell is the number of wires from the row's group to the column's group; the cells add up to the design's wire count (261: 105 inside a group, 156 between groups). A cell is coloured by the **worst health of the nodes its wires feed** (Aman's choice), in the case chosen on the screen, worked out by `health.js` as Explore, Health works it out. Run evidence opened in Explore, Health is used here too (the screen shares the design's health cache).
+- **A group's node N2.** Pick a group: **every node** of it (Aman's choice), the ones with no wire too, each cell its wires, with the wires that come in from other groups and go out to them counted beside it.
+- **A node's graph.** Pick a node: the nodes upstream and downstream, opening on **3 levels** (Aman's choice), with 1 or 2 to choose, drawn with `tn_ui.js`'s `graph`, each box coloured by its health. The closures and loops among those nodes are listed.
+- **The impact overlay.** A value is **typed on the screen** (Aman's choice): a node's key, one of its fields, a value, **Work it out**. It is worked out by `ease.js`'s `liveImpact`, the live impact the node editor's live view uses (the plan names `design/js/data_in.js`; the function lives in `ease.js`, and `data_in_view.js` imports it from there). Every node and closure it moves is listed and marked on the group N2 (a cell holding a wire into a moved node), the node N2 and the graph. Nothing is written.
+
+**How it is checked.** `tests/browser/connections.test.mjs` (6 tests, run by `ConnectionsBrowser` in `tests/test_pages.py`). Every expected value is read with sqlite or from `tools/health.py`, never from the page's code:
+- the group N2's size, every cell, and that the total is the design's wire count;
+- every cell's colour, against `tools/health.py`'s node health for the same case and the same evidence (opened in Explore, Health);
+- the node N2 of the group with the most wires inside it: every node, every cell, the wires in and out;
+- the graph of `gc_2` (settling time) at 3 levels and at 1: its columns, its boxes, the closures and loops among them;
+- **the plan's check:** a test value (`gc_1`'s `value.number` set to 0.02 in `ais_img_3u`) moves exactly the nodes and closures `tools/health.py` finds moved when the same value is written into a copy of the design (`gc_2`, the settling-time KPI node, and its closure from pass to fail); every one is marked on the N2 and the graph, and clearing takes the marks away;
+- no error on the page and nothing fetched from outside.
+
+The tour `screen-connections` now walks the case, the group N2 and the test value; `design/manual/07_application.md` has a section on Connections.
+
+**For D3 and D4.** The plan has D4 reuse "the N2 impact component". `connections.js` exports `groupN2(model, healthById)`, `nodeN2(model, group, healthById)`, `neighbourhood(model, node, depth)` and `editableFields(model, node)`, so the counts and sets can be reused without the screen.
+
+**Not done in C3.** The overlay takes one field of one node at a time. A change to a node's inputs (its bindings) is not typed here; the node editor's live view does that.

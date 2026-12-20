@@ -4,6 +4,8 @@
 #   firmware     the flight software on a virtual Cortex-M4, C and Rust against their in-process
 #                builds (as CI's job of the same name)
 #   twin         the MATLAB twin's suites in GNU Octave (as CI's job of the same name)
+#   twin-windows the MATLAB twin's suite in GNU Octave on a real Windows machine, flying the Windows
+#                engine the windows job builds; and a campaign on two workers (run_campaign_workers)
 #   linux        adcs + the desktop app, the Linux kit
 #   windows      cross-built with MinGW GCC (the compiler the flight software's parity rests
 #                on), with the app's icon and version information; signed when a certificate
@@ -164,7 +166,7 @@ jobs:
         env:
           CC_x86_64_pc_windows_gnu: x86_64-w64-mingw32-gcc
           CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
-        run: cargo build --locked --release --manifest-path engine/Cargo.toml --target x86_64-pc-windows-gnu -p adcs-cli -p trinetra-app
+        run: cargo build --locked --release --manifest-path engine/Cargo.toml --target x86_64-pc-windows-gnu -p adcs-cli -p trinetra-app -p trinetra-design
       - name: sign, when a certificate is configured
         env:
           PFX: ${{ secrets.WINDOWS_CERT_PFX }}
@@ -185,6 +187,7 @@ jobs:
           python3 tools/kit.py --bin engine/target/x86_64-pc-windows-gnu/release --out "kit/$k"
           (cd kit && zip -qr "../$k.zip" "$k")
           mkdir -p bin && cp engine/target/x86_64-pc-windows-gnu/release/adcs.exe engine/target/x86_64-pc-windows-gnu/release/trinetra-app.exe bin/
+          cp engine/target/x86_64-pc-windows-gnu/release/tndb.exe bin/   # the twin on Windows (twin-windows: test_trinetra_open)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kit-windows
@@ -219,6 +222,45 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:7788/v1/version && break; sleep 1; done
           curl -sf http://127.0.0.1:7788/v1/version | grep '"app":"trinetra"'
           curl -sf -X POST -H "X-Trinetra: 1" http://127.0.0.1:7788/v1/quit
+
+  twin-windows:
+    name: the MATLAB twin in GNU Octave on Windows
+    needs: [prove, windows]
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      OCTAVE_VERSION: "8.4.0"   # the Octave of CI's twin job (Ubuntu 24.04's)
+      PYTHONUTF8: "1"           # check_all reads the suite's output as UTF-8, as on Linux
+    steps:
+      - name: the files as the repository holds them (no CRLF), as the twin's zip ships them
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: bin-windows-x86_64
+          path: engine/target/release
+      - name: GNU Octave for Windows (the GNU project's build)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/octave.7z" "https://ftpmirror.gnu.org/octave/windows/octave-$OCTAVE_VERSION-w64.7z"
+          sha256sum "$RUNNER_TEMP/octave.7z"
+          7z x -y -o"$RUNNER_TEMP" "$RUNNER_TEMP/octave.7z" > /dev/null
+          echo "$(cygpath -w "$RUNNER_TEMP/octave-$OCTAVE_VERSION-w64/mingw64/bin")" >> "$GITHUB_PATH"
+      - name: the Windows engine (adcs, tndb) runs here
+        run: |
+          engine/target/release/adcs.exe --version
+          engine/target/release/tndb.exe health tests/regression/design.tndb > /dev/null
+          octave-cli --version | head -1
+      - name: the twin's suite (system() through Windows' cmd, the engine's adcs.exe and tndb.exe)
+        run: python tools/check_all.py --only twin
+      - name: a campaign on two workers with nothing but Octave (tools/run_campaign_workers.m)
+        working-directory: matlab_sils
+        run: octave-cli --no-gui -q --eval "startup_asils; addpath tools; r = run_campaign_workers('mc_slew_img', 2, 'runs', 1:2); exit(double(r.n ~= 2))"
 
   macos:
     needs: prove
@@ -321,7 +363,7 @@ jobs:
           path: trinetra_adcs-*-py3-none-any.whl
 
   publish:
-    needs: [prove, firmware, twin, linux, windows, windows-run, macos, wheel]
+    needs: [prove, firmware, twin, twin-windows, linux, windows, windows-run, macos, wheel]
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 20
     permissions:
