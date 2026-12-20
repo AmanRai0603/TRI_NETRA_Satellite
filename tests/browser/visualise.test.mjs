@@ -5,7 +5,7 @@
 //     quaternion, the satellite's position, every arrow's direction, the ground track's mark, each figure's cursor and dots) equals
 //     that row of the run's channels.csv, read here from disk, with the body-to-inertial turn and the nadir written out here, and the
 //     Earth's turn and the point under the satellite the open design's own eci2ecef and geodetic (env_time_frames), compiled here
-//     from the module texts EXPECT.json carries (read by the Python side with sqlite);
+//     from the module texts EXPECT.json carries (read by the Python side through tools/from_design.py);
 //     the box is the case's (ais_3u: 34 x 10 x 10 cm); a click on a figure moves the slider; Play moves it;
 // (b) from file://, the same run's channels.csv and manifest.json picked as files draw the same values, with no store to list;
 // (c) channels.csv alone draws without a ground track, and says why; nothing is fetched from outside the page; no page errors.

@@ -7,12 +7,11 @@ here (adcs run nadir_hold_ais, 300 s, into a temporary store), read with Python'
 - the nadir is -r/|r|; the box is the uniform box with the case's mass and inertias (ais_3u: 34 x 10 x 10 cm);
 - the Earth is the open design's (visual_earth.js): its radius is the one the design's geodetic holds, and the point under the
   satellite is the design's geodetic of its eci2ecef at the manifest's epoch, as the interpreter runs the module texts read here
-  with sqlite; without a design there is no Earth, said by name;
+  through tools/from_design.py; without a design there is no Earth, said by name;
 - a run without the attitude or the position is refused by name.
 
 Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
-import contextlib
 import csv
 import json
 import math
@@ -20,10 +19,14 @@ import os
 import pathlib
 import re
 import shutil
-import sqlite3
 import subprocess
 import tempfile
 import unittest
+
+import _path  # puts tools/ on the import path
+import from_design
+
+_ = _path  # imported for its effect: tools/ on sys.path
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
@@ -150,16 +153,8 @@ class VisualFrame(unittest.TestCase):
         self.assertIsNone(bad, "a case without its inertias is not sized")
 
     def test_the_earth_and_the_track_are_the_open_designs(self):
-        with contextlib.closing(sqlite3.connect(REGRESSION)) as c:
-            texts = {}
-            for (content,) in c.execute("SELECT content FROM design_node"):
-                try:
-                    body = json.loads(content)["body"]
-                except (ValueError, KeyError, TypeError):
-                    continue
-                for s, f, v, o in body.get("content", []):
-                    if s == "code" and f == "pseudocode" and o and o.split(" ")[0] in (FRAMES, "fsw/pseudocode/02_igrf14.pc"):
-                        texts[o.split(" ")[0]] = v
+        # the design's frames and the module they use, as the design holds them (tools/from_design.py), read here, not by the page
+        texts = {f: from_design.text(f, str(REGRESSION)) for f in (FRAMES, "fsw/pseudocode/02_igrf14.pc")}
         self.assertIn(FRAMES, texts)
         stated = float(re.search(r"fn geodetic\(.*?let a = ([0-9.]+) \[m\]", texts[FRAMES], re.S).group(1))
         epoch = self.manifest["epoch_utc"]

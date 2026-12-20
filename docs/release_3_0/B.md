@@ -272,7 +272,7 @@ satellite and its attitude, the ground track and the time series, all moved by o
     - every arrow, the body axes and the figures' marks equal the file to 1e-9, with the rotation and the nadir written out
       in the test;
     - the Earth's axes and the track's point equal the design's `eci2ecef` and `geodetic` to 1e-9. The test compiles those
-      itself from the module texts read with sqlite;
+      itself from the module texts as the design holds them (`tools/from_design.py`);
     - both 3D views drew;
     - a click on a figure moves the slider, and Play moves it.
   - (b) A page: the same run's files, picked from disk, draw the same values.

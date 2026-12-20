@@ -23,6 +23,7 @@ import _path  # puts tools/ on the import path
 import drive_pack
 import engine_fresh
 import engine_wasm
+import from_design
 import golden
 import pages
 import tndb
@@ -1488,17 +1489,10 @@ class VisualiseBrowser(unittest.TestCase):
             store = d / "store"
             p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
             try:
-                # the design's frames (env_time_frames and the module it uses), read with sqlite: the test compiles them itself
-                frames = {}
-                with contextlib.closing(sqlite3.connect(REGRESSION)) as c:
-                    for (content,) in c.execute("SELECT content FROM design_node"):
-                        try:
-                            rows = json.loads(content)["body"].get("content", [])
-                        except (ValueError, KeyError, TypeError, AttributeError):
-                            continue
-                        for s, f, v, o in rows:
-                            if s == "code" and f == "pseudocode" and o and o.split(" ")[0] in ("fsw/pseudocode/02_time_frames_models.pc", "fsw/pseudocode/02_igrf14.pc"):
-                                frames[o.split(" ")[0]] = v
+                # the design's frames (env_time_frames and the module it uses), as the design holds them (tools/from_design.py):
+                # the test compiles them itself
+                frames = {f: from_design.text(f, str(REGRESSION))
+                          for f in ("fsw/pseudocode/02_time_frames_models.pc", "fsw/pseudocode/02_igrf14.pc")}
                 (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}, "frames": frames}))
                 r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "visualise.test.mjs"), str(page), str(d / "expect.json")],
                                    capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
