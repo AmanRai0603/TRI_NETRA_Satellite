@@ -3,6 +3,7 @@
 The browser tests (tests/browser/*.test.mjs) need Node.js, Playwright and Chromium; without them they are skipped, and say
 so. (TRI-NETRA Files, Node and Group, the 1.0 pages, and their tests were removed in S8.16b.) Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 """
+import contextlib
 import os
 import pathlib
 import re
@@ -89,6 +90,20 @@ def design_facts(path):
         meta = dict(c.execute("SELECT key, value FROM meta"))
         return {"groups": c.execute("SELECT count(*) FROM design_group").fetchone()[0],
                 "nodes": c.execute("SELECT count(*) FROM design_node").fetchone()[0], "fingerprint": meta["inputs_fingerprint"]}
+
+
+def scenario_lists(path, case):
+    """B1 (docs/PLAN_3_0.md, D3): the scenarios a case's list offers, worked out here with sqlite from the design's engine inputs
+    and case rows, never by the page's code: {own: the scenarios naming the case, fits: the others whose product's classes hold the
+    case's meta.class}."""
+    with contextlib.closing(sqlite3.connect(path)) as c:
+        body = lambda b: json.loads(b if isinstance(b, str) else b.decode())
+        scen = {p[len("data/scenarios/"):-len(".json")]: body(b) for p, b in c.execute("SELECT path, body FROM engine_input WHERE path LIKE 'data/scenarios/%.json'")}
+        prod = {body(b)["id"]: body(b).get("classes", []) for _, b in c.execute("SELECT path, body FROM engine_input WHERE path LIKE 'data/products/%.json'")}
+        cls = c.execute("SELECT value FROM design_case WHERE case_id = ? AND key = 'meta.class'", (case,)).fetchone()[0]
+    own = sorted(i for i, s in scen.items() if s.get("case") == case)
+    fits = sorted(i for i, s in scen.items() if s.get("case") != case and cls in prod.get(s.get("product"), []))
+    return {"own": own, "fits": fits}
 
 
 def build_design(drive, out):
@@ -196,19 +211,39 @@ class ShellBrowser(unittest.TestCase):
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 class RailBrowser(unittest.TestCase):
-    """3.0, stage C1 (docs/PLAN_3_0.md §4.3): the rail holds every 3.0 screen once beside the workspaces, every screen opens, and
-    every workspace stays reachable; judged by tests/browser/rail.test.mjs, whose expected screens are the plan's."""
+    """3.0, stages C1-C2 (docs/PLAN_3_0.md §4.3, §5 C): the rail of every screen grouped Learn · Design · Run · Change · Manage, the
+    search, Home by role and the render check of every screen in light and dark; judged by tests/browser/rail.test.mjs. The design's
+    facts it expects are read here from the regression copy with sqlite, never from the page's code."""
 
-    def test_every_screen_on_the_rail_opens(self):
+    @staticmethod
+    def facts(path):
+        db = sqlite3.connect(path)
+        try:
+            groups = [r[0] for r in db.execute('SELECT "id" FROM design_group ORDER BY "id"')]
+            nodes, explained, first = 0, 0, None
+            for nid, label, content in db.execute('SELECT "id", "label", "content" FROM design_node ORDER BY "id"'):
+                nodes += 1
+                rows = (json.loads(content).get("body") or {}).get("content") or []
+                explained += any(r[0] == "explain" and str(r[2] or "").strip() for r in rows)
+                if first is None and label:
+                    first = {"id": nid, "label": label}
+            case = next(r[0] for r in db.execute('SELECT DISTINCT "case_id" FROM design_case ORDER BY "case_id"') if r[0] != "case_template")
+            scenario = db.execute("SELECT \"path\" FROM engine_input WHERE \"path\" LIKE 'data/scenarios/%.json' ORDER BY \"path\"").fetchone()[0]
+            return {"groups": len(groups), "nodes": nodes, "explained": explained, "node": first, "chapter": groups[0], "case": case,
+                    "scenario": scenario[len("data/scenarios/"):-len(".json")]}
+        finally:
+            db.close()
+
+    def test_the_rail_search_home_and_every_screen_in_light_and_dark(self):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             page = pages.build(d / "pages")["shell"][0]
-            (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}}))
+            (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "facts": self.facts(REGRESSION)}))
             r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "rail.test.mjs"), str(page), str(d / "expect.json")],
-                               capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             sys.stdout.write(r.stdout[-4000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-            self.assertIn("rail: 5 passed, 0 failed", r.stdout)
+            self.assertIn("rail: 9 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
@@ -1133,7 +1168,8 @@ class RunBrowser(unittest.TestCase):
             p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
             try:
                 expect = {"regression": {"path": str(REGRESSION), **design_facts(REGRESSION)}, "app": {"url": url, "store": str(store)},
-                          "images": str(ROOT / "results" / "flight_images" / "index.json")}
+                          "images": str(ROOT / "results" / "flight_images" / "index.json"), "lists": {"ais_3u": scenario_lists(REGRESSION, "ais_3u")}}
+                self.assertEqual(len(expect["lists"]["ais_3u"]["own"]), 36, "ais_3u names 36 scenarios in the regression design")
                 (d / "expect.json").write_text(json.dumps(expect))
                 r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "run.test.mjs"), str(page), str(d / "expect.json")],
                                    capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})

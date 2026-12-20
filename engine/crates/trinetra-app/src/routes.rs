@@ -85,14 +85,16 @@ fn catalogue() -> Response {
     let mut cases = vec![];
     for f in adcs_sim::source::list(&root.join("cases")) {
         if f.extension().and_then(|x| x.to_str()) != Some("csv") || f.file_stem().and_then(|x| x.to_str()) == Some("case_template") { continue; }
-        if let Ok(c) = adcs_sim::case::Case::read(&f) { cases.push(json!({"id": c.id, "title": c.title})); }
+        if let Ok(c) = adcs_sim::case::Case::read(&f) { cases.push(json!({"id": c.id, "title": c.title, "class": c.class})); }
     }
     let mut scen = vec![];
     for f in adcs_sim::source::list(&root.join("data/scenarios")) {
         if f.extension().and_then(|x| x.to_str()) != Some("json") { continue; }
         let Ok(v) = adcs_sim::json::read(&f) else { continue };
+        // the classes its product fits (D3, B1): the cases it flies on besides its own; none when the product cannot be read
+        let fits = v["product"].as_str().and_then(|p| adcs_sim::config::product_classes(&root, p).ok()).unwrap_or_default();
         scen.push(json!({"id": f.file_stem().and_then(|x| x.to_str()).unwrap_or(""), "label": v["label"], "case": v["case"],
-                         "product": v["product"], "duration_s": v["time"]["duration_s"]}));
+                         "product": v["product"], "classes": fits, "duration_s": v["time"]["duration_s"]}));
     }
     Response::json(200, &json!({"cases": cases, "scenarios": scen, "design": design()}))
 }
@@ -605,6 +607,9 @@ mod t {
         let cat = body(&route(&req("GET", "/v1/catalogue", "", ""), 7788));
         assert!(cat["cases"].as_array().unwrap().iter().any(|c| c["id"] == "ais_3u"), "the shipped cases are listed");
         assert!(cat["scenarios"].as_array().unwrap().iter().any(|s| s["id"] == "nadir_hold_ais" && s["case"] == "ais_3u"));
+        // B1 (D3): each case's class and the classes each scenario's product fits, from the catalogue's records
+        assert!(cat["cases"].as_array().unwrap().iter().any(|c| c["id"] == "ais_3u" && c["class"] == "cubesat_3u"), "{:?}", cat["cases"]);
+        assert!(cat["scenarios"].as_array().unwrap().iter().any(|s| s["id"] == "detumble_ais" && s["classes"] == json!(["cubesat_3u"])));
 
         // a run is named by a folder inside the store, and nothing else
         for q in ["", "run=", "run=..%2Fx", "run=%2Fetc", "run=a%2F..%2F..%2Fx"] {

@@ -281,6 +281,25 @@ fn the_body_comes_from_the_class_the_case_names() {
     says(Config::build(&root(), "nadir_hold_ais", &case_for("nadir_hold_ais"), 1, &set), "engine.vb_ratio");
 }
 
+/// B1 (docs/PLAN_3_0.md, D3): a scenario's case is its default, not a lock. It flies on another case whose class its
+/// product fits (TRN-P-3U-AIS fits cubesat_3u, catalogue/products), and a case of a class its product does not fit is
+/// refused by name.
+#[test]
+fn a_scenario_flies_on_any_case_its_product_fits() {
+    let img = root().join("cases/ais_img_3u.csv");
+    let c = Config::build(&root(), "detumble_ais", &img, 1, &[]).unwrap_or_else(|e| panic!("detumble_ais on ais_img_3u: {e}"));
+    assert_eq!(c.case.id, "ais_img_3u");
+    let text = std::fs::read_to_string(case_for("detumble_ais")).unwrap();
+    let f = std::env::temp_dir().join(format!("adcs-fits-{}.csv", std::process::id()));
+    let edited: String = text.lines().map(|l| if l.starts_with("meta,meta.class,") {
+        let mut x: Vec<String> = l.split(',').map(String::from).collect(); x[4] = "cubesat_6u".into(); x.join(",")
+    } else { l.to_string() }).collect::<Vec<_>>().join("\n");
+    std::fs::write(&f, edited).unwrap();
+    let r = Config::build(&root(), "detumble_ais", &f, 1, &[]);
+    let _ = std::fs::remove_file(&f);
+    says(r, "scenario detumble_ais does not fit case ais_3u: its product TRN-P-3U-AIS fits cubesat_3u, and the case is a cubesat_6u");
+}
+
 /// A5: a body whose principal moment is above the sum of the other two cannot exist; a case that states one, or a draw that makes one, is
 /// refused by name, and a limit one (Iz = Ix + Iy, a flat plate) is flown.
 #[test]

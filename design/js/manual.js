@@ -1318,6 +1318,199 @@ export const MANUAL = {
      [
       [
        "t",
+       "The rail: every screen in five groups"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Since 3.0 every screen sits on one rail, in five groups. The five workspaces above are entries of the rail, each in its group."
+      ]
+     ]
+    ],
+    [
+     "table",
+     [
+      [
+       [
+        "t",
+        "group"
+       ]
+      ],
+      [
+       [
+        "t",
+        "screens"
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        [
+         "b",
+         "Learn"
+        ]
+       ],
+       [
+        [
+         "t",
+         "Home (what is waiting for you, as a learner, an editor or a reviewer: you choose, and this computer remembers), Learn, Connections"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "Design"
+        ]
+       ],
+       [
+        [
+         "t",
+         "Node, System, Cases and scenarios"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "Run"
+        ]
+       ],
+       [
+        [
+         "t",
+         "Explore, Visualise, MATLAB twin"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "Change"
+        ]
+       ],
+       [
+        [
+         "t",
+         "My work, Edit, Review"
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         "b",
+         "Manage"
+        ]
+       ],
+       [
+        [
+         "t",
+         "Programme"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "The application opens on My work. Screens that are still being written say so, and say what they will hold."
+      ]
+     ]
+    ],
+    [
+     "ul",
+     [
+      [
+       [
+        "b",
+        "Search."
+       ],
+       [
+        "t",
+        " Press "
+       ],
+       [
+        "b",
+        "/"
+       ],
+       [
+        "t",
+        " anywhere, or use the box above the rail. Every node, chapter (a group), case and scenario of the open design is searched, and, installed, every kept run. Choose a hit to go to it."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Links."
+       ],
+       [
+        "t",
+        " A screen has a link: the page's address ending in "
+       ],
+       [
+        "code",
+        "#screen="
+       ],
+       [
+        "t",
+        " and the screen's name, for example "
+       ],
+       [
+        "code",
+        "#screen=learn"
+       ],
+       [
+        "t",
+        ". A node's link ends in "
+       ],
+       [
+        "code",
+        "#node="
+       ],
+       [
+        "t",
+        " and its key."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Light or dark."
+       ],
+       [
+        "t",
+        " The theme button chooses light, dark, or this computer's own setting, and it is remembered."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Tours."
+       ],
+       [
+        "t",
+        " Every screen has a short tour. It shows once, the first time you open the screen; Help shows it again."
+       ]
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
        "Installed, or as a page"
       ]
      ]
@@ -2800,6 +2993,24 @@ export const MANUAL = {
     }
    ]
   },
+  "node": {
+   "app": "shell",
+   "steps": [
+    {
+     "target": "[data-tab=\"Node\"]",
+     "text": "A node's page: its question, relation, value, test vectors and sources. Open one from a search, from Explore, or from a link that ends in #node=\u003ckey>.",
+     "title": "One node"
+    },
+    {
+     "target": "search",
+     "text": "Press / and type part of its name or key.",
+     "title": "Find a node"
+    }
+   ],
+   "with": [
+    "search"
+   ]
+  },
   "node-edit": {
    "app": "work",
    "steps": [
@@ -2938,6 +3149,115 @@ export const MANUAL = {
     }
    ]
   },
+  "screen-cases_scenarios": {
+   "app": "cases_scenarios",
+   "steps": [
+    {
+     "target": "[data-screen=\"cases_scenarios\"]",
+     "text": "Any case with any scenario it can fly, a scenario editor, and the algorithm library. This screen is being written.",
+     "title": "Cases and scenarios"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-connections": {
+   "app": "connections",
+   "steps": [
+    {
+     "target": "[data-screen=\"connections\"]",
+     "text": "Every node and wire as a picture: the groups' N2, a group's node N2, a node's graph up and down, and a change's impact drawn over them. This screen is being written.",
+     "title": "Connections"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-edit": {
+   "app": "edit",
+   "steps": [
+    {
+     "target": "[data-screen=\"edit\"]",
+     "text": "Change anything as your own named, versioned proposal, and share it for review. This screen is being written.",
+     "title": "Edit"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-home": {
+   "app": "home",
+   "steps": [
+    {
+     "target": "[data-screen=\"home\"]",
+     "text": "What is waiting for you, by the role you choose.",
+     "title": "Home"
+    },
+    {
+     "target": "home-role",
+     "text": "Choose how you want to see the design. A learner sees the chapters, an editor their work and proposals, a reviewer the queue. This computer remembers your choice.",
+     "title": "Learner, editor or reviewer"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-learn": {
+   "app": "learn",
+   "steps": [
+    {
+     "target": "[data-screen=\"learn\"]",
+     "text": "The design as chapters: one for each group, one section for each node, each in four parts (Learn, Algorithm, Validate, Simulate). This screen is being written.",
+     "title": "Learn"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-matlab": {
+   "app": "matlab",
+   "steps": [
+    {
+     "target": "[data-screen=\"matlab\"]",
+     "text": "Take a case or a run to the MATLAB twin, with the exact lines to fly it, and bring its results back. This screen is being written.",
+     "title": "MATLAB twin"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-review": {
+   "app": "review",
+   "steps": [
+    {
+     "target": "[data-screen=\"review\"]",
+     "text": "The proposals waiting for a reviewer: what each changes, its impact, and the answer. This screen is being written.",
+     "title": "Review"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-visualise": {
+   "app": "visualise",
+   "steps": [
+    {
+     "target": "[data-screen=\"visualise\"]",
+     "text": "A run in 2D and 3D on one time slider. This screen is being written.",
+     "title": "Visualise"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
   "see": {
    "app": "see",
    "steps": [
@@ -2982,15 +3302,28 @@ export const MANUAL = {
    "app": "shell",
    "steps": [
     {
-     "target": "[data-tab=\"My work\"]",
-     "text": "My work, Node, System, Programme and Explore. My work opens first: open your key there and it lists what needs you. Each of the others says which step of the build fills it; the earlier pages still do their work meanwhile.",
-     "title": "The workspaces"
+     "target": "[data-screen=\"home\"]",
+     "text": "Learn, Design, Run, Change and Manage. Home is first: choose learner, editor or reviewer there and it lists what is waiting for you.",
+     "title": "Every screen, in five groups"
     },
     {
-     "target": "open-file",
-     "text": "Open a different design.tndb at any time; the header names the one that is open.",
-     "title": "Open another design"
+     "target": "search",
+     "text": "Press / anywhere and type: every node, chapter, case and scenario of the open design is searched, and the installed app's runs.",
+     "title": "Search with /"
+    },
+    {
+     "target": "[data-tab=\"My work\"]",
+     "text": "Open your key there and it lists what needs you. Node, System, Explore and Programme are on the rail beside the new screens.",
+     "title": "My work opens first"
+    },
+    {
+     "target": "theme",
+     "text": "Choose light, dark, or this computer's own setting; it is remembered here.",
+     "title": "Light or dark"
     }
+   ],
+   "with": [
+    "search"
    ]
   },
   "shell-start": {

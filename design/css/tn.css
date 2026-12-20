@@ -100,6 +100,16 @@ textarea.tn-input { min-height: 72px; resize: vertical; }
 .tn-kv dt { color: var(--dim); }
 .tn-kv dd { margin: 0; overflow-wrap: anywhere; }
 
+/* 3.0 (workstream C): the rail of screens, grouped Learn · Design · Run · Change · Manage, with the search above it */
+.tn-rail { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin: 0 0 var(--gap); }
+.tn-rail-groups { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; }
+.tn-rail-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tn-rail-label { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
+.tn-rail-items { display: flex; flex-wrap: wrap; gap: 4px; }
+.tn-search { margin: 0 0 8px; }
+.tn-search .tn-field { margin: 0; }
+.tn-search-list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 320px; overflow-y: auto; border-top: 1px solid var(--line); }
+.tn-search-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; padding: 2px 0; border-bottom: 1px solid var(--line); }
 .tn-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 0 var(--gap); }
 .tn-tab { font: inherit; font-size: 14px; padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--dim); cursor: pointer; }
 .tn-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
