@@ -72,6 +72,25 @@ class Checker(unittest.TestCase):
     def test_state_belongs_to_a_proc(self):
         self.refused("fn f(a: real[1]) -> c: real[1]\n    state k: int = 0\n    c = a\nend\n", "state is kept by a proc")
 
+    def test_a_call_no_module_given_defines_is_refused(self):
+        self.refused("fn f(a: real[1]) -> c: real[1]\n    c = sat_dipole(a)\nend\n", ":2:19: no function sat_dipole")
+
+    def test_compile_hands_no_program_on_with_an_unresolved_call(self):
+        # 3.0 C4.1: compile() returned the checked program with its problems, and the interpreter then failed on the
+        # call's missing target ("Cannot read properties of undefined (reading 'params')"), far from the cause
+        script = ('import { compile } from "%s";\n'
+                  'const c = compile([{ file: "a.pc", text: "module a\\nfn f(x: real[1]) -> y: real[1]\\n    y = g(x)\\nend\\n" }]);\n'
+                  'process.stdout.write(JSON.stringify({ program: c.program, errors: c.errors.map((e) => `${e.where()}: ${e.message}`) }));\n'
+                  % (pcode.ROOT / "design" / "js" / "pcode.js").as_uri())
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "t.mjs"
+            f.write_text(script)
+            r = subprocess.run([NODE, str(f)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        self.assertIsNone(got["program"])
+        self.assertEqual(got["errors"], ["a.pc:3:10: no function g"])
+
 
 @unittest.skipUnless(NODE, "Node.js is not installed")
 class Interpreter(unittest.TestCase):

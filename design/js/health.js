@@ -295,11 +295,47 @@ function siFactor(unit, what) {
   return f;
 }
 
-/** The design's own method, run in the interpreter: the design holds kpistats and kpimetrics whole. */
+/** {path: node} of every node with a method, by the path its pseudocode's origin names. */
+function methodsByPath(design) {
+  const byPath = new Map();
+  for (const n of design.nodes.values()) if (n.content["code.pseudocode"]) byPath.set((n.origin["code.pseudocode"] || "").split(" ")[0], n);
+  return byPath;
+}
+
+/** {path: text} of a node's module and, in turn, the modules its code.uses names (tools/evaluate.py _files): the toolbox's
+ *  from the page, the design's by their path. */
+function methodFiles(design, byPath, n) {
+  const path = (n.origin["code.pseudocode"] || "").split(" ")[0] || "n.pc";
+  const got = new Map();
+  const todo = [[path, n.content["code.pseudocode"], n.content["code.uses"]]];
+  while (todo.length) {
+    const [p, text, uses] = todo.shift();
+    if (got.has(p)) continue;
+    got.set(p, text);
+    for (let q of uses ? JSON.parse(uses) : []) {
+      if (!q.includes("/")) { const d = p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : ""; q = d ? `${d}/${q}` : q; }
+      if (got.has(q)) continue;
+      if (q.startsWith(TOOLBOX_PREFIX)) {
+        if (!own(TOOLBOX, q)) throw new Refused(`the toolbox this page carries holds no ${q}`);
+        todo.push([q, TOOLBOX[q], null]);
+      } else if (byPath.has(q)) { const m = byPath.get(q); todo.push([q, m.content["code.pseudocode"], m.content["code.uses"]]); }
+      else if (design.held.has(q)) todo.push([q, design.held.get(q), null]);
+      else throw new Refused(`the opened design holds no ${q}, a module a method uses`);
+    }
+  }
+  return got;
+}
+
+/** The design's own method, run in the interpreter: the design holds kpistats and kpimetrics whole. The module is compiled
+ *  with the modules its node's code.uses names, in turn (kpimetrics calls kpistats): the checker refuses a call it cannot
+ *  resolve, so a module alone would be refused. */
 function designCall(design, cache, path, fn, args) {
   if (!cache.has(path)) {
     if (!design.held.has(path)) throw new Refused(`the opened design holds no ${path}, which judges a requirement's runs`);
-    const c = compile([{ file: path, text: design.held.get(path) }]);
+    const byPath = methodsByPath(design);
+    const fs = byPath.has(path) && byPath.get(path).content["code.pseudocode"] === design.held.get(path)
+      ? methodFiles(design, byPath, byPath.get(path)) : new Map([[path, design.held.get(path)]]);
+    const c = compile([...fs].map(([file, text]) => ({ file, text })));
     if (!c.program) throw new Refused(`${path}: ${c.errors.map((e) => `${e.where()}: ${e.message}`).join("; ")}`);
     cache.set(path, makeInterpreter(c.program));
   }
@@ -494,8 +530,7 @@ export function evaluate(design, caseId, evidence = null) {
   // ---- a method: its pseudocode run in the interpreter
   const code = new Map();
   for (const [nid, n] of nodes) if (n.content["code.pseudocode"] && !out.has(nid) && (n.behaviour === null || n.behaviour === undefined || n.behaviour === "method")) code.set(nid, n);
-  const byPath = new Map();
-  for (const n of nodes.values()) if (n.content["code.pseudocode"]) byPath.set((n.origin["code.pseudocode"] || "").split(" ")[0], n);
+  const byPath = methodsByPath(design);
   const mods = new Map(), files = new Map(), memo = new Map(), compiled = new Map();
   const module = (nid) => { if (!mods.has(nid)) mods.set(nid, moduleFns(nodes.get(nid).content["code.pseudocode"])); return mods.get(nid); };
   const runInputs = (nid) => { const r = nodes.get(nid).content["code.run_inputs"]; return r ? new Set(JSON.parse(r)) : new Set(); };
@@ -507,27 +542,7 @@ export function evaluate(design, caseId, evidence = null) {
     if (symbol) for (const [k, [, o]] of fns) if (o.length && o[0][0] === symbol) { fn = k; break; }
     return fn || (fns.size === 1 ? fns.keys().next().value : null);
   };
-  const filesOf = (n) => {
-    const path = (n.origin["code.pseudocode"] || "").split(" ")[0] || "n.pc";
-    const got = new Map();
-    const todo = [[path, n.content["code.pseudocode"], n.content["code.uses"]]];
-    while (todo.length) {
-      const [p, text, uses] = todo.shift();
-      if (got.has(p)) continue;
-      got.set(p, text);
-      for (let q of uses ? JSON.parse(uses) : []) {
-        if (!q.includes("/")) { const d = p.includes("/") ? p.slice(0, p.lastIndexOf("/")) : ""; q = d ? `${d}/${q}` : q; }
-        if (got.has(q)) continue;
-        if (q.startsWith(TOOLBOX_PREFIX)) {
-          if (!own(TOOLBOX, q)) throw new Refused(`the toolbox this page carries holds no ${q}`);
-          todo.push([q, TOOLBOX[q], null]);
-        } else if (byPath.has(q)) { const m = byPath.get(q); todo.push([q, m.content["code.pseudocode"], m.content["code.uses"]]); }
-        else if (design.held.has(q)) todo.push([q, design.held.get(q), null]);
-        else throw new Refused(`the opened design holds no ${q}, a module a method uses`);
-      }
-    }
-    return got;
-  };
+  const filesOf = (n) => methodFiles(design, byPath, n);
   /** the function's outputs run in the interpreter, as [outputs, null] or [null, why] */
   const run = (nid, fn, args) => {
     if (!compiled.has(nid)) {

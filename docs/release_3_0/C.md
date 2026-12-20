@@ -101,3 +101,37 @@ The tour `screen-connections` now walks the case, the group N2 and the test valu
 **For D3 and D4.** The plan has D4 reuse "the N2 impact component". `connections.js` exports `groupN2(model, healthById)`, `nodeN2(model, group, healthById)`, `neighbourhood(model, node, depth)` and `editableFields(model, node)`, so the counts and sets can be reused without the screen.
 
 **Not done in C3.** The overlay takes one field of one node at a time. A change to a node's inputs (its bindings) is not typed here; the node editor's live view does that.
+
+## C4: Learn
+
+**What it holds** (`design/js/learn.js`, the Learn screen on the rail), with Aman's answers for C4. The Learn rows are D5's (`design/schema.toml` `[[learn]]`, read by `tncontent.js` `learnOf`).
+- **Chapters and sections.** One chapter per group, the group's nodes in tree order (the order of Explore's Tree). A chapter lists its nodes with their one-line explanation and how many of their 26 Learn rows are not written; a node opens in four parts. Previous and Next walk all 1372 nodes of the design in that order. A chapter chosen by the search (`ctx.chapter`, C2) opens.
+- **The gap count** (Aman's answer: both numbers). The nodes with no explanation written (no `explain.*` row of any field): **1364 of 1372** in the regression design. The Learn rows not written across every node: **34,823 of 35,672** (26 a node). Each chapter and each node gives its own count. The plan's "about 1357" matches neither definition; 1364 is the nearest.
+- **Learn.** The node's written Learn rows by their type (text, lists, the assumptions and validity tables, the relation as the code computes it). `relation.latex` is typeset with **KaTeX 0.16.11**, vendored in `design/vendor/katex/` and pinned in `VENDOR.toml` (Aman's answer: all its fonts). Its sources (`relation.source`, `value.source`, `sources.cited`, `sources.new`) are numbered and cited in IEEE style: a catalogue source's "Surname, I." authors become "I. Surname" and its title is set in italics, and a new source's authors, venue and year are used.
+- **Algorithm.** The pseudocode beside the C, Rust and MATLAB that `pcode_c.js` and `pcode_gen.js` generate from it, for the node's own module. This is the translator `tools/pcode.py` runs. When the translator stops, the screen says so.
+- **Validate.** The test vectors, run in the page's interpreter (`pcode.js`), each pass or fail. The node app's vectors are held to their tolerance relative to the answer, as `node_model.js` `tryIt` holds them. The flight algorithms' vectors (IEEE-754 words, `module::fn exact set`) are held bit for bit when exact, and a proc's calls run in order on one state, as the C and Rust tests replay `fsw/tests/pcode_vectors.txt`. Then the results table.
+- **Simulate** (Aman's answer: direct uses only). A scenario uses a node when its case has a line naming the node, when its flight software picks the node's algorithm (`lib_catalogue_algorithms_<id>`), or when it judges a requirement of a closure the node is in (the closure's requirement node → the case line naming it → a scenario metric judged against that `req.*` key). 97 nodes have scenarios. **Run** and **Visualise** open those screens.
+- **A gap** shows *not written yet — propose it*. "propose it" opens D's Edit screen (Aman's answer). The shell hands it `{ to, from, path: "learn", node, key }` as `ctx.handed`, through the new `ctx.handoff(screenId, hint)` in `shell_app.js`; Run and Visualise get `{ scenario, case }` the same way. Edit (D3, PR #25) does not read the hint yet, so the person picks the node there.
+
+**Other files.**
+- `tools/pages.py` gains `<!-- tn:katex -->`: KaTeX's stylesheet with each font inlined as woff2 only (the woff and ttf sources are dropped, so nothing is fetched), then its script.
+- The page builder now also reads a module's `export { a, b };` line. `pcode_gen.js` has one, and no page had bundled it before.
+- The app's page grows from 2.2 MB to 3.0 MB (the limit is 4 MB): KaTeX and the translators.
+- `design/css/tn.css` gains the gap, maths, references and side-by-side styles.
+
+**How it is checked.** `tests/browser/learn.test.mjs` (8 tests, run by `LearnBrowser` in `tests/test_pages.py`). Every expected value is read with sqlite, tomllib, the repository's translator (`pcode_cli.mjs`) and the flight algorithms' vectors file, never from the page's code:
+- the gap count, in all and for each of the 21 chapters;
+- **the plan's check, "every node renders":** each chapter lists exactly its group's nodes, and Next walks all 1372 nodes, each with its four parts and its own count of rows not written;
+- `gc_2`'s relation and its IEEE reference, and one gap shown for each row not written;
+- a copy of the design with `relation.latex` written on `gc_2`: KaTeX typesets it, with its own font loaded and nothing fetched;
+- the Rust and MATLAB of `gc_2` and `act_cmg_axes`, character for character what `pcode_cli.mjs` writes;
+- every node with test vectors (11 nodes, 2241 vectors): the pass count. The node app's vectors are run by `pcode_cli.mjs run`; the flight vectors are found call for call in `fsw/tests/pcode_vectors.txt`. All pass;
+- the scenarios of four nodes, read from the design's scenarios with the same rule;
+- "propose it" opens Edit, Visualise opens Visualise; no page error and nothing fetched from outside.
+
+**Found in the design (not fixed here; for the code owners).**
+- `fsw_allocation`, `fsw_steplaws` and `nav_onboard_orbit` call functions from modules their `code.uses` does not list (for example, `sat_dipole` from `05_control.pc`). The checker accepts such a call and the interpreter cannot run it. The screen then compiles the node with every module of its folder, as `tools/pcode.py` builds `fsw/pseudocode/` together, and says so on the node.
+- The MATLAB translator (`pcode_gen.js` `toMatlab`) stops on `lib_spec_physics_env`'s pseudocode ("reading 'k'"). The screen shows the C and Rust, and says the MATLAB could not be generated.
+- That node holds three `code.pseudocode` rows. Like `learnOf` and `readDesign`, the screen takes the last one.
+
+**Not done in C4.** Edit does not yet read the hint (D3's side). Run is a tab of Explore: the shell opens Explore, and the scenario still has to be chosen there. The chapters hold what the design holds today, so E (writing the content) fills them.
