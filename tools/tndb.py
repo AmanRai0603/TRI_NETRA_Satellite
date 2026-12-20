@@ -89,7 +89,7 @@ UPGRADES["design"][1] = _design_1_to_2
 
 
 def _add_new_tables(kind):
-    """An upgrade that only adds the tables this kind's format gained (2.0.0's block model, S2):
+    """An upgrade that only adds the tables this kind's format gained (2.0.0's block model, S2; 3.0.0's reviewers list):
     nothing the file holds is changed or moved, so it is lossless by construction."""
     def step(conn):
         have = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
@@ -97,7 +97,7 @@ def _add_new_tables(kind):
             name = st.split('"')[1]
             if name not in have:
                 conn.execute(st)
-    step.__doc__ = f"{kind}: add the 2.0.0 tables, empty"
+    step.__doc__ = f"{kind}: add the tables its format gained, empty"
     return step
 
 
@@ -105,6 +105,7 @@ UPGRADES["node"][1] = _add_new_tables("node")
 UPGRADES["group"][1] = _add_new_tables("group")
 UPGRADES["release"][1] = _add_new_tables("release")
 UPGRADES["design"][2] = _add_new_tables("design")
+UPGRADES["group"][2] = _add_new_tables("group")   # 3.0.0: the reviewers list
 
 
 def _meta(conn):

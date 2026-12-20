@@ -15,6 +15,11 @@
 //!                               the design folder, its inputs are checked against the design's nodes.
 //!                               Exit 1 if any is to fix, 2 if the file cannot be read or checked
 //!     tndb verify-signature FILE REGISTRY   the signatures on a node or group file, checked through the registry
+//!     tndb verify-seal FILE PROGRAMME       the seal on a release or a released design, checked against the programme file's
+//!                                           reviewers list (3.0.0: only a design reviewer on it seals)
+//!     tndb add-reviewer PROGRAMME --name N --kind design|code --reviewer PUB.tnkey --key KEY.tnkey [--at T]
+//!                                           put a person on the reviewers list, signed with the adder's key (the passphrase in
+//!                                           $TNDB_PASSPHRASE): the programme manager adds the first, then any reviewer
 //!                               the group file REGISTRY keeps (who may sign as what, the key, the signature, and
 //!                               the content still what was signed): one line each, "<n> <signer> (<role>): holds"
 //!                               or why not. Exit 1 if one does not hold or there is none, 2 if a file cannot be read
@@ -52,7 +57,7 @@ fn main() -> ExitCode {
         Ok(s) => s,
         Err(e) => { eprintln!("tndb: {e}"); return ExitCode::from(2); }
     };
-    let usage = || { eprintln!("usage: tndb check FILE... | upgrade FILE... | hash FILE | compare A B | check-folder DIR | check-release FILE [--catalogue JSON] | check-node FILE [--folder DIR] | verify-signature FILE REGISTRY | sign-image FILE --key KEY --role ROLE --group G... | verify-image FILE --group G... | translate rust|c|matlab|matlab-rt FILE... [--title T] [--lib L] [--pkg P] | read DESIGN [--engine-inputs|--cases] | health DESIGN | build-matlab DESIGN OUTDIR [--groups DIR]"); ExitCode::from(2) };
+    let usage = || { eprintln!("usage: tndb check FILE... | upgrade FILE... | hash FILE | compare A B | check-folder DIR | check-release FILE [--catalogue JSON] | check-node FILE [--folder DIR] | verify-signature FILE REGISTRY | verify-seal FILE PROGRAMME | add-reviewer PROGRAMME --name N --kind K --reviewer PUB.tnkey --key KEY.tnkey | sign-image FILE --key KEY --role ROLE --group G... | verify-image FILE --group G... | translate rust|c|matlab|matlab-rt FILE... [--title T] [--lib L] [--pkg P] | read DESIGN [--engine-inputs|--cases] | health DESIGN | build-matlab DESIGN OUTDIR [--groups DIR]"); ExitCode::from(2) };
     match a.first().map(String::as_str) {
         Some("check") if a.len() > 1 => {
             let errs: Vec<String> = a[1..].iter().flat_map(|f| check(Path::new(f), &s)).collect();
@@ -98,6 +103,17 @@ fn main() -> ExitCode {
             report(checks::check_release(Path::new(&a[1]), &cat, &s))
         }
         Some("check-node") if a.len() == 2 || (a.len() == 4 && a[2] == "--folder") => check_node(Path::new(&a[1]), a.get(3).map(Path::new)),
+        Some("verify-seal") if a.len() == 3 => {
+            use trinetra_design::chain;
+            let run = || -> Result<String, String> {
+                let list = chain::reviewers(&open(Path::new(&a[2]), Some("group"), &s).map_err(|e| e.0)?, &s).map_err(|e| e.0)?;
+                chain::verify_seal(&open(Path::new(&a[1]), None, &s).map_err(|e| e.0)?, &list, &s).map_err(|e| e.0)
+            };
+            match run() {
+                Ok(who) => { println!("{who} (design reviewer): holds"); ExitCode::SUCCESS }
+                Err(e) => { println!("{}: {e}", a[1]); ExitCode::from(1) }
+            }
+        }
         Some("verify-signature") if a.len() == 3 => match chain::verify_report(Path::new(&a[1]), Path::new(&a[2]), &s) {
             Ok(lines) => {
                 for l in &lines { println!("{l}"); }
@@ -122,6 +138,7 @@ fn main() -> ExitCode {
             build_matlab(Path::new(&a[1]), Path::new(&a[2]), a.get(4).map(Path::new))
         }
         Some("sign-image") if a.len() >= 2 => sign_image(&a[1..], &s),
+        Some("add-reviewer") if a.len() >= 2 => add_reviewer(&a[1..], &s),
         Some("verify-image") if a.len() >= 2 => verify_image(&a[1..], &s),
         _ => usage(),
     }
@@ -163,6 +180,33 @@ fn sign_image(args: &[String], s: &Schema) -> ExitCode {
         let fp = keys::fingerprint(&sk.verifying_key().to_bytes());
         chain::accept_signature(Path::new(file), &reg, &st, &fp, &keys::sign(&sk, &st), s).map_err(|e| e.0)?;
         Ok(format!("{file}: signed by {} as {role} (key {})", k.name, keys::readable(&fp)))
+    };
+    match run() {
+        Ok(m) => { println!("{m}"); ExitCode::SUCCESS }
+        Err(e) => { eprintln!("tndb: {e}"); ExitCode::from(1) }
+    }
+}
+
+/// `add-reviewer PROGRAMME --name N --kind design|code --reviewer PUB.tnkey --key KEY.tnkey [--at T]`: put a person on the
+/// programme file's reviewers list (3.0.0), signed with the key of who adds them (the passphrase in $TNDB_PASSPHRASE, never an
+/// argument). Refused unless that key is the programme manager's the file registers or a reviewer's on the list.
+fn add_reviewer(args: &[String], s: &Schema) -> ExitCode {
+    use trinetra_design::{chain, keys};
+    let (opt, files) = options(args);
+    let one = |n: &str| opt.get(n).and_then(|v| v.last()).cloned();
+    let (Some(file), Some(name), Some(kind), Some(pubf), Some(keyf)) = (files.first(), one("name"), one("kind"), one("reviewer"), one("key")) else {
+        eprintln!("tndb: add-reviewer PROGRAMME --name N --kind design|code --reviewer PUB.tnkey --key KEY.tnkey [--at T] (the passphrase in TNDB_PASSPHRASE)");
+        return ExitCode::from(2);
+    };
+    let Some(pass) = std::env::var("TNDB_PASSPHRASE").ok().filter(|p| !p.is_empty()) else { eprintln!("tndb: add-reviewer: the passphrase is not in TNDB_PASSPHRASE"); return ExitCode::from(2); };
+    let run = || -> Result<String, String> {
+        let read = |f: &str| keys::read_key(&std::fs::read_to_string(f).map_err(|e| format!("{f}: {e}"))?).map_err(|e| format!("{f}: {e}"));
+        let (adder, them) = (read(&keyf)?, read(&pubf)?);
+        let sk = keys::unlock(&adder, &pass).map_err(|e| e.0)?;
+        let r = keys::Reviewer { name: name.clone(), kind: kind.clone(), public_key: them.public_key, fingerprint: them.fingerprint.clone(),
+            added_at: one("at").unwrap_or_else(|| "unspecified".into()), added_by: adder.name.clone(), signature: String::new() };
+        chain::add_reviewer(Path::new(file), &sk, r, s).map_err(|e| e.0)?;
+        Ok(format!("{file}: {name} is on the reviewers list as a {kind} reviewer (key {}), added by {}", keys::readable(&them.fingerprint), adder.name))
     };
     match run() {
         Ok(m) => { println!("{m}"); ExitCode::SUCCESS }

@@ -17,7 +17,7 @@
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { openFile, FileRefused, newFileBytes, checkBytes, MARKER_SUFFIX } from "./tnfile.js";
 import { contentHash } from "./tncontent.js";
-import { sign, checkChain, KeyError } from "./tnkeys.js";
+import { sign, checkChain, KeyError, verifyReviewers } from "./tnkeys.js";
 import { readDoc, check } from "./node_model.js";
 
 export const OWNER_ROLES = ["subsystem engineer", "system engineer", "programme manager"];   // the programme manager owns the programme's branch (W10)
@@ -118,6 +118,9 @@ export function readGroup(db) {
     id: text(info[0]), label: text(info[1]), leadTeam: text(info[2]), lead: text(info[3]),
     frame: { parent: text(fr[0]), base: text(fr[1]), engineer: text(fr[2]), deputy: text(fr[3]), checker: Number(fr[4] || 0) === 1 },
     mounts: all(db, "SELECT on_block, via, contract_version FROM mount ORDER BY on_block").map(([on, via, v]) => ({ on_block: text(on), via: text(via), contract_version: Number(v || 0) })),
+    // the reviewers list (3.0.0): only the programme file's counts (reviewersOf)
+    reviewers: all(db, "SELECT name, kind, public_key, fingerprint, added_at, added_by, signature FROM reviewer ORDER BY added_at, name, kind")
+      .map(([name, kind, public_key, fingerprint, added_at, added_by, signature]) => ({ name: text(name), kind: text(kind), public_key: text(public_key), fingerprint: text(fingerprint), added_at: text(added_at), added_by: text(added_by), signature: text(signature) })),
     keys: all(db, "SELECT name, role, public_key, fingerprint, deputy_of FROM member_key ORDER BY name").map(([name, role, publicKey, fp, deputyOf]) => ({ name, role, publicKey, fingerprint: fp, deputyOf: text(deputyOf) })),
     nodes: all(db, "SELECT id, label, state, stage FROM group_node ORDER BY id").map(([id, label, state, stage]) => ({ id, label: text(label), state: text(state), stage: text(stage) })),
     assigned: new Map(all(db, "SELECT node, author FROM member_node").map(([n, a]) => [n, text(a)])),
@@ -139,6 +142,29 @@ export function ownerCheck(g, who) {
   const dep = e.deputyOf && g.keys.find((k) => k.name === e.deputyOf);
   if (OWNER_ROLES.includes(e.role) || (dep && OWNER_ROLES.includes(dep.role))) return { ok: true, name: e.name, role: OWNER_ROLES.includes(e.role) ? e.role : dep.role };
   return { ok: false, why: `${e.name} is registered in ${g.id} as ${e.role}; only its subsystem engineer (${g.frame.engineer || "not named"}) sets its frame` };
+}
+
+/** The group whose file is the programme file: it registers the programme manager and keeps the reviewers list (3.0.0). */
+export const PROGRAMME_GROUP = "programme";
+
+/** The drive's reviewers list, checked (tnkeys.verifyReviewers): { present, verdicts }. present is false when the drive holds no
+ *  programme file: then there are no reviewers, and no seal or design release can be made. */
+export async function reviewersOf(groups) {
+  const p = groups.find((g) => g.id === PROGRAMME_GROUP);
+  if (!p) return { present: false, verdicts: [] };
+  return { present: true, verdicts: await verifyReviewers(p.reviewers || [], registryOf(p)) };
+}
+
+/** Whether the key may seal a group or release a design: a design reviewer whose row on the list holds, matched by public key
+ *  (R01, R09). { ok, name, why }. */
+export function reviewerCheck(list, who) {
+  if (!who) return { ok: false, why: "Open your key: only a design reviewer seals a group or releases a design." };
+  if (!list.present) return { ok: false, why: `This drive holds no programme file (groups/${PROGRAMME_GROUP}/${PROGRAMME_GROUP}.group.tndb), so no reviewers list: only a design reviewer on it seals a group or releases a design.` };
+  const mine = list.verdicts.filter((v) => v.reviewer.public_key === who.public_key && v.reviewer.kind === "design");
+  const v = mine.find((x) => !x.problem);
+  if (v) return { ok: true, name: v.reviewer.name };
+  if (mine.length) return { ok: false, why: `${who.name}'s row on the reviewers list does not hold: ${mine[0].problem}` };
+  return { ok: false, why: `${who.name}'s key is not a design reviewer on the programme file's reviewers list: only a design reviewer seals a group or releases a design.` };
 }
 
 // ------------------------------------------------------------------ the drive

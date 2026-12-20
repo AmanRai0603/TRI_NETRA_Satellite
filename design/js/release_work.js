@@ -16,7 +16,7 @@ import { entryOf, ownerCheck } from "./drive_edit.js";
 import { look, bodyText, releasesOf, versionKey, sealState } from "./seal_edit.js";
 import {
   parseSheet, issueImpact, issueNodes, breakdownRequests, askBreakdown, breakdownsAsked, breakdownImpact, breakDown, breakdownsOf,
-  proposeDesignVersion, systemEngineerIn, releasedDesigns, latestReleased, integrationChecks, releaseImpact, releaseDesign, reviewOf,
+  proposeDesignVersion, releaserIn, releasedDesigns, latestReleased, integrationChecks, releaseImpact, releaseDesign, reviewOf,
   baseChanges, updateBase, DECISION_KINDS, decisionsOf, decideImpact, decide, PROGRAMME, PROGRAMME_ROLE, TARGETS,
 } from "./release_edit.js";
 import { programmeSections } from "./recover_work.js";
@@ -190,7 +190,7 @@ export function releaseSections(ctx, groups, reload) {
   })().catch((e) => fill(checksBox, refusal(e, "release-checks-refused")));
   return [
     section("The integration checks", h("p", { class: "tn-help" }, "Each check of the release on today's design, with what it found. One that is refused refuses the release whole, by name; nothing is tuned to pass."), checksBox),
-    section("Release the design", h("p", { class: "tn-help" }, "The system engineer releases today's design: a signed file with its integration record, the flight images built from it, the release before it archived, NOTES.md and readable/. Every file or none."), formBox),
+    section("Release the design", h("p", { class: "tn-help" }, "A design reviewer releases today's design: a signed file with its integration record, the flight images built from it, the release before it archived, NOTES.md and readable/. Every file or none."), formBox),
     section("Released designs", h("p", { class: "tn-help" }, "Every design released on this drive, its signature checked now, the groups' releases it holds, and its flight images."), listBox),
   ];
 }
@@ -341,8 +341,9 @@ export function myRequestsSection(ctx) {
 export function myValveSection(ctx) {
   return later(ctx, { testid: "mywork-valve" }, "Releases waiting at your valve", "They are read from the groups' releases/ and design/.", async (groups) => {
     const who = ctx.identity.who;
-    if (!systemEngineerIn(groups, who)) return [h("p", { class: "tn-help" }, "Only the system engineer's valve takes the groups' releases into a released design: your key is not registered as the system engineer.")];
-    const rel = latestReleased(await releasedDesigns(ctx.drive, groups));
+    const all = await releasedDesigns(ctx.drive, groups);
+    if (!releaserIn(all.reviewers, who)) return [h("p", { class: "tn-help" }, "Only a design reviewer takes the groups' releases into a released design: your key is not a design reviewer on the programme file's reviewers list.")];
+    const rel = latestReleased(all);
     const lines = [];
     for (const g of groups) {
       const inRel = rel ? rel.groups[g.id] : null;
