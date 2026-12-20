@@ -179,7 +179,7 @@ jobs:
         run: |
           if [ -z "$PFX" ]; then echo "no WINDOWS_CERT_PFX secret: the programs ship unsigned (docs/RELEASE_SETUP.md)"; exit 0; fi
           echo "$PFX" | base64 -d > "$RUNNER_TEMP/cert.pfx"
-          for exe in adcs trinetra-app; do
+          for exe in adcs trinetra-app tndb; do
             f="engine/target/x86_64-pc-windows-gnu/release/$exe.exe"
             osslsigncode sign -pkcs12 "$RUNNER_TEMP/cert.pfx" -pass "$PFX_PASSWORD" -h sha256 \
               -n "TRI-NETRA ADCS" -t http://timestamp.digicert.com -in "$f" -out "$f.signed"
@@ -223,6 +223,7 @@ jobs:
           cd "$RUNNER_TEMP"
           "$GITHUB_WORKSPACE/$k/adcs.exe" run nadir_hold_ais --set engine.duration_s=300 --quiet
           "$GITHUB_WORKSPACE/$k/adcs.exe" parity nadir_hold_ais --set engine.duration_s=300
+          "$GITHUB_WORKSPACE/$k/tndb.exe" health "$GITHUB_WORKSPACE/$k/design.tndb" > /dev/null   # the kit's tndb.exe (A3) reads the kit's design
           "$GITHUB_WORKSPACE/$k/TRI-NETRA ADCS.exe" &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:7788/v1/version && break; sleep 1; done
           curl -sf http://127.0.0.1:7788/v1/version | grep '"app":"trinetra"'
@@ -250,6 +251,14 @@ jobs:
         with:
           name: bin-windows-x86_64
           path: engine/target/release
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: kit-windows
+          path: ${{ runner.temp }}/kit
+      - name: the Windows kit's tndb.exe is the one the suite runs (test_trinetra_open), as a team member's twin would
+        run: |
+          cd "$RUNNER_TEMP/kit" && 7z x -y trinetra-adcs-*-windows-x86_64.zip > /dev/null
+          echo "TNDB_BIN=$(cygpath -w "$(ls -d "$RUNNER_TEMP"/kit/trinetra-adcs-*-windows-x86_64)/tndb.exe")" >> "$GITHUB_ENV"
       - name: GNU Octave for Windows (the GNU project's build)
         run: |
           curl -sSfL -o "$RUNNER_TEMP/octave.7z" "https://ftpmirror.gnu.org/octave/windows/octave-$OCTAVE_VERSION-w64.7z"
@@ -259,9 +268,9 @@ jobs:
       - name: the Windows engine (adcs, tndb) runs here
         run: |
           engine/target/release/adcs.exe --version
-          engine/target/release/tndb.exe health tests/regression/design.tndb > /dev/null
+          "$TNDB_BIN" health tests/regression/design.tndb > /dev/null
           octave-cli --version | head -1
-      - name: the twin's suite (system() through Windows' cmd, the engine's adcs.exe and tndb.exe)
+      - name: the twin's suite (system() through Windows' cmd, the engine's adcs.exe and the kit's tndb.exe)
         run: python tools/check_all.py --only twin
       - name: a campaign on two workers with nothing but Octave (tools/run_campaign_workers.m)
         working-directory: matlab_sils
