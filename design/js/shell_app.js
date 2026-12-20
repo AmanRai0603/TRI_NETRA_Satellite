@@ -274,7 +274,15 @@ const entryOf = (id) => ENTRIES.find((e) => e.id === id);
 app.rail = START;
 function screenHash() { const m = /(?:^#|&)screen=([^&]*)/.exec(window.location.hash); return m ? m[1] : null; }
 const screenCtx = () => ({ design: app.see, db: app.design ? app.design.db : null, SQL: app.SQL, mode: app.mode, identity, groups: app.groups,
-  drive: editingDrive(), go, show: showScreen, screen, rolesOf, chapter: app.chapter || null, rerender: () => showScreen(app.rail) });
+  drive: editingDrive(), go, show: showScreen, screen, rolesOf, chapter: app.chapter || null, rerender: () => showScreen(app.rail),
+  handoff: handTo, handed: app.handoff || null });
+/** 3.0.0 C4: open another screen with what this one hands it, e.g. the Learn screen's gap { path: "learn", node, key } for the
+ *  Edit screen, or a scenario { scenario, case } for Run and Visualise. The screen shown reads it as ctx.handed
+ *  ({ to, from, ...hint }); one that does not read it yet opens as it always does. */
+function handTo(id, hint = {}) {
+  app.handoff = { to: id, from: app.rail, ...hint };
+  return showScreen(id);
+}
 
 /** Show a rail entry by its id; an id the rail does not hold is refused by name. The rail and the screen are drawn again, the rest
  *  of the page (what a person has typed above) is kept. */

@@ -42,7 +42,10 @@ steps = [
 app = "learn"
 with = ["shell"]
 steps = [
-  { target = "[data-screen=\"learn\"]", title = "Learn", text = "The design as chapters: one for each group, one section for each node, each in four parts (Learn, Algorithm, Validate, Simulate). This screen is being written." },
+  { target = "[data-screen=\"learn\"]", title = "Learn", text = "The design as chapters: one for each group, one section for each node in tree order, each in four parts (Learn, Algorithm, Validate, Simulate)." },
+  { target = "learn-gaps", title = "What is not written yet", text = "How many nodes have no explanation yet, and how many Learn rows are not written. Each one shows on its node as a gap you can propose." },
+  { target = "learn-chapter-pick", title = "A chapter", text = "A chapter is a group of the open design. Its nodes are listed in tree order; choose one to read it." },
+  { target = "learn-toc", title = "The sections", text = "One row per node: its one-line explanation, or that it is not written, and how many of its Learn rows are not written. Previous and Next on a node walk the whole design in this order." },
 ]
 
 [tour.screen-connections]
