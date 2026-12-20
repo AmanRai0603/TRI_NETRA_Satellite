@@ -376,10 +376,10 @@ undo = "It writes generated files only: `git checkout -- <file>` puts back the c
 [[command]]
 tool = "pack_matlab.py"
 name = "pack-matlab"
-usage = "python3 tools/pack_matlab.py"
-what = "The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest."
-steps = ["collect matlab_sils/ and the documents", "write the zip beside its name, then rename it into place"]
-reads = ["matlab_sils/", "docs/"]
+usage = "python3 tools/pack_matlab.py [--bin SYSTEM=DIR ...]"
+what = "The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest; with --bin, each system's engine and tndb in bin/<system>/ (the release passes all four), so the unpacked twin runs without ADCS_BIN."
+steps = ["collect matlab_sils/ (not a local bin/) and the documents", "add each --bin system's adcs and tndb as bin/<system>/, executable", "write the zip beside its name, then rename it into place"]
+reads = ["matlab_sils/", "docs/", "each --bin DIR"]
 writes = ["dist/TRINETRA_ADCS_SILS_matlab_<version>.zip"]
 runs = []
 checks = "the zip is deterministic: its SHA-256 manifest"
