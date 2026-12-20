@@ -371,6 +371,74 @@ class ConnectionsBrowser(unittest.TestCase):
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class CaseCatalogueBrowser(unittest.TestCase):
+    """3.0, stage C5 (docs/PLAN_3_0.md §5 C5): the Case screen, one case end to end (the owner's answer: its lines, the product and
+    its parts, the budgets, the closures, the health and the scenarios that fly it), and the Catalogue screen, a sheet for every part,
+    component, product and vendor datasheet (the owner's answers: both kinds of part, kept apart; a synthetic part warns); judged by
+    tests/browser/case.test.mjs. Every expected value is read here: the case and the catalogue with sqlite, the budgets by
+    tests/system_expect.py, the closures and the health by tools/health.py, never from the page's code."""
+
+    CASE = "ais_3u"
+
+    def expected(self, d):
+        import evidence_files
+        import system_expect
+        from test_variation import health_py
+        case = self.CASE
+        (d / "evidence.json").write_text(json.dumps(evidence_files.bundle([case])))
+        db = sqlite3.connect(REGRESSION)
+        rows = db.execute('SELECT "section", "key", "value" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', (case,)).fetchall()
+        inputs = {p: json.loads(b if isinstance(b, str) else b.decode()) for p, b in
+                  db.execute("SELECT \"path\", \"body\" FROM engine_input WHERE \"path\" LIKE 'data/%/%.json' ORDER BY \"path\"")}
+        db.close()
+        given = lambda v: v is not None and str(v).strip() != ""  # noqa: E731
+        meta = {k: v for _, k, v in rows}
+        cls = meta.get("meta.class") or ""
+
+        def records(folder, key):
+            out = []
+            for p, j in inputs.items():
+                if p.startswith(f"data/{folder}/") and p.count("/") == 2:
+                    out.append({**j, "_id": str(j.get(key) or p.rsplit("/", 1)[1][:-5])})
+            return out
+        cat = {"parts": records("parts", "part_number"), "components": records("components", "id"), "products": records("products", "id"),
+               "datasheets": records("catalogue", "part_number")}
+        uses = {p["_id"]: {"components": [c["_id"] for c in cat["components"] if p["_id"] in (c.get("parts") or [])],
+                           "products": [{"id": q["_id"], "slot": f["slot"]} for q in cat["products"] for f in q.get("fill") or [] if f.get("part") == p["_id"]]}
+                for p in cat["parts"]}
+        classes = {q["_id"]: q.get("classes") or [] for q in cat["products"]}
+        scen = [j for p, j in inputs.items() if p.startswith("data/scenarios/")]
+        own = [s["id"] for s in scen if s.get("case") == case]
+        fits = [s["id"] for s in scen if s.get("case") != case and cls in classes.get(s.get("product"), [])]
+        sel = json.loads((ROOT / "matlab_sils" / "store" / "pipeline" / case / "selection.json").read_text())
+        scenarios, scenario, budget = system_expect.lines(REGRESSION, case)
+        (d / "design").mkdir()
+        shutil.copy(REGRESSION, d / "design" / "design.tndb")
+        hp = health_py(d / "design", d / "health")
+        req = [r for r in rows if r[0] == "req"]
+        return {"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "case": case, "title": meta.get("meta.title") or "",
+                "lines": {"total": len(rows), "stated": sum(given(v) for *_, v in rows), "req": len(req), "reqStated": sum(given(v) for *_, v in req)},
+                "lineKeys": [k for _, k, _ in rows], "cls": cls, "productsTotal": len(cat["products"]),
+                "products": [q["_id"] for q in cat["products"] if cls in (q.get("classes") or [])],
+                "selected": sel["selected"], "families": list(sel["families"]), "scenario": scenario,
+                "budgets": [{"id": x["id"], "verdict": x["verdict"]} for x in budget],
+                "closures": [{"id": c["id"], "verdict": c["verdict"], "answer": c["answer"]} for c in hp["closures"]],
+                "adcs": hp["adcs"], "groups": {g["group"]: g["health"] for g in hp["groups"]},
+                "scenarios": {"own": own, "fits": fits}, "catalogue": cat, "uses": uses}
+
+    def test_one_case_end_to_end_and_every_part_sheet(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            (d / "expect.json").write_text(json.dumps(self.expected(d)))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "case.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            self.assertIn("case: 5 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
 class LearnBrowser(unittest.TestCase):
     """3.0, stage C4 (docs/PLAN_3_0.md §5 C4): the Learn screen -- the gap count (the nodes with no explanation written, the Learn
     rows not written: the owner's answer), every node rendered in four parts, sources in IEEE style, a LaTeX relation typeset by

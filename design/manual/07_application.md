@@ -59,6 +59,28 @@ Learn (the first group on the rail) reads the open design as a book: one chapter
 
 Previous and Next walk every node of the design in this order. **Open its page** opens the node's own page.
 
+## Case: one case end to end
+
+**Case** (under Design on the rail) follows one case from top to bottom:
+1. **The case:** its lines as it states them (mission, orbit, mass, the requirements), each with the node that declares it, and how many are not stated yet.
+2. **The product and its parts:** the family the design loop chose (its selection), and the catalogue's products of the case's class. A part opens its sheet on the Catalogue screen.
+3. **The budgets:** System's lines, each with its value, limit, margin and verdict.
+4. **The closures:** each requirement against the value achieved, as Explore's Health works them out.
+5. **The health:** the ADCS's worst health for the case, and each group's.
+6. **The scenarios that fly it:** its own, then those whose product fits its class, with **Run** and **Visualise**.
+
+What a run gives (the selection, the budgets' values, a closure judged by evidence) is in the runs. The installed application serves them; from a page, open the evidence files. Without them each such value says *evidence not in the opened design*.
+
+## Catalogue: the part sheets
+
+**Catalogue** (under Design) has a sheet for every record of the design's catalogue:
+- a **part**: its nominal values, dispersion, interface, the families it serves, and the components and products that use it. A part whose status is *synthetic* opens with a warning: its values are made up for the tests;
+- a **component**: its model, levels, HAL output and the parts that fill it;
+- a **product**: its family, the classes it fits, its algorithms and the part in each slot;
+- a **vendor datasheet**, kept apart: where it was read, how it was verified, its own words and the values it states.
+
+A value the record does not state shows as *not stated*. Each key is shown as the record writes it, with its unit in its name.
+
 ## Installed, or as a page
 
 | | installed | as a page, with nothing installed |

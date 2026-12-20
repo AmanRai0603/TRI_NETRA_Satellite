@@ -58,6 +58,26 @@ steps = [
   { target = "conn-edit-node", title = "A test value", text = "Type a value for one field of one node and work it out: every node and closure it moves is marked on the N2s and the graph. Nothing is written." },
 ]
 
+[tour.screen-case]
+app = "case"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"case\"]", title = "Case, end to end", text = "One case from top to bottom: its lines, the product and parts, the budgets, the closures, the health and the scenarios that fly it." },
+  { target = "case-pick", title = "The case", text = "Choose the case to follow. Every step below is worked out for it." },
+  { target = "case-step-budgets", title = "The budgets", text = "System's lines for this case: value, limit, margin and verdict. The values are in the runs: the installed application serves them; from a page, open the evidence files above." },
+  { target = "case-step-product", title = "The product and its parts", text = "What the design loop chose, and the catalogue's products of the case's class. A part opens its sheet on the Catalogue screen." },
+  { target = "case-step-scenarios", title = "The scenarios", text = "The case's own scenarios, then those whose product fits its class. Run opens Explore, Visualise opens Visualise." },
+]
+
+[tour.screen-catalogue]
+app = "catalogue"
+with = ["shell"]
+steps = [
+  { target = "[data-screen=\"catalogue\"]", title = "Catalogue", text = "A sheet for every part the design holds: the TRI-NETRA parts, the components and products they fill, and the vendors' datasheets, kept apart." },
+  { target = "cat-counts", title = "What it holds", text = "How many of each, and how many parts are synthetic: made up for the tests, with no vendor behind their values." },
+  { target = "cat-tabs", title = "The lists", text = "Choose a row to open its sheet: values, dispersion, interface, and what uses it. Previous and Next walk the list." },
+]
+
 [tour.screen-cases_scenarios]
 app = "cases_scenarios"
 with = ["shell"]

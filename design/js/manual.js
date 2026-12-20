@@ -1712,6 +1712,234 @@ export const MANUAL = {
      [
       [
        "t",
+       "Case: one case end to end"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "b",
+       "Case"
+      ],
+      [
+       "t",
+       " (under Design on the rail) follows one case from top to bottom:"
+      ]
+     ]
+    ],
+    [
+     "ol",
+     [
+      [
+       [
+        "b",
+        "The case:"
+       ],
+       [
+        "t",
+        " its lines as it states them (mission, orbit, mass, the requirements), each with the node that declares it, and how many are not stated yet."
+       ]
+      ],
+      [
+       [
+        "b",
+        "The product and its parts:"
+       ],
+       [
+        "t",
+        " the family the design loop chose (its selection), and the catalogue's products of the case's class. A part opens its sheet on the Catalogue screen."
+       ]
+      ],
+      [
+       [
+        "b",
+        "The budgets:"
+       ],
+       [
+        "t",
+        " System's lines, each with its value, limit, margin and verdict."
+       ]
+      ],
+      [
+       [
+        "b",
+        "The closures:"
+       ],
+       [
+        "t",
+        " each requirement against the value achieved, as Explore's Health works them out."
+       ]
+      ],
+      [
+       [
+        "b",
+        "The health:"
+       ],
+       [
+        "t",
+        " the ADCS's worst health for the case, and each group's."
+       ]
+      ],
+      [
+       [
+        "b",
+        "The scenarios that fly it:"
+       ],
+       [
+        "t",
+        " its own, then those whose product fits its class, with "
+       ],
+       [
+        "b",
+        "Run"
+       ],
+       [
+        "t",
+        " and "
+       ],
+       [
+        "b",
+        "Visualise"
+       ],
+       [
+        "t",
+        "."
+       ]
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "What a run gives (the selection, the budgets' values, a closure judged by evidence) is in the runs. The installed application serves them; from a page, open the evidence files. Without them each such value says "
+      ],
+      [
+       "i",
+       "evidence not in the opened design"
+      ],
+      [
+       "t",
+       "."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
+       "Catalogue: the part sheets"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "b",
+       "Catalogue"
+      ],
+      [
+       "t",
+       " (under Design) has a sheet for every record of the design's catalogue:"
+      ]
+     ]
+    ],
+    [
+     "ul",
+     [
+      [
+       [
+        "t",
+        "a "
+       ],
+       [
+        "b",
+        "part"
+       ],
+       [
+        "t",
+        ": its nominal values, dispersion, interface, the families it serves, and the components and products that use it. A part whose status is "
+       ],
+       [
+        "i",
+        "synthetic"
+       ],
+       [
+        "t",
+        " opens with a warning: its values are made up for the tests;"
+       ]
+      ],
+      [
+       [
+        "t",
+        "a "
+       ],
+       [
+        "b",
+        "component"
+       ],
+       [
+        "t",
+        ": its model, levels, HAL output and the parts that fill it;"
+       ]
+      ],
+      [
+       [
+        "t",
+        "a "
+       ],
+       [
+        "b",
+        "product"
+       ],
+       [
+        "t",
+        ": its family, the classes it fits, its algorithms and the part in each slot;"
+       ]
+      ],
+      [
+       [
+        "t",
+        "a "
+       ],
+       [
+        "b",
+        "vendor datasheet"
+       ],
+       [
+        "t",
+        ", kept apart: where it was read, how it was verified, its own words and the values it states."
+       ]
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "A value the record does not state shows as "
+      ],
+      [
+       "i",
+       "not stated"
+      ],
+      [
+       "t",
+       ". Each key is shown as the record writes it, with its unit in its name."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
        "Installed, or as a page"
       ]
      ]
@@ -3350,6 +3578,39 @@ export const MANUAL = {
     }
    ]
   },
+  "screen-case": {
+   "app": "case",
+   "steps": [
+    {
+     "target": "[data-screen=\"case\"]",
+     "text": "One case from top to bottom: its lines, the product and parts, the budgets, the closures, the health and the scenarios that fly it.",
+     "title": "Case, end to end"
+    },
+    {
+     "target": "case-pick",
+     "text": "Choose the case to follow. Every step below is worked out for it.",
+     "title": "The case"
+    },
+    {
+     "target": "case-step-budgets",
+     "text": "System's lines for this case: value, limit, margin and verdict. The values are in the runs: the installed application serves them; from a page, open the evidence files above.",
+     "title": "The budgets"
+    },
+    {
+     "target": "case-step-product",
+     "text": "What the design loop chose, and the catalogue's products of the case's class. A part opens its sheet on the Catalogue screen.",
+     "title": "The product and its parts"
+    },
+    {
+     "target": "case-step-scenarios",
+     "text": "The case's own scenarios, then those whose product fits its class. Run opens Explore, Visualise opens Visualise.",
+     "title": "The scenarios"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
   "screen-cases_scenarios": {
    "app": "cases_scenarios",
    "steps": [
@@ -3357,6 +3618,29 @@ export const MANUAL = {
      "target": "[data-screen=\"cases_scenarios\"]",
      "text": "Any case with any scenario it can fly, a scenario editor, and the algorithm library. This screen is being written.",
      "title": "Cases and scenarios"
+    }
+   ],
+   "with": [
+    "shell"
+   ]
+  },
+  "screen-catalogue": {
+   "app": "catalogue",
+   "steps": [
+    {
+     "target": "[data-screen=\"catalogue\"]",
+     "text": "A sheet for every part the design holds: the TRI-NETRA parts, the components and products they fill, and the vendors' datasheets, kept apart.",
+     "title": "Catalogue"
+    },
+    {
+     "target": "cat-counts",
+     "text": "How many of each, and how many parts are synthetic: made up for the tests, with no vendor behind their values.",
+     "title": "What it holds"
+    },
+    {
+     "target": "cat-tabs",
+     "text": "Choose a row to open its sheet: values, dispersion, interface, and what uses it. Previous and Next walk the list.",
+     "title": "The lists"
     }
    ],
    "with": [
