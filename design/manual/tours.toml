@@ -42,7 +42,10 @@ steps = [
 app = "learn"
 with = ["shell"]
 steps = [
-  { target = "[data-screen=\"learn\"]", title = "Learn", text = "The design as chapters: one for each group, one section for each node, each in four parts (Learn, Algorithm, Validate, Simulate). This screen is being written." },
+  { target = "[data-screen=\"learn\"]", title = "Learn", text = "The design as chapters: one for each group, one section for each node in tree order, each in four parts (Learn, Algorithm, Validate, Simulate)." },
+  { target = "learn-gaps", title = "What is not written yet", text = "How many nodes have no explanation yet, and how many Learn rows are not written. Each one shows on its node as a gap you can propose." },
+  { target = "learn-chapter-pick", title = "A chapter", text = "A chapter is a group of the open design. Its nodes are listed in tree order; choose one to read it." },
+  { target = "learn-toc", title = "The sections", text = "One row per node: its one-line explanation, or that it is not written, and how many of its Learn rows are not written. Previous and Next on a node walk the whole design in this order." },
 ]
 
 [tour.screen-connections]
@@ -80,14 +83,20 @@ steps = [
 app = "edit"
 with = ["shell"]
 steps = [
-  { target = "[data-screen=\"edit\"]", title = "Edit", text = "Change anything as your own named, versioned proposal, and share it for review. This screen is being written." },
+  { target = "[data-screen=\"edit\"]", title = "Edit", text = "Change anything as your own named, versioned proposal, and share it for review." },
+  { target = "edit-path", title = "I want to change…", text = "Choose what: a value or model, a new node, a contract, pseudocode, a case or scenario, Learn text, a requirement or budget, or something that needs code. Each reads today's design and is checked as the editors check it." },
+  { target = "edit-impact", title = "What it changes", text = "The change, what else it reaches, and what stops it, before anything is written." },
+  { target = "edit-save", title = "Save version, then share", text = "Save version stamps it with your key and keeps it on this computer; Share for review writes it to the drive's proposals/ folder for the reviewer you name. After changes are asked, the next save is version 2." },
 ]
 
 [tour.screen-review]
 app = "review"
 with = ["shell"]
 steps = [
-  { target = "[data-screen=\"review\"]", title = "Review", text = "The proposals waiting for a reviewer: what each changes, its impact, and the answer. This screen is being written." },
+  { target = "[data-screen=\"review\"]", title = "Review", text = "The proposals waiting for a reviewer: what each changes, its impact, and the answer." },
+  { target = "review-queue", title = "The queue", text = "Every proposal on the drive's proposals/ folder: its status, whether it is behind today's design, and the open proposals it overlaps. Choose one to read it." },
+  { target = "review-diff", title = "The difference", text = "Each change, before and after, and whether it still applies on today's design or was changed since by someone else." },
+  { target = "review-detail", title = "Needs change, decline or accept", text = "Only a design reviewer answers. Accept applies every change, signs each file it changed with your key, seals the groups touched and, in the installed app, rebuilds today's design. Nothing is ever deleted." },
 ]
 
 [tour.see]

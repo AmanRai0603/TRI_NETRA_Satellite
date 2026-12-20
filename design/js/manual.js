@@ -1590,6 +1590,128 @@ export const MANUAL = {
      [
       [
        "t",
+       "Learn: the design as chapters"
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Learn (the first group on the rail) reads the open design as a book: one chapter for each group, one section for each node, in tree order (a node under the block it sits under). The line at the top counts what is not written yet: the nodes with no explanation, and the Learn rows not written across every node. Each chapter and each node gives its own count."
+      ]
+     ]
+    ],
+    [
+     "ul",
+     [
+      [
+       [
+        "b",
+        "Learn."
+       ],
+       [
+        "t",
+        " What a node's Learn rows hold (design/schema.toml): the explanation, what has to be true, where it is valid, the relation (typeset when it is written in LaTeX), its derivation, and its sources, numbered and cited in IEEE style."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Algorithm."
+       ],
+       [
+        "t",
+        " The node's pseudocode beside the C, Rust and MATLAB the translator generates from it: the same translator the repository's tools run, for the node's own module. If the translator stops, it says so."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Validate."
+       ],
+       [
+        "t",
+        " The node's test vectors, run here in the interpreter, each pass or fail. The flight algorithms' vectors are held bit for bit, as the C and Rust tests hold them. Then its results table."
+       ]
+      ],
+      [
+       [
+        "b",
+        "Simulate."
+       ],
+       [
+        "t",
+        " The scenarios that use the node directly: one whose case has a line naming it, whose flight software picks its algorithm, or which judges a requirement of a closure it is in. "
+       ],
+       [
+        "b",
+        "Run"
+       ],
+       [
+        "t",
+        " and "
+       ],
+       [
+        "b",
+        "Visualise"
+       ],
+       [
+        "t",
+        " open those screens."
+       ]
+      ],
+      [
+       [
+        "b",
+        "A gap."
+       ],
+       [
+        "t",
+        " A row not written shows "
+       ],
+       [
+        "i",
+        "not written yet — propose it"
+       ],
+       [
+        "t",
+        ". "
+       ],
+       [
+        "b",
+        "propose it"
+       ],
+       [
+        "t",
+        " opens the Edit screen, with the node and the row handed to it."
+       ]
+      ]
+     ]
+    ],
+    [
+     "p",
+     [
+      [
+       "t",
+       "Previous and Next walk every node of the design in this order. "
+      ],
+      [
+       "b",
+       "Open its page"
+      ],
+      [
+       "t",
+       " opens the node's own page."
+      ]
+     ]
+    ],
+    [
+     "h2",
+     [
+      [
+       "t",
        "Installed, or as a page"
       ]
      ]
@@ -3274,8 +3396,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"edit\"]",
-     "text": "Change anything as your own named, versioned proposal, and share it for review. This screen is being written.",
+     "text": "Change anything as your own named, versioned proposal, and share it for review.",
      "title": "Edit"
+    },
+    {
+     "target": "edit-path",
+     "text": "Choose what: a value or model, a new node, a contract, pseudocode, a case or scenario, Learn text, a requirement or budget, or something that needs code. Each reads today's design and is checked as the editors check it.",
+     "title": "I want to change…"
+    },
+    {
+     "target": "edit-impact",
+     "text": "The change, what else it reaches, and what stops it, before anything is written.",
+     "title": "What it changes"
+    },
+    {
+     "target": "edit-save",
+     "text": "Save version stamps it with your key and keeps it on this computer; Share for review writes it to the drive's proposals/ folder for the reviewer you name. After changes are asked, the next save is version 2.",
+     "title": "Save version, then share"
     }
    ],
    "with": [
@@ -3305,8 +3442,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"learn\"]",
-     "text": "The design as chapters: one for each group, one section for each node, each in four parts (Learn, Algorithm, Validate, Simulate). This screen is being written.",
+     "text": "The design as chapters: one for each group, one section for each node in tree order, each in four parts (Learn, Algorithm, Validate, Simulate).",
      "title": "Learn"
+    },
+    {
+     "target": "learn-gaps",
+     "text": "How many nodes have no explanation yet, and how many Learn rows are not written. Each one shows on its node as a gap you can propose.",
+     "title": "What is not written yet"
+    },
+    {
+     "target": "learn-chapter-pick",
+     "text": "A chapter is a group of the open design. Its nodes are listed in tree order; choose one to read it.",
+     "title": "A chapter"
+    },
+    {
+     "target": "learn-toc",
+     "text": "One row per node: its one-line explanation, or that it is not written, and how many of its Learn rows are not written. Previous and Next on a node walk the whole design in this order.",
+     "title": "The sections"
     }
    ],
    "with": [
@@ -3331,8 +3483,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"review\"]",
-     "text": "The proposals waiting for a reviewer: what each changes, its impact, and the answer. This screen is being written.",
+     "text": "The proposals waiting for a reviewer: what each changes, its impact, and the answer.",
      "title": "Review"
+    },
+    {
+     "target": "review-queue",
+     "text": "Every proposal on the drive's proposals/ folder: its status, whether it is behind today's design, and the open proposals it overlaps. Choose one to read it.",
+     "title": "The queue"
+    },
+    {
+     "target": "review-diff",
+     "text": "Each change, before and after, and whether it still applies on today's design or was changed since by someone else.",
+     "title": "The difference"
+    },
+    {
+     "target": "review-detail",
+     "text": "Only a design reviewer answers. Accept applies every change, signs each file it changed with your key, seals the groups touched and, in the installed app, rebuilds today's design. Nothing is ever deleted.",
+     "title": "Needs change, decline or accept"
     }
    ],
    "with": [

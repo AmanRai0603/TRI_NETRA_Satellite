@@ -54,6 +54,14 @@ carried into the node's cases by a second conversion; and again on 12 Nov 2026 w
     python3 tools/convert_2_0.py --out DRIVE
     python3 tools/design_build.py DRIVE --out tests/regression/design.tndb
 
+Made again on 20 Dec 2026 by the same two commands, for release 3.0's C4.1 (the developer's, unsigned): the modules five
+nodes' code takes and their `code.uses` did not name, found by the Learn screen. The conversion names each flight
+module's own uses (`tools/convert_2_0.py` FSW_USES: fsw_allocation takes 05_control.pc), and the revision C4.1 names
+fsw_steplaws' (05_control.pc, 07_allocation.pc; nav_onboard_orbit takes its module), lib_spec_physics_env's
+(spec/physics/igrf14dipole.pc), and l3_mtq_row_05's and l3_mtq_row_12's (act/coilset.pc, whose ACT_NS sizes their arrays).
+Only those five nodes' rows change; no pseudocode, value, generated file or answer moves, and every node checks clean with
+its declared uses (`tests/test_declared_uses.py`).
+
 The two commands give the same bytes every time. A design change before the ownership stage is a revision in
 `design/revisions_2_0.toml` (the developer's, unsigned, with its reason), and this copy is made again with them.
 

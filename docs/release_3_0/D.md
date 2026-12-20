@@ -62,3 +62,49 @@ release designs.
   every Learn row of a node with its value, and name each one not written as a gap, alike in both (a cross-language test).
 - **Existing nodes stay valid**: the new rows are optional content rows a node file already holds room for; no format
   version changes and no node check changes. The node app writes the new fields (`node_model.js`).
+
+## D3 — the Edit screen
+
+- **"I want to change…"** (`design/js/edit.js`): eight paths, each reading today's design and checked as the existing
+  editors check it:
+  - a value or model (the stated value, the relation or the source of either; a value outside the answer's bounds is
+    refused, O04);
+  - a new node (the node id rule of structure.js and release_edit.js; the group and the node it breaks down);
+  - an interface or contract (the output's unit and bounds, each bound with its reason; the nodes that read it);
+  - algorithm pseudocode (checked by the language's own checker, as the node app checks it);
+  - a case line or a scenario (the case rows the engine flies; a scenario as JSON);
+  - Learn text (the Learn rows; D5's list once it is merged, the node app's explanation, theory and evidence fields until then);
+  - a requirement or budget (a case's `req.*` or `resources.*` line, with the closure that judges against it);
+  - something that needs code (a Request to the developers).
+  Each shows the change, what else it reaches and what stops it before anything is written.
+- **Save version**: the version is stamped with your key; in the installed app it is kept on this computer
+  (`<store>/proposals/`, `engine/crates/trinetra-app/src/routes_proposal.rs`: the library reads it back and refuses a
+  tampered one before it is put in place; never written over); in a page it is handed to you as a file.
+- **Share for review**: the version is written to the drive's `proposals/<id>/`, and `status.json` moves to "shared"
+  with its history kept. Sharing the same version again is refused; version 2 goes beside version 1.
+- **Version n+1**: after a save, the next save is the next version of the same proposal, naming the one before by its
+  content hash.
+
+## D4 — the Review screen
+
+Aman's decisions (20 Dec 2026): on Accept the reviewer signs each changed file and seals in one step; an accepted proposal
+stays in `proposals/<id>/`, its status naming the releases.
+
+- **The queue** (`design/js/review.js`): every proposal on the drive's `proposals/`, each version read and checked (a
+  tampered one is named, never used), its `status.json` and its notes.
+- **Behind**: a proposal whose base is not today's design is marked behind and recomputed on today's: each change applies,
+  is new, or was changed since by someone else (then it is not accepted until a new version).
+- **Overlap**: two open proposals that touch the same node, case line or contract are flagged, each naming the other.
+- **The difference**: each change before and after, what else it reaches, and the notes so far. **The impact on the N2** uses
+  C3's components: each change to a node's field is worked out in the case by the live impact Connections uses (`ease.js`
+  `liveImpact`), the group N2 (`connections.js` `groupN2`) is drawn with the cells marked whose wires feed a node it changes or
+  moves, and the nodes and closures it moves are listed.
+- **Needs change** (a note, `review_<n>.json`; the status moves to "changes asked" and the author continues it as version
+  n+1 from the Edit screen), **Decline** (with its reason). Only a design reviewer on the list answers; a note is written once.
+- **Accept**: every change is applied to the drive's files (a node's field, a new node through the node issue of W2, a
+  contract through W4's, a case line); the reviewer signs each file changed as design reviewer, naming the proposal; each
+  group touched is sealed (the seal takes a node signed by a design reviewer who accepted a proposal in place of its node
+  engineer and its checker); the status moves to accepted and names the releases. A scenario is recorded for B2, a
+  Request goes to the code reviewers.
+- **Nothing is ever deleted**: a version, a note and a status are each written once, and the status keeps its history.
+- The Edit screen gains **"Continue a proposal a reviewer asked to change"**, read from the drive.
