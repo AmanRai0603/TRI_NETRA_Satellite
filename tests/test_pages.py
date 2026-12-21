@@ -23,6 +23,7 @@ import _path  # puts tools/ on the import path
 import drive_pack
 import engine_fresh
 import engine_wasm
+import from_design
 import golden
 import pages
 import tndb
@@ -1472,6 +1473,35 @@ class ScenarioBrowser(unittest.TestCase):
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
             self.assertIn("scenario: 5 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class VisualiseBrowser(unittest.TestCase):
+    """3.0, stage B5 (docs/PLAN_3_0.md): the Visualise screen on the regression design, in the installed app with a temporary store
+    (never the repository's) and from file://; judged by tests/browser/visualise.test.mjs, whose done-when is that the values drawn
+    at sampled times equal the run's channels.csv, installed and as a page."""
+
+    def test_the_values_drawn_equal_channels_csv_installed_and_as_a_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
+            try:
+                # the design's frames (env_time_frames and the module it uses), as the design holds them (tools/from_design.py):
+                # the test compiles them itself
+                frames = {f: from_design.text(f, str(REGRESSION))
+                          for f in ("fsw/pseudocode/02_time_frames_models.pc", "fsw/pseudocode/02_igrf14.pc")}
+                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}, "frames": frames}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "visualise.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertIn("visualise: 4 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
