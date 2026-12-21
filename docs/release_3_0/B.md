@@ -315,8 +315,8 @@ the ground track and the 3D Earth. This stage isn't in `docs/PLAN_3_0.md`; Aman 
 
 **Coastlines:**
 - The land is Natural Earth 1:110m (world-atlas 2.0.2, TopoJSON, 55 KB), vendored in `design/vendor/land/` and pinned in
-  `VENDOR.toml`. `tools/pages.py` inlines it as JSON (`<!-- tn:land -->`, `#tn-land`). The page grows by about 55 KB, to
-  2.9 MB.
+  `VENDOR.toml`. `tools/pages.py` inlines it as JSON (`<!-- tn:land -->`, `#tn-land`). The page grows by about 62 KB, to
+  3,843,277 bytes, under the 4 MiB limit (`MAX_PAGE_BYTES`).
 - `visual_frame.js` `landRings` decodes it.
 - On the ground track the land is filled and outlined. A ring that crosses the 180th meridian is unwrapped and drawn again
   360° either side, so nothing is drawn across the map.
