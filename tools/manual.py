@@ -36,6 +36,7 @@ APPS = {"shell": "shell_app.js", "see": "see.js", "run": "run.js", "mywork": "my
         # 3.0: the rail's screens, each in its own module (docs/PLAN_3_0.md §4.3), and the shell's search
         "home": "home.js", "learn": "learn.js", "connections": "connections.js", "cases_scenarios": "cases_scenarios.js", "visualise": "visualise.js",
         "matlab": "matlab.js", "edit": "edit.js", "review": "review.js", "search": "search.js",
+        "case": "case.js", "catalogue": "catalogue.js",
         "reviewers": "reviewers.js"}   # D7: the reviewers list, drawn inside the Review screen
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)]+\))")
