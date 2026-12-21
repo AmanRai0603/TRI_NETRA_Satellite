@@ -23,6 +23,7 @@ import _path  # puts tools/ on the import path
 import drive_pack
 import engine_fresh
 import engine_wasm
+import from_design
 import golden
 import pages
 import tndb
@@ -368,6 +369,169 @@ class ConnectionsBrowser(unittest.TestCase):
             sys.stdout.write(r.stdout[-4000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
             self.assertIn("connections: 6 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class LearnBrowser(unittest.TestCase):
+    """3.0, stage C4 (docs/PLAN_3_0.md §5 C4): the Learn screen -- the gap count (the nodes with no explanation written, the Learn
+    rows not written: the owner's answer), every node rendered in four parts, sources in IEEE style, a LaTeX relation typeset by
+    the vendored KaTeX, the generated Rust and MATLAB, the test vectors' pass count and the scenarios that use a node directly (the
+    owner's answer); judged by tests/browser/learn.test.mjs. Every expected value is read here with sqlite, tomllib, the
+    repository's translator (design/js/pcode_cli.mjs) and the flight algorithms' vectors file, never from the page's code."""
+
+    LATEX = r"t_s = \frac{4}{\zeta \omega_n}"
+    RELATION = "gc_2"                                   # the settling time: a relation, its source and a closure
+    GENERATED = ["gc_2", "act_cmg_axes"]                # pseudocode of one module, no uses
+    # the catalogue's sources the screen cites, in IEEE style as a person writes them from design/js/node_catalog.js
+    IEEE = {"ogata2010": "K. Ogata, Modern Control Engineering, 5th ed.",
+            "markley2014": "F. L. Markley and J. L. Crassidis, Fundamentals of Spacecraft Attitude Determination and Control.",
+            "schwartz2003": "J. L. Schwartz, M. A. Peck, and C. D. Hall, Historical Review of Air-Bearing Spacecraft Simulators.",
+            "wertz1978": "J. R. Wertz, Ed., Spacecraft Attitude Determination and Control."}
+
+    @staticmethod
+    def gap(v):
+        return v is None or str(v).strip() in ("", "[]", "{}", "null")
+
+    @staticmethod
+    def cli(*args):
+        r = subprocess.run([NODE, str(ROOT / "design" / "js" / "pcode_cli.mjs"), *args], capture_output=True, text=True, check=True)
+        return json.loads(r.stdout)
+
+    def expected(self, d):
+        import tomllib
+        learn = tomllib.loads((ROOT / "design" / "schema.toml").read_text())["learn"]
+        db = sqlite3.connect(REGRESSION)
+        groups = [g for (g,) in db.execute('SELECT "id" FROM design_group ORDER BY "id"')]
+        nodes = {i: (g, json.loads(c)["body"]) for i, g, c in db.execute('SELECT "id", "group_id", "content" FROM design_node')}
+        lines = [(c, k, n) for c, k, n in db.execute('SELECT "case_id", "key", "node" FROM design_case') if n]
+        scen = [json.loads(b if isinstance(b, str) else b.decode()) for (b,) in
+                db.execute("SELECT \"body\" FROM engine_input WHERE \"path\" LIKE 'data/scenarios/%.json'")]
+        db.close()
+
+        def value(body, key):
+            sec, _, fld = key.partition(".")
+            v = None
+            for r in body.get("content") or []:
+                if r[0] == sec and (r[1] or "") == fld:
+                    v = r[2]
+            return v
+
+        def content(body, key):
+            return value(body, key)
+
+        node_gaps, chapters = {}, {g: {"ids": [], "unexplained": 0, "gaps": 0} for g in groups}
+        for i, (g, b) in nodes.items():
+            n = sum(1 for r in learn if (not b.get("fixture")) if r["type"] == "fixtures") + \
+                sum(1 for r in learn if r["type"] != "fixtures" and self.gap(value(b, r["key"])))
+            node_gaps[i] = n
+            unexp = not any(r[0] == "explain" and not self.gap(r[2]) for r in b.get("content") or [])
+            c = chapters.setdefault(g, {"ids": [], "unexplained": 0, "gaps": 0})
+            c["ids"].append(i)
+            c["gaps"] += n
+            c["unexplained"] += unexp
+
+        # Learn: the relation and its sources, in the order the screen numbers them
+        g, b = nodes[self.RELATION]
+        order = [content(b, "relation.source"), content(b, "value.source"), *json.loads(content(b, "sources.cited") or "[]")]
+        refs = list(dict.fromkeys(x for x in order if x))
+        relation = {"node": self.RELATION, "chapter": g, "expression": content(b, "relation.expression"), "refs": [self.IEEE[x] for x in refs]}
+        multi = next(((i, s) for i, (g2, b2) in sorted(nodes.items()) for s in json.loads(content(b2, "sources.cited") or "[]")
+                      if s in ("markley2014", "schwartz2003", "wertz1978")), None)
+        refs_multi = {"node": multi[0], "chapter": nodes[multi[0]][0], "text": self.IEEE[multi[1]]} if multi else None
+
+        # a copy of the design whose relation is written in LaTeX too
+        shutil.copy(REGRESSION, d / "latex.tndb")
+        db = sqlite3.connect(d / "latex.tndb")
+        doc = json.loads(db.execute('SELECT "content" FROM design_node WHERE "id" = ?', (self.RELATION,)).fetchone()[0])
+        doc["body"]["content"].append(["relation", "latex", self.LATEX, "a test row"])
+        db.execute('UPDATE design_node SET "content" = ? WHERE "id" = ?', (json.dumps(doc), self.RELATION))
+        db.commit()
+        db.close()
+
+        # Algorithm: the translator's Rust and MATLAB for the node's own module
+        generated = []
+        for i in self.GENERATED:
+            g, b = nodes[i]
+            row = next(r for r in b["content"] if r[0] == "code" and r[1] == "pseudocode")
+            f = d / "pc" / i / (row[3] or "n.pc").split(" ")[0].split(":")[-1].split("/")[-1]
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(row[2])
+            sig = self.cli("signatures", str(f))
+            mod = sig[0]["module"]
+            rust = {p: t for p, t in self.cli("rust", str(f)).items() if p == f"src/{mod}.rs"}
+            matlab = {p: t for p, t in self.cli("matlab", str(f)).items() if p.startswith(f"+{mod}/")}
+            generated.append({"node": i, "chapter": g, "rust": rust, "matlab": matlab, "fn": sig[0]["name"]})
+
+        # Validate: named inputs run by the translator's interpreter (pcode_cli.mjs run), held to their tolerance; the flight
+        # algorithms' words found, call for call, in fsw/tests/pcode_vectors.txt (which the C and Rust tests replay)
+        words = {}
+        for line in (ROOT / "fsw" / "tests" / "pcode_vectors.txt").read_text().splitlines():
+            if line.startswith("#") or not line.strip():
+                continue
+            p = line.split()
+            nx, ny = int(p[3]), int(p[4])
+            words.setdefault(" ".join(p[:3]), []).append((p[5:5 + nx], p[5 + nx:5 + nx + ny]))
+        vectors = []
+        for i, (g, b) in sorted(nodes.items()):
+            fx = b.get("fixture") or []
+            if not fx:
+                continue
+            passed, used = 0, {}
+            for f in fx:
+                ins = json.loads(f[1])
+                if isinstance(ins, list):
+                    k = used.get(f[0], 0)
+                    used[f[0]] = k + 1
+                    calls = words.get(f[0], [])
+                    passed += k < len(calls) and calls[k] == (ins, json.loads(f[2]))
+                else:
+                    row = next(r for r in b["content"] if r[0] == "code" and r[1] == "pseudocode")
+                    pf = d / "pc" / i / "n.pc"
+                    pf.parent.mkdir(parents=True, exist_ok=True)
+                    pf.write_text(row[2])
+                    sym = content(b, "code.output") or content(b, "output.symbol")
+                    fn = next(s for s in self.cli("signatures", str(pf)) if any(o["name"] == sym for o in s["outputs"]))
+                    at = [o["name"] for o in fn["outputs"]].index(sym)
+                    got = self.cli("run", str(pf), "--fn", fn["name"], "--args", json.dumps([float(ins[x["name"]]) for x in fn["inputs"]]))[at]
+                    exp, tol = float(f[2]), float(f[3] or 0)
+                    passed += abs(got - exp) <= tol * (abs(exp) if exp != 0 else 1)
+            vectors.append({"node": i, "chapter": g, "pass": passed, "total": len(fx)})
+
+        # Simulate: a case line naming the node, the flight software picking its algorithm, a requirement of its closure judged
+        closures = [(i, x[1], x[2]) for i, (g, b) in nodes.items() for x in b.get("closure") or []]
+
+        def uses(i):
+            out = set()
+            for c, k, n in lines:
+                if n == i:
+                    out |= {s["id"] for s in scen if s.get("case") == c}
+            pre = "lib_catalogue_algorithms_"
+            if i.startswith(pre):
+                out |= {s["id"] for s in scen if i[len(pre):] in ((s.get("fsw") or {}).get("algorithms") or {}).values()}
+            for cn, req, ach in closures:
+                if i in (cn, req, ach):
+                    keys = {(c, k) for c, k, n in lines if n == req}
+                    out |= {s["id"] for s in scen for m in s.get("metrics") or [] if (s.get("case"), m.get("requirement")) in keys}
+            return sorted(out)
+        line_node = sorted({n for _, _, n in lines if n in nodes})[0]
+        picks = [self.RELATION, "lib_catalogue_algorithms_lqr", line_node, "gf_6"]
+        scenarios = [{"node": i, "chapter": nodes[i][0], "ids": uses(i)} for i in picks if i in nodes]
+
+        return {"path": str(REGRESSION), "latexPath": str(d / "latex.tndb"), "latexNode": self.RELATION, "latexChapter": nodes[self.RELATION][0],
+                "latex": self.LATEX, "nodes": sorted(nodes), "unexplained": sum(c["unexplained"] for c in chapters.values()),
+                "gaps": sum(node_gaps.values()), "perNode": len(learn), "chapters": chapters, "nodeGaps": node_gaps, "relation": relation,
+                "refsMulti": refs_multi, "generated": generated, "vectors": vectors, "scenarios": scenarios}
+
+    def test_every_node_in_four_parts_with_its_gaps(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            (d / "expect.json").write_text(json.dumps(self.expected(d)))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "learn.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-4000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
+            self.assertIn("learn: 8 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
@@ -1276,6 +1440,68 @@ class SystemBrowser(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
             for c in out:
                 self.assertTrue(any(l["limit"] is None and (l["limitName"] or "").startswith("req.") for l in c["lines"]), "a limit the case does not state")
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class ScenarioBrowser(unittest.TestCase):
+    """3.0, stage B2 (docs/PLAN_3_0.md): the scenario editor on the regression design, in the installed app with a temporary store
+    (never the repository's) and from file://; judged by tests/browser/scenario.test.mjs, whose done-when is that a detumble variant
+    built in the editor flies to the same metrics as detumble_ais with the equivalent --set lines."""
+
+    def test_edit_save_fly_and_match_the_set_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
+            try:
+                with contextlib.closing(sqlite3.connect(REGRESSION)) as c:
+                    count = c.execute("SELECT count(*) FROM engine_input WHERE path LIKE 'data/algorithms/%.json'").fetchone()[0]
+                    trade = json.loads(c.execute("SELECT body FROM engine_input WHERE path = 'data/trades/trade_detumble_ais.json'").fetchone()[0])
+                # B3 (owner decision): the detumble slot compares the B-dot laws the engine flies, the trade's candidates
+                laws = [cand["algorithms"]["detumble"] for cand in trade["candidates"]]
+                self.assertEqual(sorted(laws), ["bdot_bangbang", "bdot_gyro", "bdot_mag", "genbdot_l1"])
+                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)},
+                    "library": {"count": count}, "trade": {"scenario": trade["scenario"], "duration_s": trade["duration_s"], "laws": laws,
+                    "objective": trade["objective"], "tie_break": trade["tie_break"]}}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "scenario.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertIn("scenario: 5 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class VisualiseBrowser(unittest.TestCase):
+    """3.0, stage B5 (docs/PLAN_3_0.md): the Visualise screen on the regression design, in the installed app with a temporary store
+    (never the repository's) and from file://; judged by tests/browser/visualise.test.mjs, whose done-when is that the values drawn
+    at sampled times equal the run's channels.csv, installed and as a page."""
+
+    def test_the_values_drawn_equal_channels_csv_installed_and_as_a_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
+            try:
+                # the design's frames (env_time_frames and the module it uses), as the design holds them (tools/from_design.py):
+                # the test compiles them itself
+                frames = {f: from_design.text(f, str(REGRESSION))
+                          for f in ("fsw/pseudocode/02_time_frames_models.pc", "fsw/pseudocode/02_igrf14.pc")}
+                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}, "frames": frames}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "visualise.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertIn("visualise: 4 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")

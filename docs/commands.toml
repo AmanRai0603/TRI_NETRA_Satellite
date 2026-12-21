@@ -376,10 +376,10 @@ undo = "It writes generated files only: `git checkout -- <file>` puts back the c
 [[command]]
 tool = "pack_matlab.py"
 name = "pack-matlab"
-usage = "python3 tools/pack_matlab.py"
-what = "The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest."
-steps = ["collect matlab_sils/ and the documents", "write the zip beside its name, then rename it into place"]
-reads = ["matlab_sils/", "docs/"]
+usage = "python3 tools/pack_matlab.py [--bin SYSTEM=DIR ...]"
+what = "The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest; with --bin, each system's engine and tndb in bin/<system>/ (the release passes all four), so the unpacked twin runs without ADCS_BIN."
+steps = ["collect matlab_sils/ (not a local bin/) and the documents", "add each --bin system's adcs and tndb as bin/<system>/, executable", "write the zip beside its name, then rename it into place"]
+reads = ["matlab_sils/", "docs/", "each --bin DIR"]
 writes = ["dist/TRINETRA_ADCS_SILS_matlab_<version>.zip"]
 runs = []
 checks = "the zip is deterministic: its SHA-256 manifest"
@@ -1334,7 +1334,7 @@ undo = "Nothing to undo: it writes nothing."
 tool = "drive_pack.py"
 name = "drive-pack"
 usage = "python3 tools/drive_pack.py [--out DIR] [--rev REV] | --verify DIR [--pack MANIFEST.json] [--first-upload]"
-what = "The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact."
+what = "The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; proposals/ with its NOTE.txt and 3.0.0's guides (docs/OPERATING_3_0.md §15); START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact."
 steps = ["build the engine for WebAssembly and the page with it", "convert the design and check the conversion", "build today's design from its releases and check it", "write START HERE and the manifest"]
 reads = ["design/", "spec/plan/", "engine/crates/adcs-web/"]
 writes = ["dist/trinetra-drive-pack/"]

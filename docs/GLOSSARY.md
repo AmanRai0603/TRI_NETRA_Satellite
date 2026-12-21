@@ -69,3 +69,25 @@ describe the target; from it, they replace lead, author, checker, stage owner, o
 | **flight build**, **flight image** | The step that generates the flight algorithms from a design, compiles them with the runtime for a target and checks them; its sealed result, named after its design. | `docs/SYSTEM_MODEL.md` §7.1 |
 | **runtime** (flight software's) | The part of the flight software that stays code: HAL, C interface, scheduler, configuration blob, targets. | `docs/SYSTEM_MODEL.md` §7.1 |
 | **transcription** | A method or value an assistant wrote from a cited source or from code; it counts only once a person has checked and signed it. | `design/rules_3_0.toml` R04 |
+
+## The words of 3.0.0
+
+These come with 3.0.0's way of working (`docs/OPERATING_3_0.md`, `docs/PROPOSALS.md`). The words of 2.0.0 above
+still hold; on 3.0.0, the subsystem engineer and the system engineer prepare seals and releases, and a design
+reviewer signs them.
+
+| term | what it means here | where |
+|---|---|---|
+| **learner** | Anyone using the application without a key: reads, learns and flies everything, changes nothing. A view Home offers, never a right. | `docs/OPERATING_3_0.md` §2 |
+| **editor** | Anyone with a key: writes any change to the design as their own proposal, saves its versions and shares it for review. | `docs/OPERATING_3_0.md` §2 |
+| **reviewer** | A person on the programme file's reviewers list. Only a reviewer makes a change official. | `docs/OPERATING_3_0.md` §2, `design/rules_3_0.toml` R01, R09 |
+| **design reviewer** | A reviewer of kind *design*: answers proposals (needs change, accept, decline), seals groups and releases the design, signing as `design reviewer`. | `docs/OPERATING_3_0.md` §2, W18 |
+| **code reviewer** | A reviewer of kind *code*: merges code and releases the application; never seals a group or releases a design. | `docs/OPERATING_3_0.md` §2, §17 |
+| **reviewers list** | The `reviewer` table of the programme file (group format 3): each reviewer's name, kind, key, and who added them, each row signed. The programme manager adds the first; any reviewer adds more, on the Review screen under *Reviewers*. | `docs/OPERATING_3_0.md` §14 |
+| **proposal** | One version of a proposed change, a `.tnproposal` file: its author, the design it is based on, the version before it, the changes and their impact. A new version is a new file. | `docs/PROPOSALS.md` |
+| **stamp** | The proposal author's signature on one version, with their key. It says who wrote it, and lets nobody seal anything. | `docs/PROPOSALS.md` |
+| **Save version**, **Share for review** | The Edit screen's two ends: keep the stamped version on your computer; copy it to the drive's `proposals/<id>/` for a design reviewer. | `docs/OPERATING_3_0.md` §4, W17 |
+| **needs change**, **accept**, **decline** | A design reviewer's three answers, each a `review_<n>.json` note. *Accept* applies the changes, signs each changed file and seals its group, in one step. | `docs/OPERATING_3_0.md` W18 |
+| **behind** | A proposal written on another design than today's; the Review screen recomputes each change on today's, and one changed since stops Accept. | `docs/PROPOSALS.md` |
+| **overlap** | Two open proposals that touch the same node, case line or contract; the Review screen names each in the other. | `docs/PROPOSALS.md` |
+| **`proposals/`** | The drive's folder of shared proposals, one folder each, with notes and `status.json`. Everyone may write it; nothing in it is deleted. | `docs/OPERATING_3_0.md` §15 |

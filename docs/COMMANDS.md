@@ -36,7 +36,7 @@
 | [`pipeline.py pipeline`](#pipelinepy-pipeline) | The design loop, node by node: from a customer case to a selected, dispatched, verified ADCS (docs/DESIGN_LOOP.md). |
 | [`report.py report`](#reportpy-report) | The results report from the filed runs: figures, verdict tables, the summary and the results documents. It reads; it never flies. |
 | [`vv_report.py vv-report`](#vv_reportpy-vv-report) | The downloadable V&V report: the template filled from the filed results, as self-contained HTML and as a PDF. |
-| [`pack_matlab.py pack-matlab`](#pack_matlabpy-pack-matlab) | The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest. |
+| [`pack_matlab.py pack-matlab`](#pack_matlabpy-pack-matlab) | The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest; with --bin, each system's engine and tndb in bin/<system>/ (the release passes all four), so the unpacked twin runs without ADCS_BIN. |
 | [`pack_flight.py pack-flight`](#pack_flightpy-pack-flight) | The flight software and Rust engine zip, in the repository's layout so it builds as unpacked. |
 | [`gen_fsw_params.py gen-fsw-params`](#gen_fsw_paramspy-gen-fsw-params) | The flight software's parameter and table sources, C and Rust, from their one definition, and the MATLAB twin's decoder of the same adcs-fswcfg/1 blob (asils.fsw.params_decode). --check says which generated file is stale, and changes nothing. |
 | [`fsw_stack.py fsw-stack`](#fsw_stackpy-fsw-stack) | The flight software's deepest stack on the Cortex-M4 firmware, from GCC's call graph, against the stack the linker script reserves. Recursion and unbounded frames are refused; a library routine is charged a fixed frame and named. |
@@ -115,7 +115,7 @@
 | [`evidence_files.py evidence`](#evidence_filespy-evidence) | The evidence files the closures and the health map read outside the design database, for the cases, as one JSON ({files: {path: JSON}}): the design loop's Monte Carlo and its selection, the campaigns' summaries and the definition of each edge campaign, the metric kinds, and the sensitivity studies. The page computes from this as tools/evaluate.py and tools/health.py do from the same files; the installed app serves the same at /v1/evidence. A file that is not there is not in it. |
 | [`evidence_files.py toolbox`](#evidence_filespy-toolbox) | The toolbox's pseudocode (fsw/pseudocode/01_*.pc) as design/js/toolbox.js, which the page carries so that it runs the methods that use it as the tools do. --check says whether the committed file is current. |
 | [`release.py release`](#releasepy-release) | Sealed group releases (releases/<group>-<version>.tnrel, as the group app seals them), checked from Python: each file passes tools/tndb.py check and is named for its group and version; every node's fingerprint, body fingerprint and the release's fingerprint are the SHA-256 of what they cover; its nodes are the group's as sealed, each confirmed or unconfirmed with why; a confirmed node was checked by someone other than its author and, when it computes, has a test vector from outside the code; the lead's seal names the version and the fingerprint. The same rules as design/js/release.js, written a second time. |
-| [`drive_pack.py drive-pack`](#drive_packpy-drive-pack) | The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact. |
+| [`drive_pack.py drive-pack`](#drive_packpy-drive-pack) | The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; proposals/ with its NOTE.txt and 3.0.0's guides (docs/OPERATING_3_0.md §15); START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact. |
 | [`golden.py golden write`](#goldenpy-golden-write) | Re-fly the scenarios on the engine (C flight software, the stored seed) and write the golden table: every metric's value and verdict, the algorithms each run names, the toolchain fingerprint and a relative tolerance per metric. A tolerance already in the table is kept. |
 | [`golden.py golden check`](#goldenpy-golden-check) | Re-fly the scenarios and compare with results/golden.json: bit for bit when the toolchain fingerprint is the table's, otherwise each metric within its relative tolerance; a verdict or the algorithms named never has a tolerance. A difference names the scenario, the metric, the stored value and the new one; exit 1 on any. |
 | [`example_group.py example-group`](#example_grouppy-example-group) | The example group (docs/S8_INVENTORY.md D5): the small drive in tests/fixtures/example_group/ that CI drives the editing workflows on, cut from the converted design: one branch (the group fdir with its frame, mount and three nodes with methods), the flight software's parameter-table block, the case ais_3u, a baseline release sealed by tools/convert_2_0.py, and three TEST keys (an owner, a node engineer, a second person) registered as member keys, their passphrases in the fixture's README. gen writes it, check says whether the committed folder is what gen would make, keys makes the keys that are missing. |
@@ -714,16 +714,17 @@ The downloadable V&V report: the template filled from the filed results, as self
 
 ## pack_matlab.py pack-matlab
 
-The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest.
+The downloadable MATLAB SILS zip, deterministic (sorted files, fixed timestamps), with its SHA-256 manifest; with --bin, each system's engine and tndb in bin/<system>/ (the release passes all four), so the unpacked twin runs without ADCS_BIN.
 
-    python3 tools/pack_matlab.py
+    python3 tools/pack_matlab.py [--bin SYSTEM=DIR ...]
 
 **Steps**
 
-1. collect matlab_sils/ and the documents
-2. write the zip beside its name, then rename it into place
+1. collect matlab_sils/ (not a local bin/) and the documents
+2. add each --bin system's adcs and tndb as bin/<system>/, executable
+3. write the zip beside its name, then rename it into place
 
-- **Reads:** `matlab_sils/`; `docs/`
+- **Reads:** `matlab_sils/`; `docs/`; each --bin DIR
 - **Writes:** `dist/TRINETRA_ADCS_SILS_matlab_<version>.zip`
 - **Starts:** nothing
 - **Checks:** the zip is deterministic: its SHA-256 manifest
@@ -2265,7 +2266,7 @@ Sealed group releases (releases/<group>-<version>.tnrel, as the group app seals 
 
 ## drive_pack.py drive-pack
 
-The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact.
+The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; proposals/ with its NOTE.txt and 3.0.0's guides (docs/OPERATING_3_0.md §15); START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact.
 
     python3 tools/drive_pack.py [--out DIR] [--rev REV] | --verify DIR [--pack MANIFEST.json] [--first-upload]
 
