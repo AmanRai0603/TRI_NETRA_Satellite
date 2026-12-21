@@ -1501,7 +1501,7 @@ class VisualiseBrowser(unittest.TestCase):
                 p.wait(timeout=10)
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
-            self.assertIn("visualise: 4 passed, 0 failed", r.stdout)
+            self.assertIn("visualise: 6 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
