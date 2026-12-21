@@ -130,3 +130,20 @@ stays in `proposals/<id>/`, its status naming the releases.
   The zip 1 drive of 2.0.0 (`tools/drive.py`) and the example group are unchanged.
 - **`docs/GLOSSARY.md`** gains *The words of 3.0.0*: learner, editor, reviewer, design reviewer, code reviewer, the reviewers
   list, proposal, stamp, Save version and Share for review, the three answers, behind, overlap, and `proposals/`.
+
+## D7 — the reviewers screen
+
+- **The Review screen gains *Reviewers*** (`design/js/reviewers.js`, drawn by `review.js`; the rail and `shell_app.js` are
+  unchanged): the programme file's reviewers list, each row checked as `tnkeys.js` checks it (who added it, and whether their
+  signature holds), shown as soon as a drive is open, with or without a design.
+- **Add a reviewer**: the programme manager the programme file registers, or a reviewer whose row holds (design or code), found
+  by public key, picks the person's `.tnkey` file. Only its public half is read, and its fingerprint is checked against its public
+  key and shown to read back to the person. They choose *design* or *code* and add: one row, signed with their key, checked with
+  the whole list before it is written to `groups/programme/programme.group.tndb` (every file or none). The same row
+  `tndb add-reviewer` writes.
+- **Refused by name**: no key open; a key on neither the registry nor the list; a person already listed for that kind; a key
+  file whose fingerprint is not its key's. Nothing on the list is ever changed or taken off.
+- **Tests**: `tests/js/reviewers.test.mjs` (under Node), `tests/browser/reviewers.test.mjs` (in Chromium), both driven by
+  `tests/test_reviewers_screen.py`, which then holds the library to what the page wrote: `tndb add-reviewer` accepts a row signed
+  by the reviewer the page added, and refuses once a row the page wrote is altered.
+- **`docs/OPERATING_3_0.md`** §4 and §14 and **`docs/GLOSSARY.md`** say where a reviewer is added.
