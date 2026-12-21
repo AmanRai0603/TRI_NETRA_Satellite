@@ -14,6 +14,7 @@
 //                   (a node's field, a new node, a contract, a case line); the reviewer signs each file changed, as design reviewer,
 //                   naming the proposal (the owner's decision of 20 Dec 2026); each group touched is sealed; in the installed app
 //                   today's design is rebuilt; the status moves to accepted and names the releases (the proposal stays where it is)
+//   reviewers       (D7) the programme file's reviewers list, each row checked, and Add a reviewer from their key file (reviewers.js)
 //   Nothing is ever deleted: a note, a version and a status are each written once, and the status keeps its history.
 //
 // The contract every 3.0 screen keeps with the shell: SCREEN and view(ctx); ctx is the shell's: { design, db, SQL, mode,
@@ -30,6 +31,7 @@ import { issueNodes } from "./release_edit.js";
 import { designFacts, baseOf } from "./edit.js";
 import { groupN2 } from "./connections.js";
 import { liveImpact } from "./ease.js";
+import { panel as reviewersPanel } from "./reviewers.js";
 
 export const SCREEN = { id: "review", label: "Review", workstream: "D",
   what: "The proposals waiting for a reviewer: the difference, the impact on the N2 and the closures, and needs change, accept or decline. Nothing is ever deleted." };
@@ -331,6 +333,7 @@ export function view(ctx) {
   if (ctx && ctx.screen) ctx.screen("review");
   if (!ctx || !ctx.design || !ctx.db) {
     box.append(section(SCREEN.label, h("p", {}, SCREEN.what), banner("info", "Open a design first.", "A proposal is judged against today's design: open it, with the drive whose proposals/ folder holds them.")));
+    if (ctx && ctx.drive) box.append(reviewersPanel(ctx));     // D7: the reviewers list needs only the drive
     return box;
   }
   if (!ctx.drive) {
@@ -369,7 +372,7 @@ async function draw(box, ctx) {
     list];
   const open = rows.find((r) => r.id === st.open);
   if (open && open.e.latest) parts.push(detail(ctx, open, facts, groups, base, who, redraw));
-  box.replaceChildren(section(SCREEN.label, ...parts));
+  box.replaceChildren(section(SCREEN.label, ...parts), reviewersPanel(ctx));
 }
 
 const firstCase = (ctx) => { try { return [...designFacts(ctx.db).cases.keys()][0] || null; } catch (e) { return null; } };
