@@ -1343,6 +1343,18 @@ checks = "the conversion checks (tools/convert_2_0.py check_folder); today's des
 undo = "Delete dist/trinetra-drive-pack/."
 
 [[command]]
+tool = "verify_pack.py"
+name = "verify-pack"
+usage = "python3 verify_pack.py PACK_FOLDER [--pack MANIFEST.json] [--first-upload]"
+what = "The Drive pack's standalone verifier: it ships with the release's drive pack and needs nothing but Python 3 (no repository). It checks a pack folder against its MANIFEST.json: every file present with its size and SHA-256, nothing the rules forbid, nothing else but what the application or Drive writes, and every .tndb a sound SQLite file. tools/drive_pack.py --verify runs the same checks and the design schema's on top."
+steps = ["read the manifest (refused unless it is a Drive pack's)", "check every listed file and every file not listed", "open every .tndb read-only and run PRAGMA integrity_check"]
+reads = ["the pack folder", "its MANIFEST.json"]
+writes = []
+runs = []
+checks = "tests/test_verify_pack.py: copied alone and run with python -I, a sound pack passes and each kind of problem is named"
+undo = "Nothing to undo: it writes nothing."
+
+[[command]]
 tool = "golden.py"
 name = "golden write"
 usage = "python3 tools/golden.py write [--jobs N] [--only scenario ...]"
