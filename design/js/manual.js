@@ -3784,10 +3784,16 @@ export const MANUAL = {
      "target": "review-detail",
      "text": "Only a design reviewer answers. Accept applies every change, signs each file it changed with your key, seals the groups touched and, in the installed app, rebuilds today's design. Nothing is ever deleted.",
      "title": "Needs change, decline or accept"
+    },
+    {
+     "target": "reviewers-list",
+     "text": "The programme file's reviewers list, each row checked. The programme manager adds the first reviewer; any reviewer adds more here, from the person's key file. Nothing on the list is ever changed or taken off.",
+     "title": "Reviewers"
     }
    ],
    "with": [
-    "shell"
+    "shell",
+    "reviewers"
    ]
   },
   "screen-visualise": {
