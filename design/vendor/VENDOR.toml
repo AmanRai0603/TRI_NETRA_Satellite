@@ -38,3 +38,10 @@ version = "r147 (0.147.0)"
 source = "npm three@0.147.0, build/three.min.js"
 licence = "MIT (three/LICENSE)"
 files = { "three/three.min.js" = "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95" }
+
+[land]
+what = "The land's outline, Natural Earth 1:110m as TopoJSON (world-atlas): the coastlines of the Visualise screen's ground track and Earth"
+version = "world-atlas 2.0.2 (Natural Earth 4.1.0)"
+source = "npm world-atlas@2.0.2, land-110m.json"
+licence = "Natural Earth: public domain; world-atlas: ISC (land/LICENSE-world-atlas)"
+files = { "land/land-110m.json" = "ead5f68119c49a9250902e7da303bcb209341bbb8fefe7369a439b48b704658a" }
