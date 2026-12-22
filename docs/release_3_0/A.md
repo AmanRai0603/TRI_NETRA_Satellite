@@ -148,7 +148,7 @@ beside that metric's requirement, and only there:
 
 **Not regenerated: `docs/RESULTS.md`.** Its generator is changed, but the committed file is already stale against the
 stored runs it's made from. Regenerating it would also change `detumble_ais`'s rows: `detumble_time` 37.74 becomes
-38.16 min, and `power_mean` goes from 0.5 W FAIL to 2 W PASS. That predates 3.0 and is left for a person to decide.
+38.16 min, and `power_mean` goes from 0.5 W FAIL to 2 W PASS. That predates 3.0. Owner's decision (22 Dec 2026): don't regenerate it.
 
 **Tests.** `tests/browser/run.test.mjs` (installed: the Run view marks exactly the metrics the manifest marks;
 `power_peak` is one of them; the run's report says so) and `tests/browser/wasmrun.test.mjs` (the page run: the same,
