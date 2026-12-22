@@ -1,5 +1,55 @@
 # 3.0.0 — workstream D: open editing and review
 
+Branch `feat/3.0-D-editing-review` (docs/PLAN_3_0.md §5 D). Seven stages, each its own pull request into
+`release/3.0.0`; one section per stage below, in the order they merged. Stitched into `docs/RELEASE_NOTES.md` at the end.
+
+## In short
+
+**Anyone may propose a change to the design; only a design reviewer makes it official.** In 2.0.0 a node's engineer
+and its group's subsystem engineer changed and sealed the design. In 3.0.0 anyone with a key writes a proposal, and a
+design reviewer on the programme file's list answers it. On Accept, the reviewer applies it, signs it and seals it in one
+step. Today's design is still in front of everyone; nothing official changes without a reviewer's signature.
+
+| Stage | Pull request | What a person gets |
+|---|---|---|
+| D1 | #16 | The proposal file, `.tnproposal`: one version of a change, stamped by its author's key, kept on the drive in `proposals/` |
+| D2 | #20 | The reviewers list in the programme file, and the rule that only a design reviewer seals a group or releases a design |
+| D3 | #25 | The **Edit** screen: "I want to change…", eight paths, each saved as a stamped, numbered version and shared for review |
+| D4 | #27 | The **Review** screen: the queue, *behind* and *overlap*, the difference and its N2 impact, and Needs change, Decline or Accept |
+| D5 | #23 | The rows the Learn screen shows, declared once in the schema, with the four a node lacked |
+| D6 | #29 | `docs/OPERATING_3_0.md`, the proposal flow as W17 and W18, and `proposals/` in the Drive pack |
+| D7 | #31 | *Reviewers* on the Review screen: the list, each row checked, and Add a reviewer |
+
+D7 was added at Aman's request after D6. The plan's own "D7" is the decision on the drive's folder rights, which no
+stage changes.
+
+## What changes for files and older drives
+
+- **Two format changes, both decided by Aman:** the group file goes to **format 3** (it gains the `reviewer` table; an
+  older group file is upgraded by adding the empty table, and its original is kept beside it as `<file>.v2.bak`), and the
+  new **proposal** format starts at version 1. Node, release and design files keep their versions.
+- **A 2.0 application refuses a format-3 group file by name**, as the plan accepts for 3.0.0.
+- **Seals made under 2.0's rules stay valid.** A release a subsystem engineer sealed, or a design the system engineer
+  released, before 3.0.0 is still checked through its group's registry and shown as "sealed under 2.0's rules". Every new
+  seal is a design reviewer's.
+- **A drive with no programme file has no reviewers**, so nothing on it can be sealed or released. The screens say so,
+  and the programme manager adds the first reviewer (the Review screen's *Reviewers*, or `tndb add-reviewer`).
+- **No stored result moves.** No run, campaign, golden result or ledger changes in any D stage, and the W15 regression
+  (`tests/regression/design.tndb`) is unchanged.
+
+## Still open after D
+
+- **The drive's folder rights** (the plan's decision D7): official folders writable by reviewers only, and `proposals/`
+  by everyone. IT sets them on the Synology master before the release goes on the drive. The application and the library
+  refuse a non-reviewer's seal either way.
+- **A reviewer added to the list is not yet in a programme release.** The list row holds as soon as it is written, but
+  sealing it into a release of the programme group is still a separate step, as it is for `tndb add-reviewer`.
+- **`docs/OPERATING_2_0.md` is kept beside the 3.0.0 page** rather than replaced, because S8's done-when ledger reads
+  it (D6 below).
+- **Where the flow stops** is set out in `docs/OPERATING_3_0.md` §18. A proposal is checked against today's design,
+  not against the one it is accepted into. Design review is one reviewer's reading. The drive enforces folders, not files:
+  inside `proposals/`, the stamp is what stops one person changing another's version.
+
 ## D1 — the proposal format
 
 - **New file kind `.tnproposal`** (format `proposal`, version 1): one version of a proposed change, holding
@@ -73,7 +123,7 @@ release designs.
   - an interface or contract (the output's unit and bounds, each bound with its reason; the nodes that read it);
   - algorithm pseudocode (checked by the language's own checker, as the node app checks it);
   - a case line or a scenario (the case rows the engine flies; a scenario as JSON);
-  - Learn text (the Learn rows; D5's list once it is merged, the node app's explanation, theory and evidence fields until then);
+  - Learn text (the Learn rows D5 declares in the schema);
   - a requirement or budget (a case's `req.*` or `resources.*` line, with the closure that judges against it);
   - something that needs code (a Request to the developers).
   Each shows the change, what else it reaches and what stops it before anything is written.
