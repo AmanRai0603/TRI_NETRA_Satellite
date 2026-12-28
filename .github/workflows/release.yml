@@ -18,6 +18,10 @@
 #                (taken from the linux, windows and macos jobs' programs)
 #   twin-zip-windows  that zip unpacked on a real Windows machine: the twin finds its engine and
 #                flies with no ADCS_BIN (GNU Octave)
+#   drive-pack   the Drive pack (tools/drive_pack.py) as trinetra-drive-pack-<v>.zip: the pack folder and,
+#                beside it, its standalone verifier (verify_pack.py), which passes on the extracted
+#                pack with nothing but Python
+#   api-docs     the API documentation (the engine's crates, the Python package) as trinetra-api-docs-<v>.zip
 #   publish      the GitHub release: every kit, the app, the wheel, the MATLAB SILS zip, the
 #                flight-software zip and the V&V report, with SHA256SUMS.txt
 #
@@ -402,6 +406,61 @@ jobs:
           cd TRINETRA_ADCS_SILS_matlab_*
           octave-cli --no-gui -q --eval "startup_asils; assert(~isempty(strfind(asils.util.engine(), fullfile('bin', 'windows-x86_64', 'adcs.exe'))), 'the zip''s engine'); rec = asils.run('detumble_ais', 'cases/ais_3u.csv', 'set', struct('engine__duration_s', 60), 'quiet', true); fprintf('flown: %d samples\n', numel(rec.t))"
 
+  drive-pack:
+    name: the Drive pack, with its standalone verifier beside it
+    needs: prove
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: the pinned Rust toolchain (rust-toolchain.toml), and WebAssembly for the page's engine (tools/engine_wasm.py)
+        run: rustup toolchain install && rustup target add wasm32-unknown-unknown
+      - name: the pack, checked against its manifest with the repository's checks (design files against the schema)
+        run: |
+          python3 tools/drive_pack.py --out dist/trinetra-drive-pack --rev "${GITHUB_SHA}"
+          python3 tools/drive_pack.py --verify dist/trinetra-drive-pack --first-upload
+      - name: the zip, the pack folder and verify_pack.py beside it (the folder alone goes on the Drive)
+        run: |
+          cp tools/verify_pack.py dist/
+          (cd dist && zip -qrX "../trinetra-drive-pack-${{ needs.prove.outputs.version }}.zip" trinetra-drive-pack verify_pack.py)
+      - name: the standalone verifier passes on the extracted pack, with nothing but Python (no repository)
+        run: |
+          mkdir "$RUNNER_TEMP/x" && cd "$RUNNER_TEMP/x"
+          unzip -q "$GITHUB_WORKSPACE/trinetra-drive-pack-${{ needs.prove.outputs.version }}.zip"
+          python3 -I verify_pack.py trinetra-drive-pack --first-upload
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: drive-pack
+          path: trinetra-drive-pack-*.zip
+
+  api-docs:
+    name: the API documentation (the engine's crates and the Python package)
+    needs: prove
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: the pinned Rust toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - name: cargo doc (every crate of the engine) and pydoc (the Python package), as CI's api-docs job
+        run: |
+          cargo doc --locked --workspace --no-deps --manifest-path engine/Cargo.toml
+          mkdir -p dist/api-docs/python
+          (cd dist/api-docs/python && PYTHONPATH="$GITHUB_WORKSPACE/python" python3 -m pydoc -w trinetra_adcs trinetra_adcs.design)
+          cp -r engine/target/doc dist/api-docs/rust
+          test -f dist/api-docs/rust/adcs_sim/index.html && test -f dist/api-docs/python/trinetra_adcs.html
+          (cd dist && zip -qrX "../trinetra-api-docs-${{ needs.prove.outputs.version }}.zip" api-docs)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: api-docs
+          path: trinetra-api-docs-*.zip
+
   wheel:
     needs: [prove, linux, windows, macos]
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
@@ -430,7 +489,7 @@ jobs:
           path: trinetra_adcs-*-py3-none-any.whl
 
   publish:
-    needs: [prove, firmware, twin, twin-windows, twin-zip, twin-zip-windows, linux, windows, windows-run, macos, wheel]
+    needs: [prove, firmware, twin, twin-windows, twin-zip, twin-zip-windows, drive-pack, api-docs, linux, windows, windows-run, macos, wheel]
     runs-on: ubuntu-24.04   # pinned: ubuntu-latest (26.04) has no Chromium for Playwright 1.56.1 and a QEMU 10.2 that dropped insn_count.so's plugin call
     timeout-minutes: 20
     permissions:
@@ -442,7 +501,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          pattern: "{kit-*,wheel,twin-zip}"
+          pattern: "{kit-*,wheel,twin-zip,drive-pack,api-docs}"
           merge-multiple: true
           path: out
       - name: the flight-software zip, the V&V report, the checksums (the MATLAB SILS zip is twin-zip's, with its programs)
@@ -450,6 +509,17 @@ jobs:
           python3 tools/pack_flight.py
           cp dist/TRINETRA_ADCS_flight_engine_*.zip dist/TRINETRA_ADCS_VV_report.pdf out/
           cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: SHA256SUMS.txt lists every asset the release publishes, and each one checks
+        run: |
+          cd out
+          for f in *; do [ "$f" = SHA256SUMS.txt ] || grep -q "  $f\$" SHA256SUMS.txt || { echo "not in SHA256SUMS.txt: $f"; exit 1; }; done
+          [ "$(ls | grep -vc '^SHA256SUMS.txt$')" = "$(wc -l < SHA256SUMS.txt)" ]
+          sha256sum -c SHA256SUMS.txt
+          for want in 'trinetra-adcs-*-windows-x86_64.zip' 'trinetra-adcs-*-linux-x86_64.zip' 'trinetra-adcs-*-macos-arm64.zip' \
+                      'TRI-NETRA-ADCS-*-macos-arm64.zip' 'trinetra_adcs-*-py3-none-any.whl' 'TRINETRA_ADCS_SILS_matlab_*.zip' \
+                      'TRINETRA_ADCS_flight_engine_*.zip' 'TRINETRA_ADCS_VV_report.pdf' 'trinetra-drive-pack-*.zip' 'trinetra-api-docs-*.zip'; do
+            ls $want > /dev/null 2>&1 || { echo "the release lacks $want"; exit 1; }
+          done
       - name: the release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2

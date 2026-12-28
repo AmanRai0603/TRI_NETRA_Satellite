@@ -24,7 +24,11 @@
 | windows-run | the Windows kit on a real Windows machine: a flight, C against Rust, the app started and quit |
 | macos | arm64 and x86_64; the macOS kit and `TRI-NETRA ADCS.app` |
 | wheel | `trinetra_adcs-<v>-py3-none-any.whl` with every system's programs, installed and run |
-| publish | the GitHub release: kits, app, wheel, the MATLAB SILS zip, the flight-software zip, the V&V report, `SHA256SUMS.txt` |
+| twin, twin-windows | the MATLAB twin's suite in GNU Octave on Linux and on Windows (with the Windows kit's `tndb.exe`), and a campaign on two workers |
+| twin-zip, twin-zip-windows | the MATLAB SILS zip with each system's `adcs` and `tndb` in `bin/<system>/`, unpacked on Windows and flown with nothing set |
+| drive-pack | `trinetra-drive-pack-<v>.zip`: the Drive pack folder and, beside it, `verify_pack.py`, which passes on the extracted pack with nothing but Python |
+| api-docs | `trinetra-api-docs-<v>.zip`: the engine's crates (`cargo doc`) and the Python package (`pydoc`) |
+| publish | the GitHub release: kits, app, wheel, the MATLAB SILS zip, the flight-software zip, the V&V report, the Drive pack, the API docs, and `SHA256SUMS.txt` over every one of them (the job checks that it lists every asset and that each checks) |
 
 ## Signing
 

@@ -116,6 +116,7 @@
 | [`evidence_files.py toolbox`](#evidence_filespy-toolbox) | The toolbox's pseudocode (fsw/pseudocode/01_*.pc) as design/js/toolbox.js, which the page carries so that it runs the methods that use it as the tools do. --check says whether the committed file is current. |
 | [`release.py release`](#releasepy-release) | Sealed group releases (releases/<group>-<version>.tnrel, as the group app seals them), checked from Python: each file passes tools/tndb.py check and is named for its group and version; every node's fingerprint, body fingerprint and the release's fingerprint are the SHA-256 of what they cover; its nodes are the group's as sealed, each confirmed or unconfirmed with why; a confirmed node was checked by someone other than its author and, when it computes, has a test vector from outside the code; the lead's seal names the version and the fingerprint. The same rules as design/js/release.js, written a second time. |
 | [`drive_pack.py drive-pack`](#drive_packpy-drive-pack) | The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAssembly) beside the repository's design converted into a 2.0 drive (tools/convert_2_0.py, laid out as tools/drive.py packs it: 21 groups with their baseline releases 0.1, the cases, readable CSVs, guides) and today's design built from it (design.tndb, tools/design_build.py), so the page opens the drive with nothing installed; proposals/ with its NOTE.txt and 3.0.0's guides (docs/OPERATING_3_0.md §15); START HERE.txt and a manifest. Not the example group (its test keys' passphrases are published) and no 1.0 page. --verify checks a Drive folder against the manifest. CI builds it on every push as the trinetra-drive-pack artifact. |
+| [`verify_pack.py verify-pack`](#verify_packpy-verify-pack) | The Drive pack's standalone verifier: it ships with the release's drive pack and needs nothing but Python 3 (no repository). It checks a pack folder against its MANIFEST.json: every file present with its size and SHA-256, nothing the rules forbid, nothing else but what the application or Drive writes, and every .tndb a sound SQLite file. tools/drive_pack.py --verify runs the same checks and the design schema's on top. |
 | [`golden.py golden write`](#goldenpy-golden-write) | Re-fly the scenarios on the engine (C flight software, the stored seed) and write the golden table: every metric's value and verdict, the algorithms each run names, the toolchain fingerprint and a relative tolerance per metric. A tolerance already in the table is kept. |
 | [`golden.py golden check`](#goldenpy-golden-check) | Re-fly the scenarios and compare with results/golden.json: bit for bit when the toolchain fingerprint is the table's, otherwise each metric within its relative tolerance; a verdict or the algorithms named never has a tolerance. A difference names the scenario, the metric, the stored value and the new one; exit 1 on any. |
 | [`example_group.py example-group`](#example_grouppy-example-group) | The example group (docs/S8_INVENTORY.md D5): the small drive in tests/fixtures/example_group/ that CI drives the editing workflows on, cut from the converted design: one branch (the group fdir with its frame, mount and three nodes with methods), the flight software's parameter-table block, the case ais_3u, a baseline release sealed by tools/convert_2_0.py, and three TEST keys (an owner, a node engineer, a second person) registered as member keys, their passphrases in the fixture's README. gen writes it, check says whether the committed folder is what gen would make, keys makes the keys that are missing. |
@@ -2283,6 +2284,25 @@ The Drive pack: the application (apps/TRI-NETRA.html, with the engine in WebAsse
 - **Checks:** the conversion checks (tools/convert_2_0.py check_folder); today's design builds with no group left out and checks; tests/test_drive_pack.py; the packed page opens the packed drive in Chromium (tests/test_pages.py ShellBrowser)
 - **Undo:** Delete dist/trinetra-drive-pack/.
 - **Code:** `tools/drive_pack.py`
+
+## verify_pack.py verify-pack
+
+The Drive pack's standalone verifier: it ships with the release's drive pack and needs nothing but Python 3 (no repository). It checks a pack folder against its MANIFEST.json: every file present with its size and SHA-256, nothing the rules forbid, nothing else but what the application or Drive writes, and every .tndb a sound SQLite file. tools/drive_pack.py --verify runs the same checks and the design schema's on top.
+
+    python3 verify_pack.py PACK_FOLDER [--pack MANIFEST.json] [--first-upload]
+
+**Steps**
+
+1. read the manifest (refused unless it is a Drive pack's)
+2. check every listed file and every file not listed
+3. open every .tndb read-only and run PRAGMA integrity_check
+
+- **Reads:** the pack folder; `its MANIFEST.json`
+- **Writes:** nothing
+- **Starts:** nothing
+- **Checks:** tests/test_verify_pack.py: copied alone and run with python -I, a sound pack passes and each kind of problem is named
+- **Undo:** Nothing to undo: it writes nothing.
+- **Code:** `tools/verify_pack.py`
 
 ## golden.py golden write
 
