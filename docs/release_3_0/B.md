@@ -290,7 +290,50 @@ satellite and its attitude, the ground track and the time series, all moved by o
 - `routes_scenario.rs`: a run to draw is named inside the store.
 - RailBrowser (every screen in light and dark), ShellBrowser, ScenarioBrowser and RunBrowser pass.
 
-**Not done:**
-- A very long run's `channels.csv` is sent and parsed whole. A day at 1 Hz is about 80 MB; the figures thin their lines,
-  but the read doesn't.
-- A run flown in a page (the WebAssembly engine) isn't offered directly. Its files can be downloaded and opened.
+**Not done in B5:** the three items below were done in B6.
+
+## B6: Visualise, B5's follow-ups (long runs, runs flown in a page, coastlines)
+
+**In one line:** Visualise draws a long run quickly by thinning its rows, offers the runs a page flew, and draws the land on
+the ground track and the 3D Earth. This stage isn't in `docs/PLAN_3_0.md`; Aman asked for it as B5's not-done items.
+
+**Long runs:**
+- *Draw at most [rows]* (default 20000) draws a longer run from every k-th row and the last, with k = ceil(rows / max).
+  - The installed app thins before it sends (`GET /v1/scenario/visual?run=&max=`; `routes_scenario.rs`, `thin`).
+  - A page thins a file it opens by the same rule (`visual_frame.js`, `thinRows`).
+- Every kept row is its line of `channels.csv`, unchanged. The slider steps over the kept rows, and each step names its row
+  of the file: in the readout, and as `row` in `data-drawn`.
+- The screen says when a run is thinned and how.
+- The default of 20000 rows is a choice for drawing speed, not a design value. A day at 1 Hz is drawn from every 5th row.
+- **Fixed on the way:** a change event also comes when the field loses focus. That redrew the run and reset the slider,
+  so a redraw now happens only for a new count. The browser test found this.
+
+**Runs flown in a page:**
+- From a page, *Run flown in this page* lists the runs Explore, Run kept in this browser (`engine_wasm.js` `keptRuns`,
+  IndexedDB), each with its channels and manifest. Picking one draws it.
+- The installed app keeps every run in its store, so it lists the store's runs as before.
+
+**Coastlines:**
+- The land is Natural Earth 1:110m (world-atlas 2.0.2, TopoJSON, 55 KB), vendored in `design/vendor/land/` and pinned in
+  `VENDOR.toml`. `tools/pages.py` inlines it as JSON (`<!-- tn:land -->`, `#tn-land`). The page grows by about 62 KB, to
+  3,843,277 bytes, under the 4 MiB limit (`MAX_PAGE_BYTES`).
+- `visual_frame.js` `landRings` decodes it.
+- On the ground track the land is filled and outlined. A ring that crosses the 180th meridian is unwrapped and drawn again
+  360° either side, so nothing is drawn across the map.
+- On the 3D Earth the coastlines are lines in the Earth-fixed frame, turned with the Earth.
+- The land is a picture of where it is. It isn't a model, and nothing is computed from it.
+
+**Tested:**
+- `tests/browser/visualise.test.mjs`, now 6 tests:
+  - (d) at most 50 rows draws a 401-row run from every 9th row and the last, installed (the app thins) and as a page (the
+    page thins). Each step names its row, and the values drawn equal that row of `channels.csv`. Going back to every row
+    redraws, and a count that isn't a number is refused by name.
+  - (e) a run kept as a page keeps it (IndexedDB `trinetra-page-runs`) is offered, drawn and held to the file, and the
+    land's outline is on the track.
+  - (a) to (c) now also check that each step names its row.
+- `tests/test_visualise.py`, now 7 tests:
+  - `thinRows` and `parseChannels`: the kept rows and their values, for max equal to, above and below the run's rows, and
+    for 1;
+  - a text the app thinned is read with its rows named, and a wrong k is refused;
+  - `landRings` equals the TopoJSON decoded in Python: every ring, every point, each ring closed.
+- `routes_scenario.rs`: `thin` keeps every k-th row and the last; `max` must be a whole number, 1 or more.

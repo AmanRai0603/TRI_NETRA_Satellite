@@ -21,8 +21,9 @@
 //   sql.js database, or null), SQL, mode ("page" | "app"), identity, groups, drive (the drive the editing code writes, or null),
 //   go(nodeKey) (open a node's page), screen(name) (name the screen for its tour and guide) }.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
-import { h, fill, button, choice, fileButton, banner, section, toolbar, kv, slider, svg } from "./tn_ui.js";
-import { parseChannels, frameAt, boxSize, julian, thin, norm, unit } from "./visual_frame.js";
+import { h, fill, button, field, choice, fileButton, banner, section, toolbar, kv, slider, svg } from "./tn_ui.js";
+import { parseChannels, frameAt, boxSize, julian, thin, norm, unit, landRings } from "./visual_frame.js";
+import { keptRuns } from "./engine_wasm.js";
 import { earthOf, mv } from "./visual_earth.js";
 
 export const SCREEN = { id: "visualise", label: "Visualise", workstream: "B",
@@ -41,6 +42,16 @@ const SERIES = [
   ["dipole", "Coil dipole, body frame", "A m²", [["m_x_Am2", "x"], ["m_y_Am2", "y"], ["m_z_Am2", "z"]], 1],
 ];
 let live = [];                             // the renderers of the run drawn now, released when another is drawn
+let land;                                  // the land's rings (the page carries them, #tn-land: Natural Earth 1:110m), read once
+
+/** The land's rings, [[lon, lat], ...] in degrees, or null when the page carries none. */
+function landOf() {
+  if (land === undefined) {
+    try { const el = globalThis.document && document.getElementById("tn-land"); land = el ? landRings(JSON.parse(el.textContent)) : null; }
+    catch (e) { land = null; }
+  }
+  return land;
+}
 
 async function get(path) {
   const r = await fetch(path);
@@ -59,22 +70,48 @@ export function view(ctx) {
   return root;
 }
 
+// how many rows a run is drawn from at most, unless the person says otherwise (B6): a long run is thinned to every k-th row and the
+// last (visual_frame.js thinRows; the app thins by the same rule before it sends one), so a day at 1 Hz stays quick to draw
+const MAX_ROWS = 20000;
+
 async function start(ctx, body) {
   const app = ctx.mode === "app";
   const holder = h("div", { "data-testid": "vis-body" });
   const status = h("div", { "data-testid": "vis-status" });
-  const shown = (name, p) => p.then((run) => draw(ctx, holder, run)).catch((e) => fill(status, banner("error", `${name} cannot be drawn.`, e.message)));
-  const files = fileButton("Open a run folder's files", (fs) => { fill(status); shown("The files", readFiles(fs)); }, { accept: ".csv,.json", multiple: true, testid: "vis-files" });
+  let again = null, drawnAt = null;                  // the run drawn now, to draw again when "at most" changes, and the count it was drawn at
+  const max = field("Draw at most [rows]", { value: String(MAX_ROWS), testid: "vis-max", mono: true,
+    help: "a run with more rows is drawn from every k-th row and the last; each value drawn is still a recorded row, named by its row",
+    onChange: () => {                  // a change event also comes when the field loses focus: draw again only for a new count
+      let n = null;
+      try { n = most(); } catch (e) { max.setError(e.message); return; }
+      if (again && n !== drawnAt) again();
+    } });
+  const most = () => { const n = Math.floor(Number(max.value)); if (!(n >= 1)) throw new Error(`"Draw at most" is ${JSON.stringify(max.value)}: a whole number of rows, 1 or more`); max.setError(""); return n; };
+  const shown = (name, load) => {
+    fill(status);
+    again = () => shown(name, load);
+    let n;
+    try { n = most(); } catch (e) { max.setError(e.message); return; }
+    drawnAt = n;
+    load(n).then((run) => draw(ctx, holder, run, n)).catch((e) => fill(status, banner("error", `${name} cannot be drawn.`, e.message)));
+  };
+  const files = fileButton("Open a run folder's files", (fs) => shown("The files", () => readFiles(fs)), { accept: ".csv,.json", multiple: true, testid: "vis-files" });
   let pick = null;
   if (app) {
     const runs = (await get("/v1/runs")).runs || [];
     pick = choice("Run", [["", runs.length ? "(pick a run)" : "(no runs in the store yet)"], ...runs.map((r) => [r.run, `${r.scenario} on ${r.case}, ${r.created || ""} (${r.run})`])],
       { testid: "vis-run", help: "a run in the store; one kept without its time series (thinned) cannot be drawn",
-        onChange: (run) => { fill(status); if (run) shown(run, get(`/v1/scenario/visual?run=${enc(run)}`).then((j) => ({ name: run, manifest: j.manifest, text: j.channels }))); } });
+        onChange: (run) => { if (run) shown(run, (n) => get(`/v1/scenario/visual?run=${enc(run)}&max=${n}`).then((j) => ({ name: run, manifest: j.manifest, text: j.channels, already: { total: j.rows_total, k: j.step } }))); } });
+  } else {
+    // a page keeps the runs it flies in this browser (engine_wasm.js keptRuns, Explore, Run): each with its channels and manifest
+    let kept = [], why = "";
+    try { kept = await keptRuns.all(); } catch (e) { why = e.message; }
+    pick = choice("Run flown in this page", [["", kept.length ? "(pick a run)" : "(none kept in this browser yet)"], ...kept.map((r) => [r.kept_id, `${r.scenario} on ${r.case}, ${r.kept_id}`])],
+      { testid: "vis-kept", help: why ? `this browser keeps no runs for this page (${why}); open a run's files instead` : "a run flown in Explore, Run and kept in this browser",
+        onChange: (id) => { const r = kept.find((x) => x.kept_id === id); if (r) shown(`${r.scenario} (flown in this page)`, async () => ({ name: `${r.scenario} (flown in this page, ${r.kept_id})`, manifest: r.manifest || {}, text: r.channels_csv || "" })); } });
   }
-  fill(body, pick ? pick.el : banner("info", "From a page, open a run's files.", "Pick the channels.csv and manifest.json of a run folder (the store's, or one the MATLAB twin wrote)."),
-    toolbar(files), h("p", { class: "tn-help" }, "Pick a run folder's channels.csv and manifest.json together. Without the manifest there is no epoch, so no ground track."),
-    status, holder);
+  fill(body, pick.el, toolbar(files), h("p", { class: "tn-help" }, "Or pick a run folder's channels.csv and manifest.json together (the store's, or one the MATLAB twin wrote). Without the manifest there is no epoch, so no ground track."),
+    max.el, status, holder);
 }
 
 /** A run from files a person picked: channels.csv (any .csv) and manifest.json (any .json). */
@@ -104,10 +141,10 @@ function caseSize(db, caseId) {
     : { dims: [0.1, 0.1, 0.1], said: caseId ? `${caseId} is not in the open design, or does not state its mass and inertias: drawn as a 10 cm cube` : "no case named: drawn as a 10 cm cube" };
 }
 
-function draw(ctx, holder, run) {
+function draw(ctx, holder, run, most) {
   for (const r of live) r.dispose();
   live = [];
-  const ch = parseChannels(run.text);
+  const ch = parseChannels(run.text, run.already ? { already: run.already } : { max: most });
   if (!ch.n) throw new Error("channels.csv has no rows");
   frameAt(ch, 0);
   const man = run.manifest || {};
@@ -134,7 +171,8 @@ function draw(ctx, holder, run) {
   let player = null;
   const play = button("Play", () => toggle(), { testid: "vis-play" });
   const time = slider("Time", { min: 0, max: ch.n - 1, step: 1, value: 0, testid: "vis-time", onInput: (i) => show(i),
-    help: `one step is one recorded row of channels.csv: ${ch.n} rows, ${t[0]} s to ${t[ch.n - 1]} s` });
+    help: ch.k > 1 ? `one step is every ${ch.k}th recorded row of channels.csv (and the last): ${ch.n} of its ${ch.total} rows, ${t[0]} s to ${t[ch.n - 1]} s`
+      : `one step is one recorded row of channels.csv: ${ch.n} rows, ${t[0]} s to ${t[ch.n - 1]} s` });
   function toggle() {
     if (player) { clearInterval(player); player = null; play.textContent = "Play"; return; }
     const step = Math.max(1, Math.round(ch.n / 400));
@@ -146,7 +184,7 @@ function draw(ctx, holder, run) {
   }
   function show(i) {
     const f = frameAt(ch, i);
-    const d = { i, t: f.t, orbit: orbit ? orbit.set(f) : null, attitude: att ? att.set(f) : null, track: track ? track.set(i) : null,
+    const d = { i, row: f.row, t: f.t, orbit: orbit ? orbit.set(f) : null, attitude: att ? att.set(f) : null, track: track ? track.set(i) : null,
       series: Object.fromEntries(series.map((s) => [s.id, s.set(i)])) };
     fill(readout, kv(readoutPairs(f, track ? ground : null)));
     out.setAttribute("data-drawn", JSON.stringify(d));
@@ -155,7 +193,7 @@ function draw(ctx, holder, run) {
   const legend = h("ul", { class: "tn-help", "data-testid": "vis-legend" }, Object.keys(COLOUR).map((k) => h("li", {},
     svg("svg", { width: 12, height: 12, viewBox: "0 0 12 12", "aria-hidden": "true" }, svg("rect", { width: 12, height: 12, rx: 2, fill: css(COLOUR[k]) })), ` ${LABEL[k]}`)));
   fill(out,
-    h("p", { class: "tn-help", "data-testid": "vis-run-said" }, `${run.name}: ${man.scenario || "a run"}${man.case ? ` on ${man.case}` : ""}${man.product ? ` (${man.product})` : ""}, ${ch.n} rows. ${size.said}.`),
+    h("p", { class: "tn-help", "data-testid": "vis-run-said" }, `${run.name}: ${man.scenario || "a run"}${man.case ? ` on ${man.case}` : ""}${man.product ? ` (${man.product})` : ""}, ${ch.total} rows${ch.k > 1 ? `, drawn from every ${ch.k}th and the last (${ch.n})` : ""}. ${size.said}.`),
     toolbar(play), time.el,
     why3d ? banner("warn", "No 3D here.", `${why3d} The ground track, the time series and the values are below.`) : null,
     orbit ? section("Orbit, 3D", h("p", { class: "tn-help", "data-testid": "vis-orbit-said" }, `The engine's inertial frame (z up). ${earth && epoch ? `The Earth is turned to the time by the open design's frames (${earth.from}); its prime meridian is marked.` : `No Earth: ${whyTrack || whyEarth}.`} Drag to turn the view, scroll to zoom.`), orbit.el) : null,
@@ -171,7 +209,7 @@ function draw(ctx, holder, run) {
 function readoutPairs(f, ground) {
   const g = (x, p = 6) => (Number.isFinite(x) ? Number(x.toPrecision(p)) : "—");
   const v = (a, s = 1, p = 5) => `(${a.map((x) => g(x * s, p)).join(", ")})`;
-  const pairs = [["t [s]", g(f.t, 9)], ["Mode", Number.isFinite(f.mode) ? String(f.mode) : "—"], ["Attitude q (x, y, z, w)", v(f.q, 1, 9)],
+  const pairs = [["t [s]", g(f.t, 9)], ["Row of channels.csv", String(f.row + 1)], ["Mode", Number.isFinite(f.mode) ? String(f.mode) : "—"], ["Attitude q (x, y, z, w)", v(f.q, 1, 9)],
     ["Position, inertial [km]", v(f.r_m, 1e-3, 8)], ["Distance from the Earth's centre [km]", g(norm(f.r_m) / 1e3)]];
   if (ground) { const [lon, lat, hh] = ground(f.r_m, f.t); pairs.push(["Longitude, latitude [deg]", `${g(lon)}, ${g(lat)}`], ["Height above WGS-84 [km]", g(hh / 1e3)]); }
   pairs.push(["Body rate, body frame [deg/s]", `${v(f.body.w_degps)}, |w| ${g(norm(f.body.w_degps))}`],
@@ -229,6 +267,10 @@ function orbitView(THREE, ch, E, epoch) {
     const pm = [];
     for (let k = 0; k <= 48; k++) { const a = -Math.PI / 2 + k / 48 * Math.PI; pm.push(R * 1.003 * Math.cos(a), 0, R * 1.003 * Math.sin(a)); }
     earth.add(new THREE.Line(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pm, 3)), new THREE.LineBasicMaterial({ color: COLOUR.x })));
+    // the coastlines, Earth-fixed, on the sphere (a picture of where the land is, at 1:110m)
+    const coast = [], d2r = Math.PI / 180, on = (lon, lat) => [R * 1.002 * Math.cos(lat * d2r) * Math.cos(lon * d2r), R * 1.002 * Math.cos(lat * d2r) * Math.sin(lon * d2r), R * 1.002 * Math.sin(lat * d2r)];
+    for (const r of landOf() || []) for (let k = 1; k < r.length; k++) coast.push(...on(...r[k - 1]), ...on(...r[k]));
+    if (coast.length) earth.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(coast, 3)), new THREE.LineBasicMaterial({ color: 0x2e9b57 })));
     world.add(earth);
   }
   const pts = [];
@@ -306,6 +348,19 @@ function trackView(ch, ground) {
   const X = (lon) => (lon + 180) * 2, Y = (lat) => (90 - lat) * 2;
   const root = svg("svg", { viewBox: "0 0 720 360", width: 720, height: 360, class: "tn-figure-img", "data-testid": "vis-track", role: "img", "aria-label": "the ground track" });
   root.append(svg("rect", { x: 0, y: 0, width: 720, height: 360, fill: "none", stroke: "currentColor", "stroke-opacity": 0.4 }));
+  const rings = landOf();
+  if (rings) {
+    // a ring that crosses the 180th meridian is unwrapped (its longitudes made continuous) and drawn again 360 degrees either side;
+    // the figure's edge clips what falls outside it
+    const pt = ([lon, lat]) => `${X(lon).toFixed(1)},${Y(lat).toFixed(1)}`;
+    const ds = [];
+    for (const r of rings) {
+      let off = 0, crossed = false;
+      const u = r.map((p, k) => { if (k) { const d = p[0] - r[k - 1][0]; if (d > 180) { off -= 360; crossed = true; } else if (d < -180) { off += 360; crossed = true; } } return [p[0] + off, p[1]]; });
+      for (const s of crossed ? [0, -360, 360] : [0]) ds.push("M" + u.map(([lon, lat]) => pt([lon + s, lat])).join("L") + "Z");
+    }
+    root.append(svg("path", { d: ds.join(""), fill: "currentColor", "fill-opacity": 0.12, stroke: "currentColor", "stroke-opacity": 0.45, "stroke-width": 0.7, "data-testid": "vis-land" }));
+  }
   for (let lon = -150; lon <= 150; lon += 30) root.append(svg("line", { x1: X(lon), y1: 0, x2: X(lon), y2: 360, stroke: "currentColor", "stroke-opacity": lon === 0 ? 0.45 : 0.15 }));
   for (let lat = -60; lat <= 60; lat += 30) root.append(svg("line", { x1: 0, y1: Y(lat), x2: 720, y2: Y(lat), stroke: "currentColor", "stroke-opacity": lat === 0 ? 0.45 : 0.15 }));
   let seg = [], prev = null;

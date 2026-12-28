@@ -9,19 +9,61 @@
 // track) is the open design's own model, run in the interpreter (visual_earth.js), never this file's.
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 
-/** channels.csv's text: { names, n, has(name), col(name) }. A value is read as the engine wrote it (C's %.9g; NaN, Inf, -Inf). */
-export function parseChannels(text) {
-  const lines = String(text).split(/\r?\n/).filter((l) => l.length);
-  if (!lines.length) throw new Error("channels.csv is empty");
-  const names = lines[0].split(",").map((s) => s.trim());
-  const idx = new Map(names.map((n, i) => [n, i]));
-  const cols = names.map(() => new Float64Array(lines.length - 1));
-  for (let j = 1; j < lines.length; j++) {
-    const f = lines[j].split(",");
-    if (f.length !== names.length) throw new Error(`channels.csv line ${j + 1}: ${f.length} values for ${names.length} names`);
-    for (let i = 0; i < f.length; i++) cols[i][j - 1] = num(f[i]);
+/** The rows a long run is drawn from (B6): every k-th row and the last, k = ceil(n / max), so at most max + 1 rows; every row when
+ *  n <= max. The installed app thins by the same rule (routes_scenario.rs, thin) before it sends a run. */
+export function thinRows(n, max) {
+  const k = Number.isFinite(max) && max >= 1 && n > max ? Math.ceil(n / max) : 1;
+  return { k, rows: everyKth(n, k) };
+}
+const everyKth = (n, k) => {
+  const rows = [];
+  for (let j = 0; j < n; j += k) rows.push(j);
+  if (n && rows[rows.length - 1] !== n - 1) rows.push(n - 1);
+  return rows;
+};
+
+/** channels.csv's text: { names, n, has(name), col(name), row(i), total, k }. A value is read as the engine wrote it (C's %.9g;
+ *  NaN, Inf, -Inf). With max, only thinRows' rows are kept; with already = { total, k }, the text is one the app thinned by that
+ *  rule. row(i) is the row of the run's channels.csv that kept row i is (0 the first after the names). */
+export function parseChannels(text, { max = Infinity, already = null } = {}) {
+  const all = String(text).split(/\r?\n/).filter((l) => l.length);
+  if (!all.length) throw new Error("channels.csv is empty");
+  const names = all[0].split(",").map((s) => s.trim());
+  let rowsOf, lines = all.slice(1), total = lines.length, k = 1;
+  if (already) {
+    total = already.total; k = already.k;
+    rowsOf = everyKth(total, k);
+    if (rowsOf.length !== lines.length) throw new Error(`the app sent ${lines.length} rows, not every ${k}th row of ${total} and the last`);
+  } else {
+    const th = thinRows(total, max);
+    k = th.k; rowsOf = th.rows;
+    if (k > 1) lines = rowsOf.map((j) => lines[j]);
   }
-  return { names, n: lines.length - 1, has: (name) => idx.has(name), col: (name) => (idx.has(name) ? cols[idx.get(name)] : null) };
+  const idx = new Map(names.map((n, i) => [n, i]));
+  const cols = names.map(() => new Float64Array(lines.length));
+  for (let j = 0; j < lines.length; j++) {
+    const f = lines[j].split(",");
+    if (f.length !== names.length) throw new Error(`channels.csv row ${rowsOf[j] + 1}: ${f.length} values for ${names.length} names`);
+    for (let i = 0; i < f.length; i++) cols[i][j] = num(f[i]);
+  }
+  return { names, n: lines.length, total, k, row: (i) => rowsOf[i], has: (name) => idx.has(name), col: (name) => (idx.has(name) ? cols[idx.get(name)] : null) };
+}
+
+/** The land's rings, [[lon, lat], ...] in degrees, from a TopoJSON topology (quantized, delta-encoded arcs; a negative arc index
+ *  ~i is arc i reversed), its object `land` (Natural Earth 1:110m, design/vendor/land). */
+export function landRings(topo) {
+  const [sx, sy] = topo.transform.scale, [tx, ty] = topo.transform.translate;
+  const arcs = topo.arcs.map((a) => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; }); });
+  const arc = (i) => (i >= 0 ? arcs[i] : arcs[~i].slice().reverse());
+  const ring = (ids) => { const out = []; ids.forEach((i, n) => { const a = arc(i); out.push(...(n ? a.slice(1) : a)); }); return out; };
+  const rings = [];
+  const geom = (g) => {
+    if (g.type === "GeometryCollection") g.geometries.forEach(geom);
+    else if (g.type === "Polygon") g.arcs.forEach((r) => rings.push(ring(r)));
+    else if (g.type === "MultiPolygon") g.arcs.forEach((p) => p.forEach((r) => rings.push(ring(r))));
+  };
+  geom(topo.objects.land);
+  return rings;
 }
 
 function num(s) {
@@ -56,7 +98,7 @@ export function frameAt(ch, i) {
   const sun = vec(ch, i, "sun_", "");
   const nadir = r.map((x) => -x / norm(r));
   const mode = ch.has("mode") ? ch.col("mode")[i] : NaN;
-  return { i, t: ch.col("t_s")[i], q, r_m: r, sun_I: sun, nadir_I: nadir, mode, body,
+  return { i, row: ch.row ? ch.row(i) : i, t: ch.col("t_s")[i], q, r_m: r, sun_I: sun, nadir_I: nadir, mode, body,
     inertial: { x: rotate(q, [1, 0, 0]), y: rotate(q, [0, 1, 0]), z: rotate(q, [0, 0, 1]),
       B: rotate(q, body.B_T), m: rotate(q, body.m_Am2), w: rotate(q, body.w_degps), sun, nadir } };
 }
