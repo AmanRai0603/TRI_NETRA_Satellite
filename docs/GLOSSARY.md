@@ -83,7 +83,7 @@ reviewer signs them.
 | **reviewer** | A person on the programme file's reviewers list. Only a reviewer makes a change official. | `docs/OPERATING_3_0.md` §2, `design/rules_3_0.toml` R01, R09 |
 | **design reviewer** | A reviewer of kind *design*: answers proposals (needs change, accept, decline), seals groups and releases the design, signing as `design reviewer`. | `docs/OPERATING_3_0.md` §2, W18 |
 | **code reviewer** | A reviewer of kind *code*: merges code and releases the application; never seals a group or releases a design. | `docs/OPERATING_3_0.md` §2, §17 |
-| **reviewers list** | The `reviewer` table of the programme file (group format 3): each reviewer's name, kind, key, and who added them, each row signed. The programme manager adds the first; any reviewer adds more. | `docs/OPERATING_3_0.md` §14 |
+| **reviewers list** | The `reviewer` table of the programme file (group format 3): each reviewer's name, kind, key, and who added them, each row signed. The programme manager adds the first; any reviewer adds more, on the Review screen under *Reviewers*. | `docs/OPERATING_3_0.md` §14 |
 | **proposal** | One version of a proposed change, a `.tnproposal` file: its author, the design it is based on, the version before it, the changes and their impact. A new version is a new file. | `docs/PROPOSALS.md` |
 | **stamp** | The proposal author's signature on one version, with their key. It says who wrote it, and lets nobody seal anything. | `docs/PROPOSALS.md` |
 | **Save version**, **Share for review** | The Edit screen's two ends: keep the stamped version on your computer; copy it to the drive's `proposals/<id>/` for a design reviewer. | `docs/OPERATING_3_0.md` §4, W17 |

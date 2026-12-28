@@ -259,6 +259,10 @@ For the one opened it shows:
 
 Only a design reviewer answers it: **Needs change** (with a note), **Accept**, or **Decline** (with a reason).
 Everyone else sees the same screen, read-only.
+
+Below the queue, *Reviewers* shows the programme file's reviewers list, each row checked (whether the signature of
+who added it holds), and lets the programme manager or a reviewer add someone from their key file (§14).
+
 ## 5 · Today's design
 
 The application builds today's design on opening, from the drive:
@@ -689,10 +693,13 @@ version they write, and, if they are on the reviewers list, signs what they acce
   is ignored.
   - The programme manager adds the first reviewer. After that, any reviewer on the list, design or code, adds more.
     A row signed by anyone else does not hold, and the application says whose signature failed.
-  - Today a reviewer is added with the library's command, by a reviewer or the programme manager, with their own
-    key: `tndb add-reviewer groups/programme/programme.group.tndb --name N --kind design --reviewer PUB.tnkey
-    --key KEY.tnkey` (the passphrase in `TNDB_PASSPHRASE`). The programme file is then sealed in a programme release
-    as any other change.
+  - A reviewer is added on the **Review** screen, under *Reviewers*, by a reviewer or the programme manager with
+    their own key open: pick the person's key file (only its public half is read), read its fingerprint back to them,
+    choose *design* or *code*, and **Add to the list**. Someone already listed for that kind is refused; a key that may
+    not add sees why.
+  - The library's command does the same: `tndb add-reviewer groups/programme/programme.group.tndb --name N --kind
+    design --reviewer PUB.tnkey --key KEY.tnkey` (the passphrase in `TNDB_PASSPHRASE`). Either way the programme file
+    is then sealed in a programme release as any other change.
   - `tndb verify-seal FILE groups/programme/programme.group.tndb` checks a release's or a released design's seal
     against the list.
   - Seals made under 2.0.0's rules, before the list existed, still hold, and the application says they were sealed

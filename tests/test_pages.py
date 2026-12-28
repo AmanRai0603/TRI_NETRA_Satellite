@@ -23,6 +23,7 @@ import _path  # puts tools/ on the import path
 import drive_pack
 import engine_fresh
 import engine_wasm
+import from_design
 import golden
 import pages
 import tndb
@@ -368,6 +369,74 @@ class ConnectionsBrowser(unittest.TestCase):
             sys.stdout.write(r.stdout[-4000:])
             self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
             self.assertIn("connections: 6 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+class CaseCatalogueBrowser(unittest.TestCase):
+    """3.0, stage C5 (docs/PLAN_3_0.md §5 C5): the Case screen, one case end to end (the owner's answer: its lines, the product and
+    its parts, the budgets, the closures, the health and the scenarios that fly it), and the Catalogue screen, a sheet for every part,
+    component, product and vendor datasheet (the owner's answers: both kinds of part, kept apart; a synthetic part warns); judged by
+    tests/browser/case.test.mjs. Every expected value is read here: the case and the catalogue with sqlite, the budgets by
+    tests/system_expect.py, the closures and the health by tools/health.py, never from the page's code."""
+
+    CASE = "ais_3u"
+
+    def expected(self, d):
+        import evidence_files
+        import system_expect
+        from test_variation import health_py
+        case = self.CASE
+        (d / "evidence.json").write_text(json.dumps(evidence_files.bundle([case])))
+        db = sqlite3.connect(REGRESSION)
+        rows = db.execute('SELECT "section", "key", "value" FROM design_case WHERE "case_id" = ? ORDER BY "ord"', (case,)).fetchall()
+        inputs = {p: json.loads(b if isinstance(b, str) else b.decode()) for p, b in
+                  db.execute("SELECT \"path\", \"body\" FROM engine_input WHERE \"path\" LIKE 'data/%/%.json' ORDER BY \"path\"")}
+        db.close()
+        given = lambda v: v is not None and str(v).strip() != ""  # noqa: E731
+        meta = {k: v for _, k, v in rows}
+        cls = meta.get("meta.class") or ""
+
+        def records(folder, key):
+            out = []
+            for p, j in inputs.items():
+                if p.startswith(f"data/{folder}/") and p.count("/") == 2:
+                    out.append({**j, "_id": str(j.get(key) or p.rsplit("/", 1)[1][:-5])})
+            return out
+        cat = {"parts": records("parts", "part_number"), "components": records("components", "id"), "products": records("products", "id"),
+               "datasheets": records("catalogue", "part_number")}
+        uses = {p["_id"]: {"components": [c["_id"] for c in cat["components"] if p["_id"] in (c.get("parts") or [])],
+                           "products": [{"id": q["_id"], "slot": f["slot"]} for q in cat["products"] for f in q.get("fill") or [] if f.get("part") == p["_id"]]}
+                for p in cat["parts"]}
+        classes = {q["_id"]: q.get("classes") or [] for q in cat["products"]}
+        scen = [j for p, j in inputs.items() if p.startswith("data/scenarios/")]
+        own = [s["id"] for s in scen if s.get("case") == case]
+        fits = [s["id"] for s in scen if s.get("case") != case and cls in classes.get(s.get("product"), [])]
+        sel = json.loads((ROOT / "matlab_sils" / "store" / "pipeline" / case / "selection.json").read_text())
+        scenarios, scenario, budget = system_expect.lines(REGRESSION, case)
+        (d / "design").mkdir()
+        shutil.copy(REGRESSION, d / "design" / "design.tndb")
+        hp = health_py(d / "design", d / "health")
+        req = [r for r in rows if r[0] == "req"]
+        return {"path": str(REGRESSION), "evidence": str(d / "evidence.json"), "case": case, "title": meta.get("meta.title") or "",
+                "lines": {"total": len(rows), "stated": sum(given(v) for *_, v in rows), "req": len(req), "reqStated": sum(given(v) for *_, v in req)},
+                "lineKeys": [k for _, k, _ in rows], "cls": cls, "productsTotal": len(cat["products"]),
+                "products": [q["_id"] for q in cat["products"] if cls in (q.get("classes") or [])],
+                "selected": sel["selected"], "families": list(sel["families"]), "scenario": scenario,
+                "budgets": [{"id": x["id"], "verdict": x["verdict"]} for x in budget],
+                "closures": [{"id": c["id"], "verdict": c["verdict"], "answer": c["answer"]} for c in hp["closures"]],
+                "adcs": hp["adcs"], "groups": {g["group"]: g["health"] for g in hp["groups"]},
+                "scenarios": {"own": own, "fits": fits}, "catalogue": cat, "uses": uses}
+
+    def test_one_case_end_to_end_and_every_part_sheet(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            (d / "expect.json").write_text(json.dumps(self.expected(d)))
+            r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "case.test.mjs"), str(page), str(d / "expect.json")],
+                               capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            sys.stdout.write(r.stdout[-6000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-6000:] + r.stderr[-2000:])
+            self.assertIn("case: 5 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
@@ -1455,7 +1524,15 @@ class ScenarioBrowser(unittest.TestCase):
             store = d / "store"
             p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
             try:
-                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}}))
+                with contextlib.closing(sqlite3.connect(REGRESSION)) as c:
+                    count = c.execute("SELECT count(*) FROM engine_input WHERE path LIKE 'data/algorithms/%.json'").fetchone()[0]
+                    trade = json.loads(c.execute("SELECT body FROM engine_input WHERE path = 'data/trades/trade_detumble_ais.json'").fetchone()[0])
+                # B3 (owner decision): the detumble slot compares the B-dot laws the engine flies, the trade's candidates
+                laws = [cand["algorithms"]["detumble"] for cand in trade["candidates"]]
+                self.assertEqual(sorted(laws), ["bdot_bangbang", "bdot_gyro", "bdot_mag", "genbdot_l1"])
+                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)},
+                    "library": {"count": count}, "trade": {"scenario": trade["scenario"], "duration_s": trade["duration_s"], "laws": laws,
+                    "objective": trade["objective"], "tie_break": trade["tie_break"]}}))
                 r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "scenario.test.mjs"), str(page), str(d / "expect.json")],
                                    capture_output=True, text=True, timeout=1500, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
             finally:
@@ -1463,7 +1540,36 @@ class ScenarioBrowser(unittest.TestCase):
                 p.wait(timeout=10)
             sys.stdout.write(r.stdout[-5000:])
             self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
-            self.assertIn("scenario: 4 passed, 0 failed", r.stdout)
+            self.assertIn("scenario: 5 passed, 0 failed", r.stdout)
+
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app)")
+class VisualiseBrowser(unittest.TestCase):
+    """3.0, stage B5 (docs/PLAN_3_0.md): the Visualise screen on the regression design, in the installed app with a temporary store
+    (never the repository's) and from file://; judged by tests/browser/visualise.test.mjs, whose done-when is that the values drawn
+    at sampled times equal the run's channels.csv, installed and as a page."""
+
+    def test_the_values_drawn_equal_channels_csv_installed_and_as_a_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store = d / "store"
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
+            try:
+                # the design's frames (env_time_frames and the module it uses), as the design holds them (tools/from_design.py):
+                # the test compiles them itself
+                frames = {f: from_design.text(f, str(REGRESSION))
+                          for f in ("fsw/pseudocode/02_time_frames_models.pc", "fsw/pseudocode/02_igrf14.pc")}
+                (d / "expect.json").write_text(json.dumps({"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)}, "frames": frames}))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "visualise.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=900, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+            self.assertIn("visualise: 4 passed, 0 failed", r.stdout)
 
 
 @unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")

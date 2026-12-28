@@ -34,6 +34,8 @@ import { SCREEN as visualiseScreen, view as visualiseView } from "./visualise.js
 import { SCREEN as matlabScreen, view as matlabView } from "./matlab.js";
 import { SCREEN as editScreen, view as editView } from "./edit.js";
 import { SCREEN as reviewScreen, view as reviewView } from "./review.js";
+import { SCREEN as caseScreen, view as caseView } from "./case.js";
+import { SCREEN as catalogueScreen, view as catalogueView } from "./catalogue.js";
 
 const canFolders = typeof window.showDirectoryPicker === "function";
 const { main, status } = shell("TRI-NETRA", "One application, the same screens installed and as a page. Nothing leaves this computer.", { onHelp: () => help() });
@@ -254,7 +256,8 @@ async function groupsFromApp(quiet = false) {
 }
 
 // ------------------------------------------------------------------ the rail: every screen, grouped Learn · Design · Run · Change · Manage
-// The 3.0 screens are registered once here, each written in its own module (docs/PLAN_3_0.md §4.3): home, learn, connections (C);
+// The 3.0 screens are registered once here, each written in its own module (docs/PLAN_3_0.md §4.3): home, learn, connections, case,
+// catalogue (C);
 // cases_scenarios, visualise (B); matlab (A); edit, review (D). The five workspaces of 2.0 are entries of their own (the owner's choice
 // for C2): Node and System under Design, Explore under Run, My work under Change, Programme under Manage; each keeps its name as its
 // data-tab, so a link or a tour that names a workspace still finds it. The application opens on My work, as before. A screen's link
@@ -264,7 +267,8 @@ const ws = (id, name, view, tour) => ({ id, label: name, tab: name, tour, view: 
 const sc = (SCREEN, view) => ({ id: SCREEN.id, label: SCREEN.label, tour: `screen-${SCREEN.id}`, view: () => view(screenCtx()) });
 const RAIL = [
   ["Learn", [sc(homeScreen, homeView), sc(learnScreen, learnView), sc(connectionsScreen, connectionsView)]],
-  ["Design", [ws("node", "Node", nodeWorkspace, "node"), ws("system", "System", systemWorkspace, "system"), sc(casesScenariosScreen, casesScenariosView)]],
+  ["Design", [ws("node", "Node", nodeWorkspace, "node"), ws("system", "System", systemWorkspace, "system"), sc(caseScreen, caseView), sc(casesScenariosScreen, casesScenariosView),
+    sc(catalogueScreen, catalogueView)]],
   ["Run", [ws("explore", "Explore", exploreWorkspace, "see"), sc(visualiseScreen, visualiseView), sc(matlabScreen, matlabView)]],
   ["Change", [ws("mywork", "My work", myWorkWorkspace, "mywork-key"), sc(editScreen, editView), sc(reviewScreen, reviewView)]],
   ["Manage", [ws("programme", "Programme", programmeWorkspace, "programme")]],

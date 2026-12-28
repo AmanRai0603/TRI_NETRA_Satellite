@@ -158,3 +158,46 @@ The tour `screen-connections` now walks the case, the group N2 and the test valu
 **Results it moves.** None. `tools/evaluate.py` and `tools/health.py` give the same rows, health and closures on `ais_3u` and `ais_img_3u`: the coil nodes are computed during a run. The engine's, twin's and flight software's generated files are unchanged.
 
 **For C4.** The Learn screen can compile a node with its declared uses directly; it no longer needs to work around these nodes.
+
+## C5: Case and Catalogue
+
+Aman's answers for C5 (all the recommended options):
+- **Placement:** two new rail entries in the Design group, *Case* and *Catalogue*. System stays as it is; the Case screen reuses its budget lines.
+- **The case chain:** the full chain, top to bottom.
+- **Part sheets:** the TRI-NETRA parts and the vendor datasheets both get sheets, kept apart. The components and products get sheets that link to their parts.
+- **Synthetic parts:** a warning banner on the sheet, and a badge in the list. All 14 TRI-NETRA parts in the regression design are `status = "synthetic"`.
+
+**Case** (`design/js/case.js`): one case end to end. Nothing on it is worked out anew; it puts the answers of the existing modules for one case in one place:
+1. **The case:** its lines in the case's order, with the node that declares each, and how many are stated. For `ais_3u`: 78 lines, 45 stated; 9 of the 27 requirements stated.
+2. **The product and its parts:** the design loop's choice from its selection (`matlab_sils/store/pipeline/<case>/selection.json`): the family, its status, the product it sized, what stands in its way, and every family it weighed. Then the catalogue's products of the case's class (`meta.class`). A part opens its sheet on Catalogue through `ctx.handoff("catalogue", { kind, id })`.
+3. **The budgets:** `system.js` `budgetLines`, as on System.
+4. **The closures** and 5. **the health:** `see.js` `healthOf` (`health.js` `health`), as on Explore's Health.
+6. **The scenarios that fly it:** `scenario_match.js` `scenariosFor` (decision D3): its own, then those whose product fits its class. Run opens Explore and Visualise opens Visualise, with `{ scenario, case }` handed over.
+
+What a run gives (the selection, the budgets' values, a closure judged by evidence) is in the evidence. The installed app serves it, and the screen draws again when it arrives. From a page it is opened as a file. Without it each such value says *evidence not in the opened design*.
+
+**Catalogue** (`design/js/catalogue.js`): a sheet for every record of the design's catalogue, read from its engine inputs (`data/parts`, `data/components`, `data/products`, `data/catalogue`). The regression design has 14 parts, 13 components, 8 products and 19 vendor datasheets.
+- A **part**'s sheet holds its identity, nominal values, dispersion, interface, families, and the components and products that use it.
+- A **component**'s sheet holds its model, levels, HAL output, chain and parts.
+- A **product**'s sheet holds its family, classes, algorithms (linked to their nodes) and the part in each slot.
+- A **vendor datasheet**'s sheet holds where it was read, how it was verified, its quoted words, and what it states, worked out and leaves out.
+
+Each key is shown as the record writes it (the unit is in its name), and a value the record does not state shows as *not stated*. Previous and Next walk each list.
+
+**Other files.**
+- `shell_app.js` registers the two screens.
+- `tools/manual.py` knows their modules.
+- `design/manual/tours.toml` has a tour for each.
+- `design/manual/07_application.md` has a section for each.
+- `manual.js`, `journey.svg` and `shell.html` were regenerated with their tools.
+
+**How it is checked.**
+- **The render check.** `tests/browser/rail.test.mjs` (C2) now holds both screens in the Design group. Every screen opens before and after a design is open, and is drawn readable in light, dark, and dark as the computer's setting: 9 passed.
+- **`tests/browser/case.test.mjs`** (5 tests, run by `CaseCatalogueBrowser` in `tests/test_pages.py`). Expected values come from sqlite, `tests/system_expect.py` (the budgets) and `tools/health.py` (38 closures, the ADCS's and each group's health), never from the page. It covers:
+  - the case without the runs;
+  - the case with the runs;
+  - the part, Run and Visualise links;
+  - every catalogue sheet, value for value;
+  - no page error and nothing fetched from outside.
+
+**Not done in C5.** Explore and Visualise do not read the scenario handed to them yet, so the person picks it there. The Case screen judges nothing itself: where System or Health says *not measured* or *blocked*, so does it.

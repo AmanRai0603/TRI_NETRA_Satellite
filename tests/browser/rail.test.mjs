@@ -31,7 +31,7 @@ function ok(c, msg) { if (!c) throw new Error(msg); }
 // groups (Node, System under Design; Explore under Run; My work under Change; Programme under Manage); it opens on My work
 const GROUPS = [
   ["learn", ["home", "learn", "connections"]],
-  ["design", ["node", "system", "cases_scenarios"]],
+  ["design", ["node", "system", "case", "cases_scenarios", "catalogue"]],
   ["run", ["explore", "visualise", "matlab"]],
   ["change", ["mywork", "edit", "review"]],
   ["manage", ["programme"]],

@@ -5,10 +5,13 @@
 // (b) B2's done-when: a detumble variant built in the editor (bdot_bangbang in the detumble slot, 300 s) and flown from the editor gives
 //     the same metrics as detumble_ais flown through POST /v1/run with the equivalent --set lines (both read from the app's answers and
 //     the runs' manifests on disk, never from the page's code);
-// (c) from file://, the editor downloads the scenario and offers no save or flight.
+// (c) from file://, the editor downloads the scenario and offers no save or flight;
+// (d) B3: the library lists every algorithm of the registry with where it is used, and "Compare in this slot" flies the detumble
+//     trade's scenario (ais_3u) once with each B-dot law the engine flies, ranks them by the trade's objective (checked here from the
+//     runs' manifests) and overlays them.
 //
 //   node tests/browser/scenario.test.mjs PAGE.html EXPECT.json
-// EXPECT.json: { regression: {path}, app: {url, store} }
+// EXPECT.json: { regression: {path}, app: {url, store}, library: {count}, trade: {scenario, duration_s, laws, objective, tie_break} }
 // Owner: Agastya. Copyright (c) 2026 Agastya. All rights reserved.
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -122,6 +125,43 @@ await test("(c) from file://, the editor downloads the scenario and offers no sa
   ok(dl.suggestedFilename() === "detumble_ais_v2.json", `the file's name: ${dl.suggestedFilename()}`);
   const s = JSON.parse(readFileSync(await dl.path(), "utf8"));
   ok(s.id === "detumble_ais_v2" && s.fsw.algorithms.detumble === "bdot_mag" && s.schema === "adcs-scenario/1", `the file: ${JSON.stringify(s).slice(0, 300)}`);
+  await p.close();
+});
+
+await test("(d) B3: the library lists every algorithm with where it is used, and the detumble slot compares the B-dot laws the engine flies on ais_3u", async () => {
+  const p = await ctx.newPage();
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.goto(E.app.url + "/");
+  await p.evaluate(() => window.tnShell.ready);
+  await p.waitForSelector('[data-testid="design-header"]', { timeout: 30000 });
+  await p.click('[data-testid="rail-cases_scenarios"]');
+  await p.click('[data-testid="cs-tabs"] [data-tab="Algorithm library"]');
+  await p.waitForSelector('[data-testid="lib-table"] tbody tr');
+  const rows = await p.$$eval('[data-testid="lib-table"] tbody tr', (r) => r.map((x) => [...x.cells].map((c) => c.textContent.trim())));
+  ok(rows.length === E.library.count, `every algorithm of the registry: ${rows.length} of ${E.library.count}`);
+  const row = (id) => rows.find((r) => r[1].endsWith(id));
+  ok(/yes/.test(row("bdot_mag")[4]) && /twin only/.test(row("bdot")[4]), `which the engine flies: ${row("bdot_mag")[4]} / ${row("bdot")[4]}`);
+  ok(row("bdot_bangbang")[5].includes("trade_detumble_ais"), `where it is used: ${row("bdot_bangbang")[5]}`);
+  // the slot's trade sets the scenario, the duration and the ranking
+  ok(await p.inputValue('[data-testid="lib-slot"]') === "detumble" && await p.inputValue('[data-testid="lib-scenario"]') === E.trade.scenario, "the detumble trade's scenario");
+  ok(await p.inputValue('[data-testid="lib-duration"]') === String(E.trade.duration_s), "and its duration");
+  await p.click('[data-testid="lib-go"]');
+  await p.waitForSelector('[data-testid="lib-results-table"]', { timeout: 540000 });
+  const res = await p.$$eval('[data-testid="lib-results-table"] tbody tr', (r) => r.map((x) => [...x.cells].map((c) => c.textContent.trim())));
+  const ids = res.map((r) => r[0].replace(/^best\s*/, ""));
+  ok(JSON.stringify([...ids].sort()) === JSON.stringify([...E.trade.laws].sort()), `the ${E.trade.laws.length} B-dot laws the engine flies: ${ids}`);
+  // the order, worked out here from the runs' manifests and the trade's objective, not from the page
+  const runs = res.map((r) => r[r.length - 1]);
+  const val = (run, m) => { const x = manifest(run).metrics.find((y) => y.id === m); return x && Number.isFinite(x.value) ? x.value : null; };
+  const o = E.trade.objective, tb = E.trade.tie_break, sgn = (s) => (s === "max" ? -1 : 1);
+  const want = runs.map((run, i) => ({ id: ids[i], a: val(run, o.metric), b: val(run, tb.metric) }))
+    .sort((x, y) => (x.a === null) - (y.a === null) || sgn(o.sense) * (x.a - y.a) || sgn(tb.sense) * (x.b - y.b) || (x.id < y.id ? -1 : 1)).map((x) => x.id);
+  ok(JSON.stringify(ids) === JSON.stringify(want), `ranked by ${o.metric} then ${tb.metric}: ${ids} (expected ${want})`);
+  ok(res[0][0].startsWith("best"), `the first is marked best: ${res[0][0]}`);
+  for (const [i, run] of runs.entries()) ok(manifest(run).scenario === E.trade.scenario, `run ${i} is of ${E.trade.scenario}`);
+  const img = await p.getAttribute('[data-testid="lib-overlay"] img', "src");
+  const svg = await (await fetch(E.app.url + img)).text();
+  ok(svg.startsWith("<svg") && E.trade.laws.every((l) => svg.includes(l)), "the overlay draws every run, labelled");
   await p.close();
 });
 
