@@ -8,8 +8,11 @@
 //!                                          checks the scenario as a flight would (the case it names, its product, the schema)
 //!                                          and writes <store>/scenarios/<id>.json; an id a shipped scenario has is refused by
 //!                                          name, and one saved here already is replaced only when `replace` is true
-//!   GET  /v1/scenario/visual?run=RUN       a run as the Visualise screen draws it (B5): its manifest and its channels.csv, as
-//!                                          the engine wrote them (the screen reads nothing else of the run)
+//!   GET  /v1/scenario/visual?run=RUN[&max=N]
+//!                                          a run as the Visualise screen draws it (B5): its manifest and its channels.csv, as
+//!                                          the engine wrote them (the screen reads nothing else of the run); with max, a long
+//!                                          run's rows thinned to every k-th row and the last, k = ceil(rows / max) (B6; the
+//!                                          screen's visual_frame.js thinRows is the same rule), and which k
 //!   POST /v1/scenario/run {scenario, case?, fsw, seed?, duration_s?, set?}
 //!                                          flies a saved (or shipped) scenario the way POST /v1/run flies one (routes::fly_one)
 //!
@@ -191,17 +194,42 @@ fn overlay(r: &Request) -> Response {
     Response { status: 200, kind: "image/svg+xml", body: fig.to_svg().into_bytes(), extra: vec![] }
 }
 
-/// A run for the Visualise screen (B5): its manifest and its channels.csv, unchanged. A thinned run (no channels.csv) is
-/// refused with how to draw it.
+/// A run for the Visualise screen (B5): its manifest and its channels.csv, each row unchanged; with max (B6), every k-th row
+/// and the last. A thinned run (no channels.csv) is refused with how to draw it.
 fn visual(r: &Request) -> Response {
     let run = r.param("run").unwrap_or_default();
+    let max = match r.param("max").filter(|m| !m.is_empty()) {
+        None => None,
+        Some(m) => match m.parse::<usize>() { Ok(n) if n >= 1 => Some(n), _ => return Response::error(400, "max: a whole number of rows, 1 or more") },
+    };
     let dir = match crate::routes::run_dir_named(&run) { Ok(d) => d, Err(e) => return e };
     let manifest: Value = match std::fs::read_to_string(dir.join("manifest.json")).ok().and_then(|s| serde_json::from_str(&s).ok()) {
         Some(m) => m, None => return Response::error(500, "the run's manifest could not be read") };
     match std::fs::read_to_string(dir.join("channels.csv")) {
-        Ok(channels) => Response::json(200, &json!({"ok": true, "run": run, "manifest": manifest, "channels": channels})),
+        Ok(text) => {
+            let (channels, total, k) = thin(&text, max);
+            Response::json(200, &json!({"ok": true, "run": run, "manifest": manifest, "channels": channels, "rows_total": total, "step": k}))
+        }
         Err(_) => Response::error(404, &format!("run {run} kept no time series (thinned): fly it again to draw it")),
     }
+}
+
+/// channels.csv with its rows thinned to every k-th and the last, k = ceil(rows / max) (every row when rows <= max): the text,
+/// the rows it had, and k. A kept row is its line, unchanged.
+pub fn thin(text: &str, max: Option<usize>) -> (String, usize, usize) {
+    let mut lines = text.lines().filter(|l| !l.is_empty());
+    let Some(head) = lines.next() else { return (String::new(), 0, 1) };
+    let rows: Vec<&str> = lines.collect();
+    let n = rows.len();
+    let k = match max { Some(m) if n > m => n.div_ceil(m), _ => 1 };
+    if k == 1 { return (text.to_string(), n, 1); }
+    let mut out = String::with_capacity(text.len() / k + head.len() + 2);
+    out.push_str(head);
+    out.push('\n');
+    let mut j = 0;
+    while j < n { out.push_str(rows[j]); out.push('\n'); j += k; }
+    if (n - 1) % k != 0 { out.push_str(rows[n - 1]); out.push('\n'); }
+    (out, n, k)
 }
 
 /// The run's settings, as POST /v1/run reads them: duration_s, then `set` ({key: value}, `adcs run --set key=value` each).
@@ -320,5 +348,20 @@ mod t {
         assert_eq!(ask("run=..%2Fx"), 400, "a run is a folder inside the store");
         assert_eq!(ask("run=%2Fetc"), 400);
         assert_eq!(ask("run=results_engine%2Fno_such_run_here"), 404);
+        assert_eq!(ask("run=results_engine%2Fx&max=0"), 400, "max: 1 or more");
+        assert_eq!(ask("run=results_engine%2Fx&max=many"), 400);
+    }
+
+    #[test]
+    fn a_long_run_is_thinned_to_every_kth_row_and_the_last() {
+        let csv: String = std::iter::once("t_s,q_w".to_string()).chain((0..10).map(|j| format!("{j},0.{j}"))).collect::<Vec<_>>().join("\n") + "\n";
+        assert_eq!(thin(&csv, None), (csv.clone(), 10, 1), "no max: every row");
+        assert_eq!(thin(&csv, Some(10)), (csv.clone(), 10, 1), "as many rows as max: every row");
+        let (t, n, k) = thin(&csv, Some(4));
+        assert_eq!((n, k), (10, 3));
+        assert_eq!(t, "t_s,q_w\n0,0.0\n3,0.3\n6,0.6\n9,0.9\n", "every third row; the last is one of them");
+        let (t, _, k) = thin(&csv, Some(3));
+        assert_eq!(k, 4);
+        assert_eq!(t, "t_s,q_w\n0,0.0\n4,0.4\n8,0.8\n9,0.9\n", "every fourth row, and the last");
     }
 }
