@@ -23,6 +23,7 @@ mod drive_fs;
 mod http;
 mod routes;
 mod routes_proposal;
+mod routes_matlab;
 mod variation;
 mod routes_scenario;
 
