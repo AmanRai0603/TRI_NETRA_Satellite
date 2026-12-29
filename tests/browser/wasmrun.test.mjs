@@ -20,6 +20,8 @@ import { pathToFileURL } from "node:url";
 
 const [pagePath, expectPath] = process.argv.slice(2);
 const E = JSON.parse(readFileSync(expectPath, "utf8"));
+// the words docs/PLAN_3_0.md A5 gives for a metric judged against a proposal (written here, not taken from the page's code)
+const PROPOSAL_MARK = "judged against a proposal, not a requirement";
 const pw = await import(process.env.PLAYWRIGHT_MODULE || "playwright").catch(() => import("/opt/node22/lib/node_modules/playwright/index.mjs"));
 const browser = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 let passed = 0, failed = 0;
@@ -103,6 +105,12 @@ await test("(c) a case flies in the browser and is the native engine's run as DR
   const shown = await page.$$eval('[data-testid="page-run-metrics"] tbody tr', (rs) => rs.map((x) => [...x.querySelectorAll("td")].map((c) => c.innerText.trim())));
   ok(shown.length === E.native.metrics.length, `${shown.length} rows on the screen`);
   shown.forEach((row, i) => ok(row[0] === E.native.metrics[i].id && row[4] === (E.native.metrics[i].pass === 1 ? "pass" : E.native.metrics[i].pass === 0 ? "fail" : ""), `row ${row}`));
+  // a metric judged against a proposal says so beside its requirement, and only that one, as natively (docs/PLAN_3_0.md A5)
+  r.metrics.forEach((m, i) => {
+    ok((m.unconfirmed === true) === (E.native.metrics[i].unconfirmed === true), `${m.id}: unconfirmed ${m.unconfirmed} in the page, ${E.native.metrics[i].unconfirmed} natively`);
+    ok(shown[i][3].includes(PROPOSAL_MARK) === (m.unconfirmed === true), `${m.id}: requirement "${shown[i][3]}"`);
+  });
+  ok(r.metrics.some((m) => m.id === "power_peak" && m.unconfirmed === true), "detumble_ais's power_peak is judged against the developer's proposal");
   const csv = (await saved(page, "page-run-csv")).trimEnd().split("\n");
   ok(csv[0] === E.native.channels_header, "the native channels' columns");
   ok(csv.length - 1 === E.native.rows, `${csv.length - 1} rows, natively ${E.native.rows}`);

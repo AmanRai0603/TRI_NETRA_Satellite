@@ -141,6 +141,21 @@ def case_req(man, key):
     return None
 
 
+# A metric judged against the developer's proposal for a requirement nobody has stated (the case's proposal.<key> row; the
+# engine and the twin mark the metric unconfirmed, DR-design-004): the words the run view, the page run, the run's report
+# (adcs-plot report.rs) and docs/START_HERE.md use.
+PROPOSAL_MARK = "judged against a proposal, not a requirement"
+
+
+def req_text(m):
+    """A metric's requirement as the reports write it: '—' when none, the value, and the proposal mark when the metric was
+    judged against a proposal."""
+    r = m.get("req")
+    if r is None or not np.isfinite(r):
+        return "—"
+    return f"{r:g} ({PROPOSAL_MARK})" if m.get("unconfirmed") else f"{r:g}"
+
+
 def verdict(p):
     if p is None or (isinstance(p, float) and not np.isfinite(p)):
         return "—", ""

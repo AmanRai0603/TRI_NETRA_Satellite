@@ -128,3 +128,30 @@ repository (`tools/drive_pack.py --verify`).
   sound pack passes, and a changed, missing, forbidden or stray file and a damaged design file are each named.
   `tools/drive_pack.py --verify` adds the schema's findings.
 
+## A5 · Verdicts judged against a proposal are marked (F7)
+
+**What was wrong.** For a requirement nobody has stated, a case can carry the developer's proposal for it (a
+`proposal.req.*` row, DR-design-004). The engine and the twin fly and judge against it and mark the metric
+`unconfirmed` (adcs-sim `metrics.rs`), but no screen or report showed the mark. `detumble_ais`'s `power_peak` showed a
+plain FAIL against `proposal.req.ppk`, as if a stated requirement had failed.
+
+**What changed.** Every place a run's verdicts are shown now writes *"judged against a proposal, not a requirement"*
+beside that metric's requirement, and only there:
+- the run view (`design/js/run.js`), the page run (`design/js/run_page.js`) and each run of a campaign. One helper,
+  `requirementCell` in `run_page.js`, serves all three, and the installed app's page was regenerated
+  (`python3 tools/pages.py app`);
+- the run's own report, HTML and PDF (`engine/crates/adcs-plot/src/report.rs`, what "Open report" and `adcs report`
+  draw, for engine and twin runs alike). The PDF stars the requirement and says the words once below the table, since
+  its column is narrow;
+- the results page and `docs/RESULTS.md` generator (`tools/report_base.py` `req_text`, `tools/report_pages.py`);
+- `docs/START_HERE.md`, which explains the mark in the same words.
+
+**Not regenerated: `docs/RESULTS.md`.** Its generator is changed, but the committed file is already stale against the
+stored runs it's made from. Regenerating it would also change `detumble_ais`'s rows: `detumble_time` 37.74 becomes
+38.16 min, and `power_mean` goes from 0.5 W FAIL to 2 W PASS. That predates 3.0. Owner's decision (22 Dec 2026): don't regenerate it.
+
+**Tests.** `tests/browser/run.test.mjs` (installed: the Run view marks exactly the metrics the manifest marks;
+`power_peak` is one of them; the run's report says so) and `tests/browser/wasmrun.test.mjs` (the page run: the same,
+and the page's marks equal the native engine's). Both write the expected words themselves. `adcs-plot`'s report test
+checks the mark appears once, on the marked row.
+

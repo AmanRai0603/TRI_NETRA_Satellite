@@ -10296,9 +10296,21 @@ function fmt(v) {
   return a !== 0 && (a < 1e-3 || a >= 1e5) ? v.toExponential(3) : String(Number(v.toPrecision(4)));
 }
 
+// A metric judged against the developer's proposal for a requirement nobody has stated (the case's proposal.<key> row;
+// the engine marks the metric unconfirmed, adcs-sim metrics.rs, DR-design-004): its requirement is shown with these words,
+// the same as docs/START_HERE.md, the results page (tools/report_pages.py) and the run's report (adcs-plot report.rs).
+const PROPOSAL_MARK = "judged against a proposal, not a requirement";
+
+/** A metric's requirement cell: the value, and the proposal mark when the metric was judged against a proposal. */
+function requirementCell(m) {
+  if (m.req === null || m.req === undefined) return DASH;
+  if (!m.unconfirmed) return fmt(m.req);
+  return [fmt(m.req), " ", h("span", { class: "tn-badge warn", "data-testid": "metric-proposal", title: "The requirement is not stated yet: this is the developer's proposal for it, flown and judged as a reference until a person states the requirement." }, PROPOSAL_MARK)];
+}
+
 function verdicts(ms) {
   return table([{ key: "id", label: "Metric", mono: true }, { key: "value", label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" },
-    { key: "req", label: "Requirement", render: (m) => (m.req === null || m.req === undefined ? DASH : fmt(m.req)) },
+    { key: "req", label: "Requirement", render: requirementCell },
     { key: "pass", label: "Verdict", render: (m) => (m.pass === 1 ? badge("pass", "ok") : m.pass === 0 ? badge("fail", "error") : "") }],
   ms || [], { empty: "No metric was judged.", testid: "page-run-metrics" });
 }
@@ -10495,12 +10507,12 @@ function runInPage(m, ctx) {
     section("Not in a page", h("p", { class: "tn-help" }, "These need the installed application (TRI-NETRA):"), cannot(), ...needsApp()));
 }
 
-return { runInPage };
+return { PROPOSAL_MARK, requirementCell, runInPage };
 })();
 // ---- design/js/run.js
 const __m_design_js_run_js = (() => {
 const { h, fill, button, field, choice, banner, badge, table, section, toolbar, kv, toast, download } = __m_design_js_tn_ui_js;
-const { runInPage } = __m_design_js_run_page_js;
+const { runInPage, requirementCell } = __m_design_js_run_page_js;
 const { scenarioOptions } = __m_design_js_scenario_match_js;
 // run.js -- TRI-NETRA, Explore -> Run (docs/S8_INVENTORY.md S8.5; docs/PLAN_2_0.md S8 "Run"): fly any case and scenario of the
 // open design with the C or the Rust flight software, and read what each run says: its metrics and verdicts, its figures, its
@@ -10565,7 +10577,7 @@ function imageText(r, fsw) {
 
 function verdicts(ms) {
   return table([{ key: "id", label: "Metric", mono: true }, { key: "value", label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" },
-    { key: "req", label: "Requirement", render: (m) => (m.req === null || m.req === undefined ? DASH : fmt(m.req)) },
+    { key: "req", label: "Requirement", render: requirementCell },
     { key: "pass", label: "Verdict", render: (m) => (m.pass === 1 ? badge("pass", "ok") : m.pass === 0 ? badge("fail", "error") : "") }],
   ms || [], { empty: "No metric was judged.", testid: "run-metrics" });
 }
@@ -10649,7 +10661,7 @@ function campaigns(showRun) {
     const detail = h("div", {});
     const link = (k) => r.kept.find((x) => x.name === `run_${String(k).padStart(4, "0")}`);
     const one = (x) => fill(detail, section(`Run ${x.k}`, x.failed ? banner("error", "Failed to fly.", x.error)
-      : table([{ key: "id", label: "Metric", mono: true }, { label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" }, { label: "Requirement", render: (m) => fmt(m.req) },
+      : table([{ key: "id", label: "Metric", mono: true }, { label: "Value", render: (m) => fmt(m.value) }, { key: "unit", label: "Unit" }, { label: "Requirement", render: requirementCell },
         { label: "Verdict", render: (m) => verdictBadge(m.pass) }], x.metrics || [], { testid: "campaign-run-metrics" }),
     link(x.k) ? button(`Open ${link(x.k).name} (kept)`, () => showRun(link(x.k).run), { testid: "campaign-open-run", title: "The run's own view: its manifest, metrics and report" })
       : h("p", { class: "tn-help" }, "This run's folder was not kept: only the first run and every failing one are.")));
