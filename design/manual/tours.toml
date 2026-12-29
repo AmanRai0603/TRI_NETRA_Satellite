@@ -96,7 +96,10 @@ steps = [
 app = "matlab"
 with = ["shell"]
 steps = [
-  { target = "[data-screen=\"matlab\"]", title = "MATLAB twin", text = "Take a case or a run to the MATLAB twin, with the exact lines to fly it, and bring its results back. This screen is being written." },
+  { target = "[data-screen=\"matlab\"]", title = "MATLAB twin", text = "Take a case, a run or a variation to the MATLAB twin, with the exact lines to fly it, and bring its results back beside the engine's." },
+  { target = "matlab-source", title = "What to take", text = "A case and scenario (with its seed, duration and settings), a run already flown, or a variation file. The twin flies exactly what the engine flies: the files come from the open design." },
+  { target = "matlab-export-zip", title = "Export for the twin", text = "One zip laid out as the twin's folder: the case, the scenario and a .m file. Unzip it in matlab_sils and run the .m; the lines are shown too, by the files and by the design." },
+  { target = "matlab-twin-pick", title = "Bring it back", text = "Pick the folder the twin filed the run in (installed, you can type its path). Its metrics are compared with the engine's run of the same thing: the same when every verdict is the same and every value within 1e-7." },
 ]
 
 [tour.screen-edit]
