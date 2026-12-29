@@ -199,4 +199,3 @@ the twin in.
 - From a page, the engine side of a variation is flown in the page; installed, a variation's run is taken from the store
   (fly it in Explore's Variations first). The screen says so.
 - The comparison is on the metrics, as A6 asks; channel by channel stays the twin suite's (`t_engine_parity`).
-
