@@ -3754,8 +3754,23 @@ export const MANUAL = {
    "steps": [
     {
      "target": "[data-screen=\"matlab\"]",
-     "text": "Take a case or a run to the MATLAB twin, with the exact lines to fly it, and bring its results back. This screen is being written.",
+     "text": "Take a case, a run or a variation to the MATLAB twin, with the exact lines to fly it, and bring its results back beside the engine's.",
      "title": "MATLAB twin"
+    },
+    {
+     "target": "matlab-source",
+     "text": "A case and scenario (with its seed, duration and settings), a run already flown, or a variation file. The twin flies exactly what the engine flies: the files come from the open design.",
+     "title": "What to take"
+    },
+    {
+     "target": "matlab-export-zip",
+     "text": "One zip laid out as the twin's folder: the case, the scenario and a .m file. Unzip it in matlab_sils and run the .m; the lines are shown too, by the files and by the design.",
+     "title": "Export for the twin"
+    },
+    {
+     "target": "matlab-twin-pick",
+     "text": "Pick the folder the twin filed the run in (installed, you can type its path). Its metrics are compared with the engine's run of the same thing: the same when every verdict is the same and every value within 1e-7.",
+     "title": "Bring it back"
     }
    ],
    "with": [

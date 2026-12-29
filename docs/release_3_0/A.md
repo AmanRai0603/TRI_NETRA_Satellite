@@ -155,3 +155,47 @@ stored runs it's made from. Regenerating it would also change `detumble_ais`'s r
 and the page's marks equal the native engine's). Both write the expected words themselves. `adcs-plot`'s report test
 checks the mark appears once, on the marked row.
 
+## A6 · The MATLAB screen
+
+**What it is.** The app's MATLAB twin screen (`design/js/matlab.js`, on the rail under Run), installed and as a page alike:
+- **What to take:** a case and a scenario (with its seed, duration and settings), a run already flown (its scenario, case,
+  seed, duration and settings; from the store installed, or kept in the browser as a page), or a variation file (its case,
+  with the variation's rows, and its settings).
+- **Export for the twin:** one zip laid out as the twin's folder (owner's choice, 28 Dec 2026), made in the page from the open
+  design's rows: `cases/<case>.csv` and `data/scenarios/<scenario>.json`, byte for byte what `tools/from_design.py` exports for
+  the twin from the same design, and `run_<name>.m`, which flies it and files the run in `store/results/<name>/`. A variation's
+  case goes in a file of its own (`cases/<case>__<variation>.csv`), so the twin's own case is never overwritten.
+- **The MATLAB lines**, by both routes: `asils.run` on the exported files, and `trinetra.open` on the design file (not for a
+  variation, whose case the design doesn't hold). Settings become the twin's `set` struct; a key MATLAB can't name is
+  refused by name.
+- **The engine's run** to compare with: the run taken, or one flown now with the same selection (installed: the native engine,
+  C flight software; as a page: the engine in WebAssembly, which DR-vv-003 holds to the native one within 5 %).
+- **Bring it back:** the twin's result folder, by its path (installed: `POST /v1/matlab/import`) or by picking it (both).
+  A folder the twin didn't write is refused by name.
+- **The comparison,** metric by metric, as `tools/engine_twin.py` `twin_parity` pairs them. A metric is the same when its verdict
+  is the same and its value is within 1e-7 relative, `|twin − engine| / max(|engine|, 1e-12)`: the bound the twin suite's
+  `t_engine_parity` holds the twin to (owner's choice, 28 Dec 2026). The table also shows what each run flew (scenario, case,
+  seed, duration, settings, each read in one spelling) and says "the same" only when everything matches.
+
+**Files.** `design/js/matlab.js` (filled; it was C1's placeholder). `engine/crates/trinetra-app/src/routes_matlab.rs` (new:
+`GET /v1/matlab/run`, a kept run's manifest; `POST /v1/matlab/import`), with one registration line in `routes.rs` and its module
+line in `main.rs` (§4.3). `design/js/tn_ui.js` gains `folderButton`, appended at its end under a workstream-A comment (§4.3).
+The screen's tour (`design/manual/tours.toml`, regenerated with `python3 tools/manual.py`). The app's page regenerated
+(`python3 tools/pages.py app`). CI's `checks` job and the release's `prove` job install GNU Octave, which the round trip flies
+the twin in.
+
+**Tests.**
+- `tests/browser/matlab.test.mjs` (`tests/test_pages.py` `MatlabBrowser`), A6's done-when, run as you chose (28 Dec 2026: the test
+  flies the twin itself). Installed, on the regression design, `detumble_ais` on `ais_3u` (seed 1, 20 s) is exported, and the zip's
+  case and scenario are the twin's own files byte for byte. The zip is unzipped into a copy of the twin and flown there in GNU Octave.
+  The engine's run is flown from the screen and the twin's folder is brought back by its path. Every metric has the same verdict
+  and is within 1e-7, worked out in the test from the two manifests on disk; the screen says "the same". As a page, the same zip
+  comes out byte for byte and the folder is brought back by picking it. The engine's own run folder is refused by name, both ways.
+- `tests/test_matlab_screen.py`: the export, the zip (CRCs checked by Python's zipfile), the set struct and its refusals, the
+  comparison (the bound, a different verdict, a different seed), and the twin's manifest check.
+- `routes_matlab.rs`'s own tests: a folder read, and each refusal.
+
+**Not done.**
+- From a page, the engine side of a variation is flown in the page; installed, a variation's run is taken from the store
+  (fly it in Explore's Variations first). The screen says so.
+- The comparison is on the metrics, as A6 asks; channel by channel stays the twin suite's (`t_engine_parity`).

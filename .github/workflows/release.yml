@@ -62,8 +62,8 @@ jobs:
             echo "the tag ${GITHUB_REF_NAME} is not v$v (VERSION)"; exit 1
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
-      - name: the ARM compiler and QEMU (fsw-stack, flight-image, soft OILS)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+      - name: the ARM compiler and QEMU (fsw-stack, flight-image, soft OILS), and GNU Octave (the MATLAB screen's round trip, test_pages MatlabBrowser)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm octave
       - name: the firmware, the OBC processes and the instruction counter
         run: make -C fsw obc
       - name: the engine, the library's command and the installed application (release; trace, python-tests, credibility and others need them)

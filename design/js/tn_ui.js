@@ -301,3 +301,14 @@ export function slider(label, { min = 0, max = 100, step = 1, value = 0, help = 
 
 /** An SVG element (3.0, B5: a figure drawn in the page): svg("svg", { viewBox }, svg("path", { d }), ...). */
 export function svg(tag, attrs = {}, ...kids) { return s(tag, attrs, ...kids); }
+
+// ---- workstream A (3.0, A6: the MATLAB screen) ----
+
+/** A button that picks a folder and gives every file in it: onFiles(FileList), each File with its webkitRelativePath
+ *  (the folder's name first). Chrome and Edge, from disk or installed. */
+export function folderButton(label, onFiles, { testid = "", title = "" } = {}) {
+  const input = h("input", { type: "file", webkitdirectory: true, multiple: true, hidden: true, "data-testid": testid || null,
+    onchange: (e) => { if (e.target.files.length) onFiles(e.target.files); e.target.value = ""; } });
+  const b = button(label, () => input.click(), { title: title || null });
+  return h("span", {}, b, input);
+}

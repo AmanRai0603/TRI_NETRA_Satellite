@@ -2836,5 +2836,37 @@ def convert_2_0_check(drive):
     return convert_2_0.check_folder(drive)
 
 
+
+@unittest.skipUnless(NODE and PLAYWRIGHT, "Node.js and Playwright (with its Chromium) are needed for the browser test")
+@unittest.skipUnless(APP.is_file() and os.access(APP, os.X_OK), "the app is not built (cargo build --release -p trinetra-app -p adcs-cli)")
+@unittest.skipUnless(shutil.which("octave-cli"), "GNU Octave flies the twin in the round trip (CI's checks job installs it)")
+class MatlabBrowser(unittest.TestCase):
+    """3.0 A6: the MATLAB screen's round trip on detumble_ais (tests/browser/matlab.test.mjs): exported from the screen, flown by the twin in
+    GNU Octave in a copy of the twin's folder (never the repository's), brought back, and every metric the engine's run's (owner decisions,
+    28 Dec 2026); the same export from file://; the twin's folder picked; a folder the twin did not write refused by name."""
+
+    def test_a_round_trip_on_detumble_ais_gives_the_same_metrics(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            page = pages.build(d / "pages")["shell"][0]
+            store, twin = d / "store", d / "matlab_sils"
+            shutil.copytree(ROOT / "matlab_sils", twin, ignore=lambda at, names: ["store"] if pathlib.Path(at) == ROOT / "matlab_sils" else [])
+            (twin / "store" / "results").mkdir(parents=True)
+            p, url = start_app(d, env={"TRINETRA_DESIGN": str(REGRESSION), "TRINETRA_STORE": str(store)})
+            try:
+                expect = {"regression": {"path": str(REGRESSION)}, "app": {"url": url, "store": str(store)},
+                          "twin": {"dir": str(twin), "octave": shutil.which("octave-cli"), "adcs": str(APP.parent / "adcs")},
+                          "files": {"case": str(ROOT / "matlab_sils" / "cases" / "ais_3u.csv"),
+                                    "scenario": str(ROOT / "matlab_sils" / "data" / "scenarios" / "detumble_ais.json")}}
+                (d / "expect.json").write_text(json.dumps(expect))
+                r = subprocess.run([NODE, str(ROOT / "tests" / "browser" / "matlab.test.mjs"), str(page), str(d / "expect.json")],
+                                   capture_output=True, text=True, timeout=1800, env={**os.environ, "PLAYWRIGHT_MODULE": str(PLAYWRIGHT)})
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+            sys.stdout.write(r.stdout[-5000:])
+            self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-2000:])
+
+
 if __name__ == "__main__":
     unittest.main()
